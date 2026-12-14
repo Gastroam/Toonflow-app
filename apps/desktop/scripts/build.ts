@@ -104,7 +104,16 @@ if (isWindows) {
 rmSync(resolve(projectDir, "build/desktop/pluginSdk"), { recursive: true, force: true });
 // ACT: 团队暂不打包；恢复时也在 package.json 的 dev:plugins 中加回 --filter './packages/teams/*'。
 if (mode === "dev") {
-  await $`${process.execPath} run dev:plugins`.cwd(projectDir);
+  // ACT: bun --filter 在 Linux 把 camelCase 工作区路径按小写解析导致 FileNotFound（与下方 build 同因）；改为按实际目录构建并保持 NODE_ENV=dev。
+  for (const group of ["tools", "nodes", "ext"]) {
+    const groupDirectory = resolve(projectDir, "packages", group);
+    for (const entry of readdirSync(groupDirectory, { withFileTypes: true })) {
+      if (!entry.isDirectory() || !existsSync(resolve(groupDirectory, entry.name, "package.json"))) continue;
+      await $`${process.execPath} run build`
+        .cwd(resolve(groupDirectory, entry.name))
+        .env({ ...process.env, NODE_ENV: "dev" });
+    }
+  }
 } else {
   // ACT: Bun 1.4.3 的 --filter 在 Linux 误读小驼峰工作区；修复前按实际目录构建。
   for (const group of ["tools", "nodes", "ext"]) {
