@@ -1,54 +1,54 @@
-# 分镜图提示词与首帧知识
+# Prompts de imagen de storyboard y conocimiento de primer fotograma
 
-用于首帧路线或用户确认需要分镜图的制作单元。输入是确认分镜及已采用资产图；这是把同一画面转成模型可执行描述，不是第二次创作剧情。先读本文件，涉及风格时只读 [视觉风格](visualStyles.md) 中已确认条目；角色/场景资产设计缺项回 [资产设计](assetDesign.md) 及资产阶段。
+Para unidades de producción de la ruta de primer fotograma o que el usuario confirme que necesita imagen de storyboard. La entrada es el storyboard confirmado y la imagen de activo adoptada; esto convierte el mismo fotograma en una descripción ejecutable por el modelo; no es una segunda creación de trama. Lee primero este archivo; cuando implique estilo, lee solo las entradas confirmadas de [Estilos visuales](visualStyles.md); si faltan datos de diseño de activo de personaje/escenario, vuelve a [Diseño de activos](assetDesign.md) y a la fase de activos.
 
-## 输入与模型边界
+## Entradas y límites del modelo
 
-v1.1.8 通用提示词技巧提供 Seedream 中文段落与 Nanobanana/Gemini 英文 JSON 两套参考图模板，前提是已经有真实参考图。它们是旧版写作模板，不保证今天同名模型支持同样的输入、负向提示词字段或参数。
+Las técnicas de prompt comunes de v1.1.8 ofrecen dos plantillas de imagen de referencia: párrafo en chino de Seedream y JSON en inglés de Nanobanana/Gemini, siempre que ya exista una imagen de referencia real. Son plantillas de escritura antiguas; no garantizan que hoy los modelos homónimos admitan las mismas entradas, el campo de prompt negativo o los mismos parámetros.
 
-按当前节点模型和完整 schema 选择：Seedream 可采用下面的中文模板；Nanobanana/Gemini 可采用结构化模板；其他已确认图像模型保留相同画面与一致性约束，调整为其支持的提示词表达。未指定模型时先核对可用选择，不沿用旧文“默认 Seedream”；不能因为缺图把参考一致性制作悄悄改成文生图。
+Elige según el modelo del nodo actual y el schema completo: Seedream puede adoptar la plantilla china de abajo; Nanobanana/Gemini la plantilla estructurada; otros modelos de imagen confirmados conservan el mismo fotograma y las restricciones de coherencia y se ajustan a la expresión de prompt que admitan. Sin modelo especificado, primero coteja las opciones disponibles; no reutilices el "Seedream por defecto" del texto viejo; no conviertas en secreto una producción de coherencia por referencia en texto-a-imagen por falta de imagen.
 
-参考图须通过 [画布执行](../canvasOperations.md) 的素材节点与连线实际传入。旧 @图N、reference_images、ControlNet 只是旧文适配说明，不在当前画布请求中手工添加这些参数。下面示例采用宿主常见的 {{ref N}}；正式编号必须来自当前真实连接与排序，实际适配采用其他语法时先核实映射。
+Las imágenes de referencia deben pasar de verdad por el nodo de material y las conexiones de [Ejecución en lienzo](../canvasOperations.md). El viejo @图N, `reference_images` y ControlNet son solo notas de adaptación del texto antiguo; no añadas a mano esos parámetros en la solicitud del lienzo actual. Los ejemplos siguientes usan el `{{ref N}}` habitual del anfitrión; la numeración oficial debe venir de la conexión y el orden reales; con otra sintaxis de adaptación real, verifica antes el mapeo.
 
-## 从分镜到单帧
+## Del storyboard al fotograma único
 
-完整保留画面中的主体、关键物件、空间层次、关系与情绪；时序只取这一帧能表达的状态，后续动作仍留在视频说明中。词数紧张时先减修饰词，不能删掉信件、指示物、接触关系等叙事信息。
+Conserva por completo el sujeto, los objetos clave, los niveles espaciales, las relaciones y la emoción del cuadro; de la temporalidad toma solo el estado que este fotograma puede expresar; las acciones posteriores siguen en la nota de video. Con el texto justo, primero recorta modificador; sin borrar información narrativa como cartas, señales o relaciones de contacto.
 
-| 输入性质 | 单帧处理 | 视频说明保留什么 |
+| Naturaleza de la entrada | Tratamiento del fotograma único | Qué conserva la nota de video |
 |---|---|---|
-| 静态瞬间：停步仰望、站立凝视、冷笑、伏案书写 | 直接保留该状态，不改成“即将” | 后续有变化时才写动作演进 |
-| 连续过程：走过长廊、挥剑斩下、转身离去 | 取已确认动作的真实起始凝固态，不画结果态或抽象预备姿势 | 完整路径、速度、结束状态与时序 |
-| 景别变化：远景→中景、近景→特写 | 精确取左侧起始景别；远景不能擅自升级成大远景 | 全部运镜路径与落幅 |
-| 黑场淡入、叠化 | 区分转场与首张可用内容图；模型需要可辨识参考时不把全黑图当稳定身份参考 | 已确认转场的发生位置；能力冲突时询问处理方案 |
-| 已确定末帧 | 使用该单元确认结束状态，与首帧保持身份/空间一致 | 首尾之间真正发生的变化 |
+| Instante estático: detenerse a mirar arriba, estar de pie mirando fijamente, sonrisa fría, escribir inclinado sobre la mesa | Conserva ese estado directamente; sin convertirlo en "a punto de" | Solo se escribe evolución de acción cuando hay cambio después |
+| Proceso continuo: atravesar el pasillo, blandir la espada y cortar, darse la vuelta e irse | Toma el estado congelado real de inicio de la acción confirmada; sin dibujar el estado final ni una pose abstracta de preparación | Trayectoria completa, velocidad, estado final y temporalidad |
+| Cambio de encuadre: lejano→medio, cercano→primer plano | Toma con precisión el encuadre inicial de la izquierda; el lejano no se promueve por cuenta propia a gran lejano | Todo el trayecto del movimiento y el encuadre final |
+| Fundido desde negro, disolvencia | Distingue la transición del primer contenido usable; cuando el modelo necesita una referencia identificable, no tomes una imagen totalmente negra por referencia estable de identidad | Posición de la transición ya confirmada; ante conflicto de capacidad, pregunta el manejo |
+| Último fotograma ya fijado | Usa el estado final confirmado de esa unidad; coherencia de identidad/espacio con el primer fotograma | El cambio real que ocurre entre primero y último |
 
-只有分镜确实描述“剑已举至头顶随后劈下”，首帧才选举剑状态；不能凭“挥剑”自行发明错误握法、剑尖朝向或攻击目标。转换不是把所有动词都退回尚未开始。
+Solo si el storyboard describe de verdad "la espada ya está sobre la cabeza y después baja", el primer fotograma elige el estado de espada levantada; no inventes por "blandir la espada" un agarre, la punta o el objetivo equivocados. La conversión no es devolver todos los verbos a "todavía no empezado".
 
-### 字段映射
+### Mapeo de campos
 
-| 分镜信息 | 图像提示词落点 |
+| Información del storyboard | Dónde cae en el prompt de imagen |
 |---|---|
-| 场景、主体、物件与画面描述 | 画面主段 / scene_and_framing + subject_and_action，逐项保留 |
-| 景别、角度 | 明确构图、裁切范围、观察方向；词汇见 [镜头知识](shotCraft.md) |
-| 动作、姿态、朝向、空间 | 依首帧判断保留该瞬间状态，并写谁在左/右、看谁、持有什么 |
-| 情绪 | 已确认的表情、眼线、肌肉或姿态，不换成另一情绪 |
-| 已采用场景光照与风格 | 从真实参考继承，不另造相冲突的文字方案 |
-| 运镜、台词、音效 | 留在本集视频说明，不写成图上字幕、运动拼贴或声音文字 |
-| 资产来源 | 真实媒体输入与用途对应，画布文本记录源节点/版本/本集引用节点 |
+| Escenario, sujeto, objetos y descripción de imagen | Cuerpo principal de la imagen / `scene_and_framing` + `subject_and_action`, conservando cada ítem |
+| Encuadre, ángulo | Composición, rango de recorte y dirección de observación; el vocabulario está en [Conocimiento de planos](shotCraft.md) |
+| Acción, postura, orientación, espacio | Según el juicio del primer fotograma, conserva ese estado del instante y escribe quién está a izquierda/derecha, a quién mira, qué sostiene |
+| Emoción | Expresión, línea de ojos, músculos o postura ya confirmados; sin cambiar a otra emoción |
+| Iluminación y estilo de escena adoptados | Se heredan de la referencia real; sin crear un plan de texto en conflicto |
+| Movimiento de cámara, diálogo, efectos | Se quedan en la nota de video de este episodio; sin escribirlos como subtítulo sobre la imagen, collage de movimiento ni texto de sonido |
+| Origen del activo | Entrada real de medio con su uso correspondiente; el texto del lienzo registra nodo origen/versión/nodo de referencia de este episodio |
 
-旧通用技巧要求“画面→光影→风格”三段，最终面板文档却排除独立光影设计。这里保留画面优先与短风格约束，默认光影由已采用场景图承担；仅当用户/确认分镜明确需要文字约束且与参考一致时补充，不凭空补旧模板的光影字段。
+La técnica común antigua pedía tres segmentos "imagen→luz-sombra→estilo", pero el documento final del panel excluía el diseño independiente de luz-sombra. Aquí se conserva lo primero: imagen primero y restricción corta de estilo; la luz-sombra por defecto la asume la imagen de escena adoptada; solo cuando el usuario/Storyboard confirmado pida explícitamente una restricción de texto y sea coherente con la referencia, se suma; sin añadir de la nada campos de luz-sombra de la plantilla vieja.
 
-## 位置与身份
+## Posición e identidad
 
-从确认分镜读取本场基准与变化点，继承左右、前后、朝向和道具归属。缺乏明确方向时可参照互动对象提出方案，不能在每张图独立随机决定；影响连续性的缺项先回分镜确认。
+Del storyboard confirmado lee la base y los puntos de cambio de la escena; hereda izquierda/derecha, delante/detrás, orientación y pertenencia de utilería. Sin dirección explícita, puedes proponer un plan según el objeto de interacción; sin decidir aleatoriamente en cada imagen; los ítems que afectan la continuidad se vuelven primero al storyboard a confirmar.
 
-两个角色对话可以写“{{ref 1}} 位于左前，3/4 正面朝右看向 {{ref 2}}；{{ref 2}} 位于右后，面朝左”；不能只写“双人对话”让模型自行交换身份。过肩镜须说明哪位是前景肩背，哪位在焦点位置。人物转向只能发生在分镜已有变化点，之后沿用新状态。
+Un diálogo de dos personajes puede escribir "{{ref 1}} está al izquierda-delante,3/4 frontal hacia la derecha mirando a {{ref 2}}; {{ref 2}} está al derecha-atrás, de cara a la izquierda"; no basta con "diálogo de dos personas" para que el modelo intercambie identidades por su cuenta. En plano sobre el hombro, indica cuál es el hombro/espaldón en primer plano y cuál en el punto de foco. El giro del personaje solo puede ocurrir en los puntos de cambio ya existentes en el storyboard; después se reutiliza el estado nuevo.
 
-为不同角色保留各自来源和稳定辨识特征；避免同款分身，但不得删除剧情明确需要的相似角色。镜面或水面中的形象仍属于原角色，遵守 [空间与连续性](shotCraft.md#空间与连续性)，不凭“镜像”增加一个真人，也不机械翻转所有反射。
+Para cada personaje conserva su origen y sus rasgos de reconocimiento estables; evita gemelos del mismo modelo, pero no borres personajes parecidos que la trama pide de verdad. La imagen en espejo o superficie de agua sigue siendo el personaje original; respeta [Espacial y continuidad](shotCraft.md#espacial-y-continuidad); sin añadir una persona real por "imagen de espejo" ni voltear mecánicamente todos los reflejos.
 
-## Seedream 中文参考模板
+## Plantilla de referencia en chino de Seedream
 
-只为当前一镜填写一个版本，所有编号、主体和内容须替换为已验证输入。下面为提示词正文模板，不是 API 参数：
+Se rellena una versión por toma actual; todos los números, sujetos y contenidos deben reemplazarse por entradas verificadas. Lo siguiente es una plantilla de cuerpo de prompt, no parámetros de API:
 
 ~~~text
 {{ref 1}} 为角色A参考，{{ref 2}} 为角色B参考，{{ref 3}} 为本场景参考。
@@ -63,11 +63,11 @@ v1.1.8 通用提示词技巧提供 Seedream 中文段落与 Nanobanana/Gemini �
 主体清晰，[符合当前画风的线条/材质质量要求]；无额外画外字幕、水印或界面覆盖文字。
 ~~~
 
-正文中的主体通过相应真实引用标记与名称明确对应，不能只在开头列参考，正文却写含糊“他/她”。不再追加一份英文复述造成不同画面。旧模板没有独立负向词段；当前若只暴露一个 prompt 字符串，就把必要排除项写进正文，不发明 negativePrompt 参数。
+Los sujetos del cuerpo deben corresponder de forma clara con la marca y el nombre de referencia reales; sin listar las referencias solo al inicio y escribir "él/ella" vago en el cuerpo. No se añade una segunda reescritura en inglés que produzca otra imagen. La plantilla antigua no tenía segmento independiente de negativos; si hoy solo se expone un string `prompt`, escribe las exclusiones necesarias en el cuerpo; sin inventar el parámetro `negativePrompt`.
 
-## Nanobanana/Gemini 结构化参考模板
+## Plantilla estructurada de referencia de Nanobanana/Gemini
 
-这是传给 prompt 的结构化文本；JSON 字段是写作组织方式，不代表当前模型 API 实际存在这些参数。参考图片仍需真实连接，不能仅把 URL 写进 JSON。
+Es un texto estructurado que se pasa al `prompt`; los campos JSON son la organización de escritura; no representan que el modelo actual tenga esos parámetros de API. La imagen de referencia sigue requiriendo conexión real; no basta con escribir la URL en el JSON.
 
 ~~~json
 {
@@ -94,13 +94,13 @@ v1.1.8 通用提示词技巧提供 Seedream 中文段落与 Nanobanana/Gemini �
 }
 ~~~
 
-角色参考可以有多项，编号保持真实全体输入序列，不能把全局第 3 个输入重编号为“角色1”。场景/道具引用在 shot 中明确指向实际编号，不冒充角色。确需已确认的光照文字约束时可加 lighting 字段；没有该需求便不为填满旧模板额外设计。negative 仅为提示词文字中的排除项，是否支持独立负向参数仍以节点 schema 为准。
+La referencia de personaje puede tener varios ítems; la numeración conserva la secuencia real de todas las entradas; no renumerces la tercera entrada global como "personaje1". Las referencias de escenario/utilería en `shot` apuntan al número real; sin hacerse pasar por personajes. Si se necesita de verdad una restricción de texto de iluminación ya confirmada, puede añadirse el campo `lighting`; sin esa necesidad, no diseñes de más para llenar la plantilla vieja. El `negative` son solo exclusiones en el texto del prompt; si se admite un parámetro negativo independiente, manda el schema del nodo.
 
-## 单帧转换示例
+## Ejemplo de conversión a fotograma único
 
-确认分镜为：“站厅出口，右侧指示牌；角色A 背着包停步仰望，手攥车票，左前位、3/4 正面朝右；全景固定；紧张但已作决定。”真实输入为人物、背包、车票、站厅四张参考。
+El storyboard confirmado es: "vestíbulo de la estación, señal a la derecha; el PersonajeA con mochila se detiene a mirar arriba, apretando el boleto con la mano, posición izquierda-delante, 3/4 frontal hacia la derecha; plano general fijo; tenso pero ya decidido." Las entradas reales son cuatro referencias: personaje, mochila, boleto y vestíbulo.
 
-可写：
+Se puede escribir:
 
 ~~~text
 {{ref 1}} 为角色A，{{ref 2}} 为背包，{{ref 3}} 为车票，{{ref 4}} 为站厅。
@@ -108,20 +108,20 @@ v1.1.8 通用提示词技巧提供 Seedream 中文段落与 Nanobanana/Gemini �
 【风格与一致性】沿用已确认风格及参考形象、场景状态；主体清晰，无额外字幕、水印和界面覆盖。
 ~~~
 
-不能把“停步仰望”改为“正要抬头”，不能漏车票，不能为了画面好看添花瓣，也不能把未确认的人群、灯色写成事实。视频里的台词和车站环境音另留在视频说明，不出现在单帧提示词中。
+No conviertas "detenerse a mirar arriba" en "está a punto de levantar la cabeza"; no olvides el boleto; no añadas pétalos porque quede más bonito; no escribas como hechos multitudes o colores de luz no confirmados. Los diálogos del video y el ambiente sonoro de la estación quedan en la nota de video; no aparecen en el prompt del fotograma único.
 
-## 质量与忠实性检查
+## Verificación de calidad y fidelidad
 
-- 逐项回溯分镜：主体/关键物件是否齐全，场景是否同一地点，起始景别/角度是否正确，动作语义与情绪是否一致，朝向是否沿基准。
-- 风格与画质词是辅助；避免堆词覆盖画面主体。旧技巧将 film grain、柔焦、失焦等列为降质风险；用户确认胶片颗粒、空气透视或风格性柔化时保留意图，并明确主体/关键细节应清楚，不能把风格本身判成错误。
-- 景深可写 background bokeh, subject in sharp focus，不把背景虚化扩散成全图失焦；雾、烟和反射扭曲只在分镜确有需要时出现。
-- 默认排除画外字幕、水印、UI；故事世界中的牌匾、信件、短信屏幕和道具文字若是确认信息，原文和存在方式必须保留，不能用“no text”一并删除。文字生成不可靠时记录需用户核对的内容。
-- 同场批量逐镜处理，不跳行、不合并；身份/场景锚点保持一致，表情、动作、构图依各镜变化；模型/模式变更需检查原确认是否仍覆盖。
+- Rastrea el storyboard ítem por ítem: ¿sujetos/objetos clave completos? ¿la escena es el mismo lugar? ¿el encuadre/ángulo inicial correcto? ¿semántica de la acción y emoción coherentes? ¿la orientación sigue la base?
+- Las palabras de estilo y calidad son auxiliares; evita apilar palabras que tapen el sujeto. La técnica antigua listaba grano de película, foco suave y desenfoque como riesgos de degradación; si el usuario confirma grano de película, perspectiva aérea o suavizado estilístico, conserva la intención e indica que el sujeto/detalles clave deben estar nítidos; no juzgues el estilo en sí como error.
+- La profundidad de campo puede escribirse `background bokeh, subject in sharp focus`; sin extender el desenfoque del fondo a toda la imagen; niebla, humo y distorsión por reflejo aparecen solo si el storyboard lo pide de verdad.
+- Por defecto se excluyen subtítulos fuera de cuadro, marcas de agua y UI; en el mundo de la historia, placas, cartas, pantallas de mensajes y texto de utilería si son información confirmada, el texto y su forma de existencia se conservan; no lo borres todo con "no text". Con generación de texto poco fiable, registra el contenido que el usuario debe verificar.
+- Procesa el lote de la misma escena toma por toma; sin saltar filas ni fusionar; los anclas de identidad/escena se mantienen consistentes; expresión, acción y composición cambian según cada toma; con cambio de modelo/modo, revisa si la confirmación original sigue cubriendo.
 
-## 写入本集画布
+## Escritura en el lienzo de este episodio
 
-每个实际需图单元保留：分镜来源与版本、首帧/末帧选择理由、起始景别与状态、当前模板/模型、完整执行提示词、真实参考映射。提示词通过节点函数写入，结构化说明写本集已有文本节点；节点字段以 schema 为准。
+Cada unidad que de verdad necesita imagen conserva: origen y versión del storyboard, motivo de elección de primer/último fotograma, encuadre y estado inicial, plantilla/modelo actual, prompt de ejecución completo, mapeo real de referencias. El prompt se escribe con la función de nodo; las notas estructuradas van al nodo de texto existente de este episodio; los campos del nodo según el schema.
 
-在“图像转换检查”记录逐项结果和未解决项，回读生成节点 prompt 与引用。生成成功后还要实际看图，确认身份、手部、接触关系、位置朝向及关键文字，不能以提示词检查替代图片验收。没有图像查看能力时保留待用户预览状态。
+En el registro de "verificación de conversión de imagen", guarda los resultados ítem por ítem y los pendientes; releé el `prompt` y las referencias del nodo de generación. Tras el éxito de la generación, ve además la imagen de verdad y confirma identidad, manos, relaciones de contacto, posición/orientación y textos clave; la verificación del prompt no sustituye la validación de la imagen. Sin capacidad de ver imágenes, conserva el estado de previsualización pendiente del usuario.
 
-依据 v1.1.8（cd3e7c4）的 production_skills/storyboard_prompt_techniques.md 与 production_execution_storyboard_panel.md。景别术语和反射关系按实际构图校正；旧模型模板、旧引用字样及光影字段冲突按上述边界迁移。
+Según v1.1.8 (cd3e7c4), `production_skills/storyboard_prompt_techniques.md` y `production_execution_storyboard_panel.md`. Los términos de encuadre y las relaciones de reflejo se corrigen con la composición real; los conflictos de plantilla de modelo antiguo, textos de referencia viejos y campos de luz-sombra se migran con los límites anteriores.

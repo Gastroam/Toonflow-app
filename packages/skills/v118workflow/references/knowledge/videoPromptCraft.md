@@ -1,45 +1,45 @@
-# 视频模式、模型模板与声音知识
+# Modos de video, plantillas de modelo y conocimiento de sonido
 
-用于视频准备与验收。先读取已确认分镜、制作单元及真实参考，再只读本文件中本次适用模板；风格使用 [视觉风格](visualStyles.md) 的当前确认条目，镜头、计时与连续性用 [镜头知识](shotCraft.md)。本文件吸收 v1.1.8 的四份模型提示词，不引入其他 workflow 的 Seedance 路由或默认模型。
+Para la preparación y validación de video. Primero lee el storyboard confirmado, las unidades de producción y las referencias reales; después lee solo la plantilla aplicable de esta vez; del estilo usa las entradas confirmadas de [Estilos visuales](visualStyles.md); para planos, tiempos y continuidad, [Conocimiento de planos](shotCraft.md). Este archivo absorbe los cuatro prompts de modelo de v1.1.8; no introduce el enrutado de Seedance ni el modelo por defecto de otros workflows.
 
-## 先选实际输入模式
+## Primero elige el modo de entrada real
 
-| 已确认能力与路线 | 可采用的旧版模板 | 制作单位 |
+| Capacidad y ruta confirmadas | Plantilla antigua aplicable | Unidad de producción |
 |---|---|---|
-| Seedance 2.0，实际可用的文本多参输入 | 下文中文三段式 | 一个确认片段，包含原有全部子镜头 |
-| Wan 2.6，实际支持单图首帧 | 下文英文叙事单首帧 | 一个确认镜头及一张首帧 |
-| 已确认首帧/首尾帧，要求连续镜头 | 下文 Visual/Motion/Camera/Audio/Narrative | 一个已确认连续动作单元；本流程首帧路线默认每镜一单元 |
-| 其他实际可用的多参模式 | 下文 References/Instruction | 一个确认片段；真实分镜图可有可无 |
+| Seedance 2.0, entrada de texto multiparámetro realmente disponible | El chino de tres segmentos de abajo | Un fragmento confirmado con todas sus sub-tomas originales |
+| Wan 2.6, admite de verdad primer fotograma de imagen única | El narrativo en inglés de fotograma único de abajo | Una toma confirmada y una imagen de primer fotograma |
+| Primer fotograma/primero-y-último confirmado, con plano continuo | Visual/Motion/Camera/Audio/Narrative de abajo | Una unidad de acción continua confirmada; en la ruta de primer fotograma de este flujo, por defecto una unidad por toma |
+| Otro modo multiparámetro realmente disponible | References/Instruction de abajo | Un fragmento confirmado; la imagen de storyboard real es opcional |
 
-这张表是内容模板选择，不是模型兼容性白名单。先查模型支持的媒体类型/数量、模式、时长、分辨率、声音与当前节点配置。未指定模型先确认，不因出现“短剧”就选 Seedance；2.5 或其他版本不能冒称已被 v1.1.8 模板验证。
+Esta tabla es de selección de plantilla de contenido; no es una lista blanca de compatibilidad de modelos. Primero consulta tipos/cantidad de medios que admite el modelo, modo, duración, resolución, sonido y la configuración actual del nodo. Sin modelo especificado, confirma primero; no elijas Seedance porque aparezca "drama corto";2.5 u otras versiones no pueden hacerse pasar por validadas con la plantilla de v1.1.8.
 
-旧 generateVideoPrompt 路由实际优先级为：数据库已绑定且可读的自定义模型提示词 → 模型名包含 wan 和 2.6 → 名称匹配 Seedance 2.0/2-0 → 首尾帧相关 mode → 字符串数组形式的多参 mode → 通用提示词配置备选。Wan 分支注释写“首尾帧”，实际加载文件和正文都是单图首帧，不能据注释要求尾帧。这些是旧路由事实，当前不访问旧数据库或拼旧 mode 字符串；用户明确选择的模板与当前 schema 优先。
+La prioridad real de la ruta antigua `generateVideoPrompt` era: prompt de modelo personalizado ligado y legible en la base de datos → el nombre contiene wan y 2.6 → el nombre coincide con Seedance 2.0/2-0 → modo relacionado con primero-y-último → modo multiparámetro en forma de arreglo de strings → configuración de prompt general de respaldo. La rama Wan anotaba "primero-y-último" en el comentario, pero el archivo y el cuerpo cargados eran primer fotograma de imagen única; no exijas último fotograma por el comentario. Estos son hechos de la ruta antigua; el actual no accede a la base de datos vieja ni compone strings de modo antiguos; la plantilla elegida explícitamente por el usuario y el schema actual mandan.
 
-旧通用模板假定收到 12 项 videoDesc 字段、分镜图标志等，真实路由最终只注入 videoDesc 和 duration。迁移时直接读取本集保存的完整分镜、节点输出和采用记录，不因旧模板写过某字段就认为它实际存在。
+La plantilla común antigua asumía12 campos de `videoDesc`, marcas de imagen de storyboard, etc.; la ruta real solo inyectaba `videoDesc` y `duration`. En la migración, lee directamente el storyboard completo guardado en este episodio, las salidas del nodo y el registro de adopción; no asumas que un campo existe porque la plantilla vieja lo mencionaba.
 
-## 所有模板共用的内容约束
+## Restricciones de contenido compartidas por todas las plantillas
 
-1. 先列单元来源、原镜号顺序、完整台词、声音、动作起终状态、实际参考及总时长；不重新分组、不合并已确认镜头。
-2. 一份提示词只服务当前制作单元。开头或正文的说明要与实际输入一致；资产图负责身份/外观，分镜图负责该镜构图，不把角色三视图说成首帧画面。
-3. 图像、视频、音频必须是真的媒体输入，不是 URL 字符串、文件名或虚构编号。统一输入序列与供应商分类型请求的映射按 [画布执行](../canvasOperations.md) 核对；无法证明映射时停在待确认，不自行改编号。
-4. 模板出现 {{ref N}} 时只是宿主执行引用占位，编号须回读后填写。旧 @图N / @图片N 不直接照抄；尤其不能沿用旧模板把音频称为“图片”。
-5. 说话者与声音归属明确。普通对白有对应口型；OS/VO 不让画面人物跟着张嘴，听者反应镜也不转移说话人。所有台词保持原语言原字句。
-6. 动作写可见过程、速度和结束状态，情绪通过姿态/视线/呼吸体现；不添加台词、动机、地点、人物或装饰事件。
-7. 继承已采用场景光照和视觉风格；不根据旧英文示例另造黄昏、冷调、服装或风向。旧模板光影段仅在确认输入确有相应信息时保留。
-8. 默认只用真实环境声、动作声，不自行配乐。画内文字与画外字幕分开；不能为了默认“无文字”删掉剧本中的信件、招牌、屏幕信息或用户明确字幕需求。
-9. 时长在画布配置与台词容量中必须明确，即使所选写作模板不在 prompt 正文写秒数，也不能交给模型随意推断。单元上限为本流程 15 秒与实际模型能力较小者；不兼容则回分镜确认。
+1. Primero lista origen de la unidad, orden de números de toma original, diálogo completo, sonido, estados inicial/final de la acción, referencias reales y duración total; sin reagrupar ni fusionar tomas confirmadas.
+2. Un prompt sirve solo a la unidad de producción actual. Las instrucciones de apertura o cuerpo deben coincidir con las entradas reales; las imágenes de activo se ocupan de identidad/apariencia y las de storyboard de la composición de esa toma; no digas que las tres vistas del personaje son el fotograma inicial.
+3. Imagen, video y audio deben ser entradas reales de medio; no strings de URL, nombres de archivo ni números ficticios. El mapeo entre la secuencia unificada de entradas y las peticiones por tipo del proveedor se coteja con [Ejecución en lienzo](../canvasOperations.md); sin poder probar el mapeo, detente en pendiente de confirmación; no cambies números por tu cuenta.
+4. Cuando la plantilla trae `{{ref N}}` es solo un marcador de referencia de ejecución del anfitrión; el número se rellena tras la relectura. El viejo @图N / @图片N no se copia directamente; en especial, no sigas la plantilla vieja llamando "imagen" al audio.
+5. Hablante y pertenencia del sonido claros. El diálogo normal tiene su labio correspondiente; OS/VO no hace que el personaje en cuadro abra la boca; el plano de reacción del oyente tampoco traslada al hablante. Todos los diálogos conservan idioma y palabras originales.
+6. La acción escribe proceso visible, velocidad y estado final; la emoción se refleja en postura/línea de mirada/respiración; sin añadir diálogos, motivaciones, lugares, personajes o eventos decorativos.
+7. Hereda la iluminación de escena adoptada y el estilo visual; sin crear atardecer, tono frío, vestuario o dirección del viento por ejemplos en inglés antiguos. El segmento de luz-sombra de la plantilla vieja solo se conserva si la entrada confirmada trae esa información.
+8. Por defecto, solo sonidos reales de entorno y de acción; sin música propia. El texto en cuadro y el subtítulo fuera de cuadro se separan; no borres por un "sin texto" por defecto cartas, carteles, información de pantalla del guion o el requisito explícito de subtítulos del usuario.
+9. La duración debe estar explícita en la configuración del lienzo y en la capacidad del diálogo; aunque la plantilla elegida no escriba segundos en el cuerpo del prompt, no la dejes inferir a voluntad. El techo de la unidad es el menor entre los15 s de este flujo y la capacidad real del modelo; con incompatibilidad, vuelve al storyboard a confirmar.
 
-## Seedance 2.0 中文文本多参
+## Texto multiparámetro en chino de Seedance 2.0
 
-沿用旧模板“三段式”：先定义主体/场景/道具，再依原镜号写全部镜头，最后给简短风格与稳定性约束。只适用于本次确认采用该模型及输入模式时；不强制其他模型改成这套语法。
+Reutiliza el "tres segmentos" de la plantilla antigua: primero definir sujeto/escena/utilería, después escribir todas las tomas según el número de toma original, al final una restricción corta de estilo y estabilidad. Solo aplica cuando en esta vez se confirmó adoptar ese modelo y ese modo de entrada; no fuerces a otros modelos a esta sintaxis.
 
-### 填写方法
+### Método de relleno
 
-- 第一段把每个实际参考与两三个核实过的稳定特征绑定，角色用 <主体1>、场景用 <场景1>、道具用 <道具1>；三类标签分别编号。标签是 prompt 内部指代，不是节点 ID。
-- 同场已有确认承接说明，原样放在定义之后，作为首镜起始状态。新场首片段不强行写承接；实际上一段输出还未采用时只记规划状态。
-- 一镜对应原分镜一条，不跳镜、不调序。每镜按“景别及主要运镜 → 动作/表情 → 位置与朝向 → 台词/音效”组织。
-- 一镜使用一个主要运镜；正文用原镜号，不写绝对时间轴。旧模板认为精确秒数表达不稳定，因此采用此写法；真实时长仍配置在节点并留在单元说明。
-- 台词用花括号，音效用尖括号；不把内部资产 ID、工具调用、审核说明塞进执行 prompt。
+- En el primer segmento, vincula cada referencia real con dos o tres rasgos estables verificados; en personaje `<主体1>`, en escenario `<场景1>`, en utilería `<道具1>`; las tres clases de etiquetas se numeran por separado. Las etiquetas son referencias internas del prompt; no son IDs de nodo.
+- Si la escena ya tiene nota de continuidad confirmada, se coloca tal cual después de la definición como estado inicial de la primera toma. El primer fragmento de escena nueva no fuerza continuidad; cuando la salida del tramo anterior aún no está adoptada, solo se registra estado de planificación.
+- Una toma corresponde a una entrada del storyboard original; sin saltar ni reordenar. Cada toma se organiza por "encuadre y movimiento principal → acción/expresión → posición y orientación → diálogo/efectos".
+- Una toma usa un movimiento principal; el cuerpo usa el número de toma original; sin línea de tiempo en segundos absolutos. La plantilla antigua consideraba inestable la expresión en segundos exactos y usaba esta forma; la duración real sigue configurada en el nodo y en la nota de unidad.
+- Los diálogos van entre llaves `{}`, los efectos entre ángulos `<>`; sin meter IDs de activos internos, llamadas a herramientas ni notas de revisión en el prompt de ejecución.
 
 ~~~text
 将 {{ref 1}} 中的[已核实的稳定身份特征]定义为 <主体1>（角色A）；
@@ -58,7 +58,7 @@
 保持明确的角色差异和空间关系，无无依据分身、水印或画外覆盖文字。
 ~~~
 
-音色只在有语音时安排。已有确认音频样本且模型支持该输入时，绑定该角色真实音频；无样本不强制用户提供。可按“年龄感、音高、清亮/沙哑等质感、厚薄、发音、气息、语速、情绪特征”提出简洁声音方案，未经确认不把旧表按性别/反派身份给出的默认声音当事实。无需九个维度都堆满，也不能给没有声音能力的模型许诺音色控制。
+El timbre solo se organiza si hay voz. Con muestra de audio confirmada y si el modelo admite esa entrada, se vincula el audio real de ese personaje; sin muestra, no se fuerza al usuario. Se puede proponer un plan de voz conciso por "sensación de edad, tono, cualidad clara/rasposa, grosor, pronunciación, respiración, velocidad, características emocionales"; sin confirmación, no tomes por hecho los timbres por defecto de la tabla antigua por sexo/rol de villano. No hay que llenar los nueve dimensiones; tampoco prometer control de timbre a un modelo sin capacidad de voz.
 
 ~~~text
 普通对白：<主体1> 说 {原台词}，音色：[确认描述]；只有该说话者口型对应。
@@ -67,13 +67,13 @@
 无台词：无台词，<[需要的环境声或动作声]>。
 ~~~
 
-约束包只加本单元需要的项。普通多主体场景可明确人数与辨识特征，防止克隆；剧情确有双胞胎不能套旧“禁止外形相同人物”删角色。不能因旧模板多人动态例子写“固定机位”就覆盖用户确认的跟拍。
+El paquete de restricciones solo añade los ítems que esta unidad necesita. En escenas normales con varios sujetos se puede explicitar número y rasgos de reconocimiento para evitar clones; si la trama tiene de verdad gemelos, no apliques la vieja "prohibir personajes de mismo aspecto" y borres al personaje. No cubras el seguimiento confirmado por el usuario con "cámara fija" solo porque un ejemplo multi-persona de la plantilla vieja lo diga.
 
-## Wan 2.6 单图首帧
+## Primer fotograma de imagen única de Wan 2.6
 
-输入是一张已采用首帧和一个确认镜头。用英文叙事段落：风格基调 → 主体动作和环境 → 摄像机收尾。没有尾帧，不使用参考编号；首帧仍通过真实图像输入传入。
+La entrada es una imagen de primer fotograma adoptada y una toma confirmada. Se usa un párrafo narrativo en inglés: tono de estilo → acción del sujeto y entorno → cierre de cámara. No hay último fotograma; sin usar números de referencia; el primer fotograma aún pasa por una entrada real de imagen.
 
-人物只写由首帧核实的少量识别特征，重点放在接下来怎么动。情绪用动作暗示，例如“目光下落、肩膀缓慢沉下”须是确认表演，不能用模板凭空增加。不用 4K、cinematic、high quality 反复堆砌，不靠英文翻译更改台词语言。
+En la persona se escriben solo unos pocos rasgos de identificación verificados por el primer fotograma; el foco está en cómo se mueve después. La emoción se sugiere con la acción; por ejemplo, "la mirada cae, los hombros se hunden despacio" debe ser actuación confirmada; no la añadas de la nada con la plantilla. Sin apilar 4K, cinematic, high quality; sin cambiar por traducción al inglés el idioma de los diálogos.
 
 ~~~text
 [A concise sentence expressing the approved visual style.]
@@ -87,11 +87,11 @@ Captured in [starting shot size and angle], [the confirmed camera movement and e
 as one continuous shot.
 ~~~
 
-无台词时删台词行，写 No dialogue；有 OS/VO 时明确人物 silent lips。模板正文不写秒数，节点 duration 仍使用已确认值。旧路由只凭名称命中不能证明今天的 Wan 节点支持同样音频或时长，遇能力冲突先调整方案确认。
+Sin diálogo se borra la línea y se escribe `No dialogue`; con OS/VO se explicita `silent lips` del personaje. La plantilla no escribe segundos en el cuerpo; el `duration` del nodo sigue usando el valor confirmado. La ruta antigua que acertaba solo por nombre no prueba que el nodo Wan de hoy admita el mismo audio o duración; ante conflicto de capacidad, ajusta primero el plan y confirma.
 
-## 通用首帧/首尾帧五段式
+## General de primer fotograma/primero-y-último en cinco segmentos
 
-用于用户已确认的连续镜头：首帧给起始状态，尾帧仅在当前模式支持且实际需要时使用。纯文本描述主体，不在正文内编号引用帧；起尾帧位置由真实模式/输入绑定。
+Para planos continuos ya confirmados por el usuario: el primer fotograma da el estado inicial; el último solo si el modo actual lo admite y hace falta de verdad. En texto puro se describe al sujeto; sin numerar referencias a fotogramas en el cuerpo; la posición de primero/último la fija el modo/entrada real.
 
 ~~~text
 [Visual]
@@ -116,13 +116,13 @@ single continuous take, no cuts.
 [The existing dramatic beat and its relation to this confirmed unit; no added event].
 ~~~
 
-时间轴只在该模板且真实模式适合时使用，每段至少 1 秒、连续覆盖已确认总时长；秒数需按对白容量和动作分配，不平均切块、不捏造精确控制保证。说话状态可以随区间变化；不同人物各有台词时明确谁何时 speaking，其他时段 silent，不把角色永久标 silent。
+La línea de tiempo solo se usa en esta plantilla y cuando el modo real encaja; cada segmento al menos1 s y cubre de forma continua la duración total confirmada; los segundos se reparten según capacidad de diálogo y acción; sin cortar en bloques iguales ni inventar garantías de control exacto. El estado de habla puede cambiar por intervalo; con diálogos de personajes distintos, explicita quién está `speaking` y cuándo; el resto `silent`; sin marcar al personaje como `silent` permanente.
 
-首尾帧不得表现无法在给定时长内完成的位移/形变，也不能用“无切镜”把原来两场硬拼成一个空间。旧模板示例含多个分镜，但其正文要求一个连续镜头；若现有确认单元包含真实切镜，回模式/分镜确认，不自行删镜去适配。
+Primero y último no deben mostrar desplazamientos/deformaciones imposibles en la duración dada; tampoco con "sin cortes" pegar de golpe dos escenas distintas en un solo espacio. La plantilla antigua traía varios storyboard pero su cuerpo pedía un plano continuo; si la unidad confirmada actual tiene cortes reales, vuelve a confirmar modo/storyboard; sin borrar tomas por tu cuenta para encajar.
 
-## 通用多参 References/Instruction
+## Multiparámetro general References/Instruction
 
-适用于其他真实可用多参模式。保留“参考用途清单 + 英文执行说明”，画面身份由实际参考承担；台词保持原文，时长在节点配置中明确。
+Aplica a otros modos multiparámetro realmente disponibles. Conserva "lista de usos de referencia + instrucción de ejecución en inglés"; la identidad de imagen la asumen las referencias reales; los diálogos conservan el original; la duración se explicita en la configuración del nodo.
 
 ~~~text
 [References]
@@ -142,30 +142,30 @@ Shot [next original number]: [Next confirmed shot with matching continuity].
 [Retain the confirmed ending state and exclude only unrequested overlays or duplicates].
 ~~~
 
-如果实际接入了本镜已采用分镜图，可加“Use {{ref N}} as the composition reference for shot K”；缺分镜图便不写这句、不分配假编号，资产参考仍然有效。若整单元确实无媒体输入且模型允许，使用已确认的纯文本路线与可读主体名，不假装多参参考存在。
+Si de verdad se conectó la imagen de storyboard adoptada de esa toma, puede añadirse `Use {{ref N}} as the composition reference for shot K`; sin imagen de storyboard, no se escribe esa frase ni se asigna número ficticio; la referencia de activo sigue vigente. Si la unidad no tiene ninguna entrada de medio y el modelo lo permite, usa la ruta de texto puro confirmada y nombres de sujetos legibles; sin fingir que existen referencias multiparámetro.
 
-旧通用文件同时写“单条分镜不做跨镜”却用跨分镜示例，又在无分镜图时禁止所有引用；迁移保留其参考与正文分离的写法，以本集确认单位与真实输入为准。多镜只在当前模型/模式和已确认分组允许时使用，不能从这个模板推出所有多参模型都支持镜头切换。
+El archivo general antiguo decía "un solo storyboard sin saltos entre tomas" pero usaba ejemplos entre storyboards, y con imagen de storyboard prohibía toda referencia; la migración conserva su estilo de separar referencias y cuerpo, guiándose por la unidad confirmada y las entradas reales de este episodio. Los planos múltiples solo se usan si el modelo/modo actual y la agrupación confirmada lo permiten; de esta plantilla no se deduce que todos los modelos multiparámetro admitan cambios de toma.
 
-## 动作、声音与镜头词汇
+## Vocabulario de acción, sonido y planos
 
-镜头术语要精确表达画面，而非盲套旧映射。大远景可用 extreme wide shot，远景 wide shot，全景 full shot，中景 medium shot，近景 medium close-up，特写 close-up，大特写 extreme close-up。近景不能一律翻成面部特写，构图部位有歧义时写清裁切。
+Los términos de plano deben expresar la imagen con precisión; sin aplicar a ciegas el mapeo antiguo. Gran lejano: `extreme wide shot`; lejano: `wide shot`; plano general: `full shot`; medio: `medium shot`; primer plano corto: `medium close-up`; primer plano: `close-up`; gran primer plano: `extreme close-up`. El primer plano corto no se traduce siempre por primer plano facial; con ambigüedad en la parte compuesta, aclara el recorte.
 
-固定为 static camera；推为 push in/dolly in；拉为 pull back/dolly out；跟拍 tracking shot；摇须说明 pan left/right 或 tilt；升降 crane up/down；环绕 orbit around 并说明方向。空间动词如 holding、standing beside、following behind、sitting in 必须与画面和道具归属一致。handheld、slow motion、Dutch angle 只在确认分镜需要时出现。
+Fijo: `static camera`; acercamiento: `push in/dolly in`; alejamiento: `pull back/dolly out`; seguimiento: `tracking shot`; panorámica: explicita `pan left/right` o `tilt`; ascenso/descenso: `crane up/down`; orbital: `orbit around` con dirección. Verbos espaciales como `holding`, `standing beside`, `following behind`, `sitting in` deben coincidir con la imagen y la pertenencia de utilería. `handheld`, `slow motion`, `Dutch angle` solo si el storyboard confirmado lo necesita.
 
-英文模板中描述语句可英文，台词原文不翻译。对白时间可跨听者反应镜，声音仍归说话人；OS/VO 的有声信息和无口型关系要同时明确。纯文字信息的语音化、逐行点亮或提示音属于需确认的呈现方案，不因旧模板默认添加。
+En las plantillas en inglés, las frases descriptivas pueden ir en inglés; el texto de los diálogos no se traduce. El tiempo de diálogo puede cruzar planos de reacción del oyente; el sonido sigue siendo del hablante; en OS/VO, la información sonora y la relación de labios sin hablar se explicitan a la vez. La verbalización de información puramente textual, el encendido línea a línea o los tonos de aviso son planes de presentación que requieren confirmación; no se añaden por defecto por la plantilla antigua.
 
-## 本集记录、执行前核对与验收
+## Registro de este episodio, verificación previa y validación
 
-在本集已有制作说明/阶段记录中保存：
+En las notas de producción/registro de fase existentes de este episodio, guarda:
 
-- 采用模板及理由、当前实际模型/模式、片段或镜头范围、目标时长与规格。
-- 全部原镜号对应提示词段落，完整台词与说话人/OS/VO、声音来源和口型要求。
-- 实际参考类型、顺序、用途、源资产版本与当前节点；首尾帧注明起终作用，未就绪项不删除后重编号。
-- 首镜开始状态、上一片段采用结果或规划依据、结束状态与下一段衔接方式。
-- 完整执行 prompt 和用户确认范围；模板正文不混入审核报告，审核意见保存在可读说明。
+- Plantilla adoptada y motivo, modelo/modo actual real, alcance de fragmento o toma, duración y especificación objetivo.
+- Correspondencia entre todos los números de toma original y los párrafos del prompt, diálogo completo y hablante/OS/VO, fuente de sonido y requisitos de labios.
+- Tipo, orden y uso reales de las referencias, versión del activo origen y nodo actual; en primero/último, indica su función inicial/final; los ítems no listados no se borren y se renumeren.
+- Estado inicial de la primera toma, resultado adoptado o base de planificación del fragmento anterior, estado final y forma de enlace con el siguiente.
+- Prompt de ejecución completo y alcance de confirmación del usuario; el cuerpo de la plantilla no mezcla reportes de revisión; las observaciones de revisión van en una nota legible.
 
-写入后通过节点函数回读 prompt、配置、连线及输出基线，确认用户批准的是这一实际方案。生成状态遵守 [画布执行](../canvasOperations.md)；“generating”、reload 后 idle 或旧输出不能证明本次成功。
+Tras escribir, releé con las funciones de nodo el `prompt`, la configuración, las conexiones y la línea base de salidas; confirma que lo aprobado por el usuario es este plan real. El estado de generación obedece [Ejecución en lienzo](../canvasOperations.md); `generando`, `idle` tras recargar o salidas viejas no prueban el éxito de esta vez.
 
-验收时看实际媒体的身份、动作/道具接触、人物左右与视线、镜头顺序、对白完整性、声音来源与口型、末尾是否截断，以及前后片段的实际交界状态。逐项写明已查看的证据与问题位置。当前工具无法播放/理解视频或读取音轨时，由用户预览回报，记录“待用户核验”；文件路径与成功状态不能冒充已经看过、听过。用户采用前，成功视频仍是候选。
+En la validación, revisa del medio real la identidad, acción/contacto de utilería, izquierda/derecha y mirada de los personajes, orden de planos, integridad del diálogo, fuente de sonido y labios, si el final queda cortado y el estado real de cruce entre fragmentos previos y posteriores. Escribe ítem por ítem la evidencia vista y la ubicación del problema. Sin capacidad actual de reproducir/entender video ni leer pista de audio, el usuario previsualiza y reporta; se registra "pendiente de verificación del usuario"; ruta de archivo y estado de éxito no hacen de ya visto/escuchado. Antes de la adopción del usuario, el video exitoso sigue siendo candidato.
 
-依据 v1.1.8（cd3e7c4）中 data/modelPrompt/video/seedance2Multi-parameterMode.md、wan2.6Single-imageFirstFrameMode.md、universalFirstAndLastFrameMode.md、universalMulti-parameterMode.md，以及 src/routes/production/workbench/generateVideoPrompt.ts。旧模板描述的语法和效果不是对当前模型的实测承诺。
+Según v1.1.8 (cd3e7c4), `data/modelPrompt/video/seedance2Multi-parameterMode.md`, `wan2.6Single-imageFirstFrameMode.md`, `universalFirstAndLastFrameMode.md`, `universalMulti-parameterMode.md` y `src/routes/production/workbench/generateVideoPrompt.ts`. La sintaxis y los efectos que describen las plantillas antiguas no son una promesa medida del modelo actual.

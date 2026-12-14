@@ -1,211 +1,211 @@
-# 十二类叙事与视听方法
+# Doce tipos narrativos y métodos audiovisuales
 
-本文件融合各类型的导演规划与分镜表方法。先读通用使用规则，再完整读取已确认的主类型；类型融合时再读实际采用的辅助类型。每类方法都需转成具体集、场、镜头的决定，不能只把类型名贴进提示词。
+Este archivo fusiona los métodos de planificación de dirección y tabla de storyboard de cada tipo. Primero lee las reglas generales de uso, después completo el tipo principal ya confirmado; con fusión de tipos, lee también el tipo auxiliar realmente adoptado. Cada método debe convertirse en decisiones concretas de episodio, escena y plano; no se pega solo el nombre del tipo en el prompt.
 
-## 使用与落画布
+## Uso y baja a lienzo
 
-- 用户的故事、结局、画幅、情绪基调和确认记录优先。类型是方法选择，不是禁止混合、喜剧只能开心或仙侠不能甜蜜的边界。
-- 下文时长、固定机位比例、配乐覆盖和次数来自旧方法的节奏参考，均非当前模型规格。按单集长度、台词、表演、实际模型时长/镜头能力重新取舍。
-- 亚秒停顿、闪切、黑屏可作为表演或后期剪辑意图；模型不支持时不提交非法时长，也不凭空发明一个后期工具。
-- 连续运镜写清起幅、路线、沿途新增信息与落幅。多人交互或长镜头有一致性风险时先检查真实能力，保留剧情目的，再选择拆解、分段或后期实现。
-- “少配乐”“静默”需区分无音乐、只留环境音、彻底无声。声音计划写清来源和出入点，不假定生成模型一定能输出所有声部。下文配乐方法用于已有配乐要求或待确认提案，不擅自给未要求的项目新增音乐。
-- 反转允许真实局部与视点误导；幻觉、梦境、回忆有可辨标记。不能用客观画面造假、结尾临时添事实骗过观众。
-- 剧本画布的“叙事方法决策”记录：主/辅类型、离场感受、段落节拍、人物关系/知识变化、代表动作、声音意图和禁用方法。它与正式剧本文字分开。
-- 每集制作画布的“导演方案”承接这些决定；逐镜落实叙事目的、观众新增信息、景别构图与理由、动作/反应、运镜起落、时长依据、对白/声音和转场。按 [分镜表](../storyboardTable.md) 的七列保存可执行内容，设计理由写入其配套说明，不把这些知识维度变成另一套表格或工具字段。
-- 合并只解决重复信息，不能删掉有功能的反应、对切或留白；镜头少不等于叙事好。
+- Primero van la historia, el final, el formato, el tono emocional y los registros de confirmación del usuario. El tipo es una selección de método; no es una frontera que prohíba mezclar, que la comedia solo pueda ser alegre o que el xianxia no pueda ser dulce.
+- Las duraciones, proporciones de cámara fija, cobertura de música y conteos de abajo vienen de referencias de ritmo de métodos antiguos; ninguno es especificación del modelo actual. Rehaz los criterios según duración del episodio, diálogos, actuación y capacidad real de duración/planos del modelo.
+- Pausas subsegundo, cortes flash y pantalla negra pueden ser intención de actuación o de edición; si el modelo no lo admite, no envíes duraciones ilegales ni inventes una herramienta de posproducción de la nada.
+- En movimientos continuos, aclara inicio, trayectoria, información añadida en el camino y final; con riesgo de coherencia en interacción de varias personas o plano largo, primero revisa la capacidad real, conserva el objetivo de trama y después elige desglose, segmentación o realización en posproducción.
+- "Menos música" y "silencio" exigen distinguir sin música, solo ambiente y sin sonido alguno. El plan de sonido aclara fuentes y puntos de entrada/salida; no asumas que el modelo generador siempre pueda emitir todas las pistas. Los métodos de música de abajo sirven para requisitos de música existentes o propuestas pendientes; sin añadir música a proyectos que no la pidieron.
+- Los giros permiten verdad parcial local y engaño de punto de vista; alucinación, sueño y recuerdo llevan marca distinguible. No se falsifica con imagen objetiva ni se añaden hechos al final para engañar al espectador.
+- El nodo "decisiones de método narrativo" del lienzo de guion registra: tipo principal/auxiliar, sensación al salir, compases de segmento, cambios de relación/conocimiento, acción representativa, intención sonora y métodos prohibidos. Se mantiene separado del texto del guion oficial.
+- El "plan de dirección" del lienzo de producción por episodio hereda estas decisiones; toma por toma materializa el propósito narrativo, la información nueva para el espectador, el encuadre y su razón, acción/reacción, inicio y fin del movimiento, base de duración, diálogo/sonido y transición. Se guarda como contenido ejecutable en las siete columnas de la [tabla de storyboard](../storyboardTable.md); las razones de diseño van en su nota complementaria; sin convertir estas dimensiones de conocimiento en otra tabla o campos de herramienta.
+- Fusionar solo resuelve información repetida; sin borrar reacciones, contra-planos o espacios en blanco con función; menos planos no es mejor narrativa.
 
-## 甜宠言情
+## Romance tierno
 
-**内核与节拍。** 用克制的靠近表达关系增量：初见发现 → 暗恋克制 → 靠近又退缩 → 误会/分离 → 行动解开心结 → 更深的靠近/承诺。每轮推拉要改变理解或关系，不能恢复原状后重复。冷中给暖、疏中见密；高潮可以情绪更密而剪辑仍从容。
+**Núcleo y compases.** La relación avanza con acercamientos contenidos: primer encuentro y descubrimiento → cariño contenido → se acerca y retrocede → malentendido/separación → la acción desata el nudo → acercamiento/compromiso más profundo. Cada tirón debe cambiar la comprensión o la relación; sin volver al punto de partida y repetir. Calor en lo frío, densidad en lo distante; el clímax puede ser emocionalmente más denso con edición aún serena.
 
-**信息与表演。** 观众从偷看、想说又停、物件传递、手指接近、呼吸与身体距离读取情感。先写双方不知道或不敢表达什么，再写行动如何泄露。初期客套距离大，中期靠近但有物件/人群/犹豫阻隔，后期在已确认关系下消除距离。具体动作优于“很甜”。
+**Información y actuación.** El espectador lee la emoción en miradas furtivas, querer decir y frenarse, el paso de objetos, los dedos que se acercan, la respiración y la distancia corporal. Primero escribe qué no saben o no se atreve a expresar cada uno; después cómo lo delata la acción. Al inicio, distancia de cortesía grande; a media, cerca pero con objeto/persona/duda de por medio; al final, bajo la relación confirmada se elimina la distancia. La acción concreta vale más que "muy dulce".
 
-**镜头与空间。** 同场由半身到近景、特写再到必要大特写；帘、门、窗与前景层次表示隔阂，减少遮挡表示亲密。中心构图留给正式告白等仪式，平时用三分和关系同框。缓推表示靠近/注意力收窄，缓拉表示抽离；约60%静止是可选基调。远景承载孤独或共同空间，不能一律当废镜。
+**Planos y espacio.** En la misma escena, de medio cuerpo a primer plano corto, primer plano y si hace falta gran primer plano; cortina, puerta, ventana y capas de primer plano expresan separación; menos oclusión explica intimidad. La composición central se reserva para declaraciones formales y rituales; el resto, regla de tercios y encuadre relacional. Un acercamiento lento indica proximidad/atención que se estrecha; un alejamiento lento, retirada; unos 60 % de estático es un tono opcional. El lejano soporta soledad o espacio compartido; no lo trates siempre como plano descartable.
 
-**节奏、合并与转场。** 表情2–3秒、对白3–4秒、亮相3–5秒、远景4–6秒可作初排；无新信息的长停顿应缩短。定场1–2镜即可，能缓推同时引入人物就不拆三段；有持续动作与信息的长镜可参考≤12秒。场内硬切，跨场用一个环境/独处片段缓冲，大段情绪转换再用叠化或淡入淡出。
+**Ritmo, fusiones y transiciones.** Expresión 2–3 s, diálogo 3–4 s, aparición 3–5 s, lejano 4–6 s sirven como primera maqueta; las pausas largas sin información nueva deben acortarse. Basta con 1–2 planos de establecimiento; si un acercamiento lento introduce al personaje, no lo partas en tres; los planos largos con acción e información continua pueden referenciar ≤12 s. Corte seco dentro de escena; entre escenas, un fragmento de ambiente/solo como colchón; los cambios emocionales amplios, disolvencia o fundido.
 
-**声音。** 初见、对视和转身可撤掉音乐只留环境音；按情绪段落确定一首基调，不逐场换曲。日常轻器乐，暗涌单一乐器低声，和解温暖渐入，暧昧用轻打击或拨弦表现心跳。旧配乐覆盖≤60%仅供留白规划，每场选1–2个可辨环境声。
+**Sonido.** El primer encuentro, la mirada cruzada y el giro pueden retirar la música y dejar solo ambiente; por tramo emocional se fija un tema, sin cambiar por escena. Lo cotidiano, instrumental ligero; la corriente oculta, un solo instrumento bajo; la reconciliación, entrada cálida; el ambiguo, percusión o pizzicato ligero como latido. La cobertura antigua ≤60 % sirve solo para planificar espacios en blanco; por escena, 1–2 sonidos de ambiente reconocibles.
 
-**禁忌与输出。** 不靠连续快切或满配乐强推甜感，不滥用眼唇大特写。旧版把拥抱/接吻改成局部是生成限制下的选项，当前不得未经同意删改此类剧情。写入每场“关系从何状态到何状态、距离如何变化、关键反应何时被观众看见”，再由分镜落实完整动作或可行拆镜。
+**Prohibiciones y salida.** Sin forzar el dulzor con cortes rápidos continuos o música a tope; sin abusar de primeros planos de ojos y labios. La versión antigua convertía abrazo/beso en escenas locales como opción bajo límite de generación; el actual no borra ni cambia ese tipo de trama sin consentimiento. Escribe en cada escena "la relación pasa de qué estado a qué estado, cómo cambia la distancia, cuándo ve el espectador la reacción clave"; después el storyboard materializa la acción completa o el desglose viable.
 
-## 悬疑推理
+## Suspenso y misterio
 
-**内核与节拍。** 正常表面出现裂缝 → 发现异常 → 调查 → 看似成立的解释 → 新证据推翻 → 回溯拼图。真相可分3–5层，释放一条有价值的信息后留下新的具体疑问；收紧—短松—更紧，不以一直不回答代替悬念。开篇尽早给可追问的异常，旧30秒可作短篇参考。
+**Núcleo y compases.** Grietas en una superficie normal → se detecta la anomalía → investigación → explicación que parece válida → nueva evidencia la derriba → el rompecabezas se recompone. La verdad puede tener 3–5 capas; tras liberar un dato valioso queda una duda concreta nueva; se aprieta—suelta corto—más apretado; sin sustituir el suspense por no responder nunca. Ofrece pronto una anomalía rastreable; los 30 s antiguos sirven de referencia para cortos.
 
-**信息设计。** 每段列出事实、观众知道/误以为知道的事、角色所知与被遮挡信息。误导线索须有日常合理解释；重要证据至少“自然出现”与“揭示意义”两次。可用倒叙、插叙和并行视点，但每次跳时空有视觉/字幕等清晰标记。核心反转用道具状态、空间全貌或视点重释呈现，小信息可用对白。
+**Diseño de información.** Por cada tramo lista hechos, lo que el espectador sabe/cree saber, lo que el personaje sabe y la información oculta. Las pistas de engaño deben tener explicación cotidiana razonable; la evidencia importante aparece al menos dos veces: "aparición natural" y "revelación del sentido". Se pueden usar flashback, intercalación y puntos de vista paralelos, pero cada salto de espacio-tiempo lleva marca clara (imagen, subtítulo…). El giro central se presenta con estado de utilería, panorama espacial o relectura de punto de vista; la información pequeña, con diálogo.
 
-**表演与线索。** 可疑行为有日常外衣，如看表、擦手、折信；允许多种解释，不能每次配一个“坏人脸”。微表情和手指停顿是线索，不是一套必然测谎规律。关键动作一镜聚焦一到两项，避免多项杂动作淹没证据；未说完的话配有意义的沉默。
+**Actuación y pistas.** La conducta sospechosa lleva ropa de diario: mirar el reloj, secarse las manos, doblar la carta; se admiten varias explicaciones; sin poner siempre una "cara de malo". Las microexpresiones y la pausa del dedo son pistas; no son un sistema infalible de detección de mentiras. La acción clave, un plano enfoca uno o dos ítems; sin que múltiples acciones ahoguen la evidencia; lo no dicho se acompaña de silencio con sentido.
 
-**镜头与构图。** 中景展示够多但藏关键局部；特写用于有理由的证据注意；全景揭示原来被遮住的全貌。线索可放边缘、前景和深焦背景，但必须真实可见。遮挡缓推是窥视，横移是搜索，缓拉是揭示，突然停镜是发现。荷兰角留给失序节点，中心或环绕用于审视/对峙，不把每镜都拍成异常。
+**Planos y composición.** El medio muestra lo suficiente pero oculta el detalle clave; el primer plano, la evidencia con razón; el general revela el panorama antes oculto. La pista puede ir en el borde, primer plano y fondo de foco profundo, pero debe ser realmente visible. Empujón con oclusión es espiar; panorámica, buscar; alejamiento, revelar; detención súbita, descubrir. La holandesa se reserva a puntos de desorden; la central u orbital, a examen/encuentro; sin filmar cada plano como anómalo.
 
-**节奏与揭示。** 日常2–4秒；关键发现比日常多1–2秒；反转前4–5秒蓄压；揭示可1–1.5秒冲击或5–6秒缓揭。先角色反应后所见让观众等待，先观众看到后角色反应制造焦虑；选择后写明顺序。反转后留1–2镜消化。调查不盲目碎切，追逐才适合加速；闪回可用匹配动作/物件切入。
+**Ritmo y revelación.** Lo cotidiano 2–4 s; el hallazgo clave 1–2 s más que lo cotidiano; antes del giro 4–5 s de presión; la revelación, 1–1,5 s de impacto o 5–6 s de descubrimiento lento. Primero reacción del personaje y después lo visto hace esperar al espectador; primero el espectador ve y después la reacción genera ansiedad; tras elegir, escribe el orden. Tras el giro, 1–2 planos de digestión. La investigación no se fragmenta a ciegas; la persecución sí admite aceleración; el flashback puede entrar con acción/objeto de coincidencia.
 
-**声音。** 日常配乐混入微弱不协调；调查用低声节奏或倒计时环境音；反转前抽音乐甚至静默。未知声源可误导，最终需有合理声源解释。关键场景写一个反常声音及其什么时候恢复/揭晓；旁白仅补必要推理，不代替证据。
+**Sonido.** Música cotidiana con una disonancia débil mezclada; en la investigación, ritmo bajo o sonido de cuenta atrás ambiente; antes del giro, retirar la música hasta el silencio. Una fuente desconocida puede engañar; al final hace falta una fuente razonable. En la escena clave escribe un sonido anómalo y cuándo se recupera/revela; la voz en off solo complementa la deducción necesaria; no sustituye la evidencia.
 
-**禁忌与输出。** 不用特写、超长停留或提示音给伏笔画箭头；不破坏道具位置连续性；不靠新增事实反转。创作决策节点保存“线索—初次出现—误读—兑现”，分镜表保存精确道具状态与揭示顺序；成片画面不贴“这是伏笔”的解释标签。
+**Prohibiciones y salida.** Sin flechar las pistas con primeros planos, estancias largas o tonos de aviso; sin romper la continuidad de posición de la utilería; sin girar con hechos añadidos. El nodo de decisiones creativas guarda "pista—primera aparición—lectura errónea—cobertura"; la tabla de storyboard, el estado preciso de la utilería y el orden de revelación; la pieza final no pega etiquetas de "esto es una pista".
 
-## 热血少年与动作
+## Acción juvenil
 
-**内核与节拍。** 先建立为什么而战，再让危机和真正失败检验信念；每轮蓄力 → 临界 → 爆发 → 代价/喘息。低谷需有损失与反思，成长通过从躲闪到迎击、从倒下到再次站起来看见。高潮可叠主角站起、伙伴赶到、信念兑现三层，过度叠加会抵消力量。
+**Núcleo y compases.** Primero se establece por qué se lucha; después la crisis y el fracaso real ponen a prueba la convicción; cada ronda: carga → umbral → explosión / costo/respiro. El valle necesita pérdida y reflexión; el crecimiento se ve al pasar de esquivar a enfrentar, de caer a levantarse de nuevo. El clímax puede apilar tres capas: el protagonista se levanta, llegan los compañeros, la convicción se cobra; en exceso anula la fuerza.
 
-**信息与表演。** 战斗先给双方目标、能力差距与限制，让翻盘有可追溯的准备。代价用伤口、颤抖、疲惫和被破坏环境呈现；不是角色喊“我变强了”。伙伴用交换眼神、交付后背和主动承担风险建立信任；救援可按主角绝望 → 声音/光影入侵 → 揭示伙伴三拍。
+**Información y actuación.** La pelea primero da objetivos de ambos, brecha de capacidades y límites, para que la remontada tenga preparación rastreable. El costo se muestra con heridas, temblores, agotamiento y entorno destruido; no es que el personaje grite "¡me hice más fuerte!". La confianza con los compañeros se construye con miradas intercambiadas, espaldas entregadas y riesgo asumido; el rescate puede ir en tres tiempos: desesperación del protagonista → la luz/sonido irrumpen → se revela el compañero.
 
-**镜头与攻防。** 低谷俯拍，站起或兑现仰拍；从俯到仰可在同场映射逆转。全景交代站位和攻防方向，中近景看动作，特写聚焦临界眼神/拳头；中心构图和环绕留给少数英雄时刻。攻—防—退—再攻有来回，最后一击按蓄力、出招、命中、结果四拍组织，不能全是命中特写。
+**Planos y ataque/defensa.** El valle, picado; al levantarse o cobrar, contrapicado; de picado a contrapicado en la misma escena se mapea la inversa. El general aclara posición y dirección de ataque/defensa; el primer plano corto, la acción; el primer plano, el ojo/puño del umbral; la composición central y la orbital se reservan a pocos momentos heroicos. Ataque—defensa—retirada—ataque con ida y vuelta; el último golpe se organiza en cuatro tiempos: carga, ejecución, impacto, resultado; sin todo en primeros planos de impacto.
 
-**节奏。** 蓄力4–5秒、必要升格约6–8秒；冲击1–1.5秒；日常2–4秒。慢长蓄力接快短爆发形成反差；平时保留日常温情/幽默喘息。快推传力量，跟拍传并肩与追击，横移传速度；可读性优先于晃动。连续退避再冲锋有充分空间信息时可合成长镜。
+**Ritmo.** Carga 4–5 s; subida de velocidad necesaria ~6–8 s; impacto 1–1,5 s; lo cotidiano 2–4 s. La carga lenta larga seguida de explosión corta y rápida crea contraste; en lo normal se conservan respiros de ternura/ingenio. El empujón rápido transmite fuerza; el seguimiento, compañerismo y persecución; la panorámica, velocidad; la legibilidad va antes que el temblor. Retiradas continuas y nueva carga, con información espacial suficiente, pueden ser un plano largo.
 
-**声音与台词。** 危机先撤音乐再给低声压力；爆发前3–5秒可只留呼吸/心跳，主题曲在临界动作切入。鼓点从稀到密映射蓄力，拳风、脚步、碎石等声层承载力度。信念宣言精选，站起可沉默；呐喊和环绕都留给少数真正兑现，不每招重复。
+**Sonido y diálogo.** En la crisis, primero retirar la música y después presión baja; 3–5 s antes de la explosión puede quedar solo respiración/latido; el tema entra en la acción umbral. Los tambores de menos a más se mapean a la acumulación; viento de puño, pasos y escombros soportan la capa de fuerza. Las declaraciones de convicción, pocas y elegidas; al levantarse, silencio posible; gritos y coros se reservan a los pocos que se cobran de verdad; sin repetir en cada golpe.
 
-**转场与禁忌。** 战斗内硬切，回忆短插只补当下信念，段落间环境镜头让情绪降下来。闪白/短黑屏是剪辑意图，按能力处理。禁止无理由升级、永远无代价获胜、只拍乱战不交代空间。写入每轮“差距—准备—失败/代价—选择—兑现”和分镜力量方向。
+**Transiciones y prohibiciones.** Corte seco dentro de la pelea; el flashback corto solo complementa la convicción actual; entre tramos, planos de ambiente bajan la emoción. Blanco flash/pantalla negra corta son intención de edición; según capacidad. Prohibido: escalar sin razón, ganar siempre sin costo, filmar solo la pelea confusa sin espacial. Escribe en cada ronda "brecha—preparación—fracaso/costo—elección—cobertura" y la dirección de fuerza del storyboard.
 
-## 喜剧搞笑
+## Comedia
 
-**内核与节拍。** 角色认真追求一个目标，性格碰撞和预期违背产生喜感。铺垫建立正常逻辑 → 小意外 → 补救更糟 → 误会连锁 → 失控 → 真情/回归 → 最后一记余包袱。荒诞必须有内部因果，角色越认真越有效，不能自己先替观众笑。
+**Núcleo y compases.** Un personaje persigue un objetivo en serio; el choque de caracteres y la expectativa violada producen gracia. Preparación establece la lógica normal → pequeño accidente → el arreglo empeora → cadena de malentendidos → descontrol → sentimiento real/regreso → último remate suelto. El absurdo necesita causalidad interna; cuanto más serio el personaje, más efecto; sin reírse antes que el espectador.
 
-**包袱与信息。** 三遍法则：第一次建模式，第二次强化，第三次改变；重复时第三遍必须有新差异。误会链写明A误解了什么、B如何误解其反应、第三人知道多少。尴尬可从自己出错、被人看到、补救失败到集体失控升级；不要把无关段子拼起来。
+**Remates e información.** Regla de tres: primero se construye el patrón, segundo se refuerza, tercero cambia; en la repetición, la tercera vez debe tener diferencia nueva. En la cadena de malentendidos, aclara qué malinterpreta A, cómo B malinterpreta su reacción y cuánto sabe el tercero. La vergüenza puede escalar: equivocarse, ser visto, el arreglo falla, descontrol colectivo; sin pegar chistes sin relación.
 
-**表演与调度。** 写具象反差，如郑重其事地完成荒唐任务；为笑点保留旁观者。包袱后接反应，群戏可依次有惊呆、偷笑、假装没看见等不同反应；多人同时失控用全景让观众自行发现。真情段落露出角色脆弱或善意，别急着消解一切情感。
+**Actuación y puesta en escena.** Escribe contraste concreto, como completar una tarea absurda con solemnidad; conserva un observador para el chiste. Tras el remate, reacción; en el grupo, reacciones distintas en secuencia: atónito, risa contenida, fingir que no vio; con descontrol simultáneo de varios, un general para que el espectador lo descubra. En el tramo de sentimiento real, deja ver vulnerabilidad o bondad; no te apresures a disolver toda emoción.
 
-**镜头。** 全景给观众角色不知道的背景，中景承载性格互动，近景捕捉反应，特写短暂放大错误细节。约60%固定旁观可作基础；急推放大石化，甩镜揭示荒谬，缓推发现细节，失控时才跟拍。能一镜看到连锁失控就不拆碎；三遍相同构图第三次改变，形式也参与包袱。
+**Planos.** El general da al espectador el fondo que el personaje no conoce; el medio, la interacción de carácter; el primer plano corto, la reacción; el primer plano, amplía brevemente un detalle erróneo. ~60 % de cámara fija de observador puede ser base; empujón rápido para la congelación; barrido para revelar lo absurdo; acercamiento lento para el detalle; seguimiento solo al descontrol. Si un plano ve la cadena de descontrol, no lo partas; la composición igual tres veces cambia en la tercera; la forma también participa del remate.
 
-**节奏与剪辑。** 铺垫3–4秒、包袱1.5–2秒、反应2–3秒，笑点后可留1–2秒给消化。吐槽紧接上句，包袱前微停顿；旧“笑点间隔不超过60秒”仅用于检查喜感长时间缺席，不能破坏必要真情段。连锁失误可逐次缩短硬切；“绝不这样做”直接切到正在做、计划与灾难交替剪辑都能形成视觉包袱。
+**Ritmo y edición.** Preparación 3–4 s; remate 1,5–2 s; reacción 2–3 s; tras el chiste, 1–2 s de digestión. El remate sigue a la frase; una pausa breve antes del remate; el viejo "intervalo de chiste ≤60 s" solo sirve para detectar ausencia prolongada de gracia; sin romper el tramo de sentimiento necesario. Los errores en cadena pueden acortarse con cortes secos; "nunca lo hago" cortado directo a haciéndolo y planificación/desastre alternados también forman un remate visual.
 
-**声音。** 荒谬画面配正经音乐或继续正常环境音；极荒谬动作前突然全停形成反差。环境声可充当包袱：不合时宜的手机响、肚子叫；重复声音建立节拍，第三次打破。真情时撤配乐，避免每个包袱都加小丑音效和罐头笑声。
+**Sonido.** Escena absurda con música seria o ambiente normal continuado; antes de la acción extrema, parada total súbita como contraste. El ambiente puede ser remate: el celular que suena fuera de hora, la tripa; el sonido repetido crea ritmo y la tercera vez se rompe. En lo real, retirar la música; evitar efecto de payaso y risa enlatada en cada remate.
 
-**禁忌与输出。** 铺垫未建立就抖包袱、包袱后没有反应、快推进剪断笑声、花哨运镜抢角色戏都应检查。写入“预期—打破点—反应者—消化空间—三遍变化”，由分镜落实信息差和精确节拍。
+**Prohibiciones y salida.** Revisar: soltar el remate sin preparación, sin reacción después, empujón rápido que corta la risa, movimiento llamativo que roba la escena. Escribe "expectativa—punto de quiebre—reaccionador—espacio de digestión—cambio en tres"; el storyboard materializa la brecha de información y los compases exactos.
 
-## 科幻末世
+## Ciencia ficción postapocalíptica
 
-**内核与节拍。** 生存危机 → 寻找资源/庇护 → 信任试探 → 短暂微光 → 更大代价 → 道德选择 → 带伤继续。每次行动有资源成本；信任从试探、合作到更高赌注的背叛或坚守。结尾可以仅获得继续走的可能，不强制世界恢复正常。
+**Núcleo y compases.** Crisis de supervivencia → buscar recursos/refugio → prueba de confianza → fugaz luz → mayor costo → elección moral → seguir herido. Cada acción tiene costo de recurso; la confianza pasa de la prueba a la cooperación hasta la traición o la resistencia con más en juego. El final puede ser solo la posibilidad de seguir caminando; sin forzar que el mundo vuelva a la normalidad.
 
-**信息释放。** 用文明残物代替设定演讲：家庭照片、废校车、失效设备和寻人启事说明曾经的生活。近期末日保留刚离开的痕迹，中期锈蚀与杂草，远期坍塌与植被覆盖；环境衰败程度保持时间一致。每次到达地点同时给资源、威胁、出口信息，环境也是敌人。
+**Liberación de información.** Sustituye los discursos de ajuste por restos de civilización: fotos familiares, autobús escolar averiado, equipos muertos y avisos de personas perdidas explican la vida anterior. El apocalipsis reciente conserva las huellas recién dejadas; el medio, óxido y maleza; el lejano, derrumbe y vegetación; la coherencia del grado de decadencia ambiental mantiene el tiempo. Cada llegada da a la vez información de recurso, amenaza y salida; el entorno también es enemigo.
 
-**行为与抉择。** 搜索用扫描空间 → 靠近目标 → 检查物品 → 有/无结果；争夺资源同时给对方恐惧和自己犹豫，避免只拍抢夺。道德抉择三拍：处境全景、人物挣扎、实际选择。牺牲用最后对视、走向危险、留下者反应；微小善意贵在代价清楚。
+**Conducta y disyuntivas.** La búsqueda: escanear el espacio → acercarse al objetivo → revisar el objeto → resultado hay/no hay. En la disputa de recursos, da además el miedo del otro y la duda del propio; sin filmar solo el forcejeo. La elección moral en tres tiempos: panorama de la situación, lucha interna, elección real. El sacrificio con la última mirada, el paso hacia el peligro, la reacción de quien queda; la pequeña bondad vale por su costo claro.
 
-**镜头。** 废墟远景与微小人影表现文明尺度；狭窄通道、前景残骸和倾斜空间表现压力；特写看龟裂嘴唇、脏手、最后一口水。设备中景给全貌再特写损坏细节，遗物大特写慎用。微手持随危险程度增减，缓移搜索，快推危机，缓拉从细节揭开荒芜；清晰地理优先于混乱感。
+**Planos.** Lejano de ruinas con siluetas pequeñas da la escala de la civilización; pasillos estrechos, escombros de primer plano y espacio inclinado dan presión; primeros planos de labios agrietados, manos sucias, el último sorbo. El medio del equipo da el panorama y después el primer plano del daño; el gran primer plano de reliquias, con cuidado. Micro-en mano según peligro; desplazamiento lento buscando, empujón rápido en crisis, alejamiento lento que descubre la desolación desde el detalle; la geografía clara va antes que la sensación de caos.
 
-**节奏与转场。** 废墟5–6秒、生存行动2–4秒、危机1.5–2秒、道德抉择4–5秒；探索长镜可参考8–10秒并持续新增空间信息。荒原行走是段落呼吸，可几镜无对白配乐，但仍给迁移/状态变化。场内硬切，跨场可用废墟片段、信号干扰或同地点衰变对比；回忆文明用更明亮质感与当下区分。
+**Ritmo y transiciones.** Ruinas 5–6 s; acción de supervivencia 2–4 s; crisis 1,5–2 s; elección moral 4–5 s; exploración, plano largo 8–10 s con información espacial continua. Caminar por el yermo es el respiro del tramo; pueden ir varios planos sin diálogo con música, pero aún dando migración/cambio de estado. Corte seco en escena; entre escenas, fragmentos de ruina, interferencia o comparación de decadencia en el mismo lugar; la civilización en recuerdo, textura más clara que el presente.
 
-**声音。** 缺失本应存在的城市/机器声音表现消亡；风、金属、漏气、无信号广播和间歇报警构成稀疏音景。决定是否抛弃同伴时撤配乐，只留呼吸环境声；希望微光才让单一温暖器乐进入。旧配乐≤30%提示克制，不要求机械计时。
+**Sonido.** La ausencia de sonidos de ciudad/máquina que deberían existir expresa la muerte; viento, metal, fuga, radiodifusión sin señal y alarma intermitente componen el paisaje sonoro escaso. Al decidir abandonar a un compañero, retirar la música; solo respiración y ambiente; con la luz de esperanza, entra un solo instrumental cálido. La sugerencia antigua ≤30 % pide contener; sin cronometraje mecánico.
 
-**禁忌与输出。** 不让资源无限补充、伤势无故消失，不用角色长谈解释整个灾变，也不用无意义废墟空镜凑氛围。写入每段“资源余量/成本—威胁—信任变化—道德代价—微光”和环境时间状态。
+**Prohibiciones y salida.** Sin recursos infinitos, sin heridas que desaparezcan sin motivo, sin personajes largamente explicando toda la catástrofe, sin ruinas vacías sin sentido para rellenar ambiente. Escribe en cada tramo "recurso restante/costo—amenaza—cambio de confianza—costo moral—luz" y el estado temporal del entorno.
 
-## 都市职场
+## Drama urbano laboral
 
-**内核与节拍。** 用利益链推动行为：升职、保位、预算、专业信誉和安全感。占优 → 对手借事件反击 → 被动 → 找突破 → 小胜/小败 → 新代价；关键转折落实到邮件、泄密、资源决定等具体事件。中间有阶段结果，结尾保留关系或原则的代价，避免无成本逆袭。
+**Núcleo y compases.** La conducta se mueve por la cadena de intereses: ascenso, conservar puesto, presupuesto, reputación profesional y sensación de seguridad. Ventaja → el rival contraataca con un evento → pasividad → buscar ruptura → pequeña victoria/derrota → nuevo costo; los giros clave se materializan en eventos concretos: correos, filtraciones, decisiones de recurso. En medio hay resultados de etapa; el final conserva el costo de relación o principio; sin revancha sin costo.
 
-**信息与表演。** 写谁掌握什么、抄送给谁、公开话与真实意图差在哪里。观众先知背叛会焦虑，跟主角同知会共情，按场选择。会议微笑、按笔帽、签字犹豫、洗手间深呼吸体现压力；独处与通勤是卸下面具和切换角色的叙事，不只是过场。
+**Información y actuación.** Escribe quién sabe qué, a quién se copia y en qué difieren la frase pública y la intención real. Si el espectador sabe la traición antes, ansía; si la sabe con el protagonista, empatiza; elige por escena. Sonrisa en reunión, tapar el bolígrafo, dudar al firmar, respirar en el baño expresan presión; el momento a solas y el trayecto son quitarse la máscara y cambiar de rol; no son solo pasajes.
 
-**空间与镜头。** 主位、门边、独立办公室/开放工位、玻璃与隔板体现权力。中景保留正式社交距离，近景意味着信任或压迫，特写揭露微表情。上级靠近/下属退让、同盟并肩/对手隔桌都须由剧情支持。会议从全景到对抗近景，关键潜台词接听者反应；群体发言不必逐人切镜。
+**Espacio y planos.** Asiento principal, borde de puerta, oficina propia/puesto abierto, vidrio y tabiques expresan poder. El medio conserva la distancia social formal; el primer plano corto, confianza u opresión; el primer plano, microexpresiones. Jefe que se acerca/subordinado que cede, aliados hombro con hombro/rivales al otro lado de la mesa, todo debe ser sostenido por la trama. La reunión, de general a primer plano corto de enfrentamiento; en el subtexto clave, la reacción de quien escucha; en la intervención grupal, sin cortar persona por persona.
 
-**运镜与节奏。** 约65%固定可作冷静观察基调，走动用极微手持；缓推审视、缓拉孤立、横移呈群体关系。对白2–4秒，沉默博弈3–4秒，日常碎片1.5–2秒，独处4–5秒；镜头是否延长由信息变化判断。能横移兼顾说话与反应可合镜，不能因此抹掉关键攻防。
+**Movimiento y ritmo.** ~65 % de fijo como tono de observación fría; al caminar, micro-en mano; acercamiento, examen; alejamiento, aislamiento; panorámica, relaciones del grupo. Diálogo 2–4 s; silencio de pugna 3–4 s; fragmento cotidiano 1,5–2 s; momento a solas 4–5 s; si el plano se alarga, juicio por cambio de información. Si una panorámica cubre hablante y reacción, se puede fusionar; sin borrar por eso ataque/defensa clave.
 
-**声音与转场。** 键盘、空调、翻纸、咖啡机、电梯、消息震动给空间身份；关键会议撤配乐，让沉默施压。音乐多为低声底噪或克制器乐，旧覆盖≤40%是参考。日常用闹钟—通勤—打卡—加班蒙太奇，办公室硬切安静的家表现割裂，手机新消息可触发下段；大跨度用明确时间线索。
+**Sonido y transiciones.** Teclado, aire acondicionado, hojas, cafetera, elevador, vibración del mensaje dan identidad espacial; en la reunión clave, retirar la música; el silencio presiona. La música suele ser ruido de fondo bajo o instrumental contenido; la cobertura antigua ≤40 % es referencia. Lo cotidiano, montaje alarma—trayecto—fichaje—sobretiempo; oficina, corte seco a casa silenciosa para la ruptura; un mensaje nuevo puede disparar el tramo siguiente; saltos amplios, pista temporal clara.
 
-**台词与禁忌。** 台词可礼貌地拒绝/试探，但听者反应须能帮助理解；重要问话后的沉默标明施压者。少旁白解释心理，避免行业细节失真、把所有斗争写成吵架、把职场拍成励志广告。写入“利益动机—信息权限—权力位置—表里意图—代价”，让每场变化可追溯。
+**Diálogo y prohibiciones.** Los diálogos pueden rechazar/probar con cortesía; la reacción de quien escucha debe ayudar a entender; tras una pregunta importante, el silencio señala quién presiona. Poca voz en off explicando la psicología; evitar detalles profesionales falsos, convertir toda la pelea en discusión y filmar el trabajo como publicidad motivacional. Escribe "motivo de interés—permiso de información—posición de poder—intención interna/externa—costo"; cada cambio de escena rastreable.
 
-## 古风仙侠
+## Xianxia
 
-**内核与节拍。** 天道/责任与个人情感相冲突；宿命是选择的起点。预言或旧因 → 修行与羁绊 → 心劫 → 身劫 → 天劫/终极选择 → 新领悟。每次领悟要改变行动和代价，不能只升级战力。前世、今生、来世可形成因果层，但必须与已确认原作相符。
+**Núcleo y compases.** El mandato/cielo y la responsabilidad chocan con el sentimiento personal; el destino es el punto de partida de la elección. Profecía o causa antigua → cultivo y lazos → tribulación del corazón → tribulación del cuerpo → tribulación del cielo/elección final → nueva comprensión. Cada comprensión debe cambiar acción y costo; sin solo subir de poder. Vida pasada, presente y venidera pueden formar capas causales; debe coincidir con la obra original confirmada.
 
-**信息与表演。** 预言、天象、信物和旧记忆分次出现，观众等待它们怎样兑现；师徒赠物、道侣默契、宿敌对视比长篇解释更有力。角色面对宿命选择接受或抗争，行为体现从执念到放下、从求仙到问心。诗化意象要落成可见物理变化，不能只有抽象词。
+**Información y actuación.** Profecía, cielos, objetos-símbolo y recuerdos antiguos aparecen por partes; el espectador espera cómo se cobran; el regalo maestro-discípulo, la sintonía de la pareja de Dao y la mirada del enemigo ancestral valen más que largas explicaciones. El personaje ante el destino acepta o resiste; la conducta muestra de la obsesión a soltar, de buscar la inmortalidad a preguntar al corazón. La imagen poética debe caer en cambio físico visible; sin solo palabras abstractas.
 
-**天地与镜头。** 山脚到山巅的空间可映射境界；平静、风雨、雷动、云开分别与情绪变化呼应，但不擅自新增法则。大量天地留白中放微小人物，云雾遮蔽、前中远景层叠增加空间；中心构图留给仪式。远景讲孤独和格局，特写讲信物/灵力，大特写只在见微知著时使用。
+**Cielo-tierra y planos.** El espacio de pie de monte a cima mapea el reino de cultivo; calma, tormenta, trueno, nubes abiertas responden a cambios emocionales; sin añadir leyes por tu cuenta. En el gran espacio en blanco, personajes diminutos; niebla que oculta, capas lejano/medio/aumentan el espacio; la composición central, para rituales. El lejano, soledad y envergadura; el primer plano, objeto-símbolo/poder espiritual; el gran primer plano, solo al ver lo pequeño lo grande.
 
-**运镜与战斗。** 静止或极缓约70%为参考；缓摇如展卷、缓推入境、缓拉出世、升降对应飞升/入世，飞行跟拍稳而从容。法术写起手—蓄力—释放的完整意图；一招一镜而非碎切，终局可蓄力—对视—出手—停顿—结果。天象升级随具体招式标明，不能特效遮住因果。
+**Movimiento y combate.** Fijo o extremadamente lento ~70 % como referencia; panorámica lenta como desenrollar un rollo, acercamiento para entrar, alejamiento para salir al mundo, ascenso/descenso para vuelta/entrada; el vuelo en seguimiento, estable y sereno. Los hechizos escriben la intención completa de inicio—carga—liberación; un hechizo, un plano; el desenlace puede ser carga—mirada—golpe—pausa—resultado; la escalada del cielo se marca con la técnica concreta; sin efectos que tapen la causalidad.
 
-**节奏与转场。** 意境5–6秒、互动3–4秒、一招3–5秒、悟道可6–8秒且有风云水光等自然动态。修行沉默可以多镜，只要人物/时间/境界在变化。云雾覆盖散开、四季流转、水面倒影、梦境叠化分别负责空间、时间、回忆；同场仍可干净硬切。
+**Ritmo y transiciones.** Ambiente 5–6 s; interacción 3–4 s; un hechizo 3–5 s; la comprensión 6–8 s con dinámica natural (nubes, viento, agua, luz). El silencio de cultivo puede ir en varios planos mientras cambia personaje/tiempo/reino. Nubes que se abren, estaciones, reflejo en el agua, disolvencia de sueño se ocupan de espacio, tiempo y recuerdo; en la misma escena, corte seco limpio.
 
-**声音与台词。** 松涛、瀑布、风铃、远钟是主要音景；古琴箫笛埙一句一停，战斗鼓锣钟，关键一声剑鸣可比满配乐更有力。吟唱留给重大仪式。对白言简意深，诗化旁白配山水/远景；采用融合类型时不机械禁止现代音色。
+**Sonido y diálogo.** Pino al viento, cascada, campanilla, campana lejana son el paisaje; qín, xiao, dí y xun, una frase y una pausa; en combate, tambores, gongs y campanas; un solo sonido de espada puede valer más que música a tope. El canto, para rituales mayores. Diálogo breve y profundo; narración poética con montaña-agua/lejano; con tipo fusionado, sin prohibir mecánicamente timbres modernos.
 
-**禁忌与输出。** 不把仙侠一律改成快节奏打怪，不因通用“少意象”删掉本类型有效空镜，不用炫技运镜和满屏法术代替抉择。写入“命运伏笔—人物执念—每次劫的代价—悟道行动—信物/天象兑现”和每段天地对应关系。
+**Prohibiciones y salida.** Sin convertir todo xianxia en pelea de monstruos de ritmo rápido; no borrar por "menos imágenes" los planos vacíos eficaces de este tipo; sin técnica de cámara deslumbrante ni pantalla llena de hechizos en vez de la elección. Escribe "pista del destino—obsesión del personaje—costo de cada tribulación—acción de comprensión—cobertura de objeto-símbolo/cielo" y la correspondencia cielo-tierra de cada tramo.
 
-## 历史史诗
+## Épica histórica
 
-**内核与节拍。** 用时代洪流中个体的选择照见忠义、生死、个人与集体。宏观局势与微观人物交织，积蓄 → 爆发 → 沉淀形成大波浪；群像各有情感弧，在关键历史节点交汇。规划每个人的“最后一次”回望、举杯或并肩，使仪式来自不可逆意义。
+**Núcleo y compases.** La elección individual en la marea del tiempo refleja lealtad, vida y muerte, individuo y colectivo. Lo macro y lo micro se entrelazan; acumulación → explosión → sedimentación forman la gran ola; el coro tiene arcos emocionales propios que se cruzan en nodos históricos clave. Planifica la "última vez" de cada uno: mirada atrás, brindis o hombro con hombro, para que el ritual nazca de lo irreversible.
 
-**信息与人物。** 不靠长旁白重述背景；命令的后果、秩序崩塌、平民生活和人物取舍说明时代。白发、新草、孩子长大、新人坐旧位表达时间跨度。大抉择可沉默完成，动作要说明选择，不能只有庄重台词。
+**Información y personajes.** Sin larga voz en off recontando el contexto; las consecuencias del mandato, el derrumbe del orden, la vida civil y las elecciones explican la época. Cabello blanco, hierba nueva, el niño que crece, el nuevo en el puesto viejo expresan el paso del tiempo. Las grandes elecciones pueden completarse en silencio; la acción debe explicar la elección; sin solo frases solemnes.
 
-**空间与构图。** 朝堂对称表示秩序，站跪/高低/前后表示权力，势均力敌者平视；群像有贯穿的焦点人物。远景给时代尺度后，人物特写作为人性锚点；纵深位置与空旷中的小人影讲孤独。定场应同时说明时代处境，避免只有地名字幕。
+**Espacio y composición.** La simetría del palacio orden; de pie/arrodillado, alto/bajo, delante/detrás dan poder; entre iguales, a la misma altura. El coro tiene un personaje foco que lo atraviesa. Tras dar la escala de época con el lejano, el primer plano del personaje como ancla de humanidad; la posición en profundidad y la figura pequeña en la vacío hablan de soledad. El establecimiento debe dar además la situación de época; sin solo subtítulo de lugar.
 
-**运镜与时长。** 静止或极缓约70%可作基调；俯瞰平移像时代画卷，缓推聚焦抉择，缓拉从个体揭开全局，重大仪式可不动见证。远景5–7秒、对峙4–5秒、仪式动作3–5秒、特写3–4秒；战斗靠空间与景别变化，不一概压成碎片。行军、迁徙、朝堂可连续涵盖，长镜参考≤15秒并持续更新信息。
+**Movimiento y duración.** Fijo o extremadamente lento ~70 % como tono; panorámica cenital como pintura de época; acercamiento enfoca la elección; alejamiento desde el individuo descubre el todo; en rituales mayores, sin moverse como testigo. Lejano5–7 s; enfrentamiento4–5 s; acción ritual3–5 s; primer plano3–4 s; la batalla, con espacio y cambio de encuadre; sin aplastar todo a fragmentos. Marcha, migración y palacio pueden cubrir en continuo; plano largo de referencia ≤15 s con información actualizándose.
 
-**声音与转场。** 低音器乐与鼓承载重量，战歌/吟唱承载群体，重大决定和余震可只留环境声。战场分近处呼吸兵刃、中景人声、远处号角马蹄；不是一团噪音。空镜做情绪缓冲，意象叠化表达年代，渐黑/渐亮用于大段历史翻页，场内硬切。
+**Sonido y transiciones.** Instrumental grave y tambores dan peso; canto de guerra/estribillo, lo colectivo; decisiones importantes y secuelas, solo ambiente. Campo de batalla: cerca respiración y acero, medio voces, lejos clarines y cascos; no es un ruido homogéneo. Los planos vacíos dan colchón emocional; las disoluciones de imágenes, época; fundido a negro/claro, para pasar grandes tramos históricos; corte seco en escena.
 
-**禁忌与输出。** 仪式每个动作要有意义，不用规模代替重量；不以所有人慷慨演说替代抉择，不把群像强行缩成单线爽剧。写入“历史事件—受影响个体—选择—时代后果—个人代价”，导演方案再落实宏微转换、权力站位与仪式动作。
+**Prohibiciones y salida.** Cada acción del ritual con sentido; sin sustituir peso con escala; sin discursos generosos de todos en vez de la elección; sin forzar el coro a una línea única de placer. Escribe "evento histórico—individuo afectado—elección—consecuencia de época—costo personal"; el plan de dirección materializa la conversión macro-micro, la posición de poder y la acción ritual.
 
-## 家庭温情
+## Calidez familiar
 
-**内核与节拍。** 日常循环下有逐渐老去、即将离家或关系疏远的暗线；日常 → 笨拙关心 → 代际分歧 → 分离威胁 → 行动和解 → 回归/传承。高潮可以是一顿重回同桌的饭，不必争吵爆发。“最后一次”的日常与孩子重复父母动作带出时间重量。
+**Núcleo y compases.** Bajo el ciclo cotidiano, la línea oculta de envejecer, irse pronto o distanciarse; cotidiano → cuidado torpe → desacuerdo generacional → amenaza de separación → acción de reconciliación → regreso/herencia. El clímax puede ser una comida de vuelta a la misma mesa; sin estallido de discusión. La "última vez" cotidiana y el niño repitiendo a los padres traen el peso del tiempo.
 
-**信息与表演。** 爱由备伞、添饭、留灯、行李塞食物等习惯动作透露；家常话表面简单，行动补全情感。观众可看到当事人没看到的关心。两代人选择对照，既有传承又有差异；不要把重复本身删掉，比较重复中关系发生的改变。
+**Información y actuación.** El amor se delata en hábitos: preparar paragüas, servir más comida, dejar la luz, meter comida en la maleta; las frases familiares son simples por fuera; la acción completa la emoción. El espectador ve el cuidado que el otro no ve. La elección de las dos generaciones en contraste, con herencia y diferencia; sin borrar la repetición en sí; compara el cambio de relación dentro de la repetición.
 
-**物件与空间。** 食物传递关心、旧物传递时间、钥匙和门传递归属。餐桌满座、空位、只剩两人就是关系变化；厨房、客厅、孩子房间各有功能。中景/全景保家人同框，前后景给默默注视，门窗框给保护与离开；特写用于颤抖的手、压下的笑、热汤等情感证据。
+**Objetos y espacio.** La comida transmite cuidado; lo viejo, el tiempo; las llaves y la puerta, la pertenencia. La mesa llena, el asiento vacío, quedando solo dos, son cambios de relación; cocina, sala y cuarto de niño, cada uno con función. Medio/general mantienen a la familia en el mismo cuadro; primer plano/segundo plano, la mirada silenciosa; el marco de puerta-ventana, protección y partida; primer plano, manos temblorosas, risa contenida, sopa caliente, como evidencia emocional.
 
-**运镜、时长与合并。** 以静止和安稳缓移为主，旧约70%供参考；缓推发现留饭，缓拉目送，跟移端菜至餐桌可完整呈生活流。日常3–4秒、沉默4–5秒、细节2–3秒、目送5–6秒。餐桌戏不必逐人碎切；归家或端菜长镜参考≤12秒，速度跟随生活而不是炫技。
+**Movimiento, duración y fusiones.** Predominan fijo y desplazamiento lento estable; ~70 % antiguo como referencia; acercamiento descubre la comida dejada; alejamiento despide; seguimiento lleva el plato a la mesa en flujo de vida completo. Cotidiano3–4 s; silencio4–5 s; detalle2–3 s; despedida con la mirada5–6 s. La escena de mesa no se fragmenta persona por persona; planos largos de volver a casa o servir, referencia ≤12 s; velocidad siguiendo la vida, no técnica.
 
-**声音与对白。** 炒菜、水壶、拖鞋、电视模糊声构成家的节律，关键亲情撤音乐保生活声；“吃了吗”“到了打电话”配动作足够。旧配乐≤40%提醒节制，和解可温暖渐入，代际回响再给完整主题。钥匙声与进门招呼可重复成为安心锚点。
+**Sonido y diálogo.** Freír, hervidor, chancletas, TV borrosa dan el ritmo de la casa; en la clave de cariño, retirar la música y conservar sonido de vida; "¿comiste?", "llama al llegar" con acción bastan. La cobertura antigua ≤40 % recuerda contención; la reconciliación puede entrar cálida; el eco generacional, el tema completo. La llave y el saludo al entrar pueden repetirse como ancla de tranquilidad.
 
-**转场、禁忌与输出。** 早中晚、季节循环与生活细节负责转场，大段落可缓叠化，同场硬切。避免苦情堆砌、强迫催泪、台词总结爱的伟大、快剪打断习惯动作。写入“重复日常—本次差异—未说出的关心—物件/空位变化—和解行动”，保留有信息的从容与沉默。
+**Transiciones, prohibiciones y salida.** Mañana-tarde-noche, ciclo de estaciones y detalles de vida hacen la transición; en bloques amplios, disolvencia lenta; en la misma escena, corte seco. Evitar acumulación de amargura, llanto forzado, diálogo que resuma la grandeza del amor, cortes rápidos que interrumpan los hábitos. Escribe "cotidiano repetido—diferencia de esta vez—cuidado no dicho—cambio de objeto/asiento—acción de reconciliación"; conserva la calma y el silencio con información.
 
-## 青春成长
+## Crecimiento adolescente
 
-**内核与节拍。** 围绕第一次心动、失败、告别或挺身而出的笨拙，成长走“以为懂了 → 被事实打破 → 作出新选择”。日常相聚与共同经历累积，再走向分离和回望；疼痛有具体代价，甜蜜与遗憾共享“时间不能重来”的底色。
+**Núcleo y compases.** En torno a la torpeza del primer amor, el fracaso, la despedida o el alzarse; el crecimiento va "creí que lo sabía → los hechos lo rompen → elijo de nuevo". Las reuniones cotidianas y experiencias compartidas se acumulan; después vienen separación y mirada atrás; el dolor tiene costo concreto; lo dulce y lo frustrado comparten el fondo de "el tiempo no vuelve".
 
-**结构与信息。** 允许情绪线串联碎片，也允许现在回望过去的双线；每个关键变化绑定具体“那一天”的天气、活动或物件。用老师、朋友、家长等旁观者发现主角变化。教室/操场建立归属，回家路承载心事，秘密基地承载承诺；同地从并肩到独行说明关系。
+**Estructura e información.** Se permite que la línea emocional enhebre fragmentos; también el doble hilo de presente mirando el pasado; cada cambio clave se ata a la actividad, el clima o el objeto de "ese día". Usar maestros, amigos y padres como observadores para descubrir el cambio del protagonista. Aula/patio dan pertenencia; el camino a casa, pensamientos; la base secreta, promesas; el mismo lugar de hombro con hombro a solo explica la relación.
 
-**表演与关系。** 想说又停、碰手缩回、故意绕路又偷看体现笨拙；群戏每人有不同小动作，叠话不必句句整齐。身体距离从隔座、并肩、各站一边到再次靠近，可记录关系状态。真正成长可能是不再争辩或不再追赶，让沉默与行动说话。
+**Actuación y relación.** Querer decir y frenarse, chocar las manos y retirarse, desviarse a propósito y echar un vistazo muestran torpeza; en el grupo, cada uno con su tictac distinto; los parlamentos superpuestos sin alinearse. La distancia corporal de asiento separado, hombro con hombro, cada uno a un lado y de nuevo cerca, puede registrarse como estado de relación. El crecimiento real puede ser no discutir más o no perseguir más; dejar hablar al silencio y la acción.
 
-**镜头与节奏。** 群像全/中景给“在一起”，前后景给单向注视，对称并排给平等陪伴；远景可自由或孤独，须写理由。动静交替，跟拍奔跑有生命力，缓推注意到变化，缓拉告别，成长时停镜。日常碎片2–3秒、情感4–5秒、顿悟3–4秒、季节远景4–6秒；旧静止50/跟拍缓推30/微手持20只是可选比例。
+**Planos y ritmo.** El coro en general/medio da "estar juntos"; primer plano/segundo plano, la mirada única; paralelo simétrico, compañía igualitaria; el lejano, libertad o soledad, con razón escrita. Alternar estático y en movimiento; seguimiento corriendo, vida; acercamiento, notar el cambio; alejamiento, despedida; en el crecimiento, detener la cámara. Fragmento cotidiano2–3 s; emoción4–5 s; epifania3–4 s; lejano de estación4–6 s; las proporciones antiguas fijo50/seguimiento-acercamiento30/micro-en mano20 son solo opciones.
 
-**合并与转场。** 日常碎切本身有功能，不强行合并；告白、争吵、和解尽量保持连续发展；群戏一镜保整体。奔跑/穿越校园长镜参考≤12秒并有心情变化。时间用同角度黑板、座位、树叶的变化对比；重大情绪转折给空镜缓冲，日常用快切蒙太奇。
+**Fusiones y transiciones.** El corte rápido de lo cotidiano tiene función; sin fusionar a la fuerza; declaración, pelea y reconciliación, lo más continuo posible; el grupo, un plano para el todo. Planos largos de correr/cruzar el campus, referencia ≤12 s con cambio de humor. El tiempo, con pizarrón, asientos y hojas del mismo ángulo; los giros emocionales grandes, colchón de plano vacío; lo cotidiano, montaje de cortes rápidos.
 
-**声音。** 铃、球鞋摩擦、翻书、哨声、自行车构成记忆锚点；主题旋律不同编排勾起旧情绪。群体欢闹到单一声部可以表现告别，成长节点撤配乐。笑转哭、哭转笑的人声足够时不强加音乐。
+**Sonido.** Campana, suela que roza, pasar páginas, silbato, bicicleta dan anclas de memoria; la melodía temática en arreglos distintos evoca lo viejo; del bullicio grupal a una sola voz, despedida; en el nodo de crecimiento, retirar la música. De risa a lloro y al revés, con la voz humana basta; sin imponer música.
 
-**禁忌与输出。** 不写完美成熟的少年、不把成长变成功利胜负、不用一场说教替代经历。写入“第一次—错误理解—付出代价—新行动—那一天/记忆空间”，再让镜头的同地变化与声音回响对应起来。
+**Prohibiciones y salida.** Sin adolescentes perfectos y maduros; sin convertir el crecimiento en éxito interesado; sin sustituir la experiencia con un sermón. Escribe "primera vez—malentendido—costo pagado—nueva acción—ese día/espacio de memoria"; después hace que los cambios del mismo lugar y los ecos del sonido correspondan.
 
-## 恐怖灵异
+## Terror sobrenatural
 
-**内核与节拍。** 正常安全 → 微妙异常 → 异常侵蚀 → 假性安全 → 最坏预感确认 → 日常中残留异常。威胁从远处/外面进入熟悉空间，再到身边无处逃；高潮既可是危险出现，也可是“原来一直如此”的理解改变。
+**Núcleo y compases.** Normalidad segura → anomalía sutil → la anomalía erosiona → falsa seguridad → confirmación de la peor sospecha → anomalía residual en lo cotidiano. La amenaza entra desde lejos/fuera al espacio familiar y después no hay dónde huir; el clímax puede ser la aparición del peligro o el cambio de comprensión de "siempre fue así".
 
-**信息控制。** 每段写观众与角色各知道多少；怪物全貌或威胁来源延迟、分次揭示，让了解更多反而更怕。熟悉空间多出的椅子、人影、照片细节比凭空血腥有效。真假难辨时标记体验视点，结局必须能解释先前异常，不无依据篡改现实。
+**Control de información.** Por tramo escribe cuánto sabe el espectador y cada personaje; el panorama del monstruo o el origen de la amenaza se retrasa y revela por partes; saber más da más miedo. La silla de más, la silueta, el detalle de la foto en el espacio conocido, más efectivo que sangre de la nada. Cuando es difícil distinguir verdad y ficción, marca el punto de vista de la experiencia; el final debe explicar las anomalías previas; sin alterar la realidad sin fundamento.
 
-**表演与镜头。** 先写僵住、压住呼吸、手指攥紧、缓退等身体反应，不每次尖叫狂奔。特写限制周边视野，远景暴露角色未知危险，门缝/遮挡/纵深焦外与偏侧留白保留潜在威胁。定场就可埋一处不对劲；不急于给完整恐惧源，反应常更有效。
+**Actuación y planos.** Primero reacciones corporales: congelarse, contener la respiración, apretar los dedos, retroceder despacio; sin gritar y correr cada vez. El primer plano restringe la visión periférica; el lejano expone el peligro que el personaje no conoce; ranura de puerta/oclusión/foco trasero y espacio lateral dejan la amenaza potencial. En el establecimiento ya puede sembrarse una cosa rara; sin apresurarse a dar la fuente completa del miedo; la reacción suele ser más efectiva.
 
-**运镜与时长。** 静止约70%是参考，极缓推逼近，缓拉揭示身后，运动突然停下制造注意，微幅呼吸感可暗示窥视。寂静3–4秒、反应3–4秒、氛围远景5–7秒可供初排；惊吓约1–1.5秒，与等待形成差异。探索走廊到房间尽量维持连续不安，长镜参考≤15秒且有信息渐变。
+**Movimiento y duración.** Fijo ~70 % como referencia; acercamiento extremadamente lento, acercándose; alejamiento lento, revelando detrás; el movimiento que se detiene de pronto, atención; micro-balanceo de respiración, espiar. Silencio3–4 s; reacción3–4 s; lejano de ambiente5–7 s como primera maqueta; el susto ~1–1,5 s, con diferencia respecto a la espera. Explorar del pasillo a la habitación, mantener la inquietud continua; plano largo ≤15 s con gradación de información.
 
-**声音。** 正常环境声 → 稀薄 → 安静 → 声源不明的异常；假性安全恢复日常声，结尾同一异常音重现。低声不协和、低频音色可作氛围设计，不把固定次声频率当作必然恐惧效果。跳吓少用，先有静默积累；声音先于下个场景可形成入侵感。
+**Sonido.** Ambiente normal → escaso → silencio → anomalía de fuente desconocida; la falsa seguridad restaura el sonido cotidico; al final, reaparece el mismo sonido anómalo. Disonancia baja y timbre grave sirven de diseño; sin tomar una frecuencia subsonica fija por efecto de miedo garantizado. El susto, poco; primero acumular silencio; el sonido antes de la siguiente escena da sensación de invasión.
 
-**转场、禁忌与输出。** 悬压段不随便插舒缓空镜，假性安全另有明确目的；硬切、短黑屏或声音先行按节奏取用。不可用持续巨响、连续跳吓、过早全貌、过多解释对白消耗恐惧。写入“安全区—异常证据—双方所知—假安全—确认—余韵异常”，逐镜明确藏什么、露什么。
+**Transiciones, prohibiciones y salida.** En el tramo de presión, sin planos vacíos relajados al azar; la falsa seguridad tiene propósito claro; corte seco, pantalla negra corta o sonido adelantado, según ritmo. No consumir el miedo con ruido continuo, sustos seguidos, panorama prematuro o diálogos explicativos. Escribe "zona segura—evidencia de anomalía—qué sabe cada uno—falsas seguridad—confirmación—eco anómalo"; toma por toma, qué se oculta y qué se muestra.
 
-## 心理博弈
+## Drama psicológico
 
-**内核与节拍。** 表面和平 → 试探 → 裂缝 → 察觉 → 反将一军 → 更深伪装 → 揭底。每回合短暂释放后赌注升级，角色动机各自可理解；观众不必简单站队。认知层可以有“我知道你知道”，但必须让证据足以支持。
+**Núcleo y compases.** Paz superficial → prueba → grieta → darse cuenta → contraataque → disfraz más profundo → descubierto. Tras cada ronda de liberación breve, suben las apuestas; motivos comprensibles por cada lado; el espectador no necesita simplemente posicionarse. En la capa cognitiva puede haber "sé que sabes", pero la evidencia debe sostenerlo.
 
-**信息与视点。** 每段做三方表：A所知/假装不知、B所知/假装不知、观众所知；选择上帝视点看陷阱或跟随视点共同被骗。切换视角必须产生认知更新，反转前用多个独立细节预埋，不拿层数越多当越好。
+**Información y punto de vista.** Por tramo, tabla de tres: lo que A sabe/finge no saber, lo que B sabe/finge no saber, lo que sabe el espectador; elige punto de vista omnisciente para ver la trampa o el punto de vista que sigue para ser engañado juntos. Cada cambio de punto de vista debe producir actualización cognitiva; antes del giro, sembrar con múltiples detalles independientes; no tomar que más capas es mejor.
 
-**对白与微动作。** 每句标表面话、真实目的和动作：问话进攻，回避防守，反问反击，沉默施压。标记沉默由谁制造、谁承受；喝水、指尖停顿、眼神偏移可被误读，不能把它们当固定测谎器。多义回答要结合上下文成立，避免故作神秘的空话。
+**Diálogo y microacción.** Cada frase lleva superficie, objetivo real y acción: preguntar, atacar; esquivar, defender; contra-preguntar, contraatacar; silencio, presionar. Marca quién crea el silencio y quién lo sufre; beber, pausa del dedo, mirada desviada pueden leerse mal; sin tomarlos por detectors de mentiras fijos. Las respuestas ambiguas deben sostenerse en contexto; sin frases vacías de misterio fingido.
 
-**空间与景别。** 对称双人中景表示平衡，第三人三角构图引入变量，偏侧或被困角落表示不利；起身、走窗边、背对让空间权力变化。中景看肢体，近景/特写读破绽，远景看格局，大特写只投关键线索。正反打每次切换是一轮攻防，不为减少镜头强行合成双人镜。
+**Espacio y encuadre.** Medio simétrico de dos, equilibrio; triángulo con tercero, variable; lado asimétrico o rincón atrapado, desventaja; levantarse, ir a la ventana, dar la espalda cambian el poder del espacio. El medio, el cuerpo; primer plano/primer plano corto, la grieta; el lejano, el panorama; el gran primer plano, solo la pista clave. El plano-contraplano, cada cambio es una ronda; sin forzar doble plano por ahorrar planos.
 
-**运镜与节奏。** 核心对峙静止，旧约60%–65%是参考；极缓推施压、缓拉揭全貌、微偏移示天平倾斜，揭底才可骤变景别。对白3–5秒、对峙沉默4–6秒、微表情2–3秒、反转1–2秒；实际停顿以台词和计算过程为准。空间走位推动心理变化时可长镜参考≤12秒。
+**Movimiento y ritmo.** El enfrentamiento nuclear, fijo; ~60–65 % antiguo como referencia; acercamiento extremo, presión; alejamiento, panorama; micro-desviación, la balanza inclinándose; el descubierto puede cambiar bruscamente de encuadre. Diálogo3–5 s; silencio de enfrentamiento4–6 s; microexpresión2–3 s; giro1–2 s; las pausas reales mandan según el diálogo y el cálculo. Cuando el movimiento espacial impulsa el cambio psicológico, plano largo ≤12 s.
 
-**声音与转场。** 和平段轻衬或无音乐，试探渐入低声不协和，摊牌突然抽掉音乐，僵持只留环境与呼吸。温暖音色可配合角色假象，但最终有依据；心跳不能每次等同说谎。回合或视点转换用干净硬切，短闪回补当下识破的线索，场景切换保张力，必要时给角色独处思考。
+**Sonido y transiciones.** Tramo de paz, acompañamiento ligero o sin música; la prueba, entrada de disonancia baja; el descubierto, la música se corta de golpe; el estancamiento, solo ambiente y respiración. El timbre cálido puede acompañar la farsa del personaje, pero finalmente con base; el latido no equivale a mentir cada vez. Cambio de ronda o de punto de vista con corte seco limpio; flashback corto para la pista actual; al cambiar de escena, conservar la tensión; si hace falta, un momento a solas para pensar.
 
-**禁忌与输出。** 每镜须有信息层，不用无功能氛围和普遍快切打断读表情；不靠最后突然出现的证据证明某人早已全知。写入“回合目标—双方底牌—观众位置—台词双层含义—微动作—沉默归属—优势如何转移”，分镜按完整回合组织。
+**Prohibiciones y salida.** Cada plano con capa de información; sin ambiente sin función ni cortes rápidos universales que interrumpan leer la expresión; sin probar que alguien lo sabía todo con evidencia que aparece de golpe al final. Escribe "objetivo de la ronda—cartas de cada lado—posición del espectador—doble sentido del diálogo—microacción—propietario del silencio—cómo se traslada la ventaja"; el storyboard organiza por rondas completas.
 
-## 类型选择与复核模板
+## Plantilla de selección y revisión de tipo
 
 ```text
-主类型 / 辅类型 / 本项目为何需要它们：
-本段起始状态 → 新信息/新选择 → 结束状态：
-采用的节拍与未采用的模板（原因）：
-观众与角色的信息差：
-人物动作、距离/权力关系的变化：
-关键镜头目的、起幅/落幅、可读信息：
-声音来源、音乐出入点、沉默的具体含义：
-剪辑与时长估算；真实模型不支持时的待选实现：
-禁忌复核：是否违反用户剧情、类型承诺、因果、连续性或确认记录：
+Tipo principal / tipo auxiliar / por qué los necesita este proyecto:
+Estado inicial de este tramo → información nueva / elección nueva → estado final:
+Compases adoptados y plantillas no adoptadas (motivo):
+Brecha de información entre espectador y personajes:
+Acciones del personaje y cambios de relación/poder:
+Propósito del plano clave, inicio/final, información legible:
+Fuente del sonido, entradas y salidas de la música, sentido concreto del silencio:
+Edición y estimación de duración; implementación pendiente si el modelo real no lo admite:
+Revisión de prohibiciones: ¿viola la trama del usuario, la promesa del tipo, la causalidad, la continuidad o los registros de confirmación:
 ```
 
-这些决定先写进真实文本节点并回读，再供用户确认；方法选择本身不授权跨阶段自动生成。
+Estas decisiones se escriben primero en el nodo de texto real y se releen; después se someten a confirmación del usuario; la elección del método en sí no autoriza generación automática entre fases.
