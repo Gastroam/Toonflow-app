@@ -1,150 +1,150 @@
-# 镜头设计、表演与审阅知识
+# Diseño de planos, actuación y conocimiento de revisión
 
-用于导演规划、分镜表和同场连续性检查。导演阶段只应用“分场与表演依据”，其余方法在分镜阶段应用；本文件不授权提前创建制作节点或改写定稿剧情。参数、真实节点与生成能力仍按 [画布执行](../canvasOperations.md) 读取。
+Para plan de dirección, tabla de storyboard y verificación de continuidad en la misma escena. En la fase de dirección solo se aplica "división de escenas y base de actuación"; el resto de métodos, en la fase de storyboard; este archivo no autoriza crear nodos de producción antes de tiempo ni reescribir la trama cerrada. Parámetros, nodos reales y capacidades de generación se leen con [Ejecución en lienzo](../canvasOperations.md).
 
-阅读顺序：分场与表演依据 → 镜头语法 → 空间与连续性 → 台词与时长 → 审阅。涉及具体画风时，读取 [视觉风格](visualStyles.md) 中当前已确认风格，不把风格示例变成剧情事实。
+Orden de lectura: división de escenas y base de actuación → sintaxis de planos → espacial y continuidad → diálogo y duración → revisión. Cuando implique un estilo concreto, lee el estilo ya confirmado de [Estilos visuales](visualStyles.md); sin convertir ejemplos de estilo en hechos de trama.
 
-## 分场与表演依据
+## División de escenas y base de actuación
 
-一个场是同一时空中的连续戏。优先沿用正式剧本场标；没有场标时以地点变化、时间跳变、连续戏收束切场。逐场记录：
+Una escena es la acción continua en un mismo espacio-tiempo. Prioriza los marcadores de escena del guion oficial; sin marcadores, corta por cambio de locación, salto temporal o cierre de la acción continua. Registra por escena:
 
-- 台词条数和原文字数，包含对白、独白、OS、VO；没有台词记零。导演阶段只统计，不预定镜头数；分镜阶段重读原文计时，不把统计摘要当完整台词。
-- 情绪浓度 0～10、情绪基调及变化，如“试探→失望→决断”。强度是规划判断，不是演员必须夸张到某个分值。
-- 最需要被观众看见的情感瞬间、角色身份与道具状态、关键空间距离、具体环境声源和拍摄难点。
-- 仅对确需衔接的场间提出动作桥梁、空镜或淡入淡出。新增过场必须标为拟增补并等待确认，不为每两场机械增加空镜。
+- Líneas de diálogo y caracteres originales, incluidos diálogo, monólogo, OS, VO; sin diálogo, cuenta cero. En la fase de dirección solo se cuenta; sin anticipar número de planos; en la fase de storyboard se relee el original para cronometrar; sin tomar el resumen por diálogo completo.
+- Concentración emocional 0–10, tono y cambios, como "prueba→desilusión→decisión". La intensidad es un juicio de planificación; no es que el actor deba exagerar hasta una cifra.
+- El momento emocional que más debe ver el espectador, la identidad del personaje y el estado de la utilería, las distancias espaciales clave, las fuentes de sonido concretas y las dificultades de rodaje.
+- Solo para escenas que de verdad necesitan enlace, propone puente de acción, plano vacío o fundido. Todo tránsito nuevo se marca como propuesto y espera confirmación; sin añadir planos vacíos mecánicamente entre cada dos escenas.
 
-把情绪转为可见表演时，先找剧本已有动作，再用幅度、速度、呼吸、视线和姿态解释它，不额外发明剧情动作。可用以下对应关系细化已确认表演：
+Al convertir la emoción en actuación visible, primero busca la acción ya existente en el guion; después explícala con amplitud, velocidad, respiración, línea de mirada y postura; sin inventar acciones de trama. Puedes detallar la actuación confirmada con estas correspondencias:
 
-| 表演目标 | 可见依据 | 不应替代成 |
+| Objetivo de actuación | Base visible | No sustituir por |
 |---|---|---|
-| 克制愤怒 | 下颌绷紧、握持渐紧、视线不移、出声前短停顿 | 无依据的摔物、怒吼 |
-| 悲伤但强忍 | 眨眼变慢、呼吸中断、嘴唇收紧、低头避开对视 | 每镜流泪或突然崩溃 |
-| 试探与迟疑 | 话前看向对方、手势停在半途、重心未完全前移 | 增加一轮新对白 |
-| 决意 | 视线稳定、动作收束、姿态明确、语尾落定 | 空写“坚毅、史诗感” |
-| 轻蔑 | 已确认冷笑、抬颏、短暂斜视及互动距离 | 把既有冷笑改成“即将扬嘴角” |
+| Contener la rabia | Mandíbula tensa, agarre que se aprieta, mirada fija, breve pausa antes de sonar | Lanzar objetos y gritos sin base |
+| Tristeza contenida | Parpadeo lento, respiración que se corta, labios apretados, cabeza baja evitando la mirada | Llorar en cada plano o derrumbe súbito |
+| Prueba y duda | Mirar al otro antes de hablar, gesto detenido a media, peso no completamente adelante | Añadir una ronda nueva de diálogo |
+| Decisión | Mirada estable, acción que se cierra, postura clara, final de frase firme | Escribir en vacío "resolución, sentido épico" |
+| Desprecio | Sonrisa fría ya confirmada, mentón elevado, mirada oblicua breve y distancia de interacción | Cambiar la sonrisa existente por "está a punto de levantar la comisura" |
 
-听者反应服务于说话内容：眼神、呼吸或小幅姿态变化足够时，不增加动作争抢焦点。群演只用遮、瞥、垂、攥等微动作维持场内反应，不擅自加台词或升级成第二主角。已定稿的特殊表演优先，不以词库重塑人物性格。
+La reacción de quien escucha sirve al contenido hablado: con la mirada, la respiración o un pequeño cambio de postura basta; sin añadir acciones que roben el foco. Los personajes de fondo solo con microacciones de ocultar, mirar de retojo, bajar y apretar para mantener la reacción; sin diálogos ni escalones a segundo protagonista. La actuación especial ya cerrada tiene prioridad; sin rehacer el carácter del personaje con el banco de palabras.
 
-## 镜头语法
+## Sintaxis de planos
 
-先问“本镜给观众什么新信息”，再选景别、角度和运动。地点/时间切换、主体转移、重要动作节点或有意义的景别变化可以切镜；同画面的小动作、表情微变和连续对白不必逐项切碎。
+Primero pregunta "qué información nueva da este plano al espectador"; después elige encuadre, ángulo y movimiento. Se puede cortar con cambio de lugar/tiempo, traslado de sujeto, nodo de acción importante o cambio de encuadre con sentido; las acciones pequeñas del mismo cuadro, cambios micro de expresión y diálogo continuo no se trocean.
 
-定场通常用 1～2 镜完成：一个远景缓推同时交代环境与主体，或环境全貌后接主体全景。连续拍院门、墙面、窗棂却没有信息推进，可合为含前后空间的一个镜头。旧版“每 50～100 字约 1～2 镜”只能检查是否拆得异常，不能按字数机械生产镜头。
+El establecimiento suele hacerse con1–2 planos: un lejano con acercamiento lento que da entorno y sujeto a la vez, o el panorama del entorno seguido del general del sujeto. Filmar seguido puerta, pared y ventana sin avance de información se puede fusionar en un plano con el espacio antes/después. La regla antigua "cada50–100 caracteres ~1–2 planos" solo sirve para detectar un desglose anómalo; no produce planos por número de caracteres.
 
-### 景别与信息用途
+### Encuadre y usos de información
 
-| 景别 | 构图依据 | 适合承担的信息 | 可用英文表达 |
+| Encuadre | Base de composición | Información que conviene asumir | Expresión en inglés posible |
 |---|---|---|---|
-| 大远景 | 环境全貌，人物很小 | 定场、规模、孤独、人与环境的悬殊 | extreme wide shot / establishing shot |
-| 远景 | 人物及周边空间关系清楚 | 行进路径、人物间距离、空间引入 | wide shot |
-| 全景 | 完整全身入镜 | 登场、完整肢体动作、人物与道具关系 | full shot / full body |
-| 中景 | 按所需动作确定腰部或膝部以上 | 对话、上肢动作、双方关系 | medium shot；需要膝部构图时明确 knee shot |
-| 近景/半身 | 胸部或腰部以上，明确裁切位置 | 情绪变化、对白重点、手部与面部同框 | medium close-up / upper body / half body |
-| 特写 | 面部或关键物件局部 | 决定、细微反应、关键线索 | close-up / face focus |
-| 大特写 | 极小局部 | 决定性细节、极端情绪的短促强调 | extreme close-up / macro detail |
-| 过肩镜 | 前景肩背与另一人形成关系 | 对话、压迫感、视线归属 | over-the-shoulder shot |
+| Gran lejano | Panorama del entorno, personas muy pequeñas | Establecimiento, escala, soledad, desproporción persona-entorno | extreme wide shot / establishing shot |
+| Lejano | Persona y su espacio circundante claros | Ruta de avance, distancias entre personas, introducción espacial | wide shot |
+| General | Cuerpo entero completo | Aparición, acción corporal completa, relación persona-utilería | full shot / full body |
+| Medio | Según la acción necesaria, cintura o rodillas para arriba | Diálogo, acción de miembros superiores, relación de ambos | medium shot; con composición de rodilla, explicitar knee shot |
+| Primer plano corto / medio cuerpo | Pecho o cintura para arriba, recorte claro | Cambio emocional, foco del diálogo, manos y cara en el mismo cuadro | medium close-up / upper body / half body |
+| Primer plano | Cara o parte de objeto clave | Decisión, reacción sutil, pista clave | close-up / face focus |
+| Gran primer plano | Parte muy pequeña | Detalle decisivo, énfasis breve de emoción extrema | extreme close-up / macro detail |
+| Sobre el hombro | Hombro/espaldón de primer plano con otra persona | Diálogo, sensación de presión, pertenencia de la mirada | over-the-shoulder shot |
 
-旧表将中景统写“膝盖以上”，不同模型词库的裁切并不一致；以已确认的构图部位补充术语，不能只靠一个英文标签。大特写不作为常态；旧版全片 2～3 次是节制提醒，不是每集必须凑足的配额。
+La tabla antigua escribía el medio como "rodillas para arriba"; los recortes del léxico de cada modelo no coinciden; complementa el término con la parte confirmada de la composición; sin depender de una sola etiqueta en inglés. El gran primer plano no es habitual; el viejo "2–3 veces por pieza" es un recordatorio de contención; no una cuota obligatoria por episodio.
 
-景别可以由远到近收紧，也可由近到远释放。连续三个同景别而无信息或关系变化需要检查；有意维持同构图的叙事理由可以保留。突然由全貌切关键细节可用于揭示，不为了“逐级递进”多造镜头。
+El encuadre puede estrecharse de lejano a cercano o liberarse de cercano a lejano. Tres encuadres iguales seguidos sin cambio de información o relación se revisan; la razón narrativa de mantener la composición se puede conservar. El corte súbito de panorama a detalle clave sirve de revelación; sin fabricar planos por "progresión escalonada".
 
-### 角度、视点与运镜
+### Ángulo, punto de vista y movimiento
 
-角度说明摄像机相对主体的观察位置，运镜说明摄像机随时间怎样移动；俯拍、仰拍本身不是运动。
+El ángulo dice dónde observa la cámara respecto al sujeto; el movimiento dice cómo se mueve la cámara en el tiempo; el picado y el contrapicado no son movimiento en sí.
 
-| 选择 | 叙事用途 | 写法必须明确 |
+| Elección | Uso narrativo | La escritura debe explicitar |
 |---|---|---|
-| 平视 | 平等交流、客观观察 | 摄像机与人物眼线关系 |
-| 俯视/俯拍 | 空间关系、被压制或旁观 | 谁处于上方、看向哪个主体；不自动给角色弱者身份 |
-| 仰视/仰拍 | 体量、威压、仰望 | 观察对象与起始机位；不凭角度改变剧情权力关系 |
-| 过肩/反打 | 对话的观察者与被观察者 | 前景是谁、肩背在哪侧、远端人物的视线 |
-| POV | 角色所见 | 视点属于谁、看到的对象；不能与外部全知机位混写 |
-| 倾斜机位 | 已确认的不稳定感 | 倾斜用途；不能为装饰每镜倾斜 |
-| 推/拉 | 聚焦发现、情绪收紧 / 揭示全貌、关系释放 | 起幅、终点和速度，如“全景缓推至近景” |
-| 摇 | 搜索、视线转移、空间展示 | 固定机位向左/右或上/下转动及落点 |
-| 移/跟拍 | 跟随人物穿越空间 | 移动方向、跟谁、到哪里；不要与变焦混称 |
-| 升降/环绕 | 揭示空间层级、改变观察方位 | 起终机位、主体位置与是否跨轴 |
-| 固定 | 让表演或物件承担变化 | 写“固定”，不以模糊的“电影感”代替 |
+| A la altura de los ojos | Diálogo igualitario, observación objetiva | Relación entre la línea de mirada de cámara y personaje |
+| Picado | Relaciones espaciales, oprimido u observador | Quién está arriba y hacia qué sujeto mira; sin dar automáticamente rol de débil |
+| Contrapicado | Volumen, presión, mirar hacia arriba | Objeto observado y posición inicial de cámara; sin cambiar el poder de la trama por el ángulo |
+| Sobre hombro / contraataque | Observador y observado del diálogo | Quién es el primer plano, de qué lado el hombro, la mirada del personaje lejano |
+| POV | Lo que ve el personaje | De quién es el punto de vista y qué objeto ve; sin mezclar con cámara omnisciente externa |
+| Cámara inclinada | Inestabilidad ya confirmada | Uso de la inclinación; sin inclinar cada plano por decoración |
+| Acercamiento / alejamiento | Enfoque-descubrimiento / emoción que se estrecha; revelación de panorama / relación que se libera | Inicio, destino y velocidad, como "general con acercamiento lento hasta primer plano corto" |
+| Panorámica | Búsqueda, cambio de mirada, mostrar espacio | Cámara fija girando izquierda/derecha o arriba/abajo y punto de llegada |
+| Desplazamiento / seguimiento | Seguir al personaje a través del espacio | Dirección, a quién, hasta dónde; sin confundirlo con zoom |
+| Ascenso/descenso / orbital | Revelar capas espaciales, cambiar el ángulo de observación | Cámaras inicial y final, posición del sujeto y si cruza el eje |
+| Fijo | Dejar que la actuación o el objeto lleven el cambio | Escribir "fijo"; sin sustituir por un "cine" vago |
 
-同镜只安排能够执行的运动。Seedance 2.0 旧模板要求一镜一主要运镜，转 [视频提示词](videoPromptCraft.md) 时适用该约束；其他模式也不把推、拉、摇、旋转无依据堆在一个短镜头。
+En un solo plano, solo movimientos ejecutables. La plantilla antigua de Seedance 2.0 pedía un movimiento principal por plano; esa restricción aplica al pasar a [Prompt de video](videoPromptCraft.md); en otros modos tampoco se apilan sin razón empuje, alejamiento, panorámica y rotación en un plano corto.
 
-一镜到底适合跟随人物穿过同一空间、连续动作或缓慢改变观察角度。写清起幅、路径、落幅及沿途出现的新信息。旧技法允许此类持续更新信息的长镜延至约 12 秒；这不是当前模型保证。只有已确认的连续镜头且模型支持时才采用，不为少建节点把原有多镜硬合并。
+El plano continuo sirve para seguir al personaje por el mismo espacio, acción continua o cambio lento del ángulo. Escribe inicio, trayectoria, final e información nueva en el camino. La técnica antigua permitía estos planos de información continua hasta ~12 s; eso no es garantía del modelo actual. Solo se adopta si es un plano continuo confirmado y el modelo lo admite; sin fusionar a la fuerza planos múltiples para ahorrar nodos.
 
-## 空间与连续性
+## Espacial y continuidad
 
-在每场第一次清楚交代空间后，建立简单基准：
+Tras aclarar el espacio por primera vez en cada escena, establece una base simple:
 
 ~~~text
-场次 / 已确认分镜版本
-角色A：左前，3/4 正面朝右，注视角色B；右手持信
-角色B：右后，3/4 正面朝左，注视角色A；桌在两人之间
-变化点：镜3，A 放下信并向桌右侧走两步；镜4沿用变化后的站位
+Escena / versión de storyboard confirmada
+PersonajeA: izquierda-delante, 3/4 frontal hacia la derecha, mira a PersonajeB; mano derecha con la carta
+PersonajeB: derecha-atrás, 3/4 frontal hacia la izquierda, mira a PersonajeA; la mesa entre ambos
+Punto de cambio: plano3, A deja la carta y da dos pasos hacia la derecha de la mesa; plano4 usa la posición ya cambiada
 ~~~
 
-位置使用左/中/右 × 前/中/后的九格表述：左前、中前、右前、左中、中中、右中、左后、中后、右后。前后主要指距镜头的深度；高低另写，不能把“跪地”自动等同于前景。基准和变化点写在本集文本节点或分镜说明中，不虚构节点数据字段。
+Las posiciones usan la rejilla de tres por tres izquierda/centro/derecha × delante/medio/detrás: izquierda-delante, centro-delante, derecha-delante, izquierda-medio, centro-medio, derecha-medio, izquierda-atrás, centro-atrás, derecha-atrás. Delante/detrás se refiere sobre todo a la profundidad respecto a la cámara; arriba/abajo se escribe aparte; sin equiparar automáticamente "arrodillado" a primer plano. La base y los puntos de cambio se escriben en el nodo de texto o la nota de storyboard de este episodio; sin inventar campos de datos del nodo.
 
-- 对话/对峙先确定互动轴线。普通反打保持画面左右与视线对应：左侧人物向右看，右侧人物向左看。不能因都想看到正脸而让两人都无理由面朝镜头。
-- 180° 连续性约束的是观众可理解的空间，不是禁止角色走位。走位、转头、摄影机跨越轴线需在确认分镜中看见建立过程；后续沿用新基准。
-- 朝向依次取已确认画面中的明确方向、互动对象与空间、既有基准。过肩前景通常是肩背，远端人物朝互动方；缺少影响意义的信息时先形成待确认方案，不凭情绪强行决定脸朝哪边。
-- 相邻镜核对角色位置、动作完成度、持物手、道具归属、眼线与服装状态。上一镜手臂抬至半空，下一镜不能没有过渡就回到身侧。
-- 不要求特写强塞全场人物，但场内人物的存在必须在相邻镜或同一片段有可理解的落点：背景、局部、过肩、反应镜或已建立的画外位置。声音能交代画外存在，不能冒充已经看见其形象。
-- 局部背影、手部、可辨识剪影也沿用对应资产版本。无依据的复制人物、同款分身、漏掉关键在场者要提出问题；剧情明确有双胞胎时不能套“禁止双胞胎”删角色。
-- 反射中的身份、服装、表情与动作应和实体处于同一时刻，不把反射当新增第二人。按镜面/水面朝向、实体姿态和相机位置判断可见部位及对应关系；水面可有符合材质与波动的畸变，不把旧文“实体朝右→所有倒影朝左”当普适物理规则，不能机械水平翻转。
+- En diálogo/encuentro, primero fija el eje de interacción. El contraataque normal conserva izquierda/derecha de la imagen con la mirada: quien está a la izquierda mira a la derecha; quien está a la derecha, a la izquierda. Sin que ambos miren a cámara sin razón solo por querer ver la cara completa.
+- La restricción de continuidad de 180° obliga al espacio comprensible del espectador; no prohíbe el desplazamiento de los personajes. Movimientos, giros y cruces de eje de la cámara deben verse establecidos en el storyboard confirmado; después se reutiliza la base nueva.
+- La orientación toma en orden: la dirección explícita de la imagen confirmada, el objeto/espacio de interacción y la base existente. En el hombro de primer plano suele ir el hombro/espaldón; el personaje lejano mira al interlocutor; con información que falta y que afecta al sentido, primero forma un plan pendiente de confirmación; sin decidir por emoción hacia dónde va la cara.
+- En planos adyacentes coteja posición, grado de finalización de la acción, mano que sostiene, pertenencia de utilería, línea de mirada y estado de vestuario. Si en el anterior el brazo quedó a media altura, en el siguiente no puede volver al costado sin transición.
+- No se exige meter a todos en el primer plano, pero la presencia de los personajes en escena debe tener un destino comprensible en el plano adyacente o el mismo fragmento: fondo, parte, sobre el hombro, reacción o posición fuera de cuadro ya establecida. El sonido puede explicar una presencia fuera de cuadro; no hace de ya vista su imagen.
+- Espaldas parciales, manos y siluetas reconocibles también reutilizan la versión del activo correspondiente. Copias de personaje sin base, gemelos del mismo modelo y ausencias de presentes clave se señalan; con gemelos explícitos en la trama, no se borran por la "prohibición de gemelos".
+- La identidad, ropa, expresión y acción en el reflejo deben estar en el mismo instante que el objeto real; sin tratar el reflejo como segunda persona añadida. Según la orientación del espejo/superficie de agua, la postura y la posición de cámara, juzga las partes visibles y su correspondencia; el agua puede tener distorsión acorde al material y la ondulación; sin tomar el viejo "entidad a la derecha → todo reflejo a la izquierda" como regla física universal; sin voltear mecánicamente en horizontal.
 
-片段边界可通过动作、情绪、视线、声源衔接。记录“前段实际/预计结束状态 → 本段开始状态”：动接承接动作进度，静接承接终态。旧分镜表建议跨段动接，旧面板却假设连贯动作不跨组；本技能以已确认分镜边界为准，不强行冻结动作或另造过场。尚未生成的状态注明“规划”，不能声称是已观看的末帧。
+Los límites de fragmento pueden enlazarse por acción, emoción, mirada o fuente de sonido. Registra "estado final real/previsto del tramo anterior → estado inicial de este tramo": el enlace en movimiento retoma el progreso; el enlace estático, el estado final. La tabla antigua sugería enlace en movimiento entre tramos; el panel antiguo asumía que la acción continua no cruza grupos; esta skill manda por el límite de storyboard confirmado; sin congelar la acción ni fabricar tránsitos. Los estados aún no generados se anotan "planificación"; sin afirmar que es el último fotograma ya visto.
 
-同场默认硬切；跨时空或情绪跨度大时再采用确认的空镜、声音桥梁、叠化或淡入淡出。旧通用表“跨场必加 2～3 秒空镜”让位于导演执行文档“必要才增加”的约定。换场允许重新建立位置基准，不跨不同地点强接一个物理动作。
+En la misma escena, corte seco por defecto; con salto espacio-temporal o gran distancia emocional, se usan el plano vacío, el puente sonoro, la disolvencia o el fundido ya confirmados. La tabla común antigua "entre escenas siempre 2–3 s de plano vacío" cede al acuerdo del documento de dirección "solo si hace falta". El cambio de escena permite reestablecer la base; sin encadenar una acción física entre lugares distintos.
 
-## 台词与时长
+## Diálogo y duración
 
-台词原文、人物完整和已确认事件优先于时长启发式。对白、OS、VO、系统播报及必须传达的屏幕文字逐字保留并标来源。英文提示词也不翻译引号内原台词。纯屏幕文字要单独记其原文和呈现方式；旧版统一转 VO、逐行点亮并加滴答声是可提出的制作方案，未经确认不把无声短信变成额外旁白或增加音效。
+El texto original del diálogo, la integridad de los personajes y los hechos confirmados mandan sobre las heurísticas de duración. Diálogo, OS, VO, avisos del sistema y texto de pantalla que haya que transmitir se conservan palabra por palabra y con fuente. En prompts en inglés tampoco se traduce el diálogo entre comillas. El texto puramente de pantalla se registra aparte con su original y su forma de presentación; la versión antigua lo convertía todo en VO, encendido línea a línea y tic-tac; puede ser una propuesta de producción; sin confirmación, un SMS sin sonido no se convierte en voz en off extra ni se añaden efectos.
 
-| 语气 | 规划语速 | 用法 |
+| Tono | Velocidad de planificación | Uso |
 |---|---|---|
-| 急促、争执 | 约 4 字/秒 | 旧执行层的快速粗估基准 |
-| 正常陈述、日常对白 | 约 3 字/秒 | 给自然发音和句尾留空间 |
-| 深情、悲伤、沉思 | 约 2 字/秒 | 给呼吸、停顿和反应时间 |
-| 低语、虚弱 | 约 2 字/秒或按实际更慢 | 不能靠压缩语速消除表演 |
+| Apurado, discusión | ~4 caracteres/s | Base de estimación rápida de la capa de ejecución antigua |
+| Afirmación normal, diálogo cotidiano | ~3 caracteres/s | Deja espacio a la pronunciación natural y al final de frase |
+| Profundo, triste, pensativo | ~2 caracteres/s | Deja tiempo a respiración, pausas y reacción |
+| Susurro, decaído | ~2 caracteres/s o más lento según lo real | No se elimina actuación comprimiendo la velocidad |
 
-默认 SOP 采用旧执行层的 4 字/秒及审核层的停顿、首尾余量；上表 3/2 字/秒来自旧通用技法，是针对表演的选项。需要采用慢速方案时，沿用用户已有要求，或先说明对时长和片段数量的影响并确认。不能把通用技法自动覆盖执行层默认值，再宣称与旧 SOP 数量完全一致。
+El SOP por defecto adopta los 4 caracteres/s de la capa de ejecución antigua y las pausas y márgenes de la revisión; la tabla de 3/2 caracteres/s viene de la técnica común antigua y es una opción de actuación. Para el plan lento, reutiliza los requisitos existentes del usuario o primero explica el impacto en duración y número de fragmentos y confirma. No puede la técnica común pisar el valor por defecto de ejecución y después afirmar que las cantidades coinciden exactamente con el SOP antiguo.
 
-最小规划时长可按“台词字数÷已采用语速向上取整 + 需要的标点停顿（每处约 0.3～0.5 秒）+ 首尾安全余量合计约 1 秒”核算；采用情绪表演方案时再计必要转折余量（约 0.5 秒）。相同停顿不重复累计；实际语言、语速与用户表演要求优先。对白粗估不同于剧本阶段约 150 字/分钟的整集估时，也不等于已生成视频实际时长。
+La duración mínima de planificación puede calcularse como "caracteres del diálogo ÷ velocidad adoptada redondeado arriba + pausas de puntuación necesarias (unos 0,3–0,5 s cada una) + márgenes de seguridad de inicio y fin ~1 s en total"; con plan de actuación emocional, añade el margen de giro necesario (~0,5 s). Las pausas iguales no se acumulan dos veces; el idioma real, la velocidad y los requisitos de actuación del usuario mandan. La estimación de diálogo no es igual a la estimación de episodio completo de ~150 caracteres/minuto de la fase de guion, ni a la duración real del video ya generado.
 
-例如 24 字对白按默认 4 字/秒基础约 6 秒，两处明显停顿合计约 0.8 秒，再留约 1 秒收放，规划约 8 秒；确认采用 3 字/秒时约为 10 秒。两种方案都不能只给基础念词时间并截词。若真实表演或模型能力不能满足已定时长，按语义重划片段并回到分镜确认。
+Ejemplo: un diálogo de 24 caracteres a 4 caracteres/s son ~6 s; dos pausas claras ~0,8 s; más ~1 s de margen; plan ~8 s; con 3 caracteres/s, ~10 s. Ninguno de los dos planes da solo el tiempo de leer y corta palabras. Si la actuación real o la capacidad del modelo no alcanza la duración fijada, redibuja el fragmento según el sentido y vuelve al storyboard a confirmar.
 
-- 超过 20 字的连续台词/VO 优先在语义停顿处拆连续镜头，改变景别或切听者反应镜，声音仍归原说话者。台词可完整记在首行并明确后续镜的声音延续范围，不能让模型每镜重复念整句。
-- 不可割断的语义可保留一镜，用剧本已有的表情变化、肢体演进或合理运镜承载；不为“必须动”添加无依据动作，也不删字硬压时长。
-- 无新信息的静态镜头约 6 秒就应检查是否拖沓；这是旧版注意力启发式，不是所有无台词镜超过 6 秒都不可用。
-- 动作密度参考：2～3 秒约容纳 1 拍，4～6 秒约 2 拍，7 秒以上约 3 拍。一拍可是一项物理动作、一次主要运镜或一句短台词；复杂接触动作需要更多时间，不能机械同时塞满。
-- 首尾各约 0.5 秒避免关键台词刚起就被切断。总片段仍遵守本流程 15 秒与当前模型上限较小者，并核实离散可选时长；旧通用表的单镜 8 秒、长镜 12 秒仅用于发现拥挤或拖沓。
+- Diálogo/VO continuo de más de 20 caracteres: prioriza partir el plano continuo en la pausa semántica, cambiar encuadre o cortar a la reacción del oyente; el sonido sigue siendo del hablante original. El diálogo puede registrarse completo en la primera línea y explicitar el alcance de continuidad de sonido de los planos siguientes; sin que el modelo repita la frase entera en cada plano.
+- La unidad semántica indivisible puede quedar en un plano, sostenida con cambios de expresión existentes en el guion, progresión corporal o movimiento razonable; sin añadir acciones sin base por "hay que moverse" ni borrar palabras para forzar la duración.
+- Un plano estático sin información nueva, ~6 s, ya se revisa si arrastra; es la heurística de atención antigua; no todos los planos sin diálogo de más de 6 s son inútiles.
+- Densidad de acción de referencia: 2–3 s ~1 pulso; 4–6 s ~2 pulsos; 7 s o más ~3 pulsos. Un pulso puede ser una acción física, un movimiento principal o una frase corta; la acción de contacto compleja necesita más tiempo; sin meterlos todos a la vez de forma mecánica.
+- Inicio y fin ~0,5 s cada uno para que el diálogo clave no se corte al empezar. El fragmento total sigue el menor entre los 15 s de este flujo y el techo del modelo actual; verifica además las duradas discretas disponibles; la tabla común antigua de toma de 8 s y plano largo de 12 s solo sirve para detectar hacinamiento o arrastre.
 
-声音分环境声源与动作声源，例如“风穿窗缝、杯底触桌”。不要用“悲伤音乐、宏大氛围”代替具体声音。默认不增加配乐；剧本或用户明确要求的音乐保留为单独待执行要求，不能为了沿用旧禁词删除正式剧情或真实乐器演奏。
+El sonido se divide en fuente de ambiente y fuente de acción, como "viento por la ranura de la ventana, el fondo del vaso toca la mesa". No sustituyas sonidos concretos por "música triste, atmósfera grandiosa". Por defecto, sin música; la música que pida el guion o el usuario se conserva como requisito aparte pendiente; sin borrar la trama oficial o la ejecución real de instrumentos por viejas palabras prohibidas.
 
-## 审阅方法与本集落点
+## Método de revisión y destino en este episodio
 
-每次回读画布中实际剧本、分镜、资产和已确认版本，按四条核心原则检查：
+Cada vez, releé del lienzo el guion real, el storyboard, los activos y las versiones confirmadas; revisa con los cuatro principios centrales:
 
-| 核心原则 | 核验方法 | 需定位的问题 |
+| Principio central | Método de verificación | Problemas a localizar |
 |---|---|---|
-| R1 真实引用 | 将片段引用与资产画布真实节点、采用文件逐项对应 | 虚构 ID、引用顺序错位、可见关键角色/场景未绑定 |
-| R2 忠实剧本 | 逐条比对台词、事件及顺序 | 漏词、改词、漏场、新增事件、把建议写成定稿 |
-| R3 可见可听 | 对照画面动作、声源、表演细节 | 只有“很悲伤/烘托气氛”等不可执行描述 |
-| R4 状态正确 | 对照父资产、当前剧情状态和采用版本 | 应用衍生态却用基础态、把同一人的两态当两个人 |
+| R1 Referencia real | Correspondencia ítem por ítem entre las referencias del fragmento, los nodos reales del lienzo de activos y los archivos adoptados | IDs ficticios, orden de referencia desalineado, personaje/escenario clave visible sin vincular |
+| R2 Fidelidad al guion | Cotejo línea por línea de diálogos, hechos y orden | Palabras omitidas o cambiadas, escenas faltantes, hechos añadidos, sugerencias escritas como cierre |
+| R3 Visible y audible | Contra acción de imagen, fuentes de sonido y detalle de actuación | Descripciones no ejecutables como "muy triste / realza la atmósfera" |
+| R4 Estado correcto | Contra activo padre, estado de trama actual y versión adoptada | Aplicar estado derivado usando el base, tratar los dos estados de una misma persona por dos |
 
-再核对：场头人物、片段引用、每镜七列表结构；镜头和片段时长合计；语音容量；长台词连续声音；场内存在与动作进度；景别/角度是否服务信息；图像提示词是否遗漏关键元素；有没有新添与场景图冲突的光影、无依据配乐或外观。
+Verifica además: personajes de apertura de escena, referencias de fragmento, estructura de tabla de siete columnas; suma de duraciones de plano y fragmento; capacidad de voz; continuidad de sonido en diálogos largos; presencia en escena y progreso de acción; si el encuadre/ángulo sirve a la información; si al prompt de imagen le faltan elementos clave; si hay luz-sombra nueva en conflicto con la imagen de escena, música sin base o apariencia sin fundamento.
 
-旧监督文档不审基础资产缺失与视轴，是旧流程权限与字段的限制。本技能已经包含基础资产和空间知识：缺失应登记为制作依赖并返回对应阶段，不能编造；已明确空间发生矛盾则照常指出。不能用检索到“光/影”单字就删改“目光”、固有名词、原台词或关键剧情光源。
+La supervisión antigua no revisaba activos base faltantes ni ejes; era límite de permisos y campos del flujo viejo. Esta skill ya incluye activos base y conocimiento espacial: la ausencia se registra como dependencia de producción y se vuelve a la fase correspondiente; sin inventar; con contradicción espacial ya explícita, se señala con normalidad. No borres ni cambies "luz/ombra" por encontrar el carácter "luz"; ni nombres propios, diálogos originales ni fuentes de luz clave de la trama.
 
-问题报告写回本集画布，最少包含“严重程度、场/片段/镜号、实际原文或引用、影响、可选修订”。只列问题，同类轻微问题合并；检查无问题不等于用户已确认。
+El reporte de problemas se escribe en el lienzo de este episodio; como mínimo: "severidad, escena/fragmento/número de plano, texto o referencia real, impacto, corrección opcional". Solo lista problemas; los problemas leves del mismo tipo se fusionan; que la verificación no dé problemas no es confirmación del usuario.
 
-- 严重：忠实性破坏、真实引用错误、已确定的能力不兼容、明显无法执行的台词容量或动作关系。
-- 中等：表演、长台词切分、节奏或已确认空间关系影响理解，需要局部修正。
-- 轻微：有可用方案，但重复景别、措辞或局部格式可改善。
+- **Alto:** fidelidad rota, referencia real errónea, incompatibilidad de capacidad ya confirmada, capacidad de diálogo o relación de acción claramente no ejecutable.
+- **Medio:** actuación, división de diálogo largo, ritmo o relación espacial confirmada que afectan la comprensión; requiere corrección local.
+- **Leve:** hay plan usable, pero encuadres repetidos, redacción o formato local se pueden mejorar.
 
-需要沿用旧 A/B/C/D 概览时，A 为无严重且至多 2 项中等，B 为无严重且至多 5 项中等，C 为 1～2 项严重，D 为至少 3 项严重；无严重但超过 5 项中等是旧表未覆盖情形，直接报告需处理范围，不硬凑等级。评分不代替问题证据或用户决定。
+Si hay que reutilizar el panorama antiguo A/B/C/D: A sin altos y como máximo2 medios; B sin altos y como máximo5 medios; C de1–2 altos; D de3 o más altos; sin altos pero más de5 medios es un caso no cubierto por la tabla antigua; reporta directamente el alcance a tratar; sin forzar la calificación. La puntuación no sustituye la evidencia del problema ni la decisión del usuario.
 
-导演阶段把情绪依据、空间锚点和拟过渡写进“导演规划”；分镜阶段把景别/角度、计时、连续性与问题结论写进“分镜表/审阅记录”。无需新增固定数量的知识节点，更新本集已有对应说明即可。
+En la fase de dirección, escribe base emocional, anclas espaciales y transiciones propuestas en el "plan de dirección"; en la de storyboard, encuadre/ángulo, tiempos, continuidad y conclusiones de revisión en la "tabla de storyboard / registro de revisión". Sin añadir una cantidad fija de nodos de conocimiento; actualiza las notas existentes de este episodio.
 
-## 旧版依据与迁移
+## Base de la versión antigua y migración
 
-依据 v1.1.8（cd3e7c4）：production_skills/storyboard_table_techniques.md、production_skills/storyboard_prompt_techniques.md、production_execution_director_plan.md、production_execution_storyboard_table.md、production_execution_storyboard_panel.md、production_agent_supervision.md。保留其可执行技法，采用后期“场→片段→镜”结构；一次读取、禁止复读、XML 输出和监督权限例外不迁移到当前画布流程。
+Según v1.1.8 (cd3e7c4): `production_skills/storyboard_table_techniques.md`, `production_skills/storyboard_prompt_techniques.md`, `production_execution_director_plan.md`, `production_execution_storyboard_table.md`, `production_execution_storyboard_panel.md`, `production_agent_supervision.md`. Se conservan sus técnicas ejecutables y se adopta la estructura posterior "escena→fragmento→toma"; la lectura única, la prohibición de releer, la salida XML y las excepciones de permisos de supervisión no se migran al flujo de lienzo actual.

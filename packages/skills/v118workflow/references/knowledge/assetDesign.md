@@ -1,160 +1,160 @@
-# 资产设计、变体与提示词方法
+# Diseño de activos, variantes y método de prompts
 
-本文件融合 v1.1.8 各画风的角色、场景、道具、三类衍生与图像/视频视觉约束。执行资产提取前读取“设计依据与画布记录”；制作哪一类资产，再读取对应章节、模板和验收项。画风选择与差异见 [visualStyles.md](visualStyles.md)，真实画布工具操作见 [canvasOperations.md](../canvasOperations.md)。
+Este archivo fusiona personaje, escenario, utilería, tres tipos de derivados y las restricciones visuales de imagen/video de los estilos de v1.1.8. Antes de ejecutar la extracción de activos, lee "base de diseño y registro en lienzo"; según la categoría de activo a producir, lee su sección, plantilla y verificación. La selección de estilo y sus diferencias están en [visualStyles.md](visualStyles.md); la operación real de herramientas de lienzo en [canvasOperations.md](../canvasOperations.md).
 
-## 设计依据与画布记录
+## Base de diseño y registro en lienzo
 
-所有资产的唯一主记录放在 `画布/资产.json`；`画布/剧本.json` 提供事实来源，分集制作画布只引用确认版本。知识文件提供设计方法，不替剧本新增人物、道具或剧情。
+El registro maestro único de todos los activos está en `Lienzos/activos.json`; `Lienzos/guion.json` da la fuente de hechos; los lienzos de producción por episodio solo referencian versiones confirmadas. El archivo de conocimiento da el método de diseño; no añade personajes, utilería ni trama al guion.
 
-先分清三种信息：剧本明确事实、用户给定参考、待确认的美术选择。未知发型、服装或结构可以提出具体方案，但要标为提案。画风不能替代角色个性，更不能把旧模板的性别、身高、肤色和五官默认值套给所有人物。
+Primero distingue tres tipos de información: hechos explícitos del guion, referencias dadas por el usuario y selecciones de arte pendientes de confirmación. El peinado, la ropa o la estructura desconocidos pueden proponerse concretos, pero se marcan como propuesta. El estilo no sustituye la personalidad del personaje; y menos aplicar a todos los valores por defecto de género, altura, tono de piel y facciones de la plantilla antigua.
 
-每个资产说明节点至少保存以下设计卡；这些是内容要求，不是编造的节点字段。
+Cada nodo de descripción de activo guarda al menos la siguiente tarjeta de diseño; son requisitos de contenido; no campos de nodo inventados.
 
-| 项目 | 记录内容 |
+| Ítem | Contenido del registro |
 |---|---|
-| 身份与来源 | 唯一名称/别名、类别、出场集场、剧本依据或用户参考 |
-| 核心辨识 | 角色面部/发型/轮廓，场景布局地标，道具形状与功能 |
-| 视觉约定 | 所用风格、具体色盘、材质表达、背景和展示方式 |
-| 光源与构图 | 基础光位、软硬、明暗关系、视图/机位和需要看清的细节 |
-| 事实与提案 | 哪些已确认、哪些是补足视觉信息的待确认选择 |
-| 变体 | 父资产与父图真实引用、不变项、仅允许改变的部分、适用集场 |
-| 执行与选用 | 最终提示词、实际参考输入、已确认参数范围、候选图与选用图引用、状态 |
+| Identidad y origen | Nombre único/alias, categoría, episodio y escena de aparición, base en guion o referencia del usuario |
+| Reconocimiento central | Cara/peinado/silueta del personaje, puntos de escena, forma y función de la utilería |
+| Acuerdo visual | Estilo usado, paleta concreta, expresión de material, fondo y forma de exhibición |
+| Fuente de luz y composición | Posición básica de luz, suave/dura, relación claro-oscuro, vista/cámara y detalles a ver |
+| Hechos y propuestos | Qué está confirmado y qué es una elección pendiente para completar la información visual |
+| Variantes | Referencia real de activo padre e imagen padre, ítems que no cambian, partes que solo pueden cambiar, episodios y escenas aplicables |
+| Ejecución y adopción | Prompt final, entradas reales de referencia, rango de parámetros confirmado, referencias de imagen candidata y adoptada, estado |
 
-先确认可复用的设计，后写生成提示词。基础角色、空间布局或风格改变会影响下游：记录受影响的变体与分镜，回到对应确认点处理，不能覆写主记录后假装下游仍有效。
+Primero confirma el diseño reutilizable; después escribe el prompt de generación. Un cambio en personaje base, distribución espacial o estilo afecta al downstream: registra las variantes y storyboard afectados y vuelve al punto de confirmación correspondiente; no sobrescribas el registro maestro fingiendo que el downstream sigue vigente.
 
-## 角色：先辨识，再造型
+## Personaje: primero reconocimiento, después estilo
 
-### 建立有差异的基础人物
+### Construir un personaje base diferenciado
 
-用身份、年龄阶段、生活环境、性格和剧情职能推导外观，不用“美丽/英俊/高质量”代替设计。至少确定两三个跨角度可辨的特征，避免不同角色共享同一张模板脸。
+Deduces la apariencia de identidad, etapa de edad, entorno de vida, carácter y función en la trama; sin sustituir el diseño por "hermoso/atractivo/alta calidad". Determina al menos dos o tres rasgos reconocibles entre ángulos; evita que distintos personajes compartan la misma cara de plantilla.
 
-| 维度 | 可观察的选择 |
+| Dimensión | Elecciones observables |
 |---|---|
-| 头脸轮廓 | 长/圆/方、颧骨与下颌关系、额头宽度、下巴形状；不只替换名字 |
-| 五官结构 | 眉形、眼裂与眼距、鼻梁转折、唇形、耳廓；保持组合而不是堆“精致” |
-| 肤发特征 | 由设定确定的肤色、发际线、发色、长度、分缝、卷直、胡须、小痣或疤痕 |
-| 体态 | 身高关系、体型、肩颈、重心和自然站姿；儿童、老人等服从实际年龄 |
-| 基础服装 | 时代、身份、职业与日常状态匹配的完整衣服和鞋，便于后续换装 |
-| 气质 | 从视线、眉眼放松程度、嘴角和站姿体现，基础图以中性微表情为主 |
+| Contorno de cabeza y cara | Largo/redondo/cuadrado, relación de pómulos y mandíbula, ancho de frente, forma de mentón; sin solo cambiar el nombre |
+| Estructura de facciones | Forma de ceja, hendidura y separación de ojos, quiebre de nariz, forma de labios, pabellón; mantener la combinación; sin apilar "delicado" |
+| Piel y cabello | Tonos según la configuración, línea del cabello, color, largo, raya, rizado/liso, barba, lunar o cicatriz |
+| Complexión | Relación de altura, complexión, hombro-cuello, centro de gravedad y postura natural; niños y ancianos según la edad real |
+| Ropa básica | Ropa y zapato completos acordes a época, identidad, oficio y estado cotidiano; facilita cambios después |
+| Temperamento | Se ve en la mirada, la relajación de cejas-ojos, las comisuras y la postura; en la imagen base, microexpresión neutra |
 
-真人都市电影可用清冷克制、温柔倾听、干练利落、青春直接、市井阅历等作为观察方向：分别改变骨相、眼神、表情与生活痕迹；不要把这些方向固定绑定某种性别、肤色或身高。保留自然皮肤纹理、碎发和适度不对称，避免所有角色都变成精修广告模特。
+El cine realista urbano puede usar como direcciones de observación: frialdad contenida, escucha amable, eficiencia práctica, juventud directa, vida callejera; cambian hueso, mirada, expresión y huellas de vida; sin ligar esas direcciones a un género, tono o altura fijos. Conserva textura natural de piel, mechones y asimetría moderada; evita que todos terminen como modelos de anuncio retocados.
 
-### 面部特写加完整三视图
+### Primer plano facial más tres vistas completas
 
-同一画面从左至右展示面部近景、正面全身、侧面全身、背面全身。近景从完整头顶至锁骨附近，脸部足够大；三个全身从头顶到脚底完整，不裁掉发饰、衣摆和鞋。侧面约 90°，背面约 180°，前后左右特征相互对应。
+En la misma imagen, de izquierda a derecha: primer plano del rostro, cuerpo entero frontal, cuerpo entero lateral, cuerpo entero de espaldas. El primer plano, del coronillo completo hasta cerca de las clavículas; la cara, lo bastante grande; los tres cuerpos completos de coronillo a pies, sin cortar tocados, faldas ni zapatos. Lateral ~90°, espaldas ~180°; los rasgos delantero/atrás/izquierda/derecha se corresponden.
 
-- 同一人、同一发型、同一体型、同一套衣服；钮扣、衣襟、纹样、口袋、腰带、鞋和配饰位置一致。
-- 简洁背景与主体有明度区别，灯光均匀而保留结构。常用浅灰；日式动画可用象牙白，国风二维可用月白，黏土可用暖奶油，真人都市电影可用中灰背景纸。
-- 真人分支理解为同一次人物棚拍的四角度记录，保留自然重心，不使用假人式立正；三维/二维用对应媒介表达，不能混入照片术语。
-- 宽画幅便于并排，但只选当前模型实际支持的比例。若一次输出无法清楚容纳，先说明并确认分图方案，仍保持面部与完整正侧背资料齐全。
-- 国风赛博旧基础模板只有面部超特写；本流程保留其“差异化面孔”方法，再统一补全全身资料，不能把一张脸当作完成的角色设定。
+- Misma persona, mismo peinado, misma complexión, misma ropa; botones, solapas, motivos, bolsillos, cinturón, zapatos y accesorios en la misma posición.
+- Fondo simple con diferencia de luminosidad con el sujeto; luz uniforme que conserva la estructura. Gris claro habitual; el anime japonés, marfil; el2D guion-ciber, blanco luna; el arcilla, crema cálida; el cine realista urbano, papel gris claro.
+- La rama de persona real se entiende como el registro de cuatro ángulos de la misma sesión de fotos de persona; conserva el centro de gravedad natural; sin parado de maniquí;3D/2D con la expresión del medio correspondiente; sin mezclar términos de fotografía.
+- El formato ancho facilita el lado a lado; elige solo proporciones que el modelo admita. Si una salida no lo contiene con claridad, explica y confirma el plan de imágenes separadas; manteniendo la cara y el material completo de frontal-lateral-espalda.
+- La plantilla base antigua de guion-ciber solo tenía primer plano facial; este flujo conserva su método de "cara diferenciada" y después completa el material de cuerpo entero; una cara no es el ajuste de personaje completo.
 
-### 角色造型分层与变体
+### Capas de estilo de personaje y variantes
 
-| 层 | 设计决定 | 保持边界 |
+| Capa | Decisión de diseño | Límite a mantener |
 |---|---|---|
-| 基础身份 | 已确认的脸、体型、肤发识别点和基准站姿 | 换装不能变成另一个人；明确变身需求另记允许改变的结构 |
-| 妆容 | 素肌、日常、场合、盛典或剧情状态；眉眼、面颊、唇部具体变化 | 道具、天气、动作词不自动触发浓妆；妆后仍能认出角色 |
-| 发型/头饰 | 梳理、扎束、盘发、编发与必要发饰 | 发际线、发色和未授权长度不变；侧背结构可对应 |
-| 内搭 | 贴身层的领口、袖长、面料与颜色 | 层间关系合理，不穿插悬浮 |
-| 主服/外套 | 时代、场合、温度、身份决定的廓形与剪裁 | 正侧背为同件服装，重量与褶皱符合材质 |
-| 鞋与配饰 | 完整鞋款、腰带、首饰、眼镜、帽子、包袋 | 不漏鞋；配饰贴合身体，不凭空漂浮或嵌入皮肤 |
+| Identidad base | Cara, complexión, puntos de piel-cabello y postura de referencia ya confirmados | El cambio de vestuario no puede volver otra persona; la necesidad de transformación registra aparte las estructuras que sí pueden cambiar |
+| Maquillaje | Piel desnuda, cotidiano, ocasión, gala o estado de trama; cambios concretos de cejas-ojos, mejillas y labios | Utilería, clima y verbos de acción no disparan maquillaje pesado; tras el maquillaje se sigue reconociendo al personaje |
+| Peinado/tocado | Peinado, recogido, moño, trenza y accesorios necesarios | Línea del cabello, color y largo no autorizados, sin cambios; la estructura lateral-espalda puede corresponder |
+| Segunda capa | Cuello, largo de manga, tejido y color de la capa pegada | Relación entre capas razonable; sin flotar |
+| Prenda principal/abrigo | Silueta y corte según época, ocasión, temperatura e identidad | Frontal-lateral-espalda es la misma prenda; peso y pliegues según el material |
+| Zapatos y accesorios | Modelo completo de zapato, cinturón, joyas, gafas, gorra, bolso | Sin zapatos faltantes; los accesorios pegados al cuerpo; sin flotar ni incrustarse en la piel |
 
-居家晨起可用素肌与松散发型；通勤用适度整理、合体衣物；正式会面加强剪裁和局部妆容；婚礼/盛典可以完整妆造。以上是提案方法，不自动给每个角色加妆或饰品。现代穿搭的叠穿应有天气/场合理由；传统穿搭重视领型、衣襟、腰带、裙袍与鞋的形制；赛博变体要说明传统载体与功能部件如何连接。
+En casa por la mañana, piel desnuda y suelto; para el trayecto, arreglo moderado y ropa ajustada; en reunión formal, refuerzo de corte y maquillaje local; boda/gala, estilismo completo. Esto son métodos de propuesta; sin añadir automáticamente maquillaje o accesorio a cada personaje. La superposición moderna tiene razón de clima/ocasión; la tradicional, atención al cuello, solapa, cinturón, túnica y forma del zapato; la variante ciber explica cómo se conecta el soporte tradicional y la pieza funcional.
 
-角色变体以已确认父图为真实输入，写清保留项与变化项。服装设定图不加入手持手机、咖啡杯、武器或背景剧情动作；这些通过独立道具和分镜整合。显著变身可以改变经确认的身体结构，但必须记录识别连续性与新边界。
+La variante de personaje toma la imagen padre confirmada como entrada real y escribe lo que se conserva y lo que cambia. La imagen de vestuario no añade móvil, taza, arma o acción de trama de fondo; eso se integra con utilería independiente y storyboard. Una transformación significativa puede cambiar la estructura corporal confirmada; debe registrar la continuidad de identidad y el nuevo límite.
 
-## 场景：建立可复用的空间
+## Escenario: crear un espacio reutilizable
 
-### 基础场景设计
+### Diseño del escenario base
 
-先确定这个地点的功能、时代地域、室内外、主要使用者和剧情路线，再设计结构。多数画风使用单张代表性主视图，看清入口、出口、主要活动区域与固定地标；国风赛博使用下述四方向设定，不能用漂亮局部代替完整空间。
+Primero fija la función del lugar, época-región, int/ext, usuarios principales y ruta de trama; después la estructura. La mayoría de estilos usa una vista principal única representativa, viendo entrada, salida, zona principal de actividad y puntos de referencia fijos; guion-ciber usa la configuración de cuatro direcciones más abajo; sin sustituir el espacio completo por un bonito detalle.
 
-| 层次 | 设计内容 |
+| Nivel | Contenido de diseño |
 |---|---|
-| 固定骨架 | 墙、门窗、楼梯、柱、道路、水岸等的位置与关系；能支持人物实际行走 |
-| 主要陈设 | 桌、柜、床、屏风、吧台、工位等的用途、材质和朝向 |
-| 前中后景 | 门框/树枝/家具边作前景，活动区域在中景，走廊/窗外/远山作后景延伸 |
-| 光源 | 哪个方向的窗、哪盏灯、太阳位置与时段，哪里产生投影和反射 |
-| 环境 | 季节、天气、植被、地表状态；树种与地域、季节匹配 |
-| 生活/历史痕迹 | 与地点经历有关的磨损、修补、摆放、灰尘；不是默认全场破旧 |
+| Esqueleto fijo | Muros, puertas-ventanas, escaleras, columnas, caminos, orilla de agua: posiciones y relaciones; que soporte caminar real |
+| Mobiliario principal | Mesa, armario, cama, biombo, barra, puesto: uso, material y orientación |
+| Primer/medio/fondo | Marco de puerta/ramas/borde de mueble como primer plano; la zona de actividad, medio; pasillo/ventana/lejanía como extensión de fondo |
+| Fuentes de luz | Qué ventana, qué lámpara, posición solar y tramo horario; dónde proyecta sombra y reflejo |
+| Ambiente | Estación, clima, vegetación, estado del suelo; especie acorde a región y estación |
+| Huellas de vida/historia | Desgaste, reparación, colocación, polvo según la historia del lugar; sin asumir todo deteriorado |
 
-资产场景不出现人物、人影、人体轮廓或剪影。空场仍可叙事：一把未推回的椅子、半杯水表示刚离开；整齐的椅子与打开的投影表示即将开始；墙上挂钩与地面旧轮廓表示搬离。细节必须符合剧本，不额外暗示未发生的事件。
+Los activos de escenario no llevan personas, siluetas humanas ni contornos. El espacio vacío aún narra: una silla sin empujar, medio vaso de agua dicen "acaban de irse"; sillas ordenadas y proyector encendido, "a punto de empezar"; ganchos en la pared y contorno viejo en el suelo, "se mudaron". Los detalles deben cumplir el guion; sin insinuar eventos no ocurridos.
 
-现代室内可从公寓、办公室、会议室、咖啡厅、便利店、医院、教室选功能结构；室外从街道、老巷、小区、天台、地铁口、河岸等选空间骨架。传统空间关注院落、回廊、殿堂、窗棂、飞檐及木石构造。赛博空间先有可辨的中式结构再加入技术系统，不用霓虹代替建筑。
+El interior moderno puede tomar de departamento, oficina, sala de reuniones, cafetería, tienda, hospital, aula; el exterior, de calle, callejón viejo, conjunto, azotea, boca de metro, orilla. El espacio tradicional, atención a patio, corredor, salón, celosía, alero y construcción madera-piedra. El espacio ciber, primero estructura china reconocible y después sistemas técnicos; sin sustituir arquitectura con neón.
 
-构图以平视或能清楚交代布局的视角为起点。真人都市电影可用 24–35mm 式广角/标准视角与较大清晰范围；扁平风用色块遮挡和尺度关系；黏土用微缩布景与适量景深。镜头数值是美术表达，实际参数以当前工具为准。
+La composición parte de la altura de los ojos o un ángulo que aclare la distribución. El cine realista urbano puede usar tipo 24–35 mm, gran angular/estándar y rango de nitidez amplio; el plano, bloques de color y relaciones de escala; el arcilla, maqueta en miniatura y profundidad de campo moderada. Los valores de lente son expresión de arte; los parámetros reales, según la herramienta actual.
 
-### 国风赛博场景四方向设定
+### Configuración de cuatro direcciones de escenario guion-ciber
 
-`3D_guofeng_cyber` 是旧版 11 种画风中场景展示方式的特例，基础与衍生场景均保留四方向资料。其他 10 种仍默认单画面，不将这个布局推广给所有风格。
+`3D_guofeng_cyber` es la excepción entre los 11 estilos antiguos en la forma de mostrar escenarios; base y derivado conservan el material de cuatro direcciones. Los otros 10 siguen por defecto imagen única; sin extender este layout a todos los estilos.
 
-- 同一中心点、同一视点高度，只改变朝向：左上前方 0°、右上右方 90°、左下后方 180°、右下左方 270°，排成 2×2。不是从场景外绕着建筑拍四张外立面。
-- 小空间可采用人眼平视，大尺度都市可采用已确认的高空中心视点；父图一旦确认，变体沿用该中心点和高度，不把高空父图突然降到旧衍生模板的 1.6 米默认值。
-- 建筑、入口、通道、赛博装置与固定陈设在同一世界中有唯一位置；相邻方向的边界、材质、季节和天气能对上。自然光及霓虹等人工光源保持世界位置，受光与阴影随观察方向合理变化，不要求每格都在画面同一侧亮。
-- 旧版 1:1 适合 2×2 排布，实际比例与分辨率须受模型支持并得到确认。若四格无法清楚展示，说明缺口并确认拆为四张同一场景资料图；四图共同属于资产画布中的同一个场景及版本，不能宣称一张单向图已补齐资料。
-- 分镜引用时注明采用哪一方向及其空间关系，输出仍为该镜的单画面，不把资产资料的四格布局带进分镜或视频。
+- Mismo punto central, misma altura de punto de vista; solo cambia la orientación: arriba-izquierda-delante 0°, arriba-derecha-derecha 90°, abajo-izquierda-atrás 180°, abajo-derecha-izquierda 270°, en 2×2. No son cuatro fachadas filmadas rodeando el edificio desde fuera.
+- Espacio pequeño, ojo humano a la altura; escala urbana grande, punto central en altura ya confirmado; una vez confirmada la imagen padre, la variante reutiliza ese centro y esa altura; sin bajar de golpe un padre en altura a los 1,6 m por defecto de la plantilla antigua.
+- Edificio, entrada, pasillo, dispositivo ciber y mobiliario fijo tienen posición única en el mismo mundo; los bordes de direcciones adyacentes, materiales, estación y clima encajan. Luz natural y neón y otras artificiales conservan su posición en el mundo; la iluminación y la sombra varían razonablemente según la dirección; no se exige que en cada casilla brille del mismo lado.
+- El 1:1 antiguo encajaba en 2×2; la proporción y resolución reales deben ser admitidas por el modelo y confirmadas. Si las cuatro casillas no muestran con claridad, explica el hueco y confirma dividir en cuatro imágenes de material del mismo escenario; las cuatro pertenecen al mismo escenario y versión en el lienzo de activos; sin afirmar que una imagen de una sola dirección ya completó el material.
+- Al referenciar en el storyboard, indica qué dirección se adopta y su relación espacial; la salida sigue siendo la imagen única de esa toma; sin llevar el layout de cuatro casillas del activo al storyboard o al video.
 
-### 场景变体
+### Variantes de escenario
 
-| 变体 | 必须保留 | 可以改变及其连带影响 |
+| Variante | Debe conservar | Puede cambiar y efectos en cadena |
 |---|---|---|
-| 时段 | 地点结构、陈设位置、镜头视角和已存在磨损 | 太阳高度/方向、冷暖、影长、窗外亮度、人工灯开关与光源层级 |
-| 天气 | 同一地点、主要布局、未受影响物件 | 雨丝、玻璃雨痕、湿地反射、积雪位置、雾的远近层次；表面变化合乎材质 |
-| 机位/焦段 | 世界结构、实际物件位置、时段天气、世界光源 | 取景范围、透视与遮挡关系、景深；不能把换角度变成换地方 |
-| 明确的剧情状态 | 仍可辨识的空间骨架与连续性线索 | 仅已确认的修复、破损、装饰、布置等，说明原因和适用场次 |
+| Tramo horario | Estructura del lugar, posición de mobiliario, ángulo de cámara y desgaste existente | Altura/dirección del sol, frío-calor, sombra, brillo de ventana, luces artificiales encendidas/apagadas y jerarquía de fuentes |
+| Clima | Mismo lugar, distribución principal, objetos no afectados | Gotas, marcas de lluvia en vidrio, reflejo de mojado, posición de nieve, capas de niebla; los cambios superficiales según el material |
+| Cámara/distancia focal | Estructura del mundo, posición real de objetos, horario-clima, fuente del mundo | Rango de encuadre, perspectiva y oclusión, profundidad de campo; cambiar de ángulo no es cambiar de lugar |
+| Estado de trama explícito | Esqueleto espacial reconocible y pistas de continuidad | Solo reparaciones, daños, decoración y disposición ya confirmados, con motivo y escenas aplicables |
 
-v1.1.8 SOP 默认自动提取同地点时段变化；天气、机位、破损等在用户明确需要后才加入独立设计范围。知识中有这些方法，不等于流程自动扩张。变体沿用父场景展示方式：普通场景单幅，国风赛博四方向设定；四个方向同步改变已确认状态，不能一格白天、另一格夜晚。
+El SOP de v1.1.8 extrae por defecto los cambios de horario del mismo lugar; clima, cámara, daño… se añaden al diseño independiente solo cuando el usuario lo pida. Que el conocimiento tenga estos métodos no expande el flujo. Las variantes reutilizan la forma de exhibición del escenario padre: escena normal, imagen única; guion-ciber, cuatro direcciones; las cuatro direcciones cambian a la vez el estado confirmado; no una casilla de día y otra de noche.
 
-白昼转夜不能只换天空：自然光减弱，路灯/室内灯重新成为主光，反射与投影同步改变。晴转雨不能只加雨线：地面变湿、玻璃挂水、空气与窗光改变。变换视角时保持光源在世界中的位置，重新计算画面中的受光方向。
+De día a noche no basta cambiar el cielo: la luz natural baja; farolas/interiores vuelven a ser la luz principal; reflejos y sombras cambian en conjunto. De soleado a lluvio, no basta añadir gotas: el suelo se moja, el vidrio cuelga agua, el aire y la luz de ventana cambian. Al cambiar el ángulo, conserva la posición de la fuente en el mundo y recalcula la dirección de iluminación en la imagen.
 
-## 道具：结构、材料与剧情状态
+## Utilería: estructura, material y estado de trama
 
-### 判断是否单列及如何展示
+### Juzgar si se lista aparte y cómo exhibirla
 
-道具有独立剧情或视觉作用才建立资产；通用背景陈设可留在场景。写清用途、形状、尺寸关系、结构连接、主辅材质和状态，不用“精致道具”代替可检查信息。
+La utilería se vuelve activo solo con función visual o de trama independiente; el mobiliario de fondo genérico puede quedarse en el escenario. Escribe uso, forma, relaciones de tamaño, conexión estructural, material principal-secundario y estado; sin sustituir por "utilería de calidad" información verificable.
 
-| 类别 | 重点识别信息 |
+| Categoría | Información de reconocimiento clave |
 |---|---|
-| 通讯/电子设备 | 机身轮廓、屏幕与按键、接口、保护壳、开关状态与必要界面 |
-| 餐饮器物 | 杯口、杯柄、器皿容量、材质、内容物及剧情要求的水汽/残留 |
-| 办公/学习用品 | 封面、装订、页边、笔夹、工牌等；文字仅按剧情需要设计 |
-| 出行/随身用品 | 钥匙齿形、伞骨与伞面、包袋结构、肩带、卡片边缘 |
-| 饰品/信物 | 纹样、镶嵌、扣合、刻痕、独特缺口，以及为何可被认出 |
-| 家居/健康用品 | 容器、开口、材质、使用方式所需结构；不凭空补真实个人信息 |
-| 传统/幻想器物 | 时代工艺、木金玉陶等材料、形制和明确的特殊机制/效果 |
+| Comunicación/dispositivos | Contorno del cuerpo, pantalla y botones, puertas, funda, estado de interruptor e interfaz necesaria |
+| Objeto de mesa | Borde de taza, asa, capacidad, material, contenido y vapor/residuo que pida la trama |
+| Oficina/estudio | Tapa, encuadernación, margen, clip de bolígrafo, gafete; el texto solo según la trama |
+| Viaje/personal | Dientes de llave, varillas y tela de paraguas, estructura del bolso, tirilla, borde de tarjeta |
+| Joya/objeto-símbolo | Motivo, engaste, cierre, muesca, mella única y por qué se reconoce |
+| Hogar/salud | Recipiente, apertura, material, estructura que pida el uso; sin inventar datos personales reales |
+| Tradicional/fantasía | Oficio de época, materiales madera-oro-jade-cerámica, forma y mecanismo/efecto especial claro |
 
-多数风格可用正面、侧面、背面加细节的 2×2 展示，主体完整、比例一致，各角度结构对得上。若单张足以识别或用户已确认其他方式，按需求选择。**真人都市电影 `realpeople_modern_city` 默认单张实物静物摄影**：灰背景纸、浅木纹或米白台面，有真实承载面、柔和接触阴影，不套四宫格建模布局。
+La mayoría de estilos puede usar el 2×2 de frontal, lateral, espaldas y detalle; sujeto completo, proporción igual, la estructura de cada ángulo encajando. Si una sola basta o el usuario confirmó otro modo, elige según necesidad. **El cine realista urbano `realpeople_modern_city` usa por defecto foto de objeto único**: papel gris claro, madera clara o encimera blanca, con superficie real y sombra suave de contacto; sin aplicar el layout de modelado de cuatro casillas.
 
-独立道具图不出现人物、手、佩戴者或使用动作；饰品可以平放，武器或工具可以安全静置。背景简洁，道具完整入画，表面细节不被景深虚化掉。资产名称与用途写在画布说明中，不要求生成器把标签画进图里。
+La imagen de utilería independiente no lleva personas, manos, portador ni acción de uso; las joyas pueden ir planas; armas o herramientas, en reposo seguro. Fondo simple, utilería completa en cuadro, el detalle de superficie sin desenfocarse por profundidad de campo. Nombre y uso del activo en la nota del lienzo; no se exige que el generador pinte la etiqueta en la imagen.
 
-### 材质如何表达状态
+### Cómo expresa el material el estado
 
-先确定物件是否新、日常使用、长期使用、受损或封存，再选择具体痕迹。同一材质的老化和损伤有因果顺序；不要给陶瓷生锈、给纸张写金属凹痕。
+Primero determina si el objeto es nuevo, de uso diario, de uso prolongado, dañado o sellado; después elige las huellas. El envejecimiento y el daño del mismo material tienen orden causal; sin oxidar la cerámica ni escribir mella metálica en papel.
 
-| 材质 | 正常质感 | 时间或使用痕迹 | 可读损伤/环境变化 |
+| Material | Textura normal | Huellas de tiempo/uso | Daño/ambiente legible |
 |---|---|---|---|
-| 金属 | 拉丝、锻造或抛光反射，边缘高光 | 接触区磨亮、微划痕、适当氧化 | 凹陷、弯折、断口、锈蚀；雨水成珠或水膜 |
-| 玉/石 | 温润透色或石纹，磨光差异 | 摩挲包浆、边角磨损 | 裂纹、缺口、崩片，保持原纹理身份 |
-| 玻璃 | 通透、边缘折射、真实反射 | 手印、水渍、浅划痕 | 裂线、碎裂、缺片；湿度形成凝结 |
-| 陶瓷 | 釉面柔光、胎釉区别 | 杯口/底磨损、细微开片 | 缺口、裂缝、碎片、露胎 |
-| 木材 | 木纹、漆面与裸木差异 | 包浆、漆面磨损、色泽变深 | 劈裂、断口、虫蛀或烧痕，按剧情选择 |
-| 纸 | 纤维、折痕、吸光表面 | 页边起毛、泛黄、反复翻阅痕迹 | 撕裂、缺角、浸湿起皱、墨迹洇开 |
-| 织物 | 编织、绒感、垂坠与受力褶皱 | 褪色、起毛、受力部位磨薄 | 撕裂、脱线、破洞、湿重贴附或局部污渍 |
-| 皮革 | 皮纹、柔硬、缝线与边油 | 弯折纹、包浆、边缘磨损 | 开裂、破口、表层剥落，五金单独变化 |
-| 塑料/电子面板 | 注塑合模线、哑光/亮面、屏幕反光 | 微划痕、褪色、按键区磨亮 | 崩边、裂口、变形、碎屏、漏液或显示故障 |
+| Metal | Cepillado, forja o pulido reflectante, brillo de borde | Zonas de contacto pulidas, micro-rayaduras, oxidación moderada | Abolladura, doblez, fractura, óxido; gotas o película de agua de lluvia |
+| Jade/piedra | Translucidez tibia o veta, diferencia de pulido | Pátina por fricción, bordes gastados | Grietas, melladuras, astillas; conservando la identidad de la veta original |
+| Vidrio | Transparente, refracción de borde, reflejo real | Huellas de dedos, marcas de agua, rayones leves | Líneas de rotura, estallido, faltantes; humedad forma condensación |
+| Cerámica | Esmalte mate, diferencia de esmalte y masa | Borde/base gastados, craquelado fino | Astillas, grietas, fragmentos, masa expuesta |
+| Madera | Veta, diferencia de pintura y madera desnuda | Pátina, pintura desgastada, color más oscuro | Partidura, fractura, carcoma o quemadura, según la trama |
+| Papel | Fibras, pliegues, superficie que absorbe | Borde enhebrado, amarilleo, huellas de hojear | Rasgón, esquina perdida, arrugado por humedad, tinta que se corre |
+| Textil | Tejido, tacto de pelo, caída y pliegues por tensión | Decoloración, enhebrado, adelgazamiento por uso | Rasgado, hilo suelto, agujero, pegado por humedad o mancha local |
+| Cuero | Veta, dureza, costura y pintura de borde | Líneas de doblez, pátina, bordes gastados | Agrietado, rotura, descamación; la ferratería cambia aparte |
+| Plástico/panel | Línea de molde, mate/brillo, reflejo de pantalla | Micro-rayaduras, decoloración, botones pulidos | Borde astillado, grieta, deformación, pantalla rota, fuga o fallo de display |
 
-上述物理痕迹须译成所选媒介：赛璐璐用线与色面，扁平设计用简洁符号，三维表现表面与反光，黏土保留手工痕迹，真人写实描述摄影机可见的材料行为。不能为扁平道具加写实纤维贴图。
+Estas huellas físicas deben traducirse al medio elegido: celuloid con línea y plano de color; plano, símbolos simples; 3D, superficie y reflejo; arcilla, huella manual; persona real, comportamiento del material visible para la cámara. Sin textura de fibra realista en utilería plana.
 
-道具变体保持原来的轮廓、核心纹样和结构锚点，以及展示机位、背景、光源。状态变化要一眼可辨、原因可追溯。关键残片保留可辨识部分；“被珍藏”可通过包裹与反复开合痕迹表达，“贴身心爱”可通过特定摩挲位置表达，不需要加入持有者的手。崭新状态与重度磨损互斥；电灯/屏幕正常发光与无依据魔法能量也要区分。
+La variante de utilería conserva el contorno original, el motivo central y los anclajes de estructura, y la exhibición: cámara, fondo y fuente. El cambio de estado, reconocible de un vistazo y con causa rastreable. Los fragmentos clave conservan la parte identificable; "querido" puede expresarse con envoltura y huellas de abrir-cerrar; "íntimo" con posiciones de fricción; sin añadir la mano del portador. Estado nuevo y desgaste pesado se excluyen; la pantalla que brilla normal y la energía mágica sin fundamento también se distinguen.
 
-SOP 不自动提取道具衍生；仅对用户明确的额外状态需求使用这些方法，并单独确认范围。
+El SOP no deriva utilería automáticamente; estos métodos solo se usan para necesidades de estado extra explícitas del usuario, con alcance confirmado por separado.
 
-## 可直接填充的提示词模板
+## Plantillas de prompt rellenables directamente
 
-方括号内填已确认内容，删除不适用项；以下是语义模板，不要求当前工具具有同名字段。参考必须绑定实际图片输入，单写“参考某路径”不构成参考图。专用引用标记仅在所选模型和当前工具确实支持时使用。
+En los corchetes va el contenido confirmado; borra lo no aplicable; son plantillas semánticas; no se exige que la herramienta actual tenga campos homónimos. La referencia debe vincularse a una entrada real de imagen; escribir solo "referenciar cierta ruta" no hace imagen de referencia. Las marcas de referencia dedicadas solo si el modelo elegido y la herramienta actual las admiten de verdad.
 
-### 基础角色
+### Personaje base
 
 ```text
 [所选画风与媒介]的角色设定资料，[角色名/身份/年龄阶段]。
@@ -165,11 +165,11 @@ SOP 不自动提取道具衍生；仅对用户明确的额外状态需求使用�
 [简洁背景]，[符合媒介的展示光照]；不加入剧情环境或手持道具，不加标签叠字。
 ```
 
-角色衍生把开头换成“以已绑定的父图作为身份参考”，逐项写“不变：[脸/体型/发色/站姿]；仅改变：[妆容/发型/内搭/主服/鞋/配饰]”，再复用视图规范。不要把所有层都改一遍。
+El derivado de personaje cambia el inicio por "tomar la imagen padre ya vinculada como referencia de identidad" y escribe "invariante: [cara/complexión/color de pelo/postura]; solo cambia: [maquillaje/peinado/segunda capa/prenda/zapato/accesorio]"; después reutiliza las normas de vista. Sin cambiar todas las capas.
 
-### 基础场景与场景变体
+### Escenario base y variante de escenario
 
-下面是单画面场景模板；国风赛博改用其后的四方向模板，不能把“单幅/不拼多视图”与四格要求混写。
+La plantilla siguiente es de escena única; guion-ciber usa la plantilla de cuatro direcciones posterior; sin mezclar "imagen única/sin multi-vista" con el requisito de cuatro casillas.
 
 ```text
 [所选画风与媒介]，[地点名称与功能]，单幅空间主视图，[时代地域]，[时段/季节/天气]。
@@ -179,7 +179,7 @@ SOP 不自动提取道具衍生；仅对用户明确的额外状态需求使用�
 [材料与必要的使用痕迹]；无人、无人影或人体轮廓，不拼成多视图，不加画外叠字。
 ```
 
-国风赛博模板：
+Plantilla de guion-ciber:
 
 ```text
 国风赛博三维场景四方向设定，[地点功能、时代地域、中式结构与技术系统]，[统一时段/季节/天气]。
@@ -189,11 +189,11 @@ SOP 不自动提取道具衍生；仅对用户明确的额外状态需求使用�
 [PBR材质、中式形制、具体科技部件与必要使用痕迹]；四向季节天气一致，无人物、人影、人体或动物轮廓，不加画外标签水印。
 ```
 
-四方向变体以已绑定父图为参考，锁定四向布局、中心点、高度、建筑与装置位置，再写各方向同步发生的时段/天气等已确认变化；状态改变不等于新建另一个地点。
+La variante de cuatro direcciones toma la imagen padre ya vinculada como referencia; bloquea el layout de cuatro direcciones, centro, altura, edificios y dispositivos; después escribe los cambios confirmados (horario/clima…) que ocurren a la vez en cada dirección; cambiar de estado no es crear otro lugar.
 
-场景变体示例：以已绑定的“庭院·日景”父图为参考，保持院门、廊柱、石桌、植被位置与同一机位，仅改为夜景；天光减弱成冷蓝环境，门侧两盏已设灯笼亮起，石桌与地面的暖色投影服从灯笼位置；仍为同一个无人庭院。未确认下雨就不增加湿地反射。
+Ejemplo de variante de escenario: con la imagen padre ya vinculada "Patio·día" como referencia, conserva puerta de patio, columnas, mesa de piedra, vegetación y la misma cámara; solo cambia a noche; la luz de cielo baja a ambiente azul frío; las dos lámparas del lado de la puerta ya colocadas se encienden; las sombras cálidas de la mesa y el suelo obedecen a las lámparas; sigue siendo el mismo patio sin personas. Sin lluvia confirmada, no se añade reflejo de mojado.
 
-### 基础道具与道具变体
+### Utilería base y variante de utilería
 
 ```text
 [所选画风与媒介]，[道具名/类型]独立静物，[用途对应的结构]，[形状与尺寸关系]。
@@ -202,29 +202,29 @@ SOP 不自动提取道具衍生；仅对用户明确的额外状态需求使用�
 [背景与承载方式]，[符合媒介的光照及投影]，关键细节清楚，不加标签水印。
 ```
 
-道具变体示例：以已绑定的“旧信封”父图为参考，保留纸色、封口、折痕位置和同一静物机位，仅改为淋雨后；纸面局部吸水变深、边缘微卷、既有墨迹轻微洇开，保持可辨字形与封口结构；不擅自添加撕裂、烧焦或新文字。
+Ejemplo de variante de utilería: con la imagen padre ya vinculada "sobre viejo" como referencia, conserva color del papel, cierre, posición de pliegues y la misma cámara de bodegón; solo cambia a después de la lluvia; el papel oscurece en zonas por absorción, los bordes se enroscan levemente, la tinta existente se corre un poco; conservando las letras legibles y la estructura del cierre; sin añadir rasgones, quemaduras ni texto nuevo por tu cuenta.
 
-### 负向约束的选择
+### Elección de restricciones negativas
 
-先排除与当前任务直接冲突的内容，再加少量确有风险的缺陷词。不要把所有旧负词整段粘贴。
+Primero excluye lo que choque directamente con la tarea; después añade unas pocas palabras de defecto con riesgo real. Sin pegar todo el bloque de negativos viejos.
 
-| 任务 | 适用的约束方向 | 不应机械加入 |
+| Tarea | Dirección de restricción aplicable | No añadir mecánicamente |
 |---|---|---|
-| 角色设定 | 不同人拼图、脸漂移、漏视图、裁头脚、错误肢体、服装跨视图改变 | 一律禁止居中/棚拍，或规定所有人物同身高肤色 |
-| 场景资产 | 人物、人影、结构变形、无来源光影、覆盖空间的大字；单画面分支再排除拼贴多视图 | 禁止国风赛博已确认的四方向资料，或禁止剧情需要的路牌、书信、室内设备 |
-| 独立道具 | 手/人物、悬浮结构、视图不一致、无依据改变材质 | 禁止本身确会发光的屏幕/灯，或同时要求崭新与磨损 |
-| 画风 | 与所选媒介矛盾的照片/三维/二维词，具体到该分支 | 给赛璐璐加“禁止赛璐璐”，给真人电影一律禁止颗粒 |
+| Personaje | Personas distintas pegadas, cara que flota, vistas faltantes, cabeza/pies cortados, extremidades equivocadas, ropa que cambia entre vistas | Prohibir siempre centrado/estudio, o fijar igual altura y tono para todos |
+| Escenario | Personas, siluetas, estructura deformada, luz-sombra sin fuente, letras grandes sobre el espacio; en rama de imagen única, además colajes multi-vista | Prohibir las cuatro direcciones confirmadas de guion-ciber o la señal, carta o equipo que la trama necesita |
+| Utilería independiente | Manos/personas, estructura flotante, vistas inconsistentes, cambio de material sin fundamento | Prohibir pantallas/lámparas que sí brillan, o pedir a la vez nuevo y desgastado |
+| Estilo | Palabras foto/3D/2D que contradigan el medio elegido, concreto a esa rama | Añadir "prohibido celuloid" al celuloid; prohibir siempre el grano al cine real |
 
-模型不支持独立负向提示词时，将必要要求写成正向可见条件，例如“同一人物的四角度、头脚完整、背景简洁、服装一致”。分辨率与比例使用已确认且受支持的实际参数，“4K/8K”文字不等于实际输出尺寸。
+Cuando el modelo no admite prompt negativo independiente, escribe los requisitos necesarios como condiciones positivas visibles, por ejemplo "cuatro ángulos de la misma persona, cabeza y pies completos, fondo simple, ropa coherente". Resolución y proporción usan parámetros reales confirmados y admitidos; el texto "4K/8K" no es el tamaño real de salida.
 
-## 生成前与回读验收
+## Verificación previa a la generación y por relectura
 
-生成前核对设计卡、提示词、参考图和参数是否同一版本；沿用已确认范围，不新增未授权批次。设计稿、排队、生成中、候选、已选用须分清，不能跳过主流程的确认点。
+Antes de generar, coteja que tarjeta de diseño, prompt, imagen de referencia y parámetros son de la misma versión; reutiliza el rango confirmado; sin lotes nuevos sin autorizar. Diseño, cola, generando, candidata y adoptada se distinguen; sin saltarse los puntos de confirmación del flujo principal.
 
-- 角色：与其他角色区分明显，面部与正侧背是同一人，衣服和鞋齐全，未擅改年龄、体型、肤发识别点；真人、黏土、扁平等材质各自成立。
-- 场景：地点布局可读且连续，没有偷偷加入人影；光源可解释，空间与材质符合风格，时段/天气变化产生了正确连带影响。国风赛博还须核对前/右/后/左排布、同中心点同高度、四向地标衔接和统一状态，不能只验收其中一格。
-- 道具：轮廓、结构和关键纹样可辨，材质/状态合理，没有手或持有者；真人都市电影的单张静物有可信承载与投影。
-- 变体：实际用了确认父图；只改变允许项；不变项、状态差异和适用集场均可回读。
-- 通用：提示词无互斥指令，真实图片可访问；看实际结果后记录问题和选用结论，不以“工具返回成功”代替视觉验收。
+- Personaje: distinto de los demás; cara y frontal-lateral-espalda de la misma persona; ropa y zapatos completos; sin cambios arbitrarios de edad, complexión o puntos de piel-cabello; persona real, arcilla, plano… cada material se sostiene solo.
+- Escenario: distribución legible y continua; sin siluetas añadidas en secreto; fuente explicable; espacio y material según el estilo; los cambios de horario-clima produjeron los efectos en cadena correctos. Guion-ciber además verifica el orden frente/derecha/atrás/izquierda, mismo centro y misma altura, enlace de hitos de las cuatro direcciones y estado unificado; sin validar solo una casilla.
+- Utilería: contorno, estructura y motivo clave reconocibles; material/estado razonable; sin manos ni portador; la foto única del cine realista urbano con soporte y sombra creíbles.
+- Variante: usó de verdad la imagen padre confirmada; solo cambia lo permitido; los ítems invariantes, diferencias de estado y escenas aplicables se pueden releer.
+- General: prompts sin instrucciones excluyentes; las imágenes reales accesibles; tras ver el resultado, registra problemas y conclusión de adopción; sin sustituir la validación visual por "la herramienta devolvió éxito".
 
-通过验收并获用户选用确认后，才将真实图片引用写入资产主记录及受影响分集。修订只针对失败项，保留已确认图与候选，不默认覆盖全部资产。
+Tras pasar la validación y la confirmación de adopción del usuario, recién se escribe la referencia real de la imagen en el registro maestro de activos y en los episodios afectados. La revisión atiende solo a los ítems fallidos; conserva las imágenes confirmadas y las candidatas; sin sobrescribir por defecto todos los activos.

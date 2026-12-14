@@ -1,195 +1,195 @@
-# 编剧与改编方法
+# Método de guion y adaptación
 
-本文件把故事骨架、改编策略、单集编剧及监督方法合并为可直接执行的知识。使用时先读本节，再读当前阶段对应章节；类型专属方法见 [叙事类型](narrativeGenres.md)。无需访问旧版目录或调用旧版技能。
+Este archivo fusiona esqueleto de historia, estrategia de adaptación, guion por episodio y supervisión en conocimiento directamente ejecutable. Al usarlo, primero esta sección y después el capítulo de la fase actual; los métodos exclusivos de tipo están en [Tipos narrativos](narrativeGenres.md). No hace falta acceder a directorios antiguos ni llamar skills antiguas.
 
-## 适用顺序
+## Orden de aplicación
 
-1. 用户已确认的故事事实、改编边界、类型、结局、画幅、时长和发行要求优先。
-2. 按叙事类型选择方法：家庭的日常、青春的碎片、史诗的群像、仙侠的留白都有叙事价值，不能被商业短剧的快节奏模板统一删除。
-3. 本文件的短剧节奏、字数、卡点比例是制定方案的参考；采用哪些、为何采用，写入项目决策，不能冒充平台规则或效果保证。
-4. 文本创作不改变已确认剧情来迁就假定模型弱点。进入生成前读取真实模型能力，再决定是否拆镜、替代呈现或请用户调整。
-5. 方法必须变成具体人物、集数、场景和动作的决定；只写“加强冲突、提升密度”不算执行。
+1. Primero van los hechos de historia, límites de adaptación, tipo, final, formato, duración y requisitos de distribución ya confirmados por el usuario.
+2. Elige el método según el tipo narrativo: lo cotidiano de la familia, los fragmentos de juventud, el coro épico y el espacio en blanco del xianxia tienen valor narrativo; no pueden borrarse todos con la plantilla de ritmo rápido del drama comercial corto.
+3. El ritmo de corto, los conteos y las proporciones de puntos de pago de este archivo son referencia para el plan; cuáles se adoptan y por qué, se escribe en las decisiones del proyecto; sin hacerse pasar por reglas de plataforma ni garantía de efectos.
+4. La creación de texto no cambia la trama confirmada para acomodar supuestas debilidades del modelo. Antes de generar, lee las capacidades reales del modelo y después decide si partir planos, sustituir la presentación o pedir al usuario ajustar.
+5. El método debe convertirse en decisiones concretas de personaje, episodio, escena y acción; solo escribir "reforzar conflicto, subir densidad" no es ejecución.
 
-## 事件判断与三种密度
+## Juicio de eventos y tres densidades
 
-先区分事件与情节：事件是发生了什么，情节还要说明为什么发生、怎样改变冲突、给人物造成什么不可逆的变化。
+Primero distingue evento y trama: el evento es lo que pasó; la trama además explica por qué pasó, cómo cambia el conflicto y qué cambio irreversible causa al personaje.
 
-| 判断维度 | 执行问题 | 应写入的证据 |
+| Dimensión de juicio | Pregunta de ejecución | Evidencia a escribir |
 |---|---|---|
-| 情绪密度 | 观众此刻感受什么？由什么可见行为触发？是否一直同一种强度？ | 情绪目标、触发动作、前后强度变化 |
-| 信息密度 | 新知道什么？为何现在必须知道？一句话能否同时塑造人物、传递冲突？ | 新信息、知情者、释放位置 |
-| 情节密度 | 上一事件的结果怎样成为本事件原因？冲突升级/反转了吗？处境改变了吗？ | 因果承接、行动、结果、下一步压力 |
+| Densidad emocional | ¿Qué siente el espectador ahora? ¿Qué conducta visible lo dispara? ¿Siempre la misma intensidad? | Objetivo emocional, acción detonante, cambio de intensidad antes/después |
+| Densidad informativa | ¿Qué se acaba de saber? ¿Por qué hay que saberlo ahora? ¿Una frase puede a la vez dar forma al personaje y transmitir el conflicto? | Información nueva, quién se entera, dónde se libera |
+| Densidad de trama | ¿Cómo el resultado del evento anterior se vuelve causa de este? ¿El conflicto escala/gira? ¿Cambia la situación? | Enlace causal, acción, resultado, presión siguiente |
 
-- 事件表只记录来源实际有的内容，不为了满足密度而编造；需要强化的地方另列改编提案。
-- 主线关系：强＝直接推动主角目标或人物弧；中＝补充关系、规则或必要伏笔；弱＝过渡、气氛。弱不等于自动删除，须结合类型功能判断。
-- 信息取舍用“快、准、新、无”：及时给必要信息、表达准确、每段有增量、删去无叙事作用的重复。悬疑的延迟揭示和温情的沉默也可以承载增量。
-- 单集因果骨架：承接上集结果 → 新阻碍/冲突变化 → 做出选择并付出代价或得到收获 → 引出下一步或兑现终局。日常、过渡和留白段落可由关系/信息/情绪增量承接，不强造选择与冲突。终集按已确认结局闭合，只有用户要求开放结局或续季时才留后续悬念；不要以堆事件、堆反转替代推进。
+- La tabla de eventos solo registra lo que la fuente trae de verdad; sin inventar para cumplir densidad; lo que haya que reforzar se lista aparte como propuesta de adaptación.
+- Relación de línea principal: fuerte = empuja directamente la meta o el arco del protagonista; media = complementa relación, reglas o pistas necesarias; débil = transición, ambiente. Débil no es borrado automático; se juzga con la función del tipo.
+- La selección de información usa "ráplica, precisa, nueva, sin": dar a tiempo la necesaria, expresar con precisión, incremento en cada tramo, borrar repetición sin función narrativa. El retardo del suspenso y el silencio de la ternura también pueden soportar incremento.
+- Esqueleto causal por episodio: hereda el resultado del anterior → obstáculo nuevo/cambio de conflicto → elige y paga costo o recoge ganancia → abre el siguiente o cobra el final. Los tramos cotidianos, de transición y en blanco pueden enlazar con incremento de relación/información/emoción; sin fabricar elección y conflicto. El episodio final cierra según el final confirmado; solo con final abierto o segunda temporada pedidos se conserva el suspense posterior; sin sustituir el avance por montar eventos y giros.
 
-## 故事核、矛盾与结构
+## Núcleo de la historia, contradicción y estructura
 
-故事核先写成一句话：`谁为了什么，在什么阻碍下必须如何选择，观众为何在意`。再写人物内在问题，如复仇与原谅、自由与责任；外部冲突应不断迫使他面对这个问题。
+El núcleo se escribe primero en una frase: `quién, por qué, con qué impedimento, debe elegir cómo, y por qué le importa al espectador`. Después el problema interno del personaje, como venganza y perdón, libertad y responsabilidad; el conflicto externo debe forzarlo a enfrentarlo sin parar.
 
-矛盾是持续存在的欲望与阻碍，冲突是人物为解决矛盾采取的行动。用四级阶梯检查升级，而非只加吵架和打斗：
+La contradicción es el deseo y el impedimento persistentes; el conflicto es la acción del personaje para resolverla. Usa la escalera de cuatro niveles para revisar la escala; no solo sumar peleas:
 
-1. 欲望与阻碍成立：想得到某物，但另一方控制它。
-2. 强化：欲望紧迫、阻碍有力，形成不能两全的选择。
-3. 深化：双方欲望都有可理解的理由，选择变难，而非把对手写成纯工具。
-4. 升级：主角行动引出更严重且不能轻易撤回的后果，新冲突来自前因。
+1. Deseo e impedimento se sostienen: quiere algo, pero el otro lo controla.
+2. Refuerzo: deseo urgente, impedimento fuerte; elección de no poder tener ambas.
+3. Profundización: ambos deseos con razones comprensibles; la elección se complica; sin escribir al rival como herramienta pura.
+4. Escalada: la acción del protagonista trae consecuencias más graves e irreversibles; el conflicto nuevo nace de la causa anterior.
 
-- 集中的商业短剧可用“大三角”：主角、主要对手、关键关系/势力构成主矛盾；次矛盾逐个解决，再进入下一个。约 3–4 位核心角色便于聚焦，但群像项目按已确认人物线组织。
-- 三幕按功能编排：建立规则、欲望与危机；发展计划、对抗与代价；兑现选择、高潮和结局/新问题。每幕记录核心问题、来源范围、集数、幕末转折。
-- 情绪曲线避免无变化地拉满：积累 → 小释放 → 更强压力 → 关键兑现 → 消化余韵。核心情绪贯穿，辅助情绪服务它，不能因一个刺激桥段突然换成另一种剧。
-- 人物弧模板：`初始信念/状态 → 触发事件 → 以旧方式行动 → 代价迫使反思 → 新选择 → 最终状态`。各阶段需有行动证据，不能只在结尾宣称长大。
+- El drama comercial corto concentrado puede usar el "gran triángulo": protagonista, rival principal y relación/fuerza clave forman la contradicción principal; las secundarias se resuelven una a una y se pasa a la siguiente. ~3–4 personajes nucleares facilitan el foco; los proyectos de coro se organizan por las líneas de personaje confirmadas.
+- Los tres actos se ordenan por función: establecer reglas, deseo y crisis; desarrollar plan, confrontación y costo; cobrar elección, clímax y final/problema nuevo. En cada acto registra la pregunta central, el rango de fuente, los episodios y el giro de final de acto.
+- La curva emocional evita el tope sin cambio: acumulación → pequeña liberación → presión más fuerte → cobro clave → digestión y eco. La emoción central atraviesa; las auxiliares la sirven; sin cambiar de drama de golpe por un tramo estimulante.
+- Plantilla de arco: `creencia/estado inicial → evento detonante → actúa a la manera vieja → el costo fuerza la reflexión → nueva elección → estado final`. Cada fase necesita evidencia de acción; sin solo declarar al final que "creció".
 
-## 人物小传、代入与关系
+## Biografía, empatía y relaciones
 
-每个核心人物先写五要素：身份（姓名、职业、关系、故事作用）；特征（能力、习惯、记忆点）；境遇（处境、目标、动机）；行动（动机驱动的做法）；结局方向（该行动通向哪里）。只写主线会用到的信息。
+Cada personaje central primero con cinco elementos: identidad (nombre, oficio, relación, papel en la historia); rasgos (capacidades, hábitos, puntos de memoria); situación (circunstancia, meta, motivación); acción (qué hace movido por la motivación); dirección del destino (hacia dónde conduce esa acción). Solo información que usará la línea principal.
 
-主角补充：
+El protagonista suma:
 
-- 代入入口：普通处境、外部压力、尊严、值得保护的情感及反差。人物有责任或灰度时保留真实复杂性，不套用“必须完全无责”的模板。
-- 反差两面：表面与内里是什么，各由何种事件触发；不能没有过渡地换性格。
-- 能力边界：能做什么、不能做什么、启动条件、次数/资源限制、使用代价；不存在特殊能力的故事不硬加“金手指”。
-- 说话方式：句长、用词、句式、回避方式、常用语，以及压力下口吻怎样变化。遮掉名字仍应能分辨主要人物。
-- 出场七种入口：局部细节、关键动作、配角反应、先闻声音、环境反差、标志道具、氛围铺垫。选最能暴露人物欲望和性格的一种，写出具体登场动作。
+- Puerta de empatía: situación común, presión externa, dignidad, afecto que proteger y contraste. Con responsabilidad o grises, conserva la complejidad real; sin aplicar la plantilla "debe ser totalmente inocente".
+- Las dos caras del contraste: qué es por fuera y por dentro, y qué evento dispara cada una; sin cambiar de carácter sin transición.
+- Límites de capacidad: qué puede, qué no, condiciones de activación, límites de veces/recursos, costo de uso; en historias sin poderes especiales, no se añade "dedo de oro".
+- Manera de hablar: longitud de frase, vocablo, sintaxis, formas de esquivar, muletillas y cómo cambia el tono bajo presión. Tapando el nombre, aún se deben distinguir los personajes principales.
+- Siete entradas de aparición: detalle local, acción clave, reacción del secundario, oír primero la voz, contraste ambiental, objeto insignia, preparación de atmósfera. Elige la que mejor exponga deseo y carácter; escribe la acción de entrada concreta.
 
-对手需有合理动机、资源、底线和自己的损失；配角需说明其选择怎样推动主线。关系张力来自相互需要又互相阻碍，不能靠随意误会反复拖延。
+El rival necesita motivación, recursos, línea roja y pérdidas propias; el secundario, explicar cómo su elección empuja la línea principal. La tensión viene de necesitarse y a la vez estorbarse; sin retrasar con malentendidos al azar.
 
-情感搭档先选互补或冲突维度，再写互动：一人谨慎、一人冲动会怎样共同做决定；同一人物在公开场合和亲密关系里如何表现不同侧面。不要只贴流行人设标签。
+La pareja afectiva primero elige dimensión complementaria o de conflicto y después escribe la interacción: uno preciso, otro impulsivo, ¿cómo deciden juntos?; el mismo personaje en lo público y en lo íntimo, ¿qué caras muestra? Sin solo pegar etiquetas de personaje de moda.
 
-旧版市场人物模型可作为角色选项：主动蛰伏、能力、义气、专属软肋；主动觉醒、自爱、敢争取、对外坚定对内柔软。按角色实际需求取用，不由性别强制分配。
+Los modelos de personaje de mercado de la versión antigua pueden servir de opción: activo que se oculta, capacidad, lealtad, punto blando propio; despertar activo, amor propio, atreverse a luchar, firme hacia afuera y blando hacia adentro. Úsalos según la necesidad real del personaje; sin asignar por género.
 
-## 信息差、钩子与反转
+## Brecha de información, ganchos y giros
 
-每个关键段落填写：`真实事实｜主角知道什么｜对手知道什么｜观众知道/误以为什么｜本段揭示什么｜下段还欠什么`。
+En cada tramo clave rellena: `hecho real | qué sabe el protagonista | qué sabe el rival | qué sabe/qué cree el espectador | qué revela este tramo | qué sigue debiendo el siguiente`.
 
-| 知情关系 | 主要作用 | 落地方式 |
+| Relación de conocimiento | Función principal | Forma de materializar |
 |---|---|---|
-| 主角与观众知道，对手不知道 | 等待行动兑现、身份或能力被承认 | 先给真实底牌，再看对手误判及后果 |
-| 对手与观众知道，主角不知道 | 担忧角色接近危险 | 让观众看到主角视线之外的陷阱 |
-| 观众知道，双方角色不知道 | 等待相认、解开关系 | 同一事实分散在双方行动中，观众先连起来 |
-| 观众跟随一方，只知局部 | 共同调查、共同受骗 | 每次增加可核对线索，不凭空补答案 |
+| Protagonista y espectador saben; el rival no | Esperar que la acción se cobre, la identidad o capacidad reconocida | Primero la carta real; después el error del rival y su consecuencia |
+| Rival y espectador saben; el protagonista no | La preocupación acerca al personaje al peligro | Que el espectador vea la trampa fuera de la mirada del protagonista |
+| El espectador sabe; los dos personajes no | Esperar el reencuentro, desatar la relación | Un mismo hecho repartido en la acción de ambos; el espectador lo une primero |
+| El espectador sigue a uno; solo sabe lo parcial | Investigar juntos, ser engañados juntos | Cada vez, pista verificable; sin responder de la nada |
 
-钩子可来自下一步行动、对手反击、第三方态度；功能上选择智识疑问、悬念、关系情感、世界观新规则。商业短剧也可用身份颠覆、胜负逆转、关系裂变或真相揭示。解决一个阶段问题后再提出主线新问题，不以永不兑现吊胃口。
+El gancho puede venir de la siguiente acción, el contraataque del rival, la actitud de un tercero; en función, elige duda intelectual, suspense, emoción de relación, regla nueva del mundo. El drama comercial corto también puede usar inversión de identidad, revés de victoria, fractura de relación o revelación de verdad. Resuelto un problema de etapa, plantea el nuevo de la línea principal; sin quedar colgado con lo que nunca se cobra.
 
-全局反转的三种方法：
+Tres métodos de giro global:
 
-1. 预期误导：展示真实线索 → 利用常见理解建立错误结论 → 由另一真实细节推翻结论；回看时仍成立。
-2. 人设重释：建立角色标签 → 埋入不完全符合标签的行为 → 揭示另一面。改变主角已确认的核心价值必须获用户同意。
-3. 动机置换：行为同时符合表层和深层动机 → 提供双轨证据 → 揭示深层动机，使旧行动获得新解释。
+1. **Expectativa engañada:** mostrar la pista real → usar la comprensión común para instalar una conclusión errónea → otra detalle real la derriba; al releer, sigue valiendo.
+2. **Relectura de personaje:** establecer la etiqueta → sembrar conductas que no la cumplen del todo → revelar la otra cara. Cambiar el valor central ya confirmado del protagonista requiere el consentimiento del usuario.
+3. **Sustitución de motivación:** la conducta cumple a la vez motivación superficial y profunda → dar evidencia de doble vía → revelar la profunda, dando nueva lectura a la acción vieja.
 
-单集反转的三种方法：常用道具的真实功能被重新理解；情绪预期落空后由人物行动完成回弹；真实局部画面产生误判、再以全貌揭示。别连续重复同一招，也别为反转改变已展示的客观事实。
+Tres métodos de giro por episodio: la función real de una utilería conocida se relee; la expectativa emocional defraudada rebota con la acción del personaje; un fotograma local real produce lectura errónea y se revela con el panorama. Sin repetir el mismo truco seguido; sin cambiar por el giro hechos objetivos ya mostrados.
 
-伏笔登记模板：
+Plantilla de registro de pistas:
 
-| 反转/兑现 | 来源事实 | 观众初始理解 | 预埋集/场及细节 | 揭晓集/场 | 揭晓后如何解释旧细节 |
+| Giro/cobro | Hecho de origen | Comprensión inicial del espectador | Episodio/escena y detalle sembrado | Episodio/escena del descubrimiento | Cómo explica los detalles viejos tras descubrir |
 |---|---|---|---|---|---|
-| 具体转变 | 可读来源 | 合理但不完整的判断 | 先于揭晓 | 实际位置 | 因果、道具及行为均相容 |
+| Cambio concreto | Fuente legible | Juicio razonable pero incompleto | Antes del descubrimiento | Posición real | Causalidad, utilería y conducta compatibles |
 
-重大反转先登记再写剧本；数量按篇幅与类型取舍。旧版约三个大反转、单集聚焦一个反转可用作减法参考，不强制无反转的温情戏制造骗局。
+Los giros mayores se registran antes de escribir el guion; la cantidad según extensión y tipo. Los ~tres giros grandes antiguos y el foco de un giro por episodio sirven de referencia de sustracción; no se fuerza una estafa en un drama de ternura sin giros.
 
-## 改编取舍与世界观
+## Criterios de adaptación y mundo de referencia
 
-把旧版八项原则落实为可审查的决定：可视化表达、精简台词、有变化的节奏、主线贡献、可理解的信息、明确情绪、开篇期待、动作优先。情绪和节奏不能成为破坏已确认因果的借口。
+Convierte los ocho principios antiguos en decisiones revisables: expresión visual, diálogo recortado, ritmo con cambio, contribución a la línea principal, información comprensible, emoción clara, expectativa de apertura, acción primero. Emoción y ritmo no son excusa para romper la causalidad confirmada.
 
-- 优先压缩：重复交代、相同手段重复冲突、无人物或关系增量的闲聊、无法直接呈现的大段说明。
-- 优先保留：人物关键选择、关系变化、高潮的因果铺垫、信息差线索、角色记忆点、兑现前的情绪积累，以及类型不可替代的日常/静默。
-- 替代方法：连续过程缩成蒙太奇；一次已知背景用一句自然对白补足；心理活动换成行为、视线、环境反馈；完全无功能的内容删除。
-- 原创改编可从元素、视角、有关联的类型融合、具体冲突机制寻找变化。忠实原著项目不为了“创新”私改设定。不能声称未核查的桥段在市场出现过多少次。
-- 世界观分段回答：本段需要哪个规则？怎样从行动后果看出？由谁引出？解释到暗示还是明确？观众跟随谁？下一次补充在哪一集？
-- 对话使用符合人物时代、职业和项目风格的语言。旧版泛化替换现实官职、夸张货币与禁用诗化语言的偏好，不当作事实或合规要求。
-- AI 制作约束记录具体困难和候选表达，如多人接触、频繁换装、复杂空间连续性；先保留剧情目标，再按当前模型选择制作方法。
+- Prioridad de compresión: repetición de contexto, conflicto repetido con el mismo medio, charla sin incremento de personaje o relación, largas explicaciones que no se pueden presentar directamente.
+- Prioridad de conservación: elección clave del personaje, cambio de relación, preparación causal del clímax, pistas de brecha, puntos de memoria del personaje, acumulación emocional antes del cobro y lo cotidiano/silencio insustituible del tipo.
+- Métodos sustitutos: proceso continuo → montaje; un fondo ya conocido, una frase de diálogo natural; actividad psicológica → conducta, mirada, respuesta del entorno; contenido sin función, borrar.
+- La adaptación original puede buscar variación en elementos, punto de vista, fusión de tipos relacionados y mecanismos concretos de conflicto; los proyectos fieles no cambian ajustes por "innovar". No se afirma cuántas veces apareció un tramo en el mercado sin verificarlo.
+- El mundo de respuesta por tramos: ¿qué regla necesita este tramo? ¿Cómo se ve en las consecuencias de la acción? ¿Quién la introduce? ¿Explicación hasta insinuación o explícita? ¿A quién sigue el espectador? ¿En qué episodio el siguiente complemento?
+- El diálogo usa el lenguaje propio de la época, el oficio y el estilo del proyecto. Las preferencias antiguas de sustituir cargos reales, exagerar monedas y prohibir el lenguaje poético no se toman como hechos ni requisitos de cumplimiento.
+- Las restricciones de producción IA registran dificultades concretas y expresiones candidatas: contacto de varias personas, cambios frecuentes de ropa, continuidad espacial compleja; primero conserva el objetivo de trama; después elige el método según el modelo actual.
 
-策略模板：
+Plantilla de estrategia:
 
 ```text
-原则：名称 / 优先级 / 正面做法 / 负面边界 / 对应集场
-取舍：来源章场 / 保留或压缩或合并或删除 / 理由 / 替代方式 / 对人物弧与伏笔的影响
-世界观：设定 / 首次出现 / 行动证据 / 解释程度 / 锚点角色 / 观众视点 / 后续补充
-连续性：人物口吻与行为 / 外观与道具状态 / 情绪基调 / 需要保留的类型方法
+Principio: nombre / prioridad /acción positiva / límite negativo / episodio y escena correspondientes
+Criterio: capítulo y escena de origen / conservar o comprimir o fusionar o borrar / razón / forma sustituta / impacto en arco y pistas
+Mundo: ajuste / primera aparición / evidencia en acción / grado de explicación / personaje ancla / punto de vista del espectador / complemento posterior
+Continuidad: tono y conducta del personaje / apariencia y estado de utilería / tono emocional / método de tipo a conservar
 ```
 
-## 单集情绪、动作与台词
+## Emoción, acción y diálogo por episodio
 
-- 情绪先定一个核心和一个辅助，再定结尾感受。爆点是意外改变认知，虐点是重要关系或目标遭受损失，爽点是积累后的能力/秩序/归属兑现；类型需要甜、温暖、惆怅时照样成立。
-- 情绪有四条表现通道：行动（握紧又松开的手）、语言（改口、停顿、节奏变化）、环境（声音或空间改变）、必要独白。优先写可见动作，不每句加情绪括号。
-- 商业爽感可用“受压/误判 → 主动反击 → 他人态度变化 → 实际收获”；感情戏可用“误会 → 关系疏离 → 真相与行动 → 修复”；家庭可用“困境 → 求助受阻 → 主动援手 → 关系靠近”。这些是因果模板，不是替代人物选择的套路。
-- 拉扯要有新依据：建立期待 → 暂时接近 → 新代价或误判打断 → 人物调整行动 → 更深兑现。反复原地误会不增加张力。
-- 开篇尽快让观众理解主角处境、目标、动机与类型承诺。商业快节奏项目可直接进入极端困境、身份反差或关系冲击；其他类型用一个有意义的异常、动作或日常变化建立期待。
+- Primero un núcleo y uno auxiliar; después el sentimiento de cierre. El punto de impacto es un inesperado que cambia la cognición; el punto de sufrimiento, una relación o meta importante que sufre daño; el punto de placer, la capacidad/orden/pertenencia acumulados que se cobran; cuando el tipo pide dulzura, calidez o melancolía, también valen.
+- La emoción tiene cuatro canales: acción (la mano que aprieta y suelta), lenguaje (cambio de frase, pausa, cambio de ritmo), entorno (sonido o espacio que cambia) y monólogo necesario. Prioriza la acción visible; sin paréntesis emocional en cada frase.
+- El placer comercial puede usar "presionado/leído mal → contraataque activo → cambia la actitud de otros → ganancia real"; el romance, "malentendido → relación distante → verdad y acción → reparación"; la familia, "aprieto → ayuda bloqueada → auxilio activo → acercamiento". Son plantillas causales; no sustitutos del estilo de las elecciones del personaje.
+- El tirón necesita base nueva: crear expectativa → acercamiento temporal → un nuevo costo o malentendido lo interrumpe → el personaje ajusta la acción → cobro más profundo. El malentendido repetido en el sitio no suma tensión.
+- La apertura hace que pronto entienda el espectador la situación, la meta, la motivación y la promesa del tipo. Los proyectos comerciales de ritmo rápido pueden entrar en la extrema situación, el contraste de identidad o el impacto relacional; los demás tipos, con una anomalía, acción o cambio cotidiano con sentido.
 
-画面化五法：
+Cinco métodos de visualización:
 
-1. 写场景：时间、内外景、与人物剧情有关的光线和空间，而非家具清单。
-2. 写细节：不用“坚强”，写“听见孩子哭，抹掉泪挤出笑”。
-3. 写动作：动作触发台词，台词改变下一步行动，避免站桩交代设定。
-4. 写关键视觉：开场、兑现、情绪转折、真相揭示处说明观众必须看见什么；技术景别和运镜留给导演。
-5. 写必要视听：逆光轮廓、声音先到、画面叠化等用可实现的画面语言表达，不把制作参数夹进剧本文字。
+1. **Escribe la escena:** tiempo, int/ext, luz y espacio relacionados con la trama del personaje; no un muestrario de muebles.
+2. **Escribe el detalle:** no "fuerte"; escribe "al oír llorar al hijo, se limpia la lágrima y fuerza una sonrisa".
+3. **Escribe la acción:** la acción dispara el diálogo; el diálogo cambia la acción siguiente; evitar la estatua que expone la configuración.
+4. **Escribe lo visual clave:** apertura, cobro, giro emocional, revelación de la verdad; di qué debe ver el espectador; el encuadre técnico y el movimiento se quedan al director.
+5. **Escribe lo audiovisual necesario:** contraluz, el sonido que llega antes, la disolvencia; en lenguaje de imagen realizable; sin meter parámetros de producción en el texto del guion.
 
-台词检查：
+Verificación de diálogo:
 
-- 每句至少推动行动、塑造人物、形成信息差或改变情绪；删掉重复问答和自报身份式说明。
-- 表面话与真实意图可以不同，但观众需能从语境或反应读懂；心理博弈的多义性按类型方法控制。
-- 针对角色真正的软肋与欲望说话，不靠所有角色大喊同一种台词。
-- 重要沉默写清是谁不说、为什么不说、可见反应是什么；独白只补画面不能合理传达的信息。
-- 少写无法表演的小说修辞、长篇心理解释、每句括注和无后果的琐碎动作。
+- Cada frase al menos empuja la acción, da forma al personaje, forma brecha de información o cambia la emoción; borra preguntas-respuestas repetidas y aclaraciones de autoidentificación.
+- La superficie y la intención real pueden diferir; el espectador debe poder leerlo por el contexto o la reacción; la ambigüedad del juego psicológico se controla según el método del tipo.
+- Habla contra el verdadero punto blando y el deseo del personaje; sin que todos los personajes griten la misma frase.
+- Los silencios importantes escriben quién no habla, por qué no habla y la reacción visible; el monólogo solo complementa lo que la imagen no puede razonablemente transmitir.
+- Menos retórica novelística no actuables, largas explicaciones psicológicas, paréntesis en cada frase y acciones triviales sin consecuencia.
 
-## 可直接填写的成果模板
+## Plantillas de resultado rellenables directamente
 
-骨架节点：`故事核 → 内在人物弧 → 核心人物小传 → 三幕结构 → 分集大纲 → 取舍记录 → 信息差与反转登记 → 适用的发行卡点`。
+Nodo de esqueleto: `núcleo de la historia → arco interno del personaje → biografía de los personajes centrales → estructura de tres actos → escaleta → registro de criterios → registro de brecha y giros → puntos de distribución aplicables`.
 
-分集大纲每集一行：`集号｜标题｜来源章段及片段｜戏剧功能｜目标/阻碍/选择/结果｜核心与辅助情绪｜新信息/知情差｜章节处理｜结尾期待`。一章可分多集，但片段不得混淆；长项目总览仍须恰好 N 行，另展开首集、幕末、高潮和用户指定集。
+Escaleta, una fila por episodio: `episodio | título | capítulo y fragmento de origen | función dramática | meta/impedimento/elección/resultado | emoción central y auxiliar | información nueva/brecha | tratamiento del capítulo | expectativa de cierre`. Un capítulo puede dividirse en varios episodios; los fragmentos no se confunden; el panorama de proyectos largos debe tener exactamente N filas; después se desarrollan el primero, los de final de acto, el de clímax y los que designe el usuario.
 
 ```text
-作品名 EP001：集标题
-目标时长 / 画幅 / 风格
-剧情梗概：主要冲突、关键转折、情感变化（通常约 200–300 字，随本集复杂度调整）
+Obra EP001: título del episodio
+Duración objetivo / formato / estilo
+Sinopsis: conflicto principal, giro clave, cambio emocional (normalmente ~200–300 caracteres, ajuste según complejidad)
 
-1-1 场景名 日/内
-人物：只列本场实际出现的人物
-△与剧情有关的环境和动作，写清行为方式、表情、必要道具状态。
-人物名：台词。
-△对方的反应与随后行动。
-OS（角色）：确有必要的内心独白。
-VO：确有必要的画外说明。
-[硬切/淡入/闪白/闪黑/叠化：仅在叙事需要时注明]
+1-1 Nombre de escena Día/Int
+Personajes: solo quienes aparecen de verdad en la escena
+△ Entorno y acción relacionados con la trama; escribe conducta, expresión y estado de utilería necesaria.
+Personaje: diálogo.
+△ Reacción y acción posterior del otro.
+OS (personaje): monólogo interior realmente necesario.
+VO: explicación fuera de cuadro realmente necesaria.
+[Corte seco/fundido/flash blanco/flash negro/disolvencia: solo si la narración lo necesita]
 ---
-1-2 下一场景名 夜/外
-……
-本集结束点
+1-2 Siguiente nombre de escena Noche/Ext
+…
+Punto de cierre del episodio
 ```
 
-正式剧本只放正文与必要头部，不夹密度评分、节拍分析、模型参数、字数统计或审核报告。这些存入独立创作决策/审核文本节点；标题不因修改附加“v2/定稿”而变成新集。
+El guion oficial solo lleva cuerpo y encabezado necesario; sin mezclar puntuación de densidad, análisis de compases, parámetros de modelo, conteo de caracteres ni reportes de revisión. Esos van a un nodo independiente de decisiones creativas/verificación; el título no se convierte en episodio nuevo por añadir "v2/cierre" al modificarlo.
 
-## 商业短剧的可选量化参考
+## Referencia cuantitativa opcional para drama comercial corto
 
-以下保留旧版经验供已确认采用商业短剧节奏的项目选择，不覆盖 [类型方法](narrativeGenres.md) 或用户配置：
+Lo siguiente conserva la experiencia antigua para que los proyectos que ya confirmaron adoptar el ritmo de drama comercial corto elijan; no pisa los [métodos de tipo](narrativeGenres.md) ni la configuración del usuario:
 
-| 参考 | 原方法与执行方式 |
+| Referencia | Método antiguo y forma de ejecución |
 |---|---|
-| 台词和篇幅 | 约 150 字/分钟估算台词；短句约 20 字、单次发言约 50 字、紧凑正文约 1000 字以内可作删繁目标。动作与停顿独立估时，不为限字破坏目标时长或必要剧情。 |
-| 秒级节拍 | 3 秒情绪入口、15 秒出现变化、45 秒形成强期待；可以用“前置入口—中段变化—尾部选择”比例迁移。不是所有类型必须每隔固定秒数出冲突。 |
-| 早期结构 | 开篇段先有冲突与人物目标，再加多方压力，最后兑现一轮并提出更大主线问题；旧“前十集”对应长项目约前 10%–15%，短项目不得机械塞十集。 |
-| 付费卡点 | 旧版在约 10%/30%/50%/70%/90%给候选位置；具体位置按已确认发行策略。先给真实兑现，再拉高主线预期，最后留下关键未决选择。 |
-| 卡点手段 | 身份差、感情错位、命运巨变、环境剧变；检查关键瞬间、人物改变、好奇心、高潮强度，爱情项目再看关系阶段。宏大场面不是必需。 |
-| 投放片段 | 确有投放需求时标记可独立理解的约 30 秒片段及其冲突与兑现，不要求每集机械产出一个“爆点”。 |
-| 情绪占比 | 甜宠可参考甜60/微虐30/惊喜10，复仇压抑40/爽50/解气10，重生爽50/期待30/温暖20，家庭共情40/委屈30/和解30；只辅助判断基调，不能拿百分比替代实际剧情。 |
-| 压缩 | 旧版有“压缩比≤40%”但未定义口径；先确认按字数、时长还是事件计量，再登记取舍，不能据未定义比例宣布通过。 |
+| Diálogo y extensión | Estimar el diálogo a ~150 caracteres/minuto; frases cortas ~20 caracteres, intervención ~50, cuerpo compacto ~1000 como objetivo de poda. Acción y pausas se estiman aparte; sin romper la duración objetivo ni la trama necesaria por límite de caracteres |
+| Compases por segundo | Entrada emocional a3 s, cambio a15 s, fuerte expectativa a45 s; puede migrar la proporción "entrada anticipada—cambio medio—elección final". No todos los tipos exigen conflicto cada cierto número fijos de segundos |
+| Estructura temprana | El tramo de apertura primero con conflicto y meta del personaje, después presión de varios bandos y finalmente un cobro y una pregunta mayor de línea principal; los viejos "diez primeros episodios" corresponden a ~el10–15 % inicial en proyectos largos; los cortos no meten diez episodios mecánicamente |
+| Puntos de pago | La versión antigua daba posiciones candidatas en ~10 %/30 %/50 %/70 %/90 %; la concreta, según la estrategia de distribución confirmada. Primero el cobro real; después subir la expectativa de la línea principal; al final, la elección clave pendiente |
+| Medios del punto | Diferencia de identidad, amor desalineado, gran cambio de destino, cambio ambiental; revisar momento clave, cambio del personaje, curiosidad, intensidad del clímax; en romance, además la etapa de relación. La gran escena no es imprescindible |
+| Fragmento de pauta | Si hay necesidad real de pauta, marcar el fragmento de ~30 s comprensible de forma independiente con su conflicto y cobro; sin exigir un "punto de impacto" por episodio de forma mecánica |
+| Proporción emocional | Romance tierno puede referenciar dulce60/ligero sufrimiento30/sorpresa10; venganza, represión40/placer50/alivio10; renacer, placer50/esperancia30/calidez20; familia, empatía40/injusticia30/reconciliación30; solo auxilia para el tono; sin sustituir la trama real con porcentajes |
+| Compresión | La versión antigua tenía "ratio de compresión ≤40 %" sin definir el criterio; primero confirma si se mide por caracteres, duración o eventos; después registra los criterios; sin dar por superada una proporción indefinida |
 
-旧版题材节拍选项：甜宠“绑定—拉扯—秘密—破冰—危机—关系确认”；虐恋“伤害—悔悟—修复受阻—有行动的和解”；萌宝“回归—发现关系—解开心结—联手应对—家庭重建”；战神“隐藏/受压—能力或身份兑现—解决核心危机”；重生“前次失败—带着信息重选—承担新后果—完成目标”。原故事不属于这些结构时不套用。
+Opciones de compases por tema antiguas: tierno "vínculo—tirón—secreto—romper el hielo—crisis—confirmación de relación"; amor doloroso "daño—arrepentimiento—reparación bloqueada—reconciliación con acción"; bebé "regreso—descubrir relación—desatar el nudo—mano a mano—reconstruir familiar"; dios de guerra "oculto/oprime—capacidad o identidad cobrada—resolver la crisis central"; renacer "fracaso previo—reeligiendo con información—nuevos consecuencias—cumplir meta". Si la historia original no pertenece a estas estructuras, no se aplican.
 
-## 审核方法与问题分级
+## Método de verificación y clasificación de problemas
 
-审核前回读本次真实成果及其前置节点，不能仅凭创作摘要自评。审核提出问题与方案，不替用户决定剧情方向；明确的漏字、错号等可按当前授权修正，故事变更遵守确认记录。
+Antes de verificar, releé los resultados reales de esta vez y sus nodos previos; sin autoevaluar por el resumen creativo. La verificación plantea problemas y planes; no decide la dirección de la trama por el usuario; omisiones claras de letra o numeración se pueden corregir según la autorización actual; los cambios de historia respetan los registros de confirmación.
 
-- 骨架：故事核与人物弧贯穿；实际集数等于配置；来源完整有去向；人物动机、幕末转折、信息差与结尾期待成立；反转能对照原文和预埋记录。
-- 策略：每条原则有正向做法与边界；删减与骨架一致；保留人物弧与关键记忆点；世界观渐进；没有暗改用户不许改的设定。
-- 单集：当前集范围准确；上一集状态衔接；动作、台词、时间地点、道具状态可执行；时长合理；类型方法实际落入场景；知识分析未混进正文。
-- 跨阶段：事件事实 → 骨架分配 → 策略取舍 → 剧本实现逐项相容；冲突定位到具体章、集、场、节点，不能用“整体不够好”代替证据。
+- Esqueleto: núcleo y arco atravesando; episodios reales = configuración; fuentes completas con destino; motivación, giro de final de acto, brecha y expectativa de cierre sostenidos; giros contrastables con el original y el registro de siembra.
+- Estrategia: cada principio con acción positiva y límite; recortes coherentes con el esqueleto; conservar arco y puntos de memoria; mundo progresivo; sin cambios secretos de ajustes que el usuario prohibió cambiar.
+- Episodio: alcance preciso; enlace con el estado del episodio anterior; acción, diálogo, tiempo-lugar y utilería ejecutables; duración razonable; método de tipo materializado en escena; análisis de conocimiento sin mezclado al cuerpo.
+- Entre fases: hechos → reparto del esqueleto → criterios de adaptación → realización en guion, compatibles ítem por ítem; conflicto localizado a capítulo, episodio, escena y nodo concretos; sin "en general no está bueno" en vez de evidencia.
 
-| 等级 | 问题性质 | 处理 |
+| Nivel | Naturaleza del problema | Manejo |
 |---|---|---|
-| 严重 | 违背已确认意图、缺失来源范围、因果断裂、无依据改设定、反转推翻已展示事实 | 列出位置、影响与可选修法，等待用户决定 |
-| 中等 | 人物变化铺垫不足、信息释放不清、类型节奏失衡、时长不合配置 | 给可执行的局部调整方案 |
-| 轻微 | 冗余、口吻不一致、少量格式和表达问题 | 同类合并，按授权范围处理 |
+| Alto | Contradice la intención confirmada, falta de rango de fuente, causalidad rota, ajuste sin fundamento, giro que derriba hechos mostrados | Lista ubicación, impacto y corrección opcional; espera decisión del usuario |
+| Medio | Preparación insuficiente del cambio del personaje, liberación de información confusa, ritmo de tipo desequilibrado, duración fuera de configuración | Plan de ajuste local ejecutable |
+| Leve | Redundancia, tono inconsistente, problemas menores de formato y expresión | Fusionar del mismo tipo; manejar según el alcance de autorización |
 
-报告模板：`对象与节点｜一句话总评｜严重度｜具体位置与证据｜问题｜方案｜需用户决定`。只列实际问题，已通过项不用逐条复述。可沿用 A/B/C/D：无严重且中等≤2为A、无严重且中等≤5为B、1–2严重为C、≥3严重为D；零严重但中等更多时按影响说明是否需较大修改，不机械遗漏。评级不是用户确认。
+Plantilla de reporte: `objeto y nodo | veredicto en una frase | severidad | ubicación concreta y evidencia | problema | plan | requiere decisión del usuario`. Solo lista problemas reales; los superados no se repiten ítem por ítem. Se puede reutilizar A/B/C/D: sin altos y medios≤2, A; sin altos y medios≤5, B;1–2 altos, C; ≥3 altos, D; con cero altos pero más medios, explica según el impacto si requiere gran revisión; sin omitirlo mecánicamente. La calificación no es confirmación del usuario.
