@@ -1,111 +1,111 @@
-# 球迷应援
+# Ánimo de afición
 
-判据：**一句口号、几个球迷瞬间、一次集体爆发，看完情绪立住。** 没有比赛画面也能做应援：原创插画、手绘看台、球迷自拍、口述回忆、原创口号与合唱、数据可视化。
+Criterio: **un lema, unos instantes de la afición, una explosión colectiva; al terminar, la emoción se sostiene.** Sin imágenes de partido también se puede: ilustración original, gradas dibujadas a mano, selfies de la afición, recuerdos contados, lemas y coros originales, visualización de datos.
 
-## 一、适用 / 不适用
+## 1. Cuándo aplica / no aplica
 
-- 适用：赛前应援、赛后致谢、球员生日与告别、看台文化、球迷组织招募、远征记录；短版 30 秒，长版 90–180 秒。
-- 不适用：赛事结果回顾 → `eventHighlights.md`；赛前信息前瞻 → `eventPreview.md`。
-- **一句话判据：主角是看台上的人和那句口号吗？** 是，按本文件；以比赛回合为主，去 `eventHighlights.md`。
+- Aplica: ánimo previo, agradecimiento posterior, cumpleaños y despedidas de jugador, cultura de gradas, reclutamiento de peñas, crónicas de expedición; corta de30 s, larga de90–180 s.
+- No aplica: repaso de resultados → `eventHighlights.md`; información previa → `eventPreview.md`.
+- **Criterio en una frase: ¿el protagonista es la gente de la grada y ese lema?** Si el eje son las jugadas del partido, ve a `eventHighlights.md`.
 
-## 二、开工必问
+## 2. Preguntas de arranque
 
-一次一个。
+Una a la vez.
 
-1. 给谁应援：球队、某个球员，还是球迷组织自己？——决定主视觉与称呼。
-2. 手上有哪些素材：看台自拍、远征记录，还是全靠生成插画或氛围？——决定实拍与生成的配比。
-3. 情绪落点是燃、暖，还是告别？——决定音乐速度与节奏。
-4. 做 30 秒短版，还是 90–180 秒长版？——决定记忆点数量。
+1. **¿A quién se anima**: al equipo, a un jugador o a la propia peña? — Decide el key visual y el trato.
+2. **¿Qué material tienes**: selfies de grada, crónicas de expedición o todo por generar con ilustración o ambiente? — Decide la proporción de filmado y generado.
+3. **¿Dónde cae la emoción**: euforia, calidez o despedida? — Decide la velocidad y el ritmo de la música.
+4. **¿Corta de30 s o larga de90–180 s?** — Decide cuántos puntos de memoria.
 
-答不上来落保守值：短版 30 秒、落点是"燃"，说明可推翻。
+Si no se puede responder, valor conservador: corta de30 s, destino "euforia"; se puede revertir.
 
-## 三、规格
+## 3. Especificaciones
 
-| 项 | 短版 | 长版 |
+| Elemento | Corta | Larga |
 |---|---|---|
-| 时长 | 30 秒 | 90 / 120 / 180 秒（120 秒基准） |
-| 口号 | 全片 1 句 | 全片 1 句 |
-| 字幕 | 避开画面底部与右侧边缘，口号不被压住 | 同左 |
+| Duración | 30 s | 90 / 120 / 180 s (base120) |
+| Lema | Uno en toda la pieza | Uno en toda la pieza |
+| Subtítulos | Evitan borde inferior y derecho; el lema sin tapar | Igual |
 
-## 四、结构
+## 4. Estructura
 
-| 段落 | 短版 | 长版 120 秒 | 占比 | 这一段要完成什么 |
+| Segmento | Corta | Larga 120 s | Porcentaje | Qué debe lograr |
 |---|---|---|---|---|
-| 情绪先行 | 0–3 秒 | 0–12 秒 | 0–10% | 一个镜头定调：看台、雨、围巾、空场；不要片头 |
-| 我们是谁 | 3–9 秒 | 12–36 秒 | 10–30% | 哪座城、哪支队、哪群人；一句口号或一个地名 |
-| 记忆点 | 9–21 秒 | 36–84 秒 | 30–70% | 短版 3 个、长版 5 个瞬间：进球后的拥抱、远征、老球迷、孩子 |
-| 集体镜头 | 21–27 秒 | 84–108 秒 | 70–90% | 合唱、鼓点、旗帜同时起来，全片情绪峰值 |
-| 一句话落点 | 27–30 秒 | 108–120 秒 | 90–100% | 口号、日期或"下一场见"；停住，不淡出 |
+| La emoción primero | 0–3 s | 0–12 s | 0–10% | Un plano fija el tono: grada, lluvia, bufanda, estadio vacío; sin cabecera |
+| Quiénes somos | 3–9 s | 12–36 s | 10–30% | Qué ciudad, qué equipo, qué gente; un lema o un nombre de lugar |
+| Puntos de memoria | 9–21 s | 36–84 s | 30–70% | Corta3, larga5 instantes: el abrazo tras el gol, la expedición, el viejo socio, el niño |
+| Plano colectivo | 21–27 s | 84–108 s | 70–90% | Coro, tambores, banderas al mismo tiempo; el pico emocional de la pieza |
+| Caída en una frase | 27–30 s | 108–120 s | 90–100% | El lema, la fecha o "hasta el próximo partido"; quieto, sin fundido |
 
-90 秒与 180 秒按同一占比换算。
+Las de90 y180 s se convierten con los mismos porcentajes.
 
-三条硬约束：一条片子只喊一句口号；峰值给集体镜头，前后各留一拍安静；不攻击对手、不引战。
+Tres restricciones duras: una pieza, un solo lema; el pico es el plano colectivo, con un pulso de silencio antes y después; sin atacar al rival, sin provocar.
 
-## 五、资产清单
+## 5. Lista de activos
 
-| 资产 | 要不要 | 合格标准 |
+| Activo | ¿Necesario? | Criterio de calidad |
 |---|---|---|
-| 看台与远征素材 | 必须 | 按看台、街头、远征、家庭分类 |
-| 口号与字样 | 必须 | 统一字形字号；后期贴，不交给模型画 |
-| 球迷组织标识 | 有就要 | 矢量图形，后期合成 |
-| 音乐与助威歌 | 必须 | 节拍与合唱段落清楚 |
+| Material de gradas y expediciones | Obligatorio | Clasificado por grada, calle, expedición, familia |
+| Lema y textos | Obligatorios | Un solo tamaño y peso; montado en posproducción; no se le entrega al modelo para dibujar |
+| Identificación de la peña | Si la hay | Gráfico vectorial; compuesto en posproducción |
+| Música y cántico | Obligatorios | Ritmo claro; segmentos de coro claros |
 
-生成只补氛围镜（空场、灯光、旗帜、原创插画风格的看台），不生成真实球员脸，不插在真人特写中间。
+La generación solo rellena planos de ambiente (estadio vacío, luces, banderas, gradas estilo ilustración); sin caras reales de jugador generadas; sin insertar entre primeros planos reales.
 
-## 六、方法论调用
+## 6. Invocación de metodología
 
-以下文件都在 `references/methods/`。
+Todos los archivos están en `references/methods/`.
 
-| 阶段 | 读 | 本类目怎么用 |
+| Fase | Leer | Cómo se usa en esta categoría |
 |---|---|---|
-| S1 | [脚本与口播](../../methods/scriptsAndNarration.md) 一、五 | 不写剧本，写一句口号 + 3–5 个记忆点，每个记忆点标素材来源 |
-| S2–S3 | [资产设计](../../methods/assetDesign.md) 一 | 不建角色板；只做口号字卡、日期落版、字幕模板 |
-| S4 | [镜头设计](../../methods/shotDesign.md) 七；[光与色](../../methods/lightingAndColor.md) 七；[提示词写法](../../methods/promptWriting.md) 二 | 只写氛围补镜，一条一句交付目标；与实拍素材同一调色 |
-| S5 | [画布与交付](../../methods/canvasAndDelivery.md) 三 | 先排记忆点，再看缺哪种氛围补镜 |
-| S6 | [声音](../../methods/sound.md) 二、六 | 现场声优先，音乐让路；合唱段不加字幕盖住 |
+| S1 | [Guion y voz en off](../../methods/scriptsAndNarration.md) 1, 5 | Sin guion; un lema + 3–5 puntos de memoria; cada punto con su origen de material |
+| S2–S3 | [Diseño de activos](../../methods/assetDesign.md) 1 | Sin placas de personaje; solo tarjeta de lema, pantalla final de fecha y plantilla de subtítulos |
+| S4 | [Diseño de planos](../../methods/shotDesign.md) 7; [Luz y color](../../methods/lightingAndColor.md) 7; [Redacción de prompts](../../methods/promptWriting.md) 2 | Solo prompts de relleno de ambiente; una frase de objetivo por entrada; la misma corrección de color que el material filmado |
+| S5 | [Lienzo y entrega](../../methods/canvasAndDelivery.md) 3 | Primero ordenar los puntos de memoria; después ver qué relleno de ambiente falta |
+| S6 | [Sonido](../../methods/sound.md) 2, 6 | Sonido directo primero; la música cede; en el tramo de coro, sin subtítulos que lo tapen |
 
-本类目用不上：故事与剧作、表演与动作、分段与装配。
+De esta categoría no se usan: historia y dramaturgia, actuación y movimiento, y segmentación y armado.
 
-## 七、制作流程
+## 7. Flujo de producción
 
-| 阶段 | 本类目做什么 | 产出 |
+| Fase | Qué hace esta categoría | Entregable |
 |---|---|---|
-| S0 | 定时长、情绪落点与一句口号 | 规格表 |
-| S1 | 一句口号 + 记忆点 | 脚本 |
-| S2 | 看台、远征、音乐、标识盘点 | 素材表 |
-| S3 | 口号字卡、日期落版、字幕模板 | 模板 |
-| S4 | 氛围补镜提示词（可空） | 补镜清单 |
-| S5 | 排记忆点 → 补镜 | 粗剪 |
-| S6 | 现场声、音乐、口号字幕 | 混音版 |
-| S7 | 按第八节验收 | 成片 |
+| S0 | Fijar duración, destino emocional y un lema | Tabla de especificaciones |
+| S1 | Un lema + puntos de memoria | Guion |
+| S2 | Inventario de gradas, expediciones, música e identificación | Tabla de material |
+| S3 | Tarjeta de lema, pantalla final de fecha, plantilla de subtítulos | Plantillas |
+| S4 | Prompts de relleno de ambiente (puede quedar vacío) | Lista de planos de relleno |
+| S5 | Ordenar puntos de memoria → relleno | Montaje inicial |
+| S6 | Sonido directo, música, subtítulo del lema | Versión mezclada |
+| S7 | Verificación con la lista del punto 8 | Pieza final |
 
-## 八、验收清单
+## 8. Lista de verificación
 
-- [ ] 没有生成的真实球员脸
-- [ ] 口号与日期逐字校过；全片只有一句口号
-- [ ] 峰值给集体镜头，前后各留一拍安静
-- [ ] 时长与五段占比按表
+- [ ] Sin caras reales de jugador generadas
+- [ ] Lema y fecha cotejados letra por letra; un solo lema en toda la pieza
+- [ ] El pico es el plano colectivo, con silencio antes y después
+- [ ] Duración y cinco porcentajes según la tabla
 
-## 九、常见失败与修法
+## 9. Fallos comunes y solución
 
-| 症状 | 原因 | 修法 |
+| Síntoma | Causa | Solución |
 |---|---|---|
-| 球员脸"像又不对" | 用生成替代真人 | 删掉，用背影、剪影、远景代替 |
-| 情绪一直顶，看完没感觉 | 没有落点与呼吸 | 峰值给集体镜头，前后留安静 |
-| 合唱被配乐盖住 | 配乐推太满 | 合唱段压低配乐，留现场原声做主轨 |
+| La cara del jugador "se parece pero no es" | Se generó en vez de usar al real | Borrar; usar espalda, silueta, plano lejano |
+| La emoción siempre al tope; al terminar, nada | Sin destino ni respiración | Pico en el plano colectivo; silencio alrededor |
+| El coro tapado por la música | Música demasiado alta | Bajar la música en el coro; sonido directo como pista principal |
 
-## 十、示例
+## 10. Ejemplo
 
-示例只演示用法，不是模板，项目内容按实际写。
+El ejemplo solo muestra el uso; no es una plantilla. El contenido del proyecto se escribe con lo real.
 
-- 需求："我们球迷协会想给主场最后一场做个应援视频。"
-- 落值：短版 30 秒；落点是"燃"；素材是会员拍的看台与远征照片。
+- Necesidad: "Nuestra peña quiere un vídeo de ánimo para el último partido en casa."
+- Valores: corta de30 s; destino "euforia"; material: fotos de gradas y expediciones de los socios.
 
-记忆点清单（S1 的产物）：
-- 记忆点 1：远征大巴上的合唱
-- 记忆点 2：看台上一位白发老球迷
-- 记忆点 3：一个孩子第一次进球场的背影
+Lista de puntos de memoria (producto del S1):
+- Punto1: el coro en el autobús de la expedición
+- Punto2: un socio de pelo blanco en la grada
+- Punto3: la espalda de un niño entrando al estadio por primera vez
 
-结构落地：0–3 秒雨里举着的一条围巾；3–9 秒"北看台，十年"；9–21 秒三个瞬间依次切入；21–27 秒全场围巾同时举起；27–30 秒口号"我们一直在"，停住。
+Estructura concreta:0–3 s una bufanda levantada bajo la lluvia;3–9 s "grada norte, diez años";9–21 s los tres instantes entrando en orden;21–27 s todo el estadio levanta las bufandas a la vez;27–30 s el lema "siempre aquí", quieto.
 
-最容易错的一处：从头到尾音乐顶满。在 21 秒集体合唱起势前留半秒安静，爆发力才出来。
+El error más fácil: música a tope de principio a fin. Deja medio segundo de silencio antes de que arranque el coro colectivo en el segundo21; así sale la explosión.

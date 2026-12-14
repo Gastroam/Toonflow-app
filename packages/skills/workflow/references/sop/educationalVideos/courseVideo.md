@@ -1,134 +1,134 @@
-# 课程视频
+# Video de curso
 
-交付**一套能被学完的结构**：章 → 节 → 知识点。最小单位是"一节课"。判据：学完这一节，能不能通过这一节的检查、并且接得上下一节。课程的死因是结构塌陷——一节塞三个知识点、长度超过注意力、没有回顾、没有检查点。
+Se entrega **una estructura que se puede terminar**: capítulo → sección → punto de conocimiento. La unidad mínima es "una lección". Criterio: al terminar esta lección, ¿se pasa su comprobación y se enlaza con la siguiente? Los cursos mueren por colapso de estructura — tres puntos de conocimiento en una lección, duración que supera la atención, sin repaso, sin puntos de control.
 
-## 一、适用 / 不适用
+## 1. Cuándo aplica / no aplica
 
-- 适用：有课时编排的系统课、MOOC、企业内训、付费课程、需要作业与测验的知识传递；单节 5–15 分钟。
-- 不适用：单条讲一个原理 → `scienceExplainer.md`；单条教一个操作 → `skillTutorial.md`；把已讲完的直播重新切开 → `lectureClips.md`；招生宣传 → `promotionalVideos/`。
-- **前提：先有一句"学完能做什么"。** 写不出来，章节一定按教材目录排，学员一定掉队。
+- Aplica: cursos sistemáticos con planificación de clases, MOOC, capacitación interna, cursos de pago, transmisión de conocimiento con tareas y exámenes; lección individual de 5–15 minutos.
+- No aplica: una pieza que explica un principio → `scienceExplainer.md`; una pieza que enseña una operación → `skillTutorial.md`; recortar un directo ya emitido → `lectureClips.md`; publicidad de captación → `promotionalVideos/`.
+- **Premiso: primero hace falta una frase de "al terminar sabrás hacer X".** Si no se puede escribir, los capítulos se ordenarán según el índice del libro de texto y el alumno se perderá.
 
-## 二、开工必问
+## 2. Preguntas de arranque
 
-一次一个，每个给两个具体选项。
+Una a la vez; a cada una, dos opciones concretas.
 
-1. **学完能做什么？** "独立做一张资产负债表，还是通过某个考试的第 2 章？"——决定章节顺序与验收方式。
-2. **一节多长、一共几节？** "6–8 分钟的微课，还是 12–15 分钟的系统课？"——决定每节装几个知识点。
-3. **有没有现成讲义或课件？**——决定 S2 从哪起步。
-4. **要不要出镜？** "讲师全程出镜，还是只出声音 + 课件？"——决定资产与后期量级。
-5. **怎么检查学会没有？** "随堂测、作业，还是实操录屏？"——没有检查点，只是长视频合集。
+1. **¿Al terminar qué sabrás hacer?** "¿Elaborar un balance por tu cuenta o aprobar el capítulo2 de un examen?" — Decide el orden de capítulos y la forma de evaluación.
+2. **¿Cuánto dura cada lección y cuántas hay?** "¿Microclases de 6–8 minutos o curso sistemático de 12–15?" — Decide cuántos puntos de conocimiento entran en cada lección.
+3. **¿Hay apuntes o presentaciones listas?** — Decide desde dónde arranca S2.
+4. **¿Sale el instructor en pantalla?** "¿El instructor siempre a la vista o solo voz + diapositivas?" — Decide el volumen de activos y posproducción.
+5. **¿Cómo se comprueba que se aprendió?** "¿Test en clase, tarea o grabación de práctica?" — Sin puntos de control, es solo una recopilación de videos largos.
 
-"你看着办"就落：8 分钟一节、讲师 + 课件、每节 2–3 个知识点、每 6 分钟一个检查点，说明可推翻。
+Si dicen "tú verás", se cierra así: lección de 8 minutos, instructor + diapositivas, 2–3 puntos por lección, un punto de control cada 6 minutos; se puede revertir.
 
-## 三、规格
+## 3. Especificaciones
 
-| 项 | 出发值 | 备注 |
+| Elemento | Valor de partida | Nota |
 |---|---|---|
-| 单节时长 | 5–15 分钟（示例 8 分钟） | 超 15 分钟必须拆节 |
-| 每周总量 | 1–2 小时 | 超过就分周 |
-| 课程周期 | ≤ 15 周 | 超了拆成两门课 |
-| 片头 / 片尾 | 各 ≤ 10 秒 | 片头含课程名、讲次、主讲；片尾含制作单位 |
-| 检查点 | 间隔 ≤ 6 分钟 | 8 分钟版放在 3:00（提问）与 6:00（小测） |
-| 字幕 | 独立字幕文件，一屏一行，横版每行 ≤ 20 字，错字率 ≤ 1% | 不烧进画面 |
+| Duración de lección | 5–15 min (ejemplo 8 min) | Pasar de 15 min obliga a dividir lección |
+| Carga semanal | 1–2 horas | Si se pasa, se reparte por semanas |
+| Ciclo del curso | ≤ 15 semanas | Si se pasa, se divide en dos cursos |
+| Cabecera / cierre | ≤ 10 s cada una | La cabecera con nombre de curso, número de clase y docente; el cierre con la productora |
+| Puntos de control | Intervalo ≤ 6 min | En la versión de 8 min, en 3:00 (pregunta) y 6:00 (test) |
+| Subtítulos | Archivo de subtítulos independiente, una línea por pantalla; en horizontal ≤ 20 caracteres por línea; tasa de error ≤ 1 % | No se queman en la imagen |
 
-## 四、结构
+## 4. Estructura
 
-8 分钟一节：
+Lección de 8 minutos:
 
-| 段落 | 时长 | 占比 | 这一段要完成什么 |
+| Segmento | Duración | Porcentaje | Qué debe lograr |
 |---|---|---|---|
-| 本节目标 | 0:00–0:24 | 0–5% | 一句话说清"这节学完你能做什么" |
-| 上节回顾 | 0:24–0:48 | 5–10% | 一句钩回上节结论；新学员也能听懂 |
-| 知识点 1–3 | 0:48–4:48 | 10–60% | 每点 80 秒：是什么 → 为什么 → 例子；点与点之间用"所以我们能…"过渡 |
-| 演示 / 例题 | 4:48–6:00 | 60–75% | 用一次完整过程走一遍；"会做"和"听过"的分界 |
-| 检查点 | 6:00–6:24 | 75–80% | 一道题或一个提问，给思考时间 |
-| 小结 | 6:24–7:36 | 80–95% | 三条以内，逐条对应本节目标，不引入新内容 |
-| 下节预告 | 7:36–8:00 | 95–100% | 下节解决什么，为什么需要它 |
+| Objetivo de la lección | 0:00–0:24 | 0–5% | En una frase, qué sabrás hacer al terminar |
+| Repaso de la anterior | 0:24–0:48 | 5–10% | Un gancho de vuelta a la conclusión anterior; también se entiende si eres alumno nuevo |
+| Puntos de conocimiento 1–3 | 0:48–4:48 | 10–60% | 80 segundos por punto: qué es → por qué → ejemplo; entre punto y punto, transición con "y con esto podemos…" |
+| Demostración / ejercicio | 4:48–6:00 | 60–75% | Un proceso completo recorrido de punta a punta; la frontera entre "sé hacerlo" y "lo oí" |
+| Punto de control | 6:00–6:24 | 75–80% | Una pregunta o un test; con tiempo para pensar |
+| Resumen | 6:24–7:36 | 80–95% | Tres puntos como máximo; uno por uno contra el objetivo; sin contenido nuevo |
+| Avance de la próxima | 7:36–8:00 | 95–100% | Qué resuelve la próxima lección y por qué hace falta |
 
-片头不占结构表时长，另加在本节目标之前。知识点少于 3 个时，每点仍 80 秒，空出的时间给演示。章级：每章第一节只做"地图"（这章解决什么、分几节），最后一节做串讲 + 章测。
+La cabecera no ocupa tiempo de la tabla de estructura; se añade antes del objetivo. Si hay menos de 3 puntos, cada uno sigue con80 s y el tiempo libre va a la demostración. A nivel de capítulo: la primera lección del capítulo solo hace el "mapa" (qué resuelve el capítulo y en cuántas lecciones); la última hace repaso general + test de capítulo.
 
-三条硬约束：一节 2–3 个知识点；检查点间隔 ≤ 6 分钟；全课同一套课件模板、讲师形象、术语叫法。
+Tres restricciones duras: 2–3 puntos por lección; intervalo de puntos de control ≤ 6 min; en todo el curso la misma plantilla de diapositivas, la misma imagen del instructor y la misma nomenclatura de términos.
 
-## 五、资产清单
+## 5. Lista de activos
 
-| 资产 | 要不要 | 必须做板 | 说明 |
+| Activo | ¿Necesario? | ¿Placa obligatoria? | Descripción |
 |---|---|---|---|
-| 讲师形象 | 出镜就要 | 是（角色板） | 真人讲师实拍；数字讲师做角色板，全课不换脸 |
-| 课件模板 | 必须 | 图形规范 | 标题位、页码、配色、字体、图示语言全部冻结 |
-| 图表 / 示意图 | 按知识点 | 图形规范 | 单位、标度、来源写在图上 |
-| 片头片尾模板 | 必须 | 图形 + 动效模板 | 一次做好，全课复用 |
-| 字幕样式 | 必须 | 规范 | 字号、行宽、位置 |
+| Imagen del instructor | Si sale en pantalla | Sí (placa de personaje) | Instructor real, filmado; instructor digital: placa de personaje, sin cambiar de cara en todo el curso |
+| Plantilla de diapositivas | Obligatoria | Especificación gráfica | Posición de título, número de página, colores, tipografía y lenguaje de diagramas: todo congelado |
+| Gráficos / esquemas | Según el punto | Especificación gráfica | Unidades, escalas y fuente escritas en la gráfica |
+| Plantilla de cabecera y cierre | Obligatoria | Plantilla gráfica + de animación | Se hace una vez y se reutiliza en todo el curso |
+| Estilo de subtítulos | Obligatoria | Norma | Tamaño de letra, ancho de línea, posición |
 
-课件、图示、公式、流程用图形动效做，不进生成通道；生成只负责讲师镜（数字讲师时）与实景、示意画面。
+Diapositivas, esquemas, fórmulas y diagramas de flujo se hacen con gráficos y animación; no entran al canal de generación; la generación solo se ocupa del plano del instructor (cuando es digital) y de imágenes reales y de esquema.
 
-## 六、方法论调用
+## 6. Invocación de metodología
 
-以下文件都在 `references/methods/`。
+Todos los archivos están en `references/methods/`.
 
-| 阶段 | 读 | 本类目怎么用 |
+| Fase | Leer | Cómo se usa en esta categoría |
 |---|---|---|
-| S1 | [脚本与口播](../../methods/scriptsAndNarration.md) 一、二、四、五 | 先写课程地图（章、节、知识点三级目录），再写单节脚本；建术语表，全课一个叫法 |
-| S2–S3 | [资产设计](../../methods/assetDesign.md) 二、四；[光与色](../../methods/lightingAndColor.md) 七 | 课件模板与片头片尾先冻结；全课共用一套色彩与明暗基底，不按节重调 |
-| S4 | [分段与装配](../../methods/segmentationAndAssembly.md) 二、八、十；[镜头设计](../../methods/shotDesign.md) 二、四；[声音](../../methods/sound.md) 四、五 | 讲师镜固定"中景、平视、柔光"，全课不变；初始站位写死；口播一个语义单元一镜；音色块全课一字不改 |
-| S5 | [画布与交付](../../methods/canvasAndDelivery.md) 四、五 | 先做第一节完整版当模板验收，过了再批量 |
-| S6 | [声音](../../methods/sound.md) 九；[脚本与口播](../../methods/scriptsAndNarration.md) 六 | 独立字幕文件；片头片尾音量与正片对齐 |
+| S1 | [Guion y voz en off](../../methods/scriptsAndNarration.md) 1, 2, 4, 5 | Primero el mapa del curso (índice de tres niveles: capítulo, lección, punto), después el guion de la lección; crear glosario; un solo nombre para todo el curso |
+| S2–S3 | [Diseño de activos](../../methods/assetDesign.md) 2, 4; [Luz y color](../../methods/lightingAndColor.md) 7 | Congelar primero plantilla de diapositivas y cabecera/cierre; una sola paleta y base de luminosidad para todo el curso, sin reajustar por lección |
+| S4 | [Segmentación y armado](../../methods/segmentationAndAssembly.md) 2, 8, 10; [Diseño de planos](../../methods/shotDesign.md) 2, 4; [Sonido](../../methods/sound.md) 4, 5 | El plano del instructor fijo "plano medio, a la altura de los ojos, luz suave", sin cambios en todo el curso; posición inicial escrita a fuego; un plano por unidad semántica en la locución; el bloque de timbre no cambia ni una palabra |
+| S5 | [Lienzo y entrega](../../methods/canvasAndDelivery.md) 4, 5 | Primero la primera lección completa como plantilla y verificación; después producción en serie |
+| S6 | [Sonido](../../methods/sound.md) 9; [Guion y voz en off](../../methods/scriptsAndNarration.md) 6 | Archivo de subtítulos independiente; volumen de cabecera y cierre alineado con el cuerpo |
 
-本类目用不上：故事与剧作、表演与动作的群戏。
+De esta categoría no se usan: historia y dramaturgia, y los grupos de actuación y movimiento.
 
-## 七、制作流程
+## 7. Flujo de producción
 
-| 阶段 | 本类目做什么 | 产出 |
+| Fase | Qué hace esta categoría | Entregable |
 |---|---|---|
-| S0 | 定"学完能做什么"、总节数、单节时长、检查方式，四项缺一不进 S1 | 规格 |
-| S1 | 课程地图 → 单节脚本 | 地图 + 第一节脚本 |
-| S2 | 讲师、课件、图表、模板盘点 | 资产表 |
-| S3 | 课件模板、片头片尾模板冻结；讲师板 | 已采用资产 |
-| S4 | 讲师镜与课件镜分开排，一节内机位不超过 2 种 | 分镜 |
-| S5 | 第一节完整版 → 验收 → 批量 | 第一节 + 其余节 |
-| S6 | 字幕文件、术语统一、响度对齐 | 字幕 + 混音 |
-| S7 | 第八节清单 + 连看两节测试（接不接得上、累不累） | 全课 |
+| S0 | Definir "al terminar sabrás hacer", número total de lecciones, duración y forma de evaluación; los cuatro faltantes no entran a S1 | Especificaciones |
+| S1 | Mapa del curso → guion de la lección | Mapa + guion de la primera lección |
+| S2 | Inventario de instructor, diapositivas, gráficos y plantillas | Tabla de activos |
+| S3 | Congelar plantilla de diapositivas y de cabecera/cierre; placa del instructor | Activos adoptados |
+| S4 | Planos del instructor y de diapositivas por separado; en una lección, máximo 2 tipos de cámara | Storyboard |
+| S5 | Primera lección completa → verificación → producción en serie | Primera lección + el resto |
+| S6 | Archivo de subtítulos, términos unificados, niveles de sonoridad alineados | Subtítulos + mezcla |
+| S7 | Lista del punto 8 + prueba de ver dos lecciones seguidas (¿enlazan? ¿cansan?) | Curso completo |
 
-## 八、验收清单
+## 8. Lista de verificación
 
-- [ ] 全课有一句"学完能做什么"
-- [ ] 三级目录完整，无跳号
-- [ ] 每节 2–3 个知识点，七段齐全，落点与结构表一致
-- [ ] 检查点间隔 ≤ 6 分钟
-- [ ] 单节 5–15 分钟，超长已拆节
-- [ ] 片头片尾各 ≤ 10 秒；字幕是独立文件，错字率 ≤ 1%
-- [ ] 讲师形象、课件模板、配色字体、术语全课一致
-- [ ] 图表与引用标清来源
+- [ ] El curso entero tiene una frase de "al terminar sabrás hacer"
+- [ ] El índice de tres niveles está completo, sin saltos de numeración
+- [ ] Cada lección con 2–3 puntos, los siete segmentos completos y los destinos iguales a la tabla de estructura
+- [ ] Puntos de control cada ≤ 6 minutos
+- [ ] Lección de 5–15 min; lo que pase se dividió
+- [ ] Cabecera y cierre ≤ 10 s cada uno; subtítulos en archivo independiente con tasa de error ≤ 1 %
+- [ ] Imagen del instructor, plantilla de diapositivas, colores, tipografía y términos consistentes en todo el curso
+- [ ] Gráficas y citas con fuente clara
 
-## 九、常见失败与修法
+## 9. Fallos comunes y solución
 
-| 症状 | 原因 | 修法 |
+| Síntoma | Causa | Solución |
 |---|---|---|
-| 学员第 3 节掉队 | 没有回顾段，节与节不接 | 每节补回顾；章首补地图节 |
-| 一节塞了三件事 | 按教材目录切 | 拆节；每 6 分钟插检查点 |
-| 听懂了但不会做 | 缺演示或例题 | 补一次完整过程，含一个容易错的地方 |
-| 每节像不同的课 | 模板与配色没冻结 | 冻结模板与色板，只换内容 |
-| 术语一会一个叫法 | 没有术语表 | 建术语表，字幕与口播同步 |
-| 录屏里的字小得看不清 | 用原始分辨率录全屏 | 录制前把界面放大到 125–150%，关键操作区域给放大镜头 |
-| 例题和知识点用的不是同一份数据 | 临时找素材 | 全节用同一份练习文件，学员可以下载跟做 |
+| El alumno se cae en la lección 3 | No hay repaso y las lecciones no enlazan | Sumar repaso en cada lección; al inicio del capítulo, lección de mapa |
+| Una lección metió tres cosas | Se cortó según el índice del libro | Dividir lección; punto de control cada 6 min |
+| Se entiende pero no se sabe hacer | Falta demostración o ejercicio | Sumar un proceso completo, con un punto fácil de fallar |
+| Cada lección parece un curso distinto | Plantilla y colores sin congelar | Congelar plantilla y paleta; cambiar solo el contenido |
+| Un término, un nombre cada rato | No hay glosario | Crear glosario; subtítulos y locución sincronizados |
+| En la grabación de pantalla el texto se ve diminuto | Se grabó pantalla completa a resolución original | Antes de grabar, ampliar la interfaz al125–150 %; planos de acercamiento en las zonas clave |
+| El ejercicio y el punto usan datos distintos | Material improvisado | Todo el ejercicio con el mismo archivo de práctica, descargable por el alumno |
 
-## 十、示例
+## 10. Ejemplo
 
-示例只演示用法，不是模板，项目内容按实际写。
+El ejemplo solo muestra el uso; no es una plantilla. El contenido del proyecto se escribe con lo real.
 
-- 需求："公司内训，给财务新人做 Excel 透视表的课，一共 6 节。"
-- 落值：8 分钟一节、讲师出镜 + 录屏课件、每节 2–3 个知识点；检查方式是随堂小测。
-- 课程地图：第一章 整理数据（第 1–2 节）/ 第二章 透视表（第 3–5 节）/ 第三章 串讲与章测（第 6 节）。
+- Necesidad: "Capacitación interna: curso de tablas dinámicas de Excel para personal nuevo de finanzas,6 lecciones en total."
+- Valores: 8 min por lección, instructor a la vista + diapositivas en pantalla, 2–3 puntos por lección; evaluación con test corto en clase.
+- Mapa del curso: capítulo 1 Ordenar datos (lecciones 1–2) / capítulo 2 Tablas dinámicas (lecciones 3–5) / capítulo 3 Repaso general y test (lección 6).
 
-第 3 节《第一张透视表》：
+Lección 3 "Primera tabla dinámica":
 
-| 时间 | 段落 | 放什么 |
+| Tiempo | Segmento | Qué se pone |
 |---|---|---|
-| 0:00–0:24 | 本节目标 | "这节学完，你能 30 秒做出按部门汇总的报销表。" |
-| 0:24–0:48 | 上节回顾 | "上节我们把表整理成一行一条记录——今天就用这张表。" |
-| 0:48–4:48 | 知识点 1–3 | 插入透视表 / 把字段拖进行和值 / 改汇总方式，各 80 秒；3:00 口头提问："放进'值'和放进'行'有什么区别？" |
-| 4:48–6:00 | 演示 / 例题 | 用一份 200 行的报销记录完整走一遍，故意先把金额拖进"行"，再改回来 |
-| 6:00–6:24 | 检查点 | "要看每个人每月报销多少，字段该放哪？"停 10 秒 |
-| 6:24–7:36 | 小结 | 三条，对应本节目标 |
-| 7:36–8:00 | 下节预告 | "原始表更新了，透视表怎么跟着变？" |
+| 0:00–0:24 | Objetivo | "Al terminar, en30 segundos harás una tabla de gastos resumida por departamento." |
+| 0:24–0:48 | Repaso | "La vez pasada ordenamos la hoja en una fila por registro — hoy usamos esa misma hoja." |
+| 0:48–4:48 | Puntos 1–3 | Insertar tabla dinámica / arrastrar campos a filas y valores / cambiar el modo de resumen; 80 s cada uno; a3:00 pregunta oral: "¿qué diferencia hay entre ponerlo en 'valores' y en 'filas'?" |
+| 4:48–6:00 | Demostración / ejercicio | Recorrer completo un registro de gastos de200 filas; a propósito, primero se arrastra el importe a "filas" y se corrige |
+| 6:00–6:24 | Punto de control | "¿Dónde va el campo para ver cuánto gasta cada persona al mes?" Pausa de10 s |
+| 6:24–7:36 | Resumen | Tres puntos, contra el objetivo |
+| 7:36–8:00 | Avance | "La hoja original se actualizó, ¿cómo cambia la tabla dinámica?" |
 
-最容易错的一处：顺手把条件格式和图表也讲了。那是另一节的知识点，塞进来这节就超了。
+El error más fácil: colarse a explicar el formato condicional y las gráficas. Son puntos de otra lección; meterlos hace que esta se pase.

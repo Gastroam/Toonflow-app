@@ -1,139 +1,139 @@
-# 科普讲解
+# Explicación divulgativa
 
-交付**一条能被人转述的解释链**：现象 → 为什么 → 怎么个为什么 → 什么情况下不成立。判据：观众能不能用一句自己的话，把这条视频的因果讲给第三个人听？讲不出，只是把百科念了一遍。科普回答"为什么会这样"，教程回答"我该怎么操作"。
+Se entrega **una cadena de explicación que se puede repetir**: fenómeno → por qué → por qué de ese por qué → en qué caso no se cumple. Criterio: ¿puede el espectador contar la causalidad de este video a un tercero con una frase suya? Si no, solo leíste la enciclopedia en voz alta. La divulgación responde "¿por qué es así?"; el tutorial responde "¿cómo lo hago?".
 
-## 一、适用 / 不适用
+## 1. Cuándo aplica / no aplica
 
-- 适用：解释一个现象、原理、机制、误区；辟谣；概念科普；"为什么 X 会 Y"类选题。
-- 不适用：教人完成一件具体的事 → `skillTutorial.md`；有课时、章节、考核的系统课 → `courseVideo.md`；讲一部影视作品 → `filmCommentary.md`；商品卖点展示 → `ecommerceAds/productVideo.md`。
-- **一句话判据：删掉画面只剩口播，观众还能复述因果吗？** 能，是科普；必须看着操作才能跟上，是教程。
-- 前提：要拆掉的那个错误认知必须先说清——观众不知道自己错在哪，解释就没有落点。
+- Aplica: explicar un fenómeno, principio, mecanismo o idea falsa; desmentir; conceptos; temas del tipo "¿por qué X hace Y?".
+- No aplica: enseñar a hacer una cosa concreta → `skillTutorial.md`; curso sistemático con clases, capítulos y evaluación → `courseVideo.md`; hablar de una obra audiovisual → `filmCommentary.md`; muestra de puntos de venta de producto → `ecommerceAds/productVideo.md`.
+- **Criterio en una frase: quitando las imágenes y dejando solo la voz, ¿el espectador repite la causalidad?** Si sí, es divulgación; si hay que mirar la operación para seguir, es tutorial.
+- Premiso: la idea falsa que hay que desmontar debe decirse primero con claridad — si el espectador no sabe en qué se equivoca, la explicación no tiene dónde caer.
 
-## 二、开工必问
+## 2. Preguntas de arranque
 
-一次一个，每个给两个具体选项。
+Una a la vez; a cada una, dos opciones concretas.
 
-1. **要纠正的是哪个具体误解？** "'骨头汤能补钙'，还是'隔夜水会致癌'？"——一个误解一条视频。
-2. **讲给谁？** "完全没基础的人，还是有点常识但记错了的人？"——决定第一句从常识切入还是从反例切入。
-3. **有没有能亲眼看见的证据？** "实验、显微、剖面、慢放、对比——哪个能做出来？"——一个都没有，改做访谈。
-4. **结论要落到哪一句？**——写不出这句，不进 S1。
-5. **做多长？** "60–180 秒短版，还是 5–10 分钟中长版？"——决定拆几环，不决定讲多深。
+1. **¿Qué malentendido concreto se corrige?** "«El caldo de huesos aporta calcio» o «el agua del día siguiente causa cáncer»" — un malentendido, un video.
+2. **¿Para quién?** "¿Alguien sin bases o alguien con algo de conocimiento pero que lo recuerda mal?" — Decide si la primera frase entra por el sentido común o por el contraejemplo.
+3. **¿Hay evidencia visible a simple vista?** "¿Experimento, microscopio, corte, cámara lenta, comparación — cuál se puede hacer?" — Si no hay ninguna, cambia a entrevista.
+4. **¿En qué frase cae la conclusión?** — Si no se puede escribir esa frase, no se entra a S1.
+5. **¿Cuánto dura?** "¿Corta de 60–180 s o media larga de 5–10 min?" — Decide en cuántos eslabones se desmonta, no cuán profundo se explica.
 
-"你看着办"就落：拆一个误解、讲给零基础、一组对比实验、90 秒，说明可推翻。
+Si dicen "tú verás", se cierra así: desmontar un malentendido, para cero bases, un juego de experimentos comparativos, 90 segundos; se puede revertir.
 
-## 三、规格
+## 3. Especificaciones
 
-| 项 | 出发值 | 备注 |
+| Elemento | Valor de partida | Nota |
 |---|---|---|
-| 短视频时长 | 60–180 秒 | 超 180 秒走中长版或拆条 |
-| 中长版时长 | 5–10 分钟 | 超 8 分钟每 3–4 分钟一个小标题 |
-| 换画面 | 每 7–10 秒一次 | 换镜、换图表、换实验画面都算 |
-| 知识点配比 | 1 个核心 + 2–3 个支撑点 | 每点 ≤ 30 秒 |
-| 口播 | 每秒 4–5 字 | 术语首次出现加白话注解 |
-| 严谨边界 | 不把相关说成因果；不引用无法溯源的"研究表明"；结论带成立条件 | 素材与数据标来源 |
+| Duración corta | 60–180 s | Pasar de 180 s, versión media larga o pieza aparte |
+| Duración media larga | 5–10 min | Pasar de 8 min, un subtítulo cada 3–4 min |
+| Cambio de imagen | Cada 7–10 s | Cuenta cambiar de plano, de gráfico o de toma de experimento |
+| Proporción de puntos | 1 núcleo + 2–3 de apoyo | Cada punto ≤ 30 s |
+| Locución | 4–5 palabras por segundo | La primera vez que aparece un término, nota en lenguaje llano |
+| Rigurosidad | No decir causalidad donde solo hay correlación; no citar "investigaciones demuestran" sin fuente rastreable; la conclusión con sus condiciones de validez | Materiales y datos con fuente visible |
 
-## 四、结构
+## 4. Estructura
 
-90 秒基准；中长版按"一个机制环 45–90 秒"扩环，不增支撑点：
+Base de 90 segundos; la versión media larga amplía anillos ("un anillo de mecanismo, 45–90 s") sin sumar puntos de apoyo:
 
-| 段落 | 时长 | 占比 | 这一段要完成什么 |
+| Segmento | Duración | Porcentaje | Qué debe lograr |
 |---|---|---|---|
-| 反常识结论 | 0–9 秒 | 0–10% | 一句与常识相反的结论或一个反常画面；不说"大家好、今天聊聊" |
-| 现象锚定 | 9–18 秒 | 10–20% | 一个具体场景，让观众确认"这说的是我" |
-| 机制第一环 | 18–45 秒 | 20–50% | 直接原因；一句因果一句话 |
-| 机制第二环 | 45–63 秒 | 50–70% | 再追问一层"那又为什么"——这是讲透和念百科的分界 |
-| 类比锚点 | 63–72 秒 | 70–80% | 一个日常物对照，并说明它不同构的地方 |
-| 边界与反例 | 72–81 秒 | 80–90% | 什么情况下不成立；没有这段，结论就是新的迷信 |
-| 可复述结论 | 81–90 秒 | 90–100% | 一句能被转述的话，不重复全片 |
+| Conclusión contraintuitiva | 0–9 s | 0–10% | Una frase contraria al sentido común o una imagen anómala; sin "hola, hoy hablamos de…" |
+| Anclaje del fenómeno | 9–18 s | 10–20% | Un escenario concreto que haga decir "esto me pasa a mí" |
+| Primer anillo del mecanismo | 18–45 s | 20–50% | La causa directa; una frase de causalidad por frase |
+| Segundo anillo del mecanismo | 45–63 s | 50–70% | Una capa más de "¿y por qué eso?" — la frontera entre explicar a fondo y leer la enciclopedia |
+| Ancla de analogía | 63–72 s | 70–80% | Un objeto cotidiano de comparación, indicando dónde deja de ser equivalente |
+| Límites y contraejemplos | 72–81 s | 80–90% | En qué casos no se cumple; sin este tramo, la conclusión es una superstición nueva |
+| Conclusión repetible | 81–90 s | 90–100% | Una frase que se pueda transmitir; sin resumir la pieza entera |
 
-中长版：七段保留，两个机制环各扩成 2–3 环，其余段不扩。
+Versión media larga: los siete segmentos se conservan; los dos anillos de mecanismo se expanden a 2–3 anillos cada uno; el resto no se expande.
 
-三条硬约束：机制段之间的连接词必须是因果（因为、所以、于是），不能是"另外、还有"；全片至少三次因果落在画面上；有边界段。
+Tres restricciones duras: los conectores entre tramos de mecanismo deben ser de causalidad (por lo tanto, entonces, así que); al menos tres causalidades caen en imagen a lo largo de la pieza; hay tramo de límites.
 
-## 五、资产清单
+## 5. Lista de activos
 
-| 资产 | 要不要 | 必须做板 | 说明 |
+| Activo | ¿Necesario? | ¿Placa obligatoria? | Descripción |
 |---|---|---|---|
-| 示意图 / 原理图 | 必须（≥ 2 张） | 图形规范 | 同一张图跨镜复用，配色不随场景光变 |
-| 讲解者 | 出镜才要 | 建议（角色板） | 同一账号保持同一形象 |
-| 实验 / 演示道具 | 有证据段就要 | 关键道具做板 | 必须真能做出可见变化 |
-| 数据图表 | 有数据就要 | 图形规范 | 单位、标度、来源写在图上 |
-| 字幕卡 | 必须 | 图形规范 | 术语卡、数字卡、结论卡各一套模板 |
+| Esquemas / diagramas de principio | Obligatorios (≥ 2) | Especificación gráfica | La misma gráfica se reutiliza entre planos; la paleta no cambia con la luz de la escena |
+| Divulgador | Si aparece en pantalla | Recomendado (placa de personaje) | Misma imagen en toda la cuenta |
+| Material de experimento / demostración | Si hay tramo de evidencia | Placa de utilería clave | Debe producir de verdad un cambio visible |
+| Gráficos de datos | Si hay datos | Especificación gráfica | Unidades, escalas y fuente en la gráfica |
+| Tarjetas de subtítulo | Obligatorias | Especificación gráfica | Plantillas para tarjeta de término, de cifra y de conclusión |
 
-图形资产不进生成通道，后期做。生成用于原理动画、微观示意、类比场景；真实实验的结果镜优先实拍，生成的示意镜要能被看出是示意。
+Los activos gráficos no entran al canal de generación; se hacen en posproducción. La generación sirve para animación de principio, esquemas microscópicos y escenas de analogía; los resultados de experimentos reales se filman primero; los planos esquemáticos generados deben poder reconocerse como esquemas.
 
-## 六、方法论调用
+## 6. Invocación de metodología
 
-以下文件都在 `references/methods/`。
+Todos los archivos están en `references/methods/`.
 
-| 阶段 | 读 | 本类目怎么用 |
+| Fase | Leer | Cómo se usa en esta categoría |
 |---|---|---|
-| S1 | [脚本与口播](../../methods/scriptsAndNarration.md) 一、二、三、四、八 | 产出解释链表：结论 / 现象 / 第一环 / 第二环 / 类比 / 边界 / 结论句，七格填不满就是还没想通 |
-| S2–S3 | [资产设计](../../methods/assetDesign.md) 一、三（道具）；[光与色](../../methods/lightingAndColor.md) 六 | 示意图的配色属于提案，一次定死；图表样式、箭头语言、字体冻结 |
-| S4 | [镜头设计](../../methods/shotDesign.md) 一、七、八；[表演与动作](../../methods/actingAndMovement.md) 十一；[提示词写法](../../methods/promptWriting.md) 一 | 演示镜写"变化前 → 变化中 → 变化后"三拍；微观、剖面镜给死视角与距离（"距表面 5 厘米，垂直俯视"）；气泡、溶解、膨胀写材质的真实响应 |
-| S5 | [生成与返修](../../methods/generationAndRevision.md) 一 | 演示镜先出，确认看得见变化再补讲解镜 |
-| S6 | [声音](../../methods/sound.md) 九；[脚本与口播](../../methods/scriptsAndNarration.md) 四、六 | 口播每秒 4–5 字；结论句单独一屏，停 ≥ 2 秒；全程字幕 |
+| S1 | [Guion y voz en off](../../methods/scriptsAndNarration.md) 1, 2, 3, 4, 8 | Producir la tabla de cadena: conclusión / fenómeno / primer anillo / segundo anillo / analogía / límites / frase de conclusión; si no se llenan las siete casillas, aún no está pensado |
+| S2–S3 | [Diseño de activos](../../methods/assetDesign.md) 1, 3 (utilería); [Luz y color](../../methods/lightingAndColor.md) 6 | La paleta de los esquemas es propuesta; se fija una vez; estilo de gráficas, lenguaje de flechas y tipografía congelados |
+| S4 | [Diseño de planos](../../methods/shotDesign.md) 1, 7, 8; [Actuación y movimiento](../../methods/actingAndMovement.md) 11; [Redacción de prompts](../../methods/promptWriting.md) 1 | Los planos de demostración se escriben en tres tiempos "antes → durante → después"; los microscópicos y de corte llevan encuadre y distancia fijos ("5 cm de la superficie, cenital perpendicular"); burbujas, disolución y hinchazón escriben la respuesta real del material |
+| S5 | [Generación y revisión](../../methods/generationAndRevision.md) 1 | Primero los planos de demostración; confirmar que se ve el cambio y después sumar los de explicación |
+| S6 | [Sonido](../../methods/sound.md) 9; [Guion y voz en off](../../methods/scriptsAndNarration.md) 4, 6 | Locución de4–5 palabras por segundo; la frase de conclusión en una pantalla sola, con ≥2 s de pausa; subtítulos durante toda la pieza |
 
-本类目用不上：故事与剧作、表演与动作的主档与群戏。
+De esta categoría no se usan: historia y dramaturgia, y los grupos de actuación y movimiento.
 
-## 七、制作流程
+## 7. Flujo de producción
 
-| 阶段 | 本类目做什么 | 产出 |
+| Fase | Qué hace esta categoría | Entregable |
 |---|---|---|
-| S0 | 拿到"要拆的误解"和"要落的结论"两句话，定时长版本 | 规格 |
-| S1 | 解释链表 → 口播稿 | 解释链表 + 口播稿 |
-| S2 | 图形资产、演示道具、讲解者盘点 | 资产表 |
-| S3 | 图形资产先做（示意图 ≥ 2、图表、字幕卡模板） | 已采用资产 |
-| S4 | 一镜一信息；示意镜与实拍镜交替，同一画面不超过 10 秒 | 分镜提示词 |
-| S5 | 演示镜 → 讲解镜 → 拼接 | 粗剪 |
-| S6 | 口播、字幕、结论卡 | 混音版 |
-| S7 | 第八节清单 + 转述测试（找一个人看完，让他用自己的话讲一遍，记下漏掉的环） | 成片 |
+| S0 | Conseguir las dos frases: "el malentendido a desmontar" y "la conclusión a la que se cae"; fijar versión de duración | Especificaciones |
+| S1 | Tabla de cadena → guion de locución | Tabla de cadena + guion |
+| S2 | Inventario de activos gráficos, material de demostración y divulgador | Tabla de activos |
+| S3 | Primero los activos gráficos (esquemas ≥2, gráficas, plantillas de tarjetas) | Activos adoptados |
+| S4 | Un plano, una información; planos de esquema y de rodaje alternados; una imagen no pasa de10 s | Prompts de storyboard |
+| S5 | Planos de demostración → planos de explicación → ensamblaje | Montaje inicial |
+| S6 | Locución, subtítulos, tarjeta de conclusión | Versión mezclada |
+| S7 | Lista del punto8 + prueba de transmisión (que alguien la vea y la cuente con sus palabras; anotar qué eslabón faltó) | Pieza final |
 
-## 八、验收清单
+## 8. Lista de verificación
 
-- [ ] 前 3 秒给出反常识结论或反常画面，没有自我介绍
-- [ ] 只讲一个误解；支撑点 ≤ 3 个，每点 ≤ 30 秒
-- [ ] 机制至少追了两层"为什么"
-- [ ] 有一个日常物类比，并说明它不同构的地方
-- [ ] 有边界或反例段
-- [ ] 转述测试通过
-- [ ] 每 7–10 秒换一次画面；机制段的连接词全是因果
-- [ ] 数据与研究有可见来源；术语首次出现有白话注解
-- [ ] 没有把相关当因果，结论带有成立条件
+- [ ] En los primeros3 s hay conclusión contraintuitiva o imagen anómala, sin presentación
+- [ ] Un solo malentendido; puntos de apoyo ≤3, cada uno ≤30 s
+- [ ] El mecanismo se persigue al menos dos capas de "¿por qué?"
+- [ ] Hay una analogía con objeto cotidiano, indicando dónde deja de ser equivalente
+- [ ] Hay tramo de límites o contraejemplo
+- [ ] Prueba de transmisión superada
+- [ ] Cambio de imagen cada7–10 s; los conectores entre tramos de mecanismo son todos de causalidad
+- [ ] Datos e investigaciones con fuente visible; términos con nota en llano al aparecer
+- [ ] No se confundió correlación con causalidad; la conclusión lleva condiciones de validez
 
-## 九、常见失败与修法
+## 9. Fallos comunes y solución
 
-| 症状 | 原因 | 修法 |
+| Síntoma | Causa | Solución |
 |---|---|---|
-| 看完说不出讲了啥 | 只有知识点没有因果链 | 重写解释链，每段用"因为…所以…"接 |
-| 前 3 秒掉人 | 开头在铺垫背景 | 把结论提到第 0 秒 |
-| 中段弃看 | 画面 10 秒没变 | 插图表、剖面、慢放、类比动画 |
-| 观众学会一个更错的版本 | 没有边界段 | 补边界：在什么条件下不成立 |
-| 类比反而误导 | 类比物与机制不同构 | 换同构的日常物，补一句"它不一样的地方是…" |
-| 论证站不住脚 | 空引研究、把相关当因果 | 补来源；"导致"改成"相关"；删掉无出处数字 |
-| 示意动画被当成真实显微画面 | 没标示意 | 生成的微观、剖面画面角落标"示意" |
-| 第二环只是第一环换个说法 | 没真正追问 | 第二环必须回答"那又为什么"，换一个更深的原因 |
+| Al terminar no se sabe qué explicó | Hay puntos, no cadena de causalidad | Reescribir la cadena; cada tramo conectado con "porque… por lo tanto…" |
+| Se cae en los3 primeros s | El inicio construía contexto | Subir la conclusión al segundo0 |
+| Abandono a mitad | La imagen no cambia en10 s | Insertar gráficas, cortes, cámara lenta, animación de analogía |
+| El espectador aprende una versión más equivocada | No hay tramo de límites | Sumar límites: bajo qué condiciones no se cumple |
+| La analogía confunde más | El objeto de comparación no es equivalente | Cambiar a un objeto equivalente; añadir "lo que no es igual es…" |
+| El argumento no se sostiene | Citas vacías y correlación tomada por causalidad | Sumar fuentes; "provoca" → "se asocia con"; borrar cifras sin fuente |
+| La animación microscópica se toma por microscopio real | No se marcó | En la esquina de lo micro y lo de corte, marca "esquema" |
+| El segundo anillo es el primero dicho de otra manera | No se persiguió de verdad | El segundo anillo debe responder "¿y por qué eso?" con una causa más profunda |
 
-## 十、示例
+## 10. Ejemplo
 
-示例只演示用法，不是模板，项目内容按实际写；数字按用户提供或实测的数据填，并标出处。
+El ejemplo solo muestra el uso; no es una plantilla. El contenido del proyecto se escribe con lo real; las cifras se rellenan con datos proporcionados o medidos y con su fuente.
 
-- 需求："想做个视频辟谣'喝骨头汤补钙'。"
-- 落值：拆一个误解、讲给零基础、一组对比实验（同一锅汤与一杯牛奶的钙含量对照，用公开测定数据）、90 秒。
-- 一句话：观众能转述"汤熬白了不等于钙多，钙锁在骨头里出不来"。
+- Necesidad: "Quiero desmentir «el caldo de huesos aporta calcio»."
+- Valores: desmontar un malentendido, para cero bases, un juego de experimentos comparativos (calcio del mismo caldo vs. un vaso de leche, con datos de análisis públicos), 90 segundos.
+- Frase: el espectador puede transmitir "que el caldo se ponga blanco no es que tenga más calcio; el calcio queda en el hueso y no sale".
 
-解释链表（S1 的产物）：
+Tabla de cadena (producto del S1):
 
-| 格 | 内容 |
+| Casilla | Contenido |
 |---|---|
-| 结论 | 一碗熬了三小时的骨头汤，钙远不如一杯牛奶 |
-| 现象 | 家里老人炖汤给孩子"补钙"，汤越白越觉得有营养 |
-| 第一环 | 因为骨头里的钙是一种不溶于水的晶体，所以熬再久也溶出很少 |
-| 第二环 | 那为什么不溶？因为它要在酸性条件下才会分解，汤是中性的 |
-| 类比 | 像用热水泡一块石灰石想泡出石灰——但不一样的地方是，骨头里的胶原和脂肪会溶出来 |
-| 边界 | 加醋久炖会多溶一点，但仍远低于一杯牛奶；汤里的蛋白和脂肪也不是零 |
-| 结论句 | 汤白是脂肪，不是钙 |
+| Conclusión | Un caldo de huesos hervido tres horas tiene mucho menos calcio que un vaso de leche |
+| Fenómeno | En casa, los mayores le dan caldo a los niños "para el calcio"; cuanto más blanco, más nutritivo parece |
+| Primer anillo | Porque el calcio del hueso es un cristal insoluble en agua; por mucho que hierva, se disuelve muy poco |
+| Segundo anillo | ¿Y por qué no se disuelve? Porque solo se descompone en condiciones ácidas, y el caldo es neutro |
+| Analogía | Como intentar disolver piedra caliza con agua caliente — pero lo que no es igual: el colágeno y la grasa del hueso sí se disuelven |
+| Límites | Con vinagre y cocción larga se disuelve un poco más, pero aún muy por debajo de un vaso de leche; la proteína y la grasa del caldo tampoco son cero |
+| Frase de conclusión | El caldo blanco es grasa, no calcio |
 
-0–9 秒画面：一锅奶白的骨头汤旁边放一杯牛奶，字幕"哪个钙多？"；45–63 秒的晶体示意由生成完成，角落标"示意"。
+Imagen de0–9 s: una olla de caldo lechoso junto a un vaso de leche, subtítulo "¿cuál tiene más calcio?"; de45–63 s el esquema del cristal lo hace la generación, con la marca "esquema" en la esquina.
 
-最容易错的一处：写"研究表明骨头汤几乎没钙"却不给来源。每个数字要能指到一份可查的测定数据。
+El error más fácil: escribir "las investigaciones demuestran que el caldo casi no tiene calcio" sin fuente. Cada cifra debe señalar un dato de análisis verificable.

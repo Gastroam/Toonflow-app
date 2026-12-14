@@ -1,132 +1,133 @@
-# 预告片
+# Tráiler
 
-判据两条：**看完能复述"要发生什么事"，但说不出"结果是什么"。** 说了结果是剧透片，说不出要发生什么是氛围片。本类目只有一个动作：控制信息——给什么、藏什么、误导什么，先定死，再剪。
+Dos criterios: **al terminar puedes repetir "qué va a pasar", pero no puedes decir "cuál es el resultado".** Si dices el resultado, es un spoiler; si no puedes decir qué va a pasar, es un clip de ambiente. Esta categoría tiene una sola acción: controlar la información — qué se da, qué se esconde, qué se induce a creer; primero se fija, después se monta.
 
-## 一、适用 / 不适用
+## 1. Cuándo aplica / no aplica
 
-- 适用：正片、剧集、短剧、活动、课程、游戏的上线预告；先导片、正式预告、社媒短版。长版 90–150 秒，短版 15–60 秒。
-- 不适用：正片本身 → `shortDrama/`、`promotionalVideos/`；幕后花絮 → `documentariesAndEvents/processDocumentary.md`；纯素材踩点 → `beatSyncedMontage.md`；赛事前瞻 → `sportsAndEvents/eventPreview.md`；游戏宣传片 → `gamingAndAnime/gamePromo.md`。
-- **三幕是所有版本的骨架**，短版也照三幕压：冷开场给氛围不给事件，升级把问题越问越具体，静默后落片名与日期。
+- Aplica: estrenos de pieza, serie, cortometraje, evento, curso o juego; tráiler previo, tráiler oficial, versión corta para redes. Larga de 90–150 s; corta de 15–60 s.
+- No aplica: la pieza en sí → `shortDrama/`, `promotionalVideos/`; backstage → `documentariesAndEvents/processDocumentary.md`; solo material al ritmo → `beatSyncedMontage.md`; previa de evento deportivo → `sportsAndEvents/eventPreview.md`; promoción de juego → `gamingAndAnime/gamePromo.md`.
+- **Los tres actos son el esqueleto de todas las versiones**; la corta también se comprime en tres: el arranque frío da ambiente, no eventos; la escalada pregunta cada vez más concreto; tras el silencio, caen título y fecha.
 
-## 二、开工必问
+## 2. Preguntas de arranque
 
-一次一个。第 2 题比第 1 题重要——预告片卖的是问题，不是答案。
+Una a la vez. La2 importa más que la1: el tráiler vende la pregunta, no la respuesta.
 
-1. 观众看完必须知道哪三件事？——写成三句。
-2. **哪一件事绝对不能给**：结局、凶手、反转，还是那个人是谁？
-3. 正片素材量够不够剪到 90 秒？——正片是本项目生成的，就从已采用片段里挑。
-4. 片名和上线日期定了吗？
+1. **¿Qué tres cosas debe saber el espectador al terminar?** — Escritas en tres frases.
+2. **¿Qué cosa no se puede dar en absoluto**: el desenlace, el asesino, el giro, o quién es esa persona?
+3. **¿Alcanza el material de la pieza para montar 90 s?** — Si la pieza se generó en este proyecto, elegir de los clips adoptados.
+4. **¿Título y fecha de estreno fijados?**
 
-答不上来落保守值：120 秒长版 + 30 秒短版、只给三件事、结局与反转一律不给，说明可推翻。
+Si no se puede responder, valores conservadores: larga de 120 s + corta de 30 s; solo las tres cosas; desenlace y giros nunca; se puede revertir.
 
-## 三、规格
+## 3. Especificaciones
 
-| 项 | 长版（正式预告） | 短版（先导 / 短视频） |
+| Elemento | Larga (tráiler oficial) | Corta (previa / video corto) |
 |---|---|---|
-| 时长 | 90–150 秒 | 15–60 秒 |
-| 旁白 | 3–6 句短陈述句，落在镜头之间 | 0–2 句，能不用就不用 |
-| 标题卡 | 出现 1 次，前面留一拍静默 | 出现 1 次 |
-| 文字卡 | 3–4 个词，停留 < 1 秒 | 3–4 个词，停留 < 0.5 秒 |
+| Duración | 90–150 s | 15–60 s |
+| Voz en off | 3–6 frases cortas, entre planos | 0–2; si se puede evitar, mejor |
+| Tarjeta de título | Una vez, con un pulso de silencio antes | Una vez |
+| Tarjeta de texto | 3–4 palabras, menos de 1 s | 3–4 palabras, menos de 0,5 s |
 
-## 四、结构
+## 4. Estructura
 
-长版 120 秒基准：
+Larga base de 120 segundos:
 
-| 段落 | 幕 | 时长 | 占比 | 这一段要完成什么 |
+| Segmento | Acto | Duración | Porcentaje | Qué debe lograr |
 |---|---|---|---|---|
-| 冷开场 | 一 | 0–36 秒 | 0–30% | 宽景、慢切，交代世界与主角；给氛围不给事件 |
-| 升级 | 二 | 36–90 秒 | 30–75% | 冲突清楚，剪切加快；信息一层层加，问题越问越具体 |
-| 静默 | 三 | 90–102 秒 | 75–85% | 停一拍：音乐断、画面定 |
-| 标题卡 | 三 | 102–108 秒 | 85–90% | 最响的一击上落片名，字要停得住 |
-| 收尾 | 三 | 108–120 秒 | 90–100% | 一行日期或一个收尾镜头，然后黑 |
+| Arranque frío | I | 0–36 s | 0–30% | Planos amplios, cortes lentos; presenta el mundo y el protagonista; da ambiente, no eventos |
+| Escalada | II | 36–90 s | 30–75% | Conflicto claro; cortes más rápidos; información capa a capa; la pregunta cada vez más concreta |
+| Silencio | III | 90–102 s | 75–85% | Un pulso de pausa: la música se corta, la imagen se detiene |
+| Tarjeta de título | III | 102–108 s | 85–90% | El título cae en el golpe más fuerte; el texto debe quedarse |
+| Cierre | III | 108–120 s | 90–100% | Una línea de fecha o un plano de cierre; después negro |
 
-短版 30 秒：冷开场 0–6、升级 6–18、静默 18–21、标题卡 21–24、收尾 24–30 秒。60 秒版秒数 × 2；15 秒版删静默，按 0–3 / 3–9 / 9–11 / 11–15 秒排。
+Corta de 30 s: arranque frío 0–6, escalada 6–18, silencio 18–21, tarjeta de título 21–24, cierre 24–30. La de 60 s: los segundos × 2; la de 15 s: sin silencio, orden 0–3 / 3–9 / 9–11 / 11–15.
 
-三条硬约束：每一幕用一句话写意图，写在分镜表最上面；节奏跟着音乐走——先定音乐，把三幕转折钉在音乐的起势与爆发上；静默那一拍必须留。
+Tres restricciones duras: cada acto se escribe en una frase de intención, en la primera fila del storyboard; el ritmo sigue a la música — primero elegir música y clavar los giros de los tres actos en la entrada y la explosión; el pulso de silencio siempre se conserva.
 
-## 五、资产清单
+## 5. Lista de activos
 
-| 资产 | 要不要 | 合格标准 |
+| Activo | ¿Necesario? | Criterio de calidad |
 |---|---|---|
-| 正片素材 | 必须 | 分两堆："可以给的"与"绝对不能给的"，物理分开两个文件夹 |
-| 片名标准字 | 必须 | 矢量，带安全区；后期做，不交给模型画 |
-| 上线信息 | 必须 | 日期与片名按定稿写法 |
-| 旁白 | 有就用 | 3–6 句，提前写好 |
-| 音乐 | 必须 | 先选，标出起势、爆发、静默段的时间点 |
-| 角色资产 | 补镜时才要 | 沿用正片的角色板，不另做 |
+| Material de la pieza | Obligatorio | En dos montones: "lo que se puede dar" y "lo que jamás se da"; carpetas físicas separadas |
+| Logotipo del título | Obligatorio | Vectorial, con zona segura; se hace en posproducción; no se le entrega al modelo para dibujar |
+| Información de estreno | Obligatoria | Fecha y título con la grafía cerrada |
+| Voz en off | Si la hay | 3–6 frases, escritas antes |
+| Música | Obligatoria | Elegida primero; marcar los puntos de entrada, explosión y silencio |
+| Activos de personaje | Solo si hay planos de relleno | Reutilizar las placas de personaje de la pieza; no hacerlas de nuevo |
 
-镜头多数来自正片；生成只补"正片里没有的那一个"，并沿用正片的画风文字与资产。
+Los planos en su mayoría salen de la pieza; la generación solo rellena "el que la pieza no tiene" y sigue el texto de estilo y los activos de la pieza.
 
-## 六、方法论调用
+## 6. Invocación de metodología
 
-以下文件都在 `references/methods/`。
+Todos los archivos están en `references/methods/`.
 
-| 阶段 | 读 | 本类目怎么用 |
+| Fase | Leer | Cómo se usa en esta categoría |
 |---|---|---|
-| S1 | [故事与剧作](../../methods/storyDevelopment.md) 七（悬念） | 先写信息红线表（给 / 藏 / 误导），再写三幕意图各一句；预告卖的是一个具体的问题 |
-| S2–S3 | [资产设计](../../methods/assetDesign.md) 六 | 沿用正片已采用资产，不重做；主角在第二幕像换了个人是最致命的失败 |
-| S4 | [镜头设计](../../methods/shotDesign.md) 二、七；[分段与装配](../../methods/segmentationAndAssembly.md) 七；[声音](../../methods/sound.md) 五 | 只写补镜；从正片挑"最宽的"给第一幕、"最动的"给第二幕；一句台词截断成切点 |
-| S5 | [画布与交付](../../methods/canvasAndDelivery.md) 三 | 先定曲，再按曲剪 |
-| S6 | [声音](../../methods/sound.md) 六、九 | 标题卡落点对到最响的一击；旁白与配乐分开 |
+| S1 | [Historia y dramaturgia](../../methods/storyDevelopment.md) 7 (suspense) | Primero la tabla de líneas rojas de información (dar / esconder / inducir a creer); después una frase de intención por acto; el tráiler vende una pregunta concreta |
+| S2–S3 | [Diseño de activos](../../methods/assetDesign.md) 6 | Reutilizar los activos adoptados de la pieza; que el protagonista parezca otra persona en el acto II es el fallo más grave |
+| S4 | [Diseño de planos](../../methods/shotDesign.md) 2, 7; [Segmentación y armado](../../methods/segmentationAndAssembly.md) 7; [Sonido](../../methods/sound.md) 5 | Solo prompts de relleno; de la pieza, elegir "el más amplio" para el acto I y "el más en movimiento" para el II; una frase de diálogo cortada como punto de corte |
+| S5 | [Lienzo y entrega](../../methods/canvasAndDelivery.md) 3 | Primero elegir tema; después montar según el tema |
+| S6 | [Sonido](../../methods/sound.md) 6, 9 | El punto de la tarjeta de título alineado al golpe más fuerte; voz en off y música en pistas separadas |
 
-本类目用不上：脚本与口播的证据链。
+De esta categoría no se usan: la cadena de evidencias de guion y voz en off.
 
-## 七、制作流程
+## 7. Flujo de producción
 
-| 阶段 | 本类目做什么 | 产出 |
+| Fase | Qué hace esta categoría | Entregable |
 |---|---|---|
-| S0 | 信息红线表 + 三幕意图 | 规格 + 红线表 |
-| S1 | 先定音乐，再排镜头；每个切点标落在哪一拍 | 音乐结构表 + 镜头表 |
-| S2 | 正片素材分两堆物理隔离 | 素材表 |
-| S3 | 片名标准字、音乐结构表到位 | 图形与音乐 |
-| S4 | 补镜提示词（可空） | 补镜清单 |
-| S5 | 按曲剪三幕 | 粗剪 |
-| S6 | 旁白、音效、标题卡 | 混音版 |
-| S7 | 长版 + 竖版 + 短版；片名与日期逐字校 | 三条成片 |
+| S0 | Tabla de líneas rojas + intención de los tres actos | Especificaciones + tabla de líneas rojas |
+| S1 | Primero elegir música; después ordenar planos; cada punto de corte con su pulso | Tabla de música + tabla de planos |
+| S2 | Material de la pieza en dos montones, físicamente separados | Tabla de material |
+| S3 | Logotipo del título y tabla de música listos | Gráficos + música |
+| S4 | Prompts de relleno (puede quedar vacío) | Lista de planos de relleno |
+| S5 | Montar los tres actos según el tema | Montaje inicial |
+| S6 | Voz en off, efectos, tarjeta de título | Versión mezclada |
+| S7 | Larga + vertical + corta; título y fecha cotejados letra por letra | Tres piezas finales |
 
-## 八、验收清单
+## 8. Lista de verificación
 
-- [ ] 长版 90–150 秒，短版 15–60 秒
-- [ ] 三幕齐全，每幕有一句意图
-- [ ] 结局、真凶、反转一个都没给
-- [ ] 旁白不超过 6 句，没有一句在解释画面
-- [ ] 标题卡落在最响处，前面有一拍静默，停留 ≥ 1 秒
-- [ ] 主要角色跨镜头是同一个人
-- [ ] 竖版是重剪的，不是裁的
-- [ ] 片名与日期逐字校对
+- [ ] Larga de 90–150 s; corta de 15–60 s
+- [ ] Los tres actos completos; cada acto con su frase de intención
+- [ ] Desenlace, verdugo y giros: ni uno dado
+- [ ] Voz en off máximo 6 frases; ninguna explica la imagen
+- [ ] La tarjeta de título cae en el golpe más fuerte; antes, un pulso de silencio; se queda ≥ 1 s
+- [ ] El personaje principal es la misma persona entre planos
+- [ ] La vertical se remontó, no se recortó
+- [ ] Título y fecha cotejados letra por letra
 
-## 九、常见失败与修法
+## 9. Fallos comunes y solución
 
-| 症状 | 原因 | 修法 |
+| Síntoma | Causa | Solución |
 |---|---|---|
-| 把结局剪进去了 | 素材没隔离 | 建"不能给的"文件夹，剪辑时看不到 |
-| 剪完配不上音乐 | 先剪画面后配乐 | 先定曲，把三幕钉在起势与爆发上 |
-| 越剪越长 | 重复镜头太多 | 砍第一幕与升级段的重复镜头 |
-| 只有氛围，说不出要发生什么 | 升级段没有具体冲突 | 升级段给三个指向一个人或一个决定的冲突 |
-| 预告里的台词正片里没有 | 为预告另写了台词 | 预告只用正片里有的台词，补镜不配新台词 |
-| 竖版标题卡被裁 | 横版标题直接缩 | 竖版单独排标题卡 |
+| Se coló el desenlace | El material no estaba separado | Crear la carpeta "lo que no se puede dar" y no verla al montar |
+| Montado, no encaja con la música | Primero la imagen, después la música | Elegir tema; clavar los tres actos en la entrada y la explosión |
+| Cada vez sale más largo | Demasiados planos repetidos | Borrar repetidos en el acto I y en la escalada |
+| Solo ambiente; no se dice qué va a pasar | La escalada no tiene conflicto concreto | En la escalada, tres conflictos que apunten a una persona o una decisión |
+| Los diálogos del tráiler no están en la pieza | Se escribieron diálogos nuevos para el tráiler | El tráiler solo usa diálogos de la pieza; los planos de relleno sin diálogo nuevo |
+| La tarjeta de título en vertical se recortó | Se escaló la horizontal | Maquetar la tarjeta en vertical por separado |
 
-## 十、示例
+## 10. Ejemplo
 
-示例只演示用法，不是模板，项目内容按实际写。
+El ejemplo solo muestra el uso; no es una plantilla. El contenido del proyecto se escribe con lo real.
 
-- 需求："我们那部 AI 漫剧第一季做完了，要一条上线预告。"
-- 落值：正片是本项目已采用的片段；120 秒长版 + 30 秒短版；上线日期已定。
-- 信息红线表（S0 的产物）：
+- Necesidad: "Terminamos la primera temporada de nuestro cómic animado en IA; queremos un tráiler de estreno."
+- Valores: el material son los clips adoptados de la pieza; larga de 120 s + corta de 30 s; fecha de estreno fijada.
 
-| 给 | 藏 | 误导 |
+Tabla de líneas rojas (producto del S0):
+
+| Dar | Esconder | Inducir a creer |
 |---|---|---|
-| 她能听见物件的最后一句话 | 代价是忘记记忆（只给一个她叫不出熟人名字的镜头） | 让人以为掌柜是反派 |
-| 当铺要被抵给钱庄 | 钱庄少东家也有一把同样的铜锁 | — |
+| Ella puede oír la última frase de los objetos | El costo es olvidar recuerdos (solo un plano en el que no reconoce a un conocido) | Hacer creer que el dueño de la casa de empeños es el villano |
+| La casa de empeños va a hipotecarse al banco | El joven del banco también tiene un candado de cobre igual | — |
 
-三幕意图：第一幕"让人看见这家当铺和她的手"；第二幕"每次用能力，她都丢掉一点东西"；第三幕"她还要不要用？"
+Intención de los actos: acto I "que se vea esta casa de empeños y sus manos"; acto II "cada vez que usa la capacidad, pierde algo"; acto III "¿sigue usándola?".
 
-| 时间 | 段落 | 放什么 |
+| Tiempo | Segmento | Qué se pone |
 |---|---|---|
-| 0–36 秒 | 冷开场 | 当铺全景、她摸铜锁、那句"别开门" |
-| 36–90 秒 | 升级 | 揭穿假货、地契、她认错人，剪切越来越快 |
-| 90–102 秒 | 静默 | 音乐断，她看着自己的手 |
-| 102–108 秒 | 标题卡 | 最响的一击落片名 |
-| 108–120 秒 | 收尾 | 上线日期 + 平台，然后黑 |
+| 0–36 s | Arranque frío | General de la casa de empeños, ella tocando el candado de cobre, esa frase "no abras la puerta" |
+| 36–90 s | Escalada | Desenmascarar la falsificación, la escritura, ella reconociendo a la persona equivocada; los cortes cada vez más rápidos |
+| 90–102 s | Silencio | La música se corta; ella mira sus propias manos |
+| 102–108 s | Tarjeta de título | El título cae en el golpe más fuerte |
+| 108–120 s | Cierre | Fecha de estreno + plataforma; después negro |
 
-最容易错的一处：把少东家拿出铜锁那一镜剪进升级段——那是第一季的反转，属于"绝对不能给"。
+El error más fácil: montar en la escalada el plano en que el joven del banco saca el candado de cobre — es el giro de la primera temporada y entra en "lo que jamás se da".

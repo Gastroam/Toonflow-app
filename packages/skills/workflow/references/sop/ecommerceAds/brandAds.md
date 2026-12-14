@@ -1,140 +1,140 @@
-# 品牌广告
+# Anuncio de marca
 
-卖的是一句能被复述的话和一个能被认出的画面。**不要求观众立刻买，要求他记住。** 判据：关掉声音、遮住产品，观众还能不能说出这是谁家的片子？能，记到位了；不能，只是拍得好看。
+Se vende una frase que se puede repetir y una imagen que se puede reconocer. **No se le pide al espectador que compre al instante; se le pide que recuerde.** Criterio: con el sonido apagado y el producto tapado, ¿el espectador todavía puede decir de quién es este anuncio? Si sí, quedó grabado; si no, solo se ve bien.
 
-## 一、适用 / 不适用
+## 1. Cuándo aplica / no aplica
 
-- 适用：品牌形象片、TVC 与投放版本（15 / 30 / 60 秒）、新品上市定调片、周年或年度主题片、需要统一视觉语言的系列广告。
-- 不适用：考核单次转化的投放素材 → `feedAds.md`；讲参数与用法 → `productVideo.md`；真人对镜头说服购买 → `salesPitch.md`；企业介绍与招商 → `promotionalVideos/companyPromo.md`。
-- **前提：品牌方有没有 VI**（logo 用法、标准色、指定字体、slogan 规范）。有就按 VI；没有就先定一套并让品牌方确认。VI 决定记忆点能不能累积。
+- Aplica: piezas de marca, TVC y versiones para pauta (15 / 30 / 60 segundos), piezas de tono para lanzamiento de producto, piezas de aniversario o tema anual, campañas de serie que necesitan un lenguaje visual unificado.
+- No aplica: creatividades de pauta que evalúan conversión única → `feedAds.md`; parámetros y uso del producto → `productVideo.md`; persona ante cámara que persuade para comprar → `salesPitch.md`; presentación de empresa y captación de distribuidores → `promotionalVideos/companyPromo.md`.
+- **Premiso: ¿la marca tiene manual de identidad visual (VI)?** (uso del logo, colores estándar, tipografía designada, normas del slogan). Si lo tiene, se sigue el VI; si no, se define uno y la marca lo confirma. El VI decide si el punto de memoria se acumula o no.
 
-## 二、开工必问
+## 2. Preguntas de arranque
 
-一次一个，每个给两个具体选项。
+Una a la vez; a cada una, dos opciones concretas.
 
-1. **要让人记住哪一句话？** "'贵一点，用五年'，还是'每天都想开的那辆车'？"——一句，超过一句就是没有。
-2. **要让人记住哪一个画面？** "一个人、一个动作，还是一个场景？"——品牌片靠一个可被复述的画面活着。
-3. **做多长？** "15 秒短版、30 秒标准版，还是 60 秒长版？"——一稿多长是最常见的失败。
-4. **有没有必须出现的元素？** "logo、slogan、产品、地址、二维码——哪些是硬性？"——决定定版留几秒。
-5. **和上一支片子什么关系？** "同一系列的下一支，还是全新开始？"——系列片必须沿用同一段画风文字。
+1. **¿Qué frase quieres que recuerden?** "«Un poco más caro, dura cinco años» o «el auto al que quieres abrir todos los días»" — una sola; si hay más de una, no hay ninguna.
+2. **¿Qué imagen quieres que recuerden?** "¿Una persona, una acción o una escena?" — el anuncio de marca vive de una imagen que se pueda repetir.
+3. **¿Cuánto dura?** "¿Versión corta de 15 segundos, estándar de 30 o larga de 60?" — un solo borrador con duraciones múltiples es el fallo más común.
+4. **¿Hay elementos obligatorios?** "logo, slogan, producto, dirección, código QR — ¿cuáles son innegociables?" — define cuántos segundos deja la pantalla final.
+5. **¿Qué relación tiene con el anuncio anterior?** "¿La siguiente pieza de la misma serie o un comienzo nuevo?" — las series deben reutilizar el mismo bloque de texto de estilo.
 
-"你看着办"就落：30 秒主片 + 15 秒短版、一句话记忆点、一个画面母题、结尾 3 秒定版，说明可推翻。
+Si dicen "tú verás", se cierra así: pieza principal de 30 s + corta de 15 s, una frase de memoria, un motivo visual, pantalla final de 3 s; esto se puede revertir.
 
-## 三、规格
+## 3. Especificaciones
 
-| 项 | 出发值 | 备注 |
+| Elemento | Valor de partida | Nota |
 |---|---|---|
-| 主片时长 | 30 秒 / 60 秒 | 60 秒用于线上主片与发布会 |
-| 短版 | 15 秒 | 从 30 秒重写，不是压缩 |
-| 派生比例 | 主版 + 竖版 + 方版 | 派生版重排构图，不做中心裁切 |
-| 定版 | 最后 2–3 秒，画面静止 | 少于 2 秒，logo 与 slogan 读不完 |
-| 品名出现 | 30 秒内 ≥ 3 次 | 口播、字幕、画面各算一次 |
-| 利益点 | 1 个（最多 2 个） | |
+| Duración de la pieza principal | 30 s / 60 s | 60 s para piezas online y actos de prensa |
+| Versión corta | 15 s | Se reescribe desde los 30 s, no se comprime |
+| Proporciones derivadas | principal + vertical + cuadrado | Las derivadas reordenan la composición, sin recorte centrado |
+| Pantalla final | Últimos 2–3 s, imagen estática | Menos de 2 s y no se leen logo ni slogan |
+| Mención del nombre | ≥ 3 veces en 30 s | Voz en off, subtítulos e imagen cuentan una vez cada uno |
+| Beneficio clave | 1 (máximo 2) | |
 
-## 四、结构
+## 4. Estructura
 
-30 秒基准：
+Base de 30 segundos:
 
-| 段落 | 时长 | 占比 | 这一段要完成什么 |
+| Segmento | Duración | Porcentaje | Qué debe lograr |
 |---|---|---|---|
-| 记忆钩子 | 0–3 秒 | 0–10% | 一个反常画面或一个声音动机，立刻建立"这支片子不一样"；不出现 logo |
-| 品牌世界 | 3–10 秒 | 10–33.3% | 这支片子的时空、质感、人的状态；让观众想待在里面 |
-| 利益点戏剧化 | 10–20 秒 | 33.3–66.7% | 唯一那个利益点，用一次事件演出来，不用旁白解释 |
-| 产品主镜 | 20–25 秒 | 66.7–83.3% | 产品单独出现，形态、质感、使用状态一次看清 |
-| 品名 + slogan | 25–28 秒 | 83.3–93.3% | 口播念品名，字幕上 slogan，两者不抢同一秒 |
-| 定版 | 28–30 秒 | 93.3–100% | logo 落位 + 必要的地址、二维码；画面静止 |
+| Gancho de memoria | 0–3 s | 0–10% | Una imagen anómala o un motivo sonoro que establezca de inmediato "esta pieza es distinta"; sin logo |
+| Mundo de marca | 3–10 s | 10–33,3% | El tiempo, la textura y el estado de las personas de esta pieza; que el espectador quiera quedarse ahí |
+| Dramatización del beneficio | 10–20 s | 33,3–66,7% | El único beneficio, representado con un evento, sin explicarlo en voz en off |
+| Plano principal del producto | 20–25 s | 66,7–83,3% | El producto solo: forma, textura y estado de uso vistos de una vez |
+| Nombre + slogan | 25–28 s | 83,3–93,3% | La voz en off dice el nombre y los subtítulos ponen el slogan; no compiten en el mismo segundo |
+| Pantalla final | 28–30 s | 93,3–100% | Logo en su lugar + dirección y código QR si hacen falta; imagen estática |
 
-15 秒版：钩子 0–2、利益点 2–7、产品 7–10、品名 10–13、定版 13–15 秒，删掉品牌世界。60 秒版：0–5 / 5–20 / 20–40 / 40–48 / 48–56 / 56–60 秒，只扩前两段内容，不新增段落。
+Versión de 15 s: gancho 0–2, beneficio 2–7, producto 7–10, nombre 10–13, pantalla final 13–15; se elimina el mundo de marca. Versión de 60 s: 0–5 / 5–20 / 20–40 / 40–48 / 48–56 / 56–60; solo se amplían los dos primeros segmentos, sin añadir segmentos nuevos.
 
-系列片规则：钩子的构图逻辑、品名的字体与落位、定版时长三处逐帧对齐上一支；换的是内容，不是语法。
+Regla de series: la lógica de composición del gancho, la tipografía y ubicación del nombre, y la duración de la pantalla final se alinean fotograma a fotograma con la pieza anterior; lo que cambia es el contenido, no la sintaxis.
 
-## 五、资产清单
+## 5. Lista de activos
 
-| 资产 | 要不要 | 必须做板 | 说明 |
+| Activo | ¿Necesario? | ¿Placa obligatoria? | Descripción |
 |---|---|---|---|
-| 品牌资产 | 必须 | 图形规范文件，不是生成图 | logo 正负形、标准色、字体、slogan 排版；定版不用位图 |
-| 产品主镜 | 必须 | 是（2×2 道具板） | 与实物一致；颜色错就是品牌事故 |
-| 品牌世界场景 | 必须 | 是（地点板） | 系列片沿用同一板 |
-| 常驻角色 / 吉祥物 | 系列片才要 | 是（角色板） | 跨片复用 |
-| 道具与陈设 | 视剧本 | 关键道具做板 | 与品牌调性冲突的一律换掉 |
-| 声音标识 | 有就要 | 否 | 3 秒内可辨 |
+| Activos de marca | Obligatorio | Archivo de especificaciones gráficas, no imagen generada | Logo en positivo y negativo, colores estándar, tipografía, maquetación del slogan; la pantalla final no usa mapa de bits |
+| Plano principal del producto | Obligatorio | Sí (placa de utilería 2×2) | Idéntico al objeto real; un color equivocado es un accidente de marca |
+| Escena del mundo de marca | Obligatorio | Sí (placa de locación) | Las series reutilizan la misma placa |
+| Personaje recurrente / mascota | Solo en series | Sí (placa de personaje) | Reutilización entre piezas |
+| Utilería y ambientación | Según guion | Las piezas clave llevan placa | Todo lo que choque con el tono de la marca se cambia |
+| Identidad sonora | Si la hay | No | Identificable en 3 segundos |
 
-品牌世界与戏剧化段落可以生成；logo、定版文字后期做，不进生成。
+El mundo de marca y los segmentos dramatizados pueden generarse; el logo y los textos de la pantalla final se hacen en posproducción, no entran a generación.
 
-## 六、方法论调用
+## 6. Invocación de metodología
 
-以下文件都在 `references/methods/`。
+Todos los archivos están en `references/methods/`.
 
-| 阶段 | 读 | 本类目怎么用 |
+| Fase | Leer | Cómo se usa en esta categoría |
 |---|---|---|
-| S1 | [脚本与口播](../../methods/scriptsAndNarration.md) 一、三、七、八；[故事与剧作](../../methods/storyDevelopment.md) 五 | 产出"一句话 + 一个画面母题 + 30 秒节拍表"；节拍表按事件写，不按镜头写；利益点戏剧化那段按一场戏写 |
-| S2–S3 | [资产设计](../../methods/assetDesign.md) 三至七；[光与色](../../methods/lightingAndColor.md) 一、五 | 有 VI 时标准色进画风文字作硬约束；产品板用产品照语言 |
-| S4 | [镜头设计](../../methods/shotDesign.md)；[光与色](../../methods/lightingAndColor.md) 四、五；[表演与动作](../../methods/actingAndMovement.md)；[提示词写法](../../methods/promptWriting.md) 二 | 品牌色、辅色写成占比句（"六成品牌红、三成暖灰、一成白"），不写"以品牌色为主"；质感一半来自光的动机与材质响应，逐镜写清 |
-| S5 | [生成与返修](../../methods/generationAndRevision.md) 一、三 | 先出钩子与产品主镜两组测试镜定调，中间段后补 |
-| S6 | [声音](../../methods/sound.md) 二、六、九 | 声音标识与口播品名先做；音乐不抢口播；定版静音也成立 |
+| S1 | [Guion y voz en off](../../methods/scriptsAndNarration.md) 1, 3, 7, 8; [Historia y dramaturgia](../../methods/storyDevelopment.md) 5 | Produce "una frase + un motivo visual + tabla de tiempos de 30 s"; la tabla se escribe por eventos, no por planos; el segmento de dramatización del beneficio se escribe como una escena |
+| S2–S3 | [Diseño de activos](../../methods/assetDesign.md) 3 a 7; [Luz y color](../../methods/lightingAndColor.md) 1, 5 | Con VI, el color estándar entra en el texto de estilo como restricción dura; la placa de producto usa lenguaje de foto de producto |
+| S4 | [Diseño de planos](../../methods/shotDesign.md); [Luz y color](../../methods/lightingAndColor.md) 4, 5; [Actuación y movimiento](../../methods/actingAndMovement.md); [Redacción de prompts](../../methods/promptWriting.md) 2 | El color de marca y los secundarios se escriben como proporciones ("seis partes de rojo de marca, tres de gris cálido, una de blanco"), nunca "predomina el color de marca"; la textura depende en parte del motivo de la luz y la respuesta del material, se escribe plano por plano |
+| S5 | [Generación y revisión](../../methods/generationAndRevision.md) 1, 3 | Primero sacar dos grupos de planos de prueba (gancho y producto) para fijar el tono; el segmento central se completa después |
+| S6 | [Sonido](../../methods/sound.md) 2, 6, 9 | Identidad sonora y nombre en voz en off primero; la música no pisa la voz en off; la pantalla final funciona en silencio |
 
-画风在流程第二步已冻结；品牌片尤其不能换画风文字——换画风等于换品牌。要和竞品拉开，就在定画风时至少让三个维度取非行业默认值。
+El estilo se congela en el segundo paso del flujo; en las piezas de marca aún menos se cambia el texto de estilo — cambiar el estilo es cambiar de marca. Para diferenciarse de la competencia, al fijar el estilo hay que tomar al menos tres dimensiones fuera del valor por defecto del sector.
 
-本类目用不上：故事与剧作的连载分集与漫剧部分。
+De esta categoría no se usan: las partes de serialización/episodios y cómic de historia y dramaturgia.
 
-## 七、制作流程
+## 7. Flujo de producción
 
-| 阶段 | 本类目做什么 | 产出 |
+| Fase | Qué hace esta categoría | Entregable |
 |---|---|---|
-| S0 | 收 VI 与上一支片子；定时长档与版本 | 规格 + VI 清单 |
-| S1 | 一句话 + 画面母题 + 30 秒节拍表；再重写 15 秒版 | 节拍表（30 / 15） |
-| S2 | 品牌资产、产品、场景、角色盘点 | 资产表 |
-| S3 | 品牌资产落规范文件；产品板与地点板 | 已采用资产 |
-| S4 | 先写 30 秒版，再重写 15 秒版 | 分镜提示词 |
-| S5 | 钩子与产品主镜测试 → 补全 | 粗剪 |
-| S6 | [声音](../../methods/sound.md)标识、口播、音乐、定版 | 混音母版 |
-| S7 | 第八节清单 + 关[声音](../../methods/sound.md)测试 + 截 6 帧当海报测试 | 各时长、各比例成片 |
+| S0 | Recibir el VI y la pieza anterior; fijar duración y versiones | Especificaciones + lista de VI |
+| S1 | Una frase + motivo visual + tabla de tiempos de 30 s; luego reescribir la de 15 s | Tabla de tiempos (30 / 15) |
+| S2 | Inventario de activos de marca, producto, escenarios y personajes | Tabla de activos |
+| S3 | Activos de marca en archivo de especificaciones; placas de producto y locación | Activos adoptados |
+| S4 | Escribir primero la versión de 30 s y luego reescribir la de 15 s | Prompts de storyboard |
+| S5 | Prueba de gancho y plano de producto → completar | Montaje inicial |
+| S6 | [Sonido](../../methods/sound.md): identidad, voz en off, música, pantalla final | Mezcla master |
+| S7 | Lista del punto 8 + prueba sin sonido + extraer 6 fotogramas como póster | Piezas finales por duración y proporción |
 
-## 八、验收清单
+## 8. Lista de verificación
 
-- [ ] 一句话记忆点能被剧组以外的人复述
-- [ ] 有一个可被指认的画面母题，全片至少出现 2 次
-- [ ] 全片只有 1 个利益点
-- [ ] 30 秒版品名出现 ≥ 3 次，且不挤在同一秒
-- [ ] 定版 ≥ 2 秒且静止，logo 与 slogan 读得完
-- [ ] 关掉声音仍能认出品牌；截 6 张静帧至少 3 张能单独当海报
-- [ ] 品牌色比例与 VI 一致；产品颜色与实物一致
-- [ ] 系列片在钩子语法、字体落位、定版时长上对齐上一支
+- [ ] La frase de memoria puede repetirla alguien fuera del equipo
+- [ ] Hay un motivo visual identificable que aparece al menos 2 veces en la pieza
+- [ ] La pieza tiene solo 1 beneficio clave
+- [ ] En la versión de 30 s el nombre aparece ≥ 3 veces y no en el mismo segundo
+- [ ] La pantalla final dura ≥ 2 s y está estática; logo y slogan se leen completos
+- [ ] Con el sonido apagado se reconoce la marca; de 6 fotogramas fijos, al menos 3 sirven como póster
+- [ ] La proporción de color de marca coincide con el VI; el color del producto coincide con el real
+- [ ] Las series se alinean con la pieza anterior en sintaxis del gancho, tipografía y ubicación, y duración de la pantalla final
 
-## 九、常见失败与修法
+## 9. Fallos comunes y solución
 
-| 症状 | 原因 | 修法 |
+| Síntoma | Causa | Solución |
 |---|---|---|
-| 好看但记不住 | 只有氛围，没有记忆点 | 先定一句话和一个画面母题，删掉不服务这两样的镜头 |
-| 像竞品拍的 | 风格取了行业平均值 | 重定画风时让至少三个维度取非默认值 |
-| 30 秒讲了三件事 | 品牌方要放的太多 | 砍到一个利益点，其余挪到详情页与公关稿 |
-| 关声音认不出 | 全靠旁白报品牌 | 加视觉识别元素（色块、构图、产品形态），品名上字幕 |
-| 15 秒版像快进的 30 秒 | 用变速压缩 | 重写 15 秒版，删掉品牌世界段 |
-| 系列片越拍越散 | 每支重新定风格 | 冻结同一段画风文字，只换内容 |
-| 画面母题只出现一次 | 没设计复现 | 母题在钩子和产品主镜各出现一次 |
-| 品牌色铺满全片 | 把"品牌色为主"当成每镜都用 | 品牌色只给强调色那一成，落在一两处 |
+| Se ve bien pero no se recuerda | Solo hay ambiente, no hay punto de memoria | Primero fijar una frase y un motivo visual; eliminar los planos que no sirvan a esos dos |
+| Parece filmado por la competencia | El estilo tomó el promedio del sector | Al redefinir el estilo, tomar al menos tres dimensiones fuera del valor por defecto |
+| 30 s cuentan tres cosas | La marca quiere meter demasiado | Reducir a un beneficio; lo demás a la página de detalle y a las notas de prensa |
+| Con sonido apagado no se reconoce | Todo depende de la voz en off que anuncia la marca | Añadir elementos de identidad visual (bloques de color, composición, forma del producto); el nombre va en subtítulos |
+| La de 15 s parece un 30 s en rápido | Se comprimieron los tiempos | Reescribir la de 15 s, eliminando el segmento de mundo de marca |
+| Las series se van desmoronando | Cada pieza redefinía el estilo | Congelar el mismo bloque de texto de estilo y cambiar solo el contenido |
+| El motivo visual aparece una sola vez | No se diseñó su recurrencia | El motivo aparece una vez en el gancho y otra en el plano de producto |
+| El color de marca cubre toda la pieza | Tomar "predomina el color de marca" como "usar en cada plano" | El color de marca solo va en la parte de acento (una décima), en uno o dos lugares |
 
-## 十、示例
+## 10. Ejemplo
 
-示例只演示用法，不是模板，项目内容按实际写。
+El ejemplo solo muestra el uso; no es una plantilla. El contenido del proyecto se escribe con lo real.
 
-- 需求："国产登山鞋品牌，想要一支能让人记住的品牌片。"
-- 落值：30 秒主片 + 15 秒投放版；一句话记忆点"路走多了，鞋会记得"；画面母题是"鞋底的纹路印在不同的地面上"；结尾 2 秒定版。
-- 一句话：关掉声音，看到那枚鞋底印就认得出是这个牌子。
+- Necesidad: "Marca nacional de calzado de montaña, quiere una pieza de marca que se recuerde."
+- Valores: pieza principal de 30 s + versión de pauta de 15 s; frase de memoria "Si caminas mucho, la zapata lo recuerda"; motivo visual "la huella de la suela impresionada en distintas superficies"; pantalla final de 2 s.
+- Frase: con el sonido apagado, al ver esa huella de suela se reconoce la marca.
 
-节拍表（按事件写）：
+Tabla de tiempos (por eventos):
 
-| 时间 | 段落 | 事件 |
+| Tiempo | Segmento | Evento |
 |---|---|---|
-| 0–3 秒 | 记忆钩子 | 低角度，一只沾泥的鞋底从镜头前踩下，泥印留在画面中央（母题第一次） |
-| 3–10 秒 | 品牌世界 | 清晨山脊，一个中年人坐在石头上系鞋带，身后是同样旧的背包 |
-| 10–20 秒 | 利益点戏剧化 | 同一双鞋走过雪地、石阶、陪孩子第一次登顶——鞋底印一次比一次浅，还是那双 |
-| 20–25 秒 | 产品主镜 | 新鞋放在旧鞋旁边，鞋底朝上，纹路一模一样（母题第二次） |
-| 25–28 秒 | 品名 + slogan | 口播品名；字幕"路走多了，鞋会记得" |
-| 28–30 秒 | 定版 | logo 静止 |
+| 0–3 s | Gancho de memoria | Ángulo bajo: una suela embarrada pisa frente a la cámara y la huella queda en el centro del encuadre (motivo, primera vez) |
+| 3–10 s | Mundo de marca | Amanecer en una cresta: un hombre de mediana edad sentado en una piedra se ata los cordones; detrás, una mochila igual de gastada |
+| 10–20 s | Dramatización del beneficio | Los mismos zapatos cruzan nieve, escalones y la primera cumbre con su hijo; la huella queda cada vez más tenue, pero son los mismos |
+| 20–25 s | Plano principal del producto | El zapato nuevo junto al viejo, suela hacia arriba, misma huella (motivo, segunda vez) |
+| 25–28 s | Nombre + slogan | Voz en off con el nombre; subtítulo "Si caminas mucho, la zapata lo recuerda" |
+| 28–30 s | Pantalla final | Logo estático |
 
-风格块里本条的色比：六成岩灰、三成苔绿、一成品牌橙——橙色只落在鞋带上。
+Proporción de color de este caso en el bloque de estilo: seis partes de gris roca, tres de verde musgo, una de naranja de marca; el naranja solo cae en los cordones.
 
-15 秒版重写：钩子 0–2、利益点 2–7（只留登顶那一幕）、产品主镜 7–10、品名 10–13、定版 13–15 秒。
+Reescritura de 15 s: gancho 0–2, beneficio 2–7 (solo la escena de la cumbre), plano de producto 7–10, nombre 10–13, pantalla final 13–15.
 
-最容易错的一处：把 slogan 写成"能穿十年"这种可被追问的性能承诺。品牌片的话要能被记住，不要能被投诉。
+El error más fácil: escribir el slogan como "dura diez años", una promesa de rendimiento que se puede cuestionar. El slogan de marca debe poder recordarse, no poder demandarse.

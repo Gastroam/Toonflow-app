@@ -1,129 +1,129 @@
-# 旅行纪录
+# Documental de viaje
 
-交付**一段行程里，一个人被改变的那一点**。不是风景集，也不是攻略：行程提供结构，人提供意义。判据：关掉音乐，还看得懂这是一趟什么旅行吗？只剩好看的空镜在动，那是素材拼贴。
+Se entrega **aquel punto de una travesía donde una persona cambió**. No es un álbum de paisajes ni una guía: el itinerario da la estructura, la persona da el sentido. Criterio: con la música apagada, ¿se entiende qué tipo de viaje es? Si solo quedan planos bonitos en movimiento, es un collage de material.
 
-## 一、适用 / 不适用
+## 1. Cuándo aplica / no aplica
 
-- 适用：一次出行（周末到长途）的个人或小团体纪录；城市漫游、徒步、自驾、探亲；发社媒的 20–60 秒版，与给家里人看的 3–10 分钟长版。
-- 不适用：城市与景区宣传 → `promotionalVideos/cityTourism.md`；日常流水账 → `foodAndLifestyle/lifestyleVlog.md`；一件事怎么做 → `processDocumentary.md`；纯空镜混剪；商业带货式旅拍 → `ecommerceAds/`。
-- **骨架是地点顺序，落点是人。**
+- Aplica: documental personal o de grupo pequeño de una salida (de fin de semana a viaje largo); paseos urbanos, caminatas, viajes en auto, visitas a familia; versión de 20–60 s para redes y versión larga de 3–10 min para la familia.
+- No aplica: promoción de ciudad y atracciones → `promotionalVideos/cityTourism.md`; diario de vida cotidiana → `foodAndLifestyle/lifestyleVlog.md`; cómo se hace una cosa → `processDocumentary.md`; montaje puro de planos vacíos; viaje comercial de venta → `ecommerceAds/`.
+- **El esqueleto es el orden de lugares; el destino es la persona.**
 
-## 二、开工必问
+## 2. Preguntas de arranque
 
-一次一个。
+Una a la vez.
 
-1. **这趟旅行里，你记住了哪一秒？** 要一件具体的事，不要"风景很美"。
-2. **有没有一个变化？** "出发前你在烦什么，回来时还想它吗？"——变化是全片的落点。
-3. **做多长？** "20–60 秒短版，还是 3–10 分钟长版？"——决定镜头密度与解说。
-4. **素材够吗？** 每个地点有没有人、有没有空镜、有没有一个意外。
+1. **¿Qué segundo de ese viaje recuerdas?** Un hecho concreto, no "el paisaje era precioso".
+2. **¿Hubo un cambio?** "¿Con qué te preocupabas al salir y todavía lo piensas al volver?" — El cambio es el destino de la pieza.
+3. **¿Cuánto dura?** "¿Versión corta de 20–60 s o larga de 3–10 min?" — Decide la densidad de planos y la narración.
+4. **¿Alcanza el material?** En cada lugar: ¿hay personas, planos vacíos, algún imprevisto?
 
-"你看着办"就落：45 秒竖版、按天排、一句开头一句结尾，说明可推翻。
+Si dicen "tú verás", se cierra así: vertical de 45 s, ordenado por días, una frase de apertura y una de cierre; se puede revertir.
 
-## 三、规格
+## 3. Especificaciones
 
-| 项 | 出发值 | 备注 |
+| Elemento | Valor de partida | Nota |
 |---|---|---|
-| 短版 | 20–60 秒，基准 60 秒 | 20 秒版砍段，不缩时长 |
-| 长版 | 3–10 分钟 | 超过 10 分钟按章节分 |
-| 地点数 | 20 秒版 2–3 处；60 秒版 3–6 处；长版每天 1–2 处 | 一处只留一个停留镜 |
-| 单镜时长 | 1–2 秒；最好的景停 2–3 秒 | 停留镜不超 3 秒 |
-| 人的出现频率 | 每 3–4 个镜头出现一次人 | 全是风景是最常见的失败 |
-| 声音 | 保留现场声（风、水、脚步、交谈），音乐垫底 | 纯音乐铺满会像广告 |
-| 字幕 | 地点标签 + 时间标签；口播全字幕 | 地名路线名不许写错 |
+| Versión corta | 20–60 s, base 60 s | La de 20 s recorta segmentos, no comprime tiempos |
+| Versión larga | 3–10 min | Si pasa de 10 min, se divide por capítulos |
+| Número de lugares | De 20 s: 2–3; de 60 s: 3–6; larga: 1–2 por día | En un solo lugar se deja un plano de permanencia |
+| Duración de plano | 1–2 s; el mejor paisaje, 2–3 s | El plano de permanencia no pasa de 3 s |
+| Frecuencia de la persona | Una persona cada 3–4 planos | Que todo sea paisaje es el fallo más común |
+| Sonido | Conservar el sonido de campo (viento, agua, pasos, conversaciones); música de fondo | Música sola de punta a punta parece anuncio |
+| Subtítulos | Etiqueta de lugar + etiqueta de hora; locución completa en subtítulos | Nombres de lugar y ruta no se pueden escribir mal |
 
-## 四、结构
+## 4. Estructura
 
-短版 60 秒：
+Versión corta de 60 segundos:
 
-| 段落 | 时长 | 占比 | 这一段要完成什么 |
+| Segmento | Duración | Porcentaje | Qué debe lograr |
 |---|---|---|---|
-| 标志镜头 + 标题 | 0–3 秒 | 0–5% | 这个地点最容易被认出的一个画面，标题压在上面 |
-| 到达 | 3–15 秒 | 5–25% | 怎么来的：车窗、门、第一条街；给观众一个"进入" |
-| 地点按序 | 15–39 秒 | 25–65% | 3–6 处，每处广、中、细节各一个 |
-| 最好的时刻 | 39–50 秒 | 65–83.3% | 全片最想让人记住的那一个，放慢，不加花字 |
-| 最后一夜 / 离开 | 50–58 秒 | 83.3–96.7% | 收行李、回程的路、关灯 |
-| 落点 | 58–60 秒 | 96.7–100% | 标题再出现，或一句一行字 |
+| Plano distintivo + título | 0–3 s | 0–5% | La imagen más reconocible del lugar, con el título encima |
+| Llegada | 3–15 s | 5–25% | Cómo se llegó: ventanilla, puerta, primera calle; dar al espectador una sensación de "entrar" |
+| Lugares en orden | 15–39 s | 25–65% | 3–6 lugares, con uno general, uno medio y uno de detalle para cada uno |
+| El mejor momento | 39–50 s | 65–83,3% | Aquel que más quieres que recuerden; se alarga, sin textos de efecto |
+| Última noche / salida | 50–58 s | 83,3–96,7% | Hacer las maletas, el camino de vuelta, apagar la luz |
+| Destino | 58–60 s | 96,7–100% | Vuelve el título, o una línea de texto |
 
-20 秒版删段：标志镜头 0–2、地点 2–12、最好的时刻 12–17、落点 17–20 秒。长版 6 分钟三幕：为什么去 0–54 秒 → 路上发生了什么 54–306 秒（每处一个"人"的事件，至少一个不顺）→ 回来之后 306–360 秒（回答出发前那件事，回到一个具体的东西）。
+La de 20 s recorta segmentos: distintivo 0–2, lugares 2–12, mejor momento 12–17, destino 17–20. La larga de 6 minutos en tres actos: por qué se fue 0–54 s → qué pasó en el camino 54–306 s (un evento con "personas" en cada lugar; al menos un contratiempo) → después de volver 306–360 s (responde a lo que había antes de salir, y vuelve a un objeto concreto).
 
-四条硬约束：每 3–4 个镜头出现一个人；一个地点只留一组镜头；先快后慢；至少一个"不顺利"（走错路、下雨、错过车）。
+Cuatro restricciones duras: una persona cada 3–4 planos; un solo grupo de planos por lugar; primero rápido, después lento; al menos un "no salió bien" (camino equivocado, lluvia, tren perdido).
 
-## 五、资产清单
+## 5. Lista de activos
 
-| 资产 | 要不要 | 做板 | 说明 |
+| Activo | ¿Necesario? | Placa | Descripción |
 |---|---|---|---|
-| 行程表与素材日志 | 必须 | — | 每条素材记地点、日期、谁在画面里 |
-| 地点标签与地图 | 必须 | 图形规范 | 地图只画真实路线 |
-| 人物 | 必须（同行者） | **不做板** | 真人只实拍 |
-| 音乐 | 必须 | — | 一首，在中段与结尾起 |
+| Itinerario y registro de material | Obligatorio | — | En cada material: lugar, fecha, quién sale en pantalla |
+| Etiquetas de lugar y mapa | Obligatorias | Especificación gráfica | El mapa solo dibuja rutas reales |
+| Personas | Obligatorias (acompañantes) | **Sin placa** | Las personas reales solo se filman |
+| Música | Obligatoria | — | Una sola pieza; entra a media y al final |
 
-**不做假目击**：没拍到的现场（事故、演出、他人生活）不生成，也不做成"当时我看见了"。生成只用于去不了的角度、地图动画、转场、空镜。
+**No se inventan testigos**: las escenas que no se filmaron (accidentes, espectáculos, la vida de otros) no se generan ni se montan como "yo vi eso entonces". La generación solo sirve para ángulos a los que no se puede llegar, animación de mapa, transiciones y planos vacíos.
 
-## 六、方法论调用
+## 6. Invocación de metodología
 
-以下文件都在 `references/methods/`。
+Todos los archivos están en `references/methods/`.
 
-| 阶段 | 读 | 本类目怎么用 |
+| Fase | Leer | Cómo se usa en esta categoría |
 |---|---|---|
-| S1 | [脚本与口播](../../methods/scriptsAndNarration.md) 一、五；[故事与剧作](../../methods/storyDevelopment.md) 二（命题句） | 不写剧本，写"行程表 + 素材日志 + 一句开头一句结尾"；落点先定，再剪 |
-| S2–S3 | [资产设计](../../methods/assetDesign.md) 二 | 按地点归类素材，标出"有人""有空镜""有意外"；缺人的段落单独标；不做人物板 |
-| S4 | [镜头设计](../../methods/shotDesign.md) 二、七；[光与色](../../methods/lightingAndColor.md) 七 | 补空镜只写场景、空间、视角、光、声音；一条一个镜头；一趟旅行一种调色，不每城一个滤镜 |
-| S5 | [画布与交付](../../methods/canvasAndDelivery.md) 三 | 主体是剪辑：先按天粗排，再压到目标时长；音乐先定，切点跟着音乐走 |
-| S6 | [声音](../../methods/sound.md) 二 | 现场声留一条底；音乐只在中段与结尾起来 |
+| S1 | [Guion y voz en off](../../methods/scriptsAndNarration.md) 1, 5; [Historia y dramaturgia](../../methods/storyDevelopment.md) 2 (frase-tema) | No se escribe guion; se escribe "itinerario + registro de material + una frase de apertura y una de cierre"; primero se fija el destino y después se monta |
+| S2–S3 | [Diseño de activos](../../methods/assetDesign.md) 2 | Clasificar el material por lugar y marcar "con personas", "con plano vacío", "con imprevisto"; los tramos sin personas se marcan aparte; sin placas de personaje |
+| S4 | [Diseño de planos](../../methods/shotDesign.md) 2, 7; [Luz y color](../../methods/lightingAndColor.md) 7 | Al rellenar planos vacíos solo se escriben escena, espacio, encuadre, luz y sonido; uno por plano; un solo color para todo el viaje, no un filtro por ciudad |
+| S5 | [Lienzo y entrega](../../methods/canvasAndDelivery.md) 3 | El cuerpo es edición: primero orden por días y después comprimir a la duración objetivo; la música se fija primero y los cortes la siguen |
+| S6 | [Sonido](../../methods/sound.md) 2 | El sonido de campo se conserva en una pista base; la música solo sube a media y al final |
 
-本类目用不上：表演与动作、分段与装配的多条拆分。
+De esta categoría no se usan: actuación y movimiento, y la división en múltiples piezas de segmentación y armado.
 
-## 七、制作流程
+## 7. Flujo de producción
 
-| 阶段 | 本类目做什么 | 产出 |
+| Fase | Qué hace esta categoría | Entregable |
 |---|---|---|
-| S0 | 定形态（短版还是长版）与时长 | 规格 |
-| S1 | 行程表 + 素材日志 + 开头结尾两句 | 三张表 |
-| S2 | 按地点归类素材 | 素材表 |
-| S3 | 地点标签模板与地图动画 | 图形资产 |
-| S4 | 补空镜、地图、转场提示词，注明替代哪一段 | 补镜清单 |
-| S5 | 粗排 → 压时长 → 补镜叠入 | 粗剪 |
-| S6 | 现场声、音乐、地名字幕 | 混音 |
-| S7 | 两种比例分别验收；封面选标志镜头 | 成片 |
+| S0 | Definir forma (corta o larga) y duración | Especificaciones |
+| S1 | Itinerario + registro de material + frase de apertura y de cierre | Tres tablas |
+| S2 | Clasificar el material por lugar | Tabla de material |
+| S3 | Plantilla de etiquetas de lugar y animación de mapa | Activos gráficos |
+| S4 | Prompts de planos vacíos, mapa y transiciones, indicando qué tramo reemplazan | Lista de planos de relleno |
+| S5 | Orden inicial → comprimir duración → superponer rellenos | Montaje inicial |
+| S6 | Sonido de campo, música, subtítulos de nombre de lugar | Mezcla |
+| S7 | Verificación por separado de las dos proporciones; portada con el plano distintivo | Pieza final |
 
-## 八、验收清单
+## 8. Lista de verificación
 
-- [ ] 关掉音乐仍看得懂这是一趟什么旅行
-- [ ] 前 3 秒是当地最容易被认出的镜头
-- [ ] 每 3–4 个镜头出现一次人
-- [ ] 地点数与时长按版本
-- [ ] 至少有一处不顺利
-- [ ] 结尾回到一个具体的东西，不是空镜淡出
-- [ ] 地名、路线名、日期与实际一致
+- [ ] Con la música apagada se entiende qué tipo de viaje es
+- [ ] Los primeros 3 s son el plano más reconocible del lugar
+- [ ] Una persona cada 3–4 planos
+- [ ] Número de lugares y duración según la versión
+- [ ] Al menos un contratiempo
+- [ ] El final vuelve a un objeto concreto, no un fundido desde un plano vacío
+- [ ] Nombres de lugar, ruta y fechas coinciden con la realidad
 
-## 九、常见失败与修法
+## 9. Fallos comunes y solución
 
-| 症状 | 原因 | 修法 |
+| Síntoma | Causa | Solución |
 |---|---|---|
-| 像风景集 | 全是空镜 | 每 3–4 镜补一个人，剪进同行者的反应 |
-| 没人看完 | 开头是缓慢空镜或片名 | 标志镜头开场，3 秒内进入 |
-| 地点分不清 | 没有地点标签 | 每处第一镜加地名；长版加地图 |
-| 音乐像广告 | 纯音乐铺满 | 留现场声 |
-| 字幕地名和地图对不上 | 用了民宿老板说的俗称 | 以地图正式名称为准，俗称放括号 |
-| 同行的人不想出镜 | 出发前没问 | 出发前问清，不出镜的只拍背影和手 |
+| Parece un álbum de paisajes | Todo son planos vacíos | Sumar una persona cada 3–4 planos; montar reacciones de los acompañantes |
+| Nadie lo termina | El inicio es un plano lento o el título | Empezar con el plano distintivo; entrar en 3 s |
+| No se distinguen los lugares | No hay etiquetas de lugar | Nombre del lugar en el primer plano de cada sitio; en la larga, mapa |
+| La música suena a anuncio | Música sola de punta a punta | Conservar sonido de campo |
+| El nombre de subtítulo no coincide con el mapa | Se usó el apodo que dijo el dueño del alojamiento | Manda el nombre oficial del mapa; el apodo entre paréntesis |
+| El acompañante no quiere salir | No se preguntó antes de salir | Preguntar antes; a quien no quiera, solo espalda y manos |
 
-## 十、示例
+## 10. Ejemplo
 
-示例只演示用法，不是模板，项目内容按实际写；地名用"某海边小城"代替。
+El ejemplo solo muestra el uso; no es una plantilla. El contenido del proyecto se escribe con lo real; los nombres de lugar van como "un pueblito de la costa".
 
-- 需求："和我妈去海边玩了三天，想剪一条 1 分钟的。"
-- 落值：60 秒竖版；按天排；变化是"出发前怕和妈妈吵一路，最后是她叫我起来看日出"；不顺利的一处：第二天下雨没看成日出。
-- 一句话：关掉音乐，也看得懂这是一趟"和妈妈和好"的旅行。
+- Necesidad: "Fui tres días a la costa con mi mamá; quiero montar uno de 1 minuto."
+- Valores: 60 s en vertical; ordenado por días; el cambio: "antes tenía miedo de discutir con mamá todo el viaje; al final fue ella quien me despertó para ver el amanecer"; el contratiempo: el segundo día llovió y no se vio el amanecer.
+- Frase: con la música apagada también se entiende que es un viaje de "hacer las paces con mamá".
 
-素材日志（S1 的产物，节选）：
+Registro de material (producto del S1, extracto):
 
-| 素材 | 地点 | 日期 | 画面里有谁 | 标签 |
+| Material | Lugar | Fecha | ¿Quién sale en pantalla? | Etiqueta |
 |---|---|---|---|---|
-| 012 | 小城火车站出口 | 第 1 天 | 妈妈背影 | 到达 |
-| 047 | 渔港码头 | 第 2 天 | 没有人 | 空镜、下雨 |
-| 063 | 民宿房间 | 第 2 天 | 妈妈看窗外的雨 | 有人、不顺 |
-| 091 | 东边礁石 | 第 3 天 5:20 | 妈妈指着天边 | 最好的时刻 |
+| 012 | Salida de la estación del pueblo | Día 1 | Espalda de mamá | Llegada |
+| 047 | Muelle pesquero | Día 2 | Nadie | Plano vacío, lluvia |
+| 063 | Habitación del alojamiento | Día 2 | Mamá mirando la lluvia por la ventana | Con personas, contratiempo |
+| 091 | Roca del este | Día 3, 5:20 | Mamá señalando el horizonte | El mejor momento |
 
-结构落地：0–3 秒礁石上的日出 + 标题；3–15 秒火车站出口、第一条街；15–39 秒渔港、海鲜市场、雨中的民宿，每处广、中、细节各一个；39–50 秒妈妈叫醒她、两人走到礁石，放慢；50–58 秒收行李、回程车窗；58–60 秒字幕"她早就醒了，在等我"。
+Estructura concreta: 0–3 s el amanecer sobre la roca + título; 3–15 s la salida de la estación y la primera calle; 15–39 s el muelle, el mercado de pescado y el alojamiento bajo la lluvia, con general, medio y detalle para cada uno; 39–50 s mamá la despierta y caminan hasta la roca, en cámara lenta; 50–58 s hacer las maletas y la ventanilla del regreso; 58–60 s subtítulo "ya estaba despierta, me esperaba".
 
-最容易错的一处：只剪了海景和日出。每 3–4 个镜头要有一次妈妈，这条片讲的是她。
+El error más fácil: solo montar el mar y el amanecer. Cada 3–4 planos tiene que aparecer mamá: la pieza habla de ella.

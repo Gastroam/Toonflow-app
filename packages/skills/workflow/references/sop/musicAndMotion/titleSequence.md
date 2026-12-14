@@ -1,136 +1,136 @@
-# 片头包装
+# Cabecera de marca
 
-判据只有一条：**第二支片子拿去直接套，不用改一个像素。** 交付的是可复用资产：片头、logo 演绎、尾标、转场、角标。一次做好，后面每条片子都省一遍。
+Un solo criterio: **la segunda pieza la usa tal cual, sin mover un píxel.** Se entregan activos reutilizables: cabecera, evolución de logo, cierre, transición y marca de esquina. Se hace bien una vez y cada pieza posterior ahorra el trabajo.
 
-## 一、适用 / 不适用
+## 1. Cuándo aplica / no aplica
 
-- 适用：品牌、栏目、账号、剧集的固定开场与收尾。
-- 不适用：一次性活动开场 → `documentariesAndEvents/eventOpening.md`；预告 → `trailer.md`；整片画风（在流程第二步定）；动态海报 → `animatedPoster.md`。
-- **一句话判据：换一支片子还能直接用吗？** 不能，就是在做作品，不是做资产。
+- Aplica: aperturas y cierres fijos de marca, programa, cuenta o serie.
+- No aplica: apertura de evento único → `documentariesAndEvents/eventOpening.md`; avance → `trailer.md`; el estilo visual de toda la pieza (se fija en el segundo paso del flujo); póster animado → `animatedPoster.md`.
+- **Criterio en una frase: ¿sirve cambiando de pieza?** Si no, estás haciendo una obra, no un activo.
 
-## 二、开工必问
+## 2. Preguntas de arranque
 
-一次一个。
+Una a la vez.
 
-1. **有品牌规范吗？** logo 矢量、字体、色值、安全边距。——没有就先做一页"最小规范"（logo 最小尺寸、安全边距、主色三个值）。
-2. 用在哪几处：片头、片尾、转场、角标，还是都要？
-3. 要不要声音标识？多长？
-4. 要几种比例？有没有超宽？
-5. 谁能用、怎么用：要不要一份使用说明？
+1. **¿Hay manual de marca?** Logo vectorial, tipografía, valores de color, margen de seguridad. — Si no, primero una página de "norma mínima" (tamaño mínimo del logo, margen de seguridad, tres valores de color principal).
+2. **¿Dónde se usa**: cabecera, cierre, transición, marca de esquina, o todo?
+3. **¿Hace falta identidad sonora? ¿Cuánto dura?**
+4. **¿Qué proporciones? ¿Hay panorámica?**
+5. **¿Quién puede usarlo y cómo? ¿Hace falta una guía de uso?**
 
-答不上来落保守值：片头 4 秒、尾标三档、横竖方三种比例、声音标识 ≤ 3 秒，说明可推翻。
+Si no se puede responder, valores conservadores: cabecera de 4 s, cierre en tres rangos, proporciones horizontal/vertical/cuadrada, identidad sonora ≤ 3 s; se puede revertir.
 
-## 三、规格
+## 3. Especificaciones
 
-| 件 | 时长 | 用在哪 | 怎么做 |
+| Pieza | Duración | ¿Dónde se usa? | Cómo se hace |
 |---|---|---|---|
-| 片头 | 4 秒 | 常规栏目、账号开场 | 材质底可生成，logo 矢量合成 |
-| 片头·形象片 | 8 秒 | 品牌形象片、发布会 | 上限 8 秒，再长观众就跳 |
-| 尾标·短版 | 1.5 秒 | 30 秒以内的社媒物料 | 短于生成下限，只用动效与矢量合成 |
-| 尾标·标准版 | 3 秒 | 超过 30 秒的视频 | 同上 |
-| 尾标·电影感版 | 5 秒 | 形象片、叙事内容、纪录片 | 材质可生成，logo 矢量合成 |
+| Cabecera | 4 s | Aperturas de programa y cuenta habituales | La base de material se puede generar; el logo se compone vectorial |
+| Cabecera · imagen de marca | 8 s | Pieza de marca, acto de lanzamiento | Techo de 8 s; más, el espectador la salta |
+| Cierre · corto | 1,5 s | Material de redes hasta 30 s | Más corto que el mínimo de generación; solo animación y composición vectorial |
+| Cierre · estándar | 3 s | Videos de más de 30 s | Igual |
+| Cierre · cine | 5 s | Pieza de marca, contenido narrativo, documental | El material se puede generar; logo vectorial |
 
-| 项 | 出发值 | 备注 |
+| Elemento | Valor de partida | Nota |
 |---|---|---|
-| 比例 | 横、竖、方三套各自重排 | 不裁边 |
-| 安全区 | 四边留 ≥ 5%，避开底部信息栏 | |
-| 声音标识 | ≤ 3 秒，单独一条音频 | 不与其他声音混 |
+| Proporciones | Juego de horizontal, vertical y cuadrada; cada una reordenada | Sin recortar bordes |
+| Zona segura | ≥ 5 % en los cuatro lados; evitar la barra de información inferior | |
+| Identidad sonora | ≤ 3 s, audio aparte | Sin mezclar con otros sonidos |
 
-## 四、结构
+## 4. Estructura
 
-片头：
+Cabecera:
 
-| 段落 | 占比 | 4 秒 | 8 秒 | 这一段要完成什么 |
+| Segmento | Porcentaje | 4 s | 8 s | Qué debe lograr |
 |---|---|---|---|---|
-| 触发 | 0–10% | 0–0.4 秒 | 0–0.8 秒 | 一个动作或一个声音抓注意力，不是先出 logo |
-| 建立 | 10–60% | 0.4–2.4 秒 | 0.8–4.8 秒 | 图形从中心展开，带出品牌色与字体 |
-| 定格 | 60–85% | 2.4–3.4 秒 | 4.8–6.8 秒 | logo 完整出现，停住，让人看清 |
-| 收 | 85–100% | 3.4–4 秒 | 6.8–8 秒 | 留出与正片叠化的尾巴，不硬切黑 |
+| Disparo | 0–10% | 0–0,4 s | 0–0,8 s | Un movimiento o un sonido que agarre la atención; no sale primero el logo |
+| Construcción | 10–60% | 0,4–2,4 s | 0,8–4,8 s | La gráfica se despliega desde el centro; salen el color de marca y la tipografía |
+| Congelado | 60–85% | 2,4–3,4 s | 4,8–6,8 s | El logo completo, quieto, para que se vea |
+| Cierre | 85–100% | 3,4–4 s | 6,8–8 s | Cola para fundido con el cuerpo del video; sin corte a negro seco |
 
-尾标：出现 0–20%（logo 从品牌色或主视觉里浮现）→ 定格 20–80%（完全清晰，停够时间）→ 叠化 80–100%（与正片叠化，不留硬边）；1.5 / 3 / 5 秒三档按同一占比。
+Cierre: aparición 0–20 % (el logo emerge del color de marca o el key visual) → congelado 20–80 % (totalmente legible, el tiempo suficiente) → fundido 80–100 % (fundido con el cuerpo, sin borde duro); los rangos de 1,5 / 3 / 5 s con los mismos porcentajes.
 
-四条硬约束：动画从中心起；声音标识与画面同帧；品牌专属转场一条片子里用一次，不反复叠；三档尾标一次做齐。
+Cuatro restricciones duras: la animación nace del centro; la identidad sonora en el mismo fotograma que la imagen; la transición exclusiva de la marca se usa una vez por pieza, sin repetir; los tres rangos de cierre se hacen de una vez.
 
-## 五、资产清单
+## 5. Lista de activos
 
-| 资产 | 要不要 | 合格标准 |
+| Activo | ¿Necesario? | Criterio de calidad |
 |---|---|---|
-| 品牌规范 | 必须 | logo 矢量（含单色版）、主辅色值、字体、最小尺寸与安全边距 |
-| 声音标识 | 必须 | ≤ 3 秒，单独音频 |
-| 模板工程 | 必须 | 可改字、可换色，交给客户也能改 |
-| 尺寸输出清单 | 必须 | 每个比例的文件名、时长、格式 |
-| 使用说明 | 必须 | 谁能用、怎么用、不能怎么改（拉伸、改色、加阴影） |
+| Manual de marca | Obligatorio | Logo vectorial (con versión monocromo), valores de color principal y secundario, tipografía, tamaño mínimo y margen de seguridad |
+| Identidad sonora | Obligatoria | ≤ 3 s, audio aparte |
+| Proyecto plantilla | Obligatorio | Con texto editable y colores reemplazables; que el cliente también pueda editar |
+| Lista de salidas por tamaño | Obligatoria | Nombre de archivo, duración y formato por proporción |
+| Guía de uso | Obligatoria | Quién puede usarlo, cómo y qué no se puede hacer (estirar, cambiar color, añadir sombra) |
 
-片头基本不靠生成，靠动效。生成只做材质底（金属、纸、玻璃）与背景氛围，**不带任何文字或标识**——模型画的 logo 必错，最终 logo 一律矢量合成。
+La cabecera casi no depende de generación; depende de animación. La generación solo hace bases de material (metal, papel, vidrio) y ambiente de fondo, **sin ningún texto ni marca** — el logo que dibuje el modelo saldrá mal; el logo final siempre se compone vectorial.
 
-## 六、方法论调用
+## 6. Invocación de metodología
 
-以下文件都在 `references/methods/`。
+Todos los archivos están en `references/methods/`.
 
-| 阶段 | 读 | 本类目怎么用 |
+| Fase | Leer | Cómo se usa en esta categoría |
 |---|---|---|
-| S1 | [脚本与口播](../../methods/scriptsAndNarration.md) 一、六 | 不写分镜，写逐帧表：第几帧 logo 到哪个位置、停几帧 |
-| S2–S3 | [资产设计](../../methods/assetDesign.md) 一 | 不做角色与场景板；做模板工程与三档时长的动效样式 |
-| S4 | [光与色](../../methods/lightingAndColor.md) 四、五、六；[表演与动作](../../methods/actingAndMovement.md) 十一；[提示词写法](../../methods/promptWriting.md) 二 | 材质片只写画风、光照、材质的物理行为；品牌色写成占比；材质片描述做成常量，跨片复用 |
-| S5 | [生成与返修](../../methods/generationAndRevision.md) 一 | 先做横版主版，做到能停住再派生其他比例 |
-| S6 | [声音](../../methods/sound.md) 三 | 声音标识对帧，误差 ≤ 1 帧 |
+| S1 | [Guion y voz en off](../../methods/scriptsAndNarration.md) 1, 6 | No storyboard; tabla fotograma a fotograma: en qué fotograma llega el logo a qué posición y cuánto se detiene |
+| S2–S3 | [Diseño de activos](../../methods/assetDesign.md) 1 | Sin placas de personaje ni escenario; proyecto plantilla y estilo de animación de los tres rangos de duración |
+| S4 | [Luz y color](../../methods/lightingAndColor.md) 4, 5, 6; [Actuación y movimiento](../../methods/actingAndMovement.md) 11; [Redacción de prompts](../../methods/promptWriting.md) 2 | El clip de material solo escribe estilo, iluminación y comportamiento físico del material; el color de marca en proporciones; la descripción del material como constante, reutilizable entre piezas |
+| S5 | [Generación y revisión](../../methods/generationAndRevision.md) 1 | Primero la maestra horizontal; cuando se detenga bien, derivar las demás proporciones |
+| S6 | [Sonido](../../methods/sound.md) 3 | La identidad sonora alineada al fotograma; error ≤ 1 fotograma |
 
-画风文字在流程第二步冻结；同一个品牌只冻结一次，跨片复用。
+El texto de estilo se congela en el segundo paso del flujo; una marca, un solo congelado; reutilizable entre piezas.
 
-本类目用不上：故事与剧作、分段与装配、表演与动作的表演部分。
+De esta categoría no se usan: historia y dramaturgia, segmentación y armado, y la parte de actuación de actuación y movimiento.
 
-## 七、制作流程
+## 7. Flujo de producción
 
-| 阶段 | 本类目做什么 | 产出 |
+| Fase | Qué hace esta categoría | Entregable |
 |---|---|---|
-| S0 | 收规范（收不到先做最小规范）；定档位 | 规范 + 规格 |
-| S1 | 逐帧表 | 逐帧表 |
-| S2 | logo 矢量、字体、[声音](../../methods/sound.md)标识盘点 | 素材表 |
-| S3 | 模板工程与动效样式 | 样式 |
-| S4 | 材质与背景氛围提示词 | 材质提示词 |
-| S5 | 材质片生成 + 动效合成；横版主版 → 其他比例 | 各件各比例 |
-| S6 | [声音](../../methods/sound.md)标识对帧；响度对齐 | 带声版 |
-| S7 | 出透明底版与带底版；写使用说明；版本表登记 | 交付包 |
+| S0 | Recibir el manual (si no, hacer la norma mínima); fijar rangos | Norma + especificaciones |
+| S1 | Tabla fotograma a fotograma | Tabla fotograma a fotograma |
+| S2 | Inventario de logo vectorial, tipografía e identidad sonora | Tabla de material |
+| S3 | Proyecto plantilla y estilo de animación | Estilos |
+| S4 | Prompts de material y ambiente de fondo | Prompts de material |
+| S5 | Clip de material generado + animación compuesta; maestra horizontal → demás proporciones | Cada pieza por proporción |
+| S6 | Identidad sonora alineada al fotograma; sonoridad alineada | Versión con sonido |
+| S7 | Versión con fondo transparente y con fondo; guía de uso; registro de versiones | Paquete de entrega |
 
-## 八、验收清单
+## 8. Lista de verificación
 
-- [ ] 片头 4 秒（形象片 8 秒），不超过 8 秒
-- [ ] 尾标三档都在
-- [ ] 三种比例单独排过版，logo 与字没被切
-- [ ] logo 没被拉伸、改色、加阴影，四边安全距 ≥ 5%
-- [ ] 声音标识与画面同帧
-- [ ] 透明底版叠在任何底色上都不脏边
-- [ ] 生成的材质片不带文字与标识；短尾标没有走生成
-- [ ] 附使用说明
+- [ ] Cabecera de 4 s (imagen de marca 8 s), sin pasar de 8 s
+- [ ] Los tres rangos de cierre presentes
+- [ ] Las tres proporciones maquetadas por separado; logo y texto sin cortar
+- [ ] Logo sin estirar, sin cambiar color, sin sombra; margen de seguridad ≥ 5 % en los cuatro lados
+- [ ] Identidad sonora en el mismo fotograma que la imagen
+- [ ] La versión con fondo transparente sobre cualquier color, sin bordes sucios
+- [ ] Los clips generados sin texto ni marca; el cierre corto sin pasar por generación
+- [ ] Guía de uso adjunta
 
-## 九、常见失败与修法
+## 9. Fallos comunes y solución
 
-| 症状 | 原因 | 修法 |
+| Síntoma | Causa | Solución |
 |---|---|---|
-| logo 被拉伸变形 | 没锁比例 | 锁比例，按安全区缩放 |
-| 动画抢过品牌本身 | 动作太多 | 减到 1–2 个动作，让 logo 停够时间 |
-| 只有一种比例 | 图省事 | 三种比例一次做齐 |
-| 声音比画面晚 | 没对帧 | 先定声音，再定画面收尾 |
-| 每支片子都要重做 | 没做模板 | 做成模板工程加使用说明 |
-| 角标和正片字幕打架 | 角标位置没避开字幕区 | 角标放在右上角，避开底部字幕与平台界面区 |
-| 换了一首配乐后声音标识被盖住 | 声音标识和配乐混在一条轨里 | 声音标识单独一轨，正片配乐在片头结束后再进 |
+| El logo sale estirado | Sin proporción bloqueada | Bloquear proporción; escalar según la zona segura |
+| La animación opaca a la marca | Demasiados movimientos | Reducir a 1–2 movimientos; dejar el logo quieto el tiempo suficiente |
+| Solo una proporción | Por ahorrar | Las tres proporciones de una vez |
+| El sonido va detrás de la imagen | Sin alinear fotograma | Primero el sonido; después el cierre de la imagen |
+| Cada pieza hay que rehacerla | Sin plantilla | Convertir en proyecto plantilla con guía de uso |
+| La marca de esquina pelea con los subtítulos | La posición no evita la zona de subtítulos | Esquina superior derecha; evitar subtítulos inferiores y la interfaz de la plataforma |
+| Al cambiar la música, la identidad sonora queda tapada | Identidad y música en la misma pista | Identidad en pista aparte; la música del cuerpo entra después de terminar la cabecera |
 
-## 十、示例
+## 10. Ejemplo
 
-示例只演示用法，不是模板，项目内容按实际写。
+El ejemplo solo muestra el uso; no es una plantilla. El contenido del proyecto se escribe con lo real.
 
-- 需求："我们做美食账号，想要一个每期都能用的片头。"
-- 落值：品牌规范：主色橙、辅色深灰；片头 4 秒 + 尾标三档；声音标识是 2.5 秒的下锅"滋啦"声；横、竖、方三种比例。
+- Necesidad: "Tenemos una cuenta de cocina; queremos una cabecera para cada episodio."
+- Valores: manual de marca: color principal naranja, secundario gris oscuro; cabecera de 4 s + cierre en tres rangos; identidad sonora: 2,5 s de "chisporroteo" al echar en la sartén; proporciones horizontal, vertical y cuadrada.
 
-逐帧表（S1 的产物，4 秒 = 120 帧，按 30 帧每秒）：
+Tabla fotograma a fotograma (producto del S1; 4 s = 120 fotogramas a 30 fps):
 
-| 帧 | 段落 | 发生什么 |
+| Fotograma | Segmento | Qué pasa |
 |---|---|---|
-| 0–12 | 触发 | 声音标识第 0 帧起，画面中心一点火苗亮起 |
-| 12–72 | 建立 | 火苗从中心展开成一个橙色圆，栏目名逐字落位 |
-| 72–102 | 定格 | logo 完整停住 |
-| 102–120 | 收 | 圆缩小到右上角变成角标，与正片叠化 |
+| 0–12 | Disparo | La identidad sonora arranca en el fotograma 0; en el centro del cuadro se enciende una llama |
+| 12–72 | Construcción | La llama se despliega desde el centro hasta un círculo naranja; el nombre del programa cayendo letra a letra |
+| 72–102 | Congelado | El logo completo, quieto |
+| 102–120 | Cierre | El círculo se encoge a la esquina superior derecha y se convierte en marca de esquina; fundido con el cuerpo |
 
-生成只做一条材质底：铸铁锅面的纹理特写，暖光从左上方来，画面里没有任何文字和标识；logo、栏目名、角标都是矢量合成。
+La generación solo hace una base de material: primer plano de la textura de una sartén de hierro, luz cálida desde arriba a la izquierda, sin ningún texto ni marca en el cuadro; logo, nombre de programa y marca de esquina se componen vectorial.
 
-最容易错的一处：让模型直接生成"带 logo 的片头"。字和 logo 一定会画错，只让模型出材质。
+El error más fácil: dejar que el modelo genere "la cabecera con logo". El texto y el logo saldrán mal; al modelo solo se le pide material.

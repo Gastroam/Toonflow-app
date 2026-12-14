@@ -1,130 +1,130 @@
-# 动态海报包装
+# Póster animado
 
-**把一张海报动起来**：3–5 秒，一个动作，一个循环点。它只有一帧的信息量，加一点点运动。判据：暂停任意一帧都像一张能直接发出去的海报；播完一遍，说得出主标题、时间、下一步。
+**Poner en movimiento un póster**: 3–5 segundos, un solo movimiento, un punto de bucle. Tiene la información de un solo fotograma, con un poco de movimiento encima. Criterio: pausado en cualquier fotograma, se ve un póster listo para publicar; al terminar una vez, se pueden decir el título principal, la fecha y el siguiente paso.
 
-## 一、适用 / 不适用
+## 1. Cuándo aplica / no aplica
 
-- 适用：活动预告、新品上线、开票与开播提醒、朋友圈与开屏单条动图、信息流首帧动效、一张主视觉的多比例派生。
-- 不适用：长期品牌片头 → `titleSequence.md`；需要叙事 → `trailer.md`；素材踩点 → `beatSyncedMontage.md`。
-- **底线：没有一张立得住的主视觉，就别做动态**——动的只会是废话。
+- Aplica: avance de evento, lanzamiento de producto, recordatorio de apertura de venta y de transmisión, gif único para redes y pantalla de inicio, animación del primer fotograma en feed, derivados multi-proporción de un solo key visual.
+- No aplica: cabecera de marca permanente → `titleSequence.md`; necesita narrativa → `trailer.md`; material al ritmo de la música → `beatSyncedMontage.md`.
+- **Límite: sin un key visual que se sostenga solo, no se anima** — lo que se mueve será ruido.
 
-## 二、开工必问
+## 2. Preguntas de arranque
 
-一次一个。
+Una a la vez.
 
-1. **最终停在哪一帧？主视觉是哪一张？**——定格帧就是封面，先定它。
-2. 要哪几种比例（竖版、方版、横版）？——各自重排，不直接裁切。
-3. 文案定稿了吗？主标题、时间、地点、下一步四样齐吗？
-4. 要不要声音？——默认同时出无声版与有声版。
+1. **¿En qué fotograma termina? ¿Cuál es el key visual?** — El fotograma congelado es la portada; primero se fija ese.
+2. **¿Qué proporciones hacen falta** (vertical, cuadrada, horizontal)? — Cada una se reordena, sin recortar directo.
+3. **¿El texto está cerrado?** ¿Están los cuatro: título principal, fecha, lugar y siguiente paso?
+4. **¿Hace falta sonido?** — Por defecto se entregan versión muda y con sonido.
 
-"你看着办"就落：5 秒、竖版、一个动作、无声版与有声版各一条，说明可推翻。
+Si dicen "tú verás", se cierra así: 5 segundos, vertical, un movimiento, versión muda y con sonido una cada una; se puede revertir.
 
-## 三、规格
+## 3. Especificaciones
 
-| 项 | 出发值 | 备注 |
+| Elemento | Valor de partida | Nota |
 |---|---|---|
-| 时长 | 3–5 秒（基准 5 秒） | 超过 10 秒注意力明显下降 |
-| 比例 | 竖、方、横三套，各自重排 | |
-| 安全区 | 关键信息避开上下各 15% | 避免边缘信息被压住 |
-| 声音 | 音效 ≤ 3 秒；循环无尾音；另出无声版 | |
-| 真实性 | 产品图用真实去背图（颜色、logo、参数与实物一致）；时间地点与文案一字不差 | |
+| Duración | 3–5 s (base 5 s) | Pasar de 10 s, la atención cae notablemente |
+| Proporciones | Juego de vertical, cuadrada y horizontal; cada una reordenada | |
+| Zona segura | La información clave evita el 15 % superior e inferior | Para que la información al borde no quede tapada |
+| Sonido | Efecto ≤ 3 s; el bucle sin cola de sonido; versión muda aparte | |
+| Realismo | Foto de producto con recorte real (color, logo y parámetros idénticos al objeto); fecha y lugar idénticos al texto, letra por letra | |
 
-## 四、结构
+## 4. Estructura
 
-5 秒基准：
+Base de 5 segundos:
 
-| 段落 | 时长 | 占比 | 这一段要完成什么 |
+| Segmento | Duración | Porcentaje | Qué debe lograr |
 |---|---|---|---|
-| 触发 | 0–0.75 秒 | 0–15% | 一个动作或一次曝光，把视线拉住 |
-| 信息建立 | 0.75–3 秒 | 15–60% | 主视觉展开，标题与关键信息落位 |
-| 定格 | 3–4.25 秒 | 60–85% | 完全清晰的一帧，停住至少 0.5 秒 |
-| 循环收 | 4.25–5 秒 | 85–100% | 回到首帧状态，接得上循环，不闪 |
+| Disparo | 0–0,75 s | 0–15% | Un movimiento o una exposición que agarre la mirada |
+| Construcción de información | 0,75–3 s | 15–60% | Se despliega el key visual; título y datos clave en su lugar |
+| Congelado | 3–4,25 s | 60–85% | Un fotograma totalmente legible, quieto al menos 0,5 s |
+| Cierre de bucle | 4,25–5 s | 85–100% | Vuelve al estado del primer fotograma; el bucle encaja, sin parpadeos |
 
-3 秒版同比例缩，定格仍不少于 0.5 秒。
+La versión de 3 s escala en la misma proporción; el congelado sigue con al menos 0,5 s.
 
-四条硬约束：只做一个动作（缩放、位移、旋转同时上像模板）；动效从中心或主体起；循环点无跳帧；定格帧就是封面首帧——首帧是黑屏等于白做。
+Cuatro restricciones duras: un solo movimiento (zoom, desplazamiento y rotación a la vez es plantilla); el movimiento nace del centro o del sujeto; el punto de bucle sin fotogramas saltados; el fotograma congelado es el primer fotograma de portada — si el primero es pantalla negra, es trabajo perdido.
 
-## 五、资产清单
+## 5. Lista de activos
 
-| 资产 | 要不要 | 说明 |
+| Activo | ¿Necesario? | Descripción |
 |---|---|---|
-| 文案层级表 | 必须 | 主标题、副标题、时间、地点、下一步，五级以内 |
-| 字体 | 必须 | 一套字族 |
-| 色板 | 必须 | 主色、底色、强调色三个值 |
-| logo | 有就要 | 矢量 + 单色版 |
-| 产品图 | 电商要 | 真实去背图；颜色以实物为准 |
-| 安全区模板 | 必须 | 每种比例一张 |
-| 音效 | 可选 | 单独音频 |
+| Tabla de jerarquía de texto | Obligatoria | Título principal, subtítulo, fecha, lugar, siguiente paso; máximo cinco niveles |
+| Tipografía | Obligatoria | Una sola familia |
+| Paleta | Obligatoria | Tres valores: color principal, fondo y color de énfasis |
+| Logotipo | Si lo hay | Vectorial + versión monocromo |
+| Foto de producto | Si es e-commerce | Recorte real; el color según el objeto |
+| Plantilla de zona segura | Obligatoria | Una por proporción |
+| Efecto de sonido | Opcional | Audio aparte |
 
-**标题、时间、价格、二维码一律后期上版**，不进生成。生成只做背景纹理与光效（纸纹、金属拉丝、光斑），一条一个元素，不生成"成品海报"。
+**Título, fecha, precio y código QR siempre se montan en posproducción**; no entran a generación. La generación solo hace texturas de fondo y efectos de luz (grano de papel, cepillado metálico, destellos); una entrada por elemento; no se genera "el póster terminado".
 
-## 六、方法论调用
+## 6. Invocación de metodología
 
-以下文件都在 `references/methods/`。
+Todos los archivos están en `references/methods/`.
 
-| 阶段 | 读 | 本类目怎么用 |
+| Fase | Leer | Cómo se usa en esta categoría |
 |---|---|---|
-| S1 | [脚本与口播](../../methods/scriptsAndNarration.md) 一、三 | 写信息层级表 + 动作脚本：一个动作、一个定格、一个循环点 |
-| S2–S3 | [资产设计](../../methods/assetDesign.md) 一、四（道具板的文字规则） | 主视觉当资产：跨比例不改；先做定格帧，静帧单独成立才允许动 |
-| S4 | [光与色](../../methods/lightingAndColor.md) 四、五；[提示词写法](../../methods/promptWriting.md) 二 | 只给背景元素写提示词；光只做一层，别让高光吃掉字；各比例共用同一段背景描述 |
-| S5 | [画布与交付](../../methods/canvasAndDelivery.md) 三 | 先出竖版母版，再派生其他比例 |
-| S6 | [声音](../../methods/sound.md) 三 | 音效对帧 |
+| S1 | [Guion y voz en off](../../methods/scriptsAndNarration.md) 1, 3 | Escribir tabla de jerarquía + guion de movimiento: un movimiento, un congelado, un punto de bucle |
+| S2–S3 | [Diseño de activos](../../methods/assetDesign.md) 1, 4 (reglas de texto de la placa de utilería) | El key visual como activo: sin cambios entre proporciones; primero el fotograma congelado; solo si la estática se sostiene sola se permite mover |
+| S4 | [Luz y color](../../methods/lightingAndColor.md) 4, 5; [Redacción de prompts](../../methods/promptWriting.md) 2 | Prompts solo para elementos de fondo; una sola capa de luz, que el brillo no se coma el texto; todas las proporciones comparten la misma descripción de fondo |
+| S5 | [Lienzo y entrega](../../methods/canvasAndDelivery.md) 3 | Primero el máster vertical y después derivar las demás proporciones |
+| S6 | [Sonido](../../methods/sound.md) 3 | El efecto de sonido se clava al fotograma |
 
-本类目用不上：故事与剧作、表演与动作、分段与装配。
+De esta categoría no se usan: historia y dramaturgia, actuación y movimiento, y segmentación y armado.
 
-## 七、制作流程
+## 7. Flujo de producción
 
-| 阶段 | 本类目做什么 | 产出 |
+| Fase | Qué hace esta categoría | Entregable |
 |---|---|---|
-| S0 | 拿到主视觉、定稿文案、比例清单 | 规格 |
-| S1 | 信息层级表 + 动作脚本 | 两张表 |
-| S2 | 字体、图库、产品图、logo、音效盘点 | 素材表 |
-| S3 | 定格帧 | 定格帧 |
-| S4 | 背景纹理与光效提示词 | 背景提示词 |
-| S5 | 背景生成 + 版式合成；竖版母版 → 其他比例 | 各比例成片 |
-| S6 | 音效、有声版与无声版 | 两版 |
-| S7 | 各比例验收；静帧封面 | 交付包 |
+| S0 | Conseguir key visual, texto cerrado y lista de proporciones | Especificaciones |
+| S1 | Tabla de jerarquía + guion de movimiento | Dos tablas |
+| S2 | Inventario de tipografía, banco de imágenes, foto de producto, logo y efecto de sonido | Tabla de material |
+| S3 | Fotograma congelado | Fotograma congelado |
+| S4 | Prompts de textura y luz de fondo | Prompts de fondo |
+| S5 | Fondo generado + maquetación; máster vertical → demás proporciones | Pieza final por proporción |
+| S6 | Efecto de sonido; versión con sonido y versión muda | Dos versiones |
+| S7 | Verificación por proporción; portada con la estática | Paquete de entrega |
 
-## 八、验收清单
+## 8. Lista de verificación
 
-- [ ] 暂停任意一帧都像一张能发的海报
-- [ ] 3–5 秒内说完主标题、时间、下一步
-- [ ] 只做了一个动作
-- [ ] 循环首尾接得上，无跳帧、无闪白
-- [ ] 各比例重排未缩放；关键信息在安全区内
-- [ ] 产品图、价格、时间、地点与实物和定稿一致
+- [ ] Pausado en cualquier fotograma se ve un póster publicable
+- [ ] En 3–5 s se dicen título principal, fecha y siguiente paso
+- [ ] Un solo movimiento
+- [ ] El bucle encaja de principio a fin, sin saltos ni parpadeos blancos
+- [ ] Cada proporción reordenada, sin escalar; la información clave dentro de la zona segura
+- [ ] Foto de producto, precio, fecha y lugar idénticos al objeto y al texto cerrado
 
-## 九、常见失败与修法
+## 9. Fallos comunes y solución
 
-| 症状 | 原因 | 修法 |
+| Síntoma | Causa | Solución |
 |---|---|---|
-| 像 PPT 动画 | 元素多、动作多 | 删到一个动作，其余静态 |
-| 循环时闪一下 | 首尾状态不一致 | 首帧状态做尾帧，或加 2 帧过渡 |
-| 封面是黑屏 | 定格帧没放首帧 | 首帧就是定格帧 |
-| 字被界面盖住 | 没按安全区排 | 用模板重排 |
-| 文案过期 | 没锁文案版本 | 交付前对一遍最终文案 |
-| 静帧单独看不成立 | 先做动效后做版式 | 先把定格帧做成一张能发的海报，再加动作 |
-| 时间写成"本周六" | 文案没写具体日期 | 写具体日期与时间 |
+| Parece animación de presentación | Muchos elementos, muchos movimientos | Reducir a un movimiento; el resto estático |
+| El bucle parpadea | Estado inicial y final no coinciden | El último fotograma con el estado del primero; o2 fotogramas de transición |
+| La portada es pantalla negra | El congelado no está en el primer fotograma | El primer fotograma es el congelado |
+| El texto queda tapado por la interfaz | Sin zona segura | Reordenar con la plantilla |
+| El texto quedó desactualizado | No se fijó la versión del texto | Antes de entregar, cotejar con el texto final |
+| La estática sola no se sostiene | Primero el movimiento, después la maquetación | Primero hacer del congelado un póster publicable y después añadir movimiento |
+| La fecha dice "este sábado" | El texto no llevaba fecha concreta | Escribir fecha y hora concretas |
 
-## 十、示例
+## 10. Ejemplo
 
-示例只演示用法，不是模板，项目内容按实际写。
+El ejemplo solo muestra el uso; no es una plantilla. El contenido del proyecto se escribe con lo real.
 
-- 需求："书店办读书会，要一张能动的海报发朋友圈。"
-- 落值：5 秒循环；竖版 + 方版；无声版与有声版（一声翻书声）；文案已定。
+- Necesidad: "Una librería hace club de lectura; quiere un póster animado para redes."
+- Valores: bucle de 5 s; vertical + cuadrada; muda y con sonido (un sonido de pasar página); texto cerrado.
 
-信息层级表（S1 的产物）：
+Tabla de jerarquía (producto del S1):
 
-| 级 | 内容 |
+| Nivel | Contenido |
 |---|---|
-| 主标题 | 夜读会 · 第 12 期 |
-| 副标题 | 一起读完一本短篇 |
-| 时间 | 12 月 14 日 19:30 |
-| 地点 | 某书店二楼 |
-| 下一步 | 扫码报名 |
+| Título principal | Club de lectura nocturna · sesión 12 |
+| Subtítulo | Leemos juntos un relato corto |
+| Fecha | 14 de diciembre, 19:30 |
+| Lugar | Librería ×, segundo piso |
+| Siguiente paso | Escanea para inscribirte |
 
-动作脚本：只有一个动作——画面中央一盏台灯从暗到亮。0–0.75 秒灯丝亮起；0.75–3 秒光铺开，标题与时间落位；3–4.25 秒定格；4.25–5 秒灯光回到首帧的亮度，接上循环。
+Guion de movimiento: un solo movimiento — una lámpara de escritorio pasa de apagada a encendida en el centro del cuadro. De 0 a 0,75 s se enciende el filamento; de 0,75 a 3 s la luz se extiende y título y fecha caen en su lugar; de 3 a 4,25 s, congelado; de 4,25 a 5 s la luz vuelve al brillo del primer fotograma y cierra el bucle.
 
-背景纸纹由生成完成，标题、时间、地点、二维码全部后期上版。
+La textura de papel de fondo la genera; título, fecha, lugar y código QR van todos montados en posproducción.
 
-最容易错的一处：台灯亮的同时让文字也从四周飞进来。只做一个动作，文字跟着光出现就够了。
+El error más fácil: que mientras la lámpara se enciende, el texto entre volando desde los cuatro lados. Un solo movimiento; el texto aparece con la luz basta.

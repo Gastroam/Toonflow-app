@@ -1,124 +1,124 @@
-# 探店
+# Visita a local
 
-替观众做一个决定：**这家店值不值得来、什么时候来、点什么、别点什么。** 先给判断，再给证据。判据：看完能说出人均多少、值不值得来、什么时候别来——缺一件就是空镜合集。
+Se toma una decisión por el espectador: **si vale la pena ir a este local, cuándo ir, qué pedir y qué no pedir.** Primero el juicio, después la prueba. Criterio: al terminar puedes decir cuánto es por persona, si vale la pena y cuándo no ir — si falta algo, es una colección de planos vacíos.
 
-## 一、适用 / 不适用
+## 1. Cuándo aplica / no aplica
 
-- 适用：到店实拍，餐饮、咖啡馆、面包店、小吃摊、新店首探与复访对比；45–90 秒。
-- 不适用：一道菜怎么做 → `cookingVideo.md`；厨具好不好用 → `productUnboxing.md`；城市与目的地为主体 → `promotionalVideos/cityTourism.md`；门店官方形象片 → `promotionalVideos/companyPromo.md`。
-- **一句话判据：有没有一个"只有到店才能拍到"的判断依据？** 分量、上菜速度、等位、真实价格。没有到店证据就是素材拼接。
+- Aplica: filmado en el sitio; restaurantes, cafeterías, panaderías, puestos de comida, primera visita y revisitación comparada; 45–90 s.
+- No aplica: cómo se hace un plato → `cookingVideo.md`; si un utensilio de cocina es bueno → `productUnboxing.md`; la ciudad o el destino como sujeto → `promotionalVideos/cityTourism.md`; pieza oficial de la tienda → `promotionalVideos/companyPromo.md`.
+- **Criterio en una frase: ¿hay un fundamento de juicio "que solo se puede filmar en el sitio"?** Raciones, velocidad de servicio, cola, precios reales. Sin prueba en sitio, es pegar material.
 
-## 二、开工必问
+## 2. Preguntas de arranque
 
-一次一个。
+Una a la vez.
 
-1. 一句话结论是什么？"人均 40，分量吓人"——第一句就要它。
-2. 人均、地址、营业时间、要不要等位？——四个数必须给。
-3. 最值得拍的 2–3 个点，分别对应什么画面？——想不出画面，这个点就不成立。
-4. 一个真实缺点是什么？——说不出缺点，先别拍。
+1. **¿Cuál es la conclusión en una frase?** "40 por persona; la ración asusta" — ya en la primera frase.
+2. **¿Precio por persona, dirección, horario y si hay cola?** — Los cuatro datos, obligatorios.
+3. **¿Cuáles los 2–3 puntos más filmables y qué imagen va con cada uno?** — Si no se te ocurre la imagen, el punto no sirve.
+4. **¿Cuál es un defecto real?** — Si no dices un defecto, todavía no filmes.
 
-答不上来落保守值：60 秒、必须有一个真实缺点，说明可推翻。
+Si no se puede responder, valor conservador:60 s, con al menos un defecto real; se puede revertir.
 
-## 三、规格
+## 3. Especificaciones
 
-| 项 | 出发值 | 备注 |
+| Elemento | Valor de partida | Nota |
 |---|---|---|
-| 时长 | 45–90 秒，60 秒基准 | |
-| 声音 | 现场声（环境、出锅、上菜）+ 口播 | 纯配乐空镜完播最差 |
-| 字幕 | 人均、地址、营业时间、招牌菜名；价目给全 | |
-| 真实性 | 菜品、分量、环境、价格与到店一致：不换盘、不补摆、不用别桌的菜 | |
+| Duración | 45–90 s, base 60 s | |
+| Sonido | Sonido de campo (ambiente, saliente de sartén, servicio) + locución | Solo música y planos vacíos, el peor retención |
+| Subtítulos | Precio por persona, dirección, horario, nombre del plato insignia; la carta, completa | |
+| Realismo | Plato, ración, ambiente y precios iguales al sitio: sin cambiar platos, sin re-emplatar, sin usar platos de otra mesa | |
 
-## 四、结构
+## 4. Estructura
 
-60 秒基准；45 与 90 秒按同一占比：
+Base de 60 s; 45 y 90 s con los mismos porcentajes:
 
-| 段落 | 时长 | 占比 | 这一段要完成什么 |
+| Segmento | Duración | Porcentaje | Qué debe lograr |
 |---|---|---|---|
-| 结论钩子 | 0–3 秒 | 0–5% | 直接抛判断或反差；不说"大家好""今天带大家来" |
-| 身份与场景 | 3–9 秒 | 5–15% | 品类 + 人均 + 场合；门头与环境 1–2 镜带过 |
-| 核心亮点 | 9–36 秒 | 15–60% | 2–3 个点，每点配一个可拍画面 |
-| 劝退 | 36–48 秒 | 60–80% | 一个真实缺点，说清"什么人别来" |
-| 行动 | 48–60 秒 | 80–100% | 几点去、点什么、怎么停车；不喊"快来打卡" |
+| Gancho de conclusión | 0–3 s | 0–5% | Lanza el juicio o el contraste; sin "hola" ni "hoy los llevo a…" |
+| Identidad y escenario | 3–9 s | 5–15% | Categoría + precio por persona + ocasión; fachada y ambiente en1–2 planos |
+| Lo destacado | 9–36 s | 15–60% | 2–3 puntos; cada uno con su imagen filmable |
+| Desaconsejo | 36–48 s | 60–80% | Un defecto real; claro para quién no viene |
+| Acción | 48–60 s | 80–100% | A qué hora ir, qué pedir, cómo estacionarse; sin gritar "ven a marcar" |
 
-三条硬约束：前 8 秒不出现门头空镜和自我介绍；每个亮点配一个画面（"鱼是现捞的，端上来锅还在响"才是信息）；缺点要影响某类人。
+Tres restricciones duras: en los primeros8 s no aparece fachada vacía ni presentación; cada destaque con su imagen ("el pescado es recién sacado; al llegar, la olla todavía hace ruido" eso es información); el defecto afecta a un tipo de persona.
 
-## 五、资产清单
+## 5. Lista de activos
 
-| 资产 | 要不要 | 说明 |
+| Activo | ¿Necesario? | Descripción |
 |---|---|---|
-| 门店外观 | 必须 | 门头、招牌、入口；不用别的时段冒充 |
-| 店内空间 | 必须 | 座位、吧台、动线；观众要判断"坐得下吗、吵不吵" |
-| 菜品 | 必须 | 上桌即拍 |
-| 价目表 | 必须 | 人均与招牌价的依据 |
-| 出镜人 | 必须 | 同一人、同一套衣服，跨集不换 |
-| 信息卡 | 必须 | 人均、地址、营业时间卡 |
+| Exterior del local | Obligatorio | Fachada, cartel, entrada; sin otro horario haciéndose pasar |
+| Interior | Obligatorio | Mesas, barra, circulación; el espectador juzga "¿hay dónde sentarse?, ¿hace ruido?" |
+| Platos | Obligatorios | Se filman al llegar |
+| Carta | Obligatoria | Base del precio por persona y de los platos insignia |
+| Persona en pantalla | Obligatoria | La misma persona, la misma ropa, sin cambiar entre episodios |
+| Tarjeta de información | Obligatoria | Precio por persona, dirección y horario |
 
-**实拍就是证据**：门店、菜品、环境一律实拍，不生成。生成只做封面、信息卡底图与示意转场。
+**El filmado es la prueba**: local, platos y ambiente, todo filmado; sin generar. La generación solo hace portada, fondo de tarjeta de información y transiciones de esquema.
 
-## 六、方法论调用
+## 6. Invocación de metodología
 
-以下文件都在 `references/methods/`。
+Todos los archivos están en `references/methods/`.
 
-| 阶段 | 读 | 本类目怎么用 |
+| Fase | Leer | Cómo se usa en esta categoría |
 |---|---|---|
-| S1 | [脚本与口播](../../methods/scriptsAndNarration.md) 一、二、三、四、八 | 产出"结论 + 2–3 个画面 + 一个缺点"；不写完整分镜 |
-| S2–S3 | — | 只做封面与信息卡；实拍就是参考，不做菜品板 |
-| S4 | — | 只写字卡、包装与示意镜；实拍段不写提示词 |
-| S5 | [画布与交付](../../methods/canvasAndDelivery.md) 三 | 现场一次拍完：进门—上菜—试吃—结账，每点补一个特写 |
-| S6 | [声音](../../methods/sound.md) 二、九；[脚本与口播](../../methods/scriptsAndNarration.md) 六 | 店内太吵就补录口播，保留环境声底；人均、地址、营业时间同屏 |
+| S1 | [Guion y voz en off](../../methods/scriptsAndNarration.md) 1, 2, 3, 4, 8 | Producir "conclusión + 2–3 imágenes + un defecto"; sin storyboard completo |
+| S2–S3 | — | Solo portada y tarjeta de información; el filmado es la referencia; sin placa de platos |
+| S4 | — | Solo tarjetas de texto, empaque y planos de esquema; a los tramos filmados, sin prompts |
+| S5 | [Lienzo y entrega](../../methods/canvasAndDelivery.md) 3 | Filmar en el sitio de una entrada: entrar — servir — probar — pagar; un primer plano por punto |
+| S6 | [Sonido](../../methods/sound.md) 2, 9; [Guion y voz en off](../../methods/scriptsAndNarration.md) 6 | Si el sitio hace mucho ruido, doblar la locución y conservar base de ambiente; precio, dirección y horario en la misma pantalla |
 
-本类目用不上：故事与剧作、资产设计、表演与动作、分段与装配。
+De esta categoría no se usan: historia y dramaturgia, diseño de activos, actuación y movimiento, y segmentación y armado.
 
-## 七、制作流程
+## 7. Flujo de producción
 
-| 阶段 | 本类目做什么 | 产出 |
+| Fase | Qué hace esta categoría | Entregable |
 |---|---|---|
-| S0 | 定一句话结论与时长 | 规格 |
-| S1 | 结论句 + 画面清单 + 缺点 | 画面清单 |
-| S2 | 门店、菜品、价目、出镜人、信息卡 | 资产表 |
-| S3 | 封面与信息卡 | 图形资产 |
-| S4 | 字卡与示意镜提示词（可空） | — |
-| S5 | 到店实拍 + 剪辑 | 粗剪 |
-| S6 | 口播、环境声、信息字幕 | 混音版 |
-| S7 | 第八节清单；信息与菜单核对 | 成片 |
+| S0 | Fijar la conclusión en una frase y la duración | Especificaciones |
+| S1 | Frase de conclusión + lista de imágenes + defecto | Lista de imágenes |
+| S2 | Local, platos, carta, persona en pantalla, tarjeta de información | Tabla de activos |
+| S3 | Portada y tarjeta de información | Activos gráficos |
+| S4 | Prompts de tarjetas y planos de esquema (puede quedar vacío) | — |
+| S5 | Filmado en el sitio + montaje | Montaje inicial |
+| S6 | Locución, sonido de ambiente, subtítulos de información | Versión mezclada |
+| S7 | Lista del punto 8; cotejo de información y carta | Pieza final |
 
-## 八、验收清单
+## 8. Lista de verificación
 
-- [ ] 时长 45–90 秒
-- [ ] 前 3 秒是判断或反差
-- [ ] 人均、地址、营业时间、招牌菜名上屏，与菜单核对过
-- [ ] 2–3 个亮点各有一个画面
-- [ ] 有一个具体缺点，说清什么人别来
-- [ ] 菜品、分量、环境、价格与到店一致
+- [ ] Duración 45–90 s
+- [ ] En los primeros3 s hay juicio o contraste
+- [ ] Precio por persona, dirección, horario y plato insignia en pantalla, cotejados con la carta
+- [ ] 2–3 destaque, cada uno con su imagen
+- [ ] Un defecto concreto; claro para quién no viene
+- [ ] Plato, ración, ambiente y precios iguales al sitio
 
-## 九、常见失败与修法
+## 9. Fallos comunes y solución
 
-| 症状 | 原因 | 修法 |
+| Síntoma | Causa | Solución |
 |---|---|---|
-| 前 8 秒就划走 | 门头空镜 + 自我介绍 | 第一句换成判断，门头压到 1 秒以内 |
-| 像软文 | 只夸不贬 | 补一个真实缺点和什么人别来 |
-| 亮点记不住 | 说了四个以上 | 砍到 2–3 个 |
-| 分量对不上 | 用了别桌的菜 | 上桌即拍，对不上就重拍 |
-| 信息错 | 人均、时间是估的 | 核对后再上屏 |
-| 人均算的是双人套餐 | 没说清口径 | 人均按一个人一顿正常点单算，并写清口径 |
-| 店里太暗拍得发黑 | 没补光又不敢提高感光 | 带一盏小补光灯，靠窗座位拍菜 |
+| Se desliza en los primeros8 s | Fachada vacía + presentación | La primera frase, juicio; la fachada, en menos de1 s |
+| Parece artículo pagado | Solo elogios | Sumar un defecto real y para quién no viene |
+| Los destaques no se recuerdan | Se dijeron más de cuatro | Reducir a 2–3 |
+| La ración no cuadra | Se usaron platos de otra mesa | Filmar al servir; si no cuadra, volver a filmar |
+| Datos mal | Precio y horario estimados | Cotejar antes de subir |
+| El precio por persona es el menú para dos | No se aclaró el criterio | Precio por persona según un pedido normal de uno; y decir el criterio |
+| El local, muy oscuro, sale negro | Sin reforzamiento y sin subir ISO | Llevar una luz de reforzamiento pequeña; fotografiar los platos junto a la ventana |
 
-## 十、示例
+## 10. Ejemplo
 
-示例只演示用法，不是模板，项目内容按实际写；店名和地址用"某"代替。
+El ejemplo solo muestra el uso; no es una plantilla. El contenido del proyecto se escribe con lo real; el nombre y la dirección van como "×".
 
-- 需求："我常去的一家社区面馆，想做个探店。"
-- 落值：60 秒；人均 22 元、某路 × 号、6:00–14:00、中午排队约 30 分钟。
-- 结论句："人均 22，一碗牛肉面能吃到撑，但中午 12 点别去。"
+- Necesidad: "Una fonda de barrio a la que voy siempre; quiero hacer una visita filmada."
+- Valores:60 s; precio por persona22, calle × nº ×,6:00–14:00, cola de unos30 minutos al mediodía.
+- Frase de conclusión: "22 por persona; un tazón de fideos con carne te llena; pero no vayas al mediodía".
 
-| 时间 | 段落 | 放什么 |
+| Tiempo | Segmento | Qué se pone |
 |---|---|---|
-| 0–3 秒 | 结论钩子 | 一碗面端上桌，牛肉盖满碗面；口播结论句 |
-| 3–9 秒 | 身份与场景 | 社区面馆、人均 22、适合一个人吃早午饭；门头 1 秒 |
-| 9–36 秒 | 核心亮点 | 后厨现切牛肉；汤锅里的骨头；加面免费，第二份端上来 |
-| 36–48 秒 | 劝退 | 12 点门口排队的人，店里只有风扇："怕热、赶时间的别中午来" |
-| 48–60 秒 | 行动 | "11 点前到，点大碗牛肉面，加面跟老板说一声" |
+| 0–3 s | Gancho de conclusión | Un tazón de fideos llega a la mesa; la carne cubre la superficie; locución con la conclusión |
+| 3–9 s | Identidad y escenario | Fonda de barrio,22 por persona, ideal para comer solo; fachada1 s |
+| 9–36 s | Lo destacado | Carne cortada al momento en la cocina; huesos en la olla de caldo; añadir fideos gratis, llega el segundo plato |
+| 36–48 s | Desaconsejo | La cola de las12:00; en el sitio solo ventiladores: "si te da calor o tienes prisa, no vayas al mediodía" |
+| 48–60 s | Acción | "Llega antes de las11; pide el tazón grande de fideos con carne; para añadir fideos, avisa al dueño" |
 
-拍摄前问过老板和店员，排队的顾客拍背影。
+Se preguntó antes al dueño y al personal; los clientes en cola, de espaldas.
 
-最容易错的一处：只拍了牛肉面好看，没给"什么时候别来"。那个缺点才让人相信你说的人均和分量。
+El error más fácil: filmar solo el tazón bonito sin decir "cuándo no ir". Ese defecto es lo que hace creíble tu precio y tu ración.

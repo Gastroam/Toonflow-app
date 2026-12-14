@@ -1,127 +1,127 @@
-# 实况剪辑
+# Edición de gameplay
 
-剪的是结果，不是过程。观众只给 1–2 秒，留不留人全看最猛的那一下在不在第 1 帧。素材是**自己玩的过程**——画面里没有"我在玩"的证据，就不是实况。
+Se corta el resultado, no el proceso. El espectador solo da 1–2 segundos; retenerlo o no depende de si el momento más duro está en el primer fotograma. El material es **tu propio proceso de juego** — si en la imagen no hay prueba de "yo jugando", no es gameplay.
 
-## 一、适用 / 不适用
+## 1. Cuándo aplica / no aplica
 
-- 适用：录屏、直播回放、主机或手机内录，剪成 15 秒到 8 分钟：高光集锦、解说切片、挑战整活、攻略过程、名场面回顾。
-- 不适用：官方宣传 → `gamePromo.md`；只讲一个角色 → `characterShort.md`；拿别人的作品重剪 → `fanEdit.md`；讲清机制或操作原理 → `educationalVideos/skillTutorial.md`；官方赛事集锦 → `sportsAndEvents/eventHighlights.md`；纯搬运别人的实况 → 不做。
-- 主线是剪辑，生成只补封面与少量转场；用户只要纯剪辑、不需要任何生成时，按 `sopRouting.md` 一说明边界。
+- Aplica: grabación de pantalla, repetición de directo, captura de consola o móvil, cortada de 15 s a 8 min: recopilación de momentos brillantes, cortes con narración, retos y memes, proceso de guía, repaso de escenas icónicas.
+- No aplica: promoción oficial → `gamePromo.md`; un solo personaje → `characterShort.md`; recortar obra de otros → `fanEdit.md`; explicar mecanismos o principios de operación → `educationalVideos/skillTutorial.md`; recopilación oficial de torneos → `sportsAndEvents/eventHighlights.md`; reenvío puro del gameplay de otro → no se hace.
+- La línea principal es la edición; la generación solo rellena portada y pocas transiciones; quien solo quiere edición sin generación, según `sopRouting.md` 1 se declara el límite.
 
-## 二、开工必问
+## 2. Preguntas de arranque
 
-一次一个。
+Una a la vez.
 
-1. 要做成哪种形态：竖屏短视频（15–30 秒）、横屏高光（30–60 秒），还是完整实况（3–8 分钟）？——决定时长与开头强度。
-2. 这条卖什么：我强、好笑，还是"这游戏真好玩"？——决定选哪几段、字幕写什么。
-3. 有没有人声：现场解说、后期配音，还是纯原声？
-4. 要不要做成系列：固定片头、字幕模板、结尾钩子？
+1. **¿Qué forma toma**: vertical corto (15–30 s), highlight horizontal (30–60 s) o gameplay completo (3–8 min)? — Decide duración e intensidad del inicio.
+2. **¿Qué vende esta pieza**: que soy bueno, que es gracioso, o "este juego es buenísimo"? — Decide qué fragmentos elegir y qué escribir en subtítulos.
+3. **¿Hay voz**: narración en directo, doblaje en posproducción o solo audio original?
+4. **¿Se hace serie**: cabecera fija, plantilla de subtítulos, gancho de cierre?
 
-两次都"都行"，落保守值：竖屏 30 秒、高光向、有字幕，说明可推翻。
+Si dos veces responde "lo que sea", valor conservador: vertical de 30 s, orientado a highlights, con subtítulos; se puede revertir.
 
-## 三、规格
+## 3. Especificaciones
 
-| 项 | 出发值 | 备注 |
+| Elemento | Valor de partida | Nota |
 |---|---|---|
-| 时长 | 竖屏 15–30 秒；横屏高光 30–60 秒；完整实况 3–8 分钟 | 一条只留一件事 |
-| 单片段 | 3–5 秒，峰值镜可 6 秒，从高潮前一刻起 | 铺垫整段剪掉 |
-| 开头 | 1–2 秒内从**结果**开始 | 不展示走路、读条、开背包 |
-| 竖版 | 横屏素材重构图，关键信息（准星、血条、记分板）留在中间六成 | 不靠黑边填充 |
-| 字幕 | 一次 4–7 个词，白字黑描边 | 静音时字幕是第二条声轨 |
+| Duración | Vertical 15–30 s; highlight horizontal 30–60 s; gameplay completo 3–8 min | Una pieza, una sola cosa |
+| Fragmento | 3–5 s; el plano pico puede 6 s, empezando justo antes del clímax | La preparación entera se corta |
+| Inicio | En 1–2 s se empieza por el **resultado** | Sin mostrar caminar, barra de carga ni abrir mochila |
+| Vertical | Material horizontal reencuadrado; la información clave (mira, barra de vida, marcador) en el tercio central | Sin rellenar con barras negras |
+| Subtítulos | De 4–7 palabras por entrada; texto blanco con contorno negro | En silencio, el subtítulo es la segunda pista de audio |
 
-## 四、结构
+## 4. Estructura
 
-30 秒竖屏高光：
+Highlight vertical de 30 segundos:
 
-| 段落 | 时长 | 占比 | 这一段要完成什么 |
+| Segmento | Duración | Porcentaje | Qué debe lograr |
 |---|---|---|---|
-| 结果 | 0–3 秒 | 0–10% | 最猛的一帧放最前：一枪、一次翻盘、一个大失误 |
-| 处境 | 3–6 秒 | 10–20% | 一句字幕交代条件：1 打 4、残血、只剩 30 秒 |
-| 过程 | 6–21 秒 | 20–70% | 三个递进动作，每个 5 秒，一个动作一个信息 |
-| 峰值 | 21–27 秒 | 70–90% | 慢放 + 原声，音乐让位；不加花字 |
-| 回环 | 27–30 秒 | 90–100% | 给结果，尾帧接首帧，让人不知不觉再看一遍 |
+| Resultado | 0–3 s | 0–10% | El fotograma más duro, al frente: un disparo, una remontada, un error enorme |
+| La situación | 3–6 s | 10–20% | Un subtítulo explica las condiciones: 1 contra 4, vida al mínimo, quedan 30 s |
+| El proceso | 6–21 s | 20–70% | Tres acciones en progresión, 5 s cada una; una acción, una información |
+| Pico | 21–27 s | 70–90% | Cámara lenta + audio original; la música cede; sin textos de efecto |
+| Bucle | 27–30 s | 90–100% | Se vuelve a dar el resultado; el último fotograma encaja con el primero; ganas de verlo otra vez sin darse cuenta |
 
-横屏高光按同一占比折算。完整实况 5 分钟：开场 0–15 秒（这局看什么）→ 完整回合 15–180 秒（按发生顺序，不跳关键因果）→ 复盘与彩蛋 180–300 秒。
+El highlight horizontal se convierte con los mismos porcentajes. Gameplay completo de 5 min: apertura 0–15 s (de qué va esta partida) → ronda completa 15–180 s (en orden de lo ocurrido, sin saltarse causalidades clave) → repaso y detalle 180–300 s.
 
-三条硬约束：一个片段只留一个信息；解说别念画面（不说"我打他"，说"他只剩一丝血还敢反打"）；原声是证据，音乐不盖过枪声、命中声与队友喊话。
+Tres restricciones duras: un fragmento, una sola información; la narración no lee la imagen (no "lo golpeo", sino "le queda un hilo de vida y aún así contraataca"); el audio original es la prueba; la música no tapa disparos, impactos ni gritos de los compañeros.
 
-## 五、资产清单
+## 5. Lista de activos
 
-| 类型 | 数量 | 说明 |
+| Tipo | Cantidad | Descripción |
 |---|---|---|
-| 高光候选片段 | 成片的 2–3 倍 | 每段 3–6 秒；先攒够再挑 |
-| 解说人声 | 1 条 | 口播稿先写后录 |
-| 配乐与音效 | 1 首 + 6–10 个 | 节拍清晰 |
-| 字幕、花字与封面模板 | 1 套 + 3 版封面 | 封面写结果不写人名 |
+| Candidatos a highlight | 2–3 veces la pieza final | 3–6 s cada uno; primero acumular, después elegir |
+| Voz de narración | 1 | El guion se escribe antes de grabar |
+| Música y efectos | 1 tema + 6–10 | Ritmo claro |
+| Subtítulos, textos de efecto y plantilla de portada | 1 juego + 3 versiones de portada | La portada escribe el resultado, no el nombre |
 
-不做角色板：实况的脸是游戏里的脸。封面要画人物时才做一张角色板。
+Sin placas de personaje: en el gameplay, la cara es la cara del juego. Solo si la portada dibuja personajes se hace una placa.
 
-## 六、方法论调用
+## 6. Invocación de metodología
 
-以下文件都在 `references/methods/`。
+Todos los archivos están en `references/methods/`.
 
-| 阶段 | 读 | 本类目怎么用 |
+| Fase | Leer | Cómo se usa en esta categoría |
 |---|---|---|
-| S1 | [脚本与口播](../../methods/scriptsAndNarration.md) 三、四 | 不写剧本，写结果清单：先定要哪个结果，再倒推需要哪几段；口播写判断和情绪，不念画面 |
-| S2–S3 | [资产设计](../../methods/assetDesign.md) 四（仅封面） | 素材按局、角色、情绪分桶，标可用、待修、废片 |
-| S4 | — | 不做逐镜生成；按音乐打点写卡点表：强拍放击杀，弱拍放走位 |
-| S5 | [画布与交付](../../methods/canvasAndDelivery.md) 三 | 粗剪 → 卡点 → 变速 → 转场 |
-| S6 | [声音](../../methods/sound.md) 二；[脚本与口播](../../methods/scriptsAndNarration.md) 六 | 原声优先，配乐压到不抢戏 |
+| S1 | [Guion y voz en off](../../methods/scriptsAndNarration.md) 3, 4 | No guion; lista de resultados: primero fijar qué resultado se quiere y después deducir qué fragmentos hacen falta; la narración es juicio y emoción, no lectura de la imagen |
+| S2–S3 | [Diseño de activos](../../methods/assetDesign.md) 4 (solo portada) | El material en cubetas por partida, personaje y emoción; marcar usable, por arreglar y descartado |
+| S4 | — | Sin generación plan por plan; tabla de puntos de corte según la música: en pulso fuerte, la eliminación; en pulso débil, la posición |
+| S5 | [Lienzo y entrega](../../methods/canvasAndDelivery.md) 3 | Orden inicial → puntos de corte → velocidad → transiciones |
+| S6 | [Sonido](../../methods/sound.md) 2; [Guion y voz en off](../../methods/scriptsAndNarration.md) 6 | El audio original primero; la música al nivel que no robe protagonismo |
 
-本类目用不上：故事与剧作、分段与装配、表演与动作。
+De esta categoría no se usan: historia y dramaturgia, segmentación y armado, y actuación y movimiento.
 
-## 七、制作流程
+## 7. Flujo de producción
 
-| 阶段 | 本类目做什么 | 产出 |
+| Fase | Qué hace esta categoría | Entregable |
 |---|---|---|
-| S0 | 定时长与形态 | 规格表 |
-| S1 | 结果清单 + 节拍表 | 选材表 |
-| S2 | 素材分桶盘点 | 素材表 |
-| S3 | 封面模板（可空） | 封面 |
-| S4 | 卡点表 | 卡点表 |
-| S5 | 粗剪 → 卡点 → 变速 | 粗剪 |
-| S6 | 原声、配乐、字幕 | 混音版 |
-| S7 | 第八节清单 | 成片 |
+| S0 | Fijar duración y forma | Tabla de especificaciones |
+| S1 | Lista de resultados + tabla de tiempos | Tabla de selección |
+| S2 | Cubetas de material | Tabla de material |
+| S3 | Plantilla de portada (puede quedar vacío) | Portada |
+| S4 | Tabla de puntos de corte | Tabla de puntos de corte |
+| S5 | Orden inicial → puntos de corte → velocidad | Montaje inicial |
+| S6 | Audio original, música, subtítulos | Versión mezclada |
+| S7 | Lista del punto 8 | Pieza final |
 
-## 八、验收清单
+## 8. Lista de verificación
 
-- [ ] 时长与第三节一致
-- [ ] 第 1 帧就是结果或危机
-- [ ] 全片只讲一件事
-- [ ] 单片段 3–5 秒（峰值 ≤ 6 秒）
-- [ ] 原声清楚，没被配乐盖住
-- [ ] 字幕一次 4–7 个词，静音也能看懂
-- [ ] 竖版关键信息在中间六成
-- [ ] 尾帧接得上首帧，或结尾留了让人重看的问题
+- [ ] Duración según el punto 3
+- [ ] El primer fotograma es el resultado o la crisis
+- [ ] La pieza entera cuenta una sola cosa
+- [ ] Fragmento de 3–5 s (pico ≤ 6 s)
+- [ ] Audio original claro, sin tapar con música
+- [ ] Subtítulos de 4–7 palabras; se entiende en silencio
+- [ ] En vertical, la información clave en el tercio central
+- [ ] El último fotograma encaja con el primero, o el cierre deja una pregunta que invita a repetir
 
-## 九、常见失败与修法
+## 9. Fallos comunes y solución
 
-| 症状 | 原因 | 修法 |
+| Síntoma | Causa | Solución |
 |---|---|---|
-| 开头在走路或读条 | 按完整对局思维剪 | 把结果提到第 1 帧 |
-| 横屏直接加黑边 | 没重构图 | 按竖版重新取景 |
-| 全片一个速度 | 只会硬切 | 强拍切、弱拍推、峰值慢放 |
-| 高光没有因果 | 只放结果 | 补一句字幕说清条件 |
-| 解说在念画面 | 没写口播稿 | 写判断和情绪 |
-| 竖版只截了中间，击杀提示在右上角被切 | 关键信息不在中间 | 竖版把击杀提示单独抠出来放进安全区 |
-| 队友的骂人语音被保留 | 剪辑时没听全 | 粗剪后完整听一遍，脏话消音或删 |
+| El inicio es caminar o barra de carga | Montaje con mentalidad de partida completa | Subir el resultado al primer fotograma |
+| Horizontal con barras negras | Sin reencuadre | Reencuadrar en vertical |
+| Toda la pieza, un solo ritmo | Solo se sabe cortar seco | En pulso fuerte cortar, en débil empujar, en el pico cámara lenta |
+| El highlight sin causalidad | Solo se puso el resultado | Un subtítulo que aclare las condiciones |
+| La narración lee la imagen | Sin guion de locución | Escribir juicio y emoción |
+| En vertical se cortó la alerta de eliminación | La información clave no está al centro | Recortar aparte la alerta de eliminación y meterla en la zona segura |
+| Se conservó la grosería del compañero | No se escuchó completo al montar | Tras el montaje inicial, escuchar entero; groserías, silenciadas o borradas |
 
-## 十、示例
+## 10. Ejemplo
 
-示例只演示用法，不是模板，项目内容按实际写。
+El ejemplo solo muestra el uso; no es una plantilla. El contenido del proyecto se escribe con lo real.
 
-- 需求："我打了一把 1 打 4 的残局，想剪个短视频。"
-- 落值：竖屏 30 秒；卖"我强"；有现场解说。
-- 一句话：第 1 帧就是最后那一枪。
+- Necesidad: "Gané un1 contra4 en el final; quiero un video corto."
+- Valores: vertical 30 s; vende "que soy bueno"; con narración en directo.
+- Frase: el primer fotograma es el último disparo.
 
-结果清单（S1 的产物）：先定结果——最后一枪带走第四个人；再倒推需要：残血的血条、换弹的那一秒、两次反打。
+Lista de resultados (producto del S1): primero fijar el resultado — el último disparo se lleva al cuarto; después deducir lo necesario: la barra de vida al mínimo, el segundo de recarga y dos contraataques.
 
-| 时间 | 段落 | 放什么 |
+| Tiempo | Segmento | Qué se pone |
 |---|---|---|
-| 0–3 秒 | 结果 | 最后一枪命中，"团灭"提示弹出 |
-| 3–6 秒 | 处境 | 字幕"1 打 4，残血，只剩半个弹夹" |
-| 6–21 秒 | 过程 | 三个动作各 5 秒：绕后、换弹、反打 |
-| 21–27 秒 | 峰值 | 最后一枪慢放，只留枪声和他的一声"走" |
-| 27–30 秒 | 回环 | 回到"团灭"提示，接回第 1 帧 |
+| 0–3 s | Resultado | El último disparo conecta; salta el aviso de "eliminación total" |
+| 3–6 s | La situación | Subtítulo "1 contra 4, vida al mínimo, medio cargador" |
+| 6–21 s | El proceso | Tres acciones de 5 s: flanqueo, recarga, contraataque |
+| 21–27 s | Pico | El último disparo en cámara lenta; solo el sonido del disparo y su "vamos" |
+| 27–30 s | Bucle | Se vuelve al aviso de "eliminación total"; encaja con el primer fotograma |
 
-最容易错的一处：从跳伞落地开始剪。观众 2 秒内看不到结果就划走了。
+El error más fácil: empezar a montar desde el aterrizaje del paracaídas. Si el espectador no ve el resultado en2 s, se desliza.

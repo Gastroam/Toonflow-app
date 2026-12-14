@@ -1,61 +1,61 @@
-# 改编策略
+# Estrategia de adaptación
 
-本阶段把已确认的故事骨架转为编剧可直接遵循的取舍和表达原则。
+Esta fase convierte el esqueleto de historia ya confirmado en criterios de selección y principios de expresión que el guionista pueda seguir directamente.
 
-## 输入
+## Entradas
 
-- 已确认的项目配置、章节事件、故事骨架及完整分集大纲。
-- 用户对忠实原著、可改范围、风格、角色、结局和目标观众的要求。
-- 已有改编策略和确认记录；保留仍然有效的决策。
+- Configuración del proyecto, eventos de capítulo, esqueleto de historia y escaleta completa ya confirmados.
+- Los requisitos del usuario sobre fidelidad al original, rango modificable, estilo, personajes, final y público objetivo.
+- La estrategia de adaptación y los registros de confirmación existentes; conserva las decisiones que siguen vigentes.
 
-## 执行前必读
+## Obligatorio antes de ejecutar
 
-- 必须读取 [编剧方法](knowledge/scriptCraft.md) 的“改编取舍与世界观”“信息差、钩子与反转”“审核方法与问题分级”，需要时回看人物与密度方法。
-- 必须读取 [叙事类型](knowledge/narrativeGenres.md) 的通用规则及已确认主/辅助类型，用其信息释放、表演、声音和留白方法制定具体载体转换；不能仅压缩台词了事。
+- Es obligatorio leer "criterios de adaptación y mundo de referencia", "brecha de información, ganchos y giros" y "método de revisión y clasificación de problemas" de [Método de guion](knowledge/scriptCraft.md); si hace falta, vuelve a los métodos de personajes y densidad.
+- Es obligatorio leer las reglas generales y los tipos principal/auxiliar confirmados de [Tipos narrativos](knowledge/narrativeGenres.md) y usar sus métodos de liberación de información, actuación, sonido y espacio en blanco para concretar la conversión de soporte; no basta con comprimir diálogos.
 
-## 执行方法
+## Método de ejecución
 
-1. 按 [画布操作](canvasOperations.md) 回读骨架、事件和现有策略，先检查前置确认是否完成。
-2. 提炼 3–5 条核心改编原则，每条写优先级、正面指导、不能越过的边界。
-3. 原则必须服务故事核、人物动机及已确认的人物弧，不用泛泛的“加强节奏”代替具体做法。
-4. 将原著叙述、心理描写和背景信息转成可见动作、情境、必要对白或简洁的 OS/VO。
-5. 列出拟删除、压缩或合并的内容、理由及对主线的影响，并与骨架决策逐项对齐。
-6. 设计世界观的逐步呈现：每个关键设定何时出现、由谁引出、观众当时需要知道多少。
-7. 保持角色语言、行为与外观识别的一致性，并考虑画幅、时长和 AI 生成的可实现程度。
-8. 用户要求忠实原著时仅做已允许的载体转换；涉及新设定、角色合并或结局改变时，单独列为待确认事项。
+1. Según [Operación de lienzo](canvasOperations.md), releé esqueleto, eventos y estrategia existente; primero comprueba si las confirmaciones previas están completas.
+2. Destila3–5 principios centrales de adaptación; en cada uno: prioridad, guía positiva y límite que no se cruza.
+3. Los principios deben servir al núcleo de la historia, la motivación del personaje y el arco confirmado; sin "reforzar el ritmo" genérico en vez de acciones concretas.
+4. Convierte la narración, la descripción psicológica y la información de fondo del original en acciones visibles, situaciones, diálogo necesario o OS/VO breves.
+5. Lista lo que se va a borrar, comprimir o fusionar, con razón e impacto en la línea principal; alínealo ítem por ítem con las decisiones del esqueleto.
+6. Diseña la presentación gradual del mundo de referencia: cuándo aparece cada ajuste clave, quién lo introduce, cuánto debe saber el espectador en ese momento.
+7. Conserva la coherencia del lenguaje, la conducta y el reconocimiento visual del personaje; considera formato, duración y el grado realizable por generación IA.
+8. Si el usuario pide fidelidad al original, solo hace las conversiones de soporte permitidas; lo que implique ajustes nuevos, fusión de personajes o cambio de final se lista aparte como pendiente de confirmación.
 
-## 写入剧本画布
+## Escritura en el lienzo de guion
 
-默认位置为工作区 `画布/剧本.json`；策略与全部剧本共用此画布。
+Ubicación por defecto: `Lienzos/guion.json` del espacio de trabajo; la estrategia comparte lienzo con todos los guiones.
 
-- 更新“改编策略”节点，包含核心原则、删减决策、世界观呈现和视觉表达约束。
-- 取舍按知识模板落到来源章/场、三种密度或类型功能、替代方式与受影响人物/伏笔；世界观写首次出现、行动证据、解释程度、锚点角色、观众视点及后续补充。
-- 更新“叙事方法决策”节点，记录具体采用的情绪节拍、知情差、关键动作/潜台词、留白与声音意图；复杂互动保留剧情目标，生成方案按当前能力另行确认。
-- 修改影响已确认骨架时先标记具体冲突，说明需调整的节点；不能悄悄覆盖骨架。
-- 新增待确认的决定与已确认原则分开标注，避免后续编剧误用。
-- 节点读写与定位按 [画布操作](canvasOperations.md) 执行。
+- Actualiza el nodo "estrategia de adaptación" con los principios centrales, decisiones de recorte, presentación del mundo de referencia y restricciones de expresión visual.
+- Los criterios se bajan según la plantilla del conocimiento a capítulo/escena de origen, tres densidades o función del tipo, forma sustituta y personajes/pistas afectados; el mundo de referencia escribe primera aparición, evidencia en acción, grado de explicación, personaje ancla, punto de vista del espectador y complementos posteriores.
+- Actualiza el nodo "decisiones de método narrativo" registrando compases emocionales elegidos, brecha de conocimiento, acción clave/subtexto, espacio en blanco e intención sonora; las interacciones complejas conservan el objetivo de trama; el plan de generación se confirma aparte según la capacidad actual.
+- Si una modificación afecta al esqueleto confirmado, marca primero el conflicto concreto y explica qué nodo ajustar; no sobrescribas el esqueleto en silencio.
+- Separa las decisiones nuevas pendientes de confirmación de los principios confirmados, para que el guionista posterior no las confunda.
+- Lectura y escritura de nodos y localización según [Operación de lienzo](canvasOperations.md).
 
-核心原则模板：
+Plantilla de principios centrales:
 
-| 优先级 | 原则 | 具体执行方式 | 负面边界 |
+| Prioridad | Principio | Ejecución concreta | Límite negativo |
 |---|---|---|---|
-| 高/中/低 | 解决的改编问题 | 对应人物、场景或表现方式 | 不得删除或改变的内容 |
+| Alta/media/baja | Problema de adaptación que resuelve | Personaje, escena o forma de expresión correspondiente | Contenido que no se puede borrar ni cambiar |
 
-取舍模板：`来源 → 保留/压缩/合并/删除 → 理由 → 对主线及人物弧的影响 → 对应集数`。
+Plantilla de criterios: `fuente → conservar/comprimir/fusionar/borrar → razón → impacto en línea principal y arco → episodio correspondiente`.
 
-## 质量门与确认
+## Puerta de calidad y confirmación
 
-- 每条原则有具体执行方式和边界，且不违背用户要求。
-- 骨架标记保留的内容没有被策略擅自删除；新增取舍明确列出冲突和影响范围。
-- 世界观说明能由剧情自然带出，没有依赖大段解释才能理解的必要设定。
-- 人物行为、情绪基调、伏笔和反转与骨架一致；不是为追求刺激而破坏因果。
-- 对照所读类型的方法和禁忌，检查删减是否误删必要铺垫、生活重复、沉默、关键反应或人性代价；每个替代方案仍须兑现原场景功能。
-- 画面与对白安排符合已确认画幅和单集时长，不默认只准竖屏或固定短剧形式。
-- 写入后回读策略，检查其与骨架的具体对应关系，再展示摘要和待定决策。
-- 等待用户明确确认后再编剧；要求修改时只处理指定原则及其影响内容。
+- Cada principio tiene ejecución concreta y límite, y no contradice los requisitos del usuario.
+- El contenido marcado para conservar en el esqueleto no lo borró la estrategia por su cuenta; los criterios nuevos listan conflicto y alcance de impacto.
+- La explicación del mundo de referencia sale natural de la trama; sin ajustes necesarios que dependan de bloques largos de explicación.
+- Conducta del personaje, tono emocional, pistas y giros coherentes con el esqueleto; sin romper la causalidad por buscar emoción.
+- Contrasta con el método y las prohibiciones del tipo leído: comprueba que los recortes no borraron preparación necesaria, repeticiones de vida cotidiana, silencios, reacciones clave o coste humano; cada sustitución sigue cumpliendo la función de la escena original.
+- La disposición de imagen y diálogo respeta el formato y la duración por episodio confirmados; sin asumir solo vertical o forma fija de corto.
+- Tras escribir, releé la estrategia y revisa su correspondencia concreta con el esqueleto; después muestra el resumen y las decisiones pendientes.
+- Espera la confirmación explícita del usuario antes de guionar; ante cambios, atiende solo los principios indicados y su contenido afectado.
 
-确认后进入 [逐集剧本](episodeScript.md)。
+Tras confirmar, entra en [Guion por episodio](episodeScript.md).
 
-## 旧版依据
+## Base de la versión antigua
 
-`data/skills/script_execution_adaptation.md`、`data/skills/script_agent_supervision.md`、`data/skills/script_agent_decision.md`。
+`data/skills/script_execution_adaptation.md`, `data/skills/script_agent_supervision.md`, `data/skills/script_agent_decision.md`.

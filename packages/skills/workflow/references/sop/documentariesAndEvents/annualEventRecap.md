@@ -1,137 +1,137 @@
-# 年会回顾
+# Resumen del aniversario
 
-一年的事，事后讲给内部人听：尾牙、年度大会、颁奖礼上播，或会后发给全员。它管的是集体记忆——谁被看见、谁被点名、哪件事算数。判据：散场后有人问"那个镜头是谁"，这条就成了。
+Lo del año, contado después a la gente de adentro: se emite en la cena de fin de año, la asamblea anual o la entrega de premios, o se envía a toda la empresa después del evento. Gobierna la memoria colectiva: quién fue visto, quién fue nombrado, qué evento cuenta. Criterio: cuando alguien pregunta después "¿quién era ese plano?", la pieza funcionó.
 
-## 一、适用 / 不适用
+## 1. Cuándo aplica / no aplica
 
-- 适用：2–10 分钟的年度回顾、访谈感谢、综合版与个人表彰单条。
-- 不适用：开场定调 → `eventOpening.md`；对外品牌片 → `promotionalVideos/companyPromo.md`；当晚发的 30 秒花絮 → 另开一条，别挤进回顾片。
-- **一句话判据：片里每个部门都能找到自己人吗？** 找不到，现场就会有人低头玩手机。
+- Aplica: resúmenes anuales de 2–10 minutos, agradecimientos en entrevista, versión compuesta y piezas individuales de reconocimiento personal.
+- No aplica: apertura de tono → `eventOpening.md`; pieza de marca externa → `promotionalVideos/companyPromo.md`; el backstage de 30 s que se emite esa misma noche → se abre una pieza aparte, no se aprieta en el resumen.
+- **Criterio en una frase: ¿en la pieza cada departamento encuentra a su gente?** Si no, en la sala habrá quien baje la cabeza al teléfono.
 
-## 二、开工必问
+## 2. Preguntas de arranque
 
-一次一个。第 2、3 题决定片长与素材能不能用，问完再谈创意。
+Una a la vez. Las preguntas 2 y 3 deciden la duración y si el material sirve; se responden antes de hablar de creatividad.
 
-1. 给谁看：全员、管理层，还是客户也在场？——决定重点放业务节点还是内部花絮。
-2. 播在哪一段：开场前、颁奖中，还是散场前？一共能给几分钟？——决定版本与现场上限。
-3. 有没有"必须出现"的人，和"绝对不能出现"的人？
-4. 素材在哪：共享盘、各人手机，还是市场部一个人手上？
-5. 谁审片、能改几轮？
+1. **¿Para quién es?** Toda la empresa, la dirección, o ¿hay clientes presentes? — Decide si el foco va en hitos de negocio o en interiores del equipo.
+2. **¿En qué momento se emite?** Antes de empezar, durante los premios o antes del cierre. ¿Cuántos minutos hay en total? — Decide la versión y el techo en vivo.
+3. **¿Hay personas que "deben aparecer" y personas que "jamás deben aparecer"?**
+4. **¿Dónde está el material?** Disco compartido, teléfonos de cada uno, o en las manos de una persona de marketing.
+5. **¿Quién revisa el corte y cuántas rondas de cambios permite?**
 
-答不上来落保守值：年度回顾型、制作 3 分钟、现场 2–3 分钟、带音乐与纯人声两版，说明可推翻。
+Si no se puede responder, valores conservadores: tipo resumen anual,3 minutos de producción, 2–3 minutos en vivo, dos versiones (con música y solo voz); se puede revertir.
 
-## 三、规格
+## 3. Especificaciones
 
-版本矩阵，制作时长与现场上限分开写；现场版从制作版里裁，不另拍：
+Matriz de versiones; la duración de producción y el techo en vivo se escriben por separado; la versión en vivo se recorta de la de producción, sin rodaje nuevo:
 
-| 版本 | 制作时长 | 现场播放上限 | 用途 |
+| Versión | Duración de producción | Techo de emisión en vivo | Uso |
 |---|---|---|---|
-| 年度回顾型 | 3–4 分钟 | 2–3 分钟 | 开场前或散场前 |
-| 访谈感谢型 | 3–6 分钟 | 3–5 分钟 | 颁奖间隙、内部场 |
-| 综合版 | 5–10 分钟 | 5–7 分钟 | 现场用 5–7 分钟版；长版会后传播 |
-| 个人表彰单条 | 60–90 秒 | 30–90 秒 | 颁奖时逐人放 |
+| Tipo resumen anual | 3–4 min | 2–3 min | Antes de empezar o antes del cierre |
+| Tipo agradecimiento en entrevista | 3–6 min | 3–5 min | Entre entrega y entrega, tramo interno |
+| Versión compuesta | 5–10 min | 5–7 min | En vivo se usa la de 5–7 min; la larga circula después del evento |
+| Reconocimiento personal individual | 60–90 s | 30–90 s | Se emite persona por persona durante la entrega |
 
-| 项 | 出发值 | 备注 |
+| Elemento | Valor de partida | Nota |
 |---|---|---|
-| 备用音轨 | 另出一版无音乐、纯人声 | |
-| 字幕 | 访谈全部烧字幕，另存一份外挂字幕 | |
-| 排期 | 提前 6 周定版本与名单，4 周拍完访谈收齐素材，3 周出初版，改不超过 2 轮，提前 2–3 天交场地方 | |
+| Pista de audio de respaldo | Sacar además una versión sin música, solo voz | |
+| Subtítulos | Todas las entrevistas con subtítulos quemados; guardar además subtítulos externos | |
+| Calendario | Fijar versión y lista con 6 semanas; entrevistas rodadas y material completo a las 4 semanas; borrador a las 3 semanas; máximo 2 rondas de cambios; entregar al organizador con 2–3 días de antelación | |
 
-## 四、结构
+## 4. Estructura
 
-3 分钟基准；改 4 或 5 分钟按比例放，快剪段固定不超过 20 秒，差额从当晚高光里调：
+Base de 3 minutos; para 4 o 5 minutos se escala en proporción, el segmento de cortes rápidos no pasa nunca de 20 s y la diferencia se toma de los momentos destacados de la noche:
 
-| 段落 | 时长 | 占比 | 这一段要完成什么 |
+| Segmento | Duración | Porcentaje | Qué debe lograr |
 |---|---|---|---|
-| 年度节点快剪 | 0–20 秒 | 0–11.1% | 项目、签约、发货、团建，一秒一个，先把"这一年"框住 |
-| 当晚高光 | 20–108 秒 | 11.1–60% | 颁奖、节目、抽奖，每段不超过 15 秒 |
-| 员工原话 | 108–144 秒 | 60–80% | 3–4 人，每人一句"今年最想说的一句话" |
-| 合影与明年 | 144–171 秒 | 80–95% | 全员合影 + 一行目标字，不喊口号 |
-| 收尾镜头 | 171–180 秒 | 95–100% | 散场、收场、关灯，给一个"结束"的实感 |
+| Cortes rápidos de hitos del año | 0–20 s | 0–11,1% | Proyectos, contratos, envíos, actividades de equipo; uno por segundo; enmarca "este año" |
+| Momentos de la noche | 20–108 s | 11,1–60% | Premios, números, sorteo; cada tramo no pasa de 15 s |
+| Palabras textuales de los empleados | 108–144 s | 60–80% | 3–4 personas, cada una con "la frase del año que más quería decir" |
+| Foto grupal y el próximo año | 144–171 s | 80–95% | Foto de toda la empresa + una línea de meta; sin gritar lemas |
+| Plano de cierre | 171–180 s | 95–100% | Se desmonta, se apagan las luces; una sensación real de "fin" |
 
-四条规则：回顾型超过 4 分钟除了当事人没人看完，想放更多就拆一条专题；现场版按上限压；每个部门至少一张脸；访谈只给"一句"——说 30 秒剪到 8 秒。
+Cuatro reglas: un resumen de más de 4 minutos nadie termina de verlo salvo los protagonistas; si quieres meter más, abre una pieza aparte; la versión en vivo se comprime hasta el techo; al menos una cara por departamento; a las entrevistas solo se les da "una frase" — si hablan 30 s, se corta a 8 s.
 
-## 五、资产清单
+## 5. Lista de activos
 
-| 资产 | 要不要 | 说明 |
+| Activo | ¿Necesario? | Descripción |
 |---|---|---|
-| 年度素材库 | 必须 | 按季度建共享夹；手机压缩图上大屏必糊 |
-| 当晚必拍清单 | 必须 | 签到、进场表情、后台、上台前、颁奖握手、下台被围、抽奖、碰杯、老员工被点名、散场合影 |
-| 受访者名单与问题单 | 必须 | 问具体的：今年最有成就感的一件事；哪个瞬间觉得这份工作值得 |
-| 年度数字 | 必须 | 营收、出货、人数、年限，每个数字有签字人 |
-| 历史照片 | 按需 | 来源与年份逐张记 |
-| 字卡与数据动效样式 | 必须 | 全片统一 |
+| Biblioteca de material del año | Obligatoria | Carpeta compartida por trimestre; las imágenes comprimidas del teléfono se ven borrosas en pantalla grande |
+| Lista de tomas obligatorias de la noche | Obligatoria | Registro, caras al entrar, backstage, antes de subir, apretones de entrega, el círculo al bajar, sorteo, brindis, veteranos nombrados, foto de cierre |
+| Lista de entrevistados y de preguntas | Obligatoria | Preguntas concretas: ¿cuál fue tu logro del año? ¿en qué momento sentiste que este trabajo valía la pena |
+| Cifras del año | Obligatorias | Ingresos, envíos, plantilla, antigüedad; cada cifra con su responsable firmante |
+| Fotos históricas | Según necesidad | Registrar origen y año de cada una |
+| Plantillas de tarjetas y estilo de animaciones de datos | Obligatorias | Un solo estilo en toda la pieza |
 
-主体是既有素材与实拍。**真人不进生成池**：员工的脸只用真实素材，缺镜头就补拍，不生成"像员工的人"。生成只做字卡动效、数据动效、拍不到的空镜。
+El cuerpo es material existente y material filmado. **Las personas reales no entran al pool de generación**: las caras de los empleados solo usan material real; si falta un plano, se vuelve a rodar; no se genera "gente que parece empleada". La generación solo hace animaciones de tarjetas, animaciones de datos y planos vacíos que no se pudieron filmar.
 
-## 六、方法论调用
+## 6. Invocación de metodología
 
-以下文件都在 `references/methods/`。
+Todos los archivos están en `references/methods/`.
 
-| 阶段 | 读 | 本类目怎么用 |
+| Fase | Leer | Cómo se usa en esta categoría |
 |---|---|---|
-| S1 | [脚本与口播](../../methods/scriptsAndNarration.md) 一、四、七 | 不写故事，写素材清单 + 时间线：哪个月发生什么、谁在场；访谈给问题不给稿 |
-| S2–S3 | [资产设计](../../methods/assetDesign.md) 二 | 不做角色板；盘人物名单表与年度事件表；只做字卡与数据动效的样式板 |
-| S4 | [镜头设计](../../methods/shotDesign.md) 七；[提示词写法](../../methods/promptWriting.md) 二 | 补空镜只写场景、视角、光、声音，不写角色与表演——一写就假；字卡字号、位置、出现时机写成常量 |
-| S5 | [画布与交付](../../methods/canvasAndDelivery.md) 三、五 | 三机位：主机位全景、侧机位 45 度抓表情、游机走桌 |
-| S6 | [声音](../../methods/sound.md) 二、九 | 现场同期声基本不可用：单独录主持人话筒线对时间轴，重要发言补录；环境声、动作声、配乐分开记 |
+| S1 | [Guion y voz en off](../../methods/scriptsAndNarration.md) 1, 4, 7 | No se escribe historia; se escribe lista de material + línea de tiempo: qué pasó en qué mes y quién estaba; a las entrevistas se dan preguntas, no guion |
+| S2–S3 | [Diseño de activos](../../methods/assetDesign.md) 2 | Sin placas de personaje; inventario con lista de personas y tabla de eventos del año; solo plantillas de tarjetas y animaciones de datos |
+| S4 | [Diseño de planos](../../methods/shotDesign.md) 7; [Redacción de prompts](../../methods/promptWriting.md) 2 | Al rellenar planos vacíos solo se escriben escena, encuadre, luz y sonido; nunca personaje ni actuación — en cuanto se escribe, se nota falso; tamaño, posición y momento de aparición de las tarjetas se escriben como constantes |
+| S5 | [Lienzo y entrega](../../methods/canvasAndDelivery.md) 3, 5 | Tres cámaras: principal en plano general, lateral a 45° para captar caras, móvil recorriendo mesas |
+| S6 | [Sonido](../../methods/sound.md) 2, 9 | El sonido directo de sala apenas sirve: grabar aparte la línea del micrófono del presentador contra la línea de tiempo; las intervenciones importantes se refuerzan con doblaje; ambiente, efectos y música se anotan por separado |
 
-本类目用不上：故事与剧作、表演与动作、分段与装配的多条拆分。
+De esta categoría no se usan: historia y dramaturgia, actuación y movimiento, y la división en múltiples piezas de segmentación y armado.
 
-## 七、制作流程
+## 7. Flujo de producción
 
-| 阶段 | 本类目做什么 | 产出 |
+| Fase | Qué hace esta categoría | Entregable |
 |---|---|---|
-| S0 | 定版本与两个时长（制作版、现场上限），写进确认单 | 确认单 |
-| S1 | 素材清单 + 时间线 + 访谈问题单 | 三张表 |
-| S2 | 人物名单表、年度事件表 | 两张表 |
-| S3 | 字卡与数据动效样式板 | 样式板 |
-| S4 | 空镜与动效提示词（可空） | 补镜清单 |
-| S5 | 当晚三机位拍摄 + 素材拼接 | 粗剪 |
-| S6 | 话筒线对轴、访谈字幕、带音乐与纯人声两版 | 混音 |
-| S7 | 定版前彩排实播；竖版单独取景；文件名带版次 | 交付包 |
+| S0 | Fijar versión y dos duraciones (producción y techo en vivo); escrito en la hoja de confirmación | Hoja de confirmación |
+| S1 | Lista de material + línea de tiempo + preguntas de entrevista | Tres tablas |
+| S2 | Tabla de personas y tabla de eventos del año | Dos tablas |
+| S3 | Plantillas de tarjetas y animaciones de datos | Plantillas |
+| S4 | Prompts de planos vacíos y animaciones (puede quedar vacío) | Lista de planos de relleno |
+| S5 | Rodaje con tres cámaras la noche del evento + ensamblaje de material | Montaje inicial |
+| S6 | Sincronía con la línea del micrófono, subtítulos de entrevistas, versión con música y versión solo voz | Mezcla |
+| S7 | Ensayo real antes de la versión final; encuadre vertical aparte; nombre de archivo con número de versión | Paquete de entrega |
 
-## 八、验收清单
+## 8. Lista de verificación
 
-- [ ] 每个部门都至少出现一个人
-- [ ] 三个"年度必须提到"的事件都在
-- [ ] 片长按版本矩阵的现场上限
-- [ ] 访谈全部有字幕，方言口音能看懂
-- [ ] 所有数字有出处，与公司口径一致
-- [ ] 带音乐版与纯人声版各一份
-- [ ] 竖版单独取景，不是裁中间
-- [ ] 现场彩排实播过，播完能干净退出
+- [ ] Cada departamento aparece con al menos una persona
+- [ ] Están los tres eventos "obligatorios del año"
+- [ ] La duración respeta el techo en vivo de la matriz de versiones
+- [ ] Todas las entrevistas tienen subtítulos; se entienden los acentos y dialectos
+- [ ] Todas las cifras tienen fuente y coinciden con la versión oficial de la empresa
+- [ ] Hay una versión con música y una solo voz
+- [ ] El encuadre vertical está tomado aparte, no recortado del centro
+- [ ] Se ensayó con emisión real; al terminar se sale limpio
 
-## 九、常见失败与修法
+## 9. Fallos comunes y solución
 
-| 症状 | 原因 | 修法 |
+| Síntoma | Causa | Solución |
 |---|---|---|
-| 太长，散场前没人看 | 什么都想放 | 回顾压到 2–3 分钟，想放的另做专题 |
-| 只有领导，没有一线 | 素材来源偏 | 按部门补脸 |
-| 访谈像念稿 | 问的是感想 | 问一件具体的事；先聊十分钟再开机 |
-| 改到最后一刻 | 没限轮次 | 修改控制在 2 轮，定版后只改错字 |
-| 漏掉当年的大事 | 靠回忆 | 用年度事件表逐条对 |
-| 获奖名单念错名字 | 没核对 | 名单向 HR 拿书面版逐字核 |
-| 新员工完全没出现 | 素材只来自老员工手机 | 盘点时按入职年份看一遍，补拍新员工 |
+| Demasiado largo; nadie lo ve antes del cierre | Quería meterse de todo | Comprimir el resumen a 2–3 min; lo demás, pieza aparte |
+| Solo hay jefes, no hay primera línea | El material vino de un solo lado | Sumar caras por departamento |
+| Las entrevistas suenan a leer | Preguntaron por impresiones | Preguntar por un hecho concreto; primero10 minutos de charla antes de encender la cámara |
+| Cambios hasta el último momento | No se limitaron rondas | Máximo 2 rondas; tras cerrar, solo erratas |
+| Se olvidó un evento grande del año | Depender de la memoria | Contrastar con la tabla de eventos del año, punto por punto |
+| Nombres mal leídos en la entrega de premios | No se revisó | Lista oficial de RR. HH. y revisión palabra por palabra |
+| Los empleados nuevos no aparecen | El material solo venía de los veteranos | Al inventar, revisar por año de ingreso y rodar a los nuevos |
 
-## 十、示例
+## 10. Ejemplo
 
-示例只演示用法，不是模板，项目内容按实际写。
+El ejemplo solo muestra el uso; no es una plantilla. El contenido del proyecto se escribe con lo real.
 
-- 需求："300 人的公司年会，散场前放一段回顾。"
-- 落值：年度回顾型，制作 3 分钟、现场上限 3 分钟；给全员看；必须出现：第一个海外订单、新厂区搬迁、年度客户奖；素材在共享盘和各部门手机里。
-- 一句话：8 个部门在片里都找得到自己人。
+- Necesidad: "Cena de aniversario de una empresa de 300 personas; antes del cierre se emite un resumen."
+- Valores: tipo resumen anual, 3 minutos de producción y3 minutos en vivo; para toda la empresa; obligatorios: primer pedido al extranjero, mudanza de la nueva planta, premio anual de cliente; el material está en el disco compartido y en los teléfonos de cada departamento.
+- Frase: los8 departamentos encuentran a su gente en la pieza.
 
-年度事件表（S2 的产物，节选）：
+Tabla de eventos del año (producto del S2, extracto):
 
-| 月 | 事件 | 谁在场 | 素材在哪 |
+| Mes | Evento | ¿Quién estaba? | ¿Dónde está el material? |
 |---|---|---|---|
-| 3 月 | 第一个海外订单发货 | 仓储部、外贸部 | 共享盘 /03 |
-| 6 月 | 新厂区搬迁 | 全员 | 行政部手机 + 共享盘 /06 |
-| 11 月 | 拿下年度客户奖 | 销售部 | 市场部 |
+| Marzo | Envío del primer pedido al extranjero | Almacén, comercio exterior | Disco compartido /03 |
+| Junio | Mudanza de la nueva planta | Toda la empresa | Teléfonos de administrativa + compartido /06 |
+| Noviembre | Premio anual de cliente | Ventas | Marketing |
 
-部门覆盖表：研发 ✓ / 生产 ✓ / 仓储 ✓ / 外贸 ✓ / 销售 ✓ / 财务 ✗（补拍） / 行政 ✓ / 人事 ✗（补拍）。
+Cobertura por departamento: I+D ✓ / Producción ✓ / Almacén ✓ / Comercio exterior ✓ / Ventas ✓ / Finanzas ✗ (volver a rodar) / Administrativa ✓ / RR. HH. ✗ (volver a rodar).
 
-结构落地：0–20 秒三个事件各 2 秒加 14 秒其他节点快剪；20–108 秒当晚颁奖、节目、抽奖，每段不超过 15 秒；108–144 秒 4 个人各一句"今年最想说的一句话"；144–171 秒全员合影 + 一行明年目标；171–180 秒散场关灯。
+Estructura concreta: 0–20 s tres eventos de 2 s cada uno + 14 s de otros hitos en cortes rápidos; 20–108 s premios, números y sorteo de la noche, cada tramo hasta15 s; 108–144 s cuatro personas con una frase cada una; 144–171 s foto grupal + una línea de meta para el año que viene; 171–180 s se apagan las luces.
 
-最容易错的一处：财务和人事没素材就算了。漏一个部门，现场就有一桌人低头看手机，开拍前补拍。
+El error más fácil: decir "si no hay material de finanzas, qué sea". Si falta un departamento, en la sala hay una mesa entera mirando el teléfono; se rueda antes de empezar a grabar.

@@ -1,111 +1,111 @@
-# 二创混剪
+# Recreación con material ajeno (fan edit)
 
-用别人的画面说自己的话。论点只有一个，片子里必须有"你加的东西"——评论、重构、对位或节奏；只有原片段拼接，不算二创。
+Con las imágenes de otros cuentas lo tuyo. Un solo argumento; la pieza debe tener "lo que tú añadiste" — comentario, reestructuración, contrapunto o ritmo; solo pegar fragmentos originales no es recreación.
 
-## 一、适用 / 不适用
+## 1. Cuándo aplica / no aplica
 
-- 适用：拿已有作品（游戏 PV、CG、实况、动画、影视、官方物料）重剪：节奏踩点、主题向与角色向混剪、剧情重构、整活、AMV；竖屏 15–90 秒，横屏 1–3 分钟。
-- 不适用：官方物料 → `gamePromo.md`；自己玩的过程 → `gameplayEdit.md`；原创角色为主 → `characterShort.md`；要把一部作品讲清楚 → `educationalVideos/filmCommentary.md`；纯搬运、整段切片 → 不做。
-- 主线是剪辑；生成只补转场、示意与个人表达部分。
+- Aplica: recortar una obra existente (PV de juego, CG, gameplay, anime, cine, material oficial): ritmo al compás, montajes temáticos o de personaje, reestructura de trama, memes, AMV; vertical de 15–90 s, horizontal de 1–3 min.
+- No aplica: material oficial → `gamePromo.md`; tu propio proceso de juego → `gameplayEdit.md`; personajes propios como eje → `characterShort.md`; explicar bien una obra → `educationalVideos/filmCommentary.md`; reenvío puro o corte entero → no se hace.
+- La línea principal es la edición; la generación solo rellena transiciones, esquemas y partes de expresión personal.
 
-## 二、开工必问
+## 2. Preguntas de arranque
 
-一次一个，已知的跳过。
+Una a la vez; lo conocido se salta.
 
-1. 这条片的"论点"是什么：一个角色、一段关系，还是一种情绪？——一条只允许一个。
-2. 手上有哪些原片或官方物料片段？——决定能切多密。
-3. 用哪首曲、速度大概多快？——音乐决定结构与切点。
-4. 做多长：竖屏 15–90 秒，还是横屏 1–3 分钟？
+1. **¿Cuál es el "argumento" de esta pieza**: un personaje, una relación o una emoción? — Una sola, por pieza.
+2. **¿Qué fragmentos de obra original o material oficial tienes?** — Decide qué tan denso se puede cortar.
+3. **¿Con qué tema y a qué velocidad aproximada?** — La música decide estructura y puntos de corte.
+4. **¿Cuánto dura**: vertical 15–90 s o horizontal 1–3 min?
 
-两次都"都行"，落保守值：竖屏 60 秒，说明可推翻；论点问不出来，给两个具体方向让他挑。
+Si dos veces responde "lo que sea", valor conservador: vertical de 60 s; se puede revertir; si no sale el argumento, dar dos direcciones concretas a elegir.
 
-## 三、规格
+## 3. Especificaciones
 
-| 项 | 出发值 | 备注 |
+| Elemento | Valor de partida | Nota |
 |---|---|---|
-| 时长 | 竖屏 15–90 秒；横屏 1–3 分钟 | 一条只讲一个论点 |
-| 单素材段 | 1–3 秒为主，情绪段 4–6 秒，任何一段不超 6 秒 | |
-| 引用总量 | ≤ 全片 2/3；关键剧情、结局、反转不整段放完 | 保留悬念让人想看原作 |
-| 音乐 | 先定曲，速度决定段落与切点 | |
+| Duración | Vertical 15–90 s; horizontal 1–3 min | Una pieza, un solo argumento |
+| Fragmento por material | 1–3 s sobre todo; tramo emocional 4–6 s; nada pasa de 6 s | |
+| Total citado | ≤ 2/3 de la pieza; trama clave, desenlace y giros nunca completos | Conservar el ganas de ver la obra original |
+| Música | Primero el tema; la velocidad decide segmentos y cortes | |
 
-## 四、结构
+## 4. Estructura
 
-60 秒竖屏踩点混剪：
+Montaje al compás vertical de 60 s:
 
-| 段落 | 时长 | 占比 | 这一段要完成什么 |
+| Segmento | Duración | Porcentaje | Qué debe lograr |
 |---|---|---|---|
-| 钩子 | 0–6 秒 | 0–10% | 最狠的一帧 + 一句 3–7 字主题句，先给情绪再给信息 |
-| 立规则 | 6–15 秒 | 10–25% | 一句字幕告诉观众"这是关于什么的"，从此不跑题 |
-| 堆叠 | 15–42 秒 | 25–70% | 强拍切、弱拍推；素材轮转，情绪一层层加 |
-| 爆发 | 42–54 秒 | 70–90% | 副歌或爆点；最长的一段留给情绪 |
-| 收束 | 54–60 秒 | 90–100% | 回到开头形成循环，或一句反问 |
+| Gancho | 0–6 s | 0–10% | El fotograma más duro + una frase temática de 3–7 caracteres; primero la emoción, después la información |
+| Regla | 6–15 s | 10–25% | Un subtítulo que diga "de qué va esto"; a partir de ahí, sin desviarse |
+| Apilado | 15–42 s | 25–70% | Corte en pulso fuerte, empuje en pulso débil; material rotando; la emoción, capa a capa |
+| Explosión | 42–54 s | 70–90% | Estribillo o punto de impacto; el fragmento más largo para la emoción |
+| Cierre | 54–60 s | 90–100% | Volver al inicio para cerrar bucle, o una contraargumentación |
 
-横屏按同一占比折算。
+En horizontal se convierte con los mismos porcentajes.
 
-三条硬约束：一个片子只有一个论点；音乐决定结构，不反过来；关键剧情、结局、最高光不完整放完——目标是看完"想去看原作"。
+Tres restricciones duras: una pieza, un solo argumento; la música decide la estructura, no al revés; trama clave, desenlace y momento más brillante nunca completos — la meta es que al terminar "quieras ver la original".
 
-## 五、资产清单
+## 5. Lista de activos
 
-| 类型 | 说明 |
+| Tipo | Descripción |
 |---|---|
-| 素材库 | 按来源、角色、情绪命名；每段记出处与时长 |
-| 音乐 | 记下速度与段落拍点 |
-| 音效 | 重音、转场声 |
-| 字幕模板 | 一次 4–7 个词 |
+| Biblioteca de material | Nombrada por origen, personaje y emoción; en cada fragmento, procedencia y duración |
+| Música | Velocidad y pulsos de segmentos anotados |
+| Efectos | Acentos, sonidos de transición |
+| Plantilla de subtítulos | De 4–7 palabras por entrada |
 
-生成的补镜用于转场或示意时，与原片色调和节奏对齐。
+Cuando el relleno generado sirve de transición o esquema, se alinea con el tono y el ritmo del original.
 
-## 六、方法论调用
+## 6. Invocación de metodología
 
-以下文件都在 `references/methods/`。
+Todos los archivos están en `references/methods/`.
 
-| 阶段 | 读 | 本类目怎么用 |
+| Fase | Leer | Cómo se usa en esta categoría |
 |---|---|---|
-| S1 | [脚本与口播](../../methods/scriptsAndNarration.md) 一 | 先选曲，再写一句论点，再列素材；三者对不上就换曲 |
-| S2–S3 | — | 素材按角色与情绪分桶；不做资产板 |
-| S4 | [镜头设计](../../methods/shotDesign.md) 四；[提示词写法](../../methods/promptWriting.md) 二 | 只给补的转场与示意镜写提示词；按速度打点写卡点表，同时标每段时长 |
-| S5 | [画布与交付](../../methods/canvasAndDelivery.md) 三 | 粗排 → 卡点 → 变速 → 转场；弱镜直接换，不硬凑 |
-| S6 | [声音](../../methods/sound.md) 三 | 音乐为主，音效点题 |
+| S1 | [Guion y voz en off](../../methods/scriptsAndNarration.md) 1 | Primero el tema; después una frase de argumento; después la lista de material; si los tres no cuadran, cambiar de tema |
+| S2–S3 | — | El material en cubetas por personaje y emoción; sin placas de activos |
+| S4 | [Diseño de planos](../../methods/shotDesign.md) 4; [Redacción de prompts](../../methods/promptWriting.md) 2 | Prompts solo para transiciones y planos de esquema añadidos; tabla de puntos de corte marcada según la velocidad, con la duración de cada fragmento |
+| S5 | [Lienzo y entrega](../../methods/canvasAndDelivery.md) 3 | Orden inicial → puntos de corte → velocidad → transiciones; los planos débiles se cambian, sin rellenar a la fuerza |
+| S6 | [Sonido](../../methods/sound.md) 3 | La música manda; los efectos puntúan |
 
-本类目用不上：故事与剧作、资产设计、表演与动作、分段与装配。
+De esta categoría no se usan: historia y dramaturgia, diseño de activos, actuación y movimiento, y segmentación y armado.
 
-## 七、制作流程
+## 7. Flujo de producción
 
-| 阶段 | 本类目做什么 | 产出 |
+| Fase | Qué hace esta categoría | Entregable |
 |---|---|---|
-| S0 | 定论点与时长 | 规格表 |
-| S1 | 曲目 + 论点句 + 素材清单 | 三样 |
-| S2 | 素材盘点与分桶 | 素材表 |
-| S3 | 不做 | — |
-| S4 | 卡点表（含每段时长）；补镜提示词（可空） | 卡点表 |
-| S5 | 粗排 → 卡点 → 变速 → 转场 | 粗剪 |
-| S6 | 音乐、音效、字幕 | 成片 |
-| S7 | 第八节清单 | 成片 |
+| S0 | Fijar argumento y duración | Tabla de especificaciones |
+| S1 | Tema + frase de argumento + lista de material | Las tres cosas |
+| S2 | Inventario y cubetas de material | Tabla de material |
+| S3 | No se hace | — |
+| S4 | Tabla de puntos de corte (con duración de cada tramo); prompts de relleno (puede quedar vacío) | Tabla de puntos de corte |
+| S5 | Orden inicial → puntos de corte → velocidad → transiciones | Montaje inicial |
+| S6 | Música, efectos, subtítulos | Pieza final |
+| S7 | Lista del punto 8 | Pieza final |
 
-## 八、验收清单
+## 8. Lista de verificación
 
-- [ ] 时长与第三节一致
-- [ ] 引用总量 ≤ 全片 2/3；单段 ≤ 6 秒；关键剧情与最高光没有完整放完
-- [ ] 论点能用一句话说清，全片没有第二个
-- [ ] 切点落在重拍；中段有递进
+- [ ] Duración según el punto 3
+- [ ] Total citado ≤ 2/3; fragmento ≤ 6 s; trama clave y momento más brillante nunca completos
+- [ ] El argumento se dice en una frase; no hay un segundo en la pieza
+- [ ] Los cortes caen en pulso fuerte; hay progresión a media pieza
 
-## 九、常见失败与修法
+## 9. Fallos comunes y solución
 
-| 症状 | 原因 | 修法 |
+| Síntoma | Causa | Solución |
 |---|---|---|
-| 素材堆砌没主题 | 先挑画面再想说什么 | 先写论点，再按论点选素材 |
-| 全程一个节奏 | 只会每拍一切 | 中段加密、副歌留长镜、结尾留白 |
-| 像官方预告 | 照搬官方语气与包装 | 加个人表达视角，换掉官方字卡 |
-| 观众看完不去看原作 | 把高光全放完了 | 剪到"想看"为止 |
+| Material apilado, sin tema | Primero se eligió imagen, después qué decir | Primero el argumento; después elegir material según el argumento |
+| Todo el mismo ritmo | Solo se sabe cortar por pulso | En media pieza, más denso; en el estribillo, planos largos; al final, aire |
+| Parece tráiler oficial | Se copió el tono y el packaging oficial | Sumar perspectiva propia; cambiar las tarjetas oficiales |
+| Al terminar no dan ganas de ver la original | Se completó el momento brillante | Montar hasta "quieras verla" |
 
-## 十、示例
+## 10. Ejemplo
 
-示例只演示用法，不是模板，项目内容按实际写；游戏是示意。
+El ejemplo solo muestra el uso; no es una plantilla. El contenido del proyecto se escribe con lo real; el juego es de muestra.
 
-- 需求："想用某款游戏的剧情动画剪个配角向的混剪。"
-- 落值：竖屏 60 秒。
-- 论点："这个配角每次出场都在替主角挡刀。"
+- Necesidad: "Quiero un montaje de personaje secundario con las animaciones de trama de un juego."
+- Valores: vertical 60 s.
+- Argumento: "este secundario cada vez que sale, se interpone entre el protagonista y el golpe".
 
-卡点表：0–6 秒他第一次挡刀，2 秒；6–15 秒字幕"他每次都站在前面"；15–42 秒五次挡刀轮转，每段 1–3 秒；42–54 秒副歌留给他回头看主角的那一眼，4 秒；54–60 秒回到第一次挡刀。
+Tabla de puntos de corte: 0–6 s su primera interposición, 2 s; 6–15 s subtítulo "siempre se pone delante"; 15–42 s cinco interposiciones rotando, 1–3 s cada una; 42–54 s en el estribillo, la mirada que da de vuelta al protagonista, 4 s; 54–60 s, vuelta a la primera interposición.
 
-最容易错的一处：爆发段把官方动画最高光那一整段放完。剪到"想去看原作"为止。
+El error más fácil: en el tramo de explosión, dejar completa la escena más brillante de la animación oficial. Montar hasta "quieras ver la original".

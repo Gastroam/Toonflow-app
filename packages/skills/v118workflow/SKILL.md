@@ -1,102 +1,102 @@
 ---
 name: v118workflow
-description: 融合 Toonflow v1.1.8 的编剧方法、12 类叙事技法、11 种美术风格及资产、分镜、图像和视频提示词知识，将小说或剧本逐阶段制作并确认。统一维护剧本画布、资产画布和每集制作画布；用于旧版流程复现、分集制作或续作，讨论或编辑技能本身时不启动制作。
+description: Fusiona el método de guion de Toonflow v1.1.8,12 tipos de técnica narrativa,11 estilos de arte y los conocimientos de activos, storyboard, prompts de imagen y video, para producir y confirmar novela o guion fase por fase. Mantiene de forma unificada el lienzo de guion, el lienzo de activos y el lienzo de producción de cada episodio; se usa para reproducir el flujo antiguo, producción por episodios o continuaciones; al discutir o editar la propia skill, no inicies producción.
 metadata:
   version: "1.1.0"
-  displayName: v1.1.8 分集制作流程
+  displayName: Flujo de producción por episodios v1.1.8
   author: Toonflow
   github: https://github.com/HBAI-Ltd/Toonflow-app
 ---
 
-# v1.1.8 分集制作流程
+# Flujo de producción por episodios v1.1.8
 
-把旧版的「编剧流水线 + 制作流水线 + 视频工作台」转换为当前 Toonflow 的画布操作。每步执行顺序是：**读已确认输入 → 完成本阶段 → 保存到指定画布 → 回读并检查 → 展示结果 → 等待用户确认**。聊天摘要不能代替画布成果，任务启动不能代替媒体成功。
+Convierte el "pipeline de guion + pipeline de producción + banco de video" de la versión antigua en las operaciones de lienzo del Toonflow actual. El orden de cada paso es: **leer entradas confirmadas → completar esta fase → guardar en el lienzo designado → releer y verificar → mostrar el resultado → esperar la confirmación del usuario**. El resumen del chat no sustituye el resultado en el lienzo; que la tarea haya arrancado no sustituye el éxito del medio.
 
-本技能同时包含子流程和完成它们所需的专业知识。先读当前阶段的 reference，再按其中要求读取 `references/knowledge/` 的通用方法与所选类型/风格；不能仅按流程表填几个摘要就宣布完成，也不一次套用全部类型与画风。旧版依据与迁移取舍见 [来源映射](references/sourceMap.md)；不调用旧版数据库、XML 写入或子 Agent 专用接口，不自动套用其他 workflow 的模型路由。
+Esta skill contiene a la vez los subflujos y el conocimiento profesional necesario. Primero lee la referencia de la fase actual y después, según lo que pida, los métodos generales de `references/knowledge/` y el tipo/estilo elegido; no declares completado rellenando unos resúmenes según la tabla de flujo, ni apliques de una vez todos los tipos y estilos. Las bases de la versión antigua y los criterios de migración están en [Mapa de fuentes](references/sourceMap.md); no llames a la base de datos antigua, a interfaces de escritura XML ni a interfaces dedicadas de sub-agentes; no apliques automáticamente el enrutado de modelos de otros workflows.
 
-阶段验收按 [产出契约对照](references/sourceMap.md#阶段产出契约对照) 核对内容、数量、来源映射与状态。这里保持旧版的核心产物及两条制作路线，画布存储、逐步确认和生成验收为迁移要求；不能把阶段名称相同或文件已创建当作产出一致，也不承诺两次 AI 生成逐字或逐帧相同。
+La verificación de fase se hace con el [Contrato de entregables por fase](references/sourceMap.md#contrato-de-entregables-por-fase) para cotejar contenido, cantidad, mapa de fuentes y estado. Aquí se conservan los productos centrales de la versión antigua y las dos rutas de producción; el almacenamiento en lienzo, la confirmación paso a paso y la validación de generación son requisitos de migración; que el nombre de fase coincida o que el archivo ya exista no significa que el entregable coincida; tampoco se promete que dos generaciones de IA sean idénticas palabra por palabra o fotograma por fotograma.
 
-## 先定位进度与画布
+## Primero ubica el progreso y los lienzos
 
-1. 确认当前项目、用户本次目标、已有输入与已确认结果。已有完整定稿剧本时，先按初始化步骤原样存入剧本总画布的正式节点，再进入基础资产或目标集制作，不倒推虚构小说、事件表或骨架；续作从首个未确认阶段继续。
-2. 先读 [项目初始化与归档](references/projectSetup.md) 和 [画布执行](references/canvasOperations.md)，核实工具、文件位置和当前节点。沿用已确认配置，只补影响当前步骤的缺项。
-3. 所有画布位于**用户选择的项目工作区**，不是技能安装目录。默认结构如下；已有项目可沿用用户确认的文件夹与名称，但仍保持一个剧本总画布、一个资产总画布、每集一个制作画布。
+1. Confirma el proyecto actual, el objetivo de esta vez del usuario, las entradas existentes y los resultados ya confirmados. Si ya existe un guion completo y cerrado, guárdalo primero tal cual en el nodo oficial del lienzo de guion según los pasos de inicialización; después entra en activos base o producción del episodio objetivo; no deduzcas al revés novelas, tablas de eventos o esqueletos inventados; las continuaciones arrancan desde la primera fase sin confirmar.
+2. Lee primero [Inicialización y archivo de proyecto](references/projectSetup.md) y [Ejecución en lienzo](references/canvasOperations.md); verifica herramientas, ubicación de archivos y nodos actuales. Reutiliza la configuración ya confirmada; completa solo lo que falte y afecte al paso actual.
+3. Todos los lienzos están en el **espacio de trabajo del proyecto elegido por el usuario**, no en el directorio de instalación de la skill. Estructura por defecto a continuación; los proyectos existentes pueden reutilizar carpetas y nombres confirmados por el usuario, pero se mantiene un lienzo de guion, un lienzo de activos y un lienzo de producción por episodio.
 
 ```text
-项目工作区/
-└─ 画布/
-   ├─ 剧本.json
-   ├─ 资产.json
-   └─ 分集/
-      ├─ 第001集.json
-      ├─ 第002集.json
+Espacio de trabajo del proyecto/
+└─ Lienzos/
+   ├─ guion.json
+   ├─ activos.json
+   └─ episodios/
+      ├─ ep001.json
+      ├─ ep002.json
       └─ …
 ```
 
-| 画布 | 唯一正式内容 |
+| Lienzo | Único contenido oficial |
 | --- | --- |
-| 剧本 | 项目配置、来源索引、章节事件、故事骨架与分集大纲、改编策略、各集正式剧本、画布路径索引 |
-| 资产 | 全剧基础与衍生资产、父子关系、视觉设定、提示词、已选图片、使用集数 |
-| 第 N 集 | 本集剧本来源/工作快照、导演规划、分镜表、参考素材节点、分镜图、视频、选用与交付记录 |
+| Guion | Configuración del proyecto, índice de fuentes, eventos por capítulo, esqueleto de historia y escaletas por episodio, estrategia de adaptación, guion oficial de cada episodio, índice de rutas de lienzo |
+| Activos | Activos base y derivados de la serie, relaciones padre-hijo, ajustes visuales, prompts, imágenes seleccionadas, episodios de uso |
+| Episodio N | Fuentes del guion de este episodio / instantánea de trabajo, plan de dirección, tabla de storyboard, nodos de material de referencia, imágenes de storyboard, video, selección y registro de entrega |
 
-分集画布里的图片是同一资产文件的本地引用，不是另一套正式资产库。跨画布不能直接连边；先切换读取真实资产输出，再在本集建立引用节点。素材文件保留宿主返回的位置，不能为了整理画布文件夹而搬动 `assets/` 中的生成结果。
+Las imágenes del lienzo por episodio son referencias locales al mismo archivo de activos; no son otra biblioteca oficial. Entre lienzos no se puede conectar directamente; primero cambia y lee la salida real del activo y después crea el nodo de referencia en este episodio. Los archivos de material conservan la ubicación devuelta por el anfitrión; no muevas los resultados generados de `assets/` solo por ordenar la carpeta de lienzos.
 
-当前 `addCanvas` 没有目录参数。必须按 [画布归档办法](references/canvasOperations.md#画布创建与归档) 完成文件树归位、重新发现真实路径/ID后再填入成果，不能把所有画布留在根目录便宣布归档完成。
+`addCanvas` actualmente no tiene parámetro de directorio. Debes completar la colocación del árbol de archivos según el [método de archivo de lienzo](references/canvasOperations.md#creación-y-archivo-de-lienzos), redescubrir la ruta/ID real y después rellenar los resultados; no dejes todos los lienzos en la raíz y declares el archivo terminado.
 
-## 主流程与确认关口
+## Flujo principal y puertas de confirmación
 
-每行是独立阶段，执行前读取该行 reference 及其指定的知识。已有明确确认的产出可复用并记录来源；“跳过”必须有适用理由和用户明确选择。项目不涉及原著改编时，章节事件、骨架或策略可按已有输入缩短或跳过，不能凭空补造经历。
+Cada fila es una fase independiente; antes de ejecutar, lee la referencia de esa fila y el conocimiento que indique. Los productos ya con confirmación explícita se pueden reutilizar registrando el origen; "omitir" requiere una razón aplicable y la elección explícita del usuario. Si el proyecto no implica adaptación de una obra original, los eventos de capítulo, el esqueleto o la estrategia se pueden acortar u omitir según las entradas existentes; no inventes vivencias de la nada.
 
-| 步骤 | 子流程 | 成果落点与本次需要确认的结果 |
+| Paso | Subflujo | Dónde cae el resultado y qué confirma esta vez |
 | --- | --- | --- |
-| 0 | [项目初始化](references/projectSetup.md) | 剧本画布：项目配置、范围、文件夹与画布索引 |
-| 1 | [来源与章节事件](references/sourceEvents.md) | 剧本画布：实际章节与事件表；确认来源覆盖与事实 |
-| 2 | [故事骨架](references/storySkeleton.md) | 剧本画布：故事核、人物弧、分集大纲、删减记录；确认分集方案 |
-| 3 | [改编策略](references/adaptationStrategy.md) | 剧本画布：改编原则与边界；确认取舍 |
-| 4 | [逐集剧本](references/episodeScript.md) | 剧本画布：本集完整剧本；默认一集一确认，再决定续写哪集 |
-| 5 | [基础资产提取](references/baseAssets.md) | 资产画布：角色/场景/道具及出场集；确认复用、新建与视觉设定 |
-| 6 | [资产图片制作](references/generateAssets.md) | 资产画布：基础资产提示词与图片；先确认生成方案，再确认采用图片 |
-| 7 | [导演规划](references/directorPlan.md) | 当前集画布：分场、台词统计、情绪、过渡与注意事项 |
-| 8 | [衍生资产分析](references/deriveAssets.md) | 资产画布：本集衍生清单与父资产；确认全部、部分、调整或跳过 |
-| 9 | [资产图片制作](references/generateAssets.md) | 资产画布：已选衍生图片；无衍生需求时明确记录跳过 |
-| 10 | [分镜表](references/storyboardTable.md) | 当前集画布：场→片段→镜头、真实资产映射及检查结果 |
-| 11 | [分镜面板落点](references/storyboardPanel.md) | 当前集画布：按实际模式建立文本、参考、图像/视频节点；确认数量、时长与连线 |
-| 12 | [分镜图片](references/storyboardImages.md) | 当前集画布：首帧模式的分镜图；纯文本多参模式可跳过，须记录原因 |
-| 13 | [视频与交付](references/videoProduction.md) | 当前集画布：视频提示词/配置 → 生成结果 → 选用与交付，三个独立确认关口 |
+| 0 | [Inicialización del proyecto](references/projectSetup.md) | Lienzo de guion: configuración, alcance, carpetas e índice de lienzos |
+| 1 | [Fuentes y eventos de capítulo](references/sourceEvents.md) | Lienzo de guion: capítulos reales y tabla de eventos; confirmar cobertura de fuentes y hechos |
+| 2 | [Esqueleto de historia](references/storySkeleton.md) | Lienzo de guion: núcleo de la historia, arcos de personaje, escaletas, registro de recortes; confirmar el plan de episodios |
+| 3 | [Estrategia de adaptación](references/adaptationStrategy.md) | Lienzo de guion: principios y límites de adaptación; confirmar los criterios |
+| 4 | [Guion por episodio](references/episodeScript.md) | Lienzo de guion: guion completo del episodio; por defecto, un episodio por confirmación y después se decide cuál sigue |
+| 5 | [Extracción de activos base](references/baseAssets.md) | Lienzo de activos: personajes/escenarios/utilería y episodios de aparición; confirmar reutilización, alta y ajustes visuales |
+| 6 | [Creación de imágenes de activo](references/generateAssets.md) | Lienzo de activos: prompts e imágenes de los activos base; primero confirmar el plan de generación, después las imágenes adoptadas |
+| 7 | [Plan de dirección](references/directorPlan.md) | Lienzo del episodio actual: escenas, estadística de diálogo, emociones, transiciones y notas |
+| 8 | [Análisis de activos derivados](references/deriveAssets.md) | Lienzo de activos: lista derivada de este episodio y activos padres; confirmar todo, parte, ajuste u omisión |
+| 9 | [Creación de imágenes de activo](references/generateAssets.md) | Lienzo de activos: imágenes derivadas seleccionadas; sin necesidad derivada, registrar la omisión explícitamente |
+| 10 | [Tabla de storyboard](references/storyboardTable.md) | Lienzo del episodio actual: escena→fragmento→toma, mapa de activos reales y resultados de verificación |
+| 11 | [Anclaje del panel de storyboard](references/storyboardPanel.md) | Lienzo del episodio actual: nodos de texto, referencia e imagen/video según el modo real; confirmar cantidad, duración y conexiones |
+| 12 | [Imágenes de storyboard](references/storyboardImages.md) | Lienzo del episodio actual: imágenes de storyboard del modo de primer fotograma; en modo multiparámetro de texto puro se puede omitir, registrando el motivo |
+| 13 | [Video y entrega](references/videoProduction.md) | Lienzo del episodio actual: prompts/configuración de video → resultados de generación → selección y entrega; tres puertas de confirmación independientes |
 
-第 7–13 步每集循环。完成本集后让用户选择继续哪集；不要把“一集完成”理解为全剧已完成。基础资产可按已确认的剧本分批补齐，跨集仍在同一资产画布维护。
+Los pasos 7–13 se repiten por episodio. Al terminar el episodio, deja que el usuario elija cuál sigue; no interpretes "un episodio listo" como "toda la serie lista". Los activos base se pueden completar por lotes según el guion ya confirmado; entre episodios se siguen manteniendo en el mismo lienzo de activos.
 
-## 知识如何随流程使用
+## Cómo se usa el conocimiento con el flujo
 
-| 工作内容 | 必须读取的知识 | 必须落实的成果 |
+| Trabajo | Conocimiento obligatorio | Resultado que debe materializarse |
 | --- | --- | --- |
-| 故事骨架、改编、逐集剧本 | [编剧方法](references/knowledge/scriptCraft.md) + [叙事类型](references/knowledge/narrativeGenres.md) 中本项目类型 | 剧本画布：人物欲望与阻碍、人物弧、情绪推进、信息释放、反转/伏笔及具体改编取舍 |
-| 基础/衍生资产设计与提示词 | [资产设计](references/knowledge/assetDesign.md) + [美术风格](references/knowledge/visualStyles.md) 中所选风格 | 资产画布：角色识别锚点、场景空间与色光、道具结构、变体差异、可执行提示词和采用版本 |
-| 导演规划与分镜 | [镜头设计](references/knowledge/shotCraft.md) + 本项目叙事类型；涉及视觉表达时读取所选美术风格 | 本集画布：镜头意图、信息可见范围、站位视轴、节奏和连续性，落入导演规划及具体镜头 |
-| 分镜图提示词与验收 | [图像提示词](references/knowledge/imagePromptCraft.md) + 所选美术风格 | 本集画布：首帧状态、景别/朝向、实际参考映射、适配模型的提示词与检查结果 |
-| 视频提示词与验收 | [视频提示词](references/knowledge/videoPromptCraft.md) + 所选美术风格的视频表现方法 | 本集画布：按所选模式编写的时序/动作/声音、真实参考绑定、动态连续性与逐段验收 |
+| Esqueleto de historia, adaptación, guion por episodio | [Método de guion](references/knowledge/scriptCraft.md) + [Tipos narrativos](references/knowledge/narrativeGenres.md) del tipo de este proyecto | Lienzo de guion: deseo e impedimento del personaje, arco, progresión emocional, liberación de información, giros/pistas y criterios concretos de adaptación |
+| Diseño de activos base/derivados y prompts | [Diseño de activos](references/knowledge/assetDesign.md) + [Estilos de arte](references/knowledge/visualStyles.md) del estilo elegido | Lienzo de activos: anclas de identidad del personaje, espacio y luz del escenario, estructura de utilería, diferencias de variante, prompts ejecutables y versión adoptada |
+| Plan de dirección y storyboard | [Diseño de planos](references/knowledge/shotCraft.md) + tipo narrativo del proyecto; si implica expresión visual, lee el estilo de arte elegido | Lienzo del episodio: intención del plano, alcance visible de la información, ejes de posición y mirada, ritmo y continuidad, bajados al plan de dirección y a los planos concretos |
+| Prompts de imagen de storyboard y validación | [Prompt de imagen](references/knowledge/imagePromptCraft.md) + estilo de arte elegido | Lienzo del episodio: estado del primer fotograma, encuadre/orientación, mapa real de referencias, prompt adaptado al modelo y resultados de verificación |
+| Prompts de video y validación | [Prompt de video](references/knowledge/videoPromptCraft.md) + método de representación en video del estilo de arte elegido | Lienzo del episodio: temporal/acción/sonido según el modo elegido, enlace real de referencias, continuidad dinámica y validación tramo a tramo |
 
-叙事类型决定如何组织信息、情绪和镜头，美术风格决定形态、材质、色光和表现方式，两者独立选择，不把“悬疑”当画风或把“黏土”当剧情类型。用户已有明确选择就沿用；未选择时依据内容提出有理由的方案，确认后写入项目配置。
+El tipo narrativo decide cómo se organizan la información, la emoción y los planos; el estilo de arte decide forma, material, color-luz y representación; se eligen por separado; no tomes "suspenso" por un estilo ni "arcilla" por un tipo de trama. Si el usuario ya eligió, se reutiliza; sin elección, propón una opción razonada según el contenido y tras confirmarla guárdala en la configuración del proyecto.
 
-知识不是额外的剧情授权。编剧阶段可在用户允许的改编范围内使用结构与反转方法；剧本定稿后，类型技法只指导已确认事件的表现，不得新增红鲱鱼、改结局、交换事件顺序或自行加戏。风格示例也不能覆盖已确认角色身份、世界观和参考图。
+El conocimiento no es una autorización extra de trama. En la fase de guion se pueden usar métodos de estructura y giro dentro del rango de adaptación permitido por el usuario; una vez cerrado el guion, las técnicas de tipo solo guían la representación de los hechos confirmados; no añadas señuelos rojos, cambies el final, intercambies el orden de hechos ni añadas escenas por tu cuenta. Los ejemplos de estilo tampoco pueden sobrescribir la identidad confirmada del personaje, el mundo de referencia o las imágenes de referencia.
 
-通用方法、类型特例和历史模型模板冲突时，先满足用户已确认内容及当前工具真实能力，再采用匹配本项目的方法。旧版单线快节奏、固定镜长、肤色/身高模板等不强套所有项目；商业短剧、群像、留白和特殊变体的适用条件见各知识文件。
+Cuando los métodos generales, las excepciones por tipo y las plantillas históricas de modelo entren en conflicto, satisfaz primero el contenido ya confirmado por el usuario y las capacidades reales de las herramientas actuales y después aplica el método acorde al proyecto. La línea única de ritmo rápido de la versión antigua, las duraciones fijas de plano y las plantillas de tono de piel/altura no se imponen a todos los proyectos; las condiciones de aplicación de drama comercial corto, coro, espacio en blanco y variantes especiales están en cada archivo de conocimiento.
 
-每次只把**本项目实际采用的方法及结果**写入对应画布：例如本场隐藏哪条线索、角色为何保持侧身、场景主光从哪来、父图哪些特征不变。不要把整本知识文档复制成节点，也不要仅记录“已参考某技能”而没有可审阅的制作决策。
+Cada vez escribe en el lienzo correspondiente solo **el método realmente adoptado por este proyecto y sus resultados**: por ejemplo, qué pista se oculta en esta escena, por qué el personaje mantiene el perfil, de dónde viene la luz principal del escenario, qué características no cambian de la imagen padre. No copies todo el documento de conocimiento como nodo; tampoco registres solo "se consultó tal skill" sin decisiones de producción revisables.
 
-## 每一步如何确认
+## Cómo se confirma cada paso
 
-- 先把本阶段完整可审阅结果写入画布，通过工具回读确认已保存；文本较长可按章节、集、场拆节点，不截断正式内容。用 `fitCanvas` 展示本次结果。
-- 在当前画布的「阶段记录」文本节点写明阶段/集号、输入版本、产出节点 ID、检查结果、状态与待决策项。状态区分 `草稿`、`待确认`、`已确认`、`生成中`、`失败`、`待复核`、`已跳过`。
-- 展示画布名称及相对路径、成果摘要、具体问题、下一步内容。用可用的 `askUser` 让用户选择“确认进入下一步 / 修改指定项 / 重做当前步”；没有提问工具时在对话中提问并等待。用户回复之前结束本阶段，不提前创建下阶段制作节点或触发媒体生成。
-- 用户答复后记录其决定。只修改用户指定项，回读修订结果再确认；不要把检查通过、提问取消、跳过问答、超时或沉默视为批准。“继续”只推进当前待确认的下一阶段。
-- 用户已经明确确认的配置、资产或具体生成批次继续有效，不重复索取同一授权。若用户明确授权多集同阶段批次，可以按该范围执行并集中展示；没有这种授权时仍逐集确认，不把整项目目标当作全流程放行。
-- 生成方案应包含实际模型/模式、对象与数量、提示词、参考、时长/画幅/分辨率及已知费用；未知费用标明未知。仅在当前批次范围得到确认后调用生成。失败后先核对真实状态，额外候选、改模型或收费重试不得超出已确认范围。
+- Primero escribe el resultado completo y revisable de la fase en el lienzo y verifica con las herramientas que quedó guardado; si el texto es largo, divide por capítulo, episodio o escena sin truncar el contenido oficial. Muestra el resultado con `fitCanvas`.
+- En el nodo de texto "registro de fase" del lienzo actual, anota fase/episodio, versión de entradas, IDs de los nodos de salida, resultado de verificación, estado y pendientes. El estado distingue `borrador`, `pendiente de confirmación`, `confirmado`, `generando`, `fallido`, `pendiente de revisión`, `omitido`.
+- Muestra el nombre y la ruta relativa del lienzo, el resumen del resultado, las preguntas concretas y el siguiente contenido. Con `askUser` disponible, deja que el usuario elija "confirmar y seguir / ajustar elementos / rehacer este paso"; sin herramienta de pregunta, pregunta en la conversación y espera. Antes de la respuesta del usuario, cierra esta fase; no crees antes nodos de producción de la siguiente fase ni dispares generación de medios.
+- Tras la respuesta, registra la decisión. Modifica solo lo que el usuario indique; releé el resultado corregido y confirma; no trates verificación superada, pregunta cancelada, salto de la encuesta, tiempo agotado o silencio como aprobación. "Continuar" solo avanza a la siguiente fase pendiente de confirmación.
+- La configuración, los activos o los lotes de generación ya confirmados explícitamente por el usuario siguen vigentes; no pidas la misma autorización otra vez. Si el usuario autorizó de forma explícita lotes de varios episodios en la misma fase, puedes ejecutarlos en ese alcance y mostrarlos de una vez; sin esa autorización, sigue confirmando episodio por episodio; no tomes el objetivo global del proyecto como luz verde a todo el flujo.
+- El plan de generación debe incluir modelo/modo real, objeto y cantidad, prompts, referencias, duración/formato/resolución y coste conocido; el coste desconocido se marca como desconocido. Llama la generación solo tras confirmar el alcance del lote actual. Tras un fallo, coteja primero el estado real; los candidatos extra, el cambio de modelo o los reintentos con coste no pueden salir del alcance confirmado.
 
-## 续作、修改与失败
+## Continuaciones, modificaciones y fallos
 
-每次续作以画布内容及用户确认记录为准，不只依赖聊天记忆。已有结果缺少确认时，先展示已有结果补确认，不重新生成。
+Cada continuación se guía por el contenido del lienzo y el registro de confirmaciones del usuario; no dependas solo de la memoria del chat. Si un resultado existente falta de confirmación, muestra primero el resultado y complementa la confirmación; no regeneres.
 
-改动上游后标出实际受影响的下游：剧本变化检查本集导演/分镜/视频，资产版本变化检查引用该资产的分镜/视频。将它们标为待复核，保留原成果与选用记录，不自动全剧重做。未受影响的确认继续有效。
+Tras cambiar el upstream, señala el downstream realmente afectado: cambio en el guion → revisa dirección/storyboard/video de este episodio; cambio de versión de activo → revisa storyboard/video que referencian ese activo. Márkalos como pendientes de revisión; conserva los resultados originales y el registro de selección; no rehagas toda la serie automáticamente. Las confirmaciones no afectadas siguen vigentes.
 
-来源缺失、目录未归位、工具缺失或写入失败时，说明具体未完成项和恢复步骤。不得将聊天文本、空节点、假文件路径、旧输出或任务已启动包装成阶段完成。只处理用户本次要求的范围；仅咨询或编辑技能时不创建制作项目。
+Si faltan fuentes, el directorio no está en su sitio, faltan herramientas o falló la escritura, explica los elementos concretos sin terminar y los pasos de recuperación. No empaquetes como fase completada texto de chat, nodos vacíos, rutas de archivo falsas, salidas viejas ni "tarea ya iniciada". Atiende solo al alcance que el usuario pidió esta vez; solo por consultar o editar la skill no crees proyectos de producción.

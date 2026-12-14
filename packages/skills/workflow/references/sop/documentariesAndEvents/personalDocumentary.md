@@ -1,136 +1,136 @@
-# 人物纪实
+# Documental de persona
 
-交付**一个真实的人，一件真实发生或正在发生的事**。靠采访、跟随实拍、旧素材撑起来，不靠旁白把人夸一遍。唯一的硬标准：片子里出现的每一件事，都能指到一个人、一个时间、一个地点；指不到，就是情景再现或传闻，必须标注或删掉。
+Se entrega **una persona real, un hecho real ocurrido o en curso**; se sostiene con entrevista, seguimiento con cámara y material antiguo, no con un narrador que la adula. Único criterio duro: cada cosa que aparece en la pieza se puede señalar con una persona, una fecha y un lugar; si no se puede señalar, es reconstrucción o rumor, y hay que marcarlo o borrarlo.
 
-## 一、适用 / 不适用
+## 1. Cuándo aplica / no aplica
 
-- 适用：一个真实人物的处境、行动与代价；采访 + 跟随 + 旧素材能拍到、能核实的题材；3–5 分钟社媒版或 8–15 分钟完整版。
-- 不适用：虚构人物 → `shortDrama/`；企业形象片 → `promotionalVideos/companyPromo.md`；只记录物件变化 → `processDocumentary.md`；主体是两人对话 → `educationalVideos/interviewPodcast.md`。
-- **前提：那件事还能拍到吗？** 能拍到是纪实；拍不到就是口述史加情景再现。两种做法完全不同。
+- Aplica: la situación, la acción y el costo de una persona real; temas que entrevista + seguimiento + material antiguo pueden filmar y verificar; versión de3–5 minutos para redes o versión completa de8–15 minutos.
+- No aplica: personajes de ficción → `shortDrama/`; pieza de imagen corporativa → `promotionalVideos/companyPromo.md`; solo el cambio de un objeto → `processDocumentary.md`; el eje es una conversación de dos → `educationalVideos/interviewPodcast.md`.
+- **Premiso: ¿ese hecho todavía se puede filmar?** Si se puede, es documental; si no, es historia oral con reconstrucción. Son dos formas completamente distintas.
 
-## 二、开工必问
+## 2. Preguntas de arranque
 
-一次一个，每个给两个具体选项。
+Una a la vez; a cada una, dos opciones concretas.
 
-1. **这个人是谁，你为什么想拍他？** 不要"他很励志"，要一件具体的事。
-2. **他现在被什么卡着？** "拿不到、留不住、来不及，是哪一种？"——决定"处境"段拍什么。
-3. **那件事还能拍到吗，还是只能靠他说？手上有哪些旧东西（照片、视频、文件）？**——决定纪实还是口述史形态。
+1. **¿Quién es esta persona y por qué quieres filmarla?** No "es muy inspirador"; un hecho concreto.
+2. **¿Qué la tiene atascada ahora?** "¿No consigue, no retiene o no llega a tiempo, cuál de las tres?" — Decide qué se filma en el segmento de "situación".
+3. **¿Ese hecho todavía se puede filmar o solo queda que lo cuente? ¿Qué material antiguo tienes** (fotos, videos, documentos)? — Decide si es documental o historia oral.
 
-"你看着办"就落：5 分钟短版、双机采访 + 跟随，说明可推翻。
+Si dicen "tú verás", se cierra así: versión corta de5 minutos, entrevista con dos cámaras + seguimiento; se puede revertir.
 
-## 三、规格
+## 3. Especificaciones
 
-| 项 | 出发值 | 备注 |
+| Elemento | Valor de partida | Nota |
 |---|---|---|
-| 社媒版 | 3–5 分钟 | 超出就砍回望与旧素材，不砍处境与代价 |
-| 完整版 | 8–15 分钟 | 超出按事件阶段拆上下集 |
-| 采访占比 | 出镜采访 ≤ 全片 1/3 | 超过说明画面没跟上，回 S2 补跟拍 |
-| 声音 | 同期声优先；旁白只补事实 | 旁白不评价、不替他总结 |
-| 字幕 | 原话全字幕；方言加注 | 不改写原意 |
-| 情景再现 | 只补拍不到的过去，每处标"情景再现" | 不生成证件、新闻画面、聊天记录；不摆拍关键事实 |
+| Versión de redes | 3–5 min | Si se pasa, se recortan miradas atrás y material antiguo; nunca la situación ni el costo |
+| Versión completa | 8–15 min | Si se pasa, se divide en dos entregas por fases del hecho |
+| Proporción de entrevista | Entrevista en pantalla ≤ 1/3 de la pieza | Si pasa, las imágenes no siguieron; volver a S2 a sumar seguimiento |
+| Sonido | Sonido directo primero; la voz en off solo añade hechos | La voz en off no evalúa ni resume por él |
+| Subtítulos | Todo el diálogo textual; a los dialectos, nota | No se reescribe el sentido original |
+| Reconstrucción | Solo lo pasado que no se pudo filmar; cada caso marcado "reconstrucción" | No se generan carnés, imágenes de noticiero ni chats; no se maqueta ningún hecho clave |
 
-## 四、结构
+## 4. Estructura
 
-5 分钟社媒版；完整版按同一比例放大，顺序不变：
+Versión de redes de5 minutos; la completa se amplía con la misma proporción y el mismo orden:
 
-| 段落 | 时长 | 占比 | 这一段要完成什么 |
+| Segmento | Duración | Porcentaje | Qué debe lograr |
 |---|---|---|---|
-| 冷开场 | 0–24 秒 | 0–8% | 一个动作或一句原话；先看见他在做事，不介绍身份 |
-| 处境 | 24–75 秒 | 8–25% | 他被什么卡住：期限、钱、身体、关系；代价具体到能看见 |
-| 行动 | 75–165 秒 | 25–55% | 他去做了什么，怎么试，第一次失败在哪一步 |
-| 代价 | 165–240 秒 | 55–80% | 事情没按他想的走；他改了什么，或者没改 |
-| 回望 | 240–285 秒 | 80–95% | 他自己怎么理解这段；不替他总结 |
-| 落版 | 285–300 秒 | 95–100% | 一句他自己的话 + 事实交代：时间、地点、现在怎么样 |
+| Arranque frío | 0–24 s | 0–8% | Una acción o una frase textual; primero verlo trabajando, sin presentar quién es |
+| Situación | 24–75 s | 8–25% | Qué la ata: plazo, dinero, cuerpo, relaciones; el costo concreto hasta lo que se ve |
+| Acción | 75–165 s | 25–55% | Qué hizo, cómo lo intentó, en qué paso falló la primera vez |
+| Costo | 165–240 s | 55–80% | La cosa no salió como pensaba; qué cambió, o qué no cambió |
+| Mirada atrás | 240–285 s | 80–95% | Cómo lo entiende él; no lo resumimos por él |
+| Pantalla final | 285–300 s | 95–100% | Una frase suya + contexto fáctico: fecha, lugar, cómo está ahora |
 
-两条编排规则：采访不承担叙事，只承担"他自己怎么说"——旁白能说清的事实不用采访，画面能看到的变化不用旁白；每段采访后面必须接一个他刚说过的事的画面，接不上就删这段采访。
+Dos reglas de montaje: la entrevista no narra, solo aporta "cómo lo dice él" — lo que la voz en off aclara no necesita entrevista y lo que la imagen muestra no necesita voz en off; detrás de cada tramo de entrevista debe venir un plano de algo que acaba de decir; si no hay plano, se borra ese tramo.
 
-落版的时间、地点、现状必须与事实表逐字对得上。
+La fecha, el lugar y el estado actual de la pantalla final deben coincidir palabra por palabra con la tabla de hechos.
 
-## 五、资产清单
+## 5. Lista de activos
 
-| 资产 | 要不要 | 必须做板 | 说明 |
+| Activo | ¿Necesario? | ¿Placa obligatoria? | Descripción |
 |---|---|---|---|
-| 人物本人 | 必须 | **不做角色板** | 真人只走真实素材，不生成 |
-| 地点主视图 | 有情景再现才要 | 是 | 家、工作地、常去的路口；同地点跨场复用 |
-| 关键物件 | 有情景再现才要 | 是（道具板） | 与事件直接相关的物件 |
-| 旧素材 | 按需 | 否 | 逐件记来源与拍摄时间 |
-| 第三方 | 出镜就要 | 否 | 不愿出镜用背影、手部或声音 |
-| 事实表 | 必须 | — | 事件、时间、地点、数字、称谓、职务、出处，一条一行 |
+| La persona en sí | Obligatoria | **Sin placa de personaje** | Las personas reales solo con material real; no se generan |
+| Vista principal del lugar | Solo si hay reconstrucción | Sí | Casa, trabajo, la esquina habitual; misma locación reutilizada entre escenas |
+| Objeto clave | Solo si hay reconstrucción | Sí (placa de utilería) | Objetos directamente relacionados con el hecho |
+| Material antiguo | Según necesidad | No | Registrar origen y fecha de filmación de cada pieza |
+| Terceros | Si aparecen en pantalla | No | Quien no quiere aparecer: espalda, manos o voz |
+| Tabla de hechos | Obligatoria | — | Hecho, fecha, lugar, cifra, apodo, cargo, fuente; uno por línea |
 
-## 六、方法论调用
+## 6. Invocación de metodología
 
-以下文件都在 `references/methods/`。
+Todos los archivos están en `references/methods/`.
 
-| 阶段 | 读 | 本类目怎么用 |
+| Fase | Leer | Cómo se usa en esta categoría |
 |---|---|---|
-| S1 | [脚本与口播](../../methods/scriptsAndNarration.md) 一、二、四、五 | 不写剧本，写"事实表 + 拍摄清单 + 问题清单"；问题按"他做过什么"排，不按"他怎么看"排 |
-| S2–S3 | [资产设计](../../methods/assetDesign.md) 一、三（场景、道具）、四 | 只为情景再现做地点与关键物件板；人物不做板，做板就往"演"的方向滑 |
-| S4 | [镜头设计](../../methods/shotDesign.md) 一、五、七；[光与色](../../methods/lightingAndColor.md) 三；[提示词写法](../../methods/promptWriting.md) 一 | 情景再现只写空间、开场状态、视角、动作、光、声音；角色与表演写得越细越像摆拍；不写"要真实"这类不产生画面的话 |
-| S5 | [画布与交付](../../methods/canvasAndDelivery.md) 三 | 主体是实拍；生成只补拍不到的过去 |
-| S6 | [声音](../../methods/sound.md) 二、九 | 原声不配音；方言全字幕加注；环境底噪单独留一条 |
+| S1 | [Guion y voz en off](../../methods/scriptsAndNarration.md) 1, 2, 4, 5 | No se escribe guion; se escribe "tabla de hechos + lista de tomas + lista de preguntas"; las preguntas se ordenan por "qué hizo", no por "cómo lo ve" |
+| S2–S3 | [Diseño de activos](../../methods/assetDesign.md) 1, 3 (escenarios, utilería), 4 | Solo placas de lugar y objeto clave para la reconstrucción; a la persona no se le hace placa — con placa se desliza hacia "actuación" |
+| S4 | [Diseño de planos](../../methods/shotDesign.md) 1, 5, 7; [Luz y color](../../methods/lightingAndColor.md) 3; [Redacción de prompts](../../methods/promptWriting.md) 1 | La reconstrucción solo escribe espacio, estado inicial, encuadre, acción, luz y sonido; cuanto más detallado el personaje y la actuación, más a maquetado se ve; no se escriben frases sin imagen como "que se vea real" |
+| S5 | [Lienzo y entrega](../../methods/canvasAndDelivery.md) 3 | El cuerpo es material filmado; la generación solo rellena lo pasado que no se pudo filmar |
+| S6 | [Sonido](../../methods/sound.md) 2, 9 | Sonido original sin doblar; dialecto con subtítulos completos y nota; pista aparte para el ruido de fondo |
 
-本类目用不上：故事与剧作的改编与漫剧部分、表演与动作。
+De esta categoría no se usan: las partes de adaptación y cómic de historia y dramaturgia, y actuación y movimiento.
 
-## 七、制作流程
+## 7. Flujo de producción
 
-| 阶段 | 本类目做什么 | 产出 |
+| Fase | Qué hace esta categoría | Entregable |
 |---|---|---|
-| S0 | 定形态（纪实或口述史）与时长版本 | 规格 |
-| S1 | 事实表 + 拍摄清单 + 问题清单 | 三张表 |
-| S2 | 盘人、地点、旧素材、第三方 | 素材表 |
-| S3 | 只做情景再现需要的地点与物件板 | 已采用资产 |
-| S4 | 情景再现与空镜提示词，每镜标"此镜为情景再现" | 补镜清单 |
-| S5 | 双机采访 + 跟随 + 旧素材为主线，情景再现叠入 | 粗剪 |
-| S6 | 原声、字幕、底噪 | 混音版 |
-| S7 | 事实复核 | 成片（主版 + 竖版） |
+| S0 | Definir forma (documental u historia oral) y versión de duración | Especificaciones |
+| S1 | Tabla de hechos + lista de tomas + lista de preguntas | Tres tablas |
+| S2 | Inventario de personas, lugares, material antiguo y terceros | Tabla de material |
+| S3 | Solo placas de lugar y objeto que pida la reconstrucción | Activos adoptados |
+| S4 | Prompts de reconstrucción y planos vacíos; cada plano marcado "este plano es reconstrucción" | Lista de planos de relleno |
+| S5 | Entrevista con dos cámaras + seguimiento + material antiguo como eje; reconstrucción superpuesta | Montaje inicial |
+| S6 | Sonido original, subtítulos, ruido de fondo | Versión mezclada |
+| S7 | Verificación fáctica | Pieza final (principal + vertical) |
 
-## 八、验收清单
+## 8. Lista de verificación
 
-- [ ] 冷开场段内看见具体的人在具体的地方做具体的事
-- [ ] 核心事件有时间、地点、代价；落版与事实表逐字对得上
-- [ ] 采访出镜 ≤ 全片 1/3，没有一段是"他夸自己"
-- [ ] 每处情景再现都有标注
-- [ ] 数字与称谓有出处；受访者核过关键事实
-- [ ] 方言字幕过了一遍母语者
+- [ ] En el arranque frío se ve a una persona concreta haciendo algo concreto en un lugar concreto
+- [ ] El hecho central tiene fecha, lugar y costo; la pantalla final coincide palabra por palabra con la tabla de hechos
+- [ ] La entrevista en pantalla ≤ 1/3; ningún tramo es "se elogia a sí mismo"
+- [ ] Cada reconstrucción está marcada
+- [ ] Las cifras y los apodos tienen fuente; el entrevistado revisó los hechos clave
+- [ ] Los subtítulos de dialecto los pasó un hablante nativo
 
-## 九、常见失败与修法
+## 9. Fallos comunes y solución
 
-| 症状 | 原因 | 修法 |
+| Síntoma | Causa | Solución |
 |---|---|---|
-| 通篇旁白夸人 | 旁白在评价 | 删掉评价，只留他自己说的话和做的事 |
-| 采访太多，像口述史 | 画面没跟上 | 每段采访后接画面，接不上就删 |
-| 只拍成功，不拍代价 | 怕难看 | 补失败、犹豫、损失 |
-| 摆拍关键事实 | 来不及跟拍 | 改成跟随，或明确标"情景再现" |
-| 时间线乱 | 按好看排 | 按事实表时间重排 |
-| 情景再现里出现了人脸 | 想更有代入感 | 情景再现只拍物件、手、背影，不生成会被当成真人的脸 |
+| Toda la pieza es voz en off adulando | La voz en off evalúa | Borrar la evaluación; dejar solo lo que dijo y lo que hizo |
+| Demasiada entrevista, parece historia oral | Las imágenes no siguieron | Tras cada entrevista, plano; si no hay plano, borrar |
+| Solo se filma el éxito, no el costo | Miedo a quedar mal | Sumar fracasos, dudas y pérdidas |
+| Hechos clave maquetados | No alcanzó el seguimiento | Pasar a seguimiento o marcar claramente "reconstrucción" |
+| Línea de tiempo revuelta | Se ordenó por lo bonito | Reordenar por la fecha de la tabla de hechos |
+| En la reconstrucción aparecen caras | Quería más identificación | La reconstrucción solo filma objetos, manos y espaldas; no se generan caras que puedan tomarse por personas reales |
 
-## 十、示例
+## 10. Ejemplo
 
-示例只演示用法，不是模板，项目内容按实际写。
+El ejemplo solo muestra el uso; no es una plantilla. El contenido del proyecto se escribe con lo real.
 
-- 需求："菜市场门口修了 30 年鞋的老师傅，摊位要拆了，想给他拍个片。"
-- 落值：纪实形态（现在还能跟拍）；5 分钟社媒版；双机采访 + 跟随。
-- 一句话：每件事都能指到人、时间、地点——"2026 年 9 月贴出拆迁通知，他用最后一个月把手上的鞋修完"。
+- Necesidad: "El maestro que lleva 30 años reparando zapatos a la entrada de un mercado; van a demoler el puesto y quiero filmarlo."
+- Valores: forma documental (todavía se puede seguir filmando); versión de redes de 5 minutos; entrevista con dos cámaras + seguimiento.
+- Frase: cada cosa se señala con persona, fecha y lugar — "en septiembre de 2026 se pegó el aviso de demolición; en su último mes terminó todos los zapatos que tenía en manos".
 
-事实表（S1 的产物，节选）：
+Tabla de hechos (producto del S1, extracto):
 
-| 事件 | 时间 | 地点 | 出处 |
+| Hecho | Fecha | Lugar | Fuente |
 |---|---|---|---|
-| 摊位拆迁通知贴出 | 2026 年 9 月 | × 菜市场东门 | 通知原件，实拍 |
-| 第一次摆摊 | 1996 年 | 同一位置 | 本人口述 + 一张旧照片（家属提供） |
-| 最后一双鞋 | 拆迁前一天 | 摊位 | 跟拍 |
+| Se pega el aviso de demolición | Septiembre de 2026 | Puerta este del mercado × | Original del aviso, filmado |
+| Primer puesto | 1996 | Mismo lugar | Relato de la persona + una foto antigua (aportada por la familia) |
+| El último par de zapatos | La víspera de la demolición | Puesto | Seguimiento |
 
-问题清单（按"他做过什么"排）：通知贴出来那天，你先做了什么？你去找过谁？最后一双鞋修给了谁？
+Lista de preguntas (ordenadas por "qué hizo"): el día que pegaron el aviso, ¿qué hiciste primero? ¿a quién fuiste a buscar? ¿a quién le entregaste el último par?
 
-| 时间 | 段落 | 放什么 |
+| Tiempo | Segmento | Qué se pone |
 |---|---|---|
-| 0–24 秒 | 冷开场 | 他钉好最后一颗鞋钉，把鞋递给一个老顾客，不说话 |
-| 24–75 秒 | 处境 | 拆迁通知；他手边还有 40 双没修完的鞋 |
-| 75–165 秒 | 行动 | 他挨个打电话让顾客来取；去街道问能不能挪到别处 |
-| 165–240 秒 | 代价 | 新位置在地铁口，没人认识他；第一天只来了一个人 |
-| 240–285 秒 | 回望 | "修了 30 年，修的都是别人要走的路。" |
-| 285–300 秒 | 落版 | 他现在在地铁 B 口，每天早上 7 点出摊 |
+| 0–24 s | Arranque frío | Clava el último clavo, entrega el zapato a un cliente de toda la vida, sin hablar |
+| 24–75 s | Situación | El aviso de demolición; todavía le quedan 40 zapatos por terminar |
+| 75–165 s | Acción | Llama uno por uno a los clientes para que vengan; va a la alcaldía a preguntar si puede mudarse a otro sitio |
+| 165–240 s | Costo | La nueva ubicación está en la boca del metro; nadie lo conoce; el primer día vino una sola persona |
+| 240–285 s | Mirada atrás | "Reparé 30 años; reparé caminos que otros iban a caminar." |
+| 285–300 s | Pantalla final | Ahora está en la boca B del metro; todos los días a las 7 monta el puesto |
 
-1996 年第一次摆摊拍不到，做一条情景再现：清晨街角一张小板凳和一个木鞋箱，没有人，角落标"情景再现"。
+El primer puesto de 1996 no se puede filmar: se hace una reconstrucción — una madrugada, en la esquina, un taburete pequeño y una caja de madera para zapatos, sin personas; en la esquina, la marca "reconstrucción".
 
-最容易错的一处：旁白给他贴"匠人精神"的标签。删掉评价，只留他自己说的话和做的事。
+El error más fácil: que la voz en off le ponga la etiqueta de "espíritu artesano". Borrar la evaluación; dejar solo lo que dijo y lo que hizo.

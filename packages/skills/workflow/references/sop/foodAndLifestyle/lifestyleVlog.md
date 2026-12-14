@@ -1,125 +1,125 @@
-# 生活Vlog
+# Vlog de vida
 
-不拍"一天"，拍**这一天里的一处变化**。观众不是为了看你吃了什么，是为了在你身上认出自己那点事。判据：看完能说出一句"他今天怎么了"，不是"他今天干了这些事"。
+No se filma "un día"; se filma **un cambio en ese día**. El espectador no está para ver qué comiste; está para reconocer en ti su propio asunto. Criterio: al terminar puedes decir "¿qué le pasó hoy?", no "hoy hizo todas estas cosas".
 
-## 一、适用 / 不适用
+## 1. Cuándo aplica / no aplica
 
-- 适用：一天或一段时间的生活记录，一个人或一家人的日常，且有一处明确转折（心情、关系、决定、认知）；竖版 60–180 秒，长版 3–8 分钟。
-- 不适用：交付明确信息 → `educationalVideos/skillTutorial.md`；卖一件东西 → `productUnboxing.md`；目的地是主体 → `documentariesAndEvents/travelDocumentary.md`；摆拍剧情 → `shortDrama/`。
-- **一句话判据：有没有一个"本来没计划、发生了、改变了他"的事件？** 没有，就只是记录素材，先别剪。
+- Aplica: registro de un día o un tramo de tiempo, la rutina de una persona o una familia, con un giro claro (ánimo, relación, decisión, perspectiva); vertical de 60–180 s, larga de 3–8 min.
+- No aplica: entregar información clara → `educationalVideos/skillTutorial.md`; vender una cosa → `productUnboxing.md`; el destino es el sujeto → `documentariesAndEvents/travelDocumentary.md`; trama maquetada → `shortDrama/`.
+- **Criterio en una frase: ¿hay un evento "que no estaba planeado, pasó y lo cambió"?** Si no hay, es solo material de registro; todavía no se monta.
 
-## 二、开工必问
+## 2. Preguntas de arranque
 
-一次一个。第 3、4 题是删素材的依据，不是可选项。
+Una a la vez. Las 3 y 4 son criterio para borrar material, no una opción más.
 
-1. 这段时间里，哪一件事让你情绪变了？——这就是转折。找不到就不拍。
-2. 这件事能不能拍到你本人？——只能拍环境，就做氛围短片，别叫 Vlog。
-3. 做 60–180 秒竖版快剪，还是 3–8 分钟长版？——决定要不要第二个转折。
+1. **¿Qué hecho de este tramo te cambió el ánimo?** — Ese es el giro. Si no lo encuentras, no se filma.
+2. **¿Ese hecho se puede filmar contigo en él?** — Si solo se puede filmar el entorno, haz pieza de ambiente; no le llames vlog.
+3. **¿Montaje vertical de 60–180 s o larga de 3–8 min?** — Decide si hace falta un segundo giro.
 
-答不上来落保守值：竖版 60 秒、只讲一个转折，说明可推翻。
+Si no se puede responder, valor conservador: vertical de 60 s, un solo giro; se puede revertir.
 
-## 三、规格
+## 3. Especificaciones
 
-| 项 | 出发值 | 备注 |
+| Elemento | Valor de partida | Nota |
 |---|---|---|
-| 竖版快剪 | 60–180 秒 | |
-| 长版 | 3–8 分钟 | 要有第二个转折才撑得住 |
-| 声音 | 同期声优先：走路、开门、水声、说话；口播少而具体 | |
-| 字幕 | 时间、地点、花销这类硬信息上屏；情绪不靠字幕解释 | |
+| Vertical rápida | 60–180 s | |
+| Larga | 3–8 min | Necesita un segundo giro para sostenerse |
+| Sonido | Sonido de campo primero: caminar, abrir puertas, agua, hablar; locución poca y concreta | |
+| Subtítulos | La información dura (hora, lugar, gasto) va en pantalla; la emoción no se explica con subtítulos | |
 
-## 四、结构
+## 4. Estructura
 
-60 秒竖版；90 秒、3 分钟、8 分钟按同一占比，长版把事件段拆多一轮：
+Vertical de 60 s; 90 s, 3 min y 8 min con los mismos porcentajes; la larga parte el tramo de hechos en una ronda más:
 
-| 段落 | 时长 | 占比 | 这一段要完成什么 |
+| Segmento | Duración | Porcentaje | Qué debe lograr |
 |---|---|---|---|
-| 一个正在发生的动作 | 0–3 秒 | 0–5% | 不打招呼、不自我介绍：系鞋带、关灯、把药盒放进口袋 |
-| 今天要干什么 | 3–9 秒 | 5–15% | 一个当天能完成的具体目标：交材料、清阳台、见一个人 |
-| 两三个事件 | 9–42 秒 | 15–70% | 至少一件事偏离计划；顺到底就是流水账 |
-| 转折 | 42–54 秒 | 70–90% | 情绪或决定在这里变；给一个能看见的动作，不给抒情 |
-| 落点 | 54–60 秒 | 90–100% | 一句"所以我……"，只收一件事，不总结人生 |
+| Una acción en curso | 0–3 s | 0–5% | Sin saludar, sin presentarse: atarse los zapatos, apagar la luz, guardar la caja de pastillas en el bolsillo |
+| Qué se hará hoy | 3–9 s | 5–15% | Un objetivo concreto y lograble ese día: entregar documentos, limpiar el balcón, ver a una persona |
+| Dos o tres hechos | 9–42 s | 15–70% | Al menos uno se desvía del plan; si sale todo recto, es diario |
+| El giro | 42–54 s | 70–90% | Ahí cambia el ánimo o la decisión; con una acción visible; sin lirismo |
+| El destino | 54–60 s | 90–100% | Una frase de "y así que…"; cierra un solo asunto; sin resumir la vida |
 
-四条硬约束：一条只回答一个问题；流水账的病因是没取舍——拍 80 段用 12 段；允许不完美（没洗的碗、走错的路）；**可以补空镜，不能补事件**。
+Cuatro restricciones duras: una pieza, una sola pregunta; la causa del diario es no elegir — se filman 80 y se usan 12; se permite lo imperfecto (platos sin lavar, camino equivocado); **se pueden sumar planos vacíos, no hechos**.
 
-## 五、资产清单
+## 5. Lista de activos
 
-| 资产 | 要不要 | 说明 |
+| Activo | ¿Necesario? | Descripción |
 |---|---|---|
-| 本人 | 必须 | 实拍；同一发型、同一副眼镜 |
-| 住处或常去地点 | 必须 | 玄关、厨房、阳台、通勤路线；观众靠它认地方 |
-| 日常道具 | 有戏才要 | 只收反复出现的：杯子、包、钥匙 |
-| 空镜清单 | 必须 | 8–12 个：窗、鞋、水壶、路灯、手部动作 |
-| 音乐 | 必须 | 两段够用：日常段轻、转折段留白 |
+| La persona | Obligatoria | Filmado; el mismo peinado, las mismas gafas |
+| Casa o lugares habituales | Obligatorio | Recibidor, cocina, balcón, ruta de camino; el espectador reconoce el lugar |
+| Utilería cotidiana | Solo si hay escena | Solo recurrentes: taza, bolso, llaves |
+| Lista de planos vacíos | Obligatorio | 8–12: ventana, zapatos, tetera, farola, gestos de manos |
+| Música | Obligatoria | Dos tramos bastan: el cotidiano, suave; el giro, en blanco |
 
-真实事件一律实拍；生成只补空镜与转场，补的镜头单独记一份。
+Los hechos reales se filman siempre; la generación solo rellena planos vacíos y transiciones; lo reforzado se anota aparte.
 
-## 六、方法论调用
+## 6. Invocación de metodología
 
-以下文件都在 `references/methods/`。
+Todos los archivos están en `references/methods/`.
 
-| 阶段 | 读 | 本类目怎么用 |
+| Fase | Leer | Cómo se usa en esta categoría |
 |---|---|---|
-| S1 | [故事与剧作](../../methods/storyDevelopment.md) 二（命题句）、八（篇幅四症状）；[脚本与口播](../../methods/scriptsAndNarration.md) 五 | 产出"一个目标 + 三个事件 + 一句落点"，不是时间表；转折没定不进下一步 |
-| S2–S3 | [资产设计](../../methods/assetDesign.md) 一、二 | 反复出镜的人与地点才建档；空镜按清单补 |
-| S4 | [镜头设计](../../methods/shotDesign.md) 一、七；[光与色](../../methods/lightingAndColor.md) 七 | 只写空镜与转场；与当天实拍同一调色 |
-| S5 | [画布与交付](../../methods/canvasAndDelivery.md) 三 | 先粗剪事件顺序，再补空镜 |
-| S6 | [声音](../../methods/sound.md) 二 | 同期声优先，配乐只垫底；转折段留白 |
+| S1 | [Historia y dramaturgia](../../methods/storyDevelopment.md) 2 (frase-tema), 8 (cuatro síntomas de extensión); [Guion y voz en off](../../methods/scriptsAndNarration.md) 5 | Producir "un objetivo + tres hechos + una frase de destino"; no un horario; sin giro fijado, no se pasa al siguiente paso |
+| S2–S3 | [Diseño de activos](../../methods/assetDesign.md) 1, 2 | Solo se archiva quien y qué lugar salen repetidamente; los planos vacíos según la lista |
+| S4 | [Diseño de planos](../../methods/shotDesign.md) 1, 7; [Luz y color](../../methods/lightingAndColor.md) 7 | Solo prompts de planos vacíos y transiciones; la misma corrección de color que lo filmado ese día |
+| S5 | [Lienzo y entrega](../../methods/canvasAndDelivery.md) 3 | Primero el montaje inicial en orden de hechos; después sumar planos vacíos |
+| S6 | [Sonido](../../methods/sound.md) 2 | Sonido de campo primero; música solo de base; el giro en blanco |
 
-本类目用不上：表演与动作、分段与装配的多条拆分。
+De esta categoría no se usan: actuación y movimiento, y la división en múltiples piezas de segmentación y armado.
 
-## 七、制作流程
+## 7. Flujo de producción
 
-| 阶段 | 本类目做什么 | 产出 |
+| Fase | Qué hace esta categoría | Entregable |
 |---|---|---|
-| S0 | 先定"这一处在哪一分钟变"，再定时长 | 规格表 |
-| S1 | 目标 + 事件表 + 落点句 | 事件表 |
-| S2 | 本人、地点、空镜盘点；路人不进盘点 | 资产表 |
-| S3 | 不做剧情场景图 | — |
-| S4 | 空镜与转场提示词（可空） | 补镜清单 |
-| S5 | 粗剪事件顺序 → 补空镜 | 粗剪 |
-| S6 | 同期声、硬信息字幕、配乐 | 混音版 |
-| S7 | 第八节清单 | 成片 |
+| S0 | Primero fijar "en qué minuto cambia" esto; después la duración | Tabla de especificaciones |
+| S1 | Objetivo + tabla de hechos + frase de destino | Tabla de hechos |
+| S2 | Inventario de persona, lugares y planos vacíos; la gente de paso no entra | Tabla de activos |
+| S3 | Sin escenas de trama | — |
+| S4 | Prompts de planos vacíos y transiciones (puede quedar vacío) | Lista de planos de relleno |
+| S5 | Montaje inicial de hechos → sumar planos vacíos | Montaje inicial |
+| S6 | Sonido de campo, subtítulos de información dura, música | Versión mezclada |
+| S7 | Lista del punto 8 | Pieza final |
 
-## 八、验收清单
+## 8. Lista de verificación
 
-- [ ] 时长与第三节一致
-- [ ] 能一句话说出"他今天怎么了"
-- [ ] 有一个明确转折，且转折是动作不是旁白
-- [ ] 前 3 秒是一个正在发生的动作
-- [ ] 同期声在，没被配乐盖住
-- [ ] 时间、地点、花销与画面一致
-- [ ] 补的空镜有记录
+- [ ] Duración según el punto 3
+- [ ] Se puede decir en una frase "¿qué le pasó hoy?"
+- [ ] Hay un giro claro y el giro es una acción, no una voz en off
+- [ ] Los primeros 3 s son una acción en curso
+- [ ] El sonido de campo está, sin taparlo con música
+- [ ] Hora, lugar y gasto coinciden con la imagen
+- [ ] Los planos vacíos sumados tienen registro
 
-## 九、常见失败与修法
+## 9. Fallos comunes y solución
 
-| 症状 | 原因 | 修法 |
+| Síntoma | Causa | Solución |
 |---|---|---|
-| 流水账 | 没取舍 | 先定转折，再按"推进 / 不推进"删段 |
-| 全程旁白解释情绪 | 拍不到情绪 | 换成动作：把手机扣在桌上、反复看门口 |
-| 假 | 补拍了"应该发生的样子" | 只补空镜，不补事件 |
-| 前 3 秒劝退 | 从起床、打招呼开始 | 从已经在做的那件事切入 |
-| 像广告 | 中途开始推产品 | 要推就走 `productUnboxing.md` |
-| 转折段配了一大段抒情旁白 | 不放心观众看不懂 | 删旁白，留一个动作和环境声 |
+| Diario | Sin selección | Primero el giro; después borrar por "¿avanza o no avanza?" |
+| Toda la pieza, voz en off explicando la emoción | No se pudo filmar la emoción | Cambiar a acciones: el móvil boca abajo sobre la mesa, mirar la puerta una y otra vez |
+| Falso | Se reforzó "cómo debía verse" | Solo planos vacíos; sin reforzar hechos |
+| Los primeros 3 s despiden | Empieza al levantarse o saludando | Entrar por lo que ya está en marcha |
+| Parece anuncio | A mitad empieza a empujar el producto | Si hay que vender, ve a `productUnboxing.md` |
+| El giro con música y lirismo | Desconfianza en el espectador | Borrar la voz en off; dejar una acción y el sonido del entorno |
 
-## 十、示例
+## 10. Ejemplo
 
-示例只演示用法，不是模板，项目内容按实际写。
+El ejemplo solo muestra el uso; no es una plantilla. El contenido del proyecto se escribe con lo real.
 
-- 需求："周末搬家，想拍条 Vlog。"
-- 落值：竖版 60 秒；出镜的只有自己，搬家师傅拍背影。
-- 一句话：看完知道"她今天差点没舍得走"。
+- Necesidad: "Este fin de semana me mudo; quiero un vlog."
+- Valores: vertical 60 s; en pantalla solo yo; los trabajadores, de espaldas.
+- Frase: al terminar se sabe "casi no se atreve a irse".
 
-事件表（S1 的产物）：
+Tabla de hechos (producto del S1):
 
-| 项 | 内容 |
+| Elemento | Contenido |
 |---|---|
-| 目标 | 一天搬完，晚上睡在新房子里 |
-| 事件 1 | 搬家师傅迟到两个小时（偏离计划） |
-| 事件 2 | 拆衣柜时翻出一盒三年前的电影票根 |
-| 事件 3 | 楼下奶奶送来一袋橘子 |
-| 转折 | 最后一趟回去关灯，她在空房间的地板上坐了很久 |
-| 落点 | "所以我把钥匙交了，橘子带走了。" |
+| Objetivo | Mudarse en un día y dormir en la casa nueva |
+| Hecho 1 | Los mudanzistas llegan con dos horas de retraso (se desvía del plan) |
+| Hecho 2 | Al desmontar el armario, sale una caja con entradas de cine de hace tres años |
+| Hecho 3 | La abuela de abajo le manda una bolsa de mandarinas |
+| Giro | En el último viaje vuelve a apagar la luz; se sienta mucho rato en el suelo de la habitación vacía |
+| Destino | "Así que entregué las llaves y me llevé las mandarinas" |
 
-结构落地：0–3 秒她把最后一个纸箱封上胶带；3–9 秒字幕"今天要搬完"；9–42 秒三个事件；42–54 秒空房间、关灯前她坐下，只有楼道里的声音；54–60 秒新房子里，橘子摆在窗台上。
+Estructura concreta: 0–3 s sella la última caja con cinta; 3–9 s subtítulo "hoy a mudarse"; 9–42 s los tres hechos; 42–54 s la habitación vacía, se sienta antes de apagar la luz, solo el sonido del pasillo; 54–60 s en la casa nueva, las mandarinas en el alféizar.
 
-最容易错的一处：转折段配音乐和"告别青春"的旁白。只留她坐在地板上和楼道的声音，观众自己会懂。
+El error más fácil: en el giro, música y voz en off de "adiós a la juventud". Dejar solo su sentada en el suelo y el sonido del pasillo; el espectador lo entenderá solo.

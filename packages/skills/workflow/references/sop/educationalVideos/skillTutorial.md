@@ -1,136 +1,136 @@
-# 技能教程
+# Tutorial de habilidad
 
-交付的是**一个人照着做能复现**。判据：关掉解说只看画面，能不能跟上？跟不上，说明某一步没有可见结果。教程的敌人是跳步，所以每一步都写成三件套：**做什么（动作）→ 变成什么样（可见结果）→ 怎么知道对了（判断标准）**。
+Se entrega **algo que otra persona siguiendo los pasos puede reproducir**. Criterio: apagando la narración y mirando solo la imagen, ¿se puede seguir? Si no, algún paso no tiene resultado visible. El enemigo del tutorial es saltar pasos; así que cada paso se escribe como trío: **qué se hace (acción) → en qué se convierte (resultado visible) → cómo sabes que salió bien (criterio de verificación)**.
 
-## 一、适用 / 不适用
+## 1. Cuándo aplica / no aplica
 
-- 适用：软件操作、手工制作、维修、化妆、烹饪、器材使用、动作要领；有明确起点与终点、能验证"做成了没有"的内容。
-- 不适用：解释原理与机制 → `scienceExplainer.md`；有课时、章节、作业的系统课 → `courseVideo.md`；纯展示成品 → `ecommerceAds/productVideo.md`；只记录过程不教人复现 → `documentariesAndEvents/processDocumentary.md`；体育动作教学 → `sportsAndEvents/sportsTutorial.md`。
-- **前提：先定义成品**——做完了是什么样、拿什么判断做成了。这一步不清，后面所有步骤都没有验收标准。
+- Aplica: uso de software, manualidades, reparación, maquillaje, cocina, manejo de equipos, técnica de movimientos; contenido con inicio y fin claros y que permite verificar "¿se logró?".
+- No aplica: explicar principios y mecanismos → `scienceExplainer.md`; curso con clases, capítulos y tareas → `courseVideo.md`; solo muestra del producto terminado → `ecommerceAds/productVideo.md`; solo registra el proceso sin enseñar a reproducir → `documentariesAndEvents/processDocumentary.md`; enseñanza de gestos deportivos → `sportsAndEvents/sportsTutorial.md`.
+- **Premiso: primero definir el producto terminado** — cómo se ve cuando está hecho y con qué se juzga que se logró. Si esto no está claro, ningún paso tendrá criterio de verificación.
 
-## 二、开工必问
+## 2. Preguntas de arranque
 
-一次一个，每个给两个具体选项。
+Una a la vez; a cada una, dos opciones concretas.
 
-1. **学完能做出什么？** "自己换好一个水龙头，还是调出一杯稳定的手冲？"——成品定义决定步骤边界。
-2. **他手上有什么、缺什么？**——决定要不要加准备清单和替代方案。
-3. **最难的是哪一步？** "拧不动、对不齐，还是配比算不准？"——难点决定时间分配。
-4. **拍手部特写还是全身动作？** "俯拍看手，还是侧机位看全身？"——两种不能混着拍。
-5. **有没有安全或失败代价？** "会烫到、会短路、会毁材料吗？"——有就必须给前置警告与错误示范。
+1. **¿Qué sabrás hacer al terminar?** "¿Cambiar un grifo solo o preparar un café de filtro estable?" — La definición del producto delimita los pasos.
+2. **¿Qué tiene en la mano y qué le falta?** — Decide si se suma lista de materiales y alternativas.
+3. **¿Cuál es el paso más difícil?** "¿No se afloja, no alinea o no calcula la proporción?" — La dificultad decide el reparto de tiempo.
+4. **¿Se filma en primer plano de manos o cuerpo completo?** "¿Cenital de manos o lateral de cuerpo completo?" — Los dos no se mezclan.
+5. **¿Hay riesgo o costo de fallo?** "¿Se puede quemar, cortocircuitar o arruinar el material?" — Si hay, aviso previo y demostración de error obligatorios.
 
-"你看着办"就落：一个可验证成品、俯拍手部、5 步、给错误示范、90 秒，说明可推翻。
+Si dicen "tú verás", se cierra así: un producto verificable, cenital de manos, 5 pasos, con demostración de error, 90 segundos; se puede revertir.
 
-## 三、规格
+## 3. Especificaciones
 
-| 项 | 出发值 | 备注 |
+| Elemento | Valor de partida | Nota |
 |---|---|---|
-| 时长 | 60–180 秒 | 步骤多就拆集，不靠加速压缩 |
-| 单步时长 | 9–18 秒 | 超过 18 秒拆两步；不足 9 秒并进相邻步 |
-| 步骤数 | 90 秒版 3–6 步 | 步骤段时长 ÷ 单步时长；超过 6 步拆集 |
-| 机位 | 固定为主，一步一机位 | 运镜只用于跟随动作 |
-| 字幕 | 每步一行动作指令 + 一行结果验收 | 静音可跟做 |
-| 变速 | 只对等待、重复段加速并标倍数 | 关键动作必须原速 |
-| 安全提示 | 危险操作（电、火、高处、化学品、刀具）给前置警告，不省略安全步骤 | |
+| Duración | 60–180 s | Si hay muchos pasos, se divide en episodios; no se comprime con aceleraciones |
+| Duración de paso | 9–18 s | Pasar de 18 s, dividir en dos; menos de 9 s, fusionar con el vecino |
+| Número de pasos | Versión de90 s: 3–6 pasos | Duración del tramo ÷ duración de paso; pasar de6, dividir episodio |
+| Cámaras | Fijas primero; una cámara por paso | El movimiento de cámara solo para seguir la acción |
+| Subtítulos | Una línea de instrucción + una línea de verificación por paso | Se puede seguir en silencio |
+| Velocidad | Solo se aceleran espera y repetición, marcando el factor | Las acciones clave a velocidad normal |
+| Seguridad | Operaciones peligrosas (electricidad, fuego, altura, químicos, cuchillas) con aviso previo; no se omite el paso de seguridad | |
 
-## 四、结构
+## 4. Estructura
 
-90 秒基准；步骤段装 3–6 步：
+Base de 90 segundos; el tramo de pasos admite 3–6:
 
-| 段落 | 时长 | 占比 | 这一段要完成什么 |
+| Segmento | Duración | Porcentaje | Qué debe lograr |
 |---|---|---|---|
-| 成品先行 | 0–9 秒 | 0–10% | 先给做完的样子 + 一句"几步能做完" |
-| 准备清单 | 9–18 秒 | 10–20% | 工具、材料、替代方案一次铺开 |
-| 步骤 1–N | 18–72 秒 | 20–80% | 每步三件套；难点步给两个机位或慢放 |
-| 错误示范 | 72–81 秒 | 80–90% | 最常错的那一步错一次给人看，再说怎么救 |
-| 验收与延伸 | 81–90 秒 | 90–100% | 怎么判断做成了；"做到这一步可以停"或"下一步做什么" |
+| Producto primero | 0–9 s | 0–10% | Primero cómo queda terminado + una frase de "en N pasos" |
+| Lista de materiales | 9–18 s | 10–20% | Herramientas, materiales y alternativas desplegados de una vez |
+| Pasos 1–N | 18–72 s | 20–80% | El trío en cada paso; los pasos difíciles con dos cámaras o cámara lenta |
+| Demostración de error | 72–81 s | 80–90% | El paso que más se falla, equivocado una vez a la vista, y después cómo se rescata |
+| Verificación y extensión | 81–90 s | 90–100% | Cómo se juzga que se logró; "hasta aquí se puede parar" o "el siguiente paso es…" |
 
-三件套例：「沿逆时针拧到底 → 阀体不再渗水 → 用纸巾擦一圈，纸上没有水痕」。
+Ejemplo de trío: "apretar en sentido antihorario hasta el fondo → la válvula ya no gotea → pasar un papel por el contorno y no queda humedad".
 
-三条硬约束：每一步都有可见结果和判断标准；最难那一步给特写或慢放；危险段落不加速。
+Tres restricciones duras: cada paso con resultado visible y criterio de verificación; el paso más difícil con primer plano o cámara lenta; los tramos peligrosos sin acelerar.
 
-## 五、资产清单
+## 5. Lista de activos
 
-| 资产 | 要不要 | 必须做板 | 说明 |
+| Activo | ¿Necesario? | ¿Placa obligatoria? | Descripción |
 |---|---|---|---|
-| 手 / 操作者 | 必须 | 是（可只做手与前臂） | 同一双手、同一袖口，跨镜不许换 |
-| 工作台 / 操作面 | 必须 | 是（俯拍视角单独一版） | 台面材质、底色、边界固定 |
-| 工具 | 必须 | 关键工具做板 | 型号、颜色、磨损一致 |
-| 材料 | 必须 | 前、中、后三个状态各一版 | 教程的价值在"变化"，状态必须可辨 |
-| 成品 | 必须 | 是 | 开头与结尾用同一件 |
-| 错误示范 | 有错误段就要 | 变体板 | 与正确版同构图，方便对照 |
+| Manos / operador | Obligatorio | Sí (puede ser solo mano y antebrazo) | Las mismas manos, los mismos puños; sin cambios entre planos |
+| Mesa / superficie de trabajo | Obligatoria | Sí (versión aparte para cenital) | Material, color de fondo y bordes fijos |
+| Herramientas | Obligatorias | Placa de herramienta clave | Modelo, color y desgaste consistentes |
+| Material | Obligatorias | Una variante por estado: antes, durante y después | El valor del tutorial está en el cambio; los estados deben distinguirse |
+| Producto terminado | Obligatorio | Sí | El mismo objeto al inicio y al final |
+| Demostración de error | Si hay tramo de error | Placa de variante | Misma composición que la versión correcta, para comparar |
 
-软件教程以真实录屏为主线，不生成界面；实物教程有实拍就以实拍为主，生成补示意与难拍角度。
+Los tutoriales de software van con grabación de pantalla real como línea principal; sin generar interfaces. Los de objeto real priorizan el material filmado; la generación rellena esquemas y ángulos difíciles de filmar.
 
-## 六、方法论调用
+## 6. Invocación de metodología
 
-以下文件都在 `references/methods/`。
+Todos los archivos están en `references/methods/`.
 
-| 阶段 | 读 | 本类目怎么用 |
+| Fase | Leer | Cómo se usa en esta categoría |
 |---|---|---|
-| S1 | [脚本与口播](../../methods/scriptsAndNarration.md) 一、二、四、五 | 产出步骤卡：每步一行动作 + 一行可见结果 + 一行判断标准；写不满三行的那步是还没想清 |
-| S2–S3 | [资产设计](../../methods/assetDesign.md) 一、三（道具）、七（变体）；[光与色](../../methods/lightingAndColor.md) 三、六 | 材料按三态做变体；台面光均匀、无硬阴影遮挡操作区 |
-| S4 | [分段与装配](../../methods/segmentationAndAssembly.md) 四、八；[镜头设计](../../methods/shotDesign.md) 二、四、七；[表演与动作](../../methods/actingAndMovement.md) 五、十 | 一步一镜，镜内按"进入 → 操作 → 停在结果"三拍写；俯拍写死"手从画面哪一侧进入、初始在哪"；俯拍给高度（"距台面 40 厘米垂直向下"）；默认机位固定 |
-| S5 | [生成与返修](../../methods/generationAndRevision.md) 一 | 先做最难那一步，能看清再补简单步 |
-| S6 | [声音](../../methods/sound.md) 九；[脚本与口播](../../methods/scriptsAndNarration.md) 四、六 | 口播一步一句、每句 ≤ 20 字，句间留 0.3–0.5 秒；关键数字（温度、时长、比例）单独一屏 |
+| S1 | [Guion y voz en off](../../methods/scriptsAndNarration.md) 1, 2, 4, 5 | Producir tarjetas de pasos: una línea de acción + una de resultado visible + una de criterio; si un paso no llena tres líneas, aún no está claro |
+| S2–S3 | [Diseño de activos](../../methods/assetDesign.md) 1, 3 (utilería), 7 (variantes); [Luz y color](../../methods/lightingAndColor.md) 3, 6 | El material en tres estados con variantes; luz uniforme en la mesa, sin sombras duras que tapen la zona de trabajo |
+| S4 | [Segmentación y armado](../../methods/segmentationAndAssembly.md) 4, 8; [Diseño de planos](../../methods/shotDesign.md) 2, 4, 7; [Actuación y movimiento](../../methods/actingAndMovement.md) 5, 10 | Un paso, un plano; dentro del plano, tres tiempos "entra → opera → se detiene en el resultado"; en el cenital, escribir a fuego de qué lado entra la mano y dónde arranca; el cenital lleva altura ("40 cm sobre la mesa, perpendicular"); por defecto, cámara fija |
+| S5 | [Generación y revisión](../../methods/generationAndRevision.md) 1 | Primero el paso más difícil; cuando se vea claro, sumar los fáciles |
+| S6 | [Sonido](../../methods/sound.md) 9; [Guion y voz en off](../../methods/scriptsAndNarration.md) 4, 6 | Locución un paso una frase; cada frase ≤ 20 caracteres; pausa de 0,3–0,5 s entre frases; las cifras clave (temperatura, duración, proporción) en una pantalla sola |
 
-本类目用不上：故事与剧作。
+De esta categoría no se usan: historia y dramaturgia.
 
-## 七、制作流程
+## 7. Flujo de producción
 
-| 阶段 | 本类目做什么 | 产出 |
+| Fase | Qué hace esta categoría | Entregable |
 |---|---|---|
-| S0 | 先要成品定义 + 判断标准；查工具或软件当前版本的操作路径 | 规格 |
-| S1 | 步骤卡 → 口播稿 | 步骤卡 + 口播稿 |
-| S2 | 手、台面、工具、材料三态、成品盘点 | 资产表 |
-| S3 | 工作台与手先做板；材料三态 | 已采用资产 |
-| S4 | 一步一镜，机位开工前定死 | 分镜提示词 |
-| S5 | 难点步先做，再补简单步；录屏与生成拼接 | 粗剪 |
-| S6 | 指令字幕、关键数字屏、口播 | 混音版 |
-| S7 | 第八节清单 + 跟做测试（找没做过的人照做，记卡在第几步） | 成片 |
+| S0 | Primero definición del producto + criterio; revisar la ruta de la versión actual de la herramienta o el software | Especificaciones |
+| S1 | Tarjetas de pasos → guion de locución | Tarjetas + guion |
+| S2 | Inventario de manos, mesa, herramientas, material en tres estados y producto | Tabla de activos |
+| S3 | Mesa y manos primero en placa; material en tres estados | Activos adoptados |
+| S4 | Un paso, un plano; cámara fija definida antes de empezar | Prompts de storyboard |
+| S5 | Paso difícil primero; después los fáciles; grabación de pantalla y generación ensambladas | Montaje inicial |
+| S6 | Subtítulos de instrucción, pantalla de cifras clave, locución | Versión mezclada |
+| S7 | Lista del punto 8 + prueba de seguimiento (que alguien que nunca lo hizo lo haga; anotar en qué paso se atasca) | Pieza final |
 
-## 八、验收清单
+## 8. Lista de verificación
 
-- [ ] 前 9 秒给出成品和"几步能做完"
-- [ ] 准备清单齐，缺件给了替代方案
-- [ ] 每一步都有可见结果和判断标准
-- [ ] 步数 3–6、每步 9–18 秒
-- [ ] 最难那一步有特写或慢放
-- [ ] 有一个错误示范和补救办法
-- [ ] 机位稳定，没有无意义运镜
-- [ ] 危险操作有前置警告，安全步骤没省
-- [ ] 静音看画面能跟上；关键数字有字幕
-- [ ] 跟做测试里没人卡在同一处
+- [ ] En los primeros 9 s: producto terminado y "en N pasos"
+- [ ] Lista de materiales completa; faltantes con alternativa
+- [ ] Cada paso con resultado visible y criterio de verificación
+- [ ] 3–6 pasos, 9–18 s cada uno
+- [ ] El paso más difícil con primer plano o cámara lenta
+- [ ] Hay demostración de error y rescate
+- [ ] Cámara estable, sin movimientos sin sentido
+- [ ] Operaciones peligrosas con aviso previo; el paso de seguridad no se omitió
+- [ ] Viendo en silencio se puede seguir; cifras clave en subtítulos
+- [ ] En la prueba de seguimiento nadie se atasca en el mismo paso
 
-## 九、常见失败与修法
+## 9. Fallos comunes y solución
 
-| 症状 | 原因 | 修法 |
+| Síntoma | Causa | Solución |
 |---|---|---|
-| 观众卡在第 3 步 | 作者觉得"显而易见"而跳步 | 补中间动作，一步拆两步；补"怎么知道对了" |
-| 手一会出现一会不见 | 初始位置没写死 | 每镜写清手从哪进、初始位置、离开方向 |
-| 台面跳动 | 台面板没做，或每镜换底色 | 做台面板，同一集固定台面 |
-| 步骤都对，做出来不一样 | 省略了温度、力度、型号这些条件 | 把隐含条件写成字幕数字 |
-| 出了事故 | 没给警告，只演对的 | 前置警告 + 错误示范 + 补救 |
-| 太长没人看完 | 细节平铺 | 主线 3–6 步一集，进阶单独一集 |
-| 工具在镜头里换了一把 | 分几次拍、拿错工具 | 工具板固定型号与颜色，补拍用同一把 |
-| 观众买错配件 | 没给型号与尺寸 | 准备清单写明型号、尺寸与怎么核对 |
+| El espectador se atasca en el paso 3 | El autor lo dio por "evidente" y saltó | Sumar la acción intermedia; dividir un paso en dos; sumar "cómo saber que salió bien" |
+| Las manos aparecen y desaparecen | La posición inicial no estaba escrita | En cada plano: por dónde entra la mano, posición inicial, dirección de salida |
+| La mesa salta | No hay placa de mesa o cambia el fondo por plano | Hacer la placa de mesa; fijar la mesa en todo el episodio |
+| Los pasos correctos pero distinto resultado | Faltan temperatura, fuerza, modelo | Escribir las condiciones implícitas como cifras en subtítulo |
+| Hubo un accidente | Sin aviso, solo se mostró lo correcto | Aviso previo + demostración de error + rescate |
+| Nadie lo termina | Detalles aplanados | Línea principal de 3–6 pasos por episodio; lo avanzado en episodio aparte |
+| La herramienta cambia en cámara | Varios rodajes, herramienta equivocada | Placa de herramienta con modelo y color fijos; para reforzar, la misma pieza |
+| El espectador compra el accesorio equivocado | Sin modelo ni medida | En la lista: modelo, medida y cómo verificarlo |
 
-## 十、示例
+## 10. Ejemplo
 
-示例只演示用法，不是模板，项目内容按实际写。
+El ejemplo solo muestra el uso; no es una plantilla. El contenido del proyecto se escribe con lo real.
 
-- 需求："教大家自己换一个漏水的水龙头阀芯。"
-- 落值：成品是"关上后出水口 1 分钟内不滴水"；俯拍看手；4 步；给一个错误示范；90 秒。
-- 一句话：关掉声音只看画面，也能跟着换完。
+- Necesidad: "Enseñar a cambiar la válvula de un grifo que gotea."
+- Valores: producto terminado "al cerrar, la salida no gotea en 1 minuto"; cenital de manos; 4 pasos; una demostración de error; 90 segundos.
+- Frase: apagando el sonido y mirando solo la imagen, también se termina el cambio.
 
-步骤卡（S1 的产物，步骤段 18–72 秒，4 步各约 13 秒）：
+Tarjeta de pasos (producto del S1; tramo de pasos 18–72 s, 4 pasos de unos 13 s):
 
-| 步 | 做什么 | 变成什么样 | 怎么知道对了 |
+| Paso | Qué se hace | En qué se convierte | Cómo se sabe que salió bien |
 |---|---|---|---|
-| 1 | 关掉水槽下的进水角阀 | 打开龙头，水流变细后停 | 开到最大也没有水 |
-| 2 | 撬开手柄装饰帽，拧下螺丝，取下手柄 | 露出阀芯的铜螺母 | 螺母完整露出，没有被手柄挡住 |
-| 3 | 扳手逆时针拧出旧阀芯 | 旧阀芯取出 | 新旧阀芯并排，齿数和长度一致 |
-| 4 | 装入新阀芯，顺时针拧紧，装回手柄，打开角阀 | 龙头出水正常 | 关上后 1 分钟内出水口没有水滴 |
+| 1 | Cerrar la llave de paso bajo el lavabo | Al abrir el grifo, el chorro se adelgaza y se corta | Al máximo, ya no sale agua |
+| 2 | Sacar la tapa decorativa de la manija, aflojar el tornillo, quitar la manija | Se ve la tuerca de latón de la válvula | La tuerca queda completa a la vista, sin taparla la manija |
+| 3 | Con llave, girar en sentido antihorario para sacar la válvula vieja | Se extrae la válvula | Vieja y nueva juntas, con dientes y longitud iguales |
+| 4 | Montar la nueva válvula, apretar en sentido horario, montar la manija, abrir la llave | El grifo sale con normalidad | Al cerrar, en 1 minuto la salida no tiene gotas |
 
-0–9 秒先给成品：关上的龙头特写，字幕"1 分钟不滴水，4 步换完"；72–81 秒错误示范：没关角阀就拧螺母，水喷出来，立刻拧回去再关角阀。
+De 0–9 s primero el producto: primer plano del grifo cerrado, subtítulo "1 minuto sin gotas, 4 pasos"; de 72–81 s demostración de error: apretar la tuerca sin cerrar la llave, salpica el agua, y se vuelve a apretar cerrando primero la llave.
 
-最容易错的一处：准备清单只写"买个阀芯"。要写明怎么核对型号：拿旧阀芯数齿数、量长度再买。
+El error más fácil: en la lista de materiales solo "compra una válvula". Hay que decir cómo verificar el modelo: contar los dientes de la vieja y medir el largo antes de comprar.

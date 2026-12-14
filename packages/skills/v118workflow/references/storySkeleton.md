@@ -1,60 +1,60 @@
-# 故事骨架与分集大纲
+# Esqueleto de historia y escaletas por episodio
 
-本阶段确定故事线、人物弧和分集方案；旧版将它们统一放在故事骨架中。
+Esta fase fija la línea de la historia, los arcos de personaje y el plan de episodios; la versión antigua los unificaba en el esqueleto de historia.
 
-## 输入
+## Entradas
 
-- 已确认的项目配置：总集数、单集时长、来源范围、画幅、风格及改编限制。
-- 已确认的原文索引和章节事件表，以及剧本画布已有的骨架与确认记录。
-- 用户明确要求的重点人物、保留情节、结局方向及适用的发行安排。
+- Configuración ya confirmada del proyecto: total de episodios, duración por episodio, alcance de fuentes, formato, estilo y restricciones de adaptación.
+- Índice de texto original y tabla de eventos de capítulo ya confirmados, y el esqueleto y los registros de confirmación existentes en el lienzo de guion.
+- Personajes clave, tramas conservadas, dirección del final y arreglo de distribución que el usuario haya pedido explícitamente.
 
-## 执行前必读
+## Obligatorio antes de ejecutar
 
-- 必须读取 [编剧方法](knowledge/scriptCraft.md) 的密度、故事核、人物、信息差与反转、成果模板及审核章节；采用商业短剧节奏时再读其量化参考。
-- 必须读取 [叙事类型](knowledge/narrativeGenres.md) 的通用规则和已确认主类型；确有类型融合再读辅助类型。按对应节拍组织骨架，不把单线、反转数量或快节奏套给所有题材。
+- Es obligatorio leer densidad, núcleo de la historia, personajes, brecha de información y giros, plantillas de resultado y capítulo de revisión de [Método de guion](knowledge/scriptCraft.md); con ritmo de drama comercial corto, lee además su referencia cuantitativa.
+- Es obligatorio leer las reglas generales y el tipo principal confirmado de [Tipos narrativos](knowledge/narrativeGenres.md); solo con fusión de tipos lee el auxiliar. Organiza el esqueleto con los compases correspondientes; no impones línea única, número de giros o ritmo rápido a todos los temas.
 
-## 执行方法
+## Método de ejecución
 
-1. 按 [画布操作](canvasOperations.md) 回读真实节点；已有骨架先理解再局部修改。
-2. 用一句话确定故事核：主角的目标、核心阻碍及故事最有吸引力的矛盾。
-3. 写出主角从初始状态，经关键变故，到最终变化的人物弧；核心人物写身份、特征、境遇、行动、结局方向。
-4. 组织建立、发展、高潮与收束的三幕结构，说明每幕功能、覆盖来源、对应集数及幕末转折。
-5. 按已确认总集数逐集编排；每集明确因果承接、冲突/关系/情绪变化、新信息与结束点。普通集建立下一集期待；终集兑现已确认结局，只有用户要求开放结局或续季时才保留后续悬念。
-6. 对每一处保留、压缩、合并或删除说明依据，避免只把章节平均分配到集数。
-7. 为关键反转登记预埋信息与兑现位置；揭晓必须有前置依据，不能改写未获允许的人设。
-8. 项目确有付费或发行卡点要求时按已确认配置设计；未要求时不强加营销节奏。
+1. Según [Operación de lienzo](canvasOperations.md), releé los nodos reales; si ya hay esqueleto, entiende antes de modificar localmente.
+2. En una frase, fija el núcleo de la historia: la meta del protagonista, el impedimento central y la contradicción más atractiva.
+3. Escribe el arco del personaje desde el estado inicial, pasando por el acontecimiento clave, hasta el cambio final; en los personajes centrales: identidad, rasgos, situación, acciones y dirección del final.
+4. Organiza la estructura de tres actos — establecimiento, desarrollo, clímax y cierre — explicando la función de cada acto, la fuente que cubre, los episodios correspondientes y el giro de final de acto.
+5. Ordena episodio por episodio según el total confirmado; cada episodio con causalidad de enlace, conflicto/relación/cambio emocional, información nueva y punto de cierre. Los episodios normales crean expectativa para el siguiente; el final cobra el final ya confirmado; solo si el usuario pide final abierto o segunda temporada se conserva el suspense posterior.
+6. Para cada conservación, compresión, fusión o borrado, explica el fundamento; evita repartir capítulos por igual entre episodios.
+7. Registra para cada giro clave la información sembrada y el lugar de cobertura; el descubrimiento debe tener base previa; no reescribas perfiles no autorizados.
+8. Si el proyecto exige puntos de pago o distribución, diseña según la configuración confirmada; sin exigencia, no impongas ritmo de marketing.
 
-## 写入剧本画布
+## Escritura en el lienzo de guion
 
-默认位置为工作区 `画布/剧本.json`；所有骨架与全部集数的大纲都在这一总画布。
+Ubicación por defecto: `Lienzos/guion.json` del espacio de trabajo; todo el esqueleto y las escaletas de todos los episodios van en este lienzo maestro.
 
-- “故事骨架”节点：故事核、欲望与阻碍、人物弧的关键事件、五要素小传、能力边界/代价、说话方式、出场设计、三幕结构。
-- “分集大纲”节点或按集分组的节点：来源处理、目标/阻碍/选择/结果、情绪变化、新信息及观众与角色的知情差、结尾期待。
-- “改编决策记录”节点：全局删减依据、伏笔来源与预埋/揭晓位置、适用的发行卡点。
-- “叙事方法决策”节点：主/辅助类型、选用的段落节拍、关系或权力变化、具体表演动作、声音意图及放弃的模板与原因；不能只写类型标签。
-- 更新对应的已有节点，并按 [画布操作](canvasOperations.md) 保留真实节点定位。
+- Nodo "esqueleto de historia": núcleo, deseo e impedimento, eventos clave del arco, biografía de cinco elementos, límites de capacidad/costo, manera de hablar, diseño de aparición, estructura de tres actos.
+- Nodo "escaleta por episodio" o nodos agrupados por episodio: tratamiento de la fuente, objetivo/impedimento/elección/resultado, cambio emocional, información nueva y brecha de conocimiento entre público y personajes, expectativa de cierre.
+- Nodo "registro de decisiones de adaptación": fundamento de recortes globales, origen de pistas y ubicación de siembra/descubrimiento, puntos de distribución aplicables.
+- Nodo "decisiones de método narrativo": tipo principal/auxiliar, compases de segmento elegidos, cambios de relación o poder, acciones concretas de actuación, intención sonora y plantillas descartadas con motivo; sin solo etiquetas de tipo.
+- Actualiza los nodos existentes correspondientes y conserva la ubicación real de los nodos según [Operación de lienzo](canvasOperations.md).
 
-逐集大纲最少包含：
+La escaleta por episodio incluye como mínimo:
 
-| 集号 | 集标题 | 来源范围 | 戏剧功能 | 场景核心 | 来源处理及理由 | 结束点与期待/收束 |
+| Episodio | Título | Alcance de fuente | Función dramática | Núcleo de escena | Tratamiento de fuente y razón | Cierre y expectativa/cierre |
 |---|---|---|---|---|---|---|
-| 单个整数 | 本集标题 | 真实章/段 | 本集作用 | 主要冲突与变化 | 保留/压缩/合并/删除 | 下一步期待或终集兑现 |
+| Entero único | Título del episodio | Capítulo/párrafo real | Papel del episodio | Conflicto y cambio principales | Conservar/comprimir/fusionar/borrar | Expectativa siguiente o cobertura del final |
 
-总集数较多时先写总览，再展开首集、幕末转折集、高潮集及用户指定集；总览仍须一行一集，不用范围行代替多个集数。
+Con muchos episodios, escribe primero el panorama general y después desarrolla el primero, los de final de acto, el de clímax y los que designe el usuario; el panorama sigue con una fila por episodio; sin filas de rango que sustituyan a varios episodios.
 
-## 质量门与确认
+## Puerta de calidad y confirmación
 
-- 分集数量恰好等于配置，不跳号、不重复；一章拆成多集时注明各集使用片段。
-- 全部来源均有明确去向，包括被删内容；无不存在的章节或未经允许的新情节。
-- 人物动机和变化成立；三幕因果连贯；每集有实质推进和适合本项目的结束点。
-- 预计篇幅适合目标时长；删减记录与分集内容一致；反转能追溯到预埋依据。
-- 按编剧方法的审核维度定位问题：欲望与阻碍是否成立、人物选择是否带来后果、各集是否新增信息/情绪/关系，类型节拍是否实际落到集数和场景。
-- 写入后回读成果，独立检查上述问题，向用户展示方案摘要、具体问题与建议。
-- 等待用户明确通过、指定修改或重做；评分、内部自检通过均不能代替用户确认。
-- 局部修改只更新受影响的集、人物或决策，同时检查上下集和主线连贯性。
+- El número de episodios es exactamente igual al configurado; sin saltos ni repeticiones; al partir un capítulo en varios episodios, indica qué fragmento usa cada uno.
+- Todas las fuentes tienen destino claro, incluido lo borrado; sin capítulos inexistentes ni tramas nuevas sin permiso.
+- La motivación y el cambio de los personajes se sostienen; la causalidad de tres actos coherente; cada episodio con avance real y cierre adecuado al proyecto.
+- La extensión estimada encaja con la duración objetivo; el registro de recortes coincide con el contenido de los episodios; los giros se rastrean hasta la base sembrada.
+- Ubica los problemas con las dimensiones de revisión del método de guion: si deseo e impedimento se sostienen, si las elecciones traen consecuencias, si cada episodio añade información/emoción/relación, si los compases de tipo caen de verdad en episodios y escenas.
+- Tras escribir, releé los resultados, revisa estos puntos de forma independiente y muestra al usuario el resumen, los problemas concretos y las sugerencias.
+- Espera la aprobación explícita del usuario, indicación de cambio o rehacer; una puntuación o una autoverificación superada no sustituyen la confirmación.
+- Una modificación local solo actualiza los episodios, personajes o decisiones afectados; a la vez revisa la continuidad con los episodios vecinos y la línea principal.
 
-确认后进入 [改编策略](adaptationStrategy.md)。
+Tras confirmar, entra en [Estrategia de adaptación](adaptationStrategy.md).
 
-## 旧版依据
+## Base de la versión antigua
 
-`data/skills/script_execution_skeleton.md`、`data/skills/script_agent_supervision.md`、`data/skills/script_agent_decision.md`。
+`data/skills/script_execution_skeleton.md`, `data/skills/script_agent_supervision.md`, `data/skills/script_agent_decision.md`.

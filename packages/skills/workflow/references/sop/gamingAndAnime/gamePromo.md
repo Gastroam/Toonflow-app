@@ -1,127 +1,127 @@
-# 游戏PV
+# PV de juego
 
-只干一件事：**让人想玩**。素材是实机还是 CG 决定可信度，卖点只留一个决定记忆点。
+Una sola cosa: **que quieras jugar.** Si el material es de juego real o CG decide la credibilidad; el punto de venta se queda con uno solo para que quede en la memoria.
 
-## 一、适用 / 不适用
+## 1. Cuándo aplica / no aplica
 
-- 适用：概念预告、玩法预告、上市预告、版本更新预告、实机演示片；目的是让人预约、加愿望单、下载、回坑；15–180 秒。
-- 不适用：玩的过程与高光 → `gameplayEdit.md`；只讲一个角色 → `characterShort.md`；拿现成作品重剪 → `fanEdit.md`；卖货、留资、投信息流 → `ecommerceAds/`。
-- **一句话判据：看完知道"这游戏怎么玩"和"下一步做什么"吗？** 只有氛围、没有动作，先补核心玩法与行动号召。游戏连一段能录的画面都没有，先出概念案并标"非实机"。
+- Aplica: avance conceptual, avance de jugabilidad, avance de lanzamiento, avance de actualización, demostración de juego real; meta: reservar, agregar a deseos, descargar, volver al juego; 15–180 s.
+- No aplica: el proceso de juego y los highlights → `gameplayEdit.md`; un solo personaje → `characterShort.md`; recortar obra existente → `fanEdit.md`; venta, captación de datos y pauta en feed → `ecommerceAds/`.
+- **Criterio en una frase: al terminar, ¿sabes "cómo se juega" y "qué hago ahora"?** Solo ambiente y sin acción: primero sumar el juego núcleo y la llamada a la acción. Si el juego ni tiene una escena grabable, primero sacar el concepto y marcarlo "no es juego real".
 
-## 二、开工必问
+## 2. Preguntas de arranque
 
-一次一个，已知的跳过。
+Una a la vez; lo conocido se salta.
 
-1. 做哪种预告：概念预告、玩法演示、上市预告、版本更新，还是 30 秒短版？——决定比例、时长、节奏。
-2. 看完做什么：预约、加愿望单、下载、更新，还是只是记住？——决定最后 5 秒。
-3. 素材是实机、CG，还是两者都有？——决定画面分工。
-4. 最想突出的那一个核心玩法或卖点是什么？——一条片子只卖一个。
+1. **¿Qué tipo de avance**: conceptual, demostración de jugabilidad, lanzamiento, actualización de versión o corto de 30 s? — Decide proporción, duración y ritmo.
+2. **¿Qué se hace al terminar**: reservar, agregar a deseos, descargar, actualizar o solo recordar? — Decide los últimos 5 s.
+3. **¿El material es de juego real, CG o ambos?** — Decide el reparto de imágenes.
+4. **¿Cuál es el único juego núcleo o punto de venta que quieres destacar?** — Una pieza, un solo punto de venta.
 
-两次都"都行"，落保守值：横版 60 秒上市预告，说明可推翻；卖点问不出来，给两个方向让他挑。
+Si dos veces responde "lo que sea", valor conservador: lanzamiento horizontal de 60 s; se puede revertir; si no sale el punto de venta, dar dos direcciones a elegir.
 
-## 三、规格
+## 3. Especificaciones
 
-| 项 | 出发值 | 备注 |
+| Elemento | Valor de partida | Nota |
 |---|---|---|
-| 时长 | 概念 60–120 秒；玩法 60–180 秒；上市 60 秒；版本更新 45 秒；短版 30 秒；短片式 20–45 秒 | 按预告用途选档 |
-| 版本 | 横版与竖版各出一条母版 | 竖版重新构图，关键信息进中间六成 |
-| 单镜 | 主镜 1–3 秒，高光镜 0.5–1 秒 | 第 1 帧就在动，2 秒内给出一句看得懂的话 |
+| Duración | Concepto 60–120 s; jugabilidad 60–180 s; lanzamiento 60 s; actualización 45 s; corto 30 s; tipo short 20–45 s | Elegir tramo según el uso del avance |
+| Versiones | Máster horizontal y máster vertical uno cada uno | La vertical se reencuadra; la información clave al tercio central |
+| Plano | Principal 1–3 s; highlight 0,5–1 s | El primer fotograma ya está en movimiento; en2 s, una frase que se entiende |
 
-## 四、结构
+## 4. Estructura
 
-60 秒上市预告：
+Avance de lanzamiento de 60 segundos:
 
-| 段落 | 时长 | 占比 | 这一段要完成什么 |
+| Segmento | Duración | Porcentaje | Qué debe lograr |
 |---|---|---|---|
-| 钩子 | 0–3 秒 | 0–5% | 全片最猛的一帧，配一句 3–7 字的话；不解释，不放 logo |
-| 世界与身份 | 3–9 秒 | 5–15% | 这是哪、你是谁、要干什么，一句话说清 |
-| 核心循环 | 9–27 秒 | 15–45% | 玩家实际会做什么：打、跑、解、建、抽；一段一个动作 |
-| 升级 | 27–45 秒 | 45–75% | 敌人更大、地图更深、代价更高；让"还有更多"看得见 |
-| 峰值 | 45–54 秒 | 75–90% | 全片最贵的一镜；音乐落最重的一拍 |
-| 收口 | 54–60 秒 | 90–100% | 标题卡 + 日期 + 一个动作指令 |
+| Gancho | 0–3 s | 0–5% | El fotograma más duro de la pieza + una frase de 3–7 caracteres; sin explicar, sin logo |
+| Mundo e identidad | 3–9 s | 5–15% | Dónde estás, quién eres, qué vas a hacer; en una frase |
+| Bucle núcleo | 9–27 s | 15–45% | Lo que el jugador hará de verdad: pelear, correr, resolver, construir, sortear; un segmento, una acción |
+| Escalada | 27–45 s | 45–75% | Enemigos más grandes, mapa más profundo, costo más alto; que "hay más" se vea |
+| Pico | 45–54 s | 75–90% | El plano más caro de la pieza; la música en el pulso más pesado |
+| Cierre | 54–60 s | 90–100% | Tarjeta de título + fecha + una instrucción de acción |
 
-30 秒投放版：钩子 0–3、核心循环 3–9、峰值 9–24（最贵的一镜连给两下）、收口 24–30 秒。
+Versión de pauta de 30 s: gancho 0–3, bucle núcleo 3–9, pico 9–24 (el plano más caro, dos veces), cierre 24–30.
 
-变体：概念、玩法预告把核心循环拉长、升级压短，没实机就明说"非实机画面"；版本更新从老玩家视角写"新增什么、什么时候、为什么回来"；短片式只保钩子、核心循环、收口。
+Variantes: concepto y jugabilidad alargan el bucle núcleo y comprimen la escalada; sin juego real, decir explícitamente "imágenes no son juego real"; la actualización se escribe desde la perspectiva del jugador viejo — "qué se añade, cuándo, por qué volver"; el tipo short solo conserva gancho, bucle núcleo y cierre.
 
-三条硬约束：一条片子只卖一个卖点；实机与 CG 让观众分得清；最后 5 秒给"下一步做什么"。
+Tres restricciones duras: una pieza, un solo punto de venta; que juego real y CG se distingan; los últimos 5 s dan "qué hago ahora".
 
-## 五、资产清单
+## 5. Lista de activos
 
-| 类型 | 数量 | 必须做板 | 说明 |
+| Tipo | Cantidad | ¿Placa obligatoria? | Descripción |
 |---|---|---|---|
-| 主角 / 关键角色 | 1–3 | 补 CG 时做 | 与实机模型同一设计，不另造第二版 |
-| 主场景 | 2–4 | 补 CG 时做（母版） | 一段一个地点 |
-| 标志武器 / 道具 | 1–2 | 视镜头 | 特写要看清结构时才做 |
-| logo 与标题卡 | 1 套 | 否 | 矢量源文件；后期合成，不交给模型画 |
-| 音乐、音效、字体 | 1 首 + 6–10 个 + 1–2 款 | 否 | 节拍与打击点清晰 |
+| Protagonista / personaje clave | 1–3 | Si hay CG de relleno | Mismo diseño que el modelo del juego real; sin crear una segunda versión |
+| Escenario principal | 2–4 | Si hay CG de relleno (máster) | Un lugar por segmento |
+| Arma / utilería insignia | 1–2 | Según el plano | Solo si el primer plano debe ver la estructura |
+| Logo y tarjeta de título | 1 juego | No | Archivo fuente vectorial; compuesto en posproducción; no se le entrega al modelo para dibujar |
+| Música, efectos y tipografía | 1 tema + 6–10 + 1–2 | No | Ritmo y puntos de golpe claros |
 
-实机为主时不做新板；生成只补实机拍不到的 CG 段与氛围镜。
+Con juego real como base, sin placas nuevas; la generación solo rellena segmentos de CG y planos de ambiente que el juego real no puede grabar.
 
-## 六、方法论调用
+## 6. Invocación de metodología
 
-以下文件都在 `references/methods/`。
+Todos los archivos están en `references/methods/`.
 
-| 阶段 | 读 | 本类目怎么用 |
+| Fase | Leer | Cómo se usa en esta categoría |
 |---|---|---|
-| S1 | [脚本与口播](../../methods/scriptsAndNarration.md) 一、二、三 | 不写故事，写卖点清单：只留一个主卖点，其余降为支撑；60 秒节拍表 |
-| S2–S3 | [资产设计](../../methods/assetDesign.md) 三至七 | 补 CG 时角色板与实机模型对齐；板的身份优先于风格 |
-| S4 | [分段与装配](../../methods/segmentationAndAssembly.md) 二、三、六、七；[镜头设计](../../methods/shotDesign.md) 二、七；[表演与动作](../../methods/actingAndMovement.md) 十、十一 | 按所选模型单次上限算条数，高光镜单独一条方便重跑；打斗写接触五段与打击感 |
-| S5 | [生成与返修](../../methods/generationAndRevision.md) 一 | 先拼一版无声粗剪确认节奏，再生成；CG 与实机分开跑 |
-| S6 | [声音](../../methods/sound.md) 六、九 | 音乐先定，剪辑点贴拍；音效只补画面里没有的 |
+| S1 | [Guion y voz en off](../../methods/scriptsAndNarration.md) 1, 2, 3 | Sin historia; lista de puntos de venta: un solo punto principal, el resto a apoyos; tabla de tiempos de 60 s |
+| S2–S3 | [Diseño de activos](../../methods/assetDesign.md) 3 a 7 | Al sumar CG, la placa del personaje se alinea con el modelo del juego real; la identidad de la placa va antes que el estilo |
+| S4 | [Segmentación y armado](../../methods/segmentationAndAssembly.md) 2, 3, 6, 7; [Diseño de planos](../../methods/shotDesign.md) 2, 7; [Actuación y movimiento](../../methods/actingAndMovement.md) 10, 11 | El número de piezas según el límite por uso del modelo; los highlights en pieza aparte para volver a correr; en las peleas, escribir los cinco tiempos del contacto y el impacto |
+| S5 | [Generación y revisión](../../methods/generationAndRevision.md) 1 | Primero montar una versión muda para confirmar el ritmo; CG y juego real por separado |
+| S6 | [Sonido](../../methods/sound.md) 6, 9 | La música primero; los cortes pegados al compás; los efectos solo suman lo que la imagen no tiene |
 
-本类目用不上：故事与剧作（除非是剧情向概念片）。
+De esta categoría no se usan: historia y dramaturgia (salvo concepto con trama).
 
-## 七、制作流程
+## 7. Flujo de producción
 
-| 阶段 | 本类目做什么 | 产出 |
+| Fase | Qué hace esta categoría | Entregable |
 |---|---|---|
-| S0 | 定时长与条数；问清实机还是 CG | 规格表 |
-| S1 | 卖点清单 + 节拍表 | 卖点表 + 节拍表 |
-| S2 | 只盘会入画的：录屏、角色、场景、logo、字体 | 资产表 |
-| S3 | 补 CG 时做角色与场景板 | 已采用资产 |
-| S4 | 补 CG 段提示词 | 逐条提示词 |
-| S5 | 无声粗剪 → 生成 → 拼接 | 已采用片段 |
-| S6 | 音乐、音效、标题卡 | 混音版 |
-| S7 | 横竖版与各时长分别验收 | 各版本成片 |
+| S0 | Fijar duración y número de piezas; aclarar juego real o CG | Tabla de especificaciones |
+| S1 | Lista de puntos de venta + tabla de tiempos | Tabla de puntos de venta + tabla de tiempos |
+| S2 | Inventariar solo lo que entra en cuadro: captura, personajes, escenarios, logo, tipografía | Tabla de activos |
+| S3 | Si hay CG de relleno, placas de personaje y escenario | Activos adoptados |
+| S4 | Prompts de los segmentos de CG de relleno | Prompts pieza por pieza |
+| S5 | Montaje mudo → generación → ensamblaje | Clips adoptados |
+| S6 | Música, efectos, tarjeta de título | Versión mezclada |
+| S7 | Verificación por separado de versiones y duraciones | Pieza final por versión |
 
-## 八、验收清单
+## 8. Lista de verificación
 
-- [ ] 时长与第三节一致
-- [ ] 前 2 秒就在动，且有一句看得懂的话；没有 logo 开场、没有黑场
-- [ ] 全片只卖一个卖点，观众能一句话复述
-- [ ] 实机段与非实机段分得清
-- [ ] 最后 5 秒给了明确动作
-- [ ] 竖版没切掉准星、血条、字幕
+- [ ] Duración según el punto 3
+- [ ] En los 2 primeros s ya hay movimiento y una frase que se entiende; sin apertura con logo, sin pantalla negra
+- [ ] La pieza entera vende un solo punto de venta; el espectador lo repite en una frase
+- [ ] Los tramos de juego real y de no-real se distinguen
+- [ ] Los últimos 5 s dan una acción clara
+- [ ] En vertical no se cortó la mira, la barra de vida ni los subtítulos
 
-## 九、常见失败与修法
+## 9. Fallos comunes y solución
 
-| 症状 | 原因 | 修法 |
+| Síntoma | Causa | Solución |
 |---|---|---|
-| 看完不知道怎么玩 | 只堆氛围 | 补一段 12–18 秒的"你实际会做什么" |
-| CG 被当成实机 | 没做区分 | 加"非实机画面"角标，或把实机段提前 |
-| 竖版把血条切了 | 居中裁切 | 按竖版重新构图 |
-| 音乐很响但没劲 | 剪辑点没贴拍 | 先定曲打拍点，再摆镜头 |
-| 结尾停在氛围上 | 没有行动号召 | 收口固定三件：标题卡、日期、动作指令 |
-| 实机录屏里 UI 挡住主体 | 录屏没关调试与多余界面 | 录专用的干净画面版本，或后期遮挡 |
-| 上市日期写错 | 用了旧版物料 | 发行方书面确认最终日期 |
+| Al terminar no se sabe cómo se juega | Solo se apiló ambiente | Sumar un tramo de 12–18 s de "lo que harás de verdad" |
+| El CG se toma por juego real | Sin distinción | Añadir marca de "no es juego real" o adelantar los tramos reales |
+| En vertical se cortó la barra de vida | Recorte centrado | Reencuadrar en vertical |
+| La música fuerte pero sin empuje | Los cortes no van al compás | Primero fijar tema y marcar pulsos; después colocar planos |
+| El final se queda en ambiente | Sin llamada a la acción | Cierre fijo de tres: tarjeta de título, fecha, instrucción de acción |
+| En la captura, la interfaz tapa al sujeto | La captura traía depuración y demás interfaces | Grabar una versión limpia dedicada, o tapar en posproducción |
+| La fecha de lanzamiento, mal | Material de versión vieja | Confirmación escrita de la fecha final con el distribuidor |
 
-## 十、示例
+## 10. Ejemplo
 
-示例只演示用法，不是模板，项目内容按实际写；游戏是示意。
+El ejemplo solo muestra el uso; no es una plantilla. El contenido del proyecto se escribe con lo real; el juego es de muestra.
 
-- 需求："我们的独立游戏《守灯人》要上市了，做个 60 秒预告。"
-- 落值：实机为主，开头一段 CG 风暴；看完要"加愿望单"；卖点只留一个："夜里修灯，白天捡漂流物，灯灭了船就回不来"。
+- Necesidad: "Nuestro juego independiente «El Farolero» sale a la venta; queremos un avance de 60 s."
+- Valores: juego real como base, con un CG de tormenta al inicio; al terminar, "agregar a deseos"; un solo punto de venta: "de noche repara las lámparas, de día recoges lo que la marea trajo; si la luz se apaga, el barco no vuelve".
 
-| 时间 | 段落 | 放什么 |
+| Tiempo | Segmento | Qué se pone |
 |---|---|---|
-| 0–3 秒 | 钩子 | 一道巨浪砸向灯塔，灯闪了一下没灭；字幕"灯不能灭" |
-| 3–9 秒 | 世界与身份 | 你是孤岛上最后一个守灯人 |
-| 9–27 秒 | 核心循环 | 实机：夜里爬塔修灯，白天在沙滩捡零件 |
-| 27–45 秒 | 升级 | 风暴更大、零件更少、远处出现第一艘船 |
-| 45–54 秒 | 峰值 | 实机：灯重新亮起，光扫过海面，船调头靠岸 |
-| 54–60 秒 | 收口 | 标题卡 + 上市日期 + "加入愿望单" |
+| 0–3 s | Gancho | Una ola gigante golpea el faro; la luz parpadea pero no se apaga; subtítulo "la luz no se puede apagar" |
+| 3–9 s | Mundo e identidad | Eres el último farolero de una isla desierta |
+| 9–27 s | Bucle núcleo | Juego real: de noche subes a la torre a reparar la luz; de día recoges piezas en la playa |
+| 27–45 s | Escalada | Tormenta más fuerte, menos piezas, aparece el primer barco a lo lejos |
+| 45–54 s | Pico | Juego real: la luz se enciende de nuevo, el haz barre el mar, el barco se da la vuelta y fondea |
+| 54–60 s | Cierre | Tarjeta de título + fecha de lanzamiento + "agregar a deseos" |
 
-开头 0–3 秒的巨浪是 CG 生成，角落标"非实机画面"；9 秒以后全部实机，并标"实机画面"。
+La ola gigante de 0–3 s es de CG generado, con la marca "no es juego real" en la esquina; a partir de 9 s, todo es juego real, marcado "imágenes de juego real".
 
-最容易错的一处：开头的 CG 太好看，被当成实机。标清楚，并把实机段尽早放出来。
+El error más fácil: que el CG del inicio quede tan bonito que lo tomen por juego real. Marcálo claro y saca los tramos reales lo antes posible.

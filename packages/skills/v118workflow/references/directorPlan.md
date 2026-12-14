@@ -1,48 +1,48 @@
-# 单集导演规划
+# Plan de dirección del episodio
 
-只处理当前已确认的一集。完整顺序与阶段授权见 [SKILL.md](../SKILL.md)，画布操作见 [canvasOperations.md](canvasOperations.md)。
+Solo se procesa el episodio actual ya confirmado. El orden completo y la autorización por fase están en [SKILL.md](../SKILL.md); la operación de lienzo en [canvasOperations.md](canvasOperations.md).
 
-开始前读取 [镜头知识](knowledge/shotCraft.md) 的“分场与表演依据”和 [叙事类型](knowledge/narrativeGenres.md) 中已确认的类型，回读剧本画布中的叙事方法决策与本集创作决策，用其方法完成下面的分场、情绪和表演规划。视觉风格只复用资产阶段已确认的 [风格条目](knowledge/visualStyles.md)，不在导演阶段重新选类型、画风或提前拆镜。已有定稿但没有方法记录时，只分析原文已有的线索、关系和情绪，不补造创作意图或剧情。
+Antes de empezar, lee "división de escenas y base de actuación" de [Conocimiento de planos](knowledge/shotCraft.md) y el tipo confirmado en [Tipos narrativos](knowledge/narrativeGenres.md); releé del lienzo de guion las decisiones de método narrativo y las decisiones creativas de este episodio y cumple el plan de escenas, emoción y actuación con sus métodos. Del estilo visual solo se reutilizan las [entradas de estilo](knowledge/visualStyles.md) confirmadas en la fase de activos; en la fase de dirección no se re-elige tipo, estilo ni se desglosan planos antes de tiempo. Si ya hay cierre pero no registro de métodos, analiza solo las pistas, relaciones y emociones existentes en el texto; no inventes intención creativa ni trama.
 
-## 输入与落点
+## Entradas y destino
 
-- 正式剧本来自 `画布/剧本.json` 中该集已确认节点，记录其实际节点标识和版本。
-- 从 `画布/资产.json` 读取该集可用资产及已确认状态；只核对真实名称和引用，不在此创建资产。
-- 导演规划、审阅意见和确认记录写入该集画布，例如 `画布/分集/第001集.json`。
-- 已有规划先读取再修改；保留未受本次修订影响的内容，不能凭聊天摘要覆盖画布。
+- El guion oficial sale del nodo confirmado de este episodio en `Lienzos/guion.json`; registra su identificador real y versión.
+- Lee de `Lienzos/activos.json` los activos disponibles de este episodio y su estado confirmado; solo coteja nombres y referencias reales; aquí no se crean activos.
+- El plan de dirección, las notas de revisión y el registro de confirmación se escriben en el lienzo de este episodio, por ejemplo `Lienzos/episodios/ep001.json`.
+- Si ya existe un plan, léelo antes de modificar; conserva lo no afectado por esta revisión; no sobrescribas el lienzo con un resumen del chat.
 
-## 方法
+## Método
 
-1. 按剧本已有场标拆场；没有场标时，以地点改变、时间跳变或连续戏结束为界。
-2. 按叙事顺序编号 `Sc1、Sc2……`，覆盖全部场次，不新增场内情节。
-3. 逐场统计台词条数与字数，包含对白、独白、OS、VO 和需要传达的文字信息；无台词记零。
-4. 逐场记录 0～10 的情绪浓度与一句话情绪基调，有推进时写明起点和终点。
-5. 将关键情感瞬间转成剧本有依据的视线、呼吸、姿态与动作幅度；把一致性锚点、空间距离、具体环境声源和易错处写成下游可落实的注意事项，不以情绪词库增加摔物、哭泣或新对白。
-6. 只在时空跨度或情绪落差需要衔接时提出场间过渡；可直接相接的场次无需硬加过场。
-7. 新增的连接动作或空镜必须明确标为「拟增补过渡」，说明连接哪两场，等待用户确认。
+1. Divide las escenas según los marcadores ya presentes en el guion; sin marcadores, usa cambio de locación, salto temporal o el fin de una escena continua como límite.
+2. Numera en orden narrativo `Sc1、Sc2……`; cubre todas las escenas; sin trama nueva dentro de la escena.
+3. Cuenta por escena el número de líneas y de caracteres de diálogo, incluidos diálogo, monólogo, OS, VO y la información textual que haya que transmitir; sin diálogo, cuenta cero.
+4. Registra por escena la concentración emocional de0 a10 y el tono en una frase; con progresión, escribe inicio y fin.
+5. Convierte los momentos emocionales clave en mirada, respiración, postura y amplitud de acción con base en el guion; escribe anclas de coherencia, distancias espaciales, fuentes concretas de sonido de entorno y puntos de error como notas ejecutables para el downstream; sin sumar lanzamiento de objetos, lloros ni diálogos nuevos desde un banco de palabras emocionales.
+6. Propón transiciones entre escenas solo cuando el salto de espacio-tiempo o la caída emocional lo pidan; las escenas que se pueden encadenar directamente no llevan pasaje forzoso.
+7. Toda acción de enlace o plano vacío nuevo debe marcarse como "transición propuesta", indicando qué dos escenas conecta, esperando confirmación del usuario.
 
-导演规划负责分场、台词统计、情绪和注意事项，不提前写分镜表或启动媒体生成。
-光照与视觉风格沿用已确认资产；本阶段不另造冲突光影，不安排未经要求的配乐。
-台词原文仍以正式剧本为准，统计结果不能成为删改台词或压缩剧情的依据。
+El plan de dirección se ocupa de escenas, estadística de diálogo, emoción y notas; no escribe tabla de storyboard antes de tiempo ni arranca generación de medios.
+La iluminación y el estilo visual siguen los activos confirmados; en esta fase no se crean luces conflictivas ni se programa música no pedida.
+El texto de los diálogos sigue mandando el guion oficial; la estadística no sirve de base para borrar diálogos ni comprimir trama.
 
-## 写入的成果
+## Resultados escritos
 
-在本集画布建立或更新可阅读的导演规划，至少包含以下三部分：
+Crea o actualiza en el lienzo de este episodio un plan de dirección legible, con al menos estas tres partes:
 
-| 场次 | 场景名 | 台词条数 | 台词字数 | 情绪浓度 | 情绪基调 |
+| Escena | Nombre de locación | Líneas de diálogo | Caracteres de diálogo | Concentración emocional | Tono emocional |
 |---|---|---|---|---|---|
-| Sc1 | 剧本中的地点与当前戏 | 实际计数 | 实际计数 | 0～10 | 起点→终点 |
+| Sc1 | Locación del guion y escena actual | Conteo real | Conteo real | 0–10 | Inicio→fin |
 
-- 逐场注意事项：场次编号、情感瞬间及其可见表演依据、一致性锚点、空间距离、环境声源、易错提示；按本集实际内容写清类型方法如何落实，例如观众此时能知道哪条已有线索、喜剧反应需要何种停顿、家庭关系由哪个日常动作表达，没有的项可省略。
-- 场间过渡表：前后场次、过渡方式、具体衔接内容、是否属于拟增补；无需过渡时写「无」。
-- 来源记录：正式剧本节点及版本、涉及资产的真实引用、本次修订范围。
+- Notas por escena: número de escena, momento emocional y su base visible de actuación, anclas de coherencia, distancia espacial, fuentes de sonido de entorno, avisos de error; escribe con el contenido real de este episodio cómo se aplica el método del tipo, por ejemplo qué pista existente puede saber el espectador en ese momento, qué pausa necesita la reacción cómica, con qué acción cotidiana se expresa la relación familiar; los ítems inexistentes se pueden omitir.
+- Tabla de transiciones entre escenas: escena anterior/posterior, forma de transición, contenido concreto de enlace, si es propuesta; sin transición necesaria, escribe "ninguna".
+- Registro de origen: nodo y versión del guion oficial, referencias reales de activos implicados, alcance de esta revisión.
 
-## 回读与确认
+## Relectura y confirmación
 
-1. 写入后回读本集画布，检查场次不漏不重、编号连续、每场情绪与注意事项完整。
-2. 核对台词统计来源、表演依据及拟增补过渡，没有把情绪词库示例或创作建议混成已确认剧情。
-3. 向用户展示画布位置、分场摘要和需要决定的过渡，明确当前为「待确认」。
-4. 等待用户确认或提出修订；用户只确认部分时，仅标记该部分通过。
-5. 确认记录落在本集画布后停止，由主流程决定下一阶段，不自动分析或生成衍生资产。
+1. Tras escribir, releé el lienzo de este episodio; comprueba que las escenas no faltan ni se repiten, la numeración es continua y cada escena tiene emoción y notas completas.
+2. Coteja el origen de la estadística de diálogo, la base de actuación y las transiciones propuestas; no mezcles ejemplos del banco de palabras ni sugerencias creativas con trama confirmada.
+3. Muestra al usuario la ubicación del lienzo, el resumen de escenas y las transiciones por decidir; indica explícitamente que el estado es `pendiente de confirmación`.
+4. Espera la confirmación o las revisiones del usuario; si solo confirma una parte, marca esa parte como aprobada.
+5. Cuando el registro de confirmación quede en el lienzo del episodio, detente; el flujo principal decide la siguiente fase; no analices ni generes activos derivados automáticamente.
 
-来源与旧协议差异见 [sourceMap.md](sourceMap.md) 中的导演规划映射。
+El mapa con las diferencias del protocolo antiguo está en la mapeo del plan de dirección de [sourceMap.md](sourceMap.md).

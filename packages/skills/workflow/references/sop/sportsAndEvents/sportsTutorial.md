@@ -1,136 +1,136 @@
-# 运动教学
+# Enseñanza deportiva
 
-这是纠错题，不是演示题：观众来确认"我做的那个是不是错的"，核心交付是**正确与错误的同机位对照**。判据：找个没做过的人照做一遍，他能说出卡在第几步、卡在哪个关节；说不出，就是那一步没交代条件。
+Esto es un ejercicio de corrección, no de demostración: el espectador viene a confirmar "¿lo que hago yo está mal?"; el entregable central es **el contraste entre correcto e incorrecto con la misma cámara**. Criterio: que alguien que nunca lo hizo lo repita y pueda decir en qué paso se atasca y en qué articulación; si no puede, ese paso no dejó sus condiciones escritas.
 
-## 一、适用 / 不适用
+## 1. Cuándo aplica / no aplica
 
-- 适用：一个动作、一组训练、一次纠错、器械使用、热身与放松、跑姿与发力；单动作 120 秒、一组动作 180 秒。
-- 不适用：赛事高光 → `eventHighlights.md`；讲原理机制 → `educationalVideos/scienceExplainer.md`；带课时的系统课 → `educationalVideos/courseVideo.md`；医疗康复处方、用药与诊断 → 不属本 skill，指向专业人员。
-- **安全写在最前面，不写在最后一行**：
+- Aplica: un gesto, una serie de entrenamiento, una corrección, uso de aparatos, calentamiento y vuelta a la calma, postura de carrera y generación de fuerza; gesto único120 s, serie180 s.
+- No aplica: highlights de evento → `eventHighlights.md`; principios y mecanismos → `educationalVideos/scienceExplainer.md`; curso con clases → `educationalVideos/courseVideo.md`; prescripción de rehabilitación, medicación y diagnóstico → no pertenece a esta skill; dirigirse a profesionales.
+- **La seguridad se escribe al principio, no en la última línea**:
 
-| 安全项 | 必须写成 | 出现位置 |
+| Punto de seguridad | Cómo debe escribirse | Dónde aparece |
 |---|---|---|
-| 禁忌人群 | 具体到人：孕期、术后 6 个月内、膝关节急性疼痛期、未控制的高血压 | 片头安全段，字幕 + 口播 |
-| 停止信号 | 出现刺痛、眩晕、关节弹响伴痛、麻木就停 | 片头安全段 |
-| 疼痛处置 | 停练、冰敷 15 分钟、48 小时不缓解就医 | 结尾一屏，停留 ≥ 3 秒 |
-| 医疗边界 | 不诊断、不荐药、不给康复处方、不承诺疗效 | 全片 |
+| Contraindicaciones | Concretas: embarazo,6 meses de cirugía, dolor agudo de rodilla, hipertensión sin controlar | Tramo de seguridad de apertura; subtítulo + locución |
+| Señales de parada | Si aparece punzada, mareo, chasquido articular con dolor o entumecimiento, se para | Tramo de seguridad de apertura |
+| Manejo del dolor | Parar, hielo15 min, si en48 h no cede, acudir | Pantalla final, ≥3 s |
+| Límite médico | Sin diagnósticos, sin medicación, sin prescripción de rehabilitación, sin prometer eficacia | Toda la pieza |
 
-## 二、开工必问
+## 2. Preguntas de arranque
 
-一次一个。
+Una a la vez.
 
-1. 教哪个动作，学完怎么算做到了？——答不出判断标准，先别开工。
-2. 谁学：零基础、有基础、青少年、中老年？——决定强度、幅度与禁忌。
-3. 有没有伤病、手术史、孕期、心血管问题？——有就只做保守版，开头挂"先问医生"。
-4. 场地器材有什么，缺什么能替代？
+1. **¿Qué gesto se enseña y con qué se juzga que se logró?** — Si no sale el criterio, no se empieza.
+2. **¿Quién aprende**: cero bases, con bases, adolescentes, tercera edad? — Decide intensidad, rango y contraindicaciones.
+3. **¿Hay lesiones, cirugías, embarazo o problemas cardiovasculares?** — Si hay, solo versión conservadora, con "primero consulta al médico" al inicio.
+4. **¿Qué equipo y espacio hay y qué falta se puede sustituir?**
 
-"你看着办"就落：单动作 120 秒、3 个分解、1 个错误示范、正侧双机位、开头安全卡、只做自重不加负荷，说明可推翻。
+Si dicen "tú verás", se cierra así: gesto único120 s,3 desgloses,1 demostración de error, dos cámaras frontal y lateral, tarjeta de seguridad al inicio, solo peso corporal sin carga; se puede revertir.
 
-## 三、规格
+## 3. Especificaciones
 
-| 项 | 短版（单动作） | 长版（一组动作） |
+| Elemento | Corta (gesto único) | Larga (serie) |
 |---|---|---|
-| 时长 | 120 秒 | 180 秒 |
-| 机位 | 正面 + 侧面固定；纠错镜与正确镜同机位、同景别、同距离 | 同左 |
-| 单镜 | 一步一镜，镜内"进入 → 执行 → 停在结果" | 同左 |
-| 变速 | 只对等待与重复段加速并标倍数；关键动作原速 | 同左 |
-| 安全段 | 0–6 秒 | 0–9 秒 |
+| Duración | 120 s | 180 s |
+| Cámaras | Frontal + lateral fijas; el plano de corrección y el correcto con misma cámara, mismo encuadre, misma distancia | Igual |
+| Plano | Un paso, un plano; dentro, "entra → ejecuta → se detiene en el resultado" | Igual |
+| Velocidad | Solo se aceleran espera y repetición, marcando el factor; los gestos clave a velocidad normal | Igual |
+| Tramo de seguridad | 0–6 s | 0–9 s |
 
-## 四、结构
+## 4. Estructura
 
-| 段落 | 短版 | 长版 | 占比 | 这一段要完成什么 |
+| Segmento | Corta | Larga | Porcentaje | Qué debe lograr |
 |---|---|---|---|---|
-| 安全与准备 | 0–6 秒 | 0–9 秒 | 0–5% | 禁忌人群、停止信号、场地器材 |
-| 标准动作先行 | 6–18 秒 | 9–27 秒 | 5–15% | 先看做完什么样，一句"几步能学会" |
-| 分解 | 18–66 秒 | 27–99 秒 | 15–55% | 短版 3 步、每步 16 秒；长版 4 个动作、每个 18 秒 |
-| 完整串联 | 66–84 秒 | 99–126 秒 | 55–70% | 连起来原速做一遍，不切碎 |
-| 错误对照 | 84–108 秒 | 126–162 秒 | 70–90% | 短版 1 个错、长版 2 个；错一次给人看，再说怎么改 |
-| 自测与进阶 | 108–120 秒 | 162–180 秒 | 90–100% | 怎么知道做对了；加负荷的顺序 |
+| Seguridad y preparación | 0–6 s | 0–9 s | 0–5% | Contraindicaciones, señales de parada, equipo y espacio |
+| Primero el gesto correcto | 6–18 s | 9–27 s | 5–15% | Primero ver cómo queda terminado; una frase de "en N pasos se aprende" |
+| Desglose | 18–66 s | 27–99 s | 15–55% | Corta3 pasos de16 s; larga4 gestos de18 s |
+| Serie completa | 66–84 s | 99–126 s | 55–70% | Enlazar a velocidad normal, sin trocear |
+| Contraste de error | 84–108 s | 126–162 s | 70–90% | Corta1 error, larga2; se muestra el error una vez y después cómo corregirlo |
+| Autotest y progresión | 108–120 s | 162–180 s | 90–100% | Cómo saber que sale bien; el orden de sumar carga |
 
-每步三件套：做什么 → 变成什么样 → 怎么知道对了。例：「髋向后坐，膝盖对准第二脚趾 → 大腿接近与地面平行 → 从侧面看，膝盖朝着第二脚趾的方向、脚跟不离地、腰不塌」。
+Trío de cada paso: qué se hace → en qué se convierte → cómo se sabe que salió bien. Ejemplo: "la cadera se sienta atrás, la rodilla apunta al segundo dedo del pie → el muslo casi paralelo al suelo → de perfil, la rodilla en la dirección del segundo dedo, el talón sin despegarse, la espalda sin colapsar".
 
-两条说明：只教一次健身里的一段（准备、基本、放松）时，开头说清教哪段；加负荷顺序是先加每天时长、再加每周天数、最后加强度。
+Dos aclaraciones: si solo se enseña un tramo de la rutina (preparación, básico, vuelta a la calma), decirlo al inicio; el orden de sumar carga es primero tiempo diario, después días por semana y por último intensidad.
 
-## 五、资产清单
+## 5. Lista de activos
 
-| 资产 | 要不要 | 说明 |
+| Activo | ¿Necesario? | Descripción |
 |---|---|---|
-| 示范者 | 必须 | 真人实拍；同一个人、同一套衣服、同一双鞋 |
-| 场地 | 必须 | 地面材质、颜色、边界固定 |
-| 器械 | 关键器械必须 | 型号、重量、颜色一致 |
-| 安全卡 | 必须 | 后期模板：禁忌人群、停止信号、疼痛处置 |
+| Demostrador | Obligatorio | Persona real filmada; la misma persona, la misma ropa, los mismos zapatos |
+| Espacio | Obligatorio | Material, color y bordes del suelo fijos |
+| Aparatos | Los clave | Modelo, peso y color consistentes |
+| Tarjeta de seguridad | Obligatoria | Plantilla de posproducción: contraindicaciones, señales de parada, manejo del dolor |
 
-**示范动作一律真人实拍，不用生成替代**——生成的动作"看起来对、其实是错的"，会教人受伤。生成只补空镜与示意（如肌肉发力示意，标"示意"）。
+**El gesto demostrado se filma siempre en persona; sin sustituir con generación** — el gesto generado "parece correcto pero es incorrecto" y enseña a lesionarse. La generación solo rellena planos vacíos y esquemas (por ejemplo, esquema de esfuerzo muscular, marcado "esquema").
 
-## 六、方法论调用
+## 6. Invocación de metodología
 
-以下文件都在 `references/methods/`。
+Todos los archivos están en `references/methods/`.
 
-| 阶段 | 读 | 本类目怎么用 |
+| Fase | Leer | Cómo se usa en esta categoría |
 |---|---|---|
-| S1 | [脚本与口播](../../methods/scriptsAndNarration.md) 一、二、四、八 | 不写剧本，写步骤卡：每步一行动作、一行可见结果、一行判断标准 |
-| S2–S3 | — | 正确版与错误版同机位同场地准备；不做生成资产板 |
-| S4 | [镜头设计](../../methods/shotDesign.md) 二、六 | 机位开工前定死，全身入画、关节不裁；只给示意与空镜写提示词 |
-| S5 | [画布与交付](../../methods/canvasAndDelivery.md) 三 | 先拍最难那一步，能看清再补简单步 |
-| S6 | [声音](../../methods/sound.md) 九；[脚本与口播](../../methods/scriptsAndNarration.md) 四、六 | 字幕写动作指令，角度、次数、时长、组数单独一屏 |
+| S1 | [Guion y voz en off](../../methods/scriptsAndNarration.md) 1, 2, 4, 8 | Sin guion; tarjeta de pasos: una línea de acción, una de resultado visible, una de criterio |
+| S2–S3 | — | Versión correcta e incorrecta con misma cámara y mismo sitio preparados; sin placas de activos generados |
+| S4 | [Diseño de planos](../../methods/shotDesign.md) 2, 6 | Cámara fija definida antes de empezar; cuerpo completo en cuadro, articulaciones sin cortar; prompts solo para esquemas y planos vacíos |
+| S5 | [Lienzo y entrega](../../methods/canvasAndDelivery.md) 3 | Primero filmar el paso más difícil; cuando se vea claro, sumar los fáciles |
+| S6 | [Sonido](../../methods/sound.md) 9; [Guion y voz en off](../../methods/scriptsAndNarration.md) 4, 6 | Los subtítulos con la instrucción; ángulo, repeticiones, duración y series en una pantalla sola |
 
-本类目用不上：故事与剧作、资产设计、表演与动作、分段与装配。
+De esta categoría no se usan: historia y dramaturgia, diseño de activos, actuación y movimiento, y segmentación y armado.
 
-## 七、制作流程
+## 7. Flujo de producción
 
-| 阶段 | 本类目做什么 | 产出 |
+| Fase | Qué hace esta categoría | Entregable |
 |---|---|---|
-| S0 | 判断标准与风险清单（禁忌、停止信号）先定，答不出就停 | 规格 + 风险清单 |
-| S1 | 步骤卡 | 步骤卡 |
-| S2 | 示范者、场地、器械盘点 | 素材表 |
-| S3 | 安全卡与字幕模板 | 模板 |
-| S4 | 示意镜提示词（可空） | 补镜清单 |
-| S5 | 实拍：最难一步先拍；正确与错误同机位 | 素材 |
-| S6 | 指令字幕、数字屏、口播 | 混音版 |
-| S7 | 第八节清单 + 跟做测试 | 成片 |
+| S0 | Primero criterio y lista de riesgos (contraindicaciones, señales); si no se puede responder, se para | Especificaciones + lista de riesgos |
+| S1 | Tarjeta de pasos | Tarjeta de pasos |
+| S2 | Inventario de demostrador, espacio y aparatos | Tabla de material |
+| S3 | Tarjeta de seguridad y plantilla de subtítulos | Plantillas |
+| S4 | Prompts de planos de esquema (puede quedar vacío) | Lista de planos de relleno |
+| S5 | Filmado: primero el paso más difícil; correcto e incorrecto con misma cámara | Material |
+| S6 | Subtítulos de instrucción, pantalla de cifras, locución | Versión mezclada |
+| S7 | Lista del punto8 + prueba de seguimiento | Pieza final |
 
-## 八、验收清单
+## 8. Lista de verificación
 
-- [ ] 时长与六段占比按表
-- [ ] 安全四项齐，整段落在片头安全段内；疼痛处置在结尾停留 ≥ 3 秒
-- [ ] 每一步都有可见结果和判断标准
-- [ ] 错误示范数量够，且给了改法
-- [ ] 纠错镜与正确镜同机位、同景别、同距离
-- [ ] 全身可见，关节不被裁切
-- [ ] 关键动作原速，变速段标了倍数
-- [ ] 没有用生成替代示范动作
-- [ ] 跟做测试通过
+- [ ] Duración y porcentajes de los seis segmentos según la tabla
+- [ ] Los cuatro puntos de seguridad completos; todo el tramo dentro del tramo de seguridad de apertura; el manejo del dolor en el final ≥ 3 s
+- [ ] Cada paso con resultado visible y criterio
+- [ ] Demostraciones de error suficientes, con la corrección
+- [ ] El plano de corrección y el correcto con misma cámara, mismo encuadre, misma distancia
+- [ ] Cuerpo completo visible, articulaciones sin cortar
+- [ ] Gestos clave a velocidad normal; los tramos acelerados, con el factor marcado
+- [ ] Sin sustituir la demostración con generación
+- [ ] Prueba de seguimiento superada
 
-## 九、常见失败与修法
+## 9. Fallos comunes y solución
 
-| 症状 | 原因 | 修法 |
+| Síntoma | Causa | Solución |
 |---|---|---|
-| 照着做，做出来不一样 | 省略了角度、节奏、呼吸、起始位置 | 把隐含条件写成字幕数字 |
-| 只演对的 | 觉得错误示范不体面 | 补错误版，与正确版同机位 |
-| 动作看起来对其实错 | 用生成替代了示范 | 换真人实拍 |
-| 安全提示一闪而过 | 当片头 | 整段压进安全段，字幕与口播同时出 |
-| 竖版裁掉了脚 | 按横屏构图再裁 | 竖版重新取景，全身入画 |
-| 示范者动作太标准，新手做不到 | 只拍了专业版 | 补一个降低难度的版本（扶墙、减小幅度） |
-| 计数和口令对不上画面节奏 | 后期配口令 | 口令按示范实际节奏录，或现场同期录 |
+| Se repite y sale distinto | Faltan ángulo, ritmo, respiración o posición inicial | Escribir las condiciones implícitas como cifras en subtítulo |
+| Solo se muestra lo correcto | Pensar que la demo de error es mala educación | Sumar la versión incorrecta, con misma cámara que la correcta |
+| El gesto parece correcto pero es incorrecto | Se usó generación en vez de demostración | Cambiar a persona real filmada |
+| El aviso de seguridad parpadea | Se tomó como cabecera | Todo el tramo dentro del tramo de seguridad; subtítulo y locución a la vez |
+| En vertical se cortan los pies | Se recortó del horizontal | Reencuadrar en vertical; cuerpo completo |
+| El demostrador es demasiado perfecto para principiantes | Solo se filmó la versión profesional | Sumar una versión de menor dificultad (apoyado en la pared, menos rango) |
+| Las cuentas no coinciden con la imagen | El mandato se añadió en posproducción | Grabar el mandato al ritmo real de la demo o en directo |
 
-## 十、示例
+## 10. Ejemplo
 
-示例只演示用法，不是模板，项目内容按实际写。
+El ejemplo solo muestra el uso; no es una plantilla. El contenido del proyecto se escribe con lo real.
 
-- 需求："教零基础的人做徒手深蹲，别把膝盖做伤。"
-- 落值：单动作 120 秒；零基础成年人；自重不加负荷；正面 + 侧面双机位。
-- 判断标准："膝盖始终朝着第二脚趾的方向，脚跟不离地，背是一条直线，蹲到大腿接近与地面平行。"（膝盖略超过脚尖本身不算错，内扣和脚跟抬起才是）
+- Necesidad: "Enseñar sentadilla sin peso corporal a gente de cero bases; sin lesionar las rodillas."
+- Valores: gesto único120 s; adultos sin bases; solo peso corporal; dos cámaras frontal y lateral.
+- Criterio: "la rodilla siempre en la dirección del segundo dedo del pie, el talón sin despegarse, la espalda en línea recta, bajando hasta el muslo casi paralelo al suelo". (Que la rodilla pase un poco la punta del pie no es error; el error es que se vaya hacia adentro y el talón se despegue.)
 
-安全段（0–6 秒）字幕：膝关节急性疼痛期、术后 6 个月内、孕期不做；出现刺痛、关节弹响伴痛就停。
+Tramo de seguridad (0–6 s) subtítulo: no hacer con dolor agudo de rodilla, menos de6 meses de cirugía o embarazo; si aparece punzada o chasquido con dolor, parar.
 
-步骤卡（分解 18–66 秒，3 步各 16 秒）：
+Tarjeta de pasos (desglose18–66 s,3 pasos de16 s):
 
-| 步 | 做什么 | 变成什么样 | 怎么知道对了 |
+| Paso | Qué se hace | En qué se convierte | Cómo se sabe que salió bien |
 |---|---|---|---|
-| 1 | 双脚与肩同宽，脚尖略向外 | 两脚尖朝外约 15° | 低头看，膝盖和第二脚趾同一个方向 |
-| 2 | 髋向后坐，像要坐椅子 | 臀部后移，上身前倾 | 侧面看，背是一条直线 |
-| 3 | 蹲到大腿接近水平，脚跟发力站起 | 回到站立 | 全程脚跟没离地 |
+| 1 | Pies al ancho de hombros, puntas ligeramente afuera | Las puntas, unos15° afuera | Mirando abajo, rodilla y segundo dedo en la misma dirección |
+| 2 | La cadera se sienta atrás, como a sentarse en una silla | Trasero hacia atrás, torso inclinado | De perfil, la espalda en línea recta |
+| 3 | Bajar hasta el muslo casi horizontal; subir empujando con el talón | Se vuelve a la posición de pie | Todo el rango, el talón sin despegarse |
 
-错误对照（84–108 秒）：膝盖内扣——同机位先做错一次，再做对一次，字幕"膝盖跟着脚尖走"。
+Contraste de error (84–108 s): rodilla hacia adentro — con la misma cámara primero el error y después lo correcto; subtítulo "la rodilla sigue la dirección de los dedos".
 
-最容易错的一处：安全提示放在片尾。禁忌人群和停止信号必须在前 6 秒，字幕和口播同时出。
+El error más fácil: el aviso de seguridad al final. Las contraindicaciones y las señales de parada deben estar en los primeros6 s, con subtítulo y locución a la vez.

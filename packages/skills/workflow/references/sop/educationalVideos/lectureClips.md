@@ -1,127 +1,127 @@
-# 直播讲课剪辑
+# Cortes de clase en directo
 
-把**已经讲完的那堂课**重新切成能独立看的东西：一场直播、一次录屏、一段回放。不重讲，只决定刀落在哪。判据：任意切出来的一段，单独发给没听过的人，他 6 秒内知不知道自己在看什么？不知道，是边界切错了，不是剪辑不够花。
+Se vuelve a cortar **la clase ya dada** en algo que se puede ver solo: un directo, una grabación de pantalla, una repetición. No se vuelve a explicar; solo se decide dónde cae el cuchillo. Criterio: cualquier tramo recortado y enviado por separado a alguien que no la escuchó, ¿en6 s sabe qué está viendo? Si no, el límite está mal cortado, no falta ingenio en la edición.
 
-## 一、适用 / 不适用
+## 1. Cuándo aplica / no aplica
 
-- 适用：直播回放、录屏课、内训录像、讲座与公开课的二次剪辑；同一份素材要同时出"完整章节版"和若干条切片。
-- 不适用：还没发生的课 → `courseVideo.md` / `skillTutorial.md`；连麦卖货 → `ecommerceAds/livestreamClips.md`；访谈与圆桌 → `interviewPodcast.md`。
-- 主线是剪辑，生成只补示意图与演示动画；用户只要纯剪辑、不需要任何生成时，按 `sopRouting.md` 一说明边界。
+- Aplica: repetición de directos, cursos en pantalla, grabaciones de capacitación, clases magistrales y cursos abiertos en segunda edición; del mismo material salen a la vez "versión de capítulo completa" y varios cortes.
+- No aplica: clases que aún no han pasado → `courseVideo.md` / `skillTutorial.md`; venta por conexión → `ecommerceAds/livestreamClips.md`; entrevistas y mesas redondas → `interviewPodcast.md`.
+- La línea principal es la edición; la generación solo rellena esquemas y animaciones de demostración; si el usuario solo quiere edición pura sin generación, según `sopRouting.md` 1 se declara el límite.
 
-## 二、开工必问
+## 2. Preguntas de arranque
 
-一次一个，每个给两个具体选项。
+Una a la vez; a cada una, dos opciones concretas.
 
-1. **这次要交什么？** "一份章节化回放、6–10 条切片，还是都要？"
-2. **有课件吗？**——有课件，刀跟着翻页走；没有，只能跟着语音段落走。
-3. **切片偏向哪种：观点金句、问答，还是案例与操作演示？**
+1. **¿Qué se entrega esta vez?** "¿Una repetición por capítulos,6–10 cortes, o ambos?"
+2. **¿Hay presentación?** — Con presentación, el cuchillo sigue los cambios de página; sin ella, solo se puede seguir los bloques de voz.
+3. **¿Qué tipo de corte predomina: frases de opinión, preguntas y respuestas, o casos y demostraciones?**
 
-"你看着办"就落：一份章节化回放 + 6 条切片、按课件边界切，说明可推翻。
+Si dicen "tú verás", se cierra así: una repetición por capítulos +6 cortes, cortando en los cambios de página; se puede revertir.
 
-## 三、规格
+## 3. Especificaciones
 
-| 项 | 出发值 | 备注 |
+| Elemento | Valor de partida | Nota |
 |---|---|---|
-| 回放小节 | 8–15 分钟一节，每节 1–2 章 | 每节 2–4 个知识点 |
-| 章节 | 60 分钟切 6–10 章 | 每 6–10 分钟一个边界，边界落在翻页点 |
-| 切片类型 | 观点金句 30–90 秒；问答 2–5 分钟；案例 5–10 分钟；操作演示 3–8 分钟 | 每条必须归入一类 |
-| 字幕 | 横版每行 ≤ 20 字，一屏一行；竖版切片字号重定 | 不用错别字、异体字 |
-| 切点纪律 | 不从半句话处下刀；标题写成问句或结论，不用"震惊""必看" | |
+| Secciones de repetición | 8–15 min por sección,1–2 capítulos cada una | 2–4 puntos por sección |
+| Capítulos | De60 min,6–10 capítulos | Un límite cada6–10 min, cayendo en el cambio de página |
+| Tipos de corte | Frase de opinión30–90 s; pregunta y respuesta2–5 min; caso5–10 min; demostración3–8 min | Cada corte se clasifica en uno de los cuatro |
+| Subtítulos | En horizontal ≤20 caracteres por línea, una línea por pantalla; en vertical se redefine el tamaño | Sin errores tipográficos ni variantes gráficas |
+| Disciplina de corte | No cortar a media frase; títulos como pregunta o conclusión; sin "impactante" ni "imprescindible" | |
 
-## 四、结构
+## 4. Estructura
 
-两种交付两套结构，不混着做。
+Dos entregas, dos estructuras; no se mezclan.
 
-**完整回放**（按议程，边界由议程决定）：开场只留 ≤ 30 秒（讲者说"这堂课解决什么"，寒暄剪掉）；每章开头一页章节卡（章号 + 一句话结论，2 秒）；章内保留讲授与板书演示，删设备调试、喝水、找文件；结尾回顾清单 + 作业或下一步，落版 5 秒。
+**Repetición completa** (según la agenda; los límites los decide la agenda): la apertura solo conserva ≤30 s (el docente dice "qué resuelve esta clase"; los saludos se cortan); al inicio de cada capítulo, una tarjeta (número de capítulo + conclusión en una frase,2 s); dentro del capítulo se conservan exposición y pizarra, se borran ajustes de equipo, tragos de agua y búsqueda de archivos; al final, lista de repaso + tarea o siguiente paso, pantalla final5 s.
 
-**切片**（60 秒基准）：
+**Cortes** (base60 s):
 
-| 段落 | 时长 | 占比 | 这一段要完成什么 |
+| Segmento | Duración | Porcentaje | Qué debe lograr |
 |---|---|---|---|
-| 钩子 | 0–3 秒 | 0–5% | 结论先出，直接开口 |
-| 引导 | 3–9 秒 | 5–15% | 复用同一条 6 秒引导，交代"第几章、讲什么" |
-| 论证 | 9–45 秒 | 15–75% | 一个理由 + 一个演示或数据 |
-| 落点 | 45–60 秒 | 75–100% | 一句可执行的话，或"完整版在主页" |
+| Gancho | 0–3 s | 0–5% | Primero la conclusión; se habla de inmediato |
+| Guía | 3–9 s | 5–15% | Reutilizar siempre la misma guía de6 s: "capítulo X, qué trata" |
+| Argumento | 9–45 s | 15–75% | Un motivo + una demostración o un dato |
+| Destino | 45–60 s | 75–100% | Una frase accionable, o "versión completa en la página" |
 
-其他类型按时长伸缩论证段，钩子与落点仍占 5% 与 25%。
+Los demás tipos estiran o recortan el tramo de argumento; gancho y destino siguen con5 % y25 %.
 
-硬约束：刀跟着翻页走，不跟着语音停顿走（在切换点前 2–3 秒下刀）；切片前后各留 2–3 秒缓冲；每段开头只给一句上下文；标题写成问句或结论；一批切片同一条引导、同一套参数。
+Restricción dura: el cuchillo sigue a los cambios de página, no a las pausas de la voz (cortar2–3 s antes del cambio);2–3 s de colchón antes y después de cada corte; al inicio de cada tramo solo una frase de contexto; títulos como pregunta o conclusión; un lote de cortes con la misma guía y los mismos parámetros.
 
-## 五、资产清单
+## 5. Lista de activos
 
-| 资产 | 要不要 | 做板 | 说明 |
+| Activo | ¿Necesario? | Placa | Descripción |
 |---|---|---|---|
-| 课件与转写稿 | 必须 | — | 翻页时间点单记一份作切点依据；切点按稿核 |
-| 章节卡 / 关键词卡 | 必须 | 图形规范 | 一张模板全批同版式；一屏不超过 8 字 |
-| 片头与转场 | 必须 | 图形规范 | 统一 3–5 秒，不逐条定制 |
-| 示意图 / 演示动画 | 有难点就要 | 视情况 | 抽象机制才做；能实拍演示就别动画；生成的画面标"示意" |
+| Presentación y transcripción | Obligatorias | — | Los momentos de cambio de página se anotan aparte como base de cortes; los cortes se cotejan con la transcripción |
+| Tarjetas de capítulo / palabra clave | Obligatorias | Especificación gráfica | Una plantilla para todo el lote; máximo 8 palabras por pantalla |
+| Cabecera y transiciones | Obligatorias | Especificación gráfica | Unificados de 3–5 s; sin personalizar corte por corte |
+| Esquemas / animaciones de demostración | Si hay partes difíciles | Según el caso | Solo mecanismos abstractos; si se puede demostrar en vivo, no animación; lo generado se marca "esquema" |
 
-## 六、方法论调用
+## 6. Invocación de metodología
 
-以下文件都在 `references/methods/`。
+Todos los archivos están en `references/methods/`.
 
-| 阶段 | 读 | 本类目怎么用 |
+| Fase | Leer | Cómo se usa en esta categoría |
 |---|---|---|
-| S1 | [脚本与口播](../../methods/scriptsAndNarration.md) 一、四、六 | 产出两张表：章节表（按议程）+ 切片候选表（结论、反常识、数字、故事、争议各挑几条） |
-| S2–S3 | [资产设计](../../methods/assetDesign.md) 一；[光与色](../../methods/lightingAndColor.md) 六 | 示意图配色一次定死，跨镜不漂 |
-| S4 | [镜头设计](../../methods/shotDesign.md) 七；[提示词写法](../../methods/promptWriting.md) 一 | 只给补拍示意图与演示动画写；示意镜给死视角与距离（"垂直俯视，距桌面 40 厘米"），按"出现 → 标注 → 停留"三拍写 |
-| S5 | [画布与交付](../../methods/canvasAndDelivery.md) 三 | 先章节化，再切片；全批一次导出，参数统一 |
-| S6 | [声音](../../methods/sound.md) 九；[脚本与口播](../../methods/scriptsAndNarration.md) 六 | 去口癖与长停顿；全批响度统一 |
+| S1 | [Guion y voz en off](../../methods/scriptsAndNarration.md) 1, 4, 6 | Producir dos tablas: tabla de capítulos (según la agenda) + tabla de candidatos a corte (elegir unos cuantos de conclusión, contraintuitivo, cifra, historia y controversia) |
+| S2–S3 | [Diseño de activos](../../methods/assetDesign.md) 1; [Luz y color](../../methods/lightingAndColor.md) 6 | Colores de los esquemas fijados una vez; sin desviarse entre planos |
+| S4 | [Diseño de planos](../../methods/shotDesign.md) 7; [Redacción de prompts](../../methods/promptWriting.md) 1 | Solo para esquemas de relleno y animaciones de demostración; en el plano de esquema, encuadre y distancia fijos ("cenital perpendicular, 40 cm de la mesa"), en tres tiempos: "aparece → se anota → se sostiene" |
+| S5 | [Lienzo y entrega](../../methods/canvasAndDelivery.md) 3 | Primero capitarizar; después cortar; exportar el lote de una vez con parámetros unificados |
+| S6 | [Sonido](../../methods/sound.md) 9; [Guion y voz en off](../../methods/scriptsAndNarration.md) 6 | Quitar muletillas y pausas largas; sonoridad uniforme en todo el lote |
 
-本类目用不上：故事与剧作、表演与动作、分段与装配。
+De esta categoría no se usan: historia y dramaturgia, actuación y movimiento, y segmentación y armado.
 
-## 七、制作流程
+## 7. Flujo de producción
 
-| 阶段 | 本类目做什么 | 产出 |
+| Fase | Qué hace esta categoría | Entregable |
 |---|---|---|
-| S0 | 定交付形态与条数；拿到原片、课件、转写稿 | 规格 |
-| S1 | 章节表 + 切片候选表 | 两张表 |
-| S2 | 原片、课件、转写稿盘点 | 素材表 |
-| S3 | 章节卡、关键词卡、片头统一做一套 | 模板 |
-| S4 | 示意图与演示动画提示词（可空） | 补镜清单 |
-| S5 | 章节化 → 切片 | 回放 + 切片 |
-| S6 | 字幕、响度 | 字幕 + 混音 |
-| S7 | 回放与切片分开验收；附章节清单与已删清单 | 成片 + 附件 |
+| S0 | Definir forma de entrega y número de piezas; conseguir original, presentación y transcripción | Especificaciones |
+| S1 | Tabla de capítulos + tabla de candidatos a corte | Dos tablas |
+| S2 | Inventario de original, presentación y transcripción | Tabla de material |
+| S3 | Tarjetas de capítulo, de palabra clave y cabecera en un solo juego | Plantillas |
+| S4 | Prompts de esquemas y animaciones de demostración (puede quedar vacío) | Lista de planos de relleno |
+| S5 | Capitarizar → cortar | Repetición + cortes |
+| S6 | Subtítulos, sonoridad | Subtítulos + mezcla |
+| S7 | Repetición y cortes verificados por separado; adjuntar tabla de capítulos y lista de borrados | Pieza final + anexos |
 
-## 八、验收清单
+## 8. Lista de verificación
 
-- [ ] 任意一段单独看，6 秒内知道在讲什么
-- [ ] 没有一段从半句话开始；切片前后各留 2–3 秒
-- [ ] 每条切片归入四类之一，时长落在对应区间
-- [ ] 完整回放可跳章节；60 分钟切 6–10 章
-- [ ] 字幕行宽合适，术语与专名核对过
+- [ ] Cualquier tramo visto solo se entiende en 6 s
+- [ ] Ningún tramo empieza a media frase; cada corte tiene 2–3 s de colchón antes y después
+- [ ] Cada corte se clasifica en uno de los cuatro tipos y su duración cae en el rango
+- [ ] La repetición completa permite saltar de capítulo; de 60 min salen 6–10
+- [ ] Ancho de línea de subtítulos correcto; términos y nombres propios revisados
 
-## 九、常见失败与修法
+## 9. Fallos comunes y solución
 
-| 症状 | 原因 | 修法 |
+| Síntoma | Causa | Solución |
 |---|---|---|
-| 切片点开不知道在讲什么 | 按语音停顿切，切在半句 | 改按翻页切，切换点前 2–3 秒下刀 |
-| 一批切片像八场活动 | 每条单独做片头 | 固定一条 6 秒引导，全批复用 |
-| 前 30 秒没信息 | 寒暄、调试都留着 | 从"这堂课解决什么"那句开始 |
-| 章节卡标题是名词短语 | 照抄 PPT 标题 | 改成问句或结论："预算从哪一项开始算？" |
+| Al abrir el corte no se sabe de qué habla | Se cortó en una pausa de la voz, a media frase | Cortar según cambio de página, 2–3 s antes del punto de cambio |
+| Un lote parece de ocho eventos distintos | Cada corte con cabecera propia | Fijar una guía de 6 s y reutilizarla en todo el lote |
+| Los primeros 30 s no informan | Saludos y ajustes incluidos | Empezar por la frase "qué resuelve esta clase" |
+| El título de capítulo es un sintagma nominal | Copiar el título del PPT | Cambiarlo a pregunta o conclusión: "¿por qué gasto se calcula primero?" |
 
-## 十、示例
+## 10. Ejemplo
 
-示例只演示用法，不是模板，项目内容按实际写。
+El ejemplo solo muestra el uso; no es una plantilla. El contenido del proyecto se escribe con lo real.
 
-- 需求："一场 60 分钟的直播课《新手怎么做年度预算》，有 PPT，想剪回放和切片。"
-- 落值：章节化回放 1 份 + 6 条切片；按翻页切。
-- 一句话：任意一段单独发出去，6 秒内知道"这是在讲预算的哪一步"。
+- Necesidad: "Una clase en directo de60 min «Cómo hacer presupuesto anual como principiantes», con PPT; quiero repetición y cortes."
+- Valores: repetición por capítulos1 +6 cortes; cortar en los cambios de página.
+- Frase: cualquier tramo enviado suelto, en6 s se sabe "en qué paso del presupuesto va".
 
-章节表（按翻页点切）：
+Tabla de capítulos (corte según cambio de página):
 
-| 章 | 结论式标题 | 原片时间码 | 翻页点 |
+| Capítulo | Título conclusivo | Código de tiempo | Página |
 |---|---|---|---|
-| 开场 | 这堂课帮你做出第一份年度预算 | 00:02:10–00:02:40 | 第 2 页 |
-| 1 | 预算先从固定支出算起 | 00:02:40–00:10:30 | 第 3 页 |
-| 2 | 每月留 10% 当"意外" | 00:10:30–00:18:50 | 第 8 页 |
-| 3 | 年度大项拆到每个月 | 00:18:50–00:27:20 | 第 12 页 |
+| Apertura | Esta clase te ayuda a hacer tu primer presupuesto anual | 00:02:10–00:02:40 | Página 2 |
+| 1 | El presupuesto empieza por los gastos fijos | 00:02:40–00:10:30 | Página 3 |
+| 2 | Reserva un 10 % mensual para "imprevistos" | 00:10:30–00:18:50 | Página 8 |
+| 3 | Los grandes gastos anuales se reparten mes a mes | 00:18:50–00:27:20 | Página 12 |
 
-切片候选：
+Candidatos a corte:
 
-| 切片 | 类型 | 时长 | 来源 |
+| Corte | Tipo | Duración | Origen |
 |---|---|---|---|
-| "为什么要先算固定支出" | 观点金句 | 50 秒 | 第 1 章 00:04:12 起，翻页前 2 秒下刀 |
-| 学员问"工资不固定怎么办" | 问答 | 3 分钟 | 第 2 章 00:15:30 起 |
+| "Por qué calcular primero los gastos fijos" | Frase de opinión | 50 s | Capítulo 1 desde 00:04:12; cortar 2 s antes del cambio de página |
+| Alumno: "¿y si mi sueldo no es fijo?" | Pregunta y respuesta | 3 min | Capítulo 2 desde 00:15:30 |
 
-最容易错的一处：刀落在讲者停顿处，新片段第一秒是"嗯……"。改在翻页前 2–3 秒下刀，第一秒就有人在说话。
+El error más fácil: el cuchillo cae en la pausa del docente y el nuevo tramo empieza con "eh…". Cortar 2–3 s antes del cambio de página: en el primer segundo ya hay alguien hablando.

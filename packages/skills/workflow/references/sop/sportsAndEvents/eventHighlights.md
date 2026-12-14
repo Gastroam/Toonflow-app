@@ -1,125 +1,125 @@
-# 赛事集锦
+# Resumen de evento deportivo
 
-只做**已发生的事的排序**。判据：静音播前 3 秒，看不看得出谁赢了？看不出就重排结果条；看得出但回合之间说不出因果，就重剪回合组。
+Solo se hace **el orden de lo ya ocurrido**. Criterio: en silencio, en los primeros 3 s, ¿se ve quién ganó? Si no, reordena la barra de resultado; si se ve pero entre jugadas no se entiende la causalidad, vuelve a montar el grupo de jugadas.
 
-## 一、适用 / 不适用
+## 1. Cuándo aplica / no aplica
 
-- 适用：单场高光、轮次与赛季回顾、球员个人集锦、赛事周报；竖屏切片 60–90 秒，横屏全场集锦 3–8 分钟。
-- 不适用：完整回放与战术长片；赛前造势 → `eventPreview.md`；球迷情绪 → `fanSupport.md`；动作拆解 → `sportsTutorial.md`。
-- 主线是剪辑；只要剪辑、不需要任何生成时，按 `sopRouting.md` 一说明边界。
+- Aplica: highlights de un partido, repaso de jornada y temporada, resumen individual de jugador, semanario de evento; corte vertical de 60–90 s, highlight horizontal de 3–8 min.
+- No aplica: repetición completa y piezas largas de táctica; previa → `eventPreview.md`; emoción de la afición → `fanSupport.md`; desglose de gestos → `sportsTutorial.md`.
+- La línea principal es la edición; quien solo necesita edición sin generación, según `sopRouting.md` 1 se declara el límite.
 
-## 二、开工必问
+## 2. Preguntas de arranque
 
-一次一个。
+Una a la vez.
 
-1. 结果是什么：比分、逆转、个人纪录？写成一句话。——决定前 3 秒放什么。
-2. 给谁看：本队球迷、中立观众、没看比赛的人？——三种人的"结果"定义不一样。
-3. 手上有几路机位、有没有现场声或解说音轨？——决定剪辑与混音方式。
-4. 做一条，还是"主片 + 切片组"？——决定时长档位。
+1. **¿Cuál es el resultado**: marcador, remontada o récord personal? Escrito en una frase. — Decide qué va en los primeros 3 s.
+2. **¿Para quién**: afición del equipo, espectador neutral o quien no vio el partido? — El "resultado" de esos tres se define distinto.
+3. **¿Cuántas cámaras tienes y hay sonido directo o pista de comentarista?** — Decide el montaje y la mezcla.
+4. **¿Una pieza o "pieza principal + grupo de cortes"?** — Decide los tramos de duración.
 
-答不上来落保守值：竖屏 60 秒短版、给中立观众看，说明可推翻。
+Si no se puede responder, valor conservador: vertical de 60 s, para espectador neutral; se puede revertir.
 
-## 三、规格
+## 3. Especificaciones
 
-| 项 | 短版（竖屏切片） | 长版（横屏全场） |
+| Elemento | Corta (corte vertical) | Larga (horizontal completa) |
 |---|---|---|
-| 时长 | 60–90 秒 | 3–8 分钟 |
-| 结果出现 | 前 3 秒 | 前 15 秒 |
-| 回合数 | 3–6 个，每个 8–12 秒 | 9–24 个，每个 8–12 秒 |
-| 剪切节奏 | 回合内 2–3 秒切一次，得分镜 8–10 秒 | 同左 |
+| Duración | 60–90 s | 3–8 min |
+| Resultado | En los primeros 3 s | En los primeros 15 s |
+| Número de jugadas | 3–6, cada una 8–12 s | 9–24, cada una 8–12 s |
+| Ritmo de corte | Dentro de la jugada, un corte cada 2–3 s; en anotaciones, 8–10 s | Igual |
 
-## 四、结构
+## 4. Estructura
 
-短版 60 秒、长版 5 分钟两个基准：
+Dos bases: corta de 60 s y larga de 5 min:
 
-| 段落 | 短版 | 长版 | 占比 | 这一段要完成什么 |
+| Segmento | Corta | Larga | Porcentaje | Qué debe lograr |
 |---|---|---|---|---|
-| 结果条 | 0–3 秒 | 0–15 秒 | 0–5% | 比分、胜负或最炸一球，一句字卡说清谁赢了 |
-| 反向交代 | 3–9 秒 | 15–45 秒 | 5–15% | 为什么值得看：赛前预期、排名落差、恩怨 |
-| 回合组 | 9–45 秒 | 45–225 秒 | 15–75% | 短版 4 回合、长版 15 回合，按因果排 |
-| 决胜 | 45–54 秒 | 225–270 秒 | 75–90% | 决定胜负的那一下，给一个完整回合，不切碎 |
-| 定格收尾 | 54–60 秒 | 270–300 秒 | 90–100% | 结果、关键数据、下一场 |
+| Barra de resultado | 0–3 s | 0–15 s | 0–5% | Marcador, ganador o la jugada más explosiva; una tarjeta de texto clara de quién ganó |
+| Contexto inverso | 3–9 s | 15–45 s | 5–15% | Por qué merece la pena ver: expectativa previa, brecha de tabla, rencores |
+| Grupo de jugadas | 9–45 s | 45–225 s | 15–75% | Corta 4 jugadas, larga 15, ordenadas por causalidad |
+| Definición | 45–54 s | 225–270 s | 75–90% | El gesto que decidió; una jugada completa, sin trocear |
+| Congelado de cierre | 54–60 s | 270–300 s | 90–100% | Resultado, datos clave, próximo partido |
 
-短版拉到 90 秒时，结果条、反向交代、决胜、收尾的秒数不变，多出来的全给回合组。高光段少于 3 个不做集锦，改做单条切片；多于 24 个拆"主片 + 切片组"。回合之间要有因果：这一球为什么发生、改变了什么——堆进球是素材流，不是集锦。
+Cuando la corta llega a 90 s, la barra de resultado, el contexto, la definición y el cierre mantienen sus segundos; lo que sobre va todo al grupo de jugadas. Con menos de 3 highlights no se hace resumen; se hace un corte suelto. Con más de 24, se divide en "pieza principal + grupo de cortes". Entre jugadas debe haber causalidad: por qué se dio ese gol, qué cambió — apilar goles es flujo de material, no resumen.
 
-## 五、资产清单
+## 5. Lista de activos
 
-| 资产 | 要不要 | 合格标准 |
+| Activo | ¿Necesario? | Criterio de calidad |
 |---|---|---|
-| 结果清单 | 必须 | 时间码、比分、球员、事件类型，行行对准——同时决定剪辑顺序与字幕 |
-| 机位优先表 | 多机位必须 | 得分用主机位，反应切观众与替补席 |
-| 解说音轨 | 有就用 | 与现场声分层 |
-| 比分条与数据条模板 | 必须 | 字号、位置、安全区固定 |
-| 封面首帧 | 必须 | 用结果镜头 |
+| Lista de resultados | Obligatoria | Código de tiempo, marcador, jugador, tipo de evento; cada línea alineada — decide a la vez el orden de montaje y los subtítulos |
+| Tabla de prioridad de cámaras | Obligatoria con multicámara | Las anotaciones con la cámara principal; las reacciones, al público y al banquillo |
+| Pista de comentarista | Si la hay | En capa separada del sonido directo |
+| Plantilla de barra de marcador y de datos | Obligatorias | Tamaño, posición y zona segura fijos |
+| Primer fotograma de portada | Obligatorio | Con el plano del resultado |
 
-**不生成比赛画面、队徽、球衣、球员脸**；慢镜用素材自身变速，不用生成补帧造瞬间。生成只补转场、空镜、数据条底。
+**No se generan imágenes de partido, escudos, camisetas ni caras de jugadores**; los lentos se hacen con velocidad del propio material; sin generación para inventar instantes. La generación solo rellena transiciones, planos vacíos y fondos de barra de datos.
 
-## 六、方法论调用
+## 6. Invocación de metodología
 
-以下文件都在 `references/methods/`。
+Todos los archivos están en `references/methods/`.
 
-| 阶段 | 读 | 本类目怎么用 |
+| Fase | Leer | Cómo se usa en esta categoría |
 |---|---|---|
-| S1 | [脚本与口播](../../methods/scriptsAndNarration.md) 一、三 | 不写剧本，写结果清单 + 回合顺序；每个回合标"改变了什么" |
-| S2–S3 | — | 不做角色板；只做比分条、数据条、封面首帧 |
-| S4 | [镜头设计](../../methods/shotDesign.md) 四；[提示词写法](../../methods/promptWriting.md) 二 | 只写补镜（转场、空镜、数据条底），一条一句交付目标 |
-| S5 | [画布与交付](../../methods/canvasAndDelivery.md) 三 | 先剪回合，再补镜；补镜插在回合之间，不插在动作内部 |
-| S6 | [声音](../../methods/sound.md) 二、六 | 现场声铺底、解说抬峰值、音乐让路；比分与球员名逐字校 |
+| S1 | [Guion y voz en off](../../methods/scriptsAndNarration.md) 1, 3 | Sin guion; lista de resultados + orden de jugadas; cada jugada marcada con "qué cambió" |
+| S2–S3 | — | Sin placas de personaje; solo barra de marcador, barra de datos y primer fotograma de portada |
+| S4 | [Diseño de planos](../../methods/shotDesign.md) 4; [Redacción de prompts](../../methods/promptWriting.md) 2 | Solo prompts de relleno (transición, plano vacío, fondo de barra de datos); una frase de objetivo por entrada |
+| S5 | [Lienzo y entrega](../../methods/canvasAndDelivery.md) 3 | Primero montar las jugadas; después relleno; el relleno se inserta entre jugadas, nunca dentro de la acción |
+| S6 | [Sonido](../../methods/sound.md) 2, 6 | Sonido directo de base, comentarista elevando picos, música cediendo; marcador y nombres de jugador cotejados letra por letra |
 
-本类目用不上：故事与剧作、资产设计、表演与动作、分段与装配。
+De esta categoría no se usan: historia y dramaturgia, diseño de activos, actuación y movimiento, y segmentación y armado.
 
-## 七、制作流程
+## 7. Flujo de producción
 
-| 阶段 | 本类目做什么 | 产出 |
+| Fase | Qué hace esta categoría | Entregable |
 |---|---|---|
-| S0 | 结果一句话与时长版本先定 | 规格 |
-| S1 | 结果清单 + 回合顺序 | 结果清单 |
-| S2 | 多机位素材、解说音轨、比分数据 | 素材表 |
-| S3 | 比分条、数据条、封面首帧 | 图形资产 |
-| S4 | 补镜提示词（可空） | 补镜清单 |
-| S5 | 剪回合 → 补镜 | 粗剪 |
-| S6 | 现场声、解说、音乐、字幕 | 混音版 |
-| S7 | 按第八节清单验收 | 短版 + 长版 |
+| S0 | Primero la frase de resultado y la versión de duración | Especificaciones |
+| S1 | Lista de resultados + orden de jugadas | Lista de resultados |
+| S2 | Material multicámara, pista de comentarista, datos de marcador | Tabla de material |
+| S3 | Barra de marcador, barra de datos, primer fotograma de portada | Activos gráficos |
+| S4 | Prompts de relleno (puede quedar vacío) | Lista de planos de relleno |
+| S5 | Montar jugadas → relleno | Montaje inicial |
+| S6 | Sonido directo, comentarista, música, subtítulos | Versión mezclada |
+| S7 | Verificación con la lista del punto 8 | Corta + larga |
 
-## 八、验收清单
+## 8. Lista de verificación
 
-- [ ] 时长与回合数按第三节
-- [ ] 前 3 秒给出比分或最炸一球（长版 15 秒内）
-- [ ] 每个回合说清了"改变了什么"
-- [ ] 决胜那一下给足 8 秒以上
-- [ ] 比分、时间、球员名与号码逐字核对
-- [ ] 没有生成的比赛画面、队徽、球衣、球员脸
-- [ ] 整画面冲击（闪白、震屏）≤ 3 处
-- [ ] 竖屏与横屏各自成立，不是裁边
+- [ ] Duración y número de jugadas según el punto 3
+- [ ] En los primeros 3 s, el marcador o la jugada más fuerte (en la larga, dentro de 15 s)
+- [ ] Cada jugada explica "qué cambió"
+- [ ] La jugada definitoria con al menos 8 s completos
+- [ ] Marcador, tiempo, nombres y dorsales cotejados letra por letra
+- [ ] Sin imágenes de partido, escudos, camisetas ni caras generadas
+- [ ] Impactos a pantalla completa (fundido a blanco, temblor) ≤ 3
+- [ ] Vertical y horizontal se sostienen solas; no es un recorte
 
-## 九、常见失败与修法
+## 9. Fallos comunes y solución
 
-| 症状 | 原因 | 修法 |
+| Síntoma | Causa | Solución |
 |---|---|---|
-| 只堆进球，看完不知道谁赢了 | 结果没前置 | 开头加结果条；回合按因果重排 |
-| 中立观众看不懂背景 | 默认观众看过比赛 | 反向交代段补一句字卡 |
-| 竖版主角跑出画面 | 硬裁中央 | 跟随主体横转竖 |
-| 音乐盖住解说 | 音乐铺满 | 解说段压低音乐 |
-| 比分条和实际比分对不上 | 剪辑时没对结果清单 | 每个回合的比分条从结果清单取，不凭记忆 |
-| 中立观众不知道谁是谁 | 球员只有号码 | 关键球员第一次出现时上一次名字条 |
+| Solo goles apilados; al terminar no se sabe quién ganó | El resultado no se adelantó | Barra de resultado al inicio; jugadas reordenadas por causalidad |
+| El neutral no entiende el contexto | Se dio por hecho que vio el partido | Sumar una tarjeta en el tramo de contexto inverso |
+| En vertical, el protagonista sale del cuadro | Recorte duro al centro | Seguir al sujeto con giro de horizontal a vertical |
+| La música tapa al comentarista | Música de punta a punta | Bajar la música en los tramos de comentarista |
+| La barra de marcador no cuadra | Montar sin cotejar | La barra de cada jugada sale de la lista de resultados; sin memoria |
+| El neutral no sabe quién es quién | Solo dorsales | Barra de nombre la primera vez de los jugadores clave |
 
-## 十、示例
+## 10. Ejemplo
 
-示例只演示用法，不是模板，项目内容按实际写。
+El ejemplo solo muestra el uso; no es una plantilla. El contenido del proyecto se escribe con lo real.
 
-- 需求："我们城市业余足球联赛决赛，我拍了两台机，想发个集锦。"
-- 落值：两台机位实拍素材；竖屏 60 秒。
-- 结果一句话："蓝队第 88 分钟 1 比 2 逆转夺冠。"
+- Necesidad: "La final de nuestra liga amateur de fútbol; filmé con dos cámaras; quiero un resumen."
+- Valores: material filmado con dos cámaras; vertical 60 s.
+- Resultado en una frase: "El equipo azul remonta 1–2 en el minuto 88 y se corona".
 
-结果清单（S1 的产物）：
+Lista de resultados (producto del S1):
 
-| 时间码 | 比分 | 球员 | 事件 | 改变了什么 |
+| Código | Marcador | Jugador | Evento | Qué cambió |
 |---|---|---|---|---|
-| 23' | 1:0 | 红 9 | 进球 | 红队领先 |
-| 61' | 1:1 | 蓝 7 | 进球 | 扳平，蓝队开始压上 |
-| 79' | 1:1 | 蓝门将 | 扑点 | 守住平局 |
-| 88' | 1:2 | 蓝 10 | 进球 | 逆转 |
+| 23' | 1:0 | Rojo 9 | Gol | El rojo va arriba |
+| 61' | 1:1 | Azul 7 | Gol | Empate; el azul sube líneas |
+| 79' | 1:1 | Portero azul | Ataja el penalti | Se conserva el empate |
+| 88' | 1:2 | Azul 10 | Gol | Remontada |
 
-结构落地：0–3 秒 88 分钟那一脚 + 比分条"1:2"；3–9 秒字卡"上半场落后，蓝队去年在决赛输过"；9–45 秒前三个回合按因果排；45–54 秒 88 分钟完整回合，不切碎；54–60 秒捧杯 + "下赛季见"。
+Estructura concreta: 0–3 s la patada del minuto 88 + barra de marcador "1:2"; 3–9 s tarjeta "perdían en la primera parte; el azul perdió la final el año pasado"; 9–45 s las tres primeras jugadas por causalidad; 45–54 s la jugada del minuto 88 completa, sin trocear; 54–60 s el trofeo + "hasta la próxima temporada".
 
-最容易错的一处：开头放赛前合影。结果条必须先出，静音也看得出谁赢了。
+El error más fácil: empezar con la foto grupal previa. La barra de resultado debe salir primero; en silencio, se ve quién ganó.

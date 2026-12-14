@@ -1,128 +1,128 @@
-# 影视解说
+# Comentario de cine y series
 
-**用别人的作品讲自己的判断。** 成立的前提是增量：观众看完得到的是你的分析，不是一个更省时间的剧情梗概。判据：把原片画面全部换成剧照和示意，这条解说还成立吗？
+**Con la obra de otros cuentas tu propio juicio.** Funciona solo si hay valor añadido: lo que el espectador se lleva es tu análisis, no un resumen de trama más rápido. Criterio: si se cambian todas las imágenes originales por fotogramas promocionales y esquemas, ¿el comentario sigue en pie?
 
-## 一、适用 / 不适用
+## 1. Cuándo aplica / no aplica
 
-- 适用：电影、剧集、纪录片、综艺的评论、主题分析、人物分析、手法拆解、对照解读；有明确观点、需要论证。
-- 不适用：纯剪辑混剪、名场面合集 → `gamingAndAnime/fanEdit.md`；讲一个知识原理 → `scienceExplainer.md`；原创故事 → `shortDrama/`。
-- **前提**：必须有独立观点（能写出"我认为这部片子在讲 X"），不把整条做成流水账式的剧情速看。
+- Aplica: comentario, análisis temático, análisis de personajes, desglose de técnica y lectura comparativa de películas, series, documentales y programas; con tesis clara y necesidad de argumentar.
+- No aplica: montaje puro o recopilación de escenas icónicas → `gamingAndAnime/fanEdit.md`; explicar un principio → `scienceExplainer.md`; historia original → `shortDrama/`.
+- **Premiso**: hace falta una tesis propia (puedes escribir "esta película habla de X"); no se puede hacer todo el video un "resumen rápido de trama".
 
-## 二、开工必问
+## 2. Preguntas de arranque
 
-一次一个，每个给两个具体选项。
+Una a la vez; a cada una, dos opciones concretas.
 
-1. **你要说的那句判断是什么？** "'这是一部关于体面的失败的电影'，还是'它的剪辑在骗观众'？"——没有判断就只是梗概。
-2. **讲全片还是拆一个段落？**——拆一场戏的深度与说服力往往更好。
-3. **画面用什么？** "只用剧照、关系图和自制示意画面（A 级），还是穿插原片片段举例（B 级）？"
-4. **做多长？** "3 分钟短版，还是 8–10 分钟中长版？"
-5. **要不要出镜？**——决定做不做解说人板。
+1. **¿Cuál es la frase de juicio que quieres decir?** "«Una película sobre el fracaso con dignidad» o «su edición engaña al espectador»" — sin juicio, es solo un resumen.
+2. **¿Hablas de la película entera o desmontas un tramo?** — la profundidad y la persuasión de un solo suelen ser mejores.
+3. **¿Con qué imágenes?** "¿Solo fotogramas, diagramas de relaciones e ilustraciones propias (nivel A), o con fragmentos del original intercalados como ejemplo (nivel B)?"
+4. **¿Cuánto dura?** "¿Versión corta de3 minutos o media larga de8–10?"
+5. **¿Sales en pantalla?** — Decide si se hace placa del comentarista.
 
-"你看着办"就落：拆一场戏、A 级素材（剧照 + 示意图 + 自制重演）、3 分钟、出镜讲，说明可推翻；判断句问不出来，给两个角度让他挑。
+Si dicen "tú verás", se cierra así: desmontar una escena, material nivel A (fotogramas + esquemas + reescena propia),3 minutos, frente a cámara; se puede revertir; si no sale la frase de juicio, se le dan dos ángulos para elegir.
 
-## 三、规格
+## 3. Especificaciones
 
-| 项 | 出发值 | 备注 |
+| Elemento | Valor de partida | Nota |
 |---|---|---|
-| 时长 | 1–10 分钟 | 短版 1–3 分钟、中长版 5–10 分钟，选一个 |
-| 分析占比 | ≥ 55% | 分析时长必须超过复述时长 |
-| 剧情复述占比 | ≤ 20% | 只留因果节点（谁要什么、被什么挡住、结果如何） |
-| 原片画面 | 只用于举例论证 | 不作连续剧情复述，看完仍想看原片 |
-| 署名 | 片名、年份、导演或主创 | 开头 3 秒内或结尾 |
+| Duración | 1–10 min | Corta1–3 min o media larga5–10 min; elegir una |
+| Proporción de análisis | ≥55% | El tiempo de análisis debe superar al de reseña |
+| Proporción de reseña de trama | ≤20% | Solo nudos causales (qué quiere quién, qué lo frena, cómo termina) |
+| Imágenes del original | Solo para ejemplos y argumentos | No como reseña continua; al terminar, ganas de ver la original |
+| Créditos | Título, año, dirección o equipo clave | En los primeros3 s o al final |
 
-## 四、结构
+## 4. Estructura
 
-3 分钟基准；长版加分析层，不加剧情层：
+Base de3 minutos; la larga añade capa de análisis, no capa de trama:
 
-| 段落 | 时长 | 占比 | 这一段要完成什么 |
+| Segmento | Duración | Porcentaje | Qué debe lograr |
 |---|---|---|---|
-| 判断钩子 | 0–9 秒 | 0–5% | 一句可争论的判断或一个反问；先给观点 |
-| 定位 | 9–18 秒 | 5–10% | 片名、年份、谁拍的，加一句"为什么现在讲它" |
-| 剧情骨架 | 18–54 秒 | 10–30% | 只留因果节点，不逐场讲 |
-| 分析一 | 54–108 秒 | 30–60% | 论点 + 证据（一场戏、一个镜头、一句台词）+ 你的解释 |
-| 分析二 | 108–153 秒 | 60–85% | 第二个角度，与分析一递进不并列 |
-| 反方与边界 | 153–171 秒 | 85–95% | 承认另一种看法，说明你为什么不同意 |
-| 结论 | 171–180 秒 | 95–100% | 回到开头的判断，给"值得看 / 不值得看"和一个理由 |
+| Gancho de juicio | 0–9 s | 0–5% | Un juicio discutible o una contraargumentación; primero la opinión |
+| Ubicación | 9–18 s | 5–10% | Título, año, quién la hizo + una frase de "por qué hablar de ella ahora" |
+| Esqueleto de trama | 18–54 s | 10–30% | Solo nudos causales, sin relato escena por escena |
+| Análisis uno | 54–108 s | 30–60% | Argumento + evidencia (una escena, un plano, una frase) + tu interpretación |
+| Análisis dos | 108–153 s | 60–85% | Un segundo ángulo, en progresión con el uno, no en paralelo |
+| Contrapunto y límites | 153–171 s | 85–95% | Reconocer otra lectura y explicar por qué no la compartes |
+| Conclusión | 171–180 s | 95–100% | Volver al juicio inicial; "verla / no verla" y una razón |
 
-比例铁律：剧情骨架 ≤ 36 秒；两段分析合计 ≥ 99 秒。做不到，就砍剧情或改成拆一场戏。
+Regla de hierro de proporciones: esqueleto de trama ≤36 s; los dos análisis juntos ≥99 s. Si no se puede, se recorta la trama o se pasa a desmontar una escena.
 
-## 五、资产清单
+## 5. Lista de activos
 
-| 资产 | 要不要 | 必须做板 | 说明 |
+| Activo | ¿Necesario? | ¿Placa obligatoria? | Descripción |
 |---|---|---|---|
-| 解说人 | 出镜就要 | 是（角色板） | 真人实拍；数字解说人做原创形象板 |
-| 原片素材 | B 级才用 | 否 | 只用于举例论证 |
-| 剧照 / 海报 | A 级主力 | 否 | 关键剧照 |
-| 示意图 / 关系图 | 必须 | 图形规范 | 用图讲结构，替代大段原片 |
-| 重演 / 空镜 | 建议 | 视情况 | 自制的关键场面，是 A 级的核心替代物；不复刻原片的角色、服装、标志画面 |
-| 引用文字卡 | 必须 | 图形规范 | 原片台词、影评引文与自己的话样式能区分 |
+| Comentarista | Si sale en pantalla | Sí (placa de personaje) | Real, filmado; comentarista digital: placa de imagen original |
+| Material del original | Solo nivel B | No | Solo para ejemplos y argumentos |
+| Fotogramas / pósteres | Principal en nivel A | No | Fotogramas clave |
+| Esquemas / diagramas de relaciones | Obligatorios | Especificación gráfica | La estructura se explica con gráficos; sustituyen bloques largos de original |
+| Reescena / planos vacíos | Recomendado | Según el caso | Escenas clave propias; sustituto central del nivel A; no replica personajes, vestuario ni planos icónicos del original |
+| Tarjetas de cita | Obligatorias | Especificación gráfica | Frases del original y citas de reseñas con estilo distinguible del texto propio |
 
-## 六、方法论调用
+## 6. Invocación de metodología
 
-以下文件都在 `references/methods/`。
+Todos los archivos están en `references/methods/`.
 
-| 阶段 | 读 | 本类目怎么用 |
+| Fase | Leer | Cómo se usa en esta categoría |
 |---|---|---|
-| S1 | [脚本与口播](../../methods/scriptsAndNarration.md) 一、二、三、四、八 | 产出论点—证据表：每个论点配一个具体场面 + 一句台词或一个镜头；写不出证据的论点删掉 |
-| S2–S3 | [资产设计](../../methods/assetDesign.md) 一、三、四 | 先做示意图与关系图，再定出镜与重演；重演角色用原创设计 |
-| S4 | [分段与装配](../../methods/segmentationAndAssembly.md) 四；[表演与动作](../../methods/actingAndMovement.md) 五、六；[镜头设计](../../methods/shotDesign.md) 一 | 出镜段一个论点一镜，每镜 2–5 个微动作（抬眼、倾身、手势），避免一张脸念稿；锁脸、锁衣着、锁背景 |
-| S5 | [画布与交付](../../methods/canvasAndDelivery.md) 三 | 出镜段与重演段先出；原片段落最后剪，方便逐段替换或删 |
-| S6 | [声音](../../methods/sound.md) 九；[脚本与口播](../../methods/scriptsAndNarration.md) 四、六 | 解说每秒 4–5 字；引用台词与自己的话字幕样式不同 |
+| S1 | [Guion y voz en off](../../methods/scriptsAndNarration.md) 1, 2, 3, 4, 8 | Producir tabla argumento–evidencia: cada argumento con una escena concreta + una frase o un plano; los argumentos sin evidencia se borran |
+| S2–S3 | [Diseño de activos](../../methods/assetDesign.md) 1, 3, 4 | Primero esquemas y diagramas de relaciones; después fijar cámara y reescena; los personajes de la reescena se diseñan originales |
+| S4 | [Segmentación y armado](../../methods/segmentationAndAssembly.md) 4; [Actuación y movimiento](../../methods/actingAndMovement.md) 5, 6; [Diseño de planos](../../methods/shotDesign.md) 1 | En los tramos frente a cámara, un argumento por plano; 2–5 microacciones por plano (mirar, inclinarse, gesto de mano); evitar una cara leyendo; cara, ropa y fondo congelados |
+| S5 | [Lienzo y entrega](../../methods/canvasAndDelivery.md) 3 | Primero frente a cámara y reescena; los tramos del original se montan al final, para reemplazar o borrar por tramos |
+| S6 | [Sonido](../../methods/sound.md) 9; [Guion y voz en off](../../methods/scriptsAndNarration.md) 4, 6 | Comentario 4–5 palabras por segundo; subtítulos con estilo distinto para citas y texto propio |
 
-本类目用不上：故事与剧作。
+De esta categoría no se usan: historia y dramaturgia.
 
-## 七、制作流程
+## 7. Flujo de producción
 
-| 阶段 | 本类目做什么 | 产出 |
+| Fase | Qué hace esta categoría | Entregable |
 |---|---|---|
-| S0 | 定判断句、时长与素材等级（A 级或 B 级） | 规格 + 素材等级 |
-| S1 | 论点—证据表 → 解说稿 | 证据表 + 解说稿 |
-| S2 | 剧照、原片引用段、示意图、重演需求盘点 | 素材表 |
-| S3 | 示意图、关系图、解说人板 | 已采用资产 |
-| S4 | 出镜段与重演段提示词；原片只挑能证明那一句的几秒 | 分镜提示词 |
-| S5 | 出镜、重演、图形、原片引用拼接 | 粗剪 |
-| S6 | 解说、字幕、混音 | 混音版 |
-| S7 | 第八节清单 + 替代性自测（问一个没看过原片的人：看完还想看原片吗？） | 成片 |
+| S0 | Definir frase de juicio, duración y nivel de material (A o B) | Especificaciones + nivel de material |
+| S1 | Tabla argumento–evidencia → guion del comentario | Tabla de evidencias + guion |
+| S2 | Inventario de fotogramas, tramos citados, esquemas y necesidades de reescena | Tabla de material |
+| S3 | Esquemas, diagramas de relaciones, placa del comentarista | Activos adoptados |
+| S4 | Prompts de tramos frente a cámara y reescena; del original, solo los segundos que prueban esa frase | Prompts de storyboard |
+| S5 | Frente a cámara, reescena, gráficos y citas del original ensamblados | Montaje inicial |
+| S6 | Comentario, subtítulos, mezcla | Versión mezclada |
+| S7 | Lista del punto 8 + prueba de sustituibilidad (preguntar a alguien que no vio la original: ¿tras verlo, quiere verla?) | Pieza final |
 
-## 八、验收清单
+## 8. Lista de verificación
 
-- [ ] 前 9 秒给出可争论的判断
-- [ ] 剧情骨架 ≤ 20%，分析 ≥ 55%
-- [ ] 每个论点都有具体证据
-- [ ] 原片只用于举例，不作连续复述
-- [ ] 去掉全部原片画面后仍成立；看完仍想看原片
-- [ ] 片名、年份已标注
-- [ ] 有反方与边界段
-- [ ] 引用台词与自己的话在字幕上能区分
+- [ ] En los primeros 9 s hay un juicio discutible
+- [ ] Esqueleto de trama ≤ 20 %, análisis ≥ 55 %
+- [ ] Cada argumento con evidencia concreta
+- [ ] El original solo como ejemplo, sin reseña continua
+- [ ] Quitando todas las imágenes del original, la pieza sigue en pie; al terminar, ganas de ver la original
+- [ ] Título y año anotados
+- [ ] Hay tramo de contrapunto y límites
+- [ ] Las citas y el texto propio se distinguen en los subtítulos
 
-## 九、常见失败与修法
+## 9. Fallos comunes y solución
 
-| 症状 | 原因 | 修法 |
+| Síntoma | Causa | Solución |
 |---|---|---|
-| 做成了流水账速看 | 连续剪辑 + 剧情复述，没有观点增量 | 砍原片到只为例证；砍剧情到 20% 以下；补分析与重演 |
-| 像念百科 | 只有梗概与评价词 | 先写判断句再倒推证据；删掉"很精彩""很震撼" |
-| 中段弃看 | 剧情段太长 | 压到因果节点，分析提前 |
-| 被指带节奏 | 没有反方段 | 补反方：写清另一种合理解释与你的反驳 |
-| A 级方案撑不起来 | 没有重演，示意图太薄 | 补关系图与时间线，加自制关键场面；仍不够就缩成拆一场戏 |
-| 重演镜复刻了原片的角色和布景 | 想做得像 | 重演只取动作与情境，角色与布景原创 |
-| 结论只有"推荐"两个字 | 没给理由 | 结论段给一个理由，并说给谁看 |
+| Quedó un "resumen rápido" | Edición continua + reseña de trama sin tesis | Recortar el original a solo ejemplos; bajar la trama del 20 %; sumar análisis y reescena |
+| Suena a leer una enciclopedia | Solo resumen y adjetivos | Primero la frase de juicio y después las evidencias; borrar "muy bueno", "muy impactante" |
+| Abandono a mitad | Tramo de trama demasiado largo | Comprimir a nudos causales; adelantar el análisis |
+| Lo acusan de manipular | No hay tramo de contrapunto | Sumar contrapunto: la otra lectura razonable y tu réplica |
+| El nivel A no se sostiene | Sin reescena y esquemas delgados | Sumar diagramas de relaciones y línea de tiempo; sumar escenas clave propias; si aún no alcanza, reducir a desmontar una escena |
+| La reescena replica personajes y escenografía del original | Quería que se pareciera | La reescena toma solo acción y situación; personajes y escenografía originales |
+| La conclusión es solo "recomendado" | No dio razón | En el tramo de conclusión, una razón y para quién |
 
-## 十、示例
+## 10. Ejemplo
 
-示例只演示用法，不是模板，项目内容按实际写；片名用《某片》代替。
+El ejemplo solo muestra el uso; no es una plantilla. El contenido del proyecto se escribe con lo real; el título va como «Una película».
 
-- 需求："想讲一部家庭片，我觉得它拍得特别狠，但不是那种吵架戏。"
-- 落值：拆全片的一个主题；A 级素材（不引用原片，只用官方剧照、自绘关系图、原创重演）；3 分钟；出镜讲。
-- 判断句："这部片最狠的不是吵架，是每次吵完都有人默默去洗碗。"
+- Necesidad: "Quiero hablar de una película familiar; siento que es durísima, pero no es de esas peleas."
+- Valores: desmontar un tema de la película entera; material nivel A (sin citar el original: solo fotogramas oficiales, diagramas de relaciones dibujados a mano y reescena original); 3 minutos; frente a cámara.
+- Frase de juicio: "Lo más duro de esta película no son las peleas; es que después de cada una, alguien va en silencio a lavar los platos."
 
-论点—证据表（S1 的产物）：
+Tabla argumento–evidencia (producto del S1):
 
-| 论点 | 证据 | 素材怎么做 |
+| Argumento | Evidencia | Cómo se hace el material |
 |---|---|---|
-| 洗碗是这家人唯一的和解方式 | 三场吵架后，都是不同的人去洗碗 | 官方剧照三张 + 自绘"谁在什么时候洗碗"时间线 |
-| 最后一次没人洗碗，才是真正的崩塌 | 结尾那场饭后，碗一直摆在桌上 | 原创重演：一张原创厨房里，一叠没洗的碗在灯下放了一夜（生成，不复刻原片角色与布景） |
-| 反方：有人认为这是在美化忍耐 | 片中母亲的一句台词 | 引用文字卡，标明出处 |
+| Lavar los platos es la única forma de reconciliarse de esta familia | Tras tres peleas, siempre es una persona distinta quien lava los platos | Tres fotogramas oficiales + diagrama propio "quién lava los platos y cuándo" |
+| Que nadie lave los platos la última vez es el verdadero derrumbe | En la cena final, los platos siguen sobre la mesa | Reescena original: una cocina original, una pila de platos sin lavar bajo la lámpara una noche entera (generado, sin replicar personajes ni escenografía del original) |
+| Contrapunto: hay quien lee esto como embellecer la paciencia | Una frase de la madre en la película | Tarjeta de cita con la fuente |
 
-时长控制：剧情骨架 18–54 秒只讲"一家四口、三次吵架、一次没人洗碗"；分析段从 54 秒到 153 秒。
+Control de duración: el esqueleto de 18–54 s solo dice "una familia de cuatro, tres peleas, una vez sin lavar platos"; el análisis va de 54 a 153 s.
 
-最容易错的一处：剧情骨架讲成逐场复述，超过 36 秒。只留因果节点，细节放进分析里当证据。
+El error más fácil: convertir el esqueleto de trama en relato escena por escena, pasando de 36 s. Solo nudos causales; los detalles van al análisis como evidencia.

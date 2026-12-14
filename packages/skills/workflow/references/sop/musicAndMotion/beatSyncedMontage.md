@@ -1,130 +1,130 @@
-# 卡点混剪
+# Montaje al ritmo
 
-判据两条：**关掉声音看画面，切点仍像踩在鼓上；打开声音，每一击都对得上画面动作。** 只过一条，就是"有音乐的视频"。这是一道算术题：拍数、镜头数、素材量三者对不上，剪不出来就是剪不出来。先算，再剪。
+Dos criterios: **con el sonido apagado, los cortes siguen pareciendo caer sobre el tambor; con el sonido puesto, cada golpe coincide con la acción en pantalla.** Si solo pasa uno, es "un video con música". Esto es aritmética: compases, número de planos y cantidad de material — si los tres no cuadran, no se puede montar, y no se puede. Primero se calcula, después se monta.
 
-## 一、适用 / 不适用
+## 1. Cuándo aplica / no aplica
 
-- 适用：已有一批素材，或要生成一批素材，配一首强节奏音乐按拍子剪。短版 30 秒、长版 90 秒；集锦、旅拍、产品快闪、角色混剪都算。
-- 不适用：有叙事线、要交代人物与因果 → `trailer.md`；需要口型对位的整首歌 → `musicVideo.md`；纯文字排版 → `lyricVideo.md`；游戏、动画素材的二创 → `gamingAndAnime/fanEdit.md`。
-- **先有曲，再有片。** 顺序反了，切点永远落在拍缝里。只要剪辑、完全不需要生成的，按 `sopRouting.md` 一说明边界。
+- Aplica: ya se tiene un lote de material, o se va a generar un lote, con una pieza musical de ritmo marcado cortada al compás. Corta de 30 s, larga de 90 s; recopilaciones, viajes, ráfagas de producto y montajes de personaje entran.
+- No aplica: hay línea narrativa y hay que presentar personas y causalidad → `trailer.md`; la canción completa con sincronía de labios → `musicVideo.md`; solo maquetación de texto → `lyricVideo.md`; re-creación con material de juego o anime → `gamingAndAnime/fanEdit.md`.
+- **Primero la canción, después la pieza.** Al revés, el corte siempre cae entre pulsos. Quien solo necesita edición sin generación, según `sopRouting.md` 1 se declara el límite.
 
-## 二、开工必问
+## 2. Preguntas de arranque
 
-一次一个。
+Una a la vez.
 
-1. **音乐定了吗？**——没定先选曲，测出速度（BPM）与首拍位置。
-2. 素材从哪来：手上已有多少分钟、能用几成，还是要生成？——决定能剪多密。
-3. 想要"每拍一切"还是"每 4 拍一切"？
-4. 做 30 秒短版，还是 90 秒长版？
+1. **¿La música está fijada?** — Si no, primero elegir tema y medir velocidad (BPM) y posición del primer pulso.
+2. **¿De dónde sale el material**: cuántos minutos tienes, cuánto sirve, o hay que generarlo? — Decide qué tan denso se puede montar.
+3. **¿"Un corte por pulso" o "un corte cada 4 pulsos"?**
+4. **¿Corta de 30 s o larga de 90 s?**
 
-答不上来落保守值：短版 30 秒、主段每 2 拍一切，说明可推翻。
+Si no se puede responder, valores conservadores: corta de 30 s, en el tramo principal un corte cada 2 pulsos; se puede revertir.
 
-## 三、规格
+## 3. Especificaciones
 
-| 项 | 短版 | 长版 |
+| Elemento | Corta | Larga |
 |---|---|---|
-| 时长 | 30 秒 | 90 秒 |
-| 切点精度 | 实测误差 ≤ 1 帧 | ≤ 1 帧 |
-| 单镜 | 弱段 4 拍一镜，强段 1–2 拍一镜；加速段可到半拍 | 同左 |
-| 整画面冲击 | 闪白、震屏、负片帧全片 ≤ 3 处，相邻间隔 ≥ 16 拍 | 同左 |
-| 音量 | 峰值不削波 | 同左 |
+| Duración | 30 s | 90 s |
+| Precisión de corte | Error medido ≤ 1 fotograma | ≤ 1 fotograma |
+| Plano por corte | Tramo débil, 4 pulsos; tramo fuerte, 1–2 pulsos; en aceleraciones, hasta medio pulso | Igual |
+| Impacto a pantalla completa | Fundido a blanco, temblor de cámara, fotograma negativo: máximo 3 en toda la pieza, separación ≥ 16 pulsos | Igual |
+| Volumen | Pico sin recorte | Igual |
 
-## 四、结构
+## 4. Estructura
 
-| 段落 | 短版 | 长版 | 占比 | 这一段要完成什么 |
+| Segmento | Corta | Larga | Porcentaje | Qué debe lograr |
 |---|---|---|---|---|
-| 第一击 | 0–3 秒 | 0–9 秒 | 0–10% | 全片最猛的一帧或无预警硬切，击点落在前 2 秒内 |
-| 建立 | 3–9 秒 | 9–27 秒 | 10–30% | 每 2 拍或每 4 拍一切，把"有什么"交代完 |
-| 主段 | 9–21 秒 | 27–63 秒 | 30–70% | 每 1–2 拍一切，情绪最满，画面最密 |
-| 加速 | 21–27 秒 | 63–81 秒 | 70–90% | 半拍、四分之一拍阶梯推进 |
-| 收尾 | 27–30 秒 | 81–90 秒 | 90–100% | 最后一击 + 定格 0.5–1 秒，不淡出 |
+| Primer golpe | 0–3 s | 0–9 s | 0–10% | El fotograma más fuerte de la pieza o un corte seco sin aviso; el golpe cae en los 2 primeros segundos |
+| Construcción | 3–9 s | 9–27 s | 10–30% | Un corte cada 2 o cada 4 pulsos; dejar claro "qué hay" |
+| Tramo principal | 9–21 s | 27–63 s | 30–70% | Un corte cada 1–2 pulsos; la emoción al máximo, la imagen más densa |
+| Aceleración | 21–27 s | 63–81 s | 70–90% | Avance en escalera de medio pulso y un cuarto de pulso |
+| Cierre | 27–30 s | 81–90 s | 90–100% | Último golpe + congelado de 0,5–1 s; sin fundido a negro |
 
-**素材量先算**：镜头数 = 总拍数 ÷ 每镜拍数（例：32 小节 × 4 拍 ÷ 2 拍 = 64 镜）；可用素材 ≥ 镜头数 × 3（三选一是挑得出好镜头的下限）；素材不够就改"每 4 拍一切"，不靠变速和抽帧硬凑。
+**Primero se calcula el material**: número de planos = pulsos totales ÷ pulsos por plano (ejemplo: 32 compases × 4 pulsos ÷ 2 pulsos = 64 planos); material disponible ≥ planos × 3 (elegir entre tres es el mínimo para sacar buenos planos); si no alcanza, cambiar a "un corte cada 4 pulsos"; no rellenar acelerando o descartando fotogramas.
 
-三条硬约束：每镜边界落在整数拍上；主段后留 4–8 拍弱段给下一击留空间；同一动作不出现两次，同一帧不重复用。
+Tres restricciones duras: cada límite de plano cae en un pulso entero; después del tramo principal, 4–8 pulsos de tramo débil para dejar aire al siguiente golpe; la misma acción no aparece dos veces y el mismo fotograma no se repite.
 
-## 五、资产清单
+## 5. Lista de activos
 
-| 资产 | 要不要 | 合格标准 |
+| Activo | ¿Necesario? | Criterio de calidad |
 |---|---|---|
-| 音乐 | 必须 | 结构表：速度、首拍时刻、段落边界、最强一击在第几拍 |
-| 素材库 | 必须 | 按动作、景别、明度、颜色打标；同一动作至少三条备选 |
-| 拍点表 | 必须 | 每一镜的入点拍号（不是秒），一张表贯穿全片——决定能不能重剪 |
-| 音效清单 | 必须 | 转场、冲击、呼啸；只钉画面独有的动作 |
-| 字卡 | 按需 | 全片统一字号、位置、出现方式 |
-| 主体资产 | 生成素材时才要 | 同一主体反复出现才建板 |
+| Música | Obligatoria | Tabla de estructura: velocidad, momento del primer pulso, límites de tramo, en qué pulso está el golpe más fuerte |
+| Biblioteca de material | Obligatoria | Etiquetada por acción, encuadre, luminosidad y color; para la misma acción, al menos tres candidatas |
+| Tabla de pulsos | Obligatoria | El pulso de entrada de cada plano (no el segundo), una tabla que atraviesa toda la pieza — decide si se puede recortar de nuevo |
+| Lista de efectos | Obligatoria | Transición, impacto, barrido; solo clavados en acciones exclusivas de la imagen |
+| Tarjetas de texto | Según necesidad | Tamaño, posición y forma de aparición unificados en toda la pieza |
+| Activos del sujeto | Solo si se genera material | Placa solo si el mismo sujeto aparece repetidas veces |
 
-生成素材时，一条片段只生成一个动作或一个画面，剪辑在后期按拍点表完成；1–4 拍的短切是剪辑，不是生成。
+Cuando se genera material, cada clip genera una sola acción o una sola imagen; el montaje se hace en posproducción según la tabla de pulsos; los cortes de 1–4 pulsos son edición, no generación.
 
-## 六、方法论调用
+## 6. Invocación de metodología
 
-以下文件都在 `references/methods/`。
+Todos los archivos están en `references/methods/`.
 
-| 阶段 | 读 | 本类目怎么用 |
+| Fase | Leer | Cómo se usa en esta categoría |
 |---|---|---|
-| S1 | — | 不写分镜，写拍点表：第几拍切、切到什么 |
-| S2–S3 | [资产设计](../../methods/assetDesign.md) 一 | 只出现一次的不建资产；生成素材里的同一主体才做板 |
-| S4 | [镜头设计](../../methods/shotDesign.md) 二、四、七；[表演与动作](../../methods/actingAndMovement.md) 十；[光与色](../../methods/lightingAndColor.md) 七；[提示词写法](../../methods/promptWriting.md) 二 | 每条素材一个清楚的动作起止，方便踩点；补的镜头抄现有素材的色温、明度、质感；"每拍一动作"指内容步进，不是整画面抖动 |
-| S5 | [生成与返修](../../methods/generationAndRevision.md) 一 | 按动作补素材：一个动作三条、不同景别 |
-| S6 | [声音](../../methods/sound.md) 三 | 音效钉在画面动作上，不钉在鼓上；鼓密的段落音效减半 |
+| S1 | — | No se escribe storyboard; se escribe la tabla de pulsos: en qué pulso se corta y a qué se corta |
+| S2–S3 | [Diseño de activos](../../methods/assetDesign.md) 1 | Lo que aparece una vez no lleva activo; solo el mismo sujeto repetido en material generado lleva placa |
+| S4 | [Diseño de planos](../../methods/shotDesign.md) 2, 4, 7; [Actuación y movimiento](../../methods/actingAndMovement.md) 10; [Luz y color](../../methods/lightingAndColor.md) 7; [Redacción de prompts](../../methods/promptWriting.md) 2 | Cada material con una acción clara de inicio y fin, para enganchar al compás; lo sumado copia temperatura, luminosidad y textura del material existente; "una acción por pulso" es el avance del contenido, no temblor de la pantalla entera |
+| S5 | [Generación y revisión](../../methods/generationAndRevision.md) 1 | Sumar material por acción: una acción, tres versiones, encuadres distintos |
+| S6 | [Sonido](../../methods/sound.md) 3 | Los efectos se clavan en la acción de la imagen, no en el tambor; en tramos de tambor denso, efectos a la mitad |
 
-本类目用不上：故事与剧作、分段与装配的跨条连续。
+De esta categoría no se usan: historia y dramaturgia, y la continuidad entre piezas de segmentación y armado.
 
-## 七、制作流程
+## 7. Flujo de producción
 
-| 阶段 | 本类目做什么 | 产出 |
+| Fase | Qué hace esta categoría | Entregable |
 |---|---|---|
-| S0 | 定曲；测速度与段落边界 | 音乐结构表 |
-| S1 | 拍点表 | 拍点表 |
-| S2 | 盘素材库并打标；算素材够不够 | 素材表 + 缺口 |
-| S3 | 需要生成时，主体板 | 已采用资产 |
-| S4 | 补镜或生成素材的提示词 | 素材提示词 |
-| S5 | 补素材 → 按拍点表剪 | 粗剪 |
-| S6 | 音效、字卡、响度 | 成片 |
-| S7 | 第八节清单；切点从成片回测 | 短版 + 长版 |
+| S0 | Fijar tema; medir velocidad y límites de tramo | Tabla de estructura musical |
+| S1 | Tabla de pulsos | Tabla de pulsos |
+| S2 | Inventariar y etiquetar la biblioteca; calcular si alcanza | Tabla de material + faltantes |
+| S3 | Si hace falta generar, placa del sujeto | Activos adoptados |
+| S4 | Prompts de planos de relleno o material generado | Prompts de material |
+| S5 | Sumar material → montar según la tabla de pulsos | Montaje inicial |
+| S6 | Efectos, tarjetas de texto, sonoridad | Pieza final |
+| S7 | Lista del punto 8; los cortes se retroalimentan desde la pieza final | Corta + larga |
 
-## 八、验收清单
+## 8. Lista de verificación
 
-- [ ] 速度测对了，没有搞成半倍或双倍
-- [ ] 每镜边界落在整数拍上，加速段按阶梯收敛
-- [ ] 切点从成片回测，误差 ≤ 1 帧
-- [ ] 第一击落在前 2 秒内
-- [ ] 整画面冲击 ≤ 3 处，间距 ≥ 16 拍
-- [ ] 没有连续 8 拍以上同一强度
-- [ ] 同一帧不重复，同一动作不出现两次
-- [ ] 时长与五段占比按表
-- [ ] 补的镜头与素材同色温同明度
+- [ ] Velocidad medida bien; no se confundió media velocidad ni el doble
+- [ ] Cada límite de plano en pulso entero; la aceleración converge en escalera
+- [ ] Cortes retroalimentados desde la pieza final; error ≤ 1 fotograma
+- [ ] El primer golpe cae en los 2 primeros segundos
+- [ ] Impactos a pantalla completa ≤ 3, separación ≥ 16 pulsos
+- [ ] Sin 8 pulsos seguidos de la misma intensidad
+- [ ] Sin fotogramas repetidos, sin acciones repetidas
+- [ ] Duración y porcentajes de los cinco tramos según la tabla
+- [ ] Lo sumado, misma temperatura y misma luminosidad que el material
 
-## 九、常见失败与修法
+## 9. Fallos comunes y solución
 
-| 症状 | 原因 | 修法 |
+| Síntoma | Causa | Solución |
 |---|---|---|
-| 切点全在拍缝里 | 先剪后配乐 | 重来：先测拍点，把切点写成拍号 |
-| 像在抖 | 每个鼓点都配冲击 | 只留 2–3 处最强一击，其余交给切点 |
-| 靠变速拉长 | 素材不够 | 改"每 4 拍一切"，或删段落 |
-| 只有快，没有呼吸 | 没有弱段 | 主段后留 4–8 拍弱段 |
-| 全片同一景别 | 素材单一 | 按远、中、近轮换 |
-| 速度测成一半 | 软件把 120 识别成 60 | 用鼓点逐拍覆盖核对，以真实鼓点为准 |
-| 加速段画面看不清是什么 | 半拍镜用了远景 | 半拍以下只用近景和特写 |
+| Todos los cortes caen entre pulsos | Primero se montó y después la música | Empezar de nuevo: medir pulsos y escribir los cortes como número de pulso |
+| Se siente temblor | Cada golpe de tambor lleva impacto | Dejar solo 2–3 golpes fuertes; el resto, al corte |
+| Se estira con velocidad | No alcanza el material | Cambiar a "un corte cada 4 pulsos" o borrar un tramo |
+| Solo rapidez, sin respiración | No hay tramo débil | Después del tramo principal, 4–8 pulsos de tramo débil |
+| Toda la pieza, un solo encuadre | Material monocorde | Rotar entre lejano, medio y cercano |
+| Velocidad medida a la mitad | El software leyó 120 como 60 | Cubrir pulso por pulso con los tambores; mandan los tambores reales |
+| En la aceleración no se ve qué hay | Planos de medio pulso en lejano | Bajo medio pulso, solo primeros planos y cerrados |
 
-## 十、示例
+## 10. Ejemplo
 
-示例只演示用法，不是模板，项目内容按实际写。
+El ejemplo solo muestra el uso; no es una plantilla. El contenido del proyecto se escribe con lo real.
 
-- 需求："我有 40 分钟旅拍素材，想剪个 30 秒卡点。"
-- 落值：速度 120（每秒 2 拍），30 秒共 60 拍；素材都是自己拍的。
-- 一句话：关掉声音，切点仍然像踩在鼓上。
+- Necesidad: "Tengo 40 minutos de material de viaje; quiero un corte de 30 s al ritmo."
+- Valores: velocidad 120 (2 pulsos por segundo), 30 s = 60 pulsos; todo el material, filmado por mí.
+- Frase: con el sonido apagado, los cortes siguen cayendo sobre el tambor.
 
-拍点表（S1 的产物）：
+Tabla de pulsos (producto del S1):
 
-| 段落 | 时间 | 拍号 | 切法 | 镜数 |
+| Segmento | Tiempo | Pulsos | Corte | Planos |
 |---|---|---|---|---|
-| 第一击 | 0–3 秒 | 1–6 | 第 1 拍硬切进悬崖跳水入水那一帧 | 1 |
-| 建立 | 3–9 秒 | 7–18 | 每 4 拍一切：海、街、人 | 3 |
-| 主段 | 9–21 秒 | 19–42 | 每 2 拍一切，强拍放跳跃、甩头发 | 12 |
-| 加速 | 21–27 秒 | 43–54 | 前 4 拍每拍一切，后 8 拍每半拍一切 | 4 + 16 |
-| 收尾 | 27–30 秒 | 55–60 | 第 55 拍最后一击，定格 1 秒 | 1 |
+| Primer golpe | 0–3 s | 1–6 | Corte seco en el pulso 1, en el fotograma del salto al agua | 1 |
+| Construcción | 3–9 s | 7–18 | Un corte cada 4 pulsos: mar, calle, gente | 3 |
+| Tramo principal | 9–21 s | 19–42 | Un corte cada 2 pulsos; en los pulsos fuertes, saltos y pelo al viento | 12 |
+| Aceleración | 21–27 s | 43–54 | Primeros 4 pulsos, uno por pulso; últimos 8, uno por medio pulso | 4 + 16 |
+| Cierre | 27–30 s | 55–60 | El último golpe en el pulso 55, congelado de 1 s | 1 |
 
-素材量：约 37 镜，可用素材至少 111 条；40 分钟素材够，按动作打标后挑。
+Material: unos 37 planos; hacen falta al menos 111 piezas de material; 40 minutos alcanzan; etiquetar por acción y elegir.
 
-最容易错的一处：加速段的半拍镜用了远景，半秒里什么都看不清。半拍以下只放近景和特写。
+El error más fácil: en la aceleración, planos de medio pulso en lejano; en medio segundo no se ve nada. Bajo medio pulso, solo primeros planos y cerrados.

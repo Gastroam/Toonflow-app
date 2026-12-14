@@ -1,135 +1,135 @@
-# 角色短片
+# Corto de personaje
 
-只回答一个问题：**他是谁。** 不卖版本，也不教玩法；靠一个"只有他会做"的选择让人记住。
+Responde una sola pregunta: **quién es él.** No vende versiones ni enseña a jugar; se recuerda con una elección "que solo él haría".
 
-## 一、适用 / 不适用
+## 1. Cuándo aplica / no aplica
 
-- 适用：角色 PV、角色演示、角色预告、角色短片；60–90 秒为主，长版 3–5 分钟。
-- 不适用：卖游戏、卖版本 → `gamePromo.md`；玩的过程 → `gameplayEdit.md`；拿现成作品重剪 → `fanEdit.md`；多角色长故事、每集推进 → `shortDrama/aiComicDrama.md`。
-- **一句话判据：全片是不是只回答"他是谁"？** 一旦要回答"这游戏怎么玩"，就不属于本类目。只有设定没有一场戏，先补戏。
+- Aplica: PV de personaje, demostración de personaje, avance de personaje, corto de personaje; sobre todo de 60–90 s; versión larga de 3–5 min.
+- No aplica: vender el juego o la versión → `gamePromo.md`; el proceso de jugar → `gameplayEdit.md`; recortar una obra existente → `fanEdit.md`; historia larga con varios personajes y avance por episodios → `shortDrama/aiComicDrama.md`.
+- **Criterio en una frase: ¿la pieza entera solo responde "quién es él"?** En cuanto hay que responder "¿cómo se juega?", deja de ser de esta categoría. Solo hay ajustes y ni una escena: primero se suma la escena.
 
-## 二、开工必问
+## 2. Preguntas de arranque
 
-一次一个，已知的跳过。第 1 题答不清，后面都白问。
+Una a la vez; lo que ya se sabe se salta. Si la1 no queda clara, todo lo demás se pregunta en vano.
 
-1. 这个角色最想要什么、最怕失去什么？——一条片子只回答这一个问题。
-2. 观众现在认识他吗：全新角色、已有粉丝，还是内部人物？——决定要不要花 5 秒交代身份。
-3. 有没有既定设定不能动：外观、年龄、关系、能力上限？
-4. 有现成立绘、模型、声线吗？——决定做板还是直接引用。
+1. **¿Qué quiere más y qué teme perder?** — Una pieza solo responde esta pregunta.
+2. **¿El espectador lo conoce ya**: personaje nuevo, fans existentes o público interno? — Decide si hacen falta 5 s para presentar la identidad.
+3. **¿Hay ajustes fijos que no se pueden mover**: apariencia, edad, relaciones, techo de poder?
+4. **¿Hay ilustración de referencia, modelo o timbre de voz listos?** — Decide si se hace placa o se referencia directo.
 
-两次都"都行"，落保守值：75 秒、无对白，说明可推翻；角色欲望与怕失去什么问不出来，给两版具体的让他挑。
+Si dos veces responde "lo que sea", valor conservador: 75 s, sin diálogo; se puede revertir; si no salen deseo y miedo a perder, dar dos versiones concretas a elegir.
 
-## 三、规格
+## 3. Especificaciones
 
-| 项 | 出发值 | 备注 |
+| Elemento | Valor de partida | Nota |
 |---|---|---|
-| 时长 | 60–90 秒；长版 3–5 分钟 | |
-| 条数 | 时长 ÷ 所选模型单次上限，向上取整 | 情绪镜单独一条 |
-| 单镜 | 2–4 秒；情绪镜可 5–6 秒 | 长镜留给表情，短镜留给动作 |
-| 对白 | 单句 ≤ 20 字；全片 ≤ 6 句 | 说人物，不解说设定 |
+| Duración | 60–90 s; larga 3–5 min | |
+| Número de piezas | Duración ÷ límite por uso del modelo elegido, redondeado arriba | El plano emocional en pieza aparte |
+| Plano | 2–4 s; el emocional puede 5–6 s | Los planos largos para expresión; los cortos para acción |
+| Diálogo | Frase ≤ 20 caracteres; pieza ≤ 6 frases | Habla del personaje, no expone la configuración |
 
-## 四、结构
+## 4. Estructura
 
-一个人物五段：**想要 → 受阻 → 加压 → 选择 → 余韵**。60 秒基准：
+Un personaje, cinco segmentos: **quiere → se le bloquea → se le aprieta → elige → queda el eco.** Base de 60 s:
 
-| 段落 | 时长 | 占比 | 这一段要完成什么 |
+| Segmento | Duración | Porcentaje | Qué debe lograr |
 |---|---|---|---|
-| 亮相 | 0–5 秒 | 0–8.3% | 他在做什么；用一个动作定性格，不报履历、不打字幕卡 |
-| 缺口 | 5–18 秒 | 8.3–30% | 他要什么、缺什么；用一件小事露出来，不靠旁白 |
-| 加压 | 18–38 秒 | 30–63.3% | 两件小事把他逼到墙角；第二次的代价比第一次贵 |
-| 选择 | 38–50 秒 | 63.3–83.3% | 他做了一个"只有他会做"的选择；不给解释 |
-| 余韵 | 50–60 秒 | 83.3–100% | 一个动作、一句台词、一个空镜；不总结、不上价值 |
+| Aparición | 0–5 s | 0–8,3% | Qué está haciendo; con una acción se define el carácter; sin currículum, sin tarjeta de texto |
+| La carencia | 5–18 s | 8,3–30% | Qué quiere y qué le falta; se asoma con un hecho pequeño, sin voz en off |
+| Presión | 18–38 s | 30–63,3% | Dos hechos pequeños lo arrinconan; el segundo cuesta más que el primero |
+| La elección | 38–50 s | 63,3–83,3% | Hace una elección "que solo él haría"; sin explicación |
+| El eco | 50–60 s | 83,3–100% | Una acción, una frase, un plano vacío; sin resumir, sin darle valor |
 
-长版把"加压"拆成两轮，五段与占比不变。角色演示另走一套：亮相 0–10% → 战斗展示 10–60% → 一处反差（他强，但也会累、会怕）60–85% → 收在标志动作 85–100%；技能长在情节里，不做技能复读。
+La larga parte "presión" en dos rondas; los cinco segmentos y porcentajes no cambian. La demostración de personaje va por otro carril: aparición 0–10 % → demostración de combate 10–60 % → un contraste (es fuerte, pero también se cansa y tiene miedo) 60–85 % → cierre con la acción insignia 85–100 %; la habilidad crece dentro de la trama, sin recitar habilidades.
 
-三条硬约束：一条片子只回答一个问题；不新增能力、秘密与剧情线索，只补可见细节；结尾不总结、不上价值。
+Tres restricciones duras: una pieza, una sola pregunta; sin sumar poderes, secretos ni pistas de trama; solo detalles visibles; el final no resume ni da valor.
 
-## 五、资产清单
+## 5. Lista de activos
 
-| 类型 | 数量 | 必须做板 | 说明 |
+| Tipo | Cantidad | ¿Placa obligatoria? | Descripción |
 |---|---|---|---|
-| 主角 | 1 | 是 | 四视图 + 无表情 / 微笑两张特写 |
-| 对手 / 常同框 | ≤ 2 | 是 | 并排看能否分开，先做"谁是谁" |
-| 变体 | 按剧情 | 从上一状态改 | 换装、伤势、年龄；不覆盖旧文件 |
-| 场景母版 | 2–3 | 是 | 一个地点一张 |
-| 识别物 | 1–2 | 视镜头 | 武器、饰品、纹样；观众靠它认人 |
-| 声线 | 1 | 否 | 一条音色块，跨片沿用 |
-| 标题卡与片尾 | 1 套 | 否 | 后期合成 |
+| Protagonista | 1 | Sí | Vistas de cuatro ángulos + dos primeros planos: sin expresión / sonriendo |
+| Rival / quien sale a menudo | ≤ 2 | Sí | Ver si se distinguen lado a lado; primero "quién es quién" |
+| Variantes | Según la trama | Se parte del estado anterior | Cambio de ropa, heridas, edad; sin sobrescribir el archivo viejo |
+| Máster de escenario | 2–3 | Sí | Una placa por locación |
+| Objeto de reconocimiento | 1–2 | Según el plano | Arma, accesorio, motivo; el espectador lo usa para reconocerlo |
+| Timbre de voz | 1 | No | Un bloque de timbre, reutilizable entre piezas |
+| Tarjeta de título y cierre | 1 juego | No | Compuesto en posproducción |
 
-全部画面可由生成完成；主角板必须先过测试。
+Toda la imagen puede generarse; la placa del protagonista pasa la prueba primero.
 
-## 六、方法论调用
+## 6. Invocación de metodología
 
-以下文件都在 `references/methods/`。
+Todos los archivos están en `references/methods/`.
 
-| 阶段 | 读 | 本类目怎么用 |
+| Fase | Leer | Cómo se usa en esta categoría |
 |---|---|---|
-| S1 | [故事与剧作](../../methods/storyDevelopment.md) 四、五、九 | 写一句"人物功能"（"负责带路，却不肯交出钥匙"）+ 五段节拍表 + 3 句台词；不写生平年表 |
-| S2–S3 | [资产设计](../../methods/assetDesign.md) 三至七 | 主角板过十次测试与哭笑说话打电话四项压力；变体从上一状态改 |
-| S4 | [分段与装配](../../methods/segmentationAndAssembly.md) 二至十；[表演与动作](../../methods/actingAndMovement.md) 一至七、十；[镜头设计](../../methods/shotDesign.md) 二、六、七；[声音](../../methods/sound.md) 四 | 写一份表演主档，每场改写进当下；表情写成动作与时间片（"先看手，再抬眼"），不写形容词；技能在打斗中露一次、收尾再露一次 |
-| S5 | [分段与装配](../../methods/segmentationAndAssembly.md) 九；[生成与返修](../../methods/generationAndRevision.md) | 先跑"脸"再跑"动作"；跨条锁发型、识别物、服装 |
-| S6 | [声音](../../methods/sound.md) 九 | 声线先定；配音先于口型 |
+| S1 | [Historia y dramaturgia](../../methods/storyDevelopment.md) 4, 5, 9 | Escribir una frase de "función del personaje" ("encargado de guiar, pero se niega a entregar la llave") + tabla de tiempos de cinco segmentos + 3 frases de diálogo; sin cronología biográfica |
+| S2–S3 | [Diseño de activos](../../methods/assetDesign.md) 3 a 7 | La placa del protagonista pasa diez pruebas y cuatro presiones (llorar, reír, hablar, teléfono); las variantes se parten del estado anterior |
+| S4 | [Segmentación y armado](../../methods/segmentationAndAssembly.md) 2 a 10; [Actuación y movimiento](../../methods/actingAndMovement.md) 1 a 7, 10; [Diseño de planos](../../methods/shotDesign.md) 2, 6, 7; [Sonido](../../methods/sound.md) 4 | Maestro de actuación; cada escena se reescribe al momento; las expresiones en acciones y segmentos de tiempo ("primero mira la mano, después levanta los ojos"), sin adjetivos; la habilidad se asoma una vez en la pelea y otra en el cierre |
+| S5 | [Segmentación y armado](../../methods/segmentationAndAssembly.md) 9; [Generación y revisión](../../methods/generationAndRevision.md) | Primero "cara", después "acción"; entre piezas, bloqueados peinado, objeto de reconocimiento y ropa |
+| S6 | [Sonido](../../methods/sound.md) 9 | El timbre primero; la voz antes que los labios |
 
-本类目用不上：脚本与口播。
+De esta categoría no se usan: guion y voz en off.
 
-## 七、制作流程
+## 7. Flujo de producción
 
-| 阶段 | 本类目做什么 | 产出 |
+| Fase | Qué hace esta categoría | Entregable |
 |---|---|---|
-| S0 | 定用途、时长与设定边界 | 规格表 |
-| S1 | 人物功能 + 节拍表 + 台词 | 节拍表 |
-| S2 | 只盘会入画的：主角、同框者、场景、识别物、声线 | 资产表 |
-| S3 | 主角板先做并测试；变体 | 已采用资产 |
-| S4 | 按条数写提示词；情绪镜单独一条 | 逐条提示词 |
-| S5 | 先跑脸，再跑动作 | 已采用片段 |
-| S6 | 声线、配音、字幕 | 混音版 |
-| S7 | 第八节清单；各比例成片 | 成片 |
+| S0 | Fijar uso, duración y límites de la configuración | Tabla de especificaciones |
+| S1 | Función del personaje + tabla de tiempos + diálogo | Tabla de tiempos |
+| S2 | Inventariar solo lo que entra en cuadro: protagonista, quien sale junto, escenario, objeto de reconocimiento, timbre | Tabla de activos |
+| S3 | Placa del protagonista primero y probada; variantes | Activos adoptados |
+| S4 | Prompts por pieza; el plano emocional en pieza aparte | Prompts pieza por pieza |
+| S5 | Primero cara, después acción | Clips adoptados |
+| S6 | Timbre, voz, subtítulos | Versión mezclada |
+| S7 | Lista del punto 8; pieza final por proporción | Pieza final |
 
-## 八、验收清单
+## 8. Lista de verificación
 
-- [ ] 时长与条数与第三节一致
-- [ ] 前 5 秒观众知道"他是谁、在干什么"，没有履历字幕
-- [ ] 全片只回答一个问题；没有新增能力、秘密或新角色
-- [ ] 主角在不同动作、景别、地点下都认得出（测试记录在）
-- [ ] 脸没被磨皮、瘦脸、换年龄；同场两人一眼分得开
-- [ ] 选择是他做的，不是巧合、来电、外力
-- [ ] 结尾没上价值；最后一个镜头能独立成立
-- [ ] 对白 ≤ 6 句、单句 ≤ 20 字
+- [ ] Duración y número de piezas según el punto 3
+- [ ] En los primeros 5 s se sabe "quién es y qué hace"; sin tarjeta de currículum
+- [ ] La pieza entera responde una sola pregunta; sin poderes, secretos ni personajes nuevos
+- [ ] El protagonista se reconoce en acciones, encuadres y lugares distintos (con registro de pruebas)
+- [ ] La cara sin suavizar, sin adelgazar, sin cambiar de edad; en el mismo escenario, las dos personas se distinguen de un vistazo
+- [ ] La elección es suya, no una casualidad, una llamada o una fuerza externa
+- [ ] El final no da valor; el último plano se sostiene solo
+- [ ] Diálogo ≤ 6 frases; frase ≤ 20 caracteres
 
-## 九、常见失败与修法
+## 9. Fallos comunes y solución
 
-| 症状 | 原因 | 修法 |
+| Síntoma | Causa | Solución |
 |---|---|---|
-| 看完不知道他是谁 | 用旁白念设定 | 删旁白，补一件"只有他会做"的小事 |
-| 人物像纸片 | 只有强，没有代价 | 加一处反差：他也会累、会怕、会算错 |
-| 技能展示割裂 | 演示段独立成块 | 技能长进情节 |
-| 表情空、像摆拍 | 写的是形容词 | 改写成动作与时间片 |
-| 角色板和游戏内模型对不上 | 资产按想象重画 | 已有模型的角色，角色板按模型截图做 |
-| 余韵段又加了一句台词总结 | 怕观众没看懂 | 删掉，留一个动作或一个空镜 |
+| Al terminar no se sabe quién es | La voz en off leyó la configuración | Borrar la voz en off; sumar un hecho "que solo él haría" |
+| El personaje parece de papel | Solo fuerza, sin costo | Sumar un contraste: también se cansa, tiene miedo, se equivoca |
+| La demostración de habilidad, un bloque aparte | La demostración va sola | La habilidad crece en la trama |
+| La expresión vacía, a maquetado | Escribieron adjetivos | Reescribir en acciones y segmentos de tiempo |
+| La placa no coincide con el modelo del juego | El activo se redibujó de imaginar | Para personajes con modelo hecho, la placa se hace de capturas del modelo |
+| El eco suma otra frase resumen | Miedo a que no se entienda | Borrarla; dejar una acción o un plano vacío |
 
-## 十、示例
+## 10. Ejemplo
 
-示例只演示用法，不是模板，项目内容按实际写；角色是示意。
+El ejemplo solo muestra el uso; no es una plantilla. El contenido del proyecto se escribe con lo real; el personaje es de muestra.
 
-- 需求："给我们游戏里的守灯人阿沅做个 60 秒角色短片。"
-- 落值：原创角色，已有立绘与声线；给玩家看；无对白，只在余韵段一句话。
-- 人物功能："负责守灯，却不肯点亮最后一盏。"
+- Necesidad: "Un corto de 60 s para el Farolero Ayuan de nuestro juego."
+- Valores: personaje original, con ilustración y timbre ya hechos; para jugadores; sin diálogo, una sola frase en el eco.
+- Función del personaje: "encargado de vigilar la luz, pero se niega a encender la última."
 
-| 时间 | 段落 | 放什么 |
+| Tiempo | Segmento | Qué se pone |
 |---|---|---|
-| 0–5 秒 | 亮相 | 他用袖子擦灯罩，擦完又擦一遍 |
-| 5–18 秒 | 缺口 | 塔顶最后一盏灯积满灰，他每次路过都绕开 |
-| 18–38 秒 | 加压 | 风暴来，下面的灯一盏盏灭；他修好一盏，又灭一盏 |
-| 38–50 秒 | 选择 | 他走到最后那盏灯前，点亮它，灯罩上映出一个人的旧照片 |
-| 50–60 秒 | 余韵 | 他坐在灯下，说了全片唯一一句："回来吧。" |
+| 0–5 s | Aparición | Limpia la campana con la manga; termina y vuelve a limpiar |
+| 5–18 s | La carencia | La última lámpara de la cima llena de polvo; cada vez que pasa, la esquiva |
+| 18–38 s | Presión | Llega la tormenta; las de abajo se apagan una a una; repara una y se apaga otra |
+| 38–50 s | La elección | Camina hasta la última lámpara, la enciende; en la campana se refleja la foto antigua de una persona |
+| 50–60 s | El eco | Se sienta bajo la lámpara y dice la única frase de la pieza: "vuelve" |
 
-表演主档（节选）：
+Maestro de actuación (extracto):
 
 ```text
-阿沅，三十出头，瘦，肩背微驼——在塔顶的风里站了十年。他一直在等一艘不会回来的船。
-习惯：紧张时用拇指反复擦衣角；有人提到海，他先看窗外再回答。
-步态：踩着木楼梯数步子走，重心压在脚跟。
-但当灯灭时，他会跑——那是全片唯一一次他动得快。
+Ayuan, treinta y tantos, delgado, hombros ligeramente encorvados — diez años de pie en el viento de la cima. Siempre esperando un barco que no va a volver.
+Costumbres: con los nervios, frota la punta de la manga con el pulgar; si alguien menciona el mar, primero mira por la ventana y después responde.
+Andadura: cuenta los escalones de la escalera de madera; el peso en los talones.
+Pero cuando se apaga la lámpara, corre — es la única vez en la pieza que se mueve rápido.
 ```
 
-最容易错的一处：开头用旁白说"他是最后的守灯人"。删掉，让他擦两遍灯罩，性格就出来了。
+El error más fácil: empezar con la voz en off diciendo "era el último farolero". Borrarlo; deja que limpie la campana dos veces y el carácter solo aparece.

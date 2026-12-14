@@ -1,141 +1,141 @@
-# 婚礼纪实
+# Documental de boda
 
-交付**一天里不能再来的那几个瞬间**：现场不可控、时间线由流程决定、没有补拍机会，快剪当天就要在宴席上放。判据：新人父母看完，有没有一处让他们停下来不说话？主体是两家人的关系，最重的镜头往往不在新人身上。
+Se entrega **aquellos instantes irrepetibles de un día**: la sala no se controla, la línea de tiempo la manda el guion del evento, no hay oportunidad de repetir, y el corte rápido se emite esa misma noche en el banquete. Criterio: cuando los novios y sus padres terminan de verlo, ¿hay un momento que los deje en silencio? El eje es la relación de las dos familias; el plano más pesado a veces no está en los novios.
 
-## 一、适用 / 不适用
+## 1. Cuándo aplica / no aplica
 
-- 适用：婚礼全天记录、订婚与回门、纪念日短片、当天快剪、给长辈看的完整版、暖场成长相册、恋爱回顾。
-- 不适用：婚纱照（不是视频）；企业活动 → `eventOpening.md`；单人故事 → `personalDocumentary.md`；虚构婚礼剧情 → `shortDrama/`。
-- **一句话判据：这条片里的每个瞬间都真实发生过吗？** 加入虚构剧情与表演，就不是纪实了。
+- Aplica: cobertura completa de la boda, compromiso y vuelta a casa, cortes de aniversario, corte rápido del día, versión completa para los mayores, álbum de fotos para el calentamiento, repaso de la relación.
+- No aplica: sesión de fotos de boda (no es video); evento corporativo → `eventOpening.md`; historia de una sola persona → `personalDocumentary.md`; boda de ficción → `shortDrama/`.
+- **Criterio en una frase: ¿cada instante de esta pieza pasó de verdad?** Si se añade ficción o actuación, deja de ser documental.
 
-## 二、开工必问
+## 2. Preguntas de arranque
 
-一次一个。
+Una a la vez.
 
-1. **当天流程几点到几点？** 要一张时间表：化妆、迎亲、仪式、敬酒、送客。
-2. **要不要当天快剪？**——要快剪，素材交付时间就得倒排。
-3. **几台机器、谁拍？**
-4. **要不要另做暖场相册或恋爱回顾？**
+1. **¿De qué hora a qué hora es el guion del día?** Hace falta un horario: maquillaje, recogida, ceremonia, brindis, despedida.
+2. **¿Hace falta corte rápido el mismo día?** — Si hay corte rápido, el horario de entrega de material se cuenta hacia atrás.
+3. **¿Cuántas cámaras y quién filma?**
+4. **¿Se hace además un álbum de calentamiento o un repaso de la relación?**
 
-"你看着办"就落：双机位、3 分钟快剪 + 15 分钟完整版，说明可推翻。
+Si dicen "tú verás", se cierra así: dos cámaras, corte rápido de 3 minutos + versión completa de 15 minutos; se puede revertir.
 
-## 三、规格
+## 3. Especificaciones
 
-| 版本 | 时长 | 什么时候放 | 备注 |
+| Versión | Duración | ¿Cuándo se emite? | Nota |
 |---|---|---|---|
-| 当天快剪 | 3–4 分钟 | 宴席开始前 | 超过 6 分钟台下开始说话、动筷子 |
-| 完整版 | 15–30 分钟 | 给家里人 | 按一天顺序，节奏可比快剪慢 |
-| 暖场 / 成长相册 | 3–4 分钟 | 宴席前循环 | 旧照片为主，用扫描件 |
-| 恋爱回顾 | 3–5 分钟 | 仪式前或二次场 | 需要两人各自的素材 |
+| Corte rápido del día | 3–4 min | Antes de que empiece el banquete | Si pasa de 6 min, abajo empiezan a hablar y a usar los cubiertos |
+| Versión completa | 15–30 min | Para la familia | En orden del día; el ritmo puede ser más lento que el corte rápido |
+| Álbum de calentamiento / fotos | 3–4 min | En bucle antes del banquete | Sobre todo fotos antiguas, escaneadas |
+| Repaso de la relación | 3–5 min | Antes de la ceremonia o en el segundo evento | Requiere material de cada uno de los dos |
 
-| 项 | 出发值 | 备注 |
+| Elemento | Valor de partida | Nota |
 |---|---|---|
-| 声音 | 同期声优先；誓言、长辈说话、笑声不许被音乐盖掉 | |
-| 字幕 | 誓言与受访全字幕；方言加注；人名称谓核对 | |
+| Sonido | Sonido directo primero; los votos, los mayores y las risas no los tapa la música | |
+| Subtítulos | Votos y entrevistas completos; dialecto con nota; nombres y apellidos verificados | |
 
-## 四、结构
+## 4. Estructura
 
-完整版 20 分钟基准，按"一天"排，不按"好看"排：
+Versión completa base de 20 minutos, ordenada por "un día", no por "lo bonito":
 
-| 段落 | 时长 | 占比 | 这一段要完成什么 |
+| Segmento | Duración | Porcentaje | Qué debe lograr |
 |---|---|---|---|
-| 序 | 0–2 分 | 0–10% | 一个物件或一个动作：戒指、信、系领带的手、母亲整理头纱；先声后人 |
-| 迎亲 | 2–6 分 | 10–30% | 门里门外两边的反应；给一个具体的人一个具体的表情 |
-| 仪式 | 6–13 分 | 30–65% | 入场、交接、誓言、交换、拥吻；誓言不剪碎，留完整一句 |
-| 宴席 | 13–17 分 | 65–85% | 敬酒、长辈说话、朋友起哄；挑一个"失控"的瞬间 |
-| 尾声 | 17–20 分 | 85–100% | 一个空镜收（椅背、花瓣、灯），加一行事实字幕：日期、地点 |
+| Preludio | 0–2 min | 0–10% | Un objeto o una acción: anillo, carta, la mano que ata la corbata, la madre arreglando el velo; primero el sonido, después la persona |
+| Recogida | 2–6 min | 10–30% | Las reacciones de dentro y fuera de la puerta; una expresión concreta de una persona concreta |
+| Ceremonia | 6–13 min | 30–65% | Entrada, entrega, votos, cambio de anillos, beso; los votos no se trocean; se conserva una frase completa |
+| Banquete | 13–17 min | 65–85% | Brindis, palabras de los mayores, amigos alborotando; elegir un instante "descontrolado" |
+| Epílogo | 17–20 min | 85–100% | Se cierra con un plano vacío (respaldo de silla, pétalos, luz) + una línea de datos: fecha, lugar |
 
-当天快剪 3 分 30 秒基准，素材按到手顺序剪，最后按表重排：
+Corte rápido base de 3 min 30 s, montado con el material en el orden en que llegó y reordenado después según la tabla:
 
-| 段落 | 时长 | 占比 | 这一段要完成什么 |
+| Segmento | Duración | Porcentaje | Qué debe lograr |
 |---|---|---|---|
-| 先声 | 0–21 秒 | 0–10% | 一句誓言或一句笑声，先出声音 |
-| 三个快镜 | 21–84 秒 | 10–40% | 化妆、出门、入场，每个 15–20 秒 |
-| 情绪高点 | 84–178 秒 | 40–84.8% | 交接或拥吻，放慢，不加花字 |
-| 收尾 | 178–210 秒 | 84.8–100% | 送客、花絮、合影快切；最后 2–3 秒落一行日期地点，定格 |
+| Primero el sonido | 0–21 s | 0–10% | Un voto o una risa; sale primero el audio |
+| Tres planos rápidos | 21–84 s | 10–40% | Maquillaje, salida, entrada; 15–20 s cada uno |
+| Pico emocional | 84–178 s | 40–84,8% | La entrega o el beso; en cámara lenta, sin textos de efecto |
+| Cierre | 178–210 s | 84,8–100% | Despedida, backstage, foto grupal en cortes rápidos; en los últimos 2–3 s, una línea con fecha y lugar, congelado |
 
-快剪宁短勿长：宁可少一个环节，也不为凑长度放重复画面。暖场与恋爱回顾沿用完整版占比，只换素材。
+En el corte rápido, mejor corto que largo: menos un momento antes que repetir imágenes para rellenar. El álbum de calentamiento y el repaso de la relación mantienen los porcentajes de la completa, cambiando solo el material.
 
-## 五、资产清单
+## 5. Lista de activos
 
-| 资产 | 要不要 | 做板 | 说明 |
+| Activo | ¿Necesario? | Placa | Descripción |
 |---|---|---|---|
-| 流程表 | 必须 | — | 时间、地点、负责人电话；拍摄清单挂在每段后面 |
-| 称谓与身份表 | 必须 | — | 谁是谁、怎么称呼；错一个字整片失礼 |
-| 地点主视图 | 有补拍空镜才要 | 是 | 化妆间、仪式厅、宴会厅 |
-| 人物 | 必须 | **不做板** | 真人只实拍，不进生成池 |
-| 旧照片与旧视频 | 暖场要 | 否 | 提前两周扫描 |
-| 双备份 | 必须 | — | 两份不同设备，格式能被现场播放器识别 |
+| Guion del evento | Obligatorio | — | Hora, lugar, teléfono del responsable; la lista de tomas cuelga detrás de cada tramo |
+| Tabla de apellidos y roles | Obligatoria | — | Quién es quién y cómo se le llama; un solo error de palabra deshonra la pieza |
+| Vista principal del lugar | Solo si hay planos de relleno | Sí | Salón de maquillaje, salón de ceremonia, salón de banquetes |
+| Personas | Obligatorias | **Sin placa** | Las personas reales solo se filman; no entran al pool de generación |
+| Fotos y videos antiguos | Si hay álbum | No | Escanear con dos semanas de antelación |
+| Doble copia | Obligatoria | — | Dos juegos en equipos distintos, en un formato que el reproductor del sitio reconozca |
 
-**不做证明性画面**：结婚证、户口本、戒指内刻字、宾客名单用真实素材或不做。生成只补没拍到的空镜，并标"情景再现"。
+**No se hacen imágenes probatorias**: actas de matrimonio, documento de identidad, grabado del anillo o lista de invitados con material real o no se hacen. La generación solo rellena planos vacíos no filmados y se marca "reconstrucción".
 
-## 六、方法论调用
+## 6. Invocación de metodología
 
-以下文件都在 `references/methods/`。
+Todos los archivos están en `references/methods/`.
 
-| 阶段 | 读 | 本类目怎么用 |
+| Fase | Leer | Cómo se usa en esta categoría |
 |---|---|---|
-| S1 | [脚本与口播](../../methods/scriptsAndNarration.md) 五、六 | 不写剧本，写"流程表 + 拍摄清单 + 问题清单"；"必须拍到"的 8 个镜头单独列一页 |
-| S2–S3 | [资产设计](../../methods/assetDesign.md) 三（场景） | 只为补拍空镜做地点主视图；人物不做板 |
-| S4 | [镜头设计](../../methods/shotDesign.md) 七；[光与色](../../methods/lightingAndColor.md) 七；[提示词写法](../../methods/promptWriting.md) 一 | 补空镜只写场景、空间、开场状态、光、声音，不写角色与表演；一场婚礼一种色温 |
-| S5 | [画布与交付](../../methods/canvasAndDelivery.md) 三 | 主体是拍摄与剪辑：双机位对齐、同期声挑句、快剪先出 |
-| S6 | [声音](../../methods/sound.md) 二、九 | 誓言与长辈说话用原声，音乐压在下面让话出来；誓言段拉掉音乐 |
+| S1 | [Guion y voz en off](../../methods/scriptsAndNarration.md) 5, 6 | No se escribe guion; se escribe "guion del evento + lista de tomas + lista de preguntas"; los 8 planos "obligatorios" en una página aparte |
+| S2–S3 | [Diseño de activos](../../methods/assetDesign.md) 3 (escenarios) | Solo vistas principales de lugar para rellenar planos vacíos; sin placas de personaje |
+| S4 | [Diseño de planos](../../methods/shotDesign.md) 7; [Luz y color](../../methods/lightingAndColor.md) 7; [Redacción de prompts](../../methods/promptWriting.md) 1 | Al rellenar planos vacíos solo se escriben escena, espacio, estado inicial, luz y sonido; nunca personaje ni actuación; una sola temperatura de color para toda la boda |
+| S5 | [Lienzo y entrega](../../methods/canvasAndDelivery.md) 3 | El cuerpo es rodaje y edición: alinear las dos cámaras, elegir frases del sonido directo, el corte rápido primero |
+| S6 | [Sonido](../../methods/sound.md) 2, 9 | Votos y mayores con sonido original; la música va por debajo para que se escuche la frase; en los votos, la música se corta |
 
-本类目用不上：故事与剧作、表演与动作、分段与装配。
+De esta categoría no se usan: historia y dramaturgia, actuación y movimiento, y segmentación y armado.
 
-## 七、制作流程
+## 7. Flujo de producción
 
-| 阶段 | 本类目做什么 | 产出 |
+| Fase | Qué hace esta categoría | Entregable |
 |---|---|---|
-| S0 | 定版本与时间倒排表 | 规格表 |
-| S1 | 流程表 + 拍摄清单 + 问题清单 | 三张表 |
-| S2 | 机位、电池卡、旧素材、音乐；当天按清单点一遍再出门 | 盘点表 |
-| S3 | 补空镜需要的地点主视图（可空） | — |
-| S4 | 补拍空镜提示词，每条标"情景再现"（可空） | 补镜清单 |
-| S5 | 仪式结束即拷卡，边拷边剪快剪；之后剪完整版 | 快剪 + 完整版 |
-| S6 | 原声、音乐、方言字幕过一遍母语者 | 混音 |
-| S7 | 新人与父母看片；称谓逐项过；现场播放备份包 | 各版本 + 备份包 |
+| S0 | Fijar versiones y horario hacia atrás | Tabla de especificaciones |
+| S1 | Guion del evento + lista de tomas + lista de preguntas | Tres tablas |
+| S2 | Cámaras, tarjetas de memoria, material antiguo, música; repasar la lista el día del evento antes de salir | Tabla de inventario |
+| S3 | Vistas principales de lugar para relleno (puede quedar vacío) | — |
+| S4 | Prompts de planos vacíos de relleno, cada uno marcado "reconstrucción" (puede quedar vacío) | Lista de planos de relleno |
+| S5 | Al terminar la ceremonia, copiar tarjetas; montar el corte rápido mientras se copia; después la completa | Corte rápido + completa |
+| S6 | Sonido original, música, subtítulos de dialecto pasados por un hablante nativo | Mezcla |
+| S7 | Los novios y los padres ven la pieza; apellidos revisados uno por uno; paquete de respaldo para emisión en sitio | Versiones + paquete de respaldo |
 
-## 八、验收清单
+## 8. Lista de verificación
 
-- [ ] 前 30 秒有一个具体的人在做一件具体的事
-- [ ] 誓言段至少保留一句完整原话，没被音乐盖掉
-- [ ] 有一个镜头拍的是父母
-- [ ] 全片有一处让人停下来的静默
-- [ ] 时长按版本表
-- [ ] 称谓逐条核对无误
-- [ ] 现场包：两份备份，提前在播放设备上完整试放
+- [ ] En los primeros 30 s hay una persona concreta haciendo algo concreto
+- [ ] El tramo de votos conserva al menos una frase completa del original, sin música por encima
+- [ ] Hay al menos un plano de los padres
+- [ ] Hay un silencio que frena en algún punto de la pieza
+- [ ] La duración respeta la tabla de versiones
+- [ ] Los apellidos revisados uno por uno, sin errores
+- [ ] Paquete en sitio: dos copias de respaldo, probadas por completo en el equipo de reproducción con antelación
 
-## 九、常见失败与修法
+## 9. Fallos comunes y solución
 
-| 症状 | 原因 | 修法 |
+| Síntoma | Causa | Solución |
 |---|---|---|
-| 像流程录像 | 按环节平均分配时长 | 按情绪重排：仪式与父母段加长，敬酒压缩 |
-| 快剪赶不出来 | 素材交付晚于宴席 | 倒排：仪式结束即拷卡，边拷边剪 |
-| 音乐盖住誓言 | 全程铺满配乐 | 誓言段拉掉音乐 |
-| 片子只有新人 | 机位都对着舞台 | 补父母、伴郎伴娘、宾客的反应镜 |
-| 长辈称谓错 | 没做身份表 | 建表让新人过一遍再上字幕 |
-| 新娘的脸被 LED 屏映得发红 | 屏幕光打到人身上 | 机位避开 LED 直射，白平衡按人脸定 |
-| 誓言被宾客的说话声盖住 | 只用了相机机头录音 | 新人身上别领夹麦，誓言单独收一轨 |
+| Parece video de guion | Duración repartida por igual por momentos | Reordenar por emoción: alargar ceremonia y tramo de padres; comprimir brindis |
+| El corte rápido no se alcanza | El material llega después del banquete | Contar hacia atrás: al terminar la ceremonia, copiar tarjetas; montar mientras se copia |
+| La música tapa los votos | Música de punta a punta | En el tramo de votos, bajar la música |
+| La pieza solo tiene novios | Las cámaras apuntan al escenario | Sumar planos de reacción de padres, testigos e invitados |
+| Error en el apellidos de los mayores | No hubo tabla de roles | Crear la tabla, que los novios la revisen y entonces subir subtítulos |
+| La cara de la novia se ve roja por la pantalla LED | La luz de la pantalla cae en la persona | Evitar el LED directo con la cámara; balance de blanco por la piel |
+| Los votos se ahogan en el murmullo de los invitados | Solo el micrófono de cámara | Lavalier en los novios; pista aparte para los votos |
 
-## 十、示例
+## 10. Ejemplo
 
-示例只演示用法，不是模板，项目内容按实际写。
+El ejemplo solo muestra el uso; no es una plantilla. El contenido del proyecto se escribe con lo real.
 
-- 需求："朋友下个月结婚，想要宴席开始前放一段当天的快剪。"
-- 落值：双机位；3 分 30 秒快剪 + 15 分钟完整版；仪式 10:30–11:15，宴席 12:00 开始。
-- 倒排时间：11:15 仪式结束立刻拷卡 → 11:20–11:50 剪快剪 → 11:55 交给现场播放，已提前一天在宴会厅设备上试放过。
+- Necesidad: "Mi amigo se casa el mes que viene; quiere un corte rápido del día antes del banquete."
+- Valores: dos cámaras; corte rápido de 3 min 30 s + versión completa de 15 min; ceremonia 10:30–11:15, banquete a las 12:00.
+- Horario hacia atrás: a las 11:15, al terminar la ceremonia, copiar tarjetas → 11:20–11:50 montar el corte rápido → 11:55 entregarlo para la emisión en sitio; ya probado un día antes en el equipo del salón de banquetes.
 
-必须拍到的 8 个镜头（S1 的产物）：
-1. 母亲给新娘整理头纱的手
-2. 新郎父亲在门外等待的背影
-3. 交接时新娘父亲松手的那一秒
-4. 誓言里完整的一句
-5. 交换戒指的两只手
-6. 双方父母第一次同框
-7. 一个宾客笑出眼泪
-8. 送客后空下来的椅子
+Los 8 planos obligatorios (producto del S1):
+1. La mano de la madre arreglando el velo de la novia
+2. La espalda del padre del novio esperando fuera de la puerta
+3. El segundo en que el padre de la novia suelta la mano en la entrega
+4. Una frase completa de los votos
+5. Las dos manos cambiándose los anillos
+6. Los padres de ambos en el mismo cuadro por primera vez
+7. Un invitado riendo con lágrimas
+8. Las sillas vacías después de la despedida
 
-快剪落地：0–21 秒先出誓言里那一句的声音，再出画面；21–84 秒化妆、出门、入场各 20 秒左右；84–178 秒交接与拥吻，放慢，不加花字；178–210 秒送客、合影快切，最后 3 秒落"2026.12.20 某酒店"并定格。
+Corte rápido concreto: 0–21 s primero sale el sonido de la frase de los votos y después la imagen; 21–84 s maquillaje, salida y entrada, unos 20 s cada uno; 84–178 s entrega y beso, en cámara lenta, sin textos de efecto; 178–210 s despedida y foto grupal en cortes rápidos; en los últimos 3 s, "2026.12.20 Hotel ×" y congelado.
 
-最容易错的一处：机位都对着舞台，父母的反应一个没拍到。第二机位全程跟着双方父母。
+El error más fácil: todas las cámaras apuntando al escenario y ni un plano de reacción de los padres. La segunda cámara sigue a los padres de ambos toda la pieza.

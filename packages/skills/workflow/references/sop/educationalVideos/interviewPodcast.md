@@ -1,137 +1,137 @@
-# 访谈播客
+# Podcast de entrevista
 
-交付**一段对话里被剪出来的判断链**：他为什么这么想、被什么逼出来的、什么条件下他自己会推翻。判据：没听过原片的人只看这一条，能不能说出嘉宾的一个判断和它的前提？只记住一句狠话，就是切片失败。主体是两个人的关系，信息藏在追问里，不在旁白里。
+Se entrega **la cadena de juicios recortada de una conversación**: por qué piensa así, qué lo sacó a relucir, y bajo qué condiciones él mismo lo retractaría. Criterio: quien no escuchó el original, viendo solo este corte, ¿sabe decir un juicio del invitado y su premisa? Si solo recuerdas una frase dura, el corte falló. El eje es la relación de dos personas; la información está en las preguntas de seguimiento, no en la voz en off.
 
-## 一、适用 / 不适用
+## 1. Cuándo aplica / no aplica
 
-- 适用：双人或多人的长对谈、嘉宾访谈、圆桌；从直播或录制里二次剪出的观点切片。
-- 不适用：单人讲授 → `scienceExplainer.md` / `courseVideo.md` / `lectureClips.md`；以被访者为素材的人物片 → `documentariesAndEvents/personalDocumentary.md`；连麦卖货 → `ecommerceAds/`；虚构对话 → `shortDrama/`。
-- **前提**：主线是剪辑，生成只补空镜与图形——如果用户只要纯剪辑、不需要任何生成，按 `sopRouting.md` 一说明边界。
+- Aplica: conversaciones largas de dos o más personas, entrevistas a invitados, mesas redondas; cortes de opinión recortados de un directo o una grabación.
+- No aplica: exposición individual → `scienceExplainer.md` / `courseVideo.md` / `lectureClips.md`; pieza de persona con el entrevistado como material → `documentariesAndEvents/personalDocumentary.md`; venta por conexión en vivo → `ecommerceAds/`; diálogo de ficción → `shortDrama/`.
+- **Premiso**: la línea principal es la edición; la generación solo rellena planos vacíos y gráficos — si el usuario solo quiere edición pura sin generación, según `sopRouting.md` 1 se declara el límite.
 
-## 二、开工必问
+## 2. Preguntas de arranque
 
-一次一个，每个给两个具体选项。
+Una a la vez; a cada una, dos opciones concretas.
 
-1. **给谁听？** "想听这个人怎么想事，还是想听一件具体的事？"——前者剪观点，后者剪情节。
-2. **几轨素材？** "分轨录的，还是只有一路混录？"——混录只能整段用，跳剪会破音。
-3. **一条长的，还是一串短的？** "20–60 分钟完整版，还是 30–60 秒观点切片？"
+1. **¿Para quién?** "¿Quiero escuchar cómo piesta esta persona o una cosa concreta?" — lo primero corta opiniones, lo segundo corta argumentos.
+2. **¿Cuántas pistas de material?** "¿Grabado en pistas separadas o una sola mezcla?" — con la mezcla solo se puede usar por bloques; el corte de salto rompe el audio.
+3. **¿Una larga o una serie de cortas?** "¿Versión completa de20–60 minutos o cortes de opinión de30–60 segundos?"
 
-"你看着办"就落：分轨双人、45 秒切片、原话保留，说明可推翻。
+Si dicen "tú verás", se cierra así: dos personas en pistas separadas, corte de45 s, palabras textuales conservadas; se puede revertir.
 
-## 三、规格
+## 3. Especificaciones
 
-| 项 | 出发值 | 备注 |
+| Elemento | Valor de partida | Nota |
 |---|---|---|
-| 长版时长 | 20–60 分钟 | 一集装不下，按"问题"拆两集 |
-| 切片时长 | 30–60 秒 | 钩子型取 30 秒；干货型 45–60 秒 |
-| 切片产出 | 每 6–8 分钟原片 1 条 | 60 分钟原片出 7–10 条；少于 7 条回 S2 重切，不硬凑 |
-| 字幕 | 全程硬字幕；切片关键词高亮 | 静音可读 |
-| 机位 | 主机位中景 + 反打 + 手部桌面特写 | 只有一台机器时用不超过 1.15 倍的数字变焦做假反打 |
-| 剪辑纪律 | 不剪掉限定条件只留结论；不把假设说成事实；切片第一句在原片里必须成立 | |
+| Duración de la larga | 20–60 min | Si no cabe en un episodio, se divide en dos por "pregunta" |
+| Duración del corte | 30–60 s | Tipo gancho,30 s; tipo sustancia,45–60 s |
+| Rendimiento de cortes | 1 corte cada6–8 min de original | De60 min salen7–10; menos de7, volver a S2 a recortar, no rellenar |
+| Subtítulos | Fijos durante toda la pieza; palabras clave resaltadas en el corte | Legible en silencio |
+| Cámaras | Principal en plano medio + contraataque + primer plano de manos y mesa | Con una sola cámara, zoom digital de hasta1.15× para falso contraataque |
+| Disciplina de edición | No recortar las condiciones limitantes dejando solo la conclusión; no presentar hipótesis como hecho; la primera frase del corte debe sostenerse en el original | |
 
-## 四、结构
+## 4. Estructura
 
-长版按"问题"分章，不按时间分章；每章标题是一句能被搜索的问句：
+La larga se divide por "preguntas", no por tiempo; cada título de capítulo es una pregunta que se puede buscar:
 
-| 段落 | 占比 | 这一段要完成什么 |
+| Segmento | Porcentaje | Qué debe lograr |
 |---|---|---|
-| 冷开场 | 0–3% | 一句最有信息量的原话或一个反问 |
-| 他是谁 | 3–6% | 只给理解下面这段所必需的那一条身份 |
-| 第一问 | 6–25% | 把他放回具体处境：当时能选什么、不能选什么 |
-| 追问 | 25–55% | 追一层代价、一个反例——访谈和聊天的分界 |
-| 翻面 | 55–75% | 他自己推翻自己一次，或承认一件不利的事 |
-| 回到当下 | 75–92% | 这段经历改变了他现在哪个做法 |
-| 收 | 92–100% | 一句他自己的话，不加主持人总结 |
+| Arranque frío | 0–3% | La frase textual más informativa o una contraargumentación |
+| Quién es | 3–6% | Solo la ficha necesaria para entender lo que sigue |
+| Primera pregunta | 6–25% | Devolverlo a la situación concreta: qué podía elegir y qué no |
+| Preguntas de seguimiento | 25–55% | Una capa más de costo o un contraejemplo — la frontera entre entrevista y charla |
+| Giro | 55–75% | Se retracta una vez de algo suyo, o admite algo desfavorable |
+| Vuelta al presente | 75–92% | Qué práctica suya de hoy cambió esa experiencia |
+| Cierre | 92–100% | Una frase suya, sin resumen del presentador |
 
-切片 60 秒：
+Corte de60 segundos:
 
-| 段落 | 时长 | 占比 | 这一段要完成什么 |
+| Segmento | Duración | Porcentaje | Qué debe lograr |
 |---|---|---|---|
-| 钩子 | 0–3 秒 | 0–5% | 结论或反常识原话，直接开口 |
-| 身份 | 3–9 秒 | 5–15% | 谁、在什么位置上说；一句字幕解决 |
-| 追问 | 9–51 秒 | 15–85% | 一个追问 + 他给出的理由与代价；没有追问就回原片重切 |
-| 落点 | 51–60 秒 | 85–100% | 一句可复述的话，或"完整版见主页" |
+| Gancho | 0–3 s | 0–5% | Conclusión o frase textual contraintuitiva; se habla de inmediato |
+| Identidad | 3–9 s | 5–15% | Quién y desde qué posición habla; se resuelve con un subtítulo |
+| Pregunta de seguimiento | 9–51 s | 15–85% | Una pregunta de seguimiento + la razón y el costo que da; sin pregunta de seguimiento, volver al original y recortar de nuevo |
+| Destino | 51–60 s | 85–100% | Una frase que se puede repetir, o "versión completa en la página" |
 
-三条硬约束：切片第一秒必须有人正在说话；字幕只能补身份，不能补因果；长版删掉的内容切片不能复活（两版共用一份"已删清单"）。
+Tres restricciones duras: en el primer segundo del corte alguien está hablando; los subtítulos solo añaden identidad, nunca causalidad; lo que la larga borró no revive en el corte (ambas versiones comparten una "lista de borrados").
 
-## 五、资产清单
+## 5. Lista de activos
 
-| 资产 | 要不要 | 做板 | 说明 |
+| Activo | ¿Necesario? | Placa | Descripción |
 |---|---|---|---|
-| 场地主视图 | 必须 | 是（仅当要生成空镜时） | 谁坐哪、灯从哪来、背景有什么；跨期复用 |
-| 出镜人 | 必须 | **不做板** | 真人只走实拍，不生成 |
-| 身份条 / 引用卡 | 必须 | 图形规范 | 全片同版式 |
-| 关键词卡 | 切片要 | 图形规范 | 一屏不超过 6 字 |
-| 空镜与桌面插入 | 转场用 | 否 | 当天拍的优先 |
-| 转写稿 | 必须 | — | 逐句时间码按稿选段 |
+| Vista principal del lugar | Obligatoria | Sí (solo si se va a generar plano vacío) | Quién se sienta dónde, de dónde viene la luz, qué hay de fondo; reutilizable entre emisiones |
+| Personas en pantalla | Obligatorias | **Sin placa** | Personas reales solo filmadas; no se generan |
+| Barra de identidad / tarjeta de cita | Obligatoria | Especificación gráfica | Un solo formato en toda la pieza |
+| Tarjeta de palabra clave | Si hay cortes | Especificación gráfica | Máximo6 palabras por pantalla |
+| Planos vacíos e inserciones de mesa | Para transiciones | No | Prioridad a lo filmado el mismo día |
+| Transcripción | Obligatoria | — | Códigos de tiempo frase a frase para elegir tramos según el texto |
 
-**不做证明性画面**：聊天记录、证件、病历、判决书用真实素材或不做；生成一张"看起来像真的"截图，是这个类目最严重的失败。
+**No se hacen imágenes probatorias**: chats, documentos, historias clínicas y sentencias con material real o no se hacen; generar una captura "que parezca real" es el fallo más grave de esta categoría.
 
-## 六、方法论调用
+## 6. Invocación de metodología
 
-以下文件都在 `references/methods/`。
+Todos los archivos están en `references/methods/`.
 
-| 阶段 | 读 | 本类目怎么用 |
+| Fase | Leer | Cómo se usa en esta categoría |
 |---|---|---|
-| S1 | [脚本与口播](../../methods/scriptsAndNarration.md) 一、四、五、八 | 不写剧本，写"问题清单 + 章节表"：一章一个问句，按追问链排 |
-| S2–S3 | — | 只做场地主视图（需要补空镜时）与字幕卡模板；人物不做板 |
-| S4 | [光与色](../../methods/lightingAndColor.md) 七；[提示词写法](../../methods/promptWriting.md) 二 | 只给空镜、桌面插入写提示词；与现场同一套光、同一色温；每条注明"补拍"或"插入"，不冒充现场 |
-| S5 | [画布与交付](../../methods/canvasAndDelivery.md) 三 | 主线是剪辑：多机位对齐、跳剪、去口癖与长停顿 |
-| S6 | [声音](../../methods/sound.md) 九；[脚本与口播](../../methods/scriptsAndNarration.md) 六 | 原声不换配音；响度统一；关键词高亮，不做满屏花字 |
+| S1 | [Guion y voz en off](../../methods/scriptsAndNarration.md) 1, 4, 5, 8 | No se escribe guion; se escribe "lista de preguntas + tabla de capítulos": una pregunta por capítulo, ordenada por la cadena de seguimiento |
+| S2–S3 | — | Solo vista principal del lugar (si hace falta rellenar) y plantilla de tarjetas de subtítulo; sin placas de personaje |
+| S4 | [Luz y color](../../methods/lightingAndColor.md) 7; [Redacción de prompts](../../methods/promptWriting.md) 2 | Prompts solo para planos vacíos e inserciones de mesa; misma luz y misma temperatura que el set; cada entrada marcada "relleno" o "inserción", sin hacerse pasar por material del set |
+| S5 | [Lienzo y entrega](../../methods/canvasAndDelivery.md) 3 | La línea principal es la edición: alinear multicámara, cortes de salto, quitar muletillas y pausas largas |
+| S6 | [Sonido](../../methods/sound.md) 9; [Guion y voz en off](../../methods/scriptsAndNarration.md) 6 | Sonido original sin doblar; sonoridad uniforme; palabras clave resaltadas, sin textos de efecto a pantalla completa |
 
-本类目用不上：故事与剧作、资产设计的角色部分、表演与动作。
+De esta categoría no se usan: historia y dramaturgia, la parte de personajes del diseño de activos, y actuación y movimiento.
 
-## 七、制作流程
+## 7. Flujo de producción
 
-| 阶段 | 本类目做什么 | 产出 |
+| Fase | Qué hace esta categoría | Entregable |
 |---|---|---|
-| S0 | 定交付形态（长版 + 几条切片） | 规格 |
-| S1 | 问题清单 + 章节表 + 切片候选 | 章节表 + 候选段（带时间码） |
-| S2 | 盘人、场地、旧素材；转写稿切候选段 | 素材表 |
-| S3 | 场地主视图、字幕卡模板 | 模板 |
-| S4 | 空镜与图形动画提示词（可空） | 补镜清单 |
-| S5 | 剪辑长版 → 切片 | 长版 + 切片 |
-| S6 | 字幕、响度、关键词 | 混音 + 字幕 |
-| S7 | 长版与切片分开验收；附已删清单 | 成片 + 附件 |
+| S0 | Definir forma de entrega (larga + cuántos cortes) | Especificaciones |
+| S1 | Lista de preguntas + tabla de capítulos + candidatos a corte | Tabla de capítulos + tramos candidatos (con códigos de tiempo) |
+| S2 | Inventario de personas, lugar y material antiguo; elegir tramos candidatos sobre la transcripción | Tabla de material |
+| S3 | Vista principal del lugar, plantilla de tarjetas de subtítulo | Plantillas |
+| S4 | Prompts de planos vacíos y animaciones gráficas (puede quedar vacío) | Lista de planos de relleno |
+| S5 | Edición de la larga → cortes | Larga + cortes |
+| S6 | Subtítulos, sonoridad, palabras clave | Mezcla + subtítulos |
+| S7 | Larga y cortes verificados por separado; adjuntar lista de borrados | Pieza final + anexo |
 
-## 八、验收清单
+## 8. Lista de verificación
 
-- [ ] 长版 20–60 分钟；每章标题是一句问句
-- [ ] 冷开场第一句在原片里成立
-- [ ] 切片 30–60 秒；60 分钟原片出 7–10 条
-- [ ] 每个切片第一秒有人在说话，6 秒内知道在讲什么
-- [ ] 每段追问后面有一层代价或一个反例
-- [ ] 没有旁白替嘉宾总结
-- [ ] 字幕与转写稿逐字核对
+- [ ] Larga de20–60 min; cada título de capítulo es una pregunta
+- [ ] La primera frase del arranque frío se sostiene en el original
+- [ ] Cortes de30–60 s; de60 min salen7–10
+- [ ] En cada corte alguien habla desde el primer segundo y en6 s se sabe de qué habla
+- [ ] Tras cada pregunta de seguimiento hay una capa de costo o un contraejemplo
+- [ ] Ninguna voz en off resume por el invitado
+- [ ] Subtítulos cotejados palabra por palabra con la transcripción
 
-## 九、常见失败与修法
+## 9. Fallos comunes y solución
 
-| 症状 | 原因 | 修法 |
+| Síntoma | Causa | Solución |
 |---|---|---|
-| 长版像录音转写 | 按时间剪 | 一章一个问句，删寒暄与重复 |
-| 切片点开不知道在讲什么 | 从半句话开始 | 前 3 秒给结论，3–9 秒一句字幕补身份 |
-| 意思被剪歪 | 钩子句离开上下文不成立 | 换钩子，或在钩子后立刻补前提 |
-| 竖版裁得只剩半张脸 | 直接中心裁 | 上下分屏或焦点跟随，按人物位置重排 |
-| 混录素材跳剪破音 | 只有一路音轨 | 不跳剪，用插入镜与字幕卡遮断点 |
-| 主持人话比嘉宾多 | 追问变成了发言 | 追问只留一句，其余剪掉 |
+| La larga parece transcripción de audio | Montaje por tiempo | Una pregunta por capítulo; borrar saludos y repeticiones |
+| Al abrir el corte no se sabe de qué habla | Empieza a media frase | Conclusión en3 s; identidad en3–9 s con un subtítulo |
+| El sentido salió torcido | La frase del gancho no se sostiene sin contexto | Cambiar el gancho o añadir la premisa justo después |
+| En vertical queda media cara | Recorte centrado directo | Pantalla dividida arriba/abajo o foco que sigue; reordenar según la posición |
+| El corte de salto rompe el audio | Una sola pista mezclada | Sin saltos; tapar el corte con planos de inserción y tarjetas |
+| El presentador habla más que el invitado | La pregunta de seguimiento se volvió discurso | Dejar solo la pregunta de seguimiento; borrar el resto |
 
-## 十、示例
+## 10. Ejemplo
 
-示例只演示用法，不是模板，项目内容按实际写。
+El ejemplo solo muestra el uso; no es una plantilla. El contenido del proyecto se escribe con lo real.
 
-- 需求："我们录了一期 60 分钟的对谈，嘉宾是做了 20 年的乡村医生。"
-- 落值：分轨双人；长版 45 分钟 + 8 条切片；原话保留。
-- 一句话：看完能说出"他三次拒绝进城，代价是一年只见女儿四次"。
+- Necesidad: "Grabamos una conversación de60 minutos; el invitado es médico rural con20 años de oficio."
+- Valores: dos personas en pistas separadas; larga de45 minutos +8 cortes; palabras textuales conservadas.
+- Frase: al terminar puedes decir "rechazó tres veces irse a la ciudad, y el costo fue ver a su hija cuatro veces al año".
 
-章节表（每章一个问句）：
+Tabla de capítulos (una pregunta por capítulo):
 
-| 章 | 问句标题 | 原片时间码 |
+| Capítulo | Título-pregunta | Código de tiempo del original |
 |---|---|---|
-| 1 | 一个村医一天要走多少路？ | 00:03:20–00:11:40 |
-| 2 | 为什么三次拒绝城里的医院？ | 00:11:40–00:24:10 |
-| 3 | 他什么时候想过放弃？ | 00:24:10–00:36:00 |
-| 4 | 现在他每天先做哪件事？ | 00:36:00–00:44:30 |
+| 1 | ¿Cuántos kilómetros camina en un día un médico de pueblo? | 00:03:20–00:11:40 |
+| 2 | ¿Por qué rechazó tres veces el hospital de la ciudad? | 00:11:40–00:24:10 |
+| 3 | ¿Cuándo pensó en dejarlo? | 00:24:10–00:36:00 |
+| 4 | ¿Qué hace primero cada día ahora? | 00:36:00–00:44:30 |
 
-切片 60 秒（取自第 2 章）：0–3 秒"我拒绝过三次进城。"；3–9 秒字幕"乡村医生，从业 20 年"；9–51 秒主持人追问"第三次为什么也拒绝"，他讲出代价："那年村里只剩我一个医生，我女儿在城里上学，一年见四次。"；51–60 秒落点"完整版见主页"。
+Corte de60 s (del capítulo2):0–3 s "Rechacé tres veces irme a la ciudad.";3–9 s subtítulo "Médico rural,20 años de oficio";9–51 s el presentador pregunta "¿por qué la tercera también?" y él da el costo: "Ese año en el pueblo solo quedaba un médico, mi hija estudia en la ciudad, y la veía cuatro veces al año.";51–60 s destino "versión completa en la página".
 
-最容易错的一处：钩子只剪"我拒绝过三次进城"，后面的前提没跟上，听起来像在炫耀。钩子之后立刻补"那年村里只剩我一个医生"。
+El error más fácil: recortar solo "Rechacé tres veces irme a la ciudad" sin la premisa; suena a alarde. Justo después del gancho, añadir "ese año en el pueblo solo quedaba un médico".

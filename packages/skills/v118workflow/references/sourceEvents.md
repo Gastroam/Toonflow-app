@@ -1,57 +1,57 @@
-# 原文与章节事件
+# Texto original y eventos de capítulo
 
-本阶段把用户提供的小说或故事整理为可追溯的事件表，为故事骨架提供依据。
+Esta fase convierte la novela o historia entregada por el usuario en una tabla de eventos trazable; sirve de base al esqueleto de historia.
 
-## 输入
+## Entradas
 
-- 已确认的项目配置，以及改编范围和忠实原著、可调整内容等限制。
-- 用户提供的章节原文、故事文本或已有剧本；保留真实来源与原有编号。
-- 剧本画布已有的原文索引、事件表和确认记录；已有确认继续沿用。
+- Configuración del proyecto ya confirmada, con las restricciones de alcance de adaptación, fidelidad al original y contenido ajustable.
+- El texto de capítulo, la historia o el guion existente que entregó el usuario; se conserva la fuente real y la numeración original.
+- El índice de texto original, la tabla de eventos y los registros de confirmación ya existentes en el lienzo de guion; las confirmaciones existentes siguen vigentes.
 
-## 执行前必读
+## Obligatorio antes de ejecutar
 
-- 必须读取 [编剧方法](knowledge/scriptCraft.md) 的“适用顺序”“事件判断与三种密度”，再提取原文；不能用改编提案替代原文事实。
-- 类型已确认时，必须读取 [叙事类型](knowledge/narrativeGenres.md) 的“使用与落画布”及对应类型，识别需要保留的日常、沉默、关系、线索或行动；类型未定时只提取事实并记录候选，不擅自定调。
+- Es obligatorio leer "orden de aplicación" y "juicio de eventos y tres densidades" de [Método de guion](knowledge/scriptCraft.md) antes de extraer el texto original; no sustituyas los hechos del original por una propuesta de adaptación.
+- Con el tipo ya confirmado, es obligatorio leer "uso y baja a lienzo" y el tipo correspondiente de [Tipos narrativos](knowledge/narrativeGenres.md) para identificar lo cotidiano, el silencio, las relaciones, las pistas o las acciones que hay que conservar; sin tipo fijado, extrae solo hechos y registra candidatos; no marques el tono por tu cuenta.
 
-## 执行方法
+## Método de ejecución
 
-1. 按 [画布操作](canvasOperations.md) 读取工作区与剧本画布，定位已有成果。
-2. 核对实际可读的原文及章节范围；缺少章节或附件无法读取时，明确缺口，先补齐本阶段必要输入。
-3. 原文篇幅较大时按章处理，保留来源路径和章节索引；不能只凭简介声称已读完整原文。
-4. 小说输入按原章节顺序，每章恰好一行汇总事件；提取对主角和主线影响最大的事件，其他事件只保留必要的因果、人物关系或伏笔。多事件细项另写该章补充说明，不增加汇总表行数，也不合并不同章节。
-5. 核心事件写清“谁采取什么行动，造成什么结果”，约 30–60 字；不复述整段对话。
-6. 统一同一角色的主要称呼，并记录别名；不把别名当作新角色。
-7. 标注主线关系、信息密度、情绪及预计可改编时长。沿用旧估时参考：高密度且高情绪约45–60秒、中等约35–45秒、低密度约25–35秒；每行写具体估算值并带“秒”，情绪用文字标签以“+”连接。该值是章节内容的改编估计，不代表一章一集，也不是后续视频请求时长。
-8. 用户仅提供原创故事设想时，可按已确认的段落或情节单元整理；新增创作内容明确标记为提案，不能伪装成原文事实。
+1. Según [Operación de lienzo](canvasOperations.md), lee el espacio de trabajo y el lienzo de guion y localiza los resultados existentes.
+2. Coteja el texto original realmente legible y el rango de capítulos; si faltan capítulos o adjuntos ilegibles, aclara el hueco y completa antes las entradas necesarias de esta fase.
+3. Con texto original largo, procesa por capítulo conservando la ruta de origen y el índice de capítulo; no alegues haber leído el original completo solo por el resumen.
+4. En novela, en el orden de capítulos original, exactamente una fila por capítulo resume los eventos; extrae los de mayor efecto en el protagonista y la línea principal; de los demás conserva solo la causalidad, relaciones o pistas imprescindibles. Los detalles de varios eventos se escriben como nota complementaria de ese capítulo; no aumenta filas de la tabla resumen ni mezcla capítulos distintos.
+5. El evento central escribe "quién toma qué acción y qué resultado causa", unas30–60 caracteres; sin reproducir diálogos enteros.
+6. Unifica el apodo principal de cada personaje y registra los alias; no trates un alias como personaje nuevo.
+7. Anota relación con la línea principal, densidad de información, emoción y duración estimada de adaptación. Reutiliza la referencia antigua: densidad alta y emoción alta, unos45–60 s; media, unos35–45 s; densidad baja, unos25–35 s; en cada fila escribe el valor concreto con "s"; la emoción, etiqueta de texto unida con "+". Este valor es la estimación de adaptación del contenido del capítulo; no significa un capítulo por episodio ni es la duración de la futura solicitud de video.
+8. Si el usuario solo entrega una idea original, se puede organizar por párrafos o unidades de trama ya confirmadas; el contenido creado nuevo se marca como propuesta; no se disfraza de hecho del original.
 
-## 写入剧本画布
+## Escritura en el lienzo de guion
 
-默认位置为工作区 `画布/剧本.json`；实际路径与节点操作遵循 [画布操作](canvasOperations.md)。
+Ubicación por defecto: `Lienzos/guion.json` del espacio de trabajo; la ruta real y la operación de nodos siguen [Operación de lienzo](canvasOperations.md).
 
-- 在“原文索引”节点保存来源、覆盖范围、章节标题及缺失情况。
-- 在“章节事件表”节点保存事件表；内容较长时按实际章节分组，仍放在同一剧本画布。
-- 汇总行保持下列七字段；目标/阻碍、新信息与知情者、重要道具、关系变化和伏笔的细项另附章节补充说明，保留真实来源。补充说明与对应章节汇总保存在同一节点，后续读取章节事件时一并读取，不只读取七字段表。需强化的密度或类型表达另写“改编候选”文本节点，不改写事实表。
-- 原文已有可读文件时优先登记来源与定位方式，避免重复堆放全文。
-- 更新已有对应节点；不得因为再次进入本阶段重复创建剧本画布或整套事件表。
+- En el nodo "índice de texto original" guarda origen, cobertura, títulos de capítulos y faltantes.
+- En el nodo "tabla de eventos de capítulo" guarda la tabla de eventos; con texto largo agrupa por capítulos reales, aún en el mismo lienzo de guion.
+- La fila resumen conserva los siete campos siguientes; los detalles de objetivo/impedimento, información nueva y quién se entera, objeto importante, cambio de relación y pistas van en la nota complementaria del capítulo, conservando el origen real. La nota y el resumen del capítulo correspondiente se guardan en el mismo nodo; al leer los eventos del capítulo se leen juntos; no solo la tabla de siete campos. La densidad o expresión de tipo que haya que reforzar se escribe en un nodo de texto "candidatos de adaptación"; no se reescribe la tabla de hechos.
+- Cuando el original ya tiene archivo legible, registra primero la fuente y cómo localizarlo; evita acumular el texto completo otra vez.
+- Actualiza el nodo correspondiente existente; no vuelvas a crear el lienzo de guion ni el juego completo de tablas por entrar otra vez a esta fase.
 
-小说事件汇总表固定七字段、一章一行；为画布阅读可加表头。原创设想没有原章节时，按已确认的情节单元一单元一行，并明确不是原著章节：
+La tabla resumen de eventos de novela fija siete campos, una fila por capítulo; para lectura en lienzo puede llevar cabecera. En ideas originales sin capítulos, una fila por unidad de trama ya confirmada, indicando que no son capítulos del original:
 
-| 来源章节/段落 | 涉及角色 | 核心事件 | 主线关系及理由 | 信息密度 | 预计时长（秒） | 情绪 |
+| Capítulo/párrafo de origen | Personajes implicados | Evento central | Línea principal y razón | Densidad de información | Duración estimada (s) | Emoción |
 |---|---|---|---|---|---|---|
-| 真实编号与标题 | 规范称呼 | 行动与结果 | 强/中/弱（简短理由） | 高/中/低 | 50秒等具体估算 | 冲突+转折等文字标签 |
+| Número y título reales | Apodo normalizado | Acción y resultado | Fuerte/media/débil (razón breve) | Alta/media/baja | 50 s, estimación concreta | Conflicto+giro, etiquetas de texto |
 
-## 质量门与确认
+## Puerta de calidad y confirmación
 
-- 每行能定位到已读取的来源；不存在虚构章节或越过已确认范围的内容。
-- 已确认范围无遗漏；小说汇总行数等于已处理章节数，编号逐项对应，不能把三章拆成多行事件后声称仍是旧版汇总格式。无法读取或尚未处理的章节明确标为未完成，不伪造事件补齐行数。
-- 事件忠于原文；人物称呼一致；主线强弱有依据；对话提取落到结果。
-- 依据所读方法复核：是否把“发生事件”误当成有因果变化的情节，是否因某行主线弱而漏掉该类型重要的情感日常、线索或环境信息。
-- 写入后回读节点，核对事件表和来源索引确实存在且内容完整。
-- 向用户展示覆盖范围、事件摘要和需要决策的缺口，等待明确确认。
-- 用户要求修改时只改涉及章节并重新检查；不重跑已确认的其他章节。
+- Cada fila se puede localizar en la fuente leída; sin capítulos ficticios ni contenido fuera del alcance confirmado.
+- Sin omisiones en el alcance confirmado; el número de filas del resumen de novela es igual a los capítulos procesados; la numeración corresponde ítem por ítem; no puedes partir tres capítulos en varias filas de evento y seguir afirmando el formato de resumen antiguo. Los capítulos ilegibles o sin procesar se marcan claramente como incompletos; no falsifiques eventos para completar filas.
+- Los eventos fieles al original; apodos de personajes consistentes; la fuerza de la línea principal con fundamento; los diálogos extraídos se anclan a un resultado.
+- Revisa con el método leído: si confundiste "ocurrió algo" con una trama con cambio causal, y si por una fila de línea principal débil se coló la vida cotidiana emocional, las pistas o la información de entorno importantes de ese tipo.
+- Tras escribir, releé los nodos y coteja que la tabla de eventos y el índice de fuentes existen y están completos.
+- Muestra al usuario la cobertura, el resumen de eventos y los huecos que requieren decisión; espera confirmación explícita.
+- Si el usuario pide cambios, modifica solo los capítulos implicados y revisa de nuevo; no reejecutes capítulos ya confirmados.
 
-确认后进入 [故事骨架](storySkeleton.md)；不能把事件提取完成当作故事骨架已获认可。
+Tras confirmar, entra en [Esqueleto de historia](storySkeleton.md); no tomes la extracción de eventos terminada como esqueleto aprobado.
 
-## 旧版依据
+## Base de la versión antigua
 
-`src/routes/novel/event/generateEvents.ts`、`src/utils/cleanNovel.ts`、`src/lib/initDB.ts` 中的 `eventExtraction`。
+`eventExtraction` en `src/routes/novel/event/generateEvents.ts`, `src/utils/cleanNovel.ts` y `src/lib/initDB.ts`.

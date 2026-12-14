@@ -1,140 +1,140 @@
-# 好物开箱
+# Unboxing de producto
 
-开箱给的是一个判断，不是一个包裹。两种目的二选一：**决策型要判断，解压型要声音与节奏**。两边都占就是四不像。
+El unboxing da un juicio, no un paquete. Uno de dos objetivos: **el de decisión quiere un juicio; el de relajación quiere sonido y ritmo.** Querer los dos sale en cuatro patas.
 
-## 一、适用 / 不适用
+## 1. Cuándo aplica / no aplica
 
-- 适用：单品开箱、同款对比、包装内含与配件、第一印象与上手。决策型 45–90 秒，解压型 15–45 秒。
-- 不适用：一道菜怎么做 → `cookingVideo.md`；一家店值不值得去 → `venueVisit.md`；只讲外观与规格、不给判断 → `ecommerceAds/productVideo.md`；种草分享 → `ecommerceAds/productRecommendation.md`。
-- **一句话判据**：决策型必须有可验证的判断与一条劝退；解压型不要求判断与参数，只核声音、节奏与收口。
+- Aplica: unboxing de un solo producto, comparación del mismo modelo, contenido del empaque y accesorios, primera impresión y primer contacto. Decisión, 45–90 s; relajación, 15–45 s.
+- No aplica: cómo se hace un plato → `cookingVideo.md`; si vale la pena ir a un local → `venueVisit.md`; solo apariencia y especificaciones sin juicio → `ecommerceAds/productVideo.md`; recomendación de producto → `ecommerceAds/productRecommendation.md`.
+- **Criterio en una frase**: el de decisión debe tener un juicio verificable y al menos un desaconsejo; el de relajación no pide juicio ni parámetros; solo valida sonido, ritmo y cierre.
 
-## 二、开工必问
+## 2. Preguntas de arranque
 
-一次一个。
+Una a la vez.
 
-1. **决策型还是解压型？**——决定结构与验收，定了不再改。
-2. 一句话结论是什么，能验证吗？"89 块，我把家里另外两个扔了"。
-3. 给谁用、什么场景？——观众要在描述里认出自己。
-4. 三个可感知的细节是什么、什么人别买？——接缝有没有毛刺、支架是不是金属；参数不算细节。
+1. **¿De decisión o de relajación?** — Decide estructura y verificación; una vez fijado, no cambia.
+2. **¿Cuál es la conclusión en una frase y es verificable?** "89 pesos; los otros dos de casa los guardé".
+3. **¿Para quién y para qué escenario?** — El espectador debe reconocerse en la descripción.
+4. **¿Cuáles tres detalles perceptibles y quién no lo compre?** — ¿La junta tiene rebaba, el soporte es de metal? Los parámetros no son detalles.
 
-决策型还是解压型问不出来，各说一句会拍成什么样让他挑；其余答不上来落保守值：60 秒、至少一条劝退，说明可推翻。
+Si no sale decisión o relajación, decir una frase de cómo se filmará cada uno para que elija; el resto, valor conservador: 60 s, al menos un desaconsejo; se puede revertir.
 
-## 三、规格
+## 3. Especificaciones
 
-| 项 | 出发值 | 备注 |
+| Elemento | Valor de partida | Nota |
 |---|---|---|
-| 时长 | 决策型 45–90 秒（45–60 秒最稳）；解压型 15–45 秒 | |
-| 声音 | 现场声（撕、扣、按、放）+ 口播 | 解压型靠声音吃饭 |
-| 字幕 | 价格、型号、尺寸、结论关键词 | 参数进字幕不进旁白 |
-| 真实性 | 测试读数必须实拍，仪器屏幕入画；不伪造读数与对比，不二次封箱摆拍"第一次打开" | |
+| Duración | Decisión 45–90 s (45–60 s lo más estable); relajación 15–45 s | |
+| Sonido | Sonido de campo (despegar, encajar, pulsar, apoyar) + locución | El de relajación vive del sonido |
+| Subtítulos | Precio, modelo, dimensiones, palabras clave de la conclusión | Los parámetros van en subtítulo, no en locución |
+| Realismo | Las lecturas de prueba se filman siempre; la pantalla del instrumento en cuadro; sin falsificar lecturas ni comparaciones; sin re-empaquetar para maquetar "la primera apertura" | |
 
-## 四、结构
+## 4. Estructura
 
-决策型 60 秒（45 与 90 秒按同一占比）：
+Decisión de 60 s (45 y 90 s con los mismos porcentajes):
 
-| 段落 | 时长 | 占比 | 这一段要完成什么 |
+| Segmento | Duración | Porcentaje | Qué debe lograr |
 |---|---|---|---|
-| 结论前置 | 0–3 秒 | 0–5% | 先给判断或最强画面，不从拆快递开始 |
-| 身份与场景 | 3–9 秒 | 5–15% | 什么品类、多少钱、给谁用 |
-| 拆 + 评 | 9–39 秒 | 15–65% | 每拆出一样，立刻给一句评价；用可感知细节 |
-| 判断 + 劝退 | 39–57 秒 | 65–95% | 适合谁、不适合谁；给一个替代或升级方向 |
-| 收口 | 57–60 秒 | 95–100% | 回全貌或补一句规格；带货版才加行动指令 |
+| Conclusión adelantada | 0–3 s | 0–5% | Primero el juicio o la imagen más fuerte; sin empezar abriendo el paquete |
+| Identidad y escenario | 3–9 s | 5–15% | Qué categoría, cuánto cuesta, para quién |
+| Abrir + evaluar | 9–39 s | 15–65% | Cada cosa que sale, una evaluación de inmediato; con detalles perceptibles |
+| Juicio + desaconsejo | 39–57 s | 65–95% | Para quién sirve y para quién no; una alternativa o dirección de mejora |
+| Cierre | 57–60 s | 95–100% | Volver al completo o añadir una especificación; solo la versión de venta añade instrucción de acción |
 
-解压型 30 秒（15 与 45 秒按同一占比）：
+Relajación de 30 s (15 y 45 s con los mismos porcentajes):
 
-| 段落 | 时长 | 占比 | 这一段要完成什么 |
+| Segmento | Duración | Porcentaje | Qué debe lograr |
 |---|---|---|---|
-| 拆封第一下 | 0–3 秒 | 0–10% | 声音优先，第一下就要清楚 |
-| 逐个拆 | 3–21 秒 | 10–70% | 边拆边给一句；不判断值不值，不上参数 |
-| 摆齐 | 21–27 秒 | 70–90% | 一件件摆齐，给全貌与质感 |
-| 收口 | 27–30 秒 | 90–100% | 一句感受；不总结、不劝买 |
+| Primer despegue | 0–3 s | 0–10% | El sonido primero; el primer gesto, nítido |
+| Ir desmontando | 3–21 s | 10–70% | Mientras se abre, una frase; sin juzgar si vale, sin parámetros |
+| Ordenarlo | 21–27 s | 70–90% | Pieza por pieza alineada; la vista completa y la textura |
+| Cierre | 27–30 s | 90–100% | Una sensación; sin resumir, sin invitar a comprar |
 
-三条硬约束：决策型别从拆开始，边拆边评（"说明书是中文的，上一代全英文"才是信息）；劝退具体到场景；解压型不叠加判断。
+Tres restricciones duras: el de decisión no empieza abriendo; se evalúa mientras se abre ("el manual está en chino; la generación anterior, todo en inglés" eso es información); el desaconsejo concreto a un escenario; el de relajación no acumula juicios.
 
-## 五、资产清单
+## 5. Lista de activos
 
-| 资产 | 要不要 | 必须做板 | 说明 |
+| Activo | ¿Necesario? | ¿Placa obligatoria? | Descripción |
 |---|---|---|---|
-| 产品本体 | 必须 | 补拍时做（2×2） | 决定全片是不是同一个东西 |
-| 包装与内含 | 必须 | 否 | 与实物清单逐项对齐 |
-| 手 | 必须 | 固定 | 同一双手、同一副指甲 |
-| 参照物 | 有尺寸段就要 | 否 | 手掌、A4 纸；不造假比例 |
-| 使用场景 | 决策型有场景段就要 | 补拍时做 | 真实桌面或厨房 |
-| 价格与型号 | 决策型必须 | — | 出现在画面或字幕 |
+| El producto | Obligatorio | Si hay reforzamiento (2×2) | Decide si la pieza entera es el mismo objeto |
+| Empaque y contenido | Obligatorios | No | Cotejado ítem por ítem con la lista real |
+| Manos | Obligatorios | Fijas | Las mismas manos, las mismas uñas |
+| Referencia de tamaño | Si hay tramo de medidas | No | Palmo, hoja A4; sin proporciones falsas |
+| Escenario de uso | Si el de decisión tiene tramo de escenario | Si hay reforzamiento | Escritorio o cocina reales |
+| Precio y modelo | Obligatorio en decisión | — | En imagen o subtítulo |
 
-**真实拆封一律实拍**；生成只补内部结构、剖面、示意，并引用同一张产品板。
+**La apertura real se filma siempre**; la generación solo rellena estructura interior, corte transversal y esquemas, referenciando la misma placa de producto.
 
-## 六、方法论调用
+## 6. Invocación de metodología
 
-以下文件都在 `references/methods/`。
+Todos los archivos están en `references/methods/`.
 
-| 阶段 | 读 | 本类目怎么用 |
+| Fase | Leer | Cómo se usa en esta categoría |
 |---|---|---|
-| S1 | [脚本与口播](../../methods/scriptsAndNarration.md) 一、二、四、八 | 决策型产出"一句结论 + 三个细节 + 一条劝退"；解压型产出"拆件顺序 + 三处声音" |
-| S2–S3 | [资产设计](../../methods/assetDesign.md) 三（道具）、四；[结构规则/资产](../../methods/formatRules/assets.md) 五 | 补拍时产品板先做先验收；文字给精确文案或写空白 |
-| S4 | [镜头设计](../../methods/shotDesign.md) 七、八；[表演与动作](../../methods/actingAndMovement.md) 十一 | 只写补拍镜；参照物与产品同框写死相对距离；材质写可见响应，不写"高级质感" |
-| S5 | [生成与返修](../../methods/generationAndRevision.md) 一 | 补拍先出 4–5 秒材质测试镜 |
-| S6 | [声音](../../methods/sound.md) 二、三 | 保留拆封声，单独补录撕、扣、按、放；配乐压到垫底 |
+| S1 | [Guion y voz en off](../../methods/scriptsAndNarration.md) 1, 2, 4, 8 | El de decisión produce "una conclusión + tres detalles + un desaconsejo"; el de relajación, "orden de desmontaje + tres sonidos" |
+| S2–S3 | [Diseño de activos](../../methods/assetDesign.md) 3 (utilería), 4; [Reglas de formato/activos](../../methods/formatRules/assets.md) 5 | Si hay reforzamiento, la placa de producto primero y verificada; el texto lleva el copy exacto o se deja en blanco |
+| S4 | [Diseño de planos](../../methods/shotDesign.md) 7, 8; [Actuación y movimiento](../../methods/actingAndMovement.md) 11 | Solo prompts de reforzamiento; la referencia y el producto en el mismo cuadro con distancia relativa fija; el material con respuesta visible; sin "textura premium" |
+| S5 | [Generación y revisión](../../methods/generationAndRevision.md) 1 | El reforzamiento primero, con prueba de material de 4–5 s |
+| S6 | [Sonido](../../methods/sound.md) 2, 3 | Conservar el sonido de apertura; grabar aparte despegar, encajar, pulsar y apoyar; la música al fondo |
 
-本类目用不上：故事与剧作、表演与动作的表演部分。
+De esta categoría no se usan: historia y dramaturgia, y la parte de actuación de actuación y movimiento.
 
-## 七、制作流程
+## 7. Flujo de producción
 
-| 阶段 | 本类目做什么 | 产出 |
+| Fase | Qué hace esta categoría | Entregable |
 |---|---|---|
-| S0 | 先定目的（决策型或解压型）与时长 | 规格表 |
-| S1 | 结论句或拆件表 | 脚本 |
-| S2 | 产品、包装内含、参照物、检测截图、场景；缺件先补 | 资产表 |
-| S3 | 补拍时产品板 | 已采用资产 |
-| S4 | 补拍镜提示词（可空） | 补镜清单 |
-| S5 | 实拍拆封为主线，补拍叠入 | 粗剪 |
-| S6 | 拆封声、价格型号字幕、口播 | 混音版 |
-| S7 | 按目的分别验收 | 成片 |
+| S0 | Primero el propósito (decisión o relajación) y la duración | Tabla de especificaciones |
+| S1 | Frase de conclusión o tabla de desmontaje | Guion |
+| S2 | Producto, contenido del empaque, referencias, capturas de medición, escenario; lo que falte, sumar primero | Tabla de activos |
+| S3 | Si hay reforzamiento, placa de producto | Activos adoptados |
+| S4 | Prompts de reforzamiento (puede quedar vacío) | Lista de planos de relleno |
+| S5 | Apertura filmada como línea principal; reforzamiento superpuesto | Montaje inicial |
+| S6 | Sonido de apertura, subtítulos de precio y modelo, locución | Versión mezclada |
+| S7 | Verificación por propósito | Pieza final |
 
-## 八、验收清单
+## 8. Lista de verificación
 
-决策型：
-- [ ] 时长 45–90 秒；结论一句话，画面能验证
-- [ ] 价格在片中出现，型号版本没说错；三个细节可感知
-- [ ] 至少一条具体劝退
-- [ ] 尺寸段有参照物；产品颜色与实物一致
+Decisión:
+- [ ] Duración 45–90 s; conclusión en una frase, verificable en imagen
+- [ ] El precio aparece; el modelo sin errores; tres detalles perceptibles
+- [ ] Al menos un desaconsejo concreto
+- [ ] Tramo de medidas con referencia; el color del producto coincide con el objeto
 
-解压型：
-- [ ] 时长 15–45 秒；拆封声清楚
-- [ ] 第一下在 3 秒内；逐个拆，不跳件、不补件
-- [ ] 收口一句感受，不上参数
+Relajación:
+- [ ] Duración 15–45 s; el sonido de apertura, nítido
+- [ ] El primer gesto en 3 s; se abre pieza por pieza, sin saltar ni rellenar
+- [ ] Cierre con una sensación; sin parámetros
 
-共同：
-- [ ] 数字有出处；读数镜全部实拍；不用别人素材冒充开箱
+Común:
+- [ ] Las cifras con fuente; todas las lecturas filmadas; sin material de otro haciéndose pasar por unboxing
 
-## 九、常见失败与修法
+## 9. Fallos comunes y solución
 
-| 症状 | 原因 | 修法 |
+| Síntoma | Causa | Solución |
 |---|---|---|
-| 三十秒还在拆胶带 | 从拆开始 | 结论前置，拆的过程压到 3 秒内 |
-| 全是夸 | 不敢说不足 | 补一条具体劝退场景 |
-| 数据可疑 | 读数没有出处 | 删掉，或换成可核的参数并注明来源 |
-| 解压型没声音 | 拆封声轻、配乐盖住 | 单独补录，配乐压到垫底 |
-| 劝退写成"见仁见智" | 不敢具体 | 写清一个具体场景："想当主灯的别买" |
-| 开箱时间和实际使用时长对不上 | 说"用了一个月"其实刚拆 | 写真实时长："拆开第一天"或"用了 21 天" |
+| A los30 s todavía despegando cinta | Se empieza abriendo | Conclusión adelantada; el proceso de abrir, en menos de 3 s |
+| Todo son elogios | Miedo a decir defectos | Sumar un escenario concreto de desaconsejo |
+| Datos sospechosos | Lecturas sin fuente | Borrar, o cambiar a parámetro verificable con fuente |
+| El de relajación, sin sonido | Sonido de apertura bajo, música por encima | Grabar aparte; música al fondo |
+| Desaconsejo tipo "cada quien" | Miedo a concretar | Escribir un escenario concreto: "si lo quieres como lámpara principal, no lo compres" |
+| El tiempo de unboxing no cuadra con el uso | Dice "un mes de uso" y recién lo abre | Escribir el tiempo real: "el día que lo abrí" o "21 días usándolo" |
 
-## 十、示例
+## 10. Ejemplo
 
-示例只演示用法，不是模板，项目内容按实际写。
+El ejemplo solo muestra el uso; no es una plantilla. El contenido del proyecto se escribe con lo real.
 
-- 需求："买了个 89 块的台灯，想做个开箱，告诉大家值不值。"
-- 落值：决策型 60 秒；用了 21 天。
-- 一句话结论："89 块，我把家里另外两个台灯都收起来了。"
+- Necesidad: "Compré una lámpara de89 pesos; quiero un unboxing que diga si vale la pena."
+- Valores: decisión de60 s;21 días de uso.
+- Conclusión en una frase: "89 pesos; los otros dos de casa los guardé".
 
-结论 + 三个细节 + 一条劝退（S1 的产物）：
+Conclusión + tres detalles + un desaconsejo (producto del S1):
 
-| 项 | 内容 | 画面怎么证明 |
+| Elemento | Contenido | Cómo lo prueba la imagen |
 |---|---|---|
-| 细节 1 | 灯臂是金属的，掰到哪停到哪 | 掰到三个角度各停 1 秒 |
-| 细节 2 | 底座有配重，碰一下不倒 | 用手指推灯臂，底座不动 |
-| 细节 3 | 调光旋钮有段落感 | 旋钮特写 + 咔哒声 |
-| 劝退 | 想当房间主灯的别买，它只照得亮一张桌子 | 关掉顶灯，只开它，房间其余地方是暗的 |
+| Detalle1 | El brazo es de metal; se queda donde lo doblas | Doblar a tres ángulos y detener un segundo en cada uno |
+| Detalle2 | La base tiene peso; un empujón no la voltea | Empujar el brazo con el dedo; la base no se mueve |
+| Detalle3 | El regulador tiene escalones | Primer plano del botón + el clic |
+| Desaconsejo | Quien lo quiera como lámpara principal, no lo compre; ilumina una mesa | Apagar el techo, encender solo esta; el resto de la habitación, a oscuras |
 
-结构落地：0–3 秒结论 + 灯亮起；3–9 秒"89 块，书桌台灯，给晚上要加班的人"；9–39 秒边拆边评三个细节；39–57 秒判断与劝退；57–60 秒灯的全貌 + "高 45 厘米"。
+Estructura concreta:0–3 s conclusión + la lámpara encendiéndose;3–9 s "89 pesos, lámpara de escritorio, para quien trabaja de noche";9–39 s evaluando mientras se abre, tres detalles;39–57 s juicio y desaconsejo;57–60 s la lámpara completa + "mide45 cm".
 
-最容易错的一处：说"护眼"。没有检测与资质就不说功效，只说你看得见的东西。
+El error más fácil: decir "cuida la vista". Sin análisis ni certificación, no se prometen efectos; solo se dice lo que se ve.

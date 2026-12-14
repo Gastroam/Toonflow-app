@@ -40,7 +40,7 @@ Vídeo de informe de 6 minutos:
 | Exhibición de logros | 0:30–5:00 | 8.3–83.3 % | Tres líneas entrelazadas — datos, escenas, personas — avanzando una a una |
 | Perspectiva y cierre | 5:00–6:00 | 83.3–100 % | Dirección siguiente + hitos temporales + objetivos cuantificados; sin arengas |
 
-Cómo se entrelazan las tres líneas: la **línea de datos** solo usa cifras confirmadas por escrito por la otra parte, hasta la unidad; la **línea de escena** al hablar del parque industrial filma la línea de montaje del taller, al hablar de民生 filma la sala de atención, con sonido e imagen sincronizados; la **línea de personas** da una frase verdadera cada uno a cuadros de base y beneficiarios; se dan preguntas, no guion.
+Cómo se entrelazan las tres líneas: la **línea de datos** solo usa cifras confirmadas por escrito por la otra parte, hasta la unidad; la **línea de escena** al hablar del parque industrial filma la línea de montaje del taller, al hablar de bienestar social filma la sala de atención, con sonido e imagen sincronizados; la **línea de personas** da una frase verdadera cada uno a cuadros de base y beneficiarios; se dan preguntas, no guion.
 
 Público de 90 segundos: 0–10 segundos un resultado o un problema; 10–30 «qué hemos hecho»; 30–75 la cosa más convincente; 75–90 una puerta a la que se puede ir (sala, web, línea gratuita).
 

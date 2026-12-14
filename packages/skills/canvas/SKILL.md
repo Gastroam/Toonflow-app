@@ -1,153 +1,153 @@
 ---
 name: canvas
-description: Toonflow 画布操作手册。使用画布工具创建、切换和重命名画布，添加、移动、重命名、连接和删除节点，自动整理整幅画布、调整视口，以及调用节点注册的函数。用户要求操作当前画布或搭建节点流程时使用。
+description: Manual de operación del lienzo de Toonflow. Usa las herramientas de lienzo para crear, cambiar y renombrar lienzos; añadir, mover, renombrar, conectar y borrar nodos; ordenar automáticamente todo el lienzo, ajustar el viewport y llamar funciones registradas por los nodos. Úsalo cuando el usuario pida operar el lienzo actual o montar un flujo de nodos.
 metadata:
   version: "2.1.0"
-  displayName: 画布操作手册
+  displayName: Manual de operación del lienzo
   author: Toonflow
   github: https://github.com/HBAI-Ltd/Toonflow-app
 ---
 
-# 画布操作手册
+# Manual de operación del lienzo
 
-通过已启用的“画布操作”工具控制当前运行中的画布。工具仅在存在画布上下文时可用；缺少工具时，请用户打开目标项目的画布并确认工具已启用，不通过编辑画布 JSON 绕过工具。
+Controla el lienzo activo mediante la herramienta "operación de lienzo" habilitada. La herramienta solo está disponible cuando existe contexto de lienzo; si falta la herramienta, pide al usuario que abra el lienzo del proyecto objetivo y confirme que la herramienta está habilitada; no edites el JSON del lienzo para saltarte la herramienta.
 
-## 操作流程
+## Flujo de operación
 
-1. 已知节点 ID 时直接读取目标；否则用 `getCanvas({})` 确认激活画布概览，用 `findCanvasNodes` 按名称、类型或选择状态查找。仅在需要添加节点时用 `getCanvas({ include: ["nodeTypes"] })` 查询类型。
-2. 根据用户要求选择下面的操作，逐次等待返回。后续调用使用前一步返回的 ID，不猜测 ID、节点类型、端口或节点函数。
-3. 用 `getCanvasNodes` 按需读取目标字段，`getCanvasEdges` 查询局部连接；需要调整节点内容时，用 `getNodeTools` 读取该节点函数的描述和完整 `parameters`，通过 `nodeTools` 调用。
-4. 完成结构调整后，按需调用 `fitCanvas` 展示结果，再用 `getCanvasNodes` / `getCanvasEdges` 只核对受影响节点、名称与连接。`arrangeCanvas` 已自动适配视口，不必重复调用 `fitCanvas`。只报告工具实际完成的操作。
+1. Si ya conoces el ID del nodo, lee el objetivo directo; si no, usa `getCanvas({})` para confirmar el resumen del lienzo activo y `findCanvasNodes` para buscar por nombre, tipo o estado de selección. Usa `getCanvas({ include: ["nodeTypes"] })` solo cuando necesites añadir un nodo.
+2. Elige la operación de abajo según lo que pida el usuario y espera cada retorno. Las llamadas siguientes usan el ID devuelto en el paso anterior; no adivines IDs, tipos de nodo, puertos ni funciones de nodo.
+3. Con `getCanvasNodes` lee los campos necesarios; con `getCanvasEdges` consulta conexiones locales; para ajustar el contenido de un nodo, usa `getNodeTools` para leer la descripción y los `parameters` completos de sus funciones y llámalas a través de `nodeTools`.
+4. Al terminar la estructura, llama `fitCanvas` según necesites para mostrar el resultado y luego verifica con `getCanvasNodes` / `getCanvasEdges` solo los nodos afectados, nombres y conexiones. `arrangeCanvas` ya adapta el viewport automáticamente; no vuelvas a llamar `fitCanvas`. Reporta solo las operaciones que las herramientas completaron de verdad.
 
-故事或视频制作先读取 [制作阶段与确认](references/videoProduction.md#0-逐阶段协作)。默认只落实当前已确认阶段；先逐步收集信息，再展示阶段成果并询问调整，等用户明确继续。不因用户说“做一个短片”就一次创建全部分镜与生成节点，也不把提问失败、跳过或沉默当作确认。
+Para historia o producción de video, lee primero [Fases de producción y confirmación](references/videoProduction.md#0-colaboración-por-fases). Por defecto solo se ejecuta la fase confirmada actual; primero recoge información paso a paso, luego muestra el resultado de la fase y pregunta ajustes, esperando que el usuario continúe explícitamente. No crees de una vez todos los storyboard y nodos de generación solo porque el usuario diga "haz un corto", ni tomes un fallo al preguntar, un salto o el silencio como confirmación.
 
-默认从本次完整剧本生成角色、场景、道具资产，再拆为多镜头片段；一片段对应一份视频提示词和一个视频节点，资产直接用于多参生成。写资产提示词前读取 [资产图规范](../script/references/assetGuide.md)，写视频提示词前读取 [片段制作指南](../script/references/productionGuide.md)，角色面部特写与正侧背完整三视图不能省成通用单张剧情图。
+Por defecto, a partir del guion completo de esta sesión se generan los activos de personaje, escenario y utilería, y se dividen en fragmentos con múltiples tomas; un fragmento corresponde a un prompt de video y un nodo de video; los activos se usan directamente en la generación multiparámetro. Antes de escribir prompts de activos, lee [Norma de imágenes de activo](../script/references/assetGuide.md); antes de escribir prompts de video, lee [Guía de producción de fragmentos](../script/references/productionGuide.md); el primer plano facial del personaje y las tres vistas completas (frontal, lateral, espalda) no se pueden reducir a una imagen de trama genérica.
 
-文档内链接相对当前文件目录。跨技能的 `script` 规范按 `available_skills` 中实际 `location` 定位；依赖缺失时说明缺项，仅继续不依赖它的结构操作，不凭简介补造规范。
+Los enlaces del documento son relativos al directorio del archivo actual. La norma `script` entre skills se localiza por la `location` real en `available_skills`; si falta una dependencia, explica qué falta y continúa solo con las operaciones estructurales que no dependen de ella; no inventes normas a partir de la descripción.
 
-以下写法表示“工具名（参数对象）”。直接调用对应工具，不额外包一层 `{ name, args }`；只有 `nodeTools` 自身含有 `name` 和 `args` 参数。
+La notación siguiente significa "nombre de herramienta (objeto de parámetros)". Llama la herramienta directamente; no la envuelvas en `{ name, args }`; solo `nodeTools` tiene parámetros `name` y `args`.
 
-## 读取画布
+## Lectura del lienzo
 
-五个读取工具都支持可选 `canvasId`，用于确认当前激活画布，不能用它读取未激活的画布。每次响应最多 64 KiB，不提供全图快照：
+Las cinco herramientas de lectura admiten `canvasId` opcional para confirmar el lienzo activo; no sirve para leer lienzos no activos. Cada respuesta llega como máximo a 64 KiB y no ofrece instantánea completa:
 
-| 工具 | 参数与返回 |
+| Herramienta | Parámetros y retorno |
 | --- | --- |
-| `getCanvas` | 默认返回 `id`、节点数、连线数、选中数量和 `viewport`。`include: ["canvases"]` 查询 `{ id, name }` 画布列表，`include: ["nodeTypes"]` 查询 `availableNodeTypes` 的 `{ type, label }`；两类列表共用分页，`limit` 默认 30、最多 100。 |
-| `findCanvasNodes` | 按 `query`（ID 或完整名称）、`types`（最多 20 类）、`selectedOnly` 筛选；省略筛选时分页列举。返回 `nodes` 摘要，名称预览最多 512 字符；`limit` 默认 30、最多 100。 |
-| `getCanvasNodes` | `nodeIds` 每次 1–20 个、不允许重复；`fields` 默认 `label/type/position`，还可选 `ports/data/outputs`。`dataKeys` 限定需要的 data 自身属性，最多 20 个；返回 `nodes` 投影。 |
-| `getCanvasEdges` | `nodeIds` 可选、最多 20 个；`direction` 取 `incoming/outgoing/both`，默认 `both`，省略 ID 才分页遍历全部边。返回 `edges`；`limit` 默认 100、最多 200。 |
-| `getNodeTools` | `nodeIds` 每次 1–20 个、不允许重复，`names` 可筛选最多 20 个完整函数名。返回 `nodeTools`（含 `nodeId/name/description/parameters`）；`limit` 默认 20、最多 50。schema 不截断，单项过大则明确报错。 |
+| `getCanvas` | Por defecto devuelve `id`, número de nodos, número de aristas, cantidad de selección y `viewport`. `include: ["canvases"]` consulta la lista `{ id, name }` de lienzos; `include: ["nodeTypes"]` consulta `{ type, label }` de `availableNodeTypes`; ambas listas comparten paginación, `limit` por defecto 30, máximo 100. |
+| `findCanvasNodes` | Filtra por `query` (ID o nombre completo), `types` (hasta 20 tipos), `selectedOnly`; sin filtros, enumera paginado. Devuelve el resumen `nodes`, vista previa de nombre hasta 512 caracteres; `limit` por defecto 30, máximo 100. |
+| `getCanvasNodes` | `nodeIds` de 1 a 20 por llamada, sin repetidos; `fields` por defecto `label/type/position`, también `ports/data/outputs`. `dataKeys` limita los propios atributos de `data` necesarios, hasta 20; devuelve la proyección `nodes`. |
+| `getCanvasEdges` | `nodeIds` opcional, hasta 20; `direction` = `incoming/outgoing/both`, por defecto `both`; sin IDs se pagina por todas las aristas. Devuelve `edges`; `limit` por defecto 100, máximo 200. |
+| `getNodeTools` | `nodeIds` de 1 a 20 por llamada, sin repetidos; `names` filtra hasta 20 nombres completos de función. Devuelve `nodeTools` (con `nodeId/name/description/parameters`); `limit` por defecto 20, máximo 50. El schema no se trunca; un ídem demasiado grande devuelve un error explícito. |
 
-分页检查 `hasMore` / `nextCursor`，保留全部原查询参数，仅替换 `cursor`；节点筛选和连线查询每次最多扫描 2000 项，即使当前 `nodes` / `edges` 为空，`hasMore: true` 也表示尚未扫描完。`totalNodes` / `totalEdges` 是整张画布的总量，不是筛选命中数。游标不自行解析或构造，失效后重新查询。`selectedOnly` 按各页读取当时的选择状态筛选，用户编辑可能改变查询结果，不把分页当成冻结快照。
+Pagina revisando `hasMore` / `nextCursor`; conserva todos los parámetros originales de consulta y reemplaza solo `cursor`. El filtrado de nodos y la consulta de aristas escanean como máximo 2000 ítems por llamada; aunque `nodes` / `edges` esté vacío, `hasMore: true` significa que no se ha terminado de escanear. `totalNodes` / `totalEdges` es el total de todo el lienzo, no los aciertos del filtro. No analices ni construyas el cursor; si caduca, vuelve a consultar. `selectedOnly` filtra según el estado de selección de cada página al leerlo; la edición del usuario puede cambiar el resultado; no trates la paginación como una instantánea congelada.
 
-单节点内部也可能很大。`getCanvasNodes` 用 `path` 选择投影内的子路径，例如 `path: ["data", "promptModel"]` 或 `["outputs", "text", "value"]`，返回该路径的 `value`；首段只能是六种投影字段，`ports` 对应节点的 `data.handles`。数组和对象用 `valueOffset` / `valueLimit` 分页，默认 0 / 30、最多 100 项；字符串用 `textOffset` / `textLimit` 分段，默认 0 / 1000、最多 4000 字符。`valueOffset` 或 `textOffset` 大于 0 时必须提供 `path`，避免所有投影字段一起错位。路径只访问自身属性，不能读取继承属性。
+Un nodo individual también puede ser grande. `getCanvasNodes` usa `path` para elegir subrutas dentro de la proyección, por ejemplo `path: ["data", "promptModel"]` o `["outputs", "text", "value"]`, y devuelve el `value` de esa ruta; el primer segmento solo puede ser uno de los seis campos proyectados; `ports` corresponde a `data.handles` del nodo. Arreglos y objetos se paginan con `valueOffset` / `valueLimit` (por defecto 0 / 30, máximo 100); cadenas con `textOffset` / `textLimit` (por defecto 0 / 1000, máximo 4000). Si `valueOffset` o `textOffset` es mayor que 0 hay que pasar `path`, para que no se desalineen todos los campos. Las rutas solo acceden a propiedades propias, no a heredadas.
 
-`path` 最多 64 层，每段最多 256 字符（允许 JSON 对象的空键），整个路径的 JSON UTF-8 长度最多 2048 字节。达到路径深度或字节边界时返回 `pathDepthLimit` / `pathBytesLimit`，不得将该标记误认成已读完整内容；超长键用 `keyTooLong` 标记，并提供 `nextOffset` 以继续读取后续字段。
+`path` admite como máximo 64 niveles; cada segmento, 256 caracteres (se permiten claves vacías de objetos JSON); toda la ruta, 2048 bytes en UTF-8. Al llegar al límite de profundidad o de bytes se devuelve `pathDepthLimit` / `pathBytesLimit`; no confundas esa marca con "contenido leído completo"; las claves demasiado largas se marcan con `keyTooLong` y se ofrece `nextOffset` para seguir leyendo los campos posteriores.
 
-顶层 `hasMore/nextCursor` 表示还有节点未返回，保持原参数继续节点分页；每个节点的 `truncated` 表示该节点的值未读全。处理任一截断项时仅查询所属节点，使用该项路径及偏移，不携带原 `cursor`；具体规则：
+`hasMore/nextCursor` de nivel superior significa que faltan nodos por devolver; mantén los parámetros y sigue la paginación de nodos; `truncated` de cada nodo indica que sus valores no se leyeron completos. Al manejar cualquier ídem truncado, consulta solo el nodo dueño, con la ruta y el offset de ese ídem, sin llevar el `cursor` original; reglas concretas:
 
-- `text`：用该项 `path` 和 `nextOffset` 作为 `textOffset` 续读；`entries`：用该项 `path` 和 `nextOffset` 作为 `valueOffset` 续读。没有 `nextOffset` 表示该路径已到末尾，标记仍可能存在，因为本次只返回了后半段。
-- `depth/budget`：以该项 `path` 发起新的详情查询，缩小读取范围；重新读取路径时不携带原查询的 `cursor`。
-- `pathDepthLimit/pathBytesLimit/keyTooLong/circular` 表示无法完整展开。`keyTooLong` 可按返回的 `nextOffset` 跳过该键继续读取后续字段，但被跳过的值仍未取得；不反复重试硬限制或把它当完整内容。
+- `text`: usa `path` y `nextOffset` del ídem como `textOffset` para continuar; `entries`: usa `path` y `nextOffset` como `valueOffset`. Sin `nextOffset` esa ruta llegó al final; la marca puede seguir existiendo porque esta llamada solo devolvió la segunda mitad.
+- `depth/budget`: lanza una nueva consulta de detalle con la `path` del ídem para acotar el rango; al releer la ruta no lleves el `cursor` original.
+- `pathDepthLimit/pathBytesLimit/keyTooLong/circular` indican que no se puede desplegar completo. `keyTooLong` puede saltarse la clave con el `nextOffset` devuelto, pero el valor saltado sigue sin obtenerse; no reintentes en bucle los límites duros ni lo trates como contenido completo.
 
-节点内容先读取所需字段，发现截断后再沿路径补齐，不扩大为整图读取。已有文本文件路径交给文件读取工具；核对全文时必须包含已读片段和续读片段。
+Lee primero los campos necesarios del nodo; si encuentras truncado, completa por la ruta; no amplíes a lectura del lienzo entero. Las rutas de archivo de texto existentes, pásalas a la herramienta de lectura de archivos; al cotejar el texto completo, incluye el tramo leído y el de continuación.
 
-全局任务逐页处理并记录进度，只在上下文保留当前批次、累计摘要和游标；不要累计全部详情。对全图做增删操作可能使遍历游标失效，重新查询并根据已处理 ID 或结果核对，避免重复执行。节点新增、删除或画布切换后，用 `getNodeTools` 重新发现相关函数。
+Las tareas globales se procesan página por página registrando el progreso; en el contexto conserva solo el lote actual, el resumen acumulado y el cursor; no acumules todos los detalles. Añadir o borrar en el lienzo entero puede invalidar el cursor de recorrido; vuelve a consultar y coteja por los IDs ya procesados o por resultados, para evitar repetir. Tras añadir o borrar nodos o cambiar de lienzo, redescubre las funciones relevantes con `getNodeTools`.
 
-## 画布管理
+## Gestión de lienzos
 
-| 工具 | 参数 | 行为与返回 |
+| Herramienta | Parámetro | Comportamiento y retorno |
 | --- | --- | --- |
-| `addCanvas` | `{ name? }` | 创建空白画布并切换到它；省略名称时自动使用未占用的“画布N”。返回新激活画布的概览。 |
-| `switchCanvas` | `{ canvasId }` | 等待当前修改保存后切换到指定画布，返回新激活画布的概览。 |
-| `renameCanvas` | `{ canvasId?, name }` | 省略 ID 时重命名激活画布，同时修改 JSON 文件名。返回操作后的激活画布概览。 |
+| `addCanvas` | `{ name? }` | Crea un lienzo en blanco y cambia a él; sin nombre, usa automáticamente "LienzoN" no ocupado. Devuelve el resumen del lienzo recién activo. |
+| `switchCanvas` | `{ canvasId }` | Espera a que se guarden los cambios actuales y cambia al lienzo indicado; devuelve el resumen del nuevo lienzo activo. |
+| `renameCanvas` | `{ canvasId?, name }` | Sin ID, renombra el lienzo activo y también el nombre del archivo JSON. Devuelve el resumen del lienzo activo tras la operación. |
 
-名称去除首尾空白后为 1–120 个字符，不带 `.json` 扩展名，须为合法文件名；不能包含路径分隔符、文件名非法字符、控制字符，不能以点结尾或使用系统保留名。同名文件不会被覆盖。
+El nombre, tras quitar espacios al inicio y al final, debe tener 1–120 caracteres, sin extensión `.json`, y ser un nombre de archivo válido; no puede contener separadores de ruta, caracteres ilegales de nombre de archivo ni caracteres de control, ni terminar en punto ni usar nombres reservados del sistema. Los archivos homónimos no se sobrescriben.
 
-画布 ID 与文件名关联，重命名后重新读取返回的 ID。重命名非激活画布不会切换过去。通过上述工具成功创建或切换画布后，本轮后续调用会作用于新的激活画布。
+El ID del lienzo se asocia al nombre de archivo; tras renombrar, vuelve a leer para obtener el ID. Renombrar un lienzo no activo no lo activa. Tras crear o cambiar de lienzo con las herramientas anteriores, las llamadas siguientes de esta ronda actúan sobre el nuevo lienzo activo.
 
-## 节点与连线
+## Nodos y conexiones
 
-| 工具 | 参数 | 行为与返回 |
+| Herramienta | Parámetro | Comportamiento y retorno |
 | --- | --- | --- |
-| `addNode` | `{ type, position: { x, y }, label? }` | 新增节点，返回节点信息；函数用 `getNodeTools` 查询。未指定名称时使用类型的 `label`。 |
-| `moveNodes` | `{ moves: [{ nodeId, position: { x, y } }] }` | 批量移动，返回 `nodes` 节点信息。不可拖动的节点会拒绝操作。 |
-| `renameNodes` | `{ renames: [{ nodeId, label }] }` | 批量更新显示名称，返回 `nodes` 节点信息。不改变节点 ID。 |
-| `deleteNodes` | `{ nodeIds: [...] }` | 删除节点及其连接边，返回 `nodeIds`、`removedEdgeCount`、最多 100 项 `removedEdgeIds` 和 `truncated`；截断仅影响回执。 |
-| `connectNodes` | `{ connections: [{ source, sourceHandle, target, targetHandle }] }` | 批量连接输出与输入端口，返回 `{ edges }`。完全相同的连接已存在时返回已有边。 |
-| `deleteEdges` | `{ edgeIds: [...] }` | 删除指定连线，返回 `edgeIds` 及关联节点信息 `nodes`。 |
-| `selectNodes` | `{ nodeIds: [...] }` | 替换当前选择，返回 `selectedCount`、最多 100 项 `selectedNodeIds` 和 `truncated`；空数组取消节点选择。 |
-| `arrangeCanvas` | `{}` | 整理整个当前画布：按真实节点尺寸与连线将顶层节点从左到右排列，子节点随父节点移动，并自动适配视口。返回 `arrangedCount`、最多 100 项 `arrangedNodeIds`、`truncated` 和 `viewport`；不改内容、连线或选择，不触发生成。 |
-| `fitCanvas` | `{ nodeIds?: [...] }` | 调整视口，返回 `fitted`、`viewport`、`nodeCount` 和 `truncated`；传入 `nodeIds` 时另返回最多 100 项 `nodeIds`，省略时展示全部节点。 |
+| `addNode` | `{ type, position: { x, y }, label? }` | Añade un nodo y devuelve su información; las funciones se consultan con `getNodeTools`. Sin nombre, usa el `label` del tipo. |
+| `moveNodes` | `{ moves: [{ nodeId, position: { x, y } }] }` | Movimiento en lote; devuelve la información `nodes`. Los nodos no arrastrables rechazan la operación. |
+| `renameNodes` | `{ renames: [{ nodeId, label }] }` | Actualiza nombres visibles en lote; devuelve `nodes`. No cambia los IDs. |
+| `deleteNodes` | `{ nodeIds: [...] }` | Borra nodos y sus aristas; devuelve `nodeIds`, `removedEdgeCount`, hasta 100 `removedEdgeIds` y `truncated`; el truncado solo afecta al acuse. |
+| `connectNodes` | `{ connections: [{ source, sourceHandle, target, targetHandle }] }` | Conecta en lote salidas con entradas; devuelve `{ edges }`. Si la conexión idéntica ya existe, devuelve la arista existente. |
+| `deleteEdges` | `{ edgeIds: [...] }` | Borra las aristas indicadas; devuelve `edgeIds` e información de los nodos relacionados `nodes`. |
+| `selectNodes` | `{ nodeIds: [...] }` | Reemplaza la selección actual; devuelve `selectedCount`, hasta 100 `selectedNodeIds` y `truncated`; el arreglo vacío cancela la selección. |
+| `arrangeCanvas` | `{}` | Ordena todo el lienzo activo: coloca los nodos de primer nivel de izquierda a derecha según tamaño real y aristas; los hijos siguen al padre; adapta el viewport. Devuelve `arrangedCount`, hasta 100 `arrangedNodeIds`, `truncated` y `viewport`; no cambia contenido, aristas ni selección, no dispara generación. |
+| `fitCanvas` | `{ nodeIds?: [...] }` | Ajusta el viewport; devuelve `fitted`, `viewport`, `nodeCount` y `truncated`; con `nodeIds` devuelve además hasta 100 `nodeIds`; sin ellos, muestra todos los nodos. |
 
-上述操作回执的 `truncated` 只表示 ID 列表缩略，不表示操作只完成了预览部分。不要为了取全回执重复执行操作；按需用读取工具核对受影响范围。
+El `truncated` de los acuses anteriores solo indica que la lista de IDs se abrevió; no significa que la operación se haya completado solo en parte. No repitas la operación solo por tener el acuse completo; verifica el alcance afectado con las herramientas de lectura según necesites.
 
-### 参数约束
+### Restricciones de parámetros
 
-- `position` 使用画布坐标，不是屏幕像素坐标；`x`、`y` 必须是有限数字。开启网格吸附时，新增和移动的位置会按网格取整，以返回的 `node.position` 为准。
-- 节点 `label` 去除首尾空白后为 1–200 个字符。
-- `addNode` 只接受当前 `availableNodeTypes` 中的类型，不接受任意 `data` 或自定义节点 ID。需要填写内容或设置节点参数时使用已注册的节点函数。
-- 上述移动、重命名、删除、连接操作每批 1–64 项，单项也使用数组参数。任一项校验失败则整批不执行；执行期间的异常不代表已产生的副作用自动回滚，恢复前仍需回读。
-- 工具顶层参数采用严格对象校验，不传未声明字段。`nodeTools.args` 还要满足具体节点函数的参数定义。
-- 节点 ID、画布 ID、边 ID 是不同的标识，不用显示名称代替它们。
+- `position` usa coordenadas del lienzo, no píxeles de pantalla; `x`, `y` deben ser números finitos. Con la rejilla activa, las posiciones de alta y movimiento se redondean a la rejilla; manda el `node.position` devuelto.
+- El `label` del nodo, tras quitar espacios, tiene 1–200 caracteres.
+- `addNode` solo acepta tipos de los `availableNodeTypes` actuales; no acepta `data` arbitrarios ni IDs de nodo personalizados. Para rellenar contenido o parámetros, usa las funciones de nodo registradas.
+- Los movimientos, renombres, borrados y conexiones anteriores van en lotes de 1 a 64 ítems; un solo ítem también usa arreglo. Si la validación de un ítem falla, no se ejecuta el lote; una excepción durante la ejecución no significa que los efectos ya producidos se reviertan solos; antes de recuperar, vuelve a leer.
+- Los parámetros de nivel superior de la herramienta usan validación estricta de objeto; no pases campos no declarados. `nodeTools.args` además debe cumplir la definición de parámetros de la función de nodo concreta.
+- El ID de nodo, el ID de lienzo y el ID de arista son identificadores distintos; no los sustituyas por nombres visibles.
 
-### 连接规则
+### Reglas de conexión
 
-先通过 `getCanvasNodes({ nodeIds: [...], fields: ["ports"] })` 读取两端端口，每个端口含 `id`、`type`、`dataType`，可能还有 `label`。`source`、`target` 是节点 ID；`sourceHandle`、`targetHandle` 是各自节点内的端口 ID。
+Primero lee los puertos de ambos extremos con `getCanvasNodes({ nodeIds: [...], fields: ["ports"] })`; cada puerto tiene `id`, `type`, `dataType` y quizá `label`. `source`, `target` son IDs de nodo; `sourceHandle`, `targetHandle` son IDs de puerto dentro de cada nodo.
 
-- 只能从 `type: "source"` 的输出端口连接到 `type: "target"` 的输入端口。
-- 使用实际端口 ID，不根据“图片输入”等提示文字猜测。不同节点可有同名端口，必须同时确认所属节点。
-- 工具沿用画布和目标节点的连接校验；类型匹配不保证一定可连，目标节点可能有额外规则。连接被拒绝时检查最新端口和函数说明，不修改 JSON 强行接线。
-- 剧本和分镜文本用于规划，不直接作为图片或视频生成节点的输入。先确认角色、场景等资产，再把当前片段的全部镜头转写成一份专用视频提示词；连线只承载本次真正使用的素材。
-- 接好媒体后核对目标的实际引用顺序，再用 `node:setPrompt` 写入 `{{ref N}}`、素材名称和用途。连线成功不等于提示词已绑定素材，详细编号与配置核对见 [制作转换第 3–4 节](references/videoProduction.md)。
-- 节点或连线禁止连接、选择、移动、删除时遵守返回错误。删除有子节点的节点须先删除子节点或将其纳入同一删除批次；若涉及用户未要求删除的内容，先明确范围，不自动扩大删除操作。
+- Solo se conecta desde un puerto de salida `type: "source"` hacia un puerto de entrada `type: "target"`.
+- Usa los IDs de puerto reales; no adivines por textos de ayuda como "entrada de imagen". Distintos nodos pueden tener puertos homónimos; confirma siempre el nodo dueño.
+- La herramienta hereda las validaciones del lienzo y del nodo destino; que los tipos coincidan no garantiza que se pueda conectar; el destino puede tener reglas extra. Si la conexión se rechaza, revisa los puertos y la función más recientes; no modifiques el JSON para forzar el cableado.
+- Los textos de guion y storyboard sirven para planificar; no son entrada directa de los nodos de generación de imagen o video. Primero confirma los activos de personaje, escenario, etc.; después transcribe todas las tomas del fragmento en un prompt de video dedicado; la conexión solo transporta los materiales que se usan de verdad.
+- Después de conectar los medios, coteja el orden de referencia real del destino y luego escribe con `node:setPrompt` el `{{ref N}}`, el nombre del material y el uso. Que la conexión salga bien no significa que el prompt tenga los materiales vinculados; la numeración y configuración en detalle están en [producción, secciones 3–4](references/videoProduction.md).
+- Cuando un nodo o arista prohíba conectar, seleccionar, mover o borrar, respeta el error devuelto. Borrar un nodo con hijos exige borrar primero los hijos o incluirlos en el mismo lote; si involucra contenido que el usuario no pidió borrar, aclara el alcance antes; no amplíes el borrado automáticamente.
 
-## 调用节点函数
+## Llamada a funciones de nodo
 
-使用 `nodeTools({ nodeId, name, args })`：
+Usa `nodeTools({ nodeId, name, args })`:
 
-- `nodeId` 与 `name` 必须来自同一项函数清单；`name` 保留完整 `node:` 前缀。
-- 按该项 `parameters` 的 JSON Schema 构造 `args`，遵守必填字段、枚举与数据结构；无参数函数也传 `{}`。
-- 不假定所有节点都有同一组函数，例如设置提示词、导入素材、生成媒体等能力必须以该节点实际注册内容为准。
-- 需要核对或修改生成配置时，若清单提供 `node:getConfig`，通过它读取当前配置和可用模型能力；需要变更的选项使用 `node:setConfig` 按实际参数说明修改，再核对返回结果。配置修改不触发生成；用户已确认的有效设置继续沿用，不因普通编辑任务重新选模型。
-- 图片或视频生成前展示实际模型、对象与数量、规格、提示词、参考及费用，等待用户明确批准算力消耗方案；报价未知就说明未知。单张、小样、追加、重生成和可能收费的重试都受授权范围约束，具体批次可一次确认。使用可用的 `askUser`，没有该工具时文字提问等待答复；未回答不能触发生成。未指定供应商时默认按工具返回顺序选择实际可用且满足需求的 Toonflow 模型，用户明确指定或已确认的选择优先，不能把节点自动默认值当成用户选择；没有适用的 Toonflow 模型时先说明并确认替代供应商或模型。
-- 返回值由节点函数决定；无返回值时为 `null`。五个画布读取工具的 64 KiB 上限不适用于 `nodeTools` 业务函数执行结果。执行成功不自动代表媒体生成成功，须检查返回内容及最新节点状态。
-- 新建节点后可立即用返回的节点 ID 查询 `getNodeTools` 并调用，不必结束当前轮对话。
+- `nodeId` y `name` deben venir del mismo ítem de la lista de funciones; `name` conserva el prefijo `node:` completo.
+- Construye `args` según el JSON Schema de ese `parameters`; respeta campos obligatorios, enumeraciones y estructuras; las funciones sin parámetros también llevan `{}`.
+- No asumas que todos los nodos tienen el mismo conjunto de funciones; capacidades como fijar prompt, importar material o generar medios dependen de lo que ese nodo tenga registrado de verdad.
+- Para cotejar o modificar la configuración de generación, si la lista ofrece `node:getConfig`, léela para ver la configuración actual y las capacidades del modelo; para cambios, usa `node:setConfig` según la descripción real y coteja el resultado; modificar la configuración no dispara generación; las opciones válidas ya confirmadas por el usuario se siguen usando; no se recambia el modelo por una edición corriente.
+- Antes de generar imagen o video, muestra el modelo real, el objeto y la cantidad, la especificación, el prompt, las referencias y el coste; espera la aprobación explícita del usuario al consumo de cómputo; si la tarifa se desconoce, dilo. La unidad suelta, la muestra, la adición, la regeneración y los reintentos con posible coste también entran en el alcance de la autorización; un lote concreto puede confirmarse de una vez. Usa `askUser` si está disponible; sin ella, pregunta por texto y espera; sin respuesta no se dispara generación. Sin proveedor especificado, por defecto se elige por orden de la herramienta el modelo Toonflow real disponible y conforme a la necesidad; la elección explícita o ya confirmada del usuario tiene prioridad; no tomes el valor automático del nodo como elección del usuario; sin modelo Toonflow aplicable, explica y confirma proveedor o modelo alternativo.
+- El valor de retorno lo decide la función de nodo; sin retorno es `null`. El límite de 64 KiB de las cinco herramientas de lectura de lienzo no aplica a los resultados de negocio de `nodeTools`. Que la ejecución tenga éxito no significa que el medio se haya generado; revisa el contenido devuelto y el estado más reciente del nodo.
+- Tras crear un nodo puedes consultar `getNodeTools` con su ID y llamar funciones sin cerrar la ronda actual.
 
-## 常见任务
+## Tareas comunes
 
-### 把创作方案转成可执行画布
+### Convertir un plan creativo en lienzo ejecutable
 
-剧本、小说或创意制作任务需要把分镜、素材和提示词落实为节点时，读取 [视频制作的画布转换](references/videoProduction.md)。其中说明哪些内容放进文本节点、如何复用媒体和连接真实依赖，以及后台生成的完成核对。通用参数仍以本手册和当前工具返回的说明为准。
+Cuando un encargo de guion, novela o creativa requiere bajar storyboard, materiales y prompts a nodos, lee [Conversión del lienzo para producción de video](references/videoProduction.md). Allí se explica qué va a los nodos de texto, cómo reutilizar los medios y conectar dependencias reales, y la verificación de finalización de la generación en segundo plano. Los parámetros generales siguen mandando este manual y las descripciones de las herramientas actuales.
 
-### 新建画布并添加节点
+### Crear un lienzo y añadir nodos
 
-调用 `addCanvas({ "name": "分镜草稿" })`，再用 `getCanvas({ "include": ["nodeTypes"] })` 查询 `availableNodeTypes`，选取符合用户要求的类型传入 `addNode` 的 `type`。例如位置可用 `{ "x": 120, "y": 160 }`；名称由用户意图决定。记录返回的 `node.id`，用 `getNodeTools` 查询并调用函数填写节点内容，最后调用 `fitCanvas({})`。
+Llama `addCanvas({ "name": "Borrador de storyboard" })`; después usa `getCanvas({ include: ["nodeTypes"] })` para consultar `availableNodeTypes` y elige el tipo que encaje con lo que pide el usuario para pasarlo al `type` de `addNode`. Por ejemplo, la posición puede ser `{ "x": 120, "y": 160 }`; el nombre lo decide la intención del usuario. Registra el `node.id` devuelto, consulta con `getNodeTools` y llama las funciones para rellenar el nodo; al final, `fitCanvas({})`.
 
-### 连接两个已有节点
+### Conectar dos nodos existentes
 
-调用 `findCanvasNodes`，按用户指定的名称或选择状态定位两个节点；已知 ID 时跳过查找，若同名节点无法区分则先明确目标。用 `getCanvasNodes` 读取输出与输入端口后，将实际 ID 填入 `connectNodes` 的 `connections` 数组。检查返回 `edges` 的两端，再按需聚焦这两个节点。
+Llama `findCanvasNodes` y localiza los dos nodos por el nombre o el estado de selección que indique el usuario; con IDs conocidos, salta la búsqueda; si los homónimos no se distinguen, aclara primero el objetivo. Lee las salidas y entradas con `getCanvasNodes` y mete los IDs reales en el arreglo `connections` de `connectNodes`. Comprueba los dos extremos del `edges` devuelto y después enfoca esos nodos según necesites.
 
-### 查找并读取指定片段
+### Buscar y leer un fragmento concreto
 
-例如用户指定 G51，先调用 `findCanvasNodes({ "query": "G51", "limit": 20 })`，按分页结果确认目标。以下 `目标ID` 须替换成返回的实际 ID：
+Por ejemplo, si el usuario indica G51, llama primero `findCanvasNodes({ "query": "G51", "limit": 20 })` y confirma el objetivo en la paginación. A continuación, sustituye `targetId` por el ID real devuelto:
 
-- 核对提示词与输出：`getCanvasNodes({ "nodeIds": ["目标ID"], "fields": ["label", "data", "outputs"], "dataKeys": ["prompt", "referenceOrder"] })`。默认字段不含 `ports/data/outputs`，不能把未请求的字段当作空值。
-- 读取长提示词：`getCanvasNodes({ "nodeIds": ["目标ID"], "path": ["data", "prompt"], "textLimit": 4000 })`；后续使用返回的 `nextOffset`，不自行按请求长度推算。
-- 查询目标入边：`getCanvasEdges({ "nodeIds": ["目标ID"], "direction": "incoming", "limit": 100 })`；查询可调用函数：`getNodeTools({ "nodeIds": ["目标ID"], "limit": 20 })`。
+- Cotejar prompt y salidas: `getCanvasNodes({ "nodeIds": ["targetId"], "fields": ["label", "data", "outputs"], "dataKeys": ["prompt", "referenceOrder"] })`. Los campos por defecto no incluyen `ports/data/outputs`; no trates como vacíos los que no pediste.
+- Leer prompts largos: `getCanvasNodes({ "nodeIds": ["targetId"], "path": ["data", "prompt"], "textLimit": 4000 })`; usa después el `nextOffset` devuelto; no lo calcules por la longitud pedida.
+- Consultar aristas de entrada: `getCanvasEdges({ "nodeIds": ["targetId"], "direction": "incoming", "limit": 100 })`; consultar funciones: `getNodeTools({ "nodeIds": ["targetId"], "limit": 20 })`.
 
-### 批量整理节点
+### Ordenar nodos en lote
 
-仅当用户明确要求整理整幅当前画布时，在确认目标后调用一次 `arrangeCanvas({})`，不自行计算所有节点坐标再逐个移动。此工具复用画布现有整理功能，不接受 `nodeIds` 或其他局部范围参数。
+Solo cuando el usuario pida ordenar todo el lienzo activo, tras confirmar el objetivo, llama una vez `arrangeCanvas({})`; no calcules todas las coordenadas y muevas una por una. Esta herramienta reutiliza la función de orden del lienzo; no acepta `nodeIds` ni otros parámetros de alcance local.
 
-待整理节点尚未测量或不可移动时，工具明确返回错误；不要猜测尺寸或绕过移动限制。空画布正常返回空的 `arrangedNodeIds`，不执行布局或视口调整。
+Si los nodos por ordenar aún no se miden o no se pueden mover, la herramienta devuelve un error explícito; no adivines tamaños ni eludas la restricción de movimiento. Un lienzo vacío devuelve `arrangedNodeIds` vacío con normalidad, sin maquetar ni ajustar viewport.
 
-只整理指定镜头或局部节点时，读取实际位置与目标范围，用 `moveNodes` 的 `moves` 数组调整这些节点，按需用 `fitCanvas({ "nodeIds": [...] })` 展示。只要求看清内容时直接用 `fitCanvas`，不重排节点。不得为了局部整理调用 `arrangeCanvas` 移动用户其他节点，也不删除或重建节点来代替移动。
+Cuando solo quieras ordenar tomas o nodos concretos, lee las posiciones reales y el alcance objetivo y ajusta esos nodos con el arreglo `moves` de `moveNodes`, mostrando con `fitCanvas({ "nodeIds": [...] })` según necesites. Si solo hace falta ver el contenido, usa `fitCanvas` directamente; no reordenes. No llames `arrangeCanvas` para ordenar localmente y mover otros nodos del usuario; no borres ni reconstruyas nodos en lugar de moverlos.
 
-## 失败后的处理
+## Manejo tras fallos
 
-- 节点类型未启用、端口不存在、函数未注册：分别用 `getCanvas({ include: ["nodeTypes"] })`、`getCanvasNodes`、`getNodeTools` 查询最新状态并调整操作，不要猜测替代函数。
-- 画布已关闭、用户手动切换项目或画布、本轮上下文失效：停止沿用旧 ID，请用户在目标画布重新发送请求。
-- 超时、取消或保存失败不等于操作已回滚。上下文仍有效时先读取最新画布状态，确认是否已创建节点、连线或画布，再决定是否重试，避免重复创建或重复触发生成。
-- 工具会等待需要保存的操作完成保存；不要另外直接写画布 JSON。当前工具不提供删除画布、任意写入节点数据或任意设置视口参数的通用接口。
+- Tipo de nodo no habilitado, puerto inexistente o función no registrada: consulta el estado más reciente con `getCanvas({ include: ["nodeTypes"] })`, `getCanvasNodes` y `getNodeTools` y ajusta la operación; no adivines funciones sustitutas.
+- Lienzo cerrado, el usuario cambió de proyecto o lienzo a mano, o el contexto de la ronda caducó: deja de usar IDs viejos; pide al usuario reenviar la solicitud en el lienzo objetivo.
+- Tiempo de espera, cancelación o fallo de guardado no significa que la operación se haya revertido. Con el contexto aún válido, lee primero el estado más reciente del lienzo y confirma si se crearon nodos, aristas o lienzos; después decide si reintentar, para no duplicar creaciones ni reintentos de generación.
+- La herramienta espera a que las operaciones que requieren guardado se guarden; no escribas el JSON del lienzo directamente. La herramienta actual no ofrece interfaces genéricas para borrar lienzos, escribir datos de nodo de forma arbitraria ni fijar el viewport a voluntad.

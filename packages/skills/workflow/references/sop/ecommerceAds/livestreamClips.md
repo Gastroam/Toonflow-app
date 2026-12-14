@@ -1,133 +1,133 @@
-# 直播切片
+# Cortes de directo
 
-从**直播回放**里剪出能独立发布的短视频：一条只切一个完整段落（问题 → 反应 → 解法），拿自然流量、带动搜索、给直播间或商品页导流。主线是剪辑，生成只补空镜。
+Se recortan desde la **grabación del directo** videos cortos que pueden publicarse de forma independiente: cada corte toma un solo segmento completo (problema → reacción → solución), para tráfico orgánico, impulsar la búsqueda y llevar tráfico a la sala de live o a la página del producto. La línea principal es el montaje; la generación solo rellena planos vacíos.
 
-## 一、适用 / 不适用
+## 1. Cuándo aplica / no aplica
 
-- 适用：手上是带货直播回放，要切出能独立看的短视频。
-- 不适用：自己出镜按脚本重讲 → `salesPitch.md`；商品细节展示 → `productVideo.md`；投流素材 → `feedAds.md`；讲课类直播回放 → `educationalVideos/lectureClips.md`。
-- **一句话判据：剪完的这条，去掉主播名字还成不成立？** 成立，观众会收藏、会去搜；不成立，只是剪了一段"高能"。
-- 本 skill 的边界：如果用户只要纯剪辑、完全不需要生成任何画面或包装，按 `sopRouting.md` 一说明边界，只做剪辑方案与字幕。
+- Aplica: tienes la grabación de un directo de ventas y quieres cortar videos que se vean solos.
+- No aplica: salir tú ante cámara y volver a explicar por guion → `salesPitch.md`; muestra de detalle de producto → `productVideo.md`; creatividades para pauta → `feedAds.md`; grabaciones de directos tipo clase → `educationalVideos/lectureClips.md`.
+- **Criterio en una frase: una vez cortado, si se quita el nombre del presentador, ¿la pieza se sostiene?** Si se sostiene, el espectador la guarda y la busca; si no, solo se cortó un momento "épico".
+- Límite de esta skill: si el usuario solo quiere edición pura y no necesita generar ni un solo plano ni packaging, según `sopRouting.md` 1 se declara el límite y solo se hace el plan de edición y los subtítulos.
 
-## 二、开工必问
+## 2. Preguntas de arranque
 
-按顺序，一次一个。
+En orden, una a la vez.
 
-1. 这条切片给谁看：正在挑这类东西的人，还是路过刷到的人？——决定开头切在"问题句"还是"结论句"。
-2. 原片里哪一段是完整的"问题 → 反应 → 解法"？——给时间码，不给"大约半小时那里"。
-3. 看完希望他搜什么词？——标题与评论区关键词指向这个词，不是主播名字。
-4. 挂不挂车、挂哪个？——挂车内容必须和切片讲的一致。
+1. **¿A quién va dirigido este corte**: a quien está eligiendo este tipo de cosas o a quien se lo encontró de paso? — Decide si el inicio corta en la "frase de problema" o en la "frase de conclusión".
+2. **¿Qué tramo del material original es el "problema → reacción → solución" completo?** — Da códigos de tiempo, no "más o menos a media hora".
+3. **¿Qué palabra quieres que busque después de verlo?** — El título y las palabras clave de los comentarios apuntan a esa palabra, no al nombre del presentador.
+4. **¿Se engancha producto y cuál?** — Lo enganchado debe coincidir con lo que habla el corte.
 
-答不上来落保守值：45 秒、只切一段、不加解说，说明可推翻。
+Si no se puede responder, valores conservadores: 45 segundos, un solo tramo, sin narración añadida; se puede revertir.
 
-## 三、规格
+## 3. Especificaciones
 
-| 类型 | 开头 | 中段 | 收尾 | 典型时长 |
+| Tipo | Inicio | Desarrollo | Cierre | Duración típica |
 |---|---|---|---|---|
-| 问题型 | 问题句 | 判断与纠正 | 可执行结论 | 35–60 秒 |
-| 对比型 | 两个选项并置 | 各给一个使用结果 | 一句"选哪个" | 40–60 秒 |
-| 避坑型 | 常见错误做法 | 为什么错、代价 | 正确做法 | 20–45 秒 |
+| Problema | Frase de problema | Juicio y corrección | Conclusión accionable | 35–60 s |
+| Contraste | Dos opciones yuxtapuestas | Un resultado de uso para cada una | Una frase de "cuál elegir" | 40–60 s |
+| Evitar errores | Error común | Por qué es error y su costo | La forma correcta | 20–45 s |
 
-| 项 | 出发值 | 备注 |
+| Elemento | Valor de partida | Nota |
 |---|---|---|
-| 时长 | 15–60 秒 | 信息必须闭环；超过 60 秒要靠完整案例 |
-| 竖版 | 原片多为横屏，切竖版要重新构图 | 人脸与商品同时在框内 |
-| 开头 | 从问题句中间切入，0–1.5 秒进正题 | 不剪"家人们""欢迎来到直播间" |
-| 字幕 | 全程硬字幕，逐字对齐原声 | 去口水词可以，改语义不行 |
+| Duración | 15–60 s | La información debe cerrar; pasar de 60 s requiere un caso completo |
+| Vertical | El original suele ser horizontal; el corte vertical se reencuadra | Cara y producto en el mismo cuadro |
+| Inicio | Cortar por la mitad de la frase de problema; al tema en 0–1.5 s | No se corta "hola familia", "bienvenidos al directo" |
+| Subtítulos | Fijos durante toda la pieza, alineados palabra por palabra con el audio original | Quitar muletillas sí; cambiar el sentido no |
 
-一条 45 秒切片，通常要从 20–40 分钟原片里删掉 95% 以上。判断标准只有一条：这段话离开直播场景还站得住吗？
+Un corte de 45 s suele requerir eliminar más del 95 % de un original de 20–40 minutos. Criterio único: ¿esta frase se sostiene fuera de la escena del directo?
 
-## 四、结构
+## 4. Estructura
 
-问题型 45 秒基准；对比型、避坑型换段名，占比不变：
+Base de 45 s para el tipo problema; los tipos contraste y evita-errores cambian los nombres de segmento, los porcentajes no:
 
-| 段落 | 时长 | 占比 | 这一段要完成什么 |
+| Segmento | Duración | Porcentaje | Qué debe lograr |
 |---|---|---|---|
-| 问题句直接进 | 0–1.5 秒 | 0–3.3% | 原话最锋利的那半句；不要开场白、封面卡 |
-| 痛点具体化 | 1.5–8 秒 | 3.3–17.8% | 主播点出具体场景与代价，不是泛泛而谈 |
-| 真实判断 / 纠正 | 8–25 秒 | 17.8–55.6% | 这一段是价值：他为什么这么判断、纠正了什么常见说法 |
-| 可复用结论 | 25–40 秒 | 55.6–88.9% | 一句能拿走的话或一个可执行动作（"看水洗标上这一行"） |
-| 收尾 + 搜索承接 | 40–45 秒 | 88.9–100% | 一句收束；标题与关键词指向用户会去搜的词 |
+| Entrada directa con la frase de problema | 0–1.5 s | 0–3,3% | La media frase más afilada del original; sin presentación ni tarjeta de portada |
+| Concreción del dolor | 1.5–8 s | 3,3–17,8% | El presentador señala el escenario concreto y su costo, no divaga |
+| Juicio real / corrección | 8–25 s | 17,8–55,6% | Este tramo es el valor: por qué juzga así, qué dicha común corrigió |
+| Conclusión reutilizable | 25–40 s | 55,6–88,9% | Una frase para llevarse o una acción ejecutable ("mira esta línea de la etiqueta de lavado") |
+| Cierre + remate de búsqueda | 40–45 s | 88,9–100% | Una frase de cierre; título y palabras clave apuntan a lo que el usuario buscará |
 
-五条硬约束：一条只留一个闭环；不改原意；保留真实语气与停顿；不加伪造字幕，不改数字、价格、规格；收尾做一个"可带走的东西"，不做高能反转。
+Cinco restricciones duras: un solo cierre por corte; no cambiar el sentido original; conservar el tono real y las pausas; no añadir subtítulos falsos ni alterar cifras, precios ni especificaciones; el cierre deja "algo para llevarse", no un giro épico.
 
-## 五、资产清单
+## 5. Lista de activos
 
-| 类型 | 数量 | 必须做板 | 说明 |
+| Tipo | Cantidad | ¿Placa obligatoria? | Descripción |
 |---|---|---|---|
-| 直播回放原片 | 1 场或数段 | 否 | 保留原始文件与时间码 |
-| 主播形象 | 沿用 | 否 | 不生成、不换脸、不换声 |
-| 商品实物 | 按需 | 否 | 与链接一致；实物细节实拍 |
-| 佐证素材 | 按需 | 否 | 检测报告、成分表、水洗标、价格签：实拍，不生成读数 |
-| 字卡 / 花字 | 1 套 | 否 | 后期叠加；只用原话里的词 |
+| Grabación original del directo | 1 sesión o varios tramos | No | Conservar el archivo original y los códigos de tiempo |
+| Imagen del presentador | Se reutiliza | No | No se genera, no se cambia la cara ni la voz |
+| Producto físico | Según necesidad | No | Idéntico al enlace; los detalles se filman |
+| Material de respaldo | Según necesidad | No | Informes de análisis, tabla de composición, etiqueta de lavado, etiqueta de precio: filmados, sin generar lecturas |
+| Tarjetas de texto / textos de efecto | 1 juego | No | Se superponen en posproducción; solo palabras del original |
 
-**本类目基本不做生成**：只在需要补一个空镜、一个示意底、一个转场时用；生成内容不得替换主播面部、商品实物与任何读数。
+**Esta categoría casi no genera**: solo cuando hace falta un plano vacío, una base de esquema o una transición; lo generado no puede reemplazar la cara del presentador, el producto físico ni ninguna lectura.
 
-## 六、方法论调用
+## 6. Invocación de metodología
 
-以下文件都在 `references/methods/`。
+Todos los archivos están en `references/methods/`.
 
-| 阶段 | 读 | 本类目怎么用 |
+| Fase | Leer | Cómo se usa en esta categoría |
 |---|---|---|
-| S1 | [脚本与口播](../../methods/scriptsAndNarration.md) 一、三、四、六、八 | 不写脚本，是**选段**：按"问题—反应—解法"标出 5–8 个候选闭环，选 1 个；切片的"台词"是原话，只删不改 |
-| S2–S3 | — | 不做资产板；只做字卡模板与封面首帧 |
-| S4 | [光与色](../../methods/lightingAndColor.md) 七；[提示词写法](../../methods/promptWriting.md) 二 | 只在补空镜时写 1–2 条；锁死与原片同一光向、同一色温，否则一眼看出是贴上去的 |
-| S5 | [画布与交付](../../methods/canvasAndDelivery.md) 三 | 主线是剪辑：切点、重构图、去口水词、补字幕 |
-| S6 | [声音](../../methods/sound.md) 六、九；[脚本与口播](../../methods/scriptsAndNarration.md) 六 | 原声为主；先按原声打轴，再按字幕删冗余；保留一次停顿或口误；背景音乐压到不盖人声 |
+| S1 | [Guion y voz en off](../../methods/scriptsAndNarration.md) 1, 3, 4, 6, 8 | No se escribe guion, se **selecciona tramo**: marcar 5–8 cierres candidatos con "problema—reacción—solución" y elegir 1; el "diálogo" del corte son las palabras originales, solo se quita, no se cambia |
+| S2–S3 | — | Sin placas de activos; solo plantilla de tarjetas de texto y primer fotograma de portada |
+| S4 | [Luz y color](../../methods/lightingAndColor.md) 7; [Redacción de prompts](../../methods/promptWriting.md) 2 | Solo al rellenar un plano vacío se escriben 1–2 entradas; misma dirección de luz y misma temperatura de color que el original, si no se ve pegado |
+| S5 | [Lienzo y entrega](../../methods/canvasAndDelivery.md) 3 | La línea principal es la edición: puntos de corte, reencuadre, quitar muletillas, completar subtítulos |
+| S6 | [Sonido](../../methods/sound.md) 6, 9; [Guion y voz en off](../../methods/scriptsAndNarration.md) 6 | El audio original manda; primero sincronizar con el audio, luego recortar redundancias según subtítulos; conservar una pausa o un tropiezo; música de fondo por debajo de la voz |
 
-本类目用不上：故事与剧作、资产设计、表演与动作、分段与装配。
+De esta categoría no se usan: historia y dramaturgia, diseño de activos, actuación y movimiento, segmentación y armado.
 
-## 七、制作流程
+## 7. Flujo de producción
 
-| 阶段 | 本类目做什么 | 产出 |
+| Fase | Qué hace esta categoría | Entregable |
 |---|---|---|
-| S0 | 定切片类型与时长 | 一页规格 |
-| S1 | 选段：5–8 个候选闭环，选 1 个 | 候选段清单（带时间码） |
-| S2 | 盘点原片、商品链接、佐证素材 | 素材表 |
-| S3 | 不做资产图；只做字卡模板与封面 | 字卡模板 + 封面 |
-| S4 | 需要补空镜时写 1–2 条，否则跳过 | 补镜清单（可空） |
-| S5 | 剪辑、竖版重构图、补镜叠入 | 剪好的母版 |
-| S6 | 字幕逐字对齐、混音 | 字幕 + 混音 |
-| S7 | 按第八节验收；把切片放回原段落核对原意 | 成片 |
+| S0 | Definir tipo de corte y duración | Una página de especificaciones |
+| S1 | Selección: 5–8 cierres candidatos, elegir 1 | Lista de tramos candidatos (con códigos de tiempo) |
+| S2 | Inventario de original, enlaces de producto y material de respaldo | Tabla de material |
+| S3 | Sin imágenes de activos; solo tarjetas de texto y portada | Plantilla de tarjetas + portada |
+| S4 | Si hace falta rellenar un plano vacío, 1–2 entradas; si no, omitir | Lista de planos de relleno (puede quedar vacía) |
+| S5 | Edición, reencuadre vertical, planos de relleno superpuestos | Master editado |
+| S6 | Subtítulos alineados palabra por palabra, mezcla | Subtítulos + mezcla |
+| S7 | Verificar según el punto 8; devolver el corte a su tramo original para comprobar el sentido | Pieza final |
 
-## 八、验收清单
+## 8. Lista de verificación
 
-- [ ] 类型写明，段名与类型一致，时长 15–60 秒
-- [ ] 0–1.5 秒直接进问题句
-- [ ] 一条只有一个完整闭环
-- [ ] 字幕逐字对齐原声；语义、数字、价格、规格未改；放回原段落意思不变
-- [ ] 商品实物、检测报告、价格签全部实拍，无生成读数
-- [ ] 挂车内容与切片一致
-- [ ] 标题与关键词指向用户会去搜的词
-- [ ] 生成只用于空镜、示意、转场，未替换主播面部
+- [ ] El tipo está escrito, los nombres de segmento coinciden con el tipo y la duración es de 15–60 s
+- [ ] En 0–1.5 s se entra directo a la frase de problema
+- [ ] Un solo cierre completo por pieza
+- [ ] Subtítulos alineados palabra por palabra con el audio; sentido, cifras, precios y especificaciones sin cambios; devuelto al tramo original el sentido no cambia
+- [ ] Producto físico, informes de análisis y etiquetas de precio: todo filmado, sin lecturas generadas
+- [ ] Lo enganchado coincide con el corte
+- [ ] Título y palabras clave apuntan a lo que el usuario buscará
+- [ ] La generación solo se usó en planos vacíos, esquemas y transiciones; no reemplazó la cara del presentador
 
-## 九、常见失败与修法
+## 9. Fallos comunes y solución
 
-| 症状 | 原因 | 修法 |
+| Síntoma | Causa | Solución |
 |---|---|---|
-| 前 1.5 秒是"家人们" | 按直播开场剪 | 从问题句中间切入，封面卡与关注引导全删 |
-| 有停留没收藏、像广告 | 只剪"最响的 30 秒"，或剪得太顺、字幕重写 | 补完整闭环；留一次停顿；字幕回到原话 |
-| 意思被剪歪 | 把前后限定条件剪掉了 | 补一句限定条件，放回原段落自检 |
-| 流量一次性 | 没有搜索承接 | 标题与关键词换成用户会搜的词 |
-| 切片里的商品和挂车链接不是同一款 | 换了颜色或规格 | 一条切片对一个规格，换链接就重剪 |
-| 去口水词把限定条件也删了 | 只看字数 | 删词后把切片放回原段落听一遍，意思不变才算 |
+| Los primeros 1.5 s son "hola familia" | Se cortó desde la apertura del directo | Cortar por la mitad de la frase de problema; eliminar tarjeta de portada y guía de seguir |
+| Hay retención pero no guardados, parece anuncio | Se cortó "los 30 segundos más fuertes" o quedó demasiado pulido con subtítulos reescritos | Completar el cierre; dejar una pausa; subtítulos de vuelta a las palabras originales |
+| El sentido salió torcido | Se recortaron las condiciones limitantes del contexto | Añadir la frase de condición; devolver el corte al tramo original para autocorregir |
+| Tráfico de una sola vez | No hay remate de búsqueda | Título y palabras clave con las palabras que el usuario buscará |
+| El producto del corte no coincide con el enlace enganchado | Se cambió color o especificación | Un corte por una especificación; si cambia el enlace, se recorta de nuevo |
+| Al quitar muletillas se borró también la condición limitante | Solo se miró el número de palabras | Tras borrar palabras, devolver el corte al tramo original y escuchar: si el sentido no cambia, sirve |
 
-## 十、示例
+## 10. Ejemplo
 
-示例只演示用法，不是模板，项目内容按实际写。
+El ejemplo solo muestra el uso; no es una plantilla. El contenido del proyecto se escribe con lo real.
 
-- 需求："我自己的直播间卖羊毛衫，2 小时回放想剪几条。"
-- 落值：给正在挑羊毛衫的人看；问题型 45 秒；看完希望他搜"羊毛衫怎么洗"；挂当场讲的那款。
-- 一句话：去掉主播名字，这条仍然是一条有用的"羊毛衫为什么会缩水"。
+- Necesidad: "Tengo mi propia sala vendiendo suéteres de lana; quiero cortar unos vídeos de una grabación de 2 horas."
+- Valores: para quien está eligiendo suéteres de lana; tipo problema de 45 s; después de verlo, que busque "cómo lavar suéter de lana"; enganchar el modelo mencionado en vivo.
+- Frase: quitando el nombre del presentador, la pieza sigue siendo un útil "por qué el suéter de lana encoge".
 
-候选段清单（S1 的产物）：
+Lista de tramos candidatos (producto del S1):
 
-| 候选 | 原片时间码 | 闭环 | 类型 | 选不选 |
+| Candidato | Código de tiempo | Cierre | Tipo | ¿Elegido? |
 |---|---|---|---|---|
-| 1 | 00:42:10–00:43:05 | 为什么洗了会缩 → 是水温和甩干 → "看水洗标上画着手和盆的那个图标" | 问题型 | 选 |
-| 2 | 01:05:30–01:06:40 | 60 支和 80 支怎么选 → 各给一个穿着结果 → "通勤选 60 支" | 对比型 | 备选，另剪一条 |
-| 3 | 01:30:00–01:30:20 | "家人们三二一上链接" | 没有闭环 | 不选 |
+| 1 | 00:42:10–00:43:05 | ¿Por qué encoge al lavarlo? → Es la temperatura del agua y el centrifugado → "mira el icono de la mano y la taza en la etiqueta de lavado" | Problema | Sí |
+| 2 | 01:05:30–01:06:40 | ¿Cómo elegir entre 60 y 80 cabos? → Un resultado de uso para cada uno → "para ir a trabajar elige 60 cabos" | Contraste | Reserva, se corta otra pieza |
+| 3 | 01:30:00–01:30:20 | "familia, tres, dos, uno, enlace" | Sin cierre | No |
 
-候选 1 剪成：0–1.5 秒从"你这件为什么一洗就缩"中间切入；8–25 秒保留她拿起水洗标指给镜头看的那一下和一次口误；40–45 秒落在"看这个图标"；标题写"羊毛衫怎么洗不缩水"。
+El candidato 1 se corta así: 0–1.5 s entrando por la mitad de "¿por qué este encoge al lavarlo?"; 8–25 s conserva el momento en que ella levanta la etiqueta y la muestra a cámara y un tropiezo de habla; 40–45 s cae en "mira este icono"; título: "cómo lavar suéter de lana sin que encogas".
 
-最容易错的一处：把她后面那句"我说的是这一款"剪掉，切片就成了断章取义。
+El error más fácil: cortar su frase posterior "me refería a este modelo", y el corte queda fuera de contexto.

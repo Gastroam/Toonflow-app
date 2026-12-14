@@ -1,133 +1,133 @@
-# 歌曲MV
+# Videoclip
 
-一首完整的歌配一套画面。判据：**关掉画面只听歌，它还是完整的歌；关掉声音只看画面，它还是一支片子。** 只有一边成立，是配图或配乐。
+Una canción completa con un juego de imágenes. Criterio: **apagando la imagen y solo escuchando la canción, sigue siendo una canción completa; apagando el sonido y solo mirando, sigue siendo un video.** Si solo se cumple uno, es ilustración o pista musical.
 
-## 一、适用 / 不适用
+## 1. Cuándo aplica / no aplica
 
-- 适用：3–5 分钟全曲 MV；表演线与叙事线并行，或只取一条；另出 30 秒副歌切片。
-- 不适用：30–90 秒踩点快剪 → `beatSyncedMontage.md`；歌词字幕与文字排版为主 → `lyricVideo.md`；舞台实录 → 走现场多机位剪辑。
-- **一句话判据：画面是不是跟着主歌、副歌、间奏的段落结构走？**
+- Aplica: videoclip de 3–5 minutos de la canción entera; línea de actuación y línea narrativa en paralelo, o solo una; además, corte de estribillo de 30 s.
+- No aplica: montaje rápido al ritmo de 30–90 s → `beatSyncedMontage.md`; predomina la letra y la maquetación de texto → `lyricVideo.md`; registro en vivo de escenario → edición multicámara de directo.
+- **Criterio en una frase: ¿la imagen sigue la estructura de segmentos de la canción (estrofa, estribillo, interludio)?**
 
-## 二、开工必问
+## 2. Preguntas de arranque
 
-一次一个。
+Una a la vez.
 
-1. 歌手出不出镜？有没有必须保持的固定形象？——决定是否做歌手板。
-2. 讲一个故事，还是以表演和氛围为主？两条线比例多少？
-3. 有几个场景、几套造型？
-4. 全片贯穿的唯一视觉符号是什么？
+1. **¿El cantante sale o no?** ¿Hay una imagen fija que deba mantenerse? — Decide si se hace placa del cantante.
+2. **¿Se cuenta una historia o predomina la actuación y el ambiente?** ¿En qué proporción van las dos líneas?
+3. **¿Cuántos escenarios y cuántos vestuarios?**
+4. **¿Cuál es el único símbolo visual que atraviesa toda la pieza?**
 
-答不上来落保守值：全曲长版 + 30 秒副歌切片、一个视觉符号；讲故事还是以表演为主，给两版让他挑，说明可推翻。
+Si no se puede responder, valores conservadores: versión larga de la canción entera + corte de estribillo de 30 s; un símbolo visual; para "¿historia o actuación?", dar dos versiones a elegir; se puede revertir.
 
-## 三、规格
+## 3. Especificaciones
 
-| 项 | 长版（全曲） | 短版（副歌切片） |
+| Elemento | Larga (canción entera) | Corta (corte de estribillo) |
 |---|---|---|
-| 时长 | 跟随歌曲，通常 3–5 分钟 | 30 秒 |
-| 单镜时长 | 表演镜 8–15 秒，叙事镜 4–8 秒 | 4–8 秒 |
-| 口型镜 | 一句一镜，按歌词分句切 | 只取副歌最强一句 |
-| 歌词字幕 | 后期加，位置全片固定 | 同左 |
-| 条数 | 按所选模型单次上限切；切点落在乐句上 | 同左 |
+| Duración | Sigue la canción; normalmente 3–5 min | 30 s |
+| Plano por corte | Actuación, 8–15 s; narrativa, 4–8 s | 4–8 s |
+| Planos de labios | Un verso por plano; cortar por versos de la letra | Solo la frase más fuerte del estribillo |
+| Subtítulos de letra | Se añaden en posproducción; posición fija en toda la pieza | Igual |
+| Número de piezas | Cortado según el límite por uso del modelo elegido; los cortes caen en frases musicales | Igual |
 
-## 四、结构
+## 4. Estructura
 
-长版跟歌走，六段对六个歌段；240 秒基准，按歌曲实际长度同比换算：
+La larga sigue la canción; seis segmentos para seis segmentos musicales; base de 240 s, convertida en proporción a la duración real:
 
-| 段落 | 时长 | 占比 | 这一段要完成什么 |
+| Segmento | Duración | Porcentaje | Qué debe lograr |
 |---|---|---|---|
-| 前奏 | 0–12 秒 | 0–5% | 建立世界，埋一个视觉符号（只给一个） |
-| 主歌一 | 12–60 秒 | 5–25% | 人物与处境，叙事开始推进 |
-| 副歌一 | 60–108 秒 | 25–45% | 情绪爆点，全片第一个记忆画面 |
-| 主歌二 / 间奏 | 108–156 秒 | 45–65% | 转折、留白或换场景；信息加一层 |
-| 副歌二 | 156–204 秒 | 65–85% | 比第一次更强：景别、光、动作、规模至少升一个 |
-| 尾奏 | 204–240 秒 | 85–100% | 回到开头的符号，收 |
+| Intro | 0–12 s | 0–5% | Construir el mundo; sembrar un símbolo visual (solo uno) |
+| Estrofa uno | 12–60 s | 5–25% | Personaje y situación; la narrativa empieza a avanzar |
+| Estribillo uno | 60–108 s | 25–45% | Pico de emoción; la primera imagen memorable de la pieza |
+| Estrofa dos / interludio | 108–156 s | 45–65% | Giro, espacio en blanco o cambio de escenario; una capa más de información |
+| Estribillo dos | 156–204 s | 65–85% | Más fuerte que la primera: encuadre, luz, acción o escala, al menos uno sube |
+| Cierre | 204–240 s | 85–100% | Volver al símbolo del inicio; cerrar |
 
-短版 30 秒四段：前奏 0–3（一个符号或一个字幕）、主歌 3–9（交代人和地方）、副歌 9–24（最强一句，重复两次，画面升级一次）、尾奏 24–30 秒（定格在符号上，不淡出）。
+La corta de 30 s en cuatro segmentos: intro 0–3 (un símbolo o un subtítulo), estrofa 3–9 (presentar persona y lugar), estribillo 9–24 (la frase más fuerte, repetida dos veces, la imagen sube una vez), cierre 24–30 (congelado en el símbolo; sin fundido).
 
-三条硬约束：副歌至少一次画面升级；同一个符号出现至少两次（一次是装饰，两次才是结构）；表演线与叙事线的比例先定死，写进分镜表第一行。
+Tres restricciones duras: el estribillo sube la imagen al menos una vez; el mismo símbolo aparece al menos dos veces (una es decoración, dos es estructura); la proporción entre línea de actuación y narrativa se fija antes y va en la primera fila del storyboard.
 
-## 五、资产清单
+## 5. Lista de activos
 
-| 资产 | 要不要 | 做板 | 合格标准 |
+| Activo | ¿Necesario? | Placa | Criterio de calidad |
 |---|---|---|---|
-| 歌手 | 出镜就要 | 是 | 一套服装一块板；妆容单独写一句 |
-| 场景 | 必须 | 是 | 3–5 处，与情绪段落对应，不按"好看"堆 |
-| 符号道具 | 必须 | 是 | 唯一一件，贯穿全片，跨场同形同色 |
-| 乐队 / 舞者 | 按需 | 是 | 同框的人一眼分得开 |
-| 歌词文本 | 必须 | 否 | 原文，不翻译、不改写、不改标点 |
+| Cantante | Si aparece en pantalla | Sí | Una prenda, una placa; el maquillaje en una frase aparte |
+| Escenarios | Obligatorios | Sí | 3–5, correspondidos con los segmentos de emoción; sin apilar por "quedar bonito" |
+| Utilería de símbolo | Obligatoria | Sí | La única pieza; atraviesa la pieza; misma forma y color entre escenarios |
+| Banda / bailarines | Según necesidad | Sí | Las personas en el mismo cuadro se distinguen de un vistazo |
+| Texto de la letra | Obligatorio | No | Original; sin traducir, sin reescribir, sin cambiar puntuación |
 
-歌手脸一漂，整支片就散；符号每场长得不一样，结构就没了。歌词、歌名、字幕一律后期上，不进生成。
+Si la cara del cantante se mueve, la pieza entera se deshace; si el símbolo luce distinto en cada escenario, se pierde la estructura. Letra, título y subtítulos van todos montados en posproducción; no entran a generación.
 
-## 六、方法论调用
+## 6. Invocación de metodología
 
-以下文件都在 `references/methods/`。
+Todos los archivos están en `references/methods/`.
 
-| 阶段 | 读 | 本类目怎么用 |
+| Fase | Leer | Cómo se usa en esta categoría |
 |---|---|---|
-| S1 | [故事与剧作](../../methods/storyDevelopment.md) 二、五（叙事线有冲突时） | 按歌曲段落切内容，不按剧情切；每段标时间码、情绪值、归表演线还是叙事线 |
-| S2–S3 | [资产设计](../../methods/assetDesign.md) 一至七 | 歌手板（一套服装一块）+ 符号板先做；换装按段落定服装表 |
-| S4 | [分段与装配](../../methods/segmentationAndAssembly.md) 二、七、九；[声音](../../methods/sound.md) 一、六；[表演与动作](../../methods/actingAndMovement.md) 六；[结构规则/minimax_h3](../../methods/formatRules/minimaxH3.md) 六 | 一镜一句词；口型镜单独成镜；镜头里只写这一镜要唱的那句，不把整首歌塞进提示词；没有人声的镜写"嘴唇全程闭合" |
-| S5 | [生成与返修](../../methods/generationAndRevision.md)；[声音](../../methods/sound.md) 一 | 模型唱不好：先录好歌轨，口型镜关掉生成音频，嘴型按歌轨写，后期铺轨 |
-| S6 | [声音](../../methods/sound.md) 六、九 | 严格按歌对位，宁可画面短一点不拖过乐句 |
+| S1 | [Historia y dramaturgia](../../methods/storyDevelopment.md) 2, 5 (cuando la narrativa tiene conflicto) | Cortar el contenido por segmentos de la canción, no por trama; en cada segmento: código de tiempo, valor de emoción y pertenencia a actuación o narrativa |
+| S2–S3 | [Diseño de activos](../../methods/assetDesign.md) 1 a 7 | Primero placa del cantante (una prenda por placa) + placa de símbolo; los cambios de vestuario se definen por segmento en la tabla de ropa |
+| S4 | [Segmentación y armado](../../methods/segmentationAndAssembly.md) 2, 7, 9; [Sonido](../../methods/sound.md) 1, 6; [Actuación y movimiento](../../methods/actingAndMovement.md) 6; [Reglas de formato/minimax_h3](../../methods/formatRules/minimaxH3.md) 6 | Un verso, un plano; los de labios en plano propio; en el prompt solo la línea que se canta en ese plano, sin meter la canción entera; en planos sin voz, "labios cerrados durante toda la pieza" |
+| S5 | [Generación y revisión](../../methods/generationAndRevision.md); [Sonido](../../methods/sound.md) 1 | Si el modelo no canta bien: primero grabar la pista; en los planos de labios, generar sin audio; la boca según la pista; la pista en posproducción |
+| S6 | [Sonido](../../methods/sound.md) 6, 9 | Estricto contra la canción; mejor imagen corta antes que arrastrarla más allá de la frase |
 
-用 Seedance 还是 MiniMax H3：口型镜多、要音画同步，优先 H3；长镜头、空间与光要求高，用 Seedance。一条片只用一套格式。
+¿Seedance o MiniMax H3? Con muchos planos de labios y sincronía audio-imagen, prioriza H3; con planos largos y exigencias de espacio y luz, Seedance. Una pieza, un solo formato.
 
-本类目用不上：脚本与口播。
+De esta categoría no se usan: guion y voz en off.
 
-## 七、制作流程
+## 7. Flujo de producción
 
-| 阶段 | 本类目做什么 | 产出 |
+| Fase | Qué hace esta categoría | Entregable |
 |---|---|---|
-| S0 | 定表演与叙事比例、时长与版本 | 规格表 |
-| S1 | 歌段表：时间码、情绪、表演 / 叙事归属、符号出现点 | 歌段表 |
-| S2 | 歌手造型、符号道具优先，场景其次 | 资产表 + 服装表 |
-| S3 | 歌手板 + 符号板 + 场景板 | 已采用资产 |
-| S4 | 一镜一句词的提示词；口型镜与叙事镜分开 | 分镜提示词 |
-| S5 | 表演线先做（口型要对），叙事线补齐；同一造型集中做完 | 已采用片段 |
-| S6 | 按歌对位、歌词字幕 | 成片 |
-| S7 | 长版 + 副歌切片 + 竖版验收 | 交付包 |
+| S0 | Fijar proporción actuación/narrativa, duración y versiones | Tabla de especificaciones |
+| S1 | Tabla de segmentos musicales: código de tiempo, emoción, actuación/narrativa, puntos de aparición del símbolo | Tabla de segmentos musicales |
+| S2 | Prioridad a vestuario del cantante y utilería de símbolo; después escenarios | Tabla de activos + tabla de ropa |
+| S3 | Placa del cantante + placa de símbolo + placa de escenario | Activos adoptados |
+| S4 | Prompts de un verso por plano; labios y narrativa por separado | Prompts de storyboard |
+| S5 | Primero la línea de actuación (labios a sync); después completar la narrativa; el mismo vestuario, de una vez | Clips adoptados |
+| S6 | Alineación con la canción, subtítulos de letra | Pieza final |
+| S7 | Verificación de larga + corte de estribillo + vertical | Paquete de entrega |
 
-## 八、验收清单
+## 8. Lista de verificación
 
-- [ ] 长版六个画面段与六个歌段对得上，每段第一个切点落在该歌段第一拍上
-- [ ] 短版 30 秒四段，副歌占 15 秒
-- [ ] 第二次副歌比第一次有明显升级
-- [ ] 视觉符号至少出现两次，首尾呼应
-- [ ] 有演唱的镜头口型对得上，没有人声的镜头嘴是闭的
-- [ ] 一套衣服只出现在一个段落
-- [ ] 歌词字幕一字未改，位置全片固定
+- [ ] En la larga, los seis segmentos de imagen corresponden a los seis segmentos musicales; el primer corte de cada segmento cae en el primer pulso de ese segmento
+- [ ] La corta de 30 s en cuatro segmentos; el estribillo ocupa 15 s
+- [ ] El segundo estribillo sube visiblemente respecto al primero
+- [ ] El símbolo visual aparece al menos dos veces; responde al inicio
+- [ ] Los planos con canto tienen labios sincronizados; los sin voz, labios cerrados
+- [ ] Una prenda solo aparece en un segmento
+- [ ] Los subtítulos de letra sin cambios; posición fija en toda la pieza
 
-## 九、常见失败与修法
+## 9. Fallos comunes y solución
 
-| 症状 | 原因 | 修法 |
+| Síntoma | Causa | Solución |
 |---|---|---|
-| 画面和歌没关系，只是好看 | 没按歌段排 | 主歌给事，副歌给情绪，间奏给转折 |
-| 副歌没爆点 | 两次副歌一样 | 景别、光、动作规模至少升一个 |
-| 换装混乱 | 没有服装表 | 按段落定服装表 |
-| 口型对不上 | 一镜塞了多句 | 按歌词分句，一句一镜；唱歌镜先录轨 |
-| 竖版直接裁横版 | 没重新取景 | 竖版重新构图 |
-| 符号道具每场长得不一样 | 每场重新描述 | 符号做一张板，每条只引用，不重写外观 |
-| 生成的现场声和歌打架 | 成片没处理生成音频 | 成片以母带为主轨，生成的现场声只在间奏或留白处保留 |
+| La imagen no tiene nada que ver con la canción; solo es bonita | No se ordenó por segmentos musicales | A la estrofa, hechos; al estribillo, emoción; al interludio, el giro |
+| El estribillo no tiene pico | Los dos estribillos iguales | Encuadre, luz, acción o escala: al menos uno sube |
+| Los cambios de vestuario, un desastre | Sin tabla de ropa | Definir la tabla de ropa por segmento |
+| Los labios no cuadran | Un plano con varios versos | Cortar por versos, un verso por plano; para cantar, primero grabar la pista |
+| La vertical es un recorte de la horizontal | No se reencuadró | Reencuadrar en vertical |
+| El símbolo luce distinto en cada escenario | Se re describió en cada escenario | Una placa del símbolo; cada plano solo la referencia, sin reescribir la apariencia |
+| El sonido directo generado pelea con la canción | No se procesó el audio generado en la pieza final | En la pieza final, la pista manda; el sonido directo generado solo en interludios o espacios en blanco |
 
-## 十、示例
+## 10. Ejemplo
 
-示例只演示用法，不是模板，项目内容按实际写。
+El ejemplo solo muestra el uso; no es una plantilla. El contenido del proyecto se escribe con lo real.
 
-- 需求："我自己写了首歌《末班车》，自己唱的，想做个 MV，我不出镜。"
-- 落值：歌手不出镜，主角是一个原创角色；叙事七成、氛围三成；4 分钟全曲 + 30 秒副歌切片；视觉符号是"一张折过的车票"。
-- 一句话：关掉声音，看得出是一个人终于下了车；关掉画面，歌还是完整的。
+- Necesidad: "Escribí una canción «Último autobús», la canto yo; quiero un videoclip; no salgo en pantalla."
+- Valores: sin cantante en pantalla; protagonista, un personaje original; narrativa 70 %, ambiente 30 %; 4 minutos de canción entera + corte de estribillo de 30 s; símbolo visual: "un boleto doblado".
+- Frase: apagando el sonido, se ve que alguien por fin se baja; apagando la imagen, la canción sigue completa.
 
-歌段表（S1 的产物）：
+Tabla de segmentos musicales (producto del S1):
 
-| 歌段 | 时间 | 情绪 | 归属 | 画面 |
+| Segmento | Tiempo | Emoción | Pertenencia | Imagen |
 |---|---|---|---|---|
-| 前奏 | 0–12 秒 | 冷 | 氛围 | 雨夜公交站，一张折过的车票卡在广告牌缝里（符号第一次） |
-| 主歌一 | 12–60 秒 | 压着 | 叙事 | 她每晚坐末班车，车票在手里折了又折 |
-| 副歌一 | 60–108 秒 | 爆 | 叙事 | 车停在她该下的那站，她没下 |
-| 主歌二 | 108–156 秒 | 转 | 叙事 | 终点站，司机熄火，车厢只剩她 |
-| 副歌二 | 156–204 秒 | 更爆 | 叙事 | 天亮，她走下车，同一个车站——景别从近景升到大全景，光从夜到日 |
-| 尾奏 | 204–240 秒 | 收 | 氛围 | 她把那张车票夹进书里（符号第二次） |
+| Intro | 0–12 s | Frío | Ambiente | Parada de autobús en noche de lluvia; un boleto doblado encajado en la rendija del cartel (símbolo, primera vez) |
+| Estrofa uno | 12–60 s | Contenido | Narrativa | Ella toma el último autobús cada noche; el boleto se dobla y desdobla en la mano |
+| Estribillo uno | 60–108 s | Explosión | Narrativa | El autobús se detiene en su parada; ella no se baja |
+| Estrofa dos | 108–156 s | Giro | Narrativa | Terminal final; el chofer apaga el motor; en el coche solo queda ella |
+| Estribillo dos | 156–204 s | Más explosión | Narrativa | Amanece; ella baja del autobús; la misma parada — el encuadre sube de primer plano a gran plano general; la luz de noche a día |
+| Cierre | 204–240 s | Cierre | Ambiente | Ella mete el boleto en un libro (símbolo, segunda vez) |
 
-主角不唱，全片没有口型镜：每条提示词写"无台词，嘴唇全程闭合"；成片音轨用母带，歌词字幕后期上。
+El protagonista no canta: no hay ni un plano de labios; en cada prompt, "sin diálogo, labios cerrados durante toda la pieza"; la pista de la pieza final es el master; los subtítulos de letra van en posproducción.
 
-最容易错的一处：第二次副歌和第一次一样是车厢近景。副歌二至少升一样：景别、光、场景规模。
+El error más fácil: el segundo estribillo igual que el primero, en primer plano del interior. En el estribillo dos, sube al menos uno: encuadre, luz o escala del escenario.
