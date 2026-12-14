@@ -1,67 +1,67 @@
-# 逐集剧本
+# Guion por episodio
 
-本阶段逐集编写可制作的剧本；所有集的正式剧本统一保存在剧本总画布。
+Esta fase escribe guion producible episodio por episodio; los guiones oficiales de todos los episodios se guardan unificados en el lienzo maestro de guion.
 
-## 输入
+## Entradas
 
-- 已确认的项目配置、故事骨架、分集大纲和改编策略。
-- 当前集对应原文与事件，以及上一集已确认剧本和结尾角色状态。
-- 本次明确要处理的集号；已有本集剧本、用户修改意见和确认记录。
+- Configuración del proyecto, esqueleto de historia, escaleta por episodio y estrategia de adaptación ya confirmados.
+- El texto original y los eventos del episodio actual, y el guion confirmado del episodio anterior y el estado final de los personajes.
+- El número de episodio a procesar en esta vez; el guion existente de este episodio, las observaciones del usuario y el registro de confirmación.
 
-## 执行前必读
+## Obligatorio antes de ejecutar
 
-- 必须读取 [编剧方法](knowledge/scriptCraft.md) 的“单集情绪、动作与台词”“可直接填写的成果模板”“审核方法与问题分级”，并回读本集已经采用的信息差/反转决定。
-- 必须读取 [叙事类型](knowledge/narrativeGenres.md) 的通用规则和本集使用的主/辅助类型。将其节拍、表演、信息释放、声音与禁忌转为实际场景，不能只写“采用某类型风格”。
+- Es obligatorio leer "emoción, acción y diálogo por episodio", "plantillas de resultado rellenables directamente" y "método de revisión y clasificación de problemas" de [Método de guion](knowledge/scriptCraft.md); y releer las decisiones de brecha de información/giro ya adoptadas para este episodio.
+- Es obligatorio leer las reglas generales de [Tipos narrativos](knowledge/narrativeGenres.md) y el tipo principal/auxiliar usado en este episodio. Convierte sus compases, actuación, liberación de información, sonido y prohibiciones en escenas reales; sin solo escribir "se adopta el estilo de tal tipo".
 
-## 执行方法
+## Método de ejecución
 
-1. 按 [画布操作](canvasOperations.md) 回读输入和当前进度，定位尚需编写或修改的指定集。
-2. 每次聚焦一集，提取其来源、戏剧功能、场景核心、删减决定及结束点；终集按已确认结局收束，不硬造下一集钩子。
-3. 衔接上一集的时间、地点、角色关系、外观和关键道具状态；不把所有已完成剧本重新生成。
-4. 组织具体场景，让动作、对白和场景变化推动剧情；心理描写转成可表现的行为或必要 OS/VO。
-5. 写明场号、地点、时间/内外景、本场人物、动作与表情、台词、必要声音和转场。
-6. 按配置估算时长；约 150 字/分钟仅用作对白参考，动作和停顿另行计入，不能把字数换算当实测。
-7. 检查本集新信息、冲突变化及结尾期待；镜头技术设计留给后续导演与分镜阶段。
-8. 修改本集时只更新指定内容，并复核与上一集、下一集大纲的衔接。
-9. 行动场明确目标/阻碍/选择/结果；日常、过渡和留白场记录关系、时间、信息或情绪的实际作用，不强造阻碍与选择。选择情绪表达通道并写出可演动作，检查台词表面话与真实意图、谁知道什么、何时释放信息，保留有类型功能的沉默和日常。
+1. Según [Operación de lienzo](canvasOperations.md), releé las entradas y el progreso actual; localiza el episodio designado que aún hay que escribir o modificar.
+2. Céntrate en un episodio cada vez; extrae su fuente, función dramática, núcleo de escena, decisiones de recorte y punto de cierre; el episodio final cierra según el final confirmado; sin inventar gancho del siguiente.
+3. Enlaza tiempo, lugar, relaciones de personajes, apariencia y estado de utilería clave del episodio anterior; no regeneres todos los guiones ya terminados.
+4. Organiza escenas concretas de modo que acción, diálogo y cambio de escena impulsen la trama; la descripción psicológica se convierte en conducta representable o OS/VO necesarios.
+5. Escribe número de escena, locación, tiempo/int-ext, personajes de la escena, acción y expresión, diálogo, sonido necesario y transición.
+6. Estima la duración según la configuración; unas150 palabras/minuto solo sirve de referencia para diálogo; acción y pausas se computan aparte; la conversión de caracteres no es medición real.
+7. Revisa la información nueva de este episodio, el cambio de conflicto y la expectativa de cierre; el diseño técnico de planos se deja a las fases posteriores de dirección y storyboard.
+8. Al modificar este episodio, actualiza solo lo indicado y coteja el enlace con el episodio anterior y con la escaleta del siguiente.
+9. En escenas de acción, define objetivo/impedimento/elección/resultado; en escenas cotidianas, de transición y de espacio en blanco, registra la función real de relación, tiempo, información o emoción; sin forzar impedimento y elección. Elige el canal de expresión emocional y escribe acciones actuables; revisa la superficie del diálogo frente a la intención real, quién sabe qué y cuándo se libera la información; conserva los silencios y lo cotidiano con función de tipo.
 
-## 写入剧本画布
+## Escritura en el lienzo de guion
 
-默认位置为工作区 `画布/剧本.json`；每集一个清晰可定位的正式剧本节点。
+Ubicación por defecto: `Lienzos/guion.json` del espacio de trabajo; un nodo oficial claramente localizable por episodio.
 
-- 节点标题建议为“第001集剧本｜集标题”，正文标题保留作品名、集号和集标题。
-- 同一集已有节点时原位修改；不得把“修订版”“定稿”当作新的一集重复创建。
-- 已确认的剧本节点作为该集制作来源；后续 `画布/分集/第001集.json` 记录其真实来源定位。
-- 本阶段不把正式剧本搬到单集画布，也不为每集创建新的资产库。
-- 在同画布“第001集创作决策”文本节点保存本集类型节拍、逐场情绪/信息变化、伏笔兑现、关系距离/权力变化、关键声音及估时依据；引用既有决策，不把分析和模型参数夹进剧本正文。
-- 正式剧本把上述决定兑现为动作、对白、沉默、必要声音和转场；后续单集导演方案读取创作决策再设计镜头，不能只凭类型标签重编剧情。
+- Título de nodo sugerido: "Guion ep001｜título del episodio"; el título del cuerpo conserva obra, número y título del episodio.
+- Si el episodio ya tiene nodo, modifícalo en su sitio; no crees un episodio nuevo confundiendo "versión revisada" o "versión cerrada" con uno nuevo.
+- El nodo de guion confirmado es la fuente de producción de ese episodio; después `Lienzos/episodios/ep001.json` registra su ubicación real de origen.
+- Esta fase no mueve el guion oficial al lienzo por episodio ni crea biblioteca de activos nueva por episodio.
+- En el mismo lienzo, el nodo de texto "decisiones creativas ep001" guarda los compases de tipo, emoción/cambio de información por escena, cobertura de pistas, distancia/poder de relaciones, sonidos clave y base de estimación; cita las decisiones existentes; sin meter análisis ni parámetros de plantilla en el cuerpo del guion.
+- El guion oficial materializa esas decisiones como acción, diálogo, silencio, sonido necesario y transición; el plan de dirección por episodio posterior lee las decisiones creativas y después diseña planos; sin rearmar la trama solo con la etiqueta de tipo.
 
-剧本正文最少包含：
+El cuerpo del guion contiene como mínimo:
 
 ```text
-作品名 EP001：集标题
-目标时长 / 画幅 / 风格
-剧情梗概：本集主要冲突、关键转折和情感变化
-1-1 场景名 日/内
-人物：本场实际出场人物
-△具体环境、动作、表情及必要道具
-人物名：台词
-OS/VO：必要的内心独白或画外音
-转场与下一场；本集结束点
+Obra EP001: título del episodio
+Duración objetivo / formato / estilo
+Sinopsis: conflicto principal, giro clave y cambio emocional de este episodio
+1-1 Nombre de escena Día/Int
+Personajes: quienes aparecen de verdad en la escena
+△ Entorno concreto, acción, expresión y utilería necesaria
+Personaje: diálogo
+OS/VO: monólogo interior o voz en off necesarios
+Transición y siguiente escena; punto de cierre del episodio
 ```
 
-## 质量门与确认
+## Puerta de calidad y confirmación
 
-- 当前集与已确认大纲和策略一致；无擅自增加、漏掉或重写其他集。
-- 场号、人物、时间地点明确；动作可表现；台词保持角色口吻；无无依据的剧情跳转。
-- 预计时长符合目标；人物、道具和上下集状态连续；必要转场和声音没有遗漏。
-- 用已读类型的具体检查点核对正文：例如喜剧是否有铺垫/包袱/反应，悬疑线索是否可回溯，温情是否用行动兑现关心；不能只做通用格式检查。
-- 写入后回读完整正文，检查内容未截断、节点归属正确，再展示本集摘要和问题。
-- 每集成果完成后等待用户明确确认，再推进下一集或下游阶段；已有明确批次授权按其范围执行。
-- 不把完成通知、用户沉默或内部自检通过当作确认。
+- El episodio actual es coherente con la escaleta y la estrategia confirmadas; sin añadir, omitir ni reescribir otros episodios por tu cuenta.
+- Número de escena, personajes, tiempo y lugar claros; la acción es representable; el diálogo conserva el tono del personaje; sin saltos de trama sin fundamento.
+- La duración estimada encaja con el objetivo; continuidad de personajes, utilería y estados entre episodios; sin omisiones en transiciones y sonidos necesarios.
+- Coteja el cuerpo con los puntos concretos del tipo leído: por ejemplo, en comedia si hay preparación/payoff/reacción; en suspenso si las pistas son rastreables; en ternura si el cuidado se cobra con acción; sin solo verificación de formato genérica.
+- Tras escribir, releé el cuerpo completo y comprueba que no quedó truncado y que el nodo pertenece bien; después muestra el resumen y los problemas del episodio.
+- Al terminar cada episodio, espera la confirmación explícita del usuario antes de avanzar al siguiente o a la fase downstream; con autorización de lote existente, ejecuta en su alcance.
+- No tomes notificación de finalización, silencio del usuario ni autoverificación superada como confirmación.
 
-已确认的剧本可进入 [基础资产清单](baseAssets.md)；其余集按已获授权的范围继续本流程。
+El guion confirmado puede entrar en [Lista de activos base](baseAssets.md); los demás episodios continúan este flujo según el alcance ya autorizado.
 
-## 旧版依据
+## Base de la versión antigua
 
-`data/skills/script_execution_script.md`、`data/skills/script_agent_decision.md`、`src/agents/scriptAgent/index.ts`。
+`data/skills/script_execution_script.md`, `data/skills/script_agent_decision.md`, `src/agents/scriptAgent/index.ts`.

@@ -1,61 +1,61 @@
-# 基础资产清单
+# Lista de activos base
 
-本阶段从已确认剧本提取角色、场景和道具，建立全项目唯一资产清单；不自动生成图片。
+Esta fase extrae personajes, escenarios y utilería del guion ya confirmado y crea la lista única de activos de todo el proyecto; no genera imágenes automáticamente.
 
-## 输入
+## Entradas
 
-- 本次纳入的已确认剧本节点，以及对应集号与场号。
-- 资产总画布已有资产、规范名称、别名、视觉设定及确认状态。
-- 已确认的画风、时代、画幅和用户提供的角色或场景参考。
+- El nodo de guion confirmado que entra en esta vez, con su número de episodio y de escena.
+- Los activos existentes en el lienzo maestro de activos, sus nombres normalizados, alias, ajustes visuales y estado de confirmación.
+- Estilo, época, formato y referencias de personaje o escenario aportadas por el usuario ya confirmados.
 
-## 执行前加载知识
+## Carga de conocimiento antes de ejecutar
 
-- 读取 [资产设计方法](knowledge/assetDesign.md) 的“设计依据与画布记录”，按待提取类别读取角色、场景或道具章节。
-- 读取 [画风与视觉规则](knowledge/visualStyles.md) 的共通规则和当前已确认画风小节；未选定画风时先提出有区别的方案，不默认为某种审美。
-- 将具体的媒介、色盘、角色造型边界、场景光源、材质表达写为资产画布的“项目视觉约定”；不能只登记一个画风名称。
+- Lee "base de diseño y registro en lienzo" del [Método de diseño de activos](knowledge/assetDesign.md) y, según la categoría a extraer, los capítulos de personaje, escenario o utilería.
+- Lee las reglas comunes y la subsección del estilo ya confirmado de [Estilos de arte y reglas visuales](knowledge/visualStyles.md); sin estilo elegido, propón primero opciones diferenciadas; sin asumir una estética por defecto.
+- Escribe el medio concreto, la paleta, los límites de estilo de personaje, las fuentes de luz del escenario y la expresión de material como "acuerdos visuales del proyecto" del lienzo de activos; sin solo registrar un nombre de estilo.
 
-## 执行方法
+## Método de ejecución
 
-1. 按 [画布操作](canvasOperations.md) 回读剧本与资产总画布，先识别现有资产，后补新项。
-2. 逐场识别实际出现的角色、地点与有独立剧情或视觉功能的道具。
-3. 对同一角色的多个称呼统一名称、登记别名；同名不同实体须明确区分，不能仅凭字符串合并。
-4. 新角色描述包含已知外貌、服装和气质；已明确的性别等信息忠于剧本，未知信息标为待定。
-5. 场景描述包含空间、光照、固定陈设和色调；同一地点的日夜等状态先登记为变化需求，不重复建基础资产。
-6. 道具描述包含形状、颜色、材质、尺寸或特殊效果；固定陈设和通用品仅在独立影响剧情时单列。
-7. 每项记录出场集、场号与剧本来源；同一资产跨集复用，新增剧本只补充关联和必要变体需求。
-8. 未有依据的外观选择列为设计提案，等待确认；不能把猜测当作剧本既定事实。
-9. 为各项补齐知识中的设计卡：核心辨识、展示方式、事实与提案、适用范围；角色避免同脸，场景可读布局，道具可读结构与功能。此处只写设计，不发起图片生成。
+1. Según [Operación de lienzo](canvasOperations.md), releé los lienzos de guion y maestro de activos; primero identifica los activos existentes, después añade los nuevos.
+2. Escena por escena, identifica los personajes, lugares y utilería con trama o función visual independientes que aparecen de verdad.
+3. Para un mismo personaje con varios apodos, unifica el nombre y registra los alias; homónimos distintos deben diferenciarse explícitamente; sin fusionar solo por cadena de caracteres.
+4. La descripción de personaje nuevo incluye apariencia, ropa y temperamento conocidos; información ya explícita como el género es fiel al guion; lo desconocido se marca como pendiente.
+5. La descripción de escenario incluye espacio, luz, mobiliario fijo y tono; los estados día/noche del mismo lugar se registran como necesidad de cambio; sin recrear activos base.
+6. La descripción de utilería incluye forma, color, material, tamaño o efecto especial; el mobiliario fijo y los genéricos solo se listan aparte cuando afectan a la trama de forma independiente.
+7. Cada ítem registra episodios de aparición, números de escena y fuente en el guion; un activo se reutiliza entre episodios; los guiones nuevos solo suman asociaciones y necesidades de variante necesarias.
+8. Las elecciones de apariencia sin fundamento se listan como propuestas de diseño, esperando confirmación; sin tomar una conjetura por hecho fijo del guion.
+9. Completa para cada ítem la tarjeta de diseño del conocimiento: reconocimiento central, forma de exhibición, hechos y propuestas, alcance aplicable; en personaje, evitar caras iguales; en escenario, disposición legible; en utilería, estructura y función legibles. Aquí solo se escribe diseño; no se inicia generación de imágenes.
 
-## 写入资产总画布
+## Escritura en el lienzo maestro de activos
 
-默认位置为工作区 `画布/资产.json`，全项目只维护这一资产总画布。
+Ubicación por defecto: `Lienzos/activos.json` del espacio de trabajo; todo el proyecto mantiene este único lienzo maestro.
 
-- “基础资产索引”节点记录分类、名称、出场范围及实际资产节点定位。
-- 按角色、场景、道具分组保存资产说明节点；每项基础资产有唯一、可持续引用的记录。
-- 项目视觉约定与每项设计决定都保存在资产总画布，资产引用同一约定版本；把剧本事实、用户参考和待确认提案分开记录。
-- 已有资产原位更新出场关系，保留已确认视觉设定；不得因新集进入而重建同一资产。
-- 剧本画布保存资产清单的来源定位；每集制作画布只登记本集引用，不复制独立主版本。
-- 所有节点定位使用实际工具返回值，并按 [画布操作](canvasOperations.md) 回读核对。
+- El nodo "índice de activos base" registra categoría, nombre, alcance de aparición y ubicación del nodo de activo real.
+- Los nodos de descripción de activos se guardan agrupados por personaje, escenario y utilería; cada activo base tiene un registro único y de referencia sostenida.
+- Los acuerdos visuales del proyecto y cada decisión de diseño se guardan en el lienzo maestro; los activos referencian la misma versión del acuerdo; separa hechos del guion, referencias del usuario y propuestas pendientes.
+- En activos existentes, actualiza en su sitio las relaciones de aparición y conserva los ajustes visuales confirmados; sin recrear el mismo activo porque entre un episodio nuevo.
+- El lienzo de guion guarda la localización de origen de la lista de activos; cada lienzo de producción por episodio solo registra sus referencias; sin copiar una maestra independiente.
+- Toda localización de nodos usa los valores reales de las herramientas y se coteja por relectura según [Operación de lienzo](canvasOperations.md).
 
-清单最少包含：
+La lista incluye como mínimo:
 
-| 规范名称/别名 | 类别 | 视觉描述与依据 | 出场集/场 | 变化需求 | 确认状态 |
+| Nombre normalizado/alias | Categoría | Descripción visual y base | Episodio/escena de aparición | Necesidad de cambio | Estado de confirmación |
 |---|---|---|---|---|---|
-| 唯一实体名称 | 角色/场景/道具 | 已知特征与待定项 | 真实剧本定位 | 日夜、换装等 | 待确认/已确认 |
+| Nombre único de entidad | Personaje/escenario/utilería | Rasgos conocidos y pendientes | Localización real en el guion | Día/noche, cambio de vestuario, etc. | Pendiente/confirmado |
 
-## 质量门与确认
+## Puerta de calidad y confirmación
 
-- 清单全部来自本次已确认剧本；不把剧情文本本身列为资产，也不臆造未出场资产。
-- 关键角色、场景、剧情道具无遗漏；别名已归并，同名不同实体未误合并。
-- 基础资产与变化需求区分清楚；描述能服务后续视觉设计，已知事实与提案分开。
-- 已应用相应画风知识；角色、场景、道具的材质与展示方式不混用互斥媒介，视觉决定有具体内容可供确认。
-- 出场集、场号与剧本节点可追溯；已有资产被复用且未丢失已确认设定。
-- 写入后回读索引及资产节点，检查数量、分类、重复项和出场关联。
-- 展示新增资产、复用资产、变化需求和待定设计，等待用户明确确认。
-- 用户局部修改时只更新相关资产并检查受影响的集，不重建全部资产库。
+- Toda la lista sale del guion confirmado de esta vez; sin listar el texto de la trama como activo ni inventar activos que no aparecen.
+- Sin omisiones de personajes clave, escenarios y utilería de trama; alias ya unificados; homónimos distintos no fusionados por error.
+- Activos base y necesidades de cambio claramente separados; las descripciones sirven al diseño visual posterior; hechos conocidos y propuestas separados.
+- Se aplicó el conocimiento de estilo correspondiente; material y forma de exhibición de personaje, escenario y utilería sin mezclar medios incompatibles; decisiones visuales con contenido concreto para confirmar.
+- Episodios, números de escena y nodo de guion trazables; los activos existentes reutilizados sin perder ajustes confirmados.
+- Tras escribir, releé índice y nodos de activos; revisa cantidades, categorías, duplicados y asociaciones de aparición.
+- Muestra activos nuevos, reutilizados, necesidades de cambio y diseños pendientes; espera confirmación explícita del usuario.
+- En modificación local del usuario, actualiza solo los activos relacionados y revisa los episodios afectados; sin recrear toda la biblioteca.
 
-确认后进入 [资产图片制作](generateAssets.md)；清单确认不等同于图片生成授权或图片验收通过。
+Tras confirmar, entra en [Creación de imágenes de activo](generateAssets.md); confirmar la lista no equivale a autorizar generación ni a validar imágenes.
 
-## 旧版依据
+## Base de la versión antigua
 
-`src/routes/script/extractAssets.ts`、`src/lib/initDB.ts` 与 `src/lib/fixDB.ts` 中的 `scriptAssetExtraction`。
+`scriptAssetExtraction` en `src/routes/script/extractAssets.ts`, `src/lib/initDB.ts` y `src/lib/fixDB.ts`.

@@ -1,116 +1,117 @@
-# 旧版来源与当前迁移
+# Origen antiguo y migración actual
 
-来源固定为 [Toonflow-app v1.1.8](https://github.com/HBAI-Ltd/Toonflow-app/tree/cd3e7c4e83963bea255be2e621eb78d2cd1c2188)，已核对标签解引用提交 `cd3e7c4e83963bea255be2e621eb78d2cd1c2188`。以下路径均相对此提交，不引用后续版本冒充旧版流程。执行任务不必每次联网读取这些来源，本技能已沉淀所需方法。
+La fuente fija es [Toonflow-app v1.1.8](https://github.com/HBAI-Ltd/Toonflow-app/tree/cd3e7c4e83963bea255be2e621eb78d2cd1c2188); se verificó el commit al que desrefiere la etiqueta `cd3e7c4e83963bea255be2e621eb78d2cd1c2188`. Las rutas siguientes son relativas a ese commit; no se citan versiones posteriores haciéndose pasar por el flujo antiguo. Ejecutar la tarea no exige leer estas fuentes en la red cada vez; esta skill ya asentó los métodos necesarios.
 
-## 子流程来源
+## Fuentes de los subflujos
 
-| 本技能 reference | v1.1.8 源文件 |
+| Referencia de esta skill | Archivo fuente de v1.1.8 |
 | --- | --- |
-| projectSetup | `data/skills/script_agent_decision.md`；`src/routes/project/addProject.ts` |
-| sourceEvents | `src/routes/novel/event/generateEvents.ts`；`src/utils/cleanNovel.ts`；`src/lib/initDB.ts` 的章节事件提示词 |
-| storySkeleton | `data/skills/script_execution_skeleton.md`；`data/skills/script_agent_supervision.md` |
-| adaptationStrategy | `data/skills/script_execution_adaptation.md`；`data/skills/script_agent_supervision.md` |
-| episodeScript | `data/skills/script_execution_script.md`；`src/agents/scriptAgent/index.ts` |
-| baseAssets | `src/routes/script/extractAssets.ts`；`src/lib/initDB.ts`、`src/lib/fixDB.ts` 的资产提取提示词 |
-| generateAssets | `src/routes/assetsGenerate/polishAssetsPrompt.ts`、`generateAssets.ts`；`data/skills/art_skills/{风格}/art_prompt/art_character.md`、`art_scene.md`、`art_prop.md`；`data/skills/production_execution_generate_assets.md`；`src/routes/production/assets/batchGenerateAssetsImage.ts` |
+| projectSetup | `data/skills/script_agent_decision.md`; `src/routes/project/addProject.ts` |
+| sourceEvents | `src/routes/novel/event/generateEvents.ts`; `src/utils/cleanNovel.ts`; el prompt de eventos de capítulo de `src/lib/initDB.ts` |
+| storySkeleton | `data/skills/script_execution_skeleton.md`; `data/skills/script_agent_supervision.md` |
+| adaptationStrategy | `data/skills/script_execution_adaptation.md`; `data/skills/script_agent_supervision.md` |
+| episodeScript | `data/skills/script_execution_script.md`; `src/agents/scriptAgent/index.ts` |
+| baseAssets | `src/routes/script/extractAssets.ts`; los prompts de extracción de activos de `src/lib/initDB.ts` y `src/lib/fixDB.ts` |
+| generateAssets | `src/routes/assetsGenerate/polishAssetsPrompt.ts`, `generateAssets.ts`; `data/skills/art_skills/{estilo}/art_prompt/art_character.md`, `art_scene.md`, `art_prop.md`; `data/skills/production_execution_generate_assets.md`; `src/routes/production/assets/batchGenerateAssetsImage.ts` |
 | directorPlan | `data/skills/production_execution_director_plan.md` |
 | deriveAssets | `data/skills/production_execution_derive_assets.md` |
-| storyboardTable | `data/skills/production_execution_storyboard_table.md`；`data/skills/production_agent_supervision.md` |
-| storyboardPanel | `data/skills/production_execution_storyboard_panel.md`；`data/skills/production_skills/storyboard_prompt_techniques.md` |
-| storyboardImages | `data/skills/production_execution_storyboard_gen.md`；`src/routes/production/storyboard/batchGenerateImage.ts` |
-| videoProduction | `src/routes/production/workbench/generateVideoPrompt.ts`、`generateVideo.ts`、`batchGenerateVideo.ts`、`selectVideo.ts`；`data/modelPrompt/video/` 的模型/模式提示词 |
+| storyboardTable | `data/skills/production_execution_storyboard_table.md`; `data/skills/production_agent_supervision.md` |
+| storyboardPanel | `data/skills/production_execution_storyboard_panel.md`; `data/skills/production_skills/storyboard_prompt_techniques.md` |
+| storyboardImages | `data/skills/production_execution_storyboard_gen.md`; `src/routes/production/storyboard/batchGenerateImage.ts` |
+| videoProduction | `src/routes/production/workbench/generateVideoPrompt.ts`, `generateVideo.ts`, `batchGenerateVideo.ts`, `selectVideo.ts`; los prompts de modelo/modo de `data/modelPrompt/video/` |
 
-旧编剧决策总入口：`data/skills/script_agent_decision.md`。旧制作决策总入口：`data/skills/production_agent_decision.md`。真实旧运行实现：`src/agents/scriptAgent/`、`src/agents/productionAgent/`。
+Entrada maestra de decisiones de guion antigua: `data/skills/script_agent_decision.md`. Entrada maestra de decisiones de producción antiguas: `data/skills/production_agent_decision.md`. Implementación real antigua: `src/agents/scriptAgent/`, `src/agents/productionAgent/`.
 
-## 阶段产出契约对照
+## Contrato de entregables por fase
 
-一致性按同一已确认输入、范围、分镜和实际支持的模式判断，核对的是产物结构、内容保真、数量、映射和可用状态。生成模型会作创作选择，即使旧执行技能也说明分镜不追求唯一解；不能保证重新生成的剧本、提示词或媒体逐字逐帧相同。
+La coherencia se juzga con las mismas entradas ya confirmadas, alcance, storyboard y modos realmente admitidos; se coteja estructura del producto, fidelidad del contenido, cantidad, mapeo y estado de uso. El modelo generador hace elecciones creativas; incluso la skill de ejecución antigua decía que el storyboard no persigue una única solución; no se garantiza que guion, prompt o medios regenerados sean idénticos palabra por palabra o fotograma por fotograma.
 
-| 阶段 | v1.1.8 的有效产物 | 当前画布必须保留的契约 |
+| Fase | Producto efectivo de v1.1.8 | Contrato que debe conservar el lienzo actual |
 | --- | --- | --- |
-| 章节事件 | 每章一条七字段摘要，存入对应 `o_novel.event` | 剧本画布一章一行：章节、角色、核心事件、主线关系、密度、秒数、情绪标签；细项另附，不能改变汇总行数 |
-| 故事骨架 | 故事核、人物弧、三幕、N集分配与删减 | 恰好N集总览，逐集可追溯来源和取舍；章节数不等于集数 |
-| 改编策略 | 基于事件与骨架的原则、取舍、世界观呈现 | 独立策略正文，能约束后续本集创作，不以标题或摘要替代 |
-| 逐集剧本 | 一次一个完整 `scriptItem`，按项目与集名更新正式剧本 | 每集一份完整正文，来源、范围、前集状态连续；修订原位更新，不变成新集 |
-| 基础资产 | 角色/场景/道具实体与出场剧本关联；润色提示词另行生成 | 资产画布唯一实体、名称/别名、类别、描述、出场集/场、真实节点引用；清单不冒充图片 |
-| 导演规划 | 六列分场表、逐场注意事项、必要过渡表 | 场次覆盖、台词条数/字数、0～10情绪及基调完整；不提前拆镜 |
-| 衍生与图片 | 父子记录、变化描述，以及独立生成结果 | 每个变体有真实父资产、需求依据和状态；已采用图才作正式图片引用，部分/跳过按衍生交接规则处理 |
-| 分镜表 | 场→片段→镜、片段级引用、每镜七列、片段≤15秒 | 原事件和台词完整、顺序正确、每镜数值时长、片段时长合计及实际引用；默认4字/秒加停顿与余量，其他表演口径明确确认 |
-| 纯文本多参面板 | 每片段一条分镜记录、独立track；描述含全部子镜，默认不出分镜图 | 每片段一个视频单元，完整保存原镜号、子镜文字、台词/音效和片段时长；仍有真实资产参考，不等于无参考的纯文生视频 |
-| 首帧面板与出图 | 每镜一条记录、独立track，按镜生成首帧图 | 每镜一个视频单元和一张首帧；原镜号与单镜时长不变。尾帧仅在实际选定模式需要时追加 |
-| 视频提示词/生成/采用 | 按track生成提示词与候选视频，另将采用的videoId绑定track | 每单元一份执行提示词；候选数量与采用数量分开；每个完成单元明确采用一个版本，记录原镜/片段归属及真实文件 |
+| Eventos de capítulo | Un resumen de siete campos por capítulo, guardado en `o_novel.event` correspondiente | Lienzo de guion, una fila por capítulo: capítulo, personajes, evento central, relación de línea principal, densidad, segundos, etiqueta de emoción; los detalles van aparte; sin cambiar el número de filas del resumen |
+| Esqueleto de historia | Núcleo, arco, tres actos, reparto en N episodios y recortes | Exactamente N episodios de panorama; cada uno con fuente y criterios rastreables; el número de capítulos no es el de episodios |
+| Estrategia de adaptación | Principios, criterios y presentación del mundo basados en eventos y esqueleto | Cuerpo de estrategia independiente que pueda restringir la creación posterior de este episodio; sin sustituirlo por título o resumen |
+| Guion por episodio | Un `scriptItem` completo cada vez, actualizando el guion oficial por proyecto y nombre de episodio | Un cuerpo completo por episodio; fuente, alcance y continuidad con el estado del episodio previo; la revisión actualiza en sitio y no se convierte en episodio nuevo |
+| Activos base | Entidades personaje/escenario/utilería y su asociación de aparición en el guion; los prompts de pulido se generan aparte | Lienzo de activos: entidad única, nombre/alias, categoría, descripción, episodios/escena de aparición, referencia de nodo real; la lista no hace de imagen |
+| Plan de dirección | Tabla de escenas de seis columnas, notas por escena, tabla de transiciones necesarias | Cobertura de escenas, líneas/caracteres de diálogo, emoción0–10 y tono completos; sin desglose de planos antes de tiempo |
+| Derivados e imágenes | Registros padre-hijo, descripción de cambio y resultados de generación independientes | Cada variante con activo padre real, base de la necesidad y estado; solo la imagen adoptada es referencia oficial; parcial/omitido según las reglas de transferencia de derivados |
+| Tabla de storyboard | Escena→fragmento→toma, referencia a nivel de fragmento, siete columnas por toma, fragmento ≤15 s | Eventos y diálogos originales completos, orden correcto, duración numérica por toma, suma de duraciones de fragmento y referencias reales; por defecto4 caracteres/s más pausas y margen; otras métricas de actuación, confirmación explícita |
+| Panel multiparámetro de texto puro | Un registro de storyboard por fragmento, track independiente; la descripción incluye todas las sub-tomas; por defecto sin imagen de storyboard | Unidad de video por fragmento, guardando número de toma original, texto de sub-tomas, diálogo/efectos y duración del fragmento; sigue con referencias reales de activo; no equivale a texto-a-video sin referencias |
+| Panel de primer fotograma e imágenes | Un registro por toma, track independiente, imagen de primer fotograma por toma | Unidad de video y una imagen de primer fotograma por toma; número de toma original y duración de la toma sin cambios. El último fotograma solo se añade cuando el modo realmente elegido lo necesita |
+| Prompt/generación/adopción de video | Prompts y videos candidatos por track; además, el `videoId` adoptado se vincula al track | Un prompt de ejecución por unidad; candidatos y adoptados por separado; cada unidad completada adopta una versión, registrando pertenencia a toma/fragmento y archivo real |
 
-两条路线的数量核算：已确认分镜有片段A（镜1=4秒、镜2=5秒、镜3=3秒，共12秒）、片段B（镜4=6秒、镜5=4秒，共10秒），且模型支持这些时长、每单元首次生成一次：
+Cálculo de cantidades de las dos rutas: el storyboard confirmado tiene fragmento A (toma1=4 s, toma2=5 s, toma3=3 s,12 s en total) y fragmentoB (toma4=6 s, toma5=4 s,10 s), y el modelo admite esas duradas y cada unidad genera una vez la primera vez:
 
-| 产物 | 文本多参 | 首帧 |
+| Producto | Texto multiparámetro | Primer fotograma |
 | --- | --- | --- |
-| 制作单元/独立track对应 | 2个，分别保留镜1–3、镜4–5 | 5个，分别保留镜1至镜5 |
-| 默认分镜图 | 0张 | 5张首帧 |
-| 视频提示词 | 2份 | 5份 |
-| 首批候选/最终每单元选一个版本 | 2个/2个 | 5个/5个 |
-| 计划总时长 | 12+10=22秒 | 4+5+3+6+4=22秒 |
+| Unidad de producción / track independiente |2, conservando tomas1–3 y tomas4–5 |5, conservando la toma1 a la5 |
+| Imagen de storyboard por defecto |0 |5 primeros fotogramas |
+| Prompt de video |2 |5 |
+| Candidatos de primer lote / una versión adoptada por unidad |2/2 |5/5 |
+| Duración total planificada |12+10=22 s |4+5+3+6+4=22 s |
 
-重试增加候选，不能改变制作单元归属；模型不支持某时长时先重新确认方案，不能为凑表格数量删镜或默改时长。部分制作须另列缺口，不把可用子集计为全剧或整集完成。
+Los reintentos añaden candidatos; no cambian la pertenencia a la unidad de producción. Si el modelo no admite alguna durada, primero reconfirma el plan; no borres tomas ni cambies duradas en silencio para completar la tabla. La producción parcial debe listar aparte el hueco; sin contar el subconjunto usable como serie completa o episodio terminado.
 
-实际证据链：`production_execution_storyboard_panel.md:56–75,103–130` 定义写入单位 → `src/agents/productionAgent/tools.ts` 的 `add_flowData_storyboard` 发 `addStoryboard` → tag打包前端 `data/web/index.html` 将字段转换后调用 `src/routes/production/storyboard/batchAddStoryboardInfo.ts` → 按track分组、duration求和并关联 `o_videoTrack` → `workbench/getGenerateData.ts` 按track供工作台 → `generateVideoPrompt.ts` / `batchGeneratePrompt.ts` 按track生成提示词 → `generateVideo.ts` / `batchGenerateVideo.ts` 为track创建候选 → `selectVideo.ts` 单独记录采用。
+Cadena de evidencia real: `production_execution_storyboard_panel.md:56–75,103–130` define la unidad de escritura → `add_flowData_storyboard` de `src/agents/productionAgent/tools.ts` envía `addStoryboard` → el frontend empaquetado en la etiqueta `data/web/index.html` convierte los campos y llama a `src/routes/production/storyboard/batchAddStoryboardInfo.ts` → agrupa por track, suma `duration` y asocia `o_videoTrack` → `workbench/getGenerateData.ts` sirve al banco por track → `generateVideoPrompt.ts` / `batchGeneratePrompt.ts` generan prompts por track → `generateVideo.ts` / `batchGenerateVideo.ts` crean candidatos por track → `selectVideo.ts` registra la adopción aparte.
 
-旧运行缺陷不能作为产出等价要求：面板agent仍追加XML指令，但打包前端未在XML回调中处理 `storyboardItem`，有效写入链是上述结构化工具；旧视频界面会把时长夹到模型范围，生成状态也存在“生成成功/已完成”不一致。当前必须实际写入并回读、先确认不兼容参数、区分生成与采用。无父图仍发起衍生、缺图时过滤引用而不回退父图等旧行为也不继承。
+Los defectos de la ejecución antigua no sirven como requisito de equivalencia de productos: el agente del panel aún añadía instrucciones XML, pero el frontend empaquetado no procesaba `storyboardItem` en el callback XML; la cadena de escritura efectiva es la herramienta estructurada de arriba; la interfaz de video antigua recortaba la duración al rango del modelo y el estado de generación tenía inconsistencias entre "generado con éxito/completado". El actual debe escribir y releer de verdad, confirmar antes los parámetros incompatibles y distinguir generación de adopción. Tampoco se heredan comportamientos antiguos como lanzar derivados sin imagen padre o filtrar referencias cuando falta la imagen sin volver a la imagen padre.
 
-因此“核心产物契约一致”不表示操作行为完全相同：本技能还明确增加三类画布归档、逐阶段确认、父图/参考完整性和媒体验收，并保留文末列出的内容方法调整。要报告严格复现时，必须同时列出这些迁移差异及未实际运行的环节。
+Por eso, "el contrato de productos centrales es coherente" no significa que el comportamiento operativo sea idéntico: esta skill añade además tres tipos de archivo de lienzo, confirmación por fase, integridad de imagen padre/referencias y validación de medios, y conserva los ajustes de método de contenido listados al final. Al reportar una reproducción estricta, hay que listar también estas diferencias de migración y los eslabones no ejecutados de verdad.
 
-## 原先依赖的知识如何融合
+## Cómo se fusiona el conocimiento del que dependía antes
 
-旧版并非只靠执行步骤。下面各组知识已转为包内 reference，阶段文件要求在实际创作前读取；源目录仅用于追溯，执行无需另装旧技能。
+La versión antigua no dependía solo de pasos de ejecución. Los grupos de conocimiento siguientes se han convertido en referencias del paquete; los archivos de fase exigen leerlos antes de la creación real; los directorios de origen solo sirven para trazabilidad; ejecutar no exige instalar la skill antigua.
 
-| 包内知识 | 实质内容 | 旧知识来源 |
+| Conocimiento del paquete | Contenido esencial | Fuente del conocimiento antiguo |
 | --- | --- | --- |
-| [scriptCraft](knowledge/scriptCraft.md) | 人物与矛盾、三幕/分集、情绪/信息/情节密度、预期与反转、改编取舍、可演剧本及审核 | `script_execution_skeleton.md`、`script_execution_adaptation.md`、`script_execution_script.md`、`script_agent_supervision.md` 的知识正文 |
-| [narrativeGenres](knowledge/narrativeGenres.md) | 12 类叙事的节拍、信息释放、表演、景别/运镜、声音和适用边界 | `data/skills/story_skills/{类型}/driector_skills/director_planning_narrative.md`、`director_storyboard_table_narrative.md`，12 × 2 份 |
-| [visualStyles](knowledge/visualStyles.md) | 11 种画风的形态、配色、光影、材质、构图、情绪表达及视频表现 | 每个 `data/skills/art_skills/{风格}/prefix.md`、`driector_skills/` 中 3 份视觉技法、`art_prompt/art_storyboard_video.md` |
-| [assetDesign](knowledge/assetDesign.md) | 角色/场景/道具的结构化设计与提示词、参考身份保持、基础/衍生差异和验收 | 11 种风格的 `art_prompt/art_character.md`、`art_scene.md`、`art_prop.md` 及各自 `_derivative.md`，结合对应 prefix |
-| [shotCraft](knowledge/shotCraft.md) | 叙事镜头语法、空间/视轴/动作连续、拆并镜、对白计时、转场和具体审阅 | `data/skills/production_skills/storyboard_table_techniques.md`、导演/表/面板执行技能与 `production_agent_supervision.md` |
-| [imagePromptCraft](knowledge/imagePromptCraft.md) | 景别词库、首帧语义、站位/朝向/反射面、参考绑定、Seedream 与 Nanobanana 提示词模板 | `data/skills/production_skills/storyboard_prompt_techniques.md`、`production_execution_storyboard_panel.md`，结合所选视觉技法 |
-| [videoPromptCraft](knowledge/videoPromptCraft.md) | 首帧、首尾帧、多参模式的动态/镜头/声音/引用结构与模型模板 | `data/modelPrompt/video/` 下通用首尾帧、通用多参、Wan 2.6、Seedance 2 四份文档，结合所选风格 `art_storyboard_video.md` |
+| [scriptCraft](knowledge/scriptCraft.md) | Personaje y contradicción, tres actos/episodios, densidad emocional/informativa/trama, expectativa y giros, criterios de adaptación, guion actuable y revisión | Cuerpo de conocimiento de `script_execution_skeleton.md`, `script_execution_adaptation.md`, `script_execution_script.md`, `script_agent_supervision.md` |
+| [narrativeGenres](knowledge/narrativeGenres.md) | Compases, liberación de información, actuación, encuadre/movimiento, sonido y límites de12 tipos narrativos | `data/skills/story_skills/{tipo}/driector_skills/director_planning_narrative.md`, `director_storyboard_table_narrative.md`,12 ×2 documentos |
+| [visualStyles](knowledge/visualStyles.md) | Forma, paleta, luz-sombra, material, composición, expresión emocional y representación en video de11 estilos | El `prefix.md` de cada `data/skills/art_skills/{estilo}/`,3 técnicas visuales en `driector_skills/`, `art_prompt/art_storyboard_video.md` |
+| [assetDesign](knowledge/assetDesign.md) | Diseño estructurado y prompts de personaje/escenario/utilería, mantenimiento de identidad de referencia, diferencias base/derivado y validación | `art_prompt/art_character.md`, `art_scene.md`, `art_prop.md` y sus `_derivative.md` de los11 estilos, combinados con el `prefix` correspondiente |
+| [shotCraft](knowledge/shotCraft.md) | Sintaxis de plano narrativo, espacio/ejoes/continuidad de acción, unión y división de planos, tiempo de diálogo, transiciones y revisión concreta | `data/skills/production_skills/storyboard_table_techniques.md`, skills de ejecución de dirección/tabla/panel y `production_agent_supervision.md` |
+| [imagePromptCraft](knowledge/imagePromptCraft.md) | Banco de encuadres, semántica del primer fotograma, posición/orientación/superficie reflectante, enlace de referencias, plantillas de prompt de Seedream y Nanobanana | `data/skills/production_skills/storyboard_prompt_techniques.md`, `production_execution_storyboard_panel.md`, combinados con la técnica visual elegida |
+| [videoPromptCraft](knowledge/videoPromptCraft.md) | Estructura de dinámica/plano/sonido/referencia y plantillas de modelo para primer fotograma, primero-y-último y multiparámetro | Cuatro documentos de `data/modelPrompt/video/` (primero-y-último general, multiparámetro general, Wan2.6, Seedance2), combinados con `art_storyboard_video.md` del estilo elegido |
 
-实际加载链路也已核对：
+La cadena real de carga también quedó verificada:
 
-1. `src/agents/scriptAgent/index.ts` 分别读取编剧执行技能；知识就在执行文档正文，不是只有阶段工具说明。
-2. `src/agents/productionAgent/index.ts` 的 `createArtSkills` 按项目的 `artStyle` 和 `directorManual` 扫描视觉、叙事两个 `driector_skills` 目录；`useProductionSkills` 还把通用 `production_skills` 加入分镜表与面板阶段。
-3. `src/routes/assetsGenerate/polishAssetsPrompt.ts` 按角色/场景/道具和是否有父资产选择基础/衍生手册；`src/utils/getArtPrompt.ts` 把风格 `prefix.md` 与该手册拼接。
-4. 单条及批量视频提示词路由先选择模型/模式模板，再注入 `getArtPrompt(artStyle, "art_skills", "art_storyboard_video")`，因此视频提示词也要继承美术风格，不只列台词和时长。
+1. `src/agents/scriptAgent/index.ts` lee las skills de ejecución de guion por separado; el conocimiento está en el cuerpo de los documentos de ejecución, no solo en las instrucciones de herramientas por fase.
+2. `createArtSkills` de `src/agents/productionAgent/index.ts` escanea los dos directorios `driector_skills` (visual y narrativo) según `artStyle` y `directorManual` del proyecto; `useProductionSkills` añade además `production_skills` comunes a las fases de tabla y panel.
+3. `src/routes/assetsGenerate/polishAssetsPrompt.ts` elige el manual base/derivado según personaje/escenario/utilería y si hay activo padre; `src/utils/getArtPrompt.ts` concatena el `prefix.md` del estilo con ese manual.
+4. Las rutas de prompt de video individual y por lote primero eligen la plantilla de modelo/modo y después inyectan `getArtPrompt(artStyle, "art_skills", "art_storyboard_video")`; por eso el prompt de video también hereda el estilo de arte, no solo lista diálogos y duraciones.
 
-12 类来源目录为 `Comedy_humor`、`Coming_of_age`、`Family_warmth`、`Historical_epic`、`Horror_supernatural`、`Hot_blooded_action`、`Mystery_thriller`、`Psychological_drama`、`Scifi_post_apocalypse`、`Sweet_romance_novel`、`Urban_workplace_drama`、`Xianxia_fantasy`。
+Los directorios fuente de los12 tipos son `Comedy_humor`, `Coming_of_age`, `Family_warmth`, `Historical_epic`, `Horror_supernatural`, `Hot_blooded_action`, `Mystery_thriller`, `Psychological_drama`, `Scifi_post_apocalypse`, `Sweet_romance_novel`, `Urban_workplace_drama`, `Xianxia_fantasy`.
 
-11 种美术来源目录为 `2D_90s_japanese_anime`、`2D_chinese_guofeng`、`2D_flat_design`、`2D_mature_urban_romance`、`3D_anime_render`、`3D_chinese_traditional`、`3D_clay_stopmotion`、`3D_guofeng_cyber`、`realpeople_ancient_chinese`、`realpeople_modern_city`、`realpeople_urban_modern`。每种风格核对 prefix、7 份 art_prompt 与 3 份导演视觉技法，共 121 份；按共通方法与风格特例融合，不要求把 121 份原稿全量读入每轮制作。
+Los11 directorios fuente de arte son `2D_90s_japanese_anime`, `2D_chinese_guofeng`, `2D_flat_design`, `2D_mature_urban_romance`, `3D_anime_render`, `3D_chinese_traditional`, `3D_clay_stopmotion`, `3D_guofeng_cyber`, `realpeople_ancient_chinese`, `realpeople_modern_city`, `realpeople_urban_modern`. Por estilo se verificaron `prefix`,7 documentos de `art_prompt` y3 técnicas visuales de dirección,121 en total; se fusionan por método común y excepciones de estilo; no se exige leer los121 originales completos en cada ronda de producción.
 
-## 保留与调整
+## Conservación y ajustes
 
-- **保留阶段职责。** 章节事件→故事骨架（含分集大纲）→改编策略→逐集剧本；制作为导演规划→衍生分析→可选出图→分镜表→分镜落点→条件出图，最后接视频工作台。
-- **每阶段确认是本次迁移要求。** 旧版仅部分阶段自动监督、剧本可静默连续生成。这里统一为成果落画布、回读检查、用户确认；用户已确认的输入和批次不重复确认。
-- **统一画布是新的存储映射。** 旧版的 planData、SQLite、剧本文本XML与结构化分镜面板写入改为剧本/资产/每集制作画布。分镜面板XML仅为冲突残留，不宣称它本身可可靠落库；不保留旧调用协议，也不要求当前环境存在同名 subagent。
-- **以执行职责消解旧版冲突。** 导演只做分场等规划；衍生分析读取剧本与资产，不强制依赖已被导演执行技能移除的“衍生预划”。分镜以新执行技能的“场→片段→七列表”为准，面板中残留的“组”映射为片段，不额外补造独立朝向列。
-- **真实引用优先。** 旧版制作链不处理缺失基础资产；此技能有独立基础资产步骤，可回到资产画布补齐并确认，不编造资产 ID，也不在单集暗建另一套资产库。
-- **保留 v1.1.8 的 15 秒片段规划口径与默认估时。** 默认沿用执行层4字/秒、审核层停顿与首尾余量；通用技法3/2字/秒作为已确认表演的选项，不静默改变镜长和片段数量。同时服从实际模型更短的上限，不兼容或改变口径时重新确认。语速等数值只作为估计，不是运行能力承诺。
-- **内容先于商业模板。** 只准竖屏、固定付费节奏、金手指密度等旧商业短剧偏好不强制套用；保留用户已确认的类型、画幅、故事与改编边界。原始屏幕文字不擅自改成新增配音，必要过渡提案先确认。
-- **保留知识，移除失效的执行控制。** 旧文档“不得加载技能/不得再次读取”的指令，与实际注入的技法库和当前分阶段读取机制有冲突，不继承这些运行时限制。镜头技法中的朝向、视轴等知识映射进七列表的画面描述与运镜，不因旧列被删就连专业内容一起删掉。
-- **按类型解释节奏。** 快节奏单线和商业卡点保留为适用项目的方法；青春的双线/碎片、史诗的群像、家庭的日常、仙侠的诗化留白也保留。数字是旧版经验口径，不替代实际对白、动作时长及用户已确认节奏。
-- **按阶段区分设计知识和自动提取范围。** 场景手册中的天气/角度/破损、道具衍生方法仍可用于用户明确提出的设计；默认制作 SOP 只自动提取角色整体变化和场景时段变化，不据此抹掉其他已存在的设计知识。
-- **共同资产模板与风格差异分开。** 角色四视图是本技能的统一识别资料方案；旧 `3D_guofeng_cyber/art_character.md` 实际是面部超特写模板，不宣称每种旧画风都已有同一四视图。角色的肤色/身高、现代/古代元素按用户已确认身份与世界观，不能被某个 prefix 的例子覆盖。
-- **保留国风赛博的场景四方向资料。** 该风格的 `art_prompt/art_scene.md:95–117,150–151` 与 `art_scene_derivative.md:124–129,173–174` 要求同中心点前/右/后/左的 2×2 设定，基础与衍生都适用；其余 10 种画风为单场景图。实际比例服从当前模型，衍生沿用父图视点高度，不把旧衍生文档固定 1.6 米覆盖高空父图；四格仅用于资产资料，不是分镜布局。
-- **提示词模板不等于工具协议。** 图像英文 JSON、视频旧式引用标记属于历史内容模板，转换为当前节点提示词和真实媒体引用；不把模板字段当节点配置，不把旧图片张数、视频时长或“不支持某动作”的假设当作当前模型事实。
-- **模型由真实能力决定。** 旧视频提示词有模型绑定、Wan、Seedance、通用首尾帧和多参分支，并非强制 Seedance；不套入当前其他 workflow 的默认模型。
-- **不虚构成片能力。** 旧 README 提及拼接导出，但已核对制作路由不足以证明有对应通用接口；当前只通过实际可用工具合成，或如实交付有序片段及清单。
+- **Se conservan las responsabilidades de fase.** Eventos de capítulo → esqueleto de historia (con escaleta) → estrategia de adaptación → guion por episodio; en producción: plan de dirección → análisis de derivados → imágenes opcionales → tabla de storyboard → anclaje del panel → imágenes condicionales → banco de video.
+- **La confirmación por fase es requisito de esta migración.** La versión antigua solo supervisaba automáticamente algunas fases y el guion podía generarse en silencio de forma continua. Aquí se unifica: producto al lienzo, relectura y verificación, confirmación del usuario; las entradas y lotes ya confirmados no se reconfirman.
+- **El lienzo unificado es el nuevo mapeo de almacenamiento.** El `planData` antiguo, el SQLite, el XML de texto de guion y la escritura estructurada del panel de storyboard se convierten en lienzos de guion/activos/producción por episodio. El XML del panel de storyboard solo queda como residuo de conflicto; no se afirma que pueda guardarse de forma fiable; no se conserva el protocolo de llamada antiguo ni se exige que exista un subagent homónimo en el entorno actual.
+- **Los conflictos de la versión antigua se resuelven con la responsabilidad de ejecución.** La dirección solo hace planificación de escenas; el análisis de derivados lee guion y activos y no depende forzosamente del "preplan de derivados" ya eliminado de la skill de dirección; el storyboard manda por la nueva skill "escena→fragmento→tabla de siete columnas"; el "grupo" residual del panel se mapea a fragmento; sin añadir una columna de orientación independiente.
+- **Prioridad de la referencia real.** La cadena antigua de producción no manejaba activos base faltantes; esta skill tiene un paso independiente de activos base, puede volver al lienzo de activos para completar y confirmar; sin inventar IDs de activo ni crear en secreto otra biblioteca por episodio.
+- **Se conservan el criterio de planificación de fragmentos de 15 s de v1.1.8 y la estimación por defecto.** Por defecto se mantiene la capa de ejecución de 4 caracteres/s y la de revisión con pausas y márgenes; la técnica común de 3/2 caracteres/s es una opción para actuación ya confirmada; sin cambiar en silencio duraciones de toma ni cantidad de fragmentos. A la vez se obedece el techo más corto del modelo real; con incompatibilidad o cambio de criterio, se reconfirma. Velocidades y demás cifras son solo estimación; no son promesa de capacidad de ejecución.
+- **El contenido va antes que las plantillas comerciales.** Las preferencias antiguas de drama comercial corto (solo vertical, ritmo de pago fijo, densidad de "dedo de oro") no se imponen; se conservan el tipo, formato, historia y límites de adaptación ya confirmados por el usuario. El texto original de pantalla no se convierte sin permiso en doblaje nuevo; las propuestas de transición necesarias se confirman primero.
 
-## 当前执行契约来源
+- **Se conserva el conocimiento y se eliminan los controles de ejecución caducos.** Las instrucciones antiguas de "no cargar skills / no releer" entran en conflicto con la biblioteca de técnicas realmente inyectada y el mecanismo actual de lectura por fases; no se heredan esas restricciones en tiempo de ejecución. Conocimientos como orientación y ejes de plano se mapean en la descripción de imagen y el movimiento de la tabla de siete columnas; que borren una columna vieja no significa borrar el contenido profesional.
+- **El ritmo se interpreta por tipo.** El ritmo rápido de línea única y los puntos de pago comerciales se conservan como método para proyectos aplicables; el doble hilo/fragmentación de juventud, el coro épico, lo cotidiano familiar y el espacio en blanco poético del xianxia también se conservan. Las cifras son criterio empírico antiguo; no sustituyen la duración real de diálogos y acciones ni el ritmo ya confirmado por el usuario.
+- **El conocimiento de diseño y el alcance de extracción automática se distinguen por fase.** El clima/ángulo/desgaste de los manuales de escenario y el método de derivados de utilería siguen sirviendo para diseños que el usuario pida explícitamente; el SOP de producción por defecto solo extrae automáticamente cambios globales de personaje y cambios de horario de escenario; no borra por eso los demás conocimientos de diseño existentes.
+- **Las plantillas comunes de activo y las diferencias de estilo se separan.** Las tres vistas del personaje son el esquema unificado de material de reconocimiento de esta skill; el `3D_guofeng_cyber/art_character.md` antiguo era en realidad una plantilla de primer plano facial; no se afirma que todos los estilos antiguos tengan ya esas tres vistas. El tono de piel/altura del personaje y los elementos modernos/antiguos siguen la identidad y el mundo ya confirmados por el usuario; no los sobrescribe un ejemplo de algún `prefix`.
+- **Se conservan los datos de cuatro direcciones de escenario de "guion-ciber".** El `art_prompt/art_scene.md:95–117,150–151` y el `art_scene_derivative.md:124–129,173–174` de ese estilo exigen la configuración 2×2 frente/derecha/atrás/izquierda con el mismo punto central; aplica a base y derivado; los otros 10 estilos usan imagen única de escenario. La proporción real obedece al modelo actual; el derivado reutiliza la altura del punto de vista del padre; sin que los 1,6 m fijos del documento antiguo sobrescriban un padre en altura; las cuatro casillas solo sirven de material de activo, no de layout de storyboard.
+- **Las plantillas de prompt no son el protocolo de herramientas.** El JSON en inglés de imagen y las marcas de referencia antiguas de video son plantillas de contenido históricas; se convierten en el prompt del nodo actual y la referencia real de medio; no se toman los campos de plantilla por configuración de nodo ni las suposiciones antiguas de cantidad de imágenes, duración de video o "no admite tal acción" por hechos del modelo actual.
+- **El modelo lo decide la capacidad real.** Los prompts de video antiguos tenían ramas de modelo ligado, Wan, Seedance, primero-y-último general y multiparámetro; no es obligatorio Seedance; no se aplica el modelo por defecto de otros workflows actuales.
+- **No se inventa capacidad de pieza final.** El README antiguo menciona exportación por pegado; se verificó que la ruta de producción no prueba una interfaz general correspondiente; el actual solo compone con herramientas realmente disponibles o entrega con honestidad fragmentos ordenados y su lista.
 
-以下为本技能创建时当前仓库的迁移依据，**不是 v1.1.8 文件**；执行时仍以工具实时 schema 为准：
+## Fuentes del contrato de ejecución actual
 
-- `packages/tools/canvas/src/runtime.ts`：画布、节点、连线工具参数。
-- `apps/web/src/pages/workspace/panels/canvas/useCanvasTools.ts`、`canvasHost.vue`、`components/canvasMenu.vue`：本轮上下文、画布切换与文件树操作协调。
-- `packages/tools/workspace/src/index.ts`：内置工作区文件工具范围。
-- `packages/nodes/videoGenerationNode/src/index.vue`：通过节点 `getConfig` 查询当前模型能力。
-- `packages/nodes/textNode/src/index.vue`、`imageNode/src/index.vue`、`imageGenerationNode/src/index.vue`、`videoGenerationNode/src/index.vue`：节点公开函数和输出。
-- `apps/server/src/agent/assets.ts`、`apps/server/src/utils/assets/index.ts`：全局资产导入与工作区路径。
-- `apps/server/src/agent/skills/index.ts`、`apps/server/src/utils/skills/files.ts`：技能读取、新建及编辑契约。
+Lo siguiente son las bases de migración del repositorio actual al crear esta skill, **no son archivos de v1.1.8**; al ejecutar, sigue mandando el schema en tiempo real de las herramientas:
 
-技能保留当前目录与 frontmatter 名称 `v118workflow`，所有知识都位于该包的 `references/knowledge/`，不依赖另一个已安装的旧版技能包。
+- `packages/tools/canvas/src/runtime.ts`: parámetros de herramientas de lienzo, nodos y conexiones.
+- `apps/web/src/pages/workspace/panels/canvas/useCanvasTools.ts`, `canvasHost.vue`, `components/canvasMenu.vue`: contexto de la ronda, cambio de lienzo y coordinación de operaciones del árbol de archivos.
+- `packages/tools/workspace/src/index.ts`: alcance de las herramientas de archivo integradas del espacio de trabajo.
+- `packages/nodes/videoGenerationNode/src/index.vue`: consulta de capacidades del modelo actual con `getConfig` del nodo.
+- `packages/nodes/textNode/src/index.vue`, `imageNode/src/index.vue`, `imageGenerationNode/src/index.vue`, `videoGenerationNode/src/index.vue`: funciones y salidas públicas de los nodos.
+- `apps/server/src/agent/assets.ts`, `apps/server/src/utils/assets/index.ts`: importación de activos globales y rutas del espacio de trabajo.
+- `apps/server/src/agent/skills/index.ts`, `apps/server/src/utils/skills/files.ts`: contrato de lectura, creación y edición de skills.
+
+La skill conserva el directorio actual y el nombre de frontmatter `v118workflow`; todo el conocimiento está en `references/knowledge/` de este paquete; no depende de otro paquete de skill antiguo instalado.

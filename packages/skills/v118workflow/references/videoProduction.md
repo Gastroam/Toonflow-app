@@ -1,64 +1,64 @@
-# 视频准备、生成与验收
+# Preparación, generación y validación de video
 
-本流程有三个独立确认停点，不能一次越过。所有成果留在当前集画布，例如 `画布/分集/第001集.json`。
-具体节点、工具发现、状态与文件操作见 [canvasOperations.md](canvasOperations.md)。
+Este flujo tiene tres puntos de parada de confirmación independientes; no se pueden cruzar de una vez. Todos los resultados quedan en el lienzo del episodio actual, por ejemplo `Lienzos/episodios/ep001.json`.
+Para nodos concretos, descubrimiento de herramientas, estados y operaciones de archivo, ver [canvasOperations.md](canvasOperations.md).
 
-准备前读取 [视频模式、模型模板与声音知识](knowledge/videoPromptCraft.md)：先读模式选择和共用约束，再完整读本次实际适用的 Seedance 三段、Wan 单首帧、通用首帧/首尾帧或通用多参模板，最后读本集记录与验收。不得只取模板名称；需实际填入本集原镜号、动作、台词、声音及真实引用。风格仅查 [视觉风格](knowledge/visualStyles.md) 的确认条目，计时或衔接有疑问时重读 [镜头知识](knowledge/shotCraft.md) 对应部分。
+Antes de preparar, lee [Modos de video, plantillas de modelo y conocimiento de sonido](knowledge/videoPromptCraft.md): primero la selección de modo y las restricciones compartidas; después completo la plantilla realmente aplicable de esta vez (Seedance de tres segmentos, Wan de primer fotograma único, primer fotograma/primero-y-último general o multiparámetro general); al final, el registro y la validación de este episodio. No te quedes solo con el nombre de la plantilla; hay que rellenar el número de toma original, acción, diálogo, sonido y referencias reales de este episodio. Del estilo, consulta solo las entradas confirmadas de [Estilos visuales](knowledge/visualStyles.md); con dudas de tiempos o enlaces, vuelve a [Conocimiento de planos](knowledge/shotCraft.md) en su parte correspondiente.
 
-## 一、视频准备
+## 1. Preparación de video
 
-输入为已确认分镜表、制作单元、选用资产图，以及所选路线需要的确认分镜图。
-正式台词以 `画布/剧本.json` 为准；资产引用来自 `画布/资产.json`，不建立新的正式资产副本。
+La entrada es la tabla de storyboard ya confirmada, la unidad de producción, las imágenes de activo elegidas y las imágenes de storyboard confirmadas que pida la ruta elegida.
+El diálogo oficial sale de `Lienzos/guion.json`; las referencias de activo salen de `Lienzos/activos.json`; sin crear copias nuevas de activos oficiales.
 
-1. 读取当前视频模型实际支持的输入、参考数量、时长、分辨率、比例、音频和模式，不强制 Seedance。
-2. 文本多参按每个片段准备一个视频；首帧路线按每镜准备一个视频，支持且已选择首尾帧时才加入末帧。
-3. 单元时长受 v1.1.8 的 15 秒上限与当前模型上限共同约束；不兼容的离散时长或输入返回分镜/模式确认。
-4. 依据实际模型/输入模式选知识文件中的适用模板，为每个单元写完整执行提示词：主体与场景、原镜号和全部子镜、动作起终状态、镜头运动、时序、完整台词与具体音效。模板要求单连续镜头却遇已确认多镜时返回分镜/模式确认，不为套格式删镜。
-5. 台词保留原语言与原文，区分对白、OS 和 VO；只有说话者做对应口型，不能让旁白自动变成角色开口。
-6. 参考标记按当前宿主的 `{{ref N}}` 和真实媒体输入顺序建立并核对适配映射，不把旧 `@图N` 或 XML 当作通用协议；图像、视频、音频分别注明实际用途，缺分镜图不虚构构图参考，也不因此丢掉真实资产参考。
-7. 图片缺失、音频不受支持或参考超限时先调整方案并确认，不能丢弃输入后直接生成。
-8. 视频节点与说明写入后回读，核对镜号/片段号、顺序、提示词、时长、实际媒体输入及已有输出基线；模板正文只写执行内容，审阅意见留在可读说明。
+1. Lee las entradas, el número de referencias, la duración, la resolución, la proporción, el audio y los modos que admite de verdad el modelo de video actual; sin imponer Seedance.
+2. En texto multiparámetro, un video por fragmento; en ruta de primer fotograma, un video por toma; el último fotograma se añade solo si se admite y ya se eligió.
+3. La duración de la unidad la limitan a la vez el techo de15 s de v1.1.8 y el techo actual del modelo; las duradas discretas incompatibles o las entradas se devuelven a confirmación de storyboard/modo.
+4. Según el modelo/modo real, elige la plantilla aplicable del archivo de conocimiento y escribe para cada unidad el prompt de ejecución completo: sujeto y escena, número de toma original y todas las sub-tomas, estados inicial y final de la acción, movimiento de cámara, temporalidad, diálogo completo y efectos concretos. Si la plantilla pide un plano continuo único y hay múltiples tomas confirmadas, devuelve a confirmación de storyboard/modo; no borres tomas para encajar en el formato.
+5. Los diálogos conservan idioma y texto originales; distingue diálogo, OS y VO; solo quien habla hace el labio correspondiente; la voz en off no se convierte sola en personaje hablando.
+6. Las marcas de referencia se construyen con el `{{ref N}}` del anfitrión actual y el orden real de entradas de medios, y se coteja el mapa de adaptación; no tomes el viejo `@图N` ni el XML como protocolo general; imagen, video y audio se anotan con su uso real; sin imagen de storyboard, no inventes referencia de composición; tampoco pierdas la referencia de activo real por eso.
+7. Si falta imagen, el audio no se admite o se pasa el límite de referencias, ajusta primero el plan y confirma; no descartes la entrada y generes directo.
+8. Tras escribir el nodo de video y sus notas, releé y coteja número de toma/fragmento, orden, prompt, duración, entradas reales de medios y la línea base de salidas existentes; el cuerpo de la plantilla solo lleva contenido de ejecución; las observaciones de revisión van en una nota legible.
 
-在本集已有制作说明中保存模板选择及理由、模型/模式、完整执行 prompt、原镜号对应关系、台词/OS/VO 与说话人及口型、音色依据、参考来源版本和实际输入映射、起终状态与前后承接。没有真实声音样本不编音频引用，没有音频能力不承诺对白/音色生成；不在此新增正式资产副本。
+En las instrucciones de producción existentes de este episodio, guarda la elección de plantilla y su motivo, modelo/modo, prompt de ejecución completo, correspondencia de números de toma original, diálogo/OS/VO y hablante con labio, base del timbre, versión de origen de las referencias y mapa real de entradas, estados inicial/final y continuidad con antes y después. Sin muestra de sonido real, no inventes referencia de audio; sin capacidad de audio, no prometas generación de diálogo/timbre; aquí no añadas copias oficiales de activos.
 
-**停点 A：准备确认。** 展示提示词、模型/模式、参数、单元数量及范围，等待用户确认或修订。
-将确认范围写回本集画布后停止；对准备内容的确认不自动等于授权启动生成。
+**Parada A: confirmación de preparación.** Muestra prompts, modelo/modo, parámetros, cantidad de unidades y alcance; espera confirmación o revisión del usuario.
+Escribe el alcance confirmado de vuelta al lienzo del episodio y detente; confirmar la preparación no equivale a autorizar arrancar la generación.
 
-## 二、视频生成
+## 2. Generación de video
 
-进入条件：准备已通过，并已获得针对本批视频的生成指示；同一明确授权范围不反复确认。
+Condición de entrada: la preparación pasó y ya se obtuvo la instrucción de generación para este lote de video; dentro del mismo alcance explícito no se reconfirma en bucle.
 
-1. 回读准备结果，确保生成目标和授权范围仍一致，参数变更不得悄悄生效。
-2. 通过实时发现的节点工具启动确认范围，保留旧候选和已有选用版本。
-3. 记录实际节点/任务标识与「生成中」，使用当前可用状态工具查询终态。
-4. 切换画布后继续依据真实标识查询；不能把页面离开解释为任务取消并重复下单。
-5. 成功后回读视频输出并打开验证，失败记录对应单元和原因；请求成功不等于视频成功。
-6. 把成功、失败、仍进行中分别写回本集；未完成项不计入交付完成。
+1. Relee el resultado de la preparación para asegurar que objetivo y alcance de autorización siguen coincidiendo; un cambio de parámetros no puede aplicarse en silencio.
+2. Arranca el alcance confirmado con las herramientas de nodo descubiertas en tiempo real; conserva los candidatos antiguos y las versiones ya seleccionadas.
+3. Registra el identificador real de nodo/tarea y `generando`; consulta el estado final con la herramienta de estado disponible.
+4. Tras cambiar de lienzo, sigue consultando con el identificador real; no interpretes que te fuiste de la página como cancelación de la tarea ni reenvíes pedidos.
+5. Tras el éxito, releé la salida del video y ábrela para verificar; en fallo, registra la unidad y el motivo; que la solicitud tenga éxito no significa que el video esté bien.
+6. Escribe de vuelta al episodio por separado los éxitos, los fallos y los aún en curso; lo incomputado no cuenta como entrega terminada.
 
-**停点 B：生成结果确认。** 展示可播放候选和失败范围，等待用户决定验收、局部重试或修改。
-未经明确指示不自动重跑失败项，不把全部成功候选直接标成已选用成片。
+**Parada B: confirmación de resultados de generación.** Muestra los candidatos reproducibles y el alcance de fallos; espera la decisión del usuario: validación, reintento local o modificación.
+Sin instrucción explícita, no vuelvas a lanzar los fallos automáticamente; no marques todos los candidatos buenos como piezas seleccionadas.
 
-## 三、视频验收与交付
+## 3. Validación y entrega de video
 
-进入条件：用户确认进入验收或明确要求选片/交付。实际播放候选，对照分镜和台词检查：
+Condición de entrada: el usuario confirma entrar en validación o pide explícitamente selección/entrega. Reproduce los candidatos de verdad y verifica contra el storyboard y los diálogos:
 
-- 人物身份、形态、场景与道具一致，动作和镜头符合确认分镜，没有关键事件缺失。
-- 台词完整、说话者正确、OS/VO 与口型关系正确，音效符合场景；按实际模型能力核查音频。
-- 实际时长、比例、清晰度可用，片段之间动作、场景和情绪连续，没有明显截断或多余尾段。
-- 视频文件可读取且对应正确单元；记录候选差异、问题位置和推荐使用的版本。
+- Identidad, forma, escenario y utilería de los personajes coherentes; acción y cámara conforme al storyboard confirmado; sin eventos clave faltantes.
+- Diálogos completos, hablantes correctos, relación OS/VO con labios correcta, efectos acordes a la escena; verifica el audio según la capacidad real del modelo.
+- Duración, proporción y nitidez reales utilizables; continuidad de acción, escena y emoción entre fragmentos; sin cortes evidentes ni colas sobrantes.
+- El archivo de video se lee y corresponde a la unidad correcta; registra diferencias entre candidatos, ubicación de problemas y versión recomendada.
 
-依视频知识的验收方法把实际查看的证据和问题时间点写回本集。当前工具无法播放/理解视频或读取音轨时，请用户预览回报并保留“待用户核验”，不能用可读路径、成功状态或旧输出冒充已经观看和听取。
+Según el método de validación del conocimiento de video, escribe en este episodio la evidencia vista y los puntos de problema. Si las herramientas actuales no pueden reproducir/entender el video ni leer la pista de audio, pide al usuario previsualizar y reportar y conserva "pendiente de verificación del usuario"; no hagas pasar una ruta legible, un estado de éxito o una salida vieja por haber visto y escuchado.
 
-**停点 C：选用与交付确认。** 展示逐单元验收意见、选片方案和顺序，等待用户确定采用或重做范围。
-用户确认后，把选用结果与真实视频引用写回本集画布，保留未选候选与问题记录。
+**Parada C: confirmación de selección y entrega.** Muestra las observaciones de validación por unidad, el plan de selección y el orden; espera que el usuario fije el alcance de adopción o rehacer.
+Tras confirmar el usuario, escribe los resultados de selección y las referencias reales de video en el lienzo del episodio; conserva los candidatos no elegidos y el registro de problemas.
 
-## 交付边界
+## Límites de entrega
 
-默认可交付为按确认顺序排列的片段及清单，注明集号、镜号/片段号、实际时长、文件引用和未解决项。
-用户要求合成时，先核实当前宿主有可用合成能力，再确认具体方案；没有能力时明确交付为片段。
-只有实际合成、回读文件并播放核验后，才能称为本集成片；不能以清单或未执行任务冒充导出完成。
-旧版 README 提及拼接导出，但该 tag 未提供可据此复用的制作导出路由，不编造旧 API。
-交付文件夹按已确认项目组织保存，画布节点保留真实引用；不随意移动或删除生成原件。
-本集交付状态回写后停止；下一集仍按主流程逐阶段执行，不能把本集确认扩展到全部集数。
+Por defecto se entrega como material ordenado según el orden confirmado, con lista que indica número de episodio, número de toma/fragmento, duración real, referencia de archivo y pendientes.
+Cuando el usuario pide componer, primero verifica que el anfitrión actual tiene capacidad de composición disponible y después confirma el plan concreto; sin capacidad, declara la entrega como fragmentos.
+Solo tras componer de verdad, releer el archivo y reproducirlo para verificar, se puede llamar pieza final de este episodio; no hagas pasar una lista o una tarea no ejecutada por exportación completada.
+El README antiguo menciona exportación por pegado, pero ese tag no ofrece una ruta de salida de producción reutilizable según eso; no inventes APIs viejas.
+La carpeta de entrega se guarda según la organización del proyecto confirmado; los nodos de lienzo conservan referencias reales; no muevas ni borres originales generados a la ligera.
+Tras escribir el estado de entrega de este episodio, detente; el siguiente episodio sigue el flujo principal fase por fase; no extiendas la confirmación de este episodio a todos los episodios.
 
-旧版工作台与当前节点的边界见 [sourceMap.md](sourceMap.md)。
+El límite entre el banco antiguo y los nodos actuales está en [sourceMap.md](sourceMap.md).

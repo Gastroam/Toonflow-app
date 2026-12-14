@@ -1,53 +1,53 @@
-# 资产提示词与图片生成
+# Prompts de activos y generación de imágenes
 
-基础资产和衍生资产都在 `画布/资产.json` 完成。具体节点、连接、生成及状态操作见 [canvasOperations.md](canvasOperations.md)。
+Los activos base y derivados se completan en `Lienzos/activos.json`. Para nodos, conexiones, generación y estados, ver [canvasOperations.md](canvasOperations.md).
 
-## 输入与准备
+## Entradas y preparación
 
-- 使用已确认的资产清单、描述、风格和本次生成范围，核对真实资产节点与现有图片。
-- 执行前读取 [资产设计方法](knowledge/assetDesign.md) 中对应类别、变体、提示词模板和验收章节，再读 [画风与视觉规则](knowledge/visualStyles.md) 的共通规则与所选分支；从资产画布回读已确认“项目视觉约定”，落实为本次具体设计，不能只加风格标签。
-- 角色身份、年龄、常规服装及世界设定来自确认剧本和资产设计，不能套用某个旧风格的固定审美。
-- 读取当前图像模型能力、可用比例、分辨率和参考图限制；参数已在本次范围获确认时沿用授权。
-- 未确认的参数或范围变化先展示并确认；不能把对提示词的确认解释为无限量生成授权。
-- 衍生资产必须读取其确认父图，将父图作为实际图片输入，只写父图路径文字不算绑定参考。
+- Usa la lista de activos, descripción, estilo y alcance de generación de esta vez ya confirmados; coteja los nodos reales de activo y las imágenes existentes.
+- Antes de ejecutar, lee las secciones de categoría, variante, plantilla de prompt y validación del [Método de diseño de activos](knowledge/assetDesign.md); después las reglas comunes y la rama elegida de [Estilos de arte y reglas visuales](knowledge/visualStyles.md); releé del lienzo de activos los "acuerdos visuales del proyecto" confirmados y materialízalos en el diseño concreto de esta vez; sin solo añadir etiqueta de estilo.
+- La identidad, la edad, la ropa habitual y el mundo del personaje salen del guion confirmado y del diseño de activos; no apliques la estética fija de un estilo antiguo.
+- Lee las capacidades del modelo de imagen actual, proporciones disponibles, resolución y límite de imágenes de referencia; con parámetros ya confirmados en este alcance, reutiliza la autorización.
+- Los parámetros o cambios de alcance sin confirmar se muestran y confirman primero; no interpretes la confirmación del prompt como autorización de generación ilimitada.
+- Los activos derivados deben leer su imagen padre confirmada y usarla como entrada real de imagen; escribir solo la ruta en texto no cuenta como referencia vinculada.
 
-## 设计方法
+## Método de diseño
 
-| 资产 | 画面内容 | 可验要求 |
+| Activo | Contenido de imagen | Requisito verificable |
 |---|---|---|
-| 基础角色 | 面部特写，加正面、侧面、背面三个完整全身视图 | 沿用多数旧风格的四角度方法；国风赛博在旧面部种子上补全资料。身份、发型、体型、服装一致；全身不裁头脚，面部清楚 |
-| 基础场景 | 通常为单画面主视图；国风赛博使用同中心点前/右/后/左的 2×2 四方向设定图 | 空间主体清楚，有可读纵深；无角色、人影或人体轮廓。国风赛博四向结构、视点高度、世界光源一致，其他画风不拼多视图 |
-| 基础道具 | 按风格选独立单张静物或正侧背加细节；真人都市电影默认单张实物摄影 | 材质、尺寸关系和功能可辨；不出现握持、佩戴的人体或手部；摄影静物有真实承载面与投影 |
-| 角色衍生 | 以父图保持身份，只改变确认的换装、变身或形态 | 新旧角色可辨为同一身份，变化范围与清单一致 |
-| 场景衍生 | 以父图保持空间结构与展示布局，改变确认时段；国风赛博沿用四方向设定图 | 地点、主体布局及核心陈设连续，时段变化明确；四向变体同步改变时段，不能只改其中一格 |
-| 明确追加的变体 | 仅在用户已另行确认时设计天气/机位/场景状态、道具状态等 | 使用相应知识方法，锁定未改变部分；不能据知识库有模板就扩大默认生成范围 |
+| Personaje base | Primer plano facial, más tres vistas completas de cuerpo entero: frontal, lateral y espalda | Reutiliza el método de cuatro ángulos de la mayoría de estilos antiguos; "guion-ciber" completa la ficha sobre la semilla facial antigua. Identidad, peinado, complexión y ropa coherentes; el cuerpo entero sin cortar pies ni cabeza; cara clara |
+| Escenario base | Normalmente una vista principal de imagen única; "guion-ciber" usa cuatro direcciones2×2 (frente/derecha/atrás/izquierda) con el mismo punto central | Sujeto espacial claro, profundidad legible; sin personajes, siluetas ni contornos humanos. En "guion-ciber" la estructura de cuatro direcciones, la altura del punto de vista y la luz del mundo coherentes; otros estilos no componen multi-vista |
+| Utilería base | Según estilo, bodegón suelto o frontal-lateral-espalda con detalle; "cine realista urbano" usa por defecto foto de objeto única | Material, relación de tamaño y función reconocibles; sin manos ni cuerpo que sujeten o lleven; el bodegón fotográfico tiene superficie real y sombra proyectada |
+| Personaje derivado | La imagen padre conserva la identidad; solo cambia el cambio de vestuario, transformación o forma confirmado | Viejo y nuevo reconocibles como la misma identidad; el alcance del cambio coincide con la lista |
+| Escenario derivado | La imagen padre conserva la estructura espacial y la disposición; cambia el horario confirmado; "guion-ciber" mantiene las cuatro direcciones | Lugar, disposición del sujeto y mobiliario clave continuos; el cambio de horario claro; en la variante de cuatro direcciones el horario cambia en las cuatro; no solo en una casilla |
+| Variantes añadidas explícitamente | Diseño de clima/cámara/estado de escenario, estado de utilería, etc. solo cuando el usuario ya lo confirmó aparte | Usa el método de conocimiento correspondiente y bloquea lo que no cambia; que la biblioteca tenga plantilla no amplía el alcance de generación por defecto |
 
-角色多视图和国风赛博场景四方向图是资产识别资料，不等于成片比例；按当前模型能力选择合适资产图比例。四方向方法与模型无法清晰容纳时的处理见 [场景四方向设定](knowledge/assetDesign.md#国风赛博场景四方向设定)。
-提示词分别写主体、结构/材质、必要风格和禁止项，避免长篇风格词掩盖资产本身。
-角色、场景、道具按知识中的设计卡与模板具体化；保留真人电影的自然肤感/适量细颗粒、黏土手工痕迹或扁平纯色块等分支差异。只在当前模型支持时使用独立负向词，并检查正负冲突。
-光照与色调在场景资产中统一确认，后续分镜沿用，不能每镜重新定义一套视觉基础。
+Las vistas múltiples del personaje y las cuatro direcciones de escenario de "guion-ciber" son material de reconocimiento del activo; no equivalen a la proporción de la pieza final; elige proporción de imagen de activo según la capacidad actual. Para el manejo cuando el método de cuatro direcciones no cabe con claridad en el modelo, ver [Escenario de cuatro direcciones](knowledge/assetDesign.md#escenario-de-cuatro-direcciones-de-guion-ciber).
+Los prompts escriben por separado sujeto, estructura/material, estilo necesario y prohibiciones; evita que palabras de estilo largas tapen el propio activo.
+Personaje, escenario y utilería se concretan con las tarjetas y plantillas de diseño del conocimiento; conserva las diferencias de rama: piel natural/poquitos granos del cine real, huellas manuales de arcilla o bloques planos de color. Usa palabras negativas independientes solo si el modelo actual las admite y revisa conflictos entre positivo y negativo.
+La iluminación y el tono se confirman de forma unificada en los activos de escenario; los storyboard posteriores los reutilizan; sin definir una base visual nueva por plano.
 
-## 提示词确认与生成
+## Confirmación de prompt y generación
 
-1. 把每项核心辨识、色盘/光源/材质/展示方式等设计决定、最终提示词、参考图来源和本次参数写入资产画布，并关联视觉约定版本；已有确认内容优先复用。
-2. 回读并展示提示词与生成范围；缺少确认时停在这里，已有明确授权则不重复索要同一许可。
-3. 按实时节点工具信息建立或更新图像生成节点及实际参考输入，不编造插件字段。
-4. 仅启动已确认范围中的待生成项目；保留已有选用图和候选，不默认全量重跑。
-5. 记录实际任务/节点标识和「生成中」状态；发起请求不代表图片已经成功。
-6. 按实时工具查询终态并回读结果；失败只报告对应项目和原因，修订范围后再决定重试。
-7. 切换到其他画布不等于取消任务；按记录定位原节点查询，不重复启动同一个待完成任务。
+1. Escribe en el lienzo de activos las decisiones de diseño de cada ítem (reconocimiento central, paleta/fuente/material/forma de exhibición), el prompt final, el origen de la imagen de referencia y los parámetros de esta vez; vincula la versión del acuerdo visual; el contenido ya confirmado se reutiliza primero.
+2. Relee y muestra prompts y alcance de generación; sin confirmación, detente aquí; con autorización explícita existente, no pidas la misma licencia otra vez.
+3. Crea o actualiza el nodo de generación de imagen y sus entradas reales de referencia con la información en tiempo real de las herramientas de nodo; sin inventar campos de plugin.
+4. Lanza solo los pendientes dentro del alcance confirmado; conserva imágenes adoptadas y candidatos existentes; sin rehacer todo por defecto.
+5. Registra el identificador real de tarea/nodo y el estado `generando`; que la solicitud se lance no significa que la imagen esté bien.
+6. Consulta el estado final con las herramientas en tiempo real y releé el resultado; en fallo, reporta solo el ítem y el motivo; tras acotar el alcance de corrección, decide el reintento.
+7. Cambiar a otro lienzo no cancela la tarea; ubica el nodo original con el registro y consulta; sin relanzar la misma tarea pendiente.
 
-## 图片验收与确认
+## Validación y confirmación de imágenes
 
-- 实际查看成功图片，检查表中要求、风格一致性、参考身份和明确缺陷；不能只依据提示词判断质量。
-- 按知识文件的类别验收检查视图、材料、光源和状态变化；“清楚”不能误判为要消除所有真实毛孔、衣物褶皱、手工纹理或有意摄影颗粒。
-- 回读确认图片已保存且可访问，生成结果与资产条目、父子关系对应。
-- 展示每项候选及发现的问题，让用户选择采用、局部重做或暂留；未选用版本仍是候选。
-- 用户确认后记录选用图片的真实引用、适用范围和确认状态；本集画布仅引用这些资产。
-- 本阶段结束于资产验收，不自动生成分镜或视频；后续由主流程逐步推进。
+- Ve de verdad las imágenes exitosas; revisa los requisitos de la tabla, la coherencia de estilo, la identidad de referencia y los defectos explícitos; sin juzgar la calidad solo por el prompt.
+- Valida por categoría según el archivo de conocimiento: vistas, material, fuente de luz y cambio de estado; "claro" no se malinterpreta como eliminar todos los poros reales, pliegues de ropa, texturas manuales o granos fotográficos intencionales.
+- Relee para confirmar que la imagen quedó guardada y es accesible, y que el resultado corresponde al ítem de activo y a la relación padre-hijo.
+- Muestra cada candidato y los problemas encontrados; deja que el usuario elija adoptar, rehacer en parte o dejar; las versiones no elegidas siguen siendo candidatos.
+- Tras confirmar el usuario, registra la referencia real de la imagen adoptada, su alcance y su estado de confirmación; el lienzo del episodio solo referencia estos activos.
+- Esta fase termina en la validación de activos; sin generar storyboard ni video automáticamente; después el flujo principal avanza paso a paso.
 
-## 完成标准
+## Criterios de finalización
 
-确认范围内每项都有真实可读图片和明确状态，或明确列出失败/跳过项。
-衍生资产可追溯到父资产及实际父图输入，复用资产没有被无意覆盖。
-完整方法来源见 [sourceMap.md](sourceMap.md) 的资产设计和生成映射。
+Cada ítem del alcance confirmado tiene una imagen real legible y un estado claro, o se listan explícitamente los ítems fallidos/omitidos.
+Los activos derivados son trazables hasta el activo padre y la entrada real de la imagen padre; los activos reutilizados no se sobrescribieron sin querer.
+El origen completo del método está en los mapeos de diseño y generación de activos de [sourceMap.md](sourceMap.md).

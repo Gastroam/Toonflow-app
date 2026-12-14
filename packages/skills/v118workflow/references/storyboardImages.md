@@ -1,55 +1,55 @@
-# 分镜图片生成与验收
+# Generación y validación de imágenes de storyboard
 
-本阶段只处理已确认需要分镜图的制作单元。生成、状态查询和回读方法见 [canvasOperations.md](canvasOperations.md)。
+Esta fase solo procesa las unidades de producción que requieren imagen de storyboard ya confirmada. Los métodos de generación, consulta de estado y relectura están en [canvasOperations.md](canvasOperations.md).
 
-开始前读取 [分镜图提示词与首帧知识](knowledge/imagePromptCraft.md)，复核制作单元采用的模型模板、单帧语义和逐项质量要求；风格只查 [视觉风格](knowledge/visualStyles.md) 的已确认条目。沿用已批准提示词，发现实质遗漏或矛盾时先修订并确认，不借模板转换擅自改变批准内容。
+Antes de empezar, lee [Prompts de imagen de storyboard y conocimiento de primer fotograma](knowledge/imagePromptCraft.md) para revisar la plantilla de modelo adoptada por la unidad, la semántica de fotograma único y los requisitos de calidad por ítem; del estilo consulta solo las entradas confirmadas de [Estilos visuales](knowledge/visualStyles.md). Reutiliza los prompts ya aprobados; si detectas omisiones o contradicciones sustanciales, corrige y confirma primero; sin cambiar el contenido aprobado por conversión de plantilla por tu cuenta.
 
-## 输入与落点
+## Entradas y destino
 
-- 从当前集画布读取已确认分镜表、制作单元、图像提示词及生成范围，例如 `画布/分集/第001集.json`。
-- 引用图片来自 `画布/资产.json` 中已确认的资产版本，核对父子状态与本镜剧情一致。
-- 生成节点、候选图片、选用图片及验收记录都留在当前集画布，保留镜号/片段号。
-- 文本多参未选择分镜图时，在本集记录「此路线不需要分镜图」并按主流程继续，不制造空图片任务。
+- Lee de la lienzo del episodio actual la tabla de storyboard, las unidades de producción, los prompts de imagen y el alcance de generación, por ejemplo `Lienzos/episodios/ep001.json`.
+- Las imágenes de referencia salen de las versiones de activo confirmadas en `Lienzos/activos.json`; coteja que el estado padre-hijo corresponde a la trama de esa toma.
+- El nodo de generación, las imágenes candidatas, las adoptadas y el registro de validación quedan en el lienzo del episodio actual, conservando número de toma/fragmento.
+- En texto multiparámetro sin imagen de storyboard elegida, registra en este episodio "esta ruta no necesita imagen de storyboard" y continúa según el flujo principal; sin crear tareas de imagen vacías.
 
-## 生成前核查
+## Verificación antes de generar
 
-1. 回读真实节点及当前工具能力，核对提示词、采用模板、模型、比例、分辨率、输入数量和本次范围；结构化 JSON 只属于 prompt 文本，不成为额外节点配置字段。
-2. 逐项确认参考图片实际可读取，图片顺序与提示词中的引用标记一致。
-3. 按图像知识逐项回溯原分镜，检查首帧保留静态状态；连续动作取真实起始瞬间，包含确认的场景、全部关键主体/物件、构图、朝向及情绪，不把静态表情改成预备动作，不把景别箭头右侧结果态当首帧。
-4. 末帧仅用于已确认且模型支持的首尾帧模式，检查它与同镜首帧、完整动作一致。
-5. 已确认参数与范围沿用；任何扩大范围、变更参考图或重做请求都要让用户明确知道。
+1. Relee el nodo real y la capacidad actual de la herramienta; coteja prompt, plantilla adoptada, modelo, proporción, resolución, cantidad de entradas y alcance de esta vez; el JSON estructurado solo pertenece al texto del prompt; no se convierte en campo extra de configuración del nodo.
+2. Confirma ítem por ítem que las imágenes de referencia son realmente legibles y que el orden coincide con las marcas de referencia del prompt.
+3. Según el conocimiento de imagen, rastrea cada ítem al storyboard original; comprueba que el primer fotograma conserva el estado estático; en acciones continuas toma el instante real de inicio, incluyendo escena confirmada, todos los sujetos/objetos clave, composición, orientación y emoción; sin convertir una expresión estática en acción preparatoria; sin tomar el estado final a la derecha de la flecha de encuadre por primer fotograma.
+4. El último fotograma solo se usa en el modo primero-y-último ya confirmado y admitido por el modelo; comprueba su coherencia con el primer fotograma de esa toma y la acción completa.
+5. Los parámetros y el alcance confirmados se reutilizan; cualquier ampliación, cambio de referencia o petición de rehacer debe hacerse saber explícitamente al usuario.
 
-把这次“图像转换检查”的来源版本、起始状态判断、引用映射和未解决项写入本集已有单元说明。不能只在聊天中检查，也不需要为每种知识新建独立画布。
+Escribe en la nota de unidad existente de este episodio la versión de origen de esta "verificación de conversión de imagen", el juicio del estado inicial, el mapeo de referencias y los pendientes. Sin verificar solo en el chat; tampoco hace falta crear un lienzo aparte por cada tipo de conocimiento.
 
-## 执行
+## Ejecución
 
-1. 使用实际节点工具启动已授权范围，记录真实节点与任务返回信息。
-2. 任务只启动时标记「生成中」，不能报告「分镜图已完成」。
-3. 按实时状态工具查询终态，保留成功与失败项目的独立状态。
-4. 切换画布后仍按记录查询原节点；切画布不是取消，不据此重新发起同一任务。
-5. 成功后回读节点和输出图片，确认图片已保存且能打开；失败只重试明确选择的项目。
+1. Lanza el alcance autorizado con las herramientas reales de nodo; registra la información devuelta del nodo y la tarea reales.
+2. Con la tarea solo lanzada, marca `generando`; sin reportar "imagen de storyboard completada".
+3. Consulta el estado final con la herramienta de estado en tiempo real; conserva el estado independiente de los ítems exitosos y fallidos.
+4. Tras cambiar de lienzo, sigue consultando el nodo original con el registro; cambiar de lienzo no es cancelación; sin relanzar la misma tarea por eso.
+5. Tras el éxito, releé el nodo y la imagen de salida; confirma que quedó guardada y se puede abrir; en fallo, reintenta solo los ítems elegidos explícitamente.
 
-## 图片验收
+## Validación de imágenes
 
-实际查看图片，对照对应分镜逐项检查：
+Ve las imágenes de verdad y verifica ítem por ítem contra el storyboard correspondiente:
 
-- 人物身份、场景和道具与确认资产一致，没有错人、漏人或多出主体。
-- 基础态/衍生态选择正确，服装与时段没有在同场无理由跳变。
-- 景别、视角、位置、朝向和主体动作状态对应原镜，首帧没有提前完成整段动作。
-- 手部、遮挡、人物互动、道具归属可理解，关键剧情信息未被裁切或画错。
-- 同场前后镜的空间关系与情绪可衔接，风格和光照没有与参考图明显冲突。
-- 主体和关键剧情细节清楚；景深、雾或确认的颗粒质感不应掩盖必要信息，不因旧模板禁词删除用户已确认风格。
-- 没有意外字幕、水印或界面文字；剧本要求的场内文字按对应设计核查。
+- Identidad, escenario y utilería coherentes con los activos confirmados; sin persona equivocada, faltante o sujeto extra.
+- Selección correcta de estado base/derivado; ropa y horario sin saltos injustificados en la misma escena.
+- Encuadre, ángulo, posición, orientación y estado de acción del sujeto corresponden a la toma original; el primer fotograma no adelanta toda la acción.
+- Manos, oclusiones, interacción de personajes y pertenencia de utilería comprensibles; la información clave de trama no recortada ni dibujada mal.
+- Las relaciones espaciales y la emoción entre planos de la misma escena enlazan; estilo e iluminación sin conflicto evidente con la imagen de referencia.
+- El sujeto y los detalles clave de trama claros; profundidad de campo, niebla o textura de grano confirmada no tapan información necesaria; no borres por palabras prohibidas de plantilla antigua un estilo ya confirmado por el usuario.
+- Sin subtítulos, marcas de agua o texto de interfaz inesperados; el texto dentro de la escena que pida el guion se verifica con su diseño correspondiente.
 
-对反射按实际镜面/水面与机位核对身份、动作和可见部位，不机械左右翻转。当前没有查看图片能力时记录待用户预览，不凭路径或生成状态声称已经看过图。
+En reflexiones, verifica identidad, acción y partes visibles con el espejo/superficie de agua real y la cámara; sin voltear mecánicamente izquierda-derecha. Sin capacidad actual de ver imágenes, registra "pendiente de previsualización del usuario"; sin afirmar por la ruta o el estado de generación que ya se vio la imagen.
 
-## 回读与用户确认
+## Relectura y confirmación del usuario
 
-1. 将实际候选与问题记录绑定到对应制作单元，不能只在聊天中列失败名单。
-2. 展示图片、对应镜号及简明检查结论，让用户确认采用、修订提示词、重做或跳过。
-3. 未获选用确认的成功图片保留为候选，不能自动作为已验收视频输入。
-4. 用户确定后写入选用图片的真实引用，并回读确认保存成功。
-5. 跳过需要首帧的镜头会使对应视频输入不完整，记录待处理，不能悄悄转为其他路线。
-6. 在本集画布保存完成/失败/跳过清单，停止本阶段，不自动启动视频任务。
+1. Vincula los candidatos reales y el registro de problemas a la unidad de producción correspondiente; sin listar los fallos solo en el chat.
+2. Muestra las imágenes, su número de toma y conclusiones de verificación breves; deja que el usuario confirme adopción, revisar prompt, rehacer u omitir.
+3. Las imágenes exitosas sin confirmación de adopción se conservan como candidatas; sin tomarlas automáticamente como entrada de video ya validada.
+4. Tras decidir el usuario, escribe la referencia real de la imagen adoptada y releé para confirmar el guardado.
+5. Omitir tomas que necesitan primer fotograma deja incompleta la entrada de video correspondiente; registra como pendiente; sin convertirlo en secreto a otra ruta.
+6. Guarda en el lienzo de este episodio las listas de completado/fallido/omitido; detente en esta fase; sin lanzar tareas de video automáticamente.
 
-后续视频准备见 [videoProduction.md](videoProduction.md)，旧版来源见 [sourceMap.md](sourceMap.md)。
+La preparación de video posterior está en [videoProduction.md](videoProduction.md); el origen antiguo en [sourceMap.md](sourceMap.md).
