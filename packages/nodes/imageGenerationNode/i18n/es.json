@@ -27,7 +27,6 @@
   "图片正在生成，请等待完成": "La imagen se está generando; espera a que termine",
   "图片正在替换，请等待完成": "La imagen se está reemplazando; espera a que termine",
   "选择模型": "Seleccionar modelo",
-  "选择替换图片": "Seleccionar imagen de reemplazo",
   "引用节点暂无内容，请先补充引用内容": "El nodo referenciado aún no tiene contenido; añádele contenido primero",
   "暂无生成图片": "Aún no hay imágenes generadas",
   "重绘标注读取失败": "No se pudieron leer las anotaciones de repintado"

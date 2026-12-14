@@ -82,7 +82,7 @@ Qué hacer a continuación: da 1–2 pasos directamente aplicables por el usuari
     explanation.value = result.text.trim();
   } catch (error) {
     if (!props.signal.aborted) {
-      const detail = signal.aborted ? "请求超时，请稍后重试。" : error instanceof Error ? error.message : "服务暂时不可用，请稍后重试。";
+      const detail = signal.aborted ? "La solicitud expiró; inténtalo más tarde." : error instanceof Error ? error.message : "El servicio no está disponible por ahora; inténtalo más tarde.";
       explanationError.value = `${explanationModelLabel.value ? `解释模型（${explanationModelLabel.value}）调用失败` : "解释模型准备失败"}：${detail}`;
     }
   } finally {
