@@ -1,145 +1,145 @@
-# 产品宣传片
+# Promocional de producto
 
-解决一个具体的购买阻力：不知道、不信、怕麻烦、怕买错。时长 30–90 秒，横竖双版本，常需静音可看。
+Resuelve una resistencia concreta de compra: no saber, no creer, temer el lío, temer equivocarse. Duración de 30–90 segundos, versiones horizontal y vertical; a menudo hace falta que se entienda en mudo.
 
-## 一、适用 / 不适用
+## 1. Aplicable / No apliclicable
 
-- 适用：新品发布、电商详情页主视频、众筹预热、展会演示、门店循环。
-- 不适用：讲公司整体实力 → `companyPromo.md`；真人出镜口播 → `ecommerceAds/salesPitch.md`；纯商品展示 → `ecommerceAds/productVideo.md`；没有样机、没有测试资料、也不打算补证据 → 先补证据，别先做片。
-- **一句话判据：看完，买方少了一个具体的顾虑吗？** 少的是"我还不了解这家公司"，去 `companyPromo.md`；少的必须是"怕它不行、怕装不上、怕买错"里的一个。
+- Aplicable: lanzamiento de producto nuevo, vídeo principal de página de detalle de e-commerce, calentamiento de crowdfunding, demostración de feria, bucle de tienda.
+- No apliclicable: hablar de la capacidad global de la empresa → `companyPromo.md`; persona en pantalla hablando → `ecommerceAds/salesPitch.md`; solo exhibición de producto → `ecommerceAds/productVideo.md`; sin prototipo, sin material de prueba y sin intención de completar pruebas → primero completa las pruebas; no hagas primero la pieza.
+- **Criterio en una frase: al terminar, ¿al comprador le ha quitado una preocupación concreta?** Si lo que quita es «todavía no conozco esta empresa», ve a `companyPromo.md`; lo que quita debe ser uno de «temo que no sirva», «temo que no se instale», «temo equivocarme».
 
-## 二、开工必问
+## 2. Preguntas obligatorias al empezar
 
-一次一个。第一个问题决定整条片的结构。
+Una a vez. La primera pregunta decide la estructura de toda la pieza.
 
-1. 目标买方此刻因为什么还不能决定：不知道这个品类、不信性能、怕装不上，还是嫌贵？——决定主主张。
-2. 只能留一条主主张，是哪条？——其余信息只能当证据。
-3. 样机能不能在真实条件下稳定复现这个结果？——决定主张是"可直接拍"还是"需补证据"。
-4. 有没有测试报告、对比数据或实测记录？——没有就降级表述。
-5. 要不要同时出静音可看版（如展会循环、详情页静音播放）？——决定版本与字幕密度。
+1. ¿Por qué el comprador objetivo todavía no puede decidir: no conoce la categoría, no cree el rendimiento, teme que no se instale o le parece caro? — decide la tesis principal.
+2. Si solo puede quedar una tesis principal, ¿cuál? — el resto de información solo sirve como prueba.
+3. ¿Puede el prototipo reproducir este resultado de forma estable en condiciones reales? — decide si la tesis es «directamente filmable» o «hay que completar pruebas».
+4. ¿Hay informes de prueba, datos de comparación o registros de pruebas reales? — si no hay, se degrada la formulación.
+5. ¿Hay que emitir también una versión visible en mudo (bucle de feria, reproducción en mudo de página de detalle)? — decide versiones y densidad de subtítulos.
 
-答不上来落保守值：60 秒、横竖双版、一条主主张 + 两条证据、静音可看，说明可推翻。
+Si no se puede responder, valor conservador: 60 segundos, horizontal y vertical, una tesis principal + dos pruebas, visible en mudo; indicando que se puede descartar.
 
-## 三、规格
+## 3. Especificaciones
 
-| 项 | 出发值 | 备注 |
+| Elemento | Valor de partida | Nota |
 |---|---|---|
-| 时长 | 30 / 60 / 90 秒三档 | 详情页主视频常见 30–60 秒 |
-| 版本 | 横竖双版 + 静音可看版 | 竖版重新构图并保留条件字幕 |
-| 证据配比 | 一条主主张 + 两条证据 | 证据超过两条，一条都记不住 |
-| 字幕 | 单行 ≤ 16 字 | 不遮产品与手；生效条件进画面 |
+| Duración | Tres niveles: 30 / 60 / 90 segundos | Lo habitual en el vídeo principal de detalle, 30–60 segundos |
+| Versiones | Horizontal y vertical + versión visible en mudo | La vertical se recompone y conserva los subtítulos de condiciones |
+| Proporción de pruebas | Una tesis principal + dos pruebas | Con más de dos pruebas no se recuerda ninguna |
+| Subtítulos | Línea única ≤ 16 caracteres | No tapan el producto ni las manos; las condiciones de efectividad entran a la imagen |
 
-## 四、结构
+## 4. Estructura
 
-60 秒版：
+Versión de 60 segundos:
 
-| 段落 | 时长 | 占比 | 这一段要完成什么 |
+| Tramo | Duración | Proporción | Qué debe completar este tramo |
 |---|---|---|---|
-| 结果或冲突 | 0–3 秒 | 0–5% | 使用后的状态，或使用前的麻烦；不出现 logo |
-| 品类与用途 | 3–10 秒 | 5–16.7% | 这是什么、给谁用、替代什么 |
-| 主主张 | 10–20 秒 | 16.7–33.3% | 一个可观察的连续动作，看到起始状态与结果 |
-| 证据一 | 20–30 秒 | 33.3–50% | 换一种证据形式（场景、对比、动画、引证） |
-| 证据二 | 30–40 秒 | 50–66.7% | 最硬的一条，或换成"怕麻烦"那类阻力 |
-| 条件与边界 | 40–52 秒 | 66.7–86.7% | 兼容设备、环境、版本、设置；条件入画 |
-| 行动 | 52–60 秒 | 86.7–100% | 怎么买、怎么试、去哪看；回扣最硬的证据 |
+| Resultado o conflicto | 0–3 s | 0–5 % | El estado después de usarlo, o el lío antes de usarlo; sin logo |
+| Categoría y uso | 3–10 s | 5–16.7 % | Qué es, para quién, qué sustituye |
+| Tesis principal | 10–20 s | 16.7–33.3 % | Una acción continua observable; se ve el estado inicial y el resultado |
+| Prueba uno | 20–30 s | 33.3–50 % | Otra forma de prueba (escena, comparación, animación, cita) |
+| Prueba dos | 30–40 s | 50–66.7 % | La más dura, o la resistencia de tipo «temer el lío» |
+| Condiciones y límites | 40–52 s | 66.7–86.7 % | Equipos compatibles, entorno, versión, ajustes; la condición entra a la imagen |
+| Acción | 52–60 s | 86.7–100 % | Cómo se compra, cómo se prueba, dónde se ve; vuelve a enganchar la prueba más dura |
 
-30 秒版：结果 0–3、品类 3–8、主主张 8–20（条件并入字幕）、证据一 20–26、行动 26–30 秒。90 秒版：0–4 / 4–13 / 13–28 / 28–43 / 43–58 / 58–80 / 80–90 秒。
+Versión de 30 segundos: resultado 0–3, categoría 3–8, tesis principal 8–20 (la condición va al subtítulo), prueba uno 20–26, acción 26–30 segundos. Versión de 90 segundos: 0–4 / 4–13 / 13–28 / 28–43 / 43–58 / 58–80 / 80–90 segundos.
 
-三种阻力对应三种开头：不知道品类 → 先给使用场景；不信性能 → 先给结果；怕麻烦 → 先给上手第一步。
+Las tres resistencias corresponden a tres comienzos: no conoce la categoría → primero el escenario de uso; no cree el rendimiento → primero el resultado; teme el lío → primero el primer paso de puesta en marcha.
 
-## 五、资产清单
+## 5. Lista de recursos
 
-| 类型 | 数量 | 必须做板 | 说明 |
+| Tipo | Cantidad | Hay que hacer lámina | Nota |
 |---|---|---|---|
-| 产品本体 | 1 | 是（2×2 板） | 材质、配色、丝印与实际一致 |
-| 界面 / 包装 | 按需 | 是 | 屏幕内容、包装文字逐字精确 |
-| 使用场景 | 3–5 | 是（母版） | 桌面、车内、户外、厨房；一个场景一张 |
-| 手部 / 人物 | 按需 | 否 | 只出现手时不立角色资产；出现脸才建 |
-| 对比样品 | 按需 | 否 | 竞品不露 logo、不指名，对比条件一致 |
-| 测试素材 | 按需 | 否 | 报告、仪表读数、录屏；只用真实的 |
+| Producto en sí | 1 | Sí (lámina 2×2) | Material, paleta, serigrafía coincidentes con el real |
+| Interfaz / embalaje | Según necesidad | Sí | Contenido de pantalla y texto de embalaje literalmente exactos |
+| Escenarios de uso | 3–5 | Sí (plantilla) | Mesa, interior de coche, exterior, cocina; un escenario por imagen |
+| Manos / personas | Según necesidad | No | Si solo salen manos, no se hace recurso de personaje; solo si aparece cara |
+| Muestras de comparación | Según necesidad | No | La competencia sin logo ni nombre; condiciones de comparación iguales |
+| Material de prueba | Según necesidad | No | Informes, lecturas de instrumentos, grabación de pantalla; solo reales |
 
-使用场景和质感镜可以生成；测试结果、读数、认证**绝不生成**。
+Los escenarios de uso y los planos de textura se pueden generar; los resultados de prueba, las lecturas y las certificaciones **nunca se generan**.
 
-## 六、方法论调用
+## 6. Invocación de metodología
 
-以下文件都在 `references/methods/`。
+Los siguientes archivos están en `references/methods/`.
 
-| 阶段 | 读 | 本类目怎么用 |
+| Fase | Leer | Cómo lo usa esta categoría |
 |---|---|---|
-| S1 | [脚本与口播](../../methods/scriptsAndNarration.md) 一、二、三、六、八 | 每条信息先分状态：可直接拍 / 需说明条件 / 需补证据 / 删除降级 |
-| S2–S3 | [资产设计](../../methods/assetDesign.md) 三（道具）、四（道具板）、六；[结构规则/资产](../../methods/formatRules/assets.md) 五 | 产品就是道具：结构、材质、文字三样不能错；跨镜引用同一张板 |
-| S4 | [镜头设计](../../methods/shotDesign.md) 一、二；[表演与动作](../../methods/actingAndMovement.md) 十、十一；[光与色](../../methods/lightingAndColor.md) 四、六；[提示词写法](../../methods/promptWriting.md) 四 | 演示镜写"起始状态 → 动作 → 可观察反馈 → 结果"；材质写可见响应（拉丝有方向、磨砂透光不透明） |
-| S5 | [生成与返修](../../methods/generationAndRevision.md) | 先做能复现的那条主张；拍不出来的回去改表述，不靠跳切 |
-| S6 | [声音](../../methods/sound.md)；[脚本与口播](../../methods/scriptsAndNarration.md) 六 | 条件做成画面内字幕或旁白；出静音版 |
+| S1 | [Guion y voz en off](../../methods/scriptsAndNarration.md) 1, 2, 3, 6, 8 | Cada información primero se clasifica: directamente filmable / requiere explicar condiciones / requiere completar pruebas / borrar o degradar |
+| S2–S3 | [Diseño de recursos](../../methods/assetDesign.md) 3 (utilería), 4 (lámina de utilería), 6; [Reglas de formato/Recursos](../../methods/formatRules/assets.md) 5 | El producto es la utilería: estructura, material y texto no pueden fallar; entre planos se referencia la misma lámina |
+| S4 | [Diseño de planos](../../methods/shotDesign.md) 1, 2; [Actuación y acción](../../methods/actingAndMovement.md) 10, 11; [Luz y color](../../methods/lightingAndColor.md) 4, 6; [Cómo se escriben los prompts](../../methods/promptWriting.md) 4 | El plano de demostración escribe «estado inicial → acción → respuesta observable → resultado»; el material se escribe como respuesta visible (el cepillado tiene dirección, el mate deja pasar la luz sin ser transparente) |
+| S5 | [Generación y retrabajo](../../methods/generationAndRevision.md) | Primero la tesis que se puede reproducir; lo que no se puede filmar, vuelve a cambiar la formulación; no te apoyes en el salto de montaje |
+| S6 | [Sonido](../../methods/sound.md); [Guion y voz en off](../../methods/scriptsAndNarration.md) 6 | La condición se hace subtítulo en pantalla o locución; se emite la versión en mudo |
 
-每个演示镜先过六问：起始状态是什么、谁做了什么、产品给出什么反馈、结果变了什么、哪些条件决定成立、画面支持的是过程还是性能结论。
+Cada plano de demostración pasa primero seis preguntas: ¿cuál es el estado inicial?, ¿quién hizo qué?, ¿qué respuesta da el producto?, ¿qué cambió el resultado?, ¿qué condiciones determinan que valga?, ¿la imagen sostiene el proceso o la conclusión de rendimiento?
 
-本类目用不上：故事与剧作、表演与动作的角色主档与群戏。
+Los métodos que esta categoría no usa: Historia y dramaturgia, y la ficha maestra y escena de grupo de Actuación y acción.
 
-## 七、制作流程
+## 7. Flujo de producción
 
-| 阶段 | 本类目做什么 | 产出 |
+| Fase | Qué hace esta categoría | Resultado |
 |---|---|---|
-| S0 | 定购买阻力，再定时长与版本 | 规格表 + 版本表 |
-| S1 | 主张状态表 → 脚本 | 主张状态表 + 脚本 |
-| S2 | 按状态表盘点样机、配件、场景、测试资料 | 资产表 + 缺口 |
-| S3 | 产品板先做；界面与包装文字逐字校对 | 已采用资产 |
-| S4 | 主主张与两条证据各一组镜头卡：条件、动作、结果、限制 | 证据镜头卡 + 提示词 |
-| S5 | 实拍演示 + 生成场景镜拼接 | 素材库 + 粗剪 |
-| S6 | 字幕、旁白、音效 | 混音母版 |
-| S7 | 横竖版、静音版分别验收 | 各版本成片 |
+| S0 | Primero la resistencia de compra; después duración y versiones | Hoja de especificaciones + tabla de versiones |
+| S1 | Tabla de estado de las tesis → guion | Tabla de estado de tesis + guion |
+| S2 | Según la tabla, inventaría prototipo, accesorios, escenarios y material de prueba | Tabla de recursos + huecos |
+| S3 | Primero la lámina del producto; el texto de interfaz y embalaje se corrige letra por letra | Recursos adoptados |
+| S4 | Para la tesis principal y cada prueba, un juego de fichas de plano: condiciones, acción, resultado, límites | Fichas de plano de prueba + prompts |
+| S5 | Demostración en rodaje real + planos de escena generados, montados | Biblioteca de material + montaje bruto |
+| S6 | Subtítulos, locución, efectos | Máster mezclado |
+| S7 | Aceptación de la versión horizontal, la vertical y la en mudo por separado | Pieza final de cada versión |
 
-## 八、验收清单
+## 8. Lista de aceptación
 
-- [ ] 3 秒内出现使用后的状态或使用前的麻烦
-- [ ] 只有一条主主张；另外两条只是证据
-- [ ] 每条主张与证据都有可观察的镜头，不靠旁白断言
-- [ ] 条件在画面里，不在片尾小字
-- [ ] 所有数字、对比、"领先"表述有出处与范围
-- [ ] 静音看一遍，关键结论都在字幕上
-- [ ] 竖版重新构图，产品与手不被裁，条件字幕仍在
-- [ ] 样机在拍摄条件下能复现，没有靠剪辑省略步骤
-- [ ] 没有生成的测试读数；竞品不露 logo
-- [ ] 结尾有明确行动
+- [ ] En 3 segundos aparece el estado después de usar o el lío antes de usar
+- [ ] Solo hay una tesis principal; las otras dos son pruebas
+- [ ] Cada tesis y cada prueba tienen un plano observable; no se afirma con locución
+- [ ] Las condiciones están en la imagen, no en la letra pequeña del final
+- [ ] Todos los números, comparaciones y formulaciones de «líder» tienen fuente y alcance
+- [ ] Reproducido en mudo, las conclusiones clave están en los subtítulos
+- [ ] La versión vertical está recompuesta; producto y manos no se recortan; el subtítulo de condiciones sigue
+- [ ] El prototipo reproduce en las condiciones de rodaje; no se han omitido pasos con el montaje
+- [ ] No hay lecturas de prueba generadas; la competencia sin logo
+- [ ] Al final hay una acción clara
 
-## 九、常见失败与修法
+## 9. Fallos frecuentes y arreglos
 
-| 症状 | 原因 | 修法 |
+| Síntoma | Causa | Arreglo |
 |---|---|---|
-| 12 条卖点塞进 60 秒 | 按资料页顺序写 | 只留一条主主张，其余降为证据或删 |
-| 用跳切假装"一秒装好" | 过程拍不出来 | 补真实步骤，或把主张降级为"几步完成" |
-| 大字主张 + 小字免责 | 条件没进叙事 | 条件做成画面内字幕或旁白 |
-| 生成画面伪造测试读数 | 没有真实素材 | 改用真实录屏或仪表，或改成体验表达 |
-| 产品旋转 30 秒 | 没有购买阻力判断 | 先回答"他为什么还不买" |
-| 90 秒版比 60 秒更散 | 只拉长时长没加证据 | 按 90 秒占比给主张、证据、条件各加时间 |
-| 演示在样板间里，用户不信 | 环境太干净 | 至少一个镜头在真实用户家里或真实使用环境 |
-| 条件字幕一闪而过 | 条件放在快切镜上 | 条件字幕跟着停留 ≥ 2 秒的镜头出 |
+| 12 argumentos de venta metidos en 60 segundos | Se escribió por el orden de la página de información | Déjate solo una tesis principal; el resto baja a prueba o se borra |
+| Salto de montaje que finge «instalado en un segundo» | El proceso no se puede filmar | Añade los pasos reales, o degrada la tesis a «en unos pasos» |
+| Tesis en letra grande + letra pequeña de exención | La condición no entró en la narrativa | La condición se hace subtítulo en pantalla o locución |
+| Imagen generada que falsifica una lectura de prueba | No hay material real | Usa una grabación de pantalla o un instrumento real, o cambia a formulación de experiencia |
+| El producto girando 30 segundos | No hubo juicio de resistencia de compra | Primero responde «por qué todavía no compra» |
+| La versión de 90 segundos está más dispersa que la de 60 | Solo se alargó la duración sin añadir pruebas | Según las proporciones de 90 segundos, añade tiempo a tesis, pruebas y condiciones |
+| La demostración en un showroom, el usuario no lo cree | El entorno está demasiado limpio | Al menos un plano en la casa real del usuario o el entorno de uso real |
+| El subtítulo de condiciones parpadea | La condición está en un plano de corte rápido | El subtítulo de condiciones sale con un plano de permanencia ≥ 2 segundos |
 
-## 十、示例
+## 10. Ejemplo
 
-示例只演示用法，不是模板，项目内容按实际写。
+El ejemplo solo demuestra el uso; no es una plantilla; el contenido del proyecto se escribe según lo real.
 
-- 需求："我们出了一款免打孔的浴室置物架，要做详情页视频。"
-- 落值：60 秒；电商详情页（竖版、静音可看）；购买阻力是"怕粘不牢掉下来"。
-- 一句话：看完少了一个顾虑——"它在光滑瓷砖上真的挂得住"。
+- Requisito: «hemos sacado un estante de baño sin taladrar; hay que hacer el vídeo de la página de detalle.»
+- Valores fijados: 60 segundos; página de e-commerce (vertical, visible en mudo); la resistencia de compra es «temo que no se pegue bien y se caiga».
+- Frase: al terminar se quita una preocupación — «de verdad se sostiene en azulejo liso».
 
-主张状态表：
+Tabla de estado de las tesis:
 
-| 信息 | 状态 | 处理 |
+| Información | Estado | Trato |
 |---|---|---|
-| 贴合 24 小时后承重 5 公斤 | 需说明条件 | 实测 + 条件字幕"光滑瓷砖，贴合 24 小时后" |
-| 三步安装 | 可直接拍 | 撕膜、按压 10 秒、挂上，连续实拍 |
-| 撕下不伤墙 | 需补证据 | 补一段撕下后墙面无残胶的实拍；补不到就删 |
-| 防锈 | 删除降级 | 没有测试报告，不说 |
+| Aguanta 5 kg tras 24 horas de adherencia | Requiere explicar condición | Prueba real + subtítulo de condición «azulejo liso, tras 24 horas de adherencia» |
+| Instalación en tres pasos | Directamente filmable | Quitar la película, presionar 10 segundos, colgar; rodaje continuo |
+| Al quitarlo no daña la pared | Requiere completar pruebas | Añadir un rodaje de la pared sin residuo de pegamento tras quitarlo; si no se puede, bórralo |
+| Resistente a la corrosión | Borrar o degradar | Sin informe de prueba, no se dice |
 
-| 时间 | 段落 | 放什么 |
+| Tiempo | Tramo | Qué se pone |
 |---|---|---|
-| 0–3 秒 | 结果或冲突 | 一个旧置物架连同瓶瓶罐罐从墙上掉进浴缸 |
-| 3–10 秒 | 品类与用途 | 免打孔浴室置物架，租房也能装 |
-| 10–20 秒 | 主主张 | 挂上 5 公斤哑铃，静置 24 小时的实拍延时，计时器入画 |
-| 20–30 秒 | 证据一 | 三步安装的连续实拍 |
-| 30–40 秒 | 证据二 | 一位租房用户家里用了三个月的样子 |
-| 40–52 秒 | 条件与边界 | 字幕："只适用于光滑瓷砖、玻璃；墙砖有缝、墙纸不行；贴好 24 小时内别挂重物" |
-| 52–60 秒 | 行动 | 下单时备注墙面类型，回扣那 24 小时的计时器 |
+| 0–3 s | Resultado o conflicto | Un estante viejo con sus frascos se cae de la pared a la bañera |
+| 3–10 s | Categoría y uso | Estante de baño sin taladrar; también sirve para quien alquila |
+| 10–20 s | Tesis principal | Se cuelga una mancuerna de 5 kg; rodaje en tiempo real de 24 horas de espera; el cronómetro en cuadro |
+| 20–30 s | Prueba uno | Rodaje continuo de la instalación en tres pasos |
+| 30–40 s | Prueba dos | El aspecto en casa de un usuario que alquila, después de tres meses |
+| 40–52 s | Condiciones y límites | Subtítulo: «solo vale para azulejo liso y vidrio; con juntas o papel pintado no; nada pesado en las 24 horas siguientes» |
+| 52–60 s | Acción | Al pedir, anota el tipo de pared; vuelve a enganchar ese cronómetro de 24 horas |
 
-最容易错的一处：用生成画面拍"挂满东西的置物架"冒充承重测试。承重只能实测。
+Lo más fácil de fallar: usar una imagen generada de «un estante lleno de cosas» para hacer pasar por una prueba de carga. La carga solo se prueba en real.

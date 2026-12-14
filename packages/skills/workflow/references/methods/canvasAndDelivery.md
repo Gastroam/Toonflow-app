@@ -1,82 +1,82 @@
-# 画布与交付
+# Lienzo y entrega
 
-S5–S7 在 Toonflow 画布上执行时容易出错的几件事：画布怎么读、截断怎么处理、确认/授权/采用怎么分开、提示词怎么当版本文件、台账与交付怎么记。
+Cosas que fallan con frecuencia al ejecutar S5–S7 en el lienzo de Toonflow: cómo se lee el lienzo, cómo se trunca, cómo se separan confirmación/autorización/adopción, cómo los prompts son archivos versionados y cómo se registran el libro de registro y la entrega.
 
-两条总规矩：**不要轮询**（只在开工、改节点前、报错或怀疑被改、交付前四个时点读；提交生成后默认结束这一轮，不反复查状态，必须等时用一次长等待代替反复读）；**生成前先问**。画布与资产的组织、命名、布局按项目 `AGENTS.md`。
+Dos reglas generales: **no hagas sondeos** (lee solo en cuatro momentos: al empezar, antes de modificar un nodo, si hay error o sospechas de que algo lo cambió, y antes de la entrega; tras enviar una generación termina por defecto esta ronda y no consultes el estado una y otra vez; si hay que esperar, usa una espera larga en lugar de lecturas repetidas); **pregunta antes de generar**. La organización, el nombrado y la disposición de lienzo y recursos siguen el `AGENTS.md` del proyecto.
 
-## 一、画布怎么读
+## 1. Cómo se lee el lienzo
 
-不读整图快照。四级下钻，读到够用为止：
+No se lee una instantánea de la imagen entera. Cuatro niveles de profundización, hasta que sea suficiente:
 
-1. 只取当前画布的**概览**。
-2. 按名称、类型或选择状态**定位目标节点**。
-3. 已知节点 ID 就**直接读必要字段**；连线只查局部的入边或出边。
-4. 要改节点内容时，再去查节点函数与完整字段结构。
+1. Solo se toma la **vista general** del lienzo actual.
+2. Se **localiza el nodo objetivo** por nombre, tipo o estado de selección.
+3. Con el ID del nodo conocido, **léense directamente los campos necesarios**; en las conexiones solo se consultan las aristas de entrada o salida locales.
+4. Cuando haya que modificar el contenido de un nodo, ahí se consultan las funciones del nodo y la estructura completa de campos.
 
-- 节点详情默认只给标签、类型、位置；端口、正文、输出要显式选择，字段筛选只在选了对应分组时生效。节点类型可能带运行时前缀，不写死。
-- 全图任务分批处理，上下文只留当前批次、摘要和游标。
-- 默认复用当前项目与当前画布；有台账时核对绑定。含糊的"继续"遇到多个可能的目标，先问清。新建、切换、重命名成功后，用返回的新 ID，不沿用旧 ID。
-- 文本节点正文通过节点函数保存；文件路径从节点实际返回的字段读，不自己拼。
-- 写完读回节点全文，和来源文本逐字比对。长文本转写容易出错字（“腋下”写成“脑下”）；有出入就重写这个节点，不当成显示问题。
+- Los detalles del nodo dan por defecto solo etiquetas, tipo y posición; puertos, cuerpo y salidas se piden explícitamente, y el filtrado de campos solo aplica si se eligió el grupo correspondiente. El tipo de nodo puede llevar prefijo de tiempo de ejecución; no lo fijes a mano.
+- Las tareas sobre la imagen entera se procesan por lotes; en el contexto solo se conserva el lote actual, el resumen y el cursor.
+- Por defecto se reutiliza el proyecto y el lienzo actuales; si hay libro de registro, comprueba la vinculación. Un «continúa» ambiguo con varios objetivos posibles: primero aclara. Tras crear, cambiar o renombrar con éxito, usa el ID nuevo devuelto; no sigas usando el ID antiguo.
+- El cuerpo de un nodo de texto se guarda con la función del nodo; la ruta del archivo se lee de los campos que devuelve el nodo de verdad; no la montes por tu cuenta.
+- Después de escribir, lee el nodo completo y compáralo letra por letra con el texto fuente. La transcripción de textos largos tiende a erratas (cambiar una palabra por otra parecida); si hay discrepancias, reescribe ese nodo y no lo trates como problema de presentación.
 
-工具名与上限会随宿主版本变；能沿用的是这个顺序和边界。
+Los nombres de herramienta y los límites cambian con la versión del host; lo que se puede reutilizar es este orden y estos límites.
 
-## 二、截断不是证据
+## 2. Lo truncado no es evidencia
 
-截断是正常返回，不是失败；但被截断的内容不能当完整证据，回执被截断也不代表只执行了一半。
+Truncar es una devolución normal, no un fallo; pero el contenido truncado no sirve como evidencia completa, y un acuse truncado no significa que solo se haya ejecutado la mitad.
 
-- 读取按 `hasMore` / `nextCursor` 继续分页；**空结果但 `hasMore` 为真，仍要继续**。保持原查询参数，只换游标；游标失效就重新查。
-- 总量字段是画布总量，不是命中数；选择状态是现场筛选，不是冻结快照。
-- 节点内字段被截断时，只查这个节点，用该项自己的路径与偏移续读，不带原游标；没有下一偏移就表示到头了。
-- 批量操作先去重，并按宿主当前的每批上限分批（以工具说明为准）。
-- 结构操作的 ID 回执可能被缩略。这只影响返回的列表，不表示只完成了一部分；**不为拿完整回执重复执行写操作**（会执行两次），改用只读工具核对。
+- Las lecturas siguen paginando con `hasMore` / `nextCursor`; **un resultado vacío con `hasMore` en true sigue obligando a continuar**. Mantén los parámetros de consulta originales y cambia solo el cursor; si el cursor caducó, consulta de nuevo.
+- El campo del total (总量) es el total del lienzo, no el número de coincidencias; el estado de selección es un filtro en vivo, no una instantánea congelada.
+- Cuando un campo dentro de un nodo queda truncado, consulta solo ese nodo y continúa la lectura con la ruta y el desplazamiento propios de ese ítem, sin el cursor original; si no hay siguiente desplazamiento, es que se llegó al final.
+- Las operaciones por lotes se deduplican primero y se dividen según el límite por lote actual del host (mira la descripción de la herramienta).
+- Los acuses de las operaciones estructurales pueden venir abreviados. Esto solo afecta a la lista devuelta; no significa que solo se haya completado una parte; **no repitas una operación de escritura para conseguir el acuse completo** (se ejecutaría dos veces); verifica con herramientas de solo lectura.
 
-## 三、确认、授权、采用分开记
+## 3. Confirmación, autorización y adopción se registran por separado
 
-三种决定，任意两种都不能替代第三种：
+Tres decisiones; ninguna dos sustituye a la tercera:
 
-**内容确认**：展示实质的阶段成果（剧本、资产方案、分镜），问要不要调整。用户已明确批准的内容和连续制作范围直接沿用，不把每个工具调用变成提问。
+**Confirmación de contenido**: se muestra el resultado de fase sustancial (guion, plan de recursos, storyboard) y se pregunta si hay que ajustarlo. El contenido ya aprobado explícitamente por el usuario y el alcance de producción continuada se reutilizan directamente; no conviertas cada llamada a herramienta en una pregunta.
 
-**生成授权**：生成前准备好可审阅的方案，六项齐全——**对象与数量、模型、完整提示词、实际参考、规格、执行次数**。对用户用人话说三件：生成什么、几张或几条、用来确认什么，再加一句"会消耗算力"（查得到就说多少，查不到就说"算力消耗未知"）；其余几项写进台账，他要看再给，不逐字念模型名和参数。同一方案或同一批次不逐节点重复问；新增数量、改了方案、额外重试，都要重新核对授权。普通的"继续"、沉默、表单失败，都不算新的授权。
+**Autorización de generación**: antes de generar se prepara un plan revisable con los seis elementos completos — **objeto y cantidad, modelo, prompt completo, referencias reales, especificaciones, número de ejecuciones**. Al usuario se le cuentan tres cosas en lenguaje llano: qué se genera, cuántas imágenes o piezas, y para qué sirven; más una frase de «consumirá cómputo» (si se puede consultar, di cuánto; si no, di «consumo de cómputo desconocido»); el resto de elementos va al libro de registro y se le da si los pide; no se recitan nombres de modelo ni parámetros letra por letra. En un mismo plan o lote no se repite la pregunta por nodo; cantidades nuevas, cambios de plan o reintentos extra exigen reverificar la autorización. Un «continúa» normal, el silencio o un fallo de formulario no cuentan como autorización nueva.
 
-**结果采用**：记录"采用决定 + 问题反馈 + 结束状态"。工具返回成功不等于验收通过：读图要核身份、数量、必要视角、服装与物件、可读文字。文件路径、播放器、文件存在或一张静帧，都不证明看过全片、听过音轨；核不了的部分如实说，请用户预览并反馈。
+**Adopción de resultados**: se registra «decisión de adopción + comentarios de problema + estado final». Que la herramienta devuelva éxito no es aceptación: al leer una imagen se verifica identidad, cantidad, vistas necesarias, ropa y objetos, y texto legible. Una ruta de archivo, un reproductor, la existencia de un archivo o un fotograma fijo no demuestran que se haya visto el vídeo entero ni escuchado la pista de audio; lo que no se pueda verificar, dilo con honestidad y pide al usuario que lo previsualice y comente.
 
-**执行前再读一次现场**：用户回复授权之后、真正执行之前，再读一次画布与配置，比对授权的那六项。仍匹配就执行；对不上的重新展示差异、重新确认。不拿"已确认"去执行界面后来被改过的配置。
+**Vuelve a leer el estado actual antes de ejecutar**: después de que el usuario responda la autorización y antes de ejecutar de verdad, lee otra vez el lienzo y la configuración y compara con los seis elementos autorizados. Si siguen coincidiendo, ejecuta; si no, vuelve a mostrar las diferencias y a confirmar. No ejecutes una configuración que la interfaz haya cambiado después de la «confirmación».
 
-**确认绑快照，不绑可变正文**：提交审阅时保存这一版的独立快照并展示这一版；等待期间正文被改，原确认仍只对应提交的那一版，列明差异。原稿没有快照的，标"版本依据待核实"，不拿当前文件冒充旧版。
+**La confirmación se ata a una instantánea, no al cuerpo mutable**: al enviar a revisión se guarda una instantánea independiente de esa versión y se muestra esa versión; si durante la espera el cuerpo cambia, la confirmación original sigue correspondiéndose solo con la versión enviada; enumera las diferencias. Si el original no tiene instantánea, marca «base de versión por verificar»; no hagas pasar el archivo actual por la versión antigua.
 
-生成失败后不查原因直接重试，是最贵的错误——它会重复消耗算力。先判断错在哪一层（身份、光学、光、动作、空间、表演、声音），再决定改词、改参考还是改参数。
+Tras un fallo de generación, reintentar sin averiguar la causa es el error más caro — consume cómputo repetidamente. Primero determina en qué capa está el error (identidad, óptica, luz, acción, espacio, actuación, sonido) y luego decides si cambias palabras, referencias o parámetros.
 
-## 四、提示词是版本化文件
+## 4. Los prompts son archivos versionados
 
-一条提示词是一份文件，不是一次即兴。工作稿分四段，只有最后一段进生成：
+Un prompt es un archivo, no un capricho de una vez. El documento de trabajo se divide en cuatro partes; solo la última entra a la generación:
 
-| 段 | 写什么 |
+| Parte | Qué se escribe |
 |---|---|
-| 元数据 | 这一镜要什么、模型与参考模式、平台外置项（时长、画幅、参考模式，不进正文）、版本号 |
-| 失败记录 | 一行一条："v2 问题 1：症状。改法：确切改了什么。" |
-| 补丁日志 | 每条以块名开头："激活参考：改成只控脸 + 完整外观"；结尾写"其余各块逐字未改" |
-| 定稿 | 只留能直接粘贴的那一段 |
+| Metadatos | Qué necesita este plano, modelo y modo de referencia, elementos externos de la plataforma (duración, formato, modo de referencia; no entran al cuerpo), número de versión |
+| Registro de fallos | Una línea por fallo: «v2 problema 1: síntoma. Arreglo: exactamente qué cambió.» |
+| Registro de parches | Cada línea empieza por el nombre del bloque: «activar referencias: cambiado a solo controlar la cara + apariencia completa»; al final, «el resto de bloques sin cambiar ni un carácter» |
+| Versión final | Solo queda el párrafo que se puede pegar directamente |
 
-- **一次只改一行**：下一版除了被点名的块，与上一版逐字相同；改完答得出"改前是什么、改后是什么"。
-- 批注和失败记录绝不混进定稿段——模型会把编辑意见当画面描述。
-- 整体重写是另一种失败：会把已经起作用的部分一起丢掉。
+- **Un solo cambio por línea**: la versión siguiente, aparte del bloque citado, es idéntica carácter por carácter a la anterior; después del cambio debes poder responder «qué había antes, qué hay después».
+- Las anotaciones y el registro de fallos nunca se mezclan con la versión final — el modelo tomará los comentarios de edición por descripción de imagen.
+- Reescribir entero es otro fallo: tira a la vez lo que ya estaba funcionando.
 
-**一镜一行的版本日志**：版本号、改了什么、判定（过 / 不过，不写评语）。从上一版定稿加一行改动，能还原任意一个"过"的版本。只存最新版就回不去；日志只写在聊天里，换个人接手就断。日志里标明这一轮是"同词重抽"还是"改写"，两者分开数。
+**Registro de versiones, una línea por plano**: número de versión, qué cambió, veredicto (pasa / no pasa, sin comentarios). Añadiendo una línea de cambio a la versión final anterior se puede reconstruir cualquier versión que «pasara». Si solo guardas la última, no hay vuelta atrás; un registro que solo vive en el chat se corta cuando otra persona retoma. En el registro, indica si esta ronda fue «remuestreo con las mismas palabras» o «reescritura»; las dos se cuentan por separado.
 
-## 五、台账与交付
+## 5. Libro de registro y entrega
 
-跨轮制作用一个简洁的状态文件加一个画布总览节点，记事实与索引；专业正文仍在各自节点，不复制进台账。优先沿用项目已有的台账。只有存在实际成果时才加记录，不预建空表。
+Para la producción entre rondas se usa un archivo de estado conciso más un nodo de vista general del lienzo; se registran hechos e índices; el texto profesional sigue en sus respectivos nodos y no se copia al libro de registro. Prioriza reutilizar el libro de registro ya existente del proyecto. Solo se añade un registro cuando hay un resultado real; no precrees tablas vacías.
 
-| 表 | 字段 | 什么时候记 |
+| Tabla | Campos | Cuándo se registra |
 |---|---|---|
-| 成果 | 标识、用途/场次、版本、画布/节点、正文或媒体路径、采用的固定版本、输入依赖、状态与确认依据 | 任何交付物产生后 |
-| 生成尝试 | 尝试标识、资产/片段与节点、提示词快照、模型与完整参数、参考文件及顺序与用途、授权范围与剩余次数、返回与实际文件 | 每次生成前后 |
-| 片段采用 | 片段与剧情范围、所用生成尝试、采用决定与拟用区间、实际结束状态、已检查/未检查项、后续依赖 | 每次决定采用时 |
-| 交付 | 实际交付文件与索引、已生成/已采用/已合成/已归集的范围、缺项与继续所需输入 | 报完成或交付时 |
+| Resultado | identidad, uso/escena, versión, lienzo/nodo, ruta del texto o del medio, versión fija adoptada, dependencias de entrada, estado y base de confirmación | Después de que exista cualquier entregable |
+| Intento de generación | identidad del intento, recurso/clip y nodo, instantánea del prompt, modelo y parámetros completos, archivos de referencia con orden y uso, alcance de la autorización y intentos restantes, devolución y archivos reales | Antes y después de cada generación |
+| Adopción de clip | clip y alcance de trama, intentos de generación usados, decisión de adopción y rango previsto, estado final real, comprobado/no comprobado, dependencias posteriores | Cada vez que se decide adoptar |
+| Entrega | archivos entregados e índice, alcance generado/adoptado/compuesto/agrupado, faltantes e inicios necesarios para continuar | Al declarar completado o al entregar |
 
-声称存在的路径必须来自真实的读取、写入或节点返回。本地尝试标识只是记录，不能当成宿主没返回的任务 ID。
+Las rutas que se afirma que existen deben venir de una lectura, escritura o devolución real de nodo. Las identidades locales de intento son solo registro; no se pueden tomar por ID de tarea que el host no devolvió.
 
-**交付时分清四种状态**：已生成的片段、用户采用的片段、已合成的成片、已归集的副本。没有合成或导出工具时，如实交付现有成果和缺项，不说"已完成成片"。生成状态显示"进行中"只表示已开始，不能宣称完成；这一轮等不完，按"一轮一结"说清现状和接入口。
+**Al entregar, distingue cuatro estados**: clips generados, clips adoptados por el usuario, pieza final compuesta, copias agrupadas. Si no hay herramienta de composición o exportación, entrega con honestidad los resultados existentes y los faltantes; no digas «pieza final completada». Que el estado de generación muestre «en curso» solo indica que ha empezado; no se puede afirmar que esté completado; si esta ronda no llega a esperarlo, según «una ronda, un cierre» explica el estado actual y cómo se retoma.
 
-多版本交付（主片、切片、竖版、无声版）逐版验收，每版单独成片、单独记录。
+La entrega de varias versiones (pieza principal, cortes, versión vertical, versión sin sonido) se acepta versión por versión; cada versión es una pieza aparte y se registra por separado.

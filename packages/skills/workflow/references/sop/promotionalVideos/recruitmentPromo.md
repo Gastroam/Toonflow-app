@@ -1,130 +1,130 @@
-# 招聘宣传片
+# Promocional de reclutamiento
 
-让人投简历：降低申请阻力，回答"我为什么要来这儿"。说服力来自可验证的细节，不来自"朝气蓬勃"。
+Conseguir que envíen currículums: reduce la resistencia a la solicitud y responde «¿por qué iría yo allí?». La persuasión viene de detalles verificables, no de «ambiente dinámico».
 
-## 一、适用 / 不适用
+## 1. Aplicable / No apliclicable
 
-- 适用：校园招聘片、社会招聘片、雇主品牌片、宣讲会开场片、招聘网站与朋友圈投放片。主片 90–180 秒，另出竖版切片与宣讲会版。
-- 不适用：讲公司整体实力 → `companyPromo.md`；讲某个岗位的职责与操作 → `educationalVideos/skillTutorial.md`；年会、活动纪录 → `documentariesAndEvents/`。
-- **一句话判据：看完的人知不知道"来了能得到什么、怎么投"？** 只知道"公司很好"，还不是招聘片。
+- Aplicable: vídeo de reclutamiento en campus, de mercado laboral, de marca de empleador, de apertura de charla, para webs de empleo y campañas de redes. Pieza principal de 90–180 segundos; además corte vertical y versión para charla.
+- No apliclicable: hablar de la capacidad global de la empresa → `companyPromo.md`; explicar las responsabilidades y operaciones de un puesto → `educationalVideos/skillTutorial.md`; anual o registro de evento → `documentariesAndEvents/`.
+- **Criterio en una frase: ¿quien lo ve sabe «qué se obtiene al llegar y cómo se postula»?** Si solo sabe «la empresa es buena», aún no es un vídeo de reclutamiento.
 
-## 二、开工必问
+## 2. Preguntas obligatorias al empezar
 
-一次一个。
+Una a vez.
 
-1. 招谁：校招、社招、技术、蓝领，还是管培？——决定他们最担心什么。
-2. 他们现在最担心哪一件：成长、项目意义、钱、稳定，还是城市与生活？——决定三条承诺。
-3. 有哪些真实员工可以出镜（不同年限、岗位、性别）？——决定人物覆盖面。
-4. 用在什么场合（宣讲会开场、双选会循环、线上切片）？——决定时长与版本。
+1. ¿A quién se recluta: campus, mercado, técnico, azul o programa de formación? — decide qué temen más.
+2. ¿De qué temen más ahora: crecimiento, sentido del proyecto, dinero, estabilidad o ciudad y vida? — decide las tres promesas.
+3. ¿Qué empleados reales pueden salir en pantalla (distinta antigüedad, puesto, género)? — decide la cobertura de personajes.
+4. ¿En qué ocasión se usa (apertura de charla, bucle de feria de empleo, corte online)? — decide duración y versiones.
 
-答不上来落保守值：120 秒主片 + 3 条竖版切片 + 无声循环版，员工原话为主，说明可推翻。
+Si no se puede responder, valor conservador: pieza principal de 120 segundos + 3 cortes verticales + versión sin sonido en bucle; con las palabras textuales de los empleados como base; indicando que se puede descartar.
 
-## 三、规格
+## 3. Especificaciones
 
-| 项 | 出发值 | 备注 |
+| Elemento | Valor de partida | Nota |
 |---|---|---|
-| 主片时长 | 90–180 秒 | 宣讲会开场版可到 3 分钟 |
-| 版本矩阵 | 1 条主片 + 2–3 条竖版切片（30–60 秒）+ 1 条无声循环版 | 切片一条只讲一件事：成长、项目或生活 |
-| 字幕 | 单行 ≤ 16 字；关键承诺上字幕 | 校招片多在手机上看 |
+| Duración de la pieza principal | 90–180 segundos | La versión de apertura de charla puede llegar a 3 minutos |
+| Matriz de versiones | 1 pieza principal + 2–3 cortes verticales (30–60 s) + 1 versión sin sonido en bucle | Cada corte cuenta una sola cosa: crecimiento, proyecto o vida |
+| Subtítulos | Línea única ≤ 16 caracteres; las promesas clave van a subtítulo | El vídeo de campus se ve mucho en móvil |
 
-先定三条承诺，再定镜头。三条承诺写不出来，先去做员工访谈，别开工。
+Primero se fijan tres promesas; después los planos. Si no se pueden escribir las tres promesas, primero haz entrevistas a los empleados; no empieces.
 
-## 四、结构
+## 4. Estructura
 
-120 秒主片：
+Pieza principal de 120 segundos:
 
-| 段落 | 时长 | 占比 | 这一段要完成什么 |
+| Tramo | Duración | Proporción | Qué debe completar este tramo |
 |---|---|---|---|
-| 真话开场 | 0–5 秒 | 0–4.2% | 一个真实动作或一句员工原话（"我第一年做废了三版"） |
-| 谁在这里工作 | 5–20 秒 | 4.2–16.7% | 三张脸、三个岗位、三个年限，让人对号入座 |
-| 承诺一：成长 | 20–45 秒 | 16.7–37.5% | 一个具体成长路径：谁带的、多久、学会了什么 |
-| 承诺二：项目 | 45–70 秒 | 37.5–58.3% | 一个说得清的项目，以及他负责哪一块 |
-| 承诺三：生活 | 70–90 秒 | 58.3–75% | 通勤、食堂、宿舍、城市；给可核的细节 |
-| 加入路径 | 90–110 秒 | 75–91.7% | 流程几步、多久出结果、在哪投、什么时候截止 |
-| 收束 | 110–120 秒 | 91.7–100% | 一句可验证的承诺 + 投递入口 |
+| Apertura con verdad | 0–5 s | 0–4.2 % | Una acción real o una frase textual de empleado («el primer año me cargué tres versiones») |
+| Quién trabaja aquí | 5–20 s | 4.2–16.7 % | Tres caras, tres puestos, tres antigüedades; que cada espectador se reconozca |
+| Promesa uno: crecimiento | 20–45 s | 16.7–37.5 % | Una ruta de crecimiento concreta: quién le enseña, en cuánto tiempo, qué aprendió |
+| Promesa dos: proyecto | 45–70 s | 37.5–58.3 % | Un proyecto explicable y de qué parte se encarga |
+| Promesa tres: vida | 70–90 s | 58.3–75 % | Trayecto, comedor, residencia, ciudad; con detalles verificables |
+| Ruta de incorporación | 90–110 s | 75–91.7 % | Cuántos pasos tiene el proceso, cuánto tarda la respuesta, dónde se postula, cuándo cierra |
+| Cierre | 110–120 s | 91.7–100 % | Una promesa verificable + la puerta de entrada para postular |
 
-切片（30–60 秒）：一条只留一条承诺 + 路径；竖版第一帧就要有人脸和一句真话。
+Cortes (30–60 segundos): cada uno deja solo una promesa + la ruta; en vertical, el primer fotograma ya lleva cara y una frase verdadera.
 
-三条硬约束：单条片出镜员工 ≤ 6 人；每个承诺后面跟一个可核细节（数字、地点、制度）；不出现"广阔平台""无限可能"这类无法验证的词。
+Tres restricciones duras: en una pieza salen ≤ 6 empleados; tras cada promesa, un detalle verificable (número, lugar, regla); no aparecen palabras no verificables como «plataforma amplia» o «posibilidades infinitas».
 
-## 五、资产清单
+## 5. Lista de recursos
 
-| 类型 | 数量 | 必须做板 | 说明 |
+| Tipo | Cantidad | Hay que hacer lámina | Nota |
 |---|---|---|---|
-| 出镜员工 | 4–6 | 统一形象 | 真实员工；服装与工牌统一，不要全员西装 |
-| 工作场景 | 5–8 | 核心 3 个 | 工位、会议室、实验室、车间、食堂 |
-| 生活场景 | 2–3 | 否 | 通勤、宿舍、城市街景；真实优先 |
-| 物料 | 按需 | 否 | offer、工牌、培训手册；文字核对清楚 |
-| 数据 | 3–5 | 否 | 招聘人数、转正率、平均司龄、晋升周期；有出处 |
+| Empleados en pantalla | 4–6 | Imagen unificada | Empleados reales; ropa y acreditación unificadas; sin traje para todos |
+| Escenarios de trabajo | 5–8 | 3 núcleos | Puesto, sala de reuniones, laboratorio, taller, comedor |
+| Escenarios de vida | 2–3 | No | Trayecto, residencia, calles de la ciudad; lo real primero |
+| Material | Según necesidad | No | Oferta, acreditación, manual de formación; texto verificado |
+| Datos | 3–5 | No | Número de contrataciones, tasa de paso a fijo, antigüedad media, ciclo de ascenso; con fuente |
 
-不用演员冒充员工，不用生成人脸替代出镜人。员工不愿出镜就拍手、工位、他做的东西。生成只做空镜、转场、城市氛围。
+No se usan actores haciendo pasar por empleados ni caras generadas en lugar de quien aparece en pantalla. Si un empleado no quiere salir, se filman sus manos, su puesto y lo que ha hecho. La generación solo hace planos vacíos, transiciones y ambiente de ciudad.
 
-## 六、方法论调用
+## 6. Invocación de metodología
 
-以下文件都在 `references/methods/`。
+Los siguientes archivos están en `references/methods/`.
 
-| 阶段 | 读 | 本类目怎么用 |
+| Fase | Leer | Cómo lo usa esta categoría |
 |---|---|---|
-| S1 | [脚本与口播](../../methods/scriptsAndNarration.md) 一至八 | 那一句话是"来这儿能得到什么"；从访谈原话里提炼三条承诺；采访给三个问题（你第一年最难的是什么、你现在负责什么、你会推荐朋友来吗） |
-| S2–S3 | [资产设计](../../methods/assetDesign.md) 一、二、四；[光与色](../../methods/lightingAndColor.md) 七 | 只给需要生成的空镜场景做板；办公室与车间是两种光，不硬统一调色 |
-| S4 | [镜头设计](../../methods/shotDesign.md) 一、二；[分段与装配](../../methods/segmentationAndAssembly.md) 二 | 只为空镜、转场写提示词；空镜拍工位上的东西（图纸、样品、便签），不拍抽象的手 |
-| S5 | [画布与交付](../../methods/canvasAndDelivery.md) 三 | 实拍为主线 |
-| S6 | [声音](../../methods/sound.md) 九；[脚本与口播](../../methods/scriptsAndNarration.md) 六 | 员工原声优先、保留停顿与口音，音乐压低；字幕承担承诺与路径 |
+| S1 | [Guion y voz en off](../../methods/scriptsAndNarration.md) 1 a 8 | Esa frase es «qué se obtiene al llegar»; de las entrevistas se extraen tres promesas; a la entrevista se le dan tres preguntas (¿qué fue lo más difícil de tu primer año?, ¿de qué te encargas ahora?, ¿recomendarías a un amigo venir?) |
+| S2–S3 | [Diseño de recursos](../../methods/assetDesign.md) 1, 2, 4; [Luz y color](../../methods/lightingAndColor.md) 7 | Solo se hace lámina a las escenas de plano vacío que haya que generar; oficina y taller son dos luces; no se fuerza una gradación común |
+| S4 | [Diseño de planos](../../methods/shotDesign.md) 1, 2; [Segmentación y montaje](../../methods/segmentationAndAssembly.md) 2 | Prompt solo para planos vacíos y transiciones; los vacíos filman cosas del puesto (planos, muestras, notas), no manos abstractas |
+| S5 | [Lienzo y entrega](../../methods/canvasAndDelivery.md) 3 | El rodaje es la línea principal |
+| S6 | [Sonido](../../methods/sound.md) 9; [Guion y voz en off](../../methods/scriptsAndNarration.md) 6 | La voz original del empleado tiene prioridad; se conservan pausas y acento; la música se baja; los subtítulos asumen promesas y ruta |
 
-本类目用不上：故事与剧作、表演与动作。
+Los métodos que esta categoría no usa: Historia y dramaturgia, y Actuación y acción.
 
-## 七、制作流程
+## 7. Flujo de producción
 
-| 阶段 | 本类目做什么 | 产出 |
+| Fase | Qué hace esta categoría | Resultado |
 |---|---|---|
-| S0 | 定招聘对象与时长版本 | 规格表 + 版本表 |
-| S1 | 3–5 个员工访谈 → 三条承诺 → 脚本 | 承诺表 + 访谈记录 + 脚本 |
-| S2 | 盘点可出镜员工与场景 | 资产表 |
-| S3 | 需生成的空镜场景做板 | 已采用资产 |
-| S4 | 采访提纲 + 空镜提示词；不写员工台词 | 提纲 + 分镜 |
-| S5 | 实拍为主线，生成补空镜与城市转场 | 素材库 + 粗剪 |
-| S6 | 原声、音乐、字幕 | 混音母版 |
-| S7 | 各版本按第八节验收；HR 核对口径 | 主片 + 切片 + 无声版 |
+| S0 | Fija a quién se recluta y duración y versiones | Hoja de especificaciones + tabla de versiones |
+| S1 | Entrevistas a 3–5 empleados → tres promesas → guion | Tabla de promesas + registro de entrevistas + guion |
+| S2 | Inventario de empleados que pueden salir y escenarios | Tabla de recursos |
+| S3 | Lámina a las escenas de plano vacío que haya que generar | Recursos adoptados |
+| S4 | Esquema de entrevista + prompts de planos vacíos; sin escribir diálogos de empleado | Esquema + storyboard |
+| S5 | Rodaje como línea principal; la generación rellena vacíos y transiciones de ciudad | Biblioteca de material + montaje bruto |
+| S6 | Voz original, música, subtítulos | Máster mezclado |
+| S7 | Aceptación de cada versión según la sección 8; RR. HH. verifica el criterio | Pieza principal + cortes + versión sin sonido |
 
-## 八、验收清单
+## 8. Lista de aceptación
 
-- [ ] 5 秒内出现真实员工与一句真话，没有航拍开场
-- [ ] 三条承诺各有一个可核细节
-- [ ] 出镜员工是真实员工，姓名岗位核对无误
-- [ ] 薪资、转正率、晋升周期有出处
-- [ ] 加入路径清楚：几步、多久、在哪投、截止时间
-- [ ] 静音看一遍，承诺与路径都在字幕上
-- [ ] 竖版单独构图，人脸不被裁
-- [ ] 片尾有可扫的投递入口
+- [ ] En 5 segundos aparece un empleado real y una frase verdadera; sin empezar con plano aéreo
+- [ ] Cada una de las tres promesas tiene un detalle verificable
+- [ ] Los empleados que salen son reales; nombres y puestos verificados
+- [ ] Salario, tasa de paso a fijo y ciclo de ascenso con fuente
+- [ ] La ruta de incorporación clara: pasos, duración, dónde se postula, fecha de cierre
+- [ ] Reproducido en mudo, promesas y ruta están en los subtítulos
+- [ ] La versión vertical está compuesta por separado; la cara no se recorta
+- [ ] Al final hay un código QR o dirección que se puede escanear
 
-## 九、常见失败与修法
+## 9. Fallos frecuentes y arreglos
 
-| 症状 | 原因 | 修法 |
+| Síntoma | Causa | Arreglo |
 |---|---|---|
-| 全是航拍、笑脸、跑步 | 按企业片套路拍 | 换成员工原话与工位细节，第一帧就有人 |
-| 领导讲话占一半 | 把招聘片当内部汇报 | 领导最多一句 |
-| 只讲情怀不讲路径 | 忘了观众要投简历 | 最后 20 秒补"几步、多久、在哪投" |
-| 承诺过度 | 没和 HR 对口径 | 改成制度能支持的表述 |
-| 片子好看但没人投 | 没有行动入口 | 片尾加二维码、网址、截止日期 |
-| 三条竖版切片讲同一件事 | 切片没分工 | 成长、项目、生活各一条 |
-| 受访者都说"氛围很好" | 问题问的是感想 | 改问"今年哪一件事让你觉得值得" |
+| Todo es plano aéreo, caras sonrientes y gente corriendo | Se rodó con el molde del vídeo corporativo | Cámbialo por frases textuales de empleado y detalles del puesto; hay gente desde el primer fotograma |
+| El discurso del líder ocupa la mitad | Se tomó el vídeo de reclutamiento por un informe interno | Al líder, como mucho una frase |
+| Solo hablan de ilusión y no de ruta | Se olvidó que el espectador quiere postular | En los últimos 20 segundos, añade «pasos, cuánto, dónde, hasta cuándo» |
+| Promesas en exceso | No se alineó con RR. HH. | Cambia a formulaciones que la norma pueda sostener |
+| La pieza está bien bonita pero nadie postula | No hay puerta de acción | Al final, código QR, dirección y fecha de cierre |
+| Los tres cortes verticales cuentan lo mismo | Los cortes no se repartieron | Uno para crecimiento, uno para proyecto, uno para vida |
+| Los entrevistados todos dicen «el ambiente es genial» | La pregunta era sobre impresiones | Cambia a «¿qué cosa de este año te hizo sentir que valió la pena?» |
 
-## 十、示例
+## 10. Ejemplo
 
-示例只演示用法，不是模板，项目内容按实际写；表里的数字是示意，实际以 HR 书面确认为准。
+El ejemplo solo demuestra el uso; no es una plantilla; el contenido del proyecto se escribe según lo real; los números de la tabla son ilustrativos y en lo real se rigen por la confirmación escrita de RR. HH.
 
-- 需求："我们是做工业机器人的，今年校招想做个片子，宣讲会开场放。"
-- 落值：120 秒主片 + 3 条竖版切片 + 无声循环版；招机械与电气专业应届生；他们最担心"进去只是打杂"。
-- 一句话：看完知道"来了三个月就能自己调一条产线，投递截止 10 月 31 日"。
+- Requisito: «fabricamos robots industriales; este año queremos un vídeo de reclutamiento en campus para ponerlo al empezar la charla.»
+- Valores fijados: pieza principal de 120 segundos + 3 cortes verticales + versión sin sonido en bucle; recién graduados en mecánica e electrónica; lo que más temen es «que sea solo hacer recados».
+- Frase: al terminar se sabe «en tres meses puedes ajustar una línea de producción tú mismo; el plazo de postulación cierra el 31 de octubre».
 
-承诺表（从 4 个员工访谈里提炼）：
+Tabla de promesas (extraída de entrevistas a 4 empleados):
 
-| 承诺 | 员工原话 | 可核细节 | 出处 |
+| Promesa | Palabra textual del empleado | Detalle verificable | Fuente |
 |---|---|---|---|
-| 成长 | "第一个月师傅就把示教器交给我了。" | 新人配带教师傅，三个月独立调线 | 培训制度文件 |
-| 项目 | "我第一年调的焊接线，现在在电池厂跑。" | 新人参与的真实项目 | 项目部确认 |
-| 生活 | "宿舍到车间骑车十分钟。" | 园区宿舍两人间、通勤班车 | 行政部确认 |
+| Crecimiento | «El primer mes el maestro me entregó el teach pendant.» | A los nuevos se les asigna un mentor; en tres meses ajustan la línea solos | Documento del sistema de formación |
+| Proyecto | «La línea de soldadura que ajusté en mi primer año ahora corre en una fábrica de baterías.» | Proyectos reales en los que participan los recién llegados | Confirmación del departamento de proyectos |
+| Vida | «De la residencia al taller son diez minutos en bici.» | Residencia en el campus de dos plazas, autobús de trayecto | Confirmación del departamento de administración |
 
-开场 0–5 秒用第二句原话配他站在那条焊接线前；加入路径段（90–110 秒）写清：网申 → 笔试 → 两轮面试，约三周出结果，投递入口与截止日期上字幕。
+La apertura de 0–5 segundos usa la segunda frase textual con él delante de esa línea de soldadura; el tramo de ruta de incorporación (90–110 segundos) deja claro: solicitud online → prueba escrita → dos rondas de entrevista; respuesta en unas tres semanas; puerta de entrada y fecha de cierre en subtítulo.
 
-最容易错的一处：员工不愿出镜就生成几个"员工"。不愿出镜就拍他的手、工位和他调过的那条线。
+Lo más fácil de fallar: si un empleado no quiere salir, generar unos «empleados». Si no quiere salir, filma sus manos, su puesto y la línea que ha ajustado.

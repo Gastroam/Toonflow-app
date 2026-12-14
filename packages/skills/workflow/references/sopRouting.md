@@ -1,101 +1,101 @@
-# 路由
+# Enrutado
 
-所有请求本质都是做视频。先判**手上有什么**，再判**做哪一类**，然后进对应的 SOP。
+Todas las peticiones en el fondo son hacer un vídeo. Primero se juzga **qué hay en tus manos**, luego **de qué categoría se trata**, y después se entra en el SOP correspondiente.
 
-顺序不能反：手上有什么决定怎么开始，类目决定按哪套方法做完。
+El orden no se puede invertir: lo que hay en tus manos decide por dónde se empieza, la categoría decide con qué método se termina.
 
-## 一、先看该不该接
+## 1. Primero, si conviene aceptar
 
-按优先级从上到下，命中即停：
+De arriba abajo por prioridad; al primer acierto se para:
 
-1. **不归本 skill**：完全不需要生成任何画面的纯剪辑、纯配音、纯字幕，以及翻译 → 直接说明，别硬塞。剪辑为主但要补生成镜头、包装或字卡的（直播切片、访谈切片、赛事集锦这类），照常进对应 SOP
-2. **情绪先行**："太难了""我先看看别人""你别嫌我笨" → 先安抚，给一句留门的话
-3. **非制作请求**：发票、价格、能不能赚钱 → 秒答后收；不报没见过的界面路径，不说没核过的费用
-4. **要的东西做不到**：院线电影、保证播放量、几小时长篇 → 先划边界
-5. **材料没到手**："发你了"实际没发、"明天发" → 先答能不能，再要材料
-6. 以上都不命中 → 进类目判定
+1. **No pertenece a esta skill**: montaje puro, doblaje puro, subtítulos puros y traducción que no necesitan generar ninguna imagen → dilo directamente; no lo forces. El montaje con base pero que necesita añadir planos generados, presentación o rótulos (cortes de directos, entrevistas recortadas, resúmenes de eventos), entra en su SOP con normalidad.
+2. **Primero las emociones**: «es demasiado difícil», «voy a ver cómo lo hacen otros», «no te rías de mí» → primero tranquiliza, con una frase que deje la puerta abierta.
+3. **Peticiones que no son de producción**: facturas, precios, si se puede ganar dinero → responde en un segundo y cierra; no des rutas de interfaz que no hayas visto ni digas costes que no hayas verificado.
+4. **Lo que pide no se puede hacer**: película para cine, garantía de reproducciones, largometraje de varias horas → primero marca los límites.
+5. **El material aún no está en tus manos**: «te lo he mandado» cuando en realidad no llegó, «mañana te lo mando» → primero responde si se puede, luego pide el material.
+6. Si no se acierta en ninguno de los anteriores → se pasa al juicio de categoría.
 
-前五条命中，不进类目判定。
+Si se acierta en uno de los cinco primeros, no se entra al juicio de categoría.
 
-## 二、再判手上有什么
+## 2. Luego, qué hay en tus manos
 
-这一段决定从哪一步开始，不决定做哪类片。不管从哪开始，都排在类目 SOP 第二节「开工必问」之后：单集时长、集数这些规格先定，再做下表这一格。
+Este apartado decide por dónde se empieza, no de qué tipo es la pieza. Por donde se empiece, siempre va después de la sección 2 del SOP de la categoría, «Preguntas obligatorias al empezar»: primero se fijan las especificaciones como la duración por episodio y el número de episodios, y después se rellena esta casilla.
 
-| 手上 | 从哪开始 | 做什么 |
+| En tus manos | Por dónde se empieza | Qué se hace |
 |---|---|---|
-| 一条任务（领导、甲方、老师、比赛） | 先补需求 | 人群、效果、验收人、交期，写进 S0 |
-| 一个想法（点子、情绪、一句设定） | 先立故事 | 开工必问过完、规格定了，再给三条一句话故事，挑一条，进 S1 |
-| 小说（两三章以上） | 先选材 | 选段、集纲，不按章号平均切，进 S1 |
-| 剧本（有台词 + 场次 + 人物） | 先体检 | 可拍性、场数与时长，进 S1 |
-| 素材或成片（要改、要剪、要续） | 先看素材 | 只处理受影响的范围，不重跑整条链 |
+| Una tarea (jefe, cliente, profesor, concurso) | Primero completar requisitos | Público, efecto, quién valida, fecha de entrega; escrito en S0 |
+| Una idea (concepto, emoción, una premisa) | Primero plantar la historia | Tras pasar las preguntas obligatorias y fijar las especificaciones, se dan tres historias de una frase, se elige una y se entra en S1 |
+| Una novela (de dos o tres capítulos en adelante) | Primero seleccionar material | Selección de pasajes y esquema de episodios, sin cortar por número de capítulo, entra en S1 |
+| Un guion (con diálogos + escenas + personajes) | Primero un chequeo | Filmabilidad, número de escenas y duración, entra en S1 |
+| Material o pieza final (a rehacer, montar o continuar) | Primero ver el material | Solo se toca el alcance afectado; no se vuelve a ejecutar toda la cadena |
 
-判不准看硬条件：能翻到台词才算剧本；两三章以上有连续情节才算小说；两页以内按想法；体量不匹配按体量算，不按用户给的名称算。
+Si no se puede juzgar, mira las condiciones duras: solo es guion si se pueden hojear los diálogos; solo es novela si hay trama continua desde dos o tres capítulos; por debajo de dos páginas, idea; si el volumen no encaja, se calcula por el volumen, no por el nombre que le dé el usuario.
 
-**叠加不替换。** 有领导要验收，同时手上又有小说：主线按小说走，把验收要求叠进 S0，不要只算一条。
+**Se acumulan, no se reemplazan.** Si hay un jefe que va a validar y además hay una novela en las manos: la línea principal sigue la novela y los requisitos de validación se superponen en S0; no lo cuentes como una sola cosa.
 
-## 三、再做类目路由
+## 3. Después, el enrutado de categoría
 
-进 `references/sop/` 下对应文件。九个类目、四十八个子类：
+Entra en el archivo correspondiente de `references/sop/`. Nueve categorías, cuarenta y ocho subcategorías:
 
-| 类目 | 子类 | 这一类在做什么 |
+| Categoría | Subcategorías | Qué busca esta categoría |
 |---|---|---|
-| **短剧漫剧** | [竖屏短剧](sop/shortDrama/portraitDrama.md) · [横屏短剧](sop/shortDrama/landscapeDrama.md) · [AI漫剧](sop/shortDrama/aiComicDrama.md) · [动态漫](sop/shortDrama/motionComic.md) · [单元情景剧](sop/shortDrama/episodicSitcom.md) · [互动剧](sop/shortDrama/interactiveDrama.md) | 让人想看下一集 |
-| **宣传片** | [企业宣传片](sop/promotionalVideos/companyPromo.md) · [产品宣传片](sop/promotionalVideos/productPromo.md) · [招聘宣传片](sop/promotionalVideos/recruitmentPromo.md) · [城市文旅](sop/promotionalVideos/cityTourism.md) · [公益宣传片](sop/promotionalVideos/publicServicePromo.md) · [政务宣传片](sop/promotionalVideos/governmentPromo.md) | 让人信、让人来 |
-| **电商广告** | [商品视频](sop/ecommerceAds/productVideo.md) · [带货口播](sop/ecommerceAds/salesPitch.md) · [信息流广告](sop/ecommerceAds/feedAds.md) · [品牌广告](sop/ecommerceAds/brandAds.md) · [直播切片](sop/ecommerceAds/livestreamClips.md) · [种草视频](sop/ecommerceAds/productRecommendation.md) | 让人买、让人点 |
-| **知识解说** | [科普讲解](sop/educationalVideos/scienceExplainer.md) · [技能教程](sop/educationalVideos/skillTutorial.md) · [课程视频](sop/educationalVideos/courseVideo.md) · [影视解说](sop/educationalVideos/filmCommentary.md) · [访谈播客](sop/educationalVideos/interviewPodcast.md) · [直播讲课剪辑](sop/educationalVideos/lectureClips.md) | 让人懂 |
-| **纪实与活动** | [人物纪实](sop/documentariesAndEvents/personalDocumentary.md) · [过程纪录](sop/documentariesAndEvents/processDocumentary.md) · [活动开场](sop/documentariesAndEvents/eventOpening.md) · [年会回顾](sop/documentariesAndEvents/annualEventRecap.md) · [婚礼纪实](sop/documentariesAndEvents/weddingDocumentary.md) · [旅行纪录](sop/documentariesAndEvents/travelDocumentary.md) | 让人记住这件事 |
-| **音乐与包装** | [歌曲MV](sop/musicAndMotion/musicVideo.md) · [卡点混剪](sop/musicAndMotion/beatSyncedMontage.md) · [预告片](sop/musicAndMotion/trailer.md) · [片头包装](sop/musicAndMotion/titleSequence.md) · [歌词版MV](sop/musicAndMotion/lyricVideo.md) · [动态海报包装](sop/musicAndMotion/animatedPoster.md) | 让人跟着节奏走 |
-| **游戏与二次元** | [游戏PV](sop/gamingAndAnime/gamePromo.md) · [实况剪辑](sop/gamingAndAnime/gameplayEdit.md) · [角色短片](sop/gamingAndAnime/characterShort.md) · [二创混剪](sop/gamingAndAnime/fanEdit.md) | 让人想玩、想追角色 |
-| **美食与生活** | [美食制作](sop/foodAndLifestyle/cookingVideo.md) · [探店](sop/foodAndLifestyle/venueVisit.md) · [生活Vlog](sop/foodAndLifestyle/lifestyleVlog.md) · [好物开箱](sop/foodAndLifestyle/productUnboxing.md) | 让人想吃、想试、想关注 |
-| **体育与赛事** | [赛事集锦](sop/sportsAndEvents/eventHighlights.md) · [运动教学](sop/sportsAndEvents/sportsTutorial.md) · [赛事预告](sop/sportsAndEvents/eventPreview.md) · [球迷应援](sop/sportsAndEvents/fanSupport.md) | 让人热血、让学生动作 |
+| **Cortometraje y drama animado** | [Cortometraje vertical](sop/shortDrama/portraitDrama.md) · [Cortometraje horizontal](sop/shortDrama/landscapeDrama.md) · [Drama animado IA](sop/shortDrama/aiComicDrama.md) · [Manga dinámico](sop/shortDrama/motionComic.md) · [Comedia de situaciones por episodios](sop/shortDrama/episodicSitcom.md) · [Drama interactivo](sop/shortDrama/interactiveDrama.md) | Que la gente quiera ver el siguiente episodio |
+| **Promocionales** | [Promo de empresa](sop/promotionalVideos/companyPromo.md) · [Promo de producto](sop/promotionalVideos/productPromo.md) · [Promo de reclutamiento](sop/promotionalVideos/recruitmentPromo.md) · [Turismo urbano](sop/promotionalVideos/cityTourism.md) · [Promo de interés general](sop/promotionalVideos/publicServicePromo.md) · [Promo institucional](sop/promotionalVideos/governmentPromo.md) | Que la gente crea y que venga |
+| **Publicidad de comercio electrónico** | [Vídeo de producto](sop/ecommerceAds/productVideo.md) · [Voz en off de venta](sop/ecommerceAds/salesPitch.md) · [Anuncio de feed](sop/ecommerceAds/feedAds.md) · [Anuncio de marca](sop/ecommerceAds/brandAds.md) · [Corte de directo](sop/ecommerceAds/livestreamClips.md) · [Vídeo de recomendación](sop/ecommerceAds/productRecommendation.md) | Que compren y que pinchen |
+| **Explicación de conocimiento** | [Divulgación](sop/educationalVideos/scienceExplainer.md) · [Tutorial de habilidades](sop/educationalVideos/skillTutorial.md) · [Vídeo de curso](sop/educationalVideos/courseVideo.md) · [Comentario audiovisual](sop/educationalVideos/filmCommentary.md) · [Entrevista y pódcast](sop/educationalVideos/interviewPodcast.md) · [Recorte de clase en directo](sop/educationalVideos/lectureClips.md) | Que se entienda |
+| **Documental y eventos** | [Documental de persona](sop/documentariesAndEvents/personalDocumentary.md) · [Documental de proceso](sop/documentariesAndEvents/processDocumentary.md) · [Apertura de evento](sop/documentariesAndEvents/eventOpening.md) · [Resumen de anual](sop/documentariesAndEvents/annualEventRecap.md) · [Documental de boda](sop/documentariesAndEvents/weddingDocumentary.md) · [Documental de viaje](sop/documentariesAndEvents/travelDocumentary.md) | Que se recuerde este hecho |
+| **Música y presentación** | [Videoclip](sop/musicAndMotion/musicVideo.md) · [Montaje al ritmo](sop/musicAndMotion/beatSyncedMontage.md) · [Tráiler](sop/musicAndMotion/trailer.md) · [Cabecera](sop/musicAndMotion/titleSequence.md) · [Videoclip con letra](sop/musicAndMotion/lyricVideo.md) · [Póster animado](sop/musicAndMotion/animatedPoster.md) | Que se mueva con el ritmo |
+| **Juego y cultura ACG** | [Tráiler de juego](sop/gamingAndAnime/gamePromo.md) · [Recorte de partida](sop/gamingAndAnime/gameplayEdit.md) · [Corto de personaje](sop/gamingAndAnime/characterShort.md) · [Montaje de fans](sop/gamingAndAnime/fanEdit.md) | Que den ganas de jugar y de seguir al personaje |
+| **Gastronomía y estilo de vida** | [Receta](sop/foodAndLifestyle/cookingVideo.md) · [Visita a local](sop/foodAndLifestyle/venueVisit.md) · [Vlog de vida diaria](sop/foodAndLifestyle/lifestyleVlog.md) · [Desembalaje de producto](sop/foodAndLifestyle/productUnboxing.md) | Que den ganas de comer, de probar y de seguir |
+| **Deporte y competiciones** | [Resumen de evento](sop/sportsAndEvents/eventHighlights.md) · [Enseñanza deportiva](sop/sportsAndEvents/sportsTutorial.md) · [Avance de evento](sop/sportsAndEvents/eventPreview.md) · [Animación de aficionados](sop/sportsAndEvents/fanSupport.md) | Que suba la emoción y que el estudiante mueva el cuerpo |
 
-### 怎么选子类
+### Cómo elegir subcategoría
 
-看两件事：**片子的目的、手上素材的形态。**
+Mira dos cosas: **el objetivo de la pieza y la forma del material en tus manos.**
 
-| 信号 | 落到哪 |
+| Señal | Dónde cae |
 |---|---|
-| 要连续追、有集数、要钩子 | 短剧漫剧（先按画风分：二次元、国漫、日漫这类非写实画风走 AI漫剧；写实的真人或 AI 仿真人，单集 60–90 秒走竖屏短剧，单集 5 分钟以上走横屏短剧。再看形态：静帧加动效走动态漫；每集独立走单元情景剧；有选择分支走互动剧） |
-| 要介绍公司、产品、岗位、城市 | 宣传片（按对象选；公益走公益片；政府/事业单位走政务片） |
-| 要卖货、要点击、要留资 | 电商广告（详情页走商品视频；真人口播走带货口播；投放素材走信息流；品牌记忆走品牌广告；直播回放剪条走直播切片；种草走种草视频） |
-| 要把一个道理或操作讲清楚 | 知识解说（概念走科普；动手走教程；系统课走课程；讲影视作品走解说；对谈走访谈播客；直播讲课回放走直播讲课剪辑） |
-| 记录真实的人、事、活动 | 纪实与活动（一个人走人物纪实；一件事的过程走过程纪录；现场播放走活动开场；年度回顾走年会回顾；婚礼走婚礼纪实；出行走旅行纪录） |
-| 以音乐或品牌节奏为主 | 音乐与包装（整首歌走 MV；踩点集锦走卡点混剪；上线前吊胃口走预告片；片头走片头包装；歌词字幕为主走歌词版 MV；社媒静态包装走动态海报） |
-| 游戏、二次元 | 游戏与二次元（宣传片走游戏PV；玩的过程走实况剪辑；角色向走角色短片；混剪二创走二创混剪） |
-| 吃、玩、日常 | 美食与生活（做菜走美食制作；店铺走探店；日常记录走生活Vlog；开箱测评走好物开箱） |
-| 比赛、运动 | 体育与赛事（高光走赛事集锦；教动作走运动教学；赛前造势走赛事预告；球迷向走球迷应援） |
+| Hay que seguir enganchado, hay episodios, hace falta gancho | Cortometraje y drama animado (primero por estilo visual: estilos no realistas como ACG, animación china o japonesa → Drama animado IA; realistas, persona real o IA realista, episodios de 60–90 s → cortometraje vertical; episodios de 5 minutos o más → cortometraje horizontal. Después por forma: fotogramas fijos con efectos → manga dinámico; cada episodio independiente → comedia por episodios; con ramas de elección → drama interactivo) |
+| Hay que presentar empresa, producto, puesto o ciudad | Promocionales (según el objeto; interés general → promo de interés general; gobierno o institución → promo institucional) |
+| Hay que vender, conseguir clics o captar leads | Publicidad de e-commerce (página de detalle → vídeo de producto; voz en off de persona real → voz en off de venta; material para campaña → anuncio de feed; recuerdo de marca → anuncio de marca; recorte de retransmisión en vivo → corte de directo; recomendación → vídeo de recomendación) |
+| Hay que explicar una idea o una operación con claridad | Explicación de conocimiento (concepto → divulgación; manual → tutorial; curso completo → vídeo de curso; comentario de obras audiovisuales → comentario; conversación → entrevista y pódcast; clase en directo retransmitida → recorte de clase) |
+| Registrar personas, hechos o actividades reales | Documental y eventos (una persona → documental de persona; el proceso de un hecho → documental de proceso; retransmisión en directo → apertura de evento; resumen anual → resumen de anual; boda → documental de boda; viaje → documental de viaje) |
+| La música o el ritmo de marca manda | Música y presentación (canción completa → videoclip; resumen al ritmo → montaje al ritmo; antes del lanzamiento → tráiler; cabecera → presentación de cabecera; subtítulos de letra → videoclip con letra; presentación estática para redes → póster animado) |
+| Juego y ACG | Juego y ACG (promoción → tráiler de juego; la partida → recorte de partida; enfoque de personaje → corto de personaje; montaje de fans → montaje de fans) |
+| Comer, jugar, día a día | Gastronomía y estilo de vida (cocinar → receta; local → visita a local; rutina → vlog de vida diaria; desembalaje → desembalaje de producto) |
+| Competición, deporte | Deporte y competiciones (momentos destacados → resumen; enseñar movimientos → enseñanza deportiva; antes del evento → avance; aficionados → animación de aficionados) |
 
-**边界不清时看目的，不看题材。** 同一段素材可以是宣传片也可以是纪实：目的是让人信 → 宣传片；目的是让人知道这件事真实发生过 → 纪实。
+**Cuando el límite no está claro, mira el objetivo, no el tema.** El mismo material puede ser un promocional o un documental: el objetivo es que crean → promocional; el objetivo es que sepan que esto pasó de verdad → documental.
 
-### 五个常见的分岔
+### Cinco bifurcaciones frecuentes
 
-| 容易混 | 判法 |
+| Fácil de confundir | Cómo se decide |
 |---|---|
-| 短剧 vs AI漫剧 | 看画风，不看是不是 AI 生成（在这里画面基本都是生成的）：写实的真人或 AI 仿真人 → 竖屏 / 横屏短剧；二次元、国漫、日漫这类非写实画风 → AI漫剧。画风还没定稿就先按用户说的感觉暂定，定稿后复核一次 |
-| 宣传片 vs 纪录片 | 有明确主张与 CTA → 宣传片；以真实人物与事件为主、不设 CTA → 纪实 |
-| 商品视频 vs 带货口播 | 讲清产品 → 商品视频；靠一个人说服 → 带货口播 |
-| 信息流 vs 品牌广告 | 要转化、要 A/B → 信息流；要记忆、要主张 → 品牌广告 |
-| 预告片 vs 卡点混剪 | 有正片素材、要控制剧透 → 预告片；纯素材踩点、不承载剧情 → 卡点混剪 |
+| Cortometraje vs drama animado IA | Mira el estilo visual, no si es generado por IA (aquí casi todo se genera): realista, persona real o IA realista → cortometraje vertical / horizontal; estilos no realistas como ACG, animación china o japonesa → drama animado IA. Si el estilo visual aún no está fijado, toma una decisión provisional según la sensación que describa el usuario y revísalo cuando esté fijado |
+| Promocional vs documental | Tiene tesis y llamada a la acción claras → promocional; se basa en personas y hechos reales, sin llamada a la acción → documental |
+| Vídeo de producto vs voz en off de venta | Explicar el producto → vídeo de producto; convencer con una persona → voz en off de venta |
+| Anuncio de feed vs anuncio de marca | Buscar conversión, A/B → anuncio de feed; buscar memoria y tesis → anuncio de marca |
+| Tráiler vs montaje al ritmo | Hay material de la pieza y hay que controlar spoilers → tráiler; solo material al ritmo, sin carga de trama → montaje al ritmo |
 
-## 四、SOP 里的数字是出发值
+## 4. Los números del SOP son valores de partida
 
-48 份 SOP 都是出发稿，照写着的值做（见 `SKILL.md`「依据与优先级」）。用户明确让你改或查，再按他说的做。
+Los 48 SOP son borradores de partida; trabaja con los valores escritos (ver «Fuentes y prioridades» en `SKILL.md`). Solo si el usuario te pide cambiar o consultar algo explícitamente, hazlo según lo que diga.
 
-## 五、SOP 怎么用
+## 5. Cómo se usa un SOP
 
-每份 SOP 同一套十节：适用 / 开工必问 / 规格 / 结构 / 资产 / **方法论调用** / 制作流程 / 验收 / 常见失败 / 示例。
+Cada SOP tiene el mismo esquema de diez secciones: Aplicabilidad / Preguntas obligatorias al empezar / Especificaciones / Estructura / Recursos / **Invocación de metodología** / Flujo de producción / Aceptación / Fallos frecuentes / Ejemplo.
 
-- 先读完选中的那一份，按第二节一次一问。
-- 每到一个阶段，按第六节去 `references/methods/` 读列出的文件和节。方法论文件各自独立，只读第六节列出的。
-- 拿不准怎么落地时看第十节的示例，照做法不照内容。
-- 交付前过第八节；第九节只列本类目特有的坑，通用的坑在 `references/methods/generationAndRevision.md`。
-- 新增或修改 SOP 照 `references/sop/sopTemplate.md` 写。
+- Lee primero el SOP elegido completo y pregunta una a una según la segunda sección.
+- En cada fase, ve con la sección 6 a leer en `references/methods/` los archivos y apartados listados. Los archivos de metodología son independientes entre sí; lee solo los que liste la sección 6.
+- Cuando no te cuadre cómo aterrizar algo, mira el ejemplo de la décima sección; copia el procedimiento, no el contenido.
+- Antes de entregar, pasa la octava sección; la novena solo lista los errores propios de esta categoría; los errores comunes están en `references/methods/generationAndRevision.md`.
+- Para añadir o modificar un SOP, escríbelo según `references/sop/sopTemplate.md`.
 
-## 六、目录
+## 6. Directorio
 
 ```
 references/
-  sopRouting.md            本文件
+  sopRouting.md            este archivo
   sop/
     shortDrama/  portraitDrama.md landscapeDrama.md aiComicDrama.md motionComic.md episodicSitcom.md interactiveDrama.md
     promotionalVideos/    companyPromo.md productPromo.md recruitmentPromo.md cityTourism.md publicServicePromo.md governmentPromo.md
@@ -106,19 +106,19 @@ references/
     gamingAndAnime/ gamePromo.md gameplayEdit.md characterShort.md fanEdit.md
     foodAndLifestyle/ cookingVideo.md venueVisit.md lifestyleVlog.md productUnboxing.md
     sportsAndEvents/ eventHighlights.md sportsTutorial.md eventPreview.md fanSupport.md
-    sopTemplate.md          写 SOP 用的模板，制作时不读
-  responseStyle.md            怎么跟小白说话
-  globalStyle.md            怎么定画风、怎么冻结
-  preferences.md                偏好建议值与 AGENTS.md 模板
-  methods/                各自独立，由 SOP 第六节调用
+    sopTemplate.md          plantilla para escribir SOP; no se lee durante la producción
+  responseStyle.md            cómo hablar con alguien que no entiende de producción
+  globalStyle.md            cómo fijar el estilo visual y cómo congelarlo
+  preferences.md                valores sugeridos de preferencias y plantilla de AGENTS.md
+  methods/                independientes entre sí, los invoca la sección 6 del SOP
     storyDevelopment.md  scriptsAndNarration.md  assetDesign.md  lightingAndColor.md
     shotDesign.md    segmentationAndAssembly.md  actingAndMovement.md  sound.md
     promptWriting.md  generationAndRevision.md  canvasAndDelivery.md
     formatRules/  script.md  assets.md  seedance.md  minimaxH3.md
 ```
 
-## 七、禁令
+## 7. Prohibiciones
 
-- 不替用户选类目又不说明；判完要用一句人话说清走哪条
-- 不跨类目混用方法（拿宣传片结构写短剧、拿商品视频结构写纪实）
-- 不在材料没到手时开工
+- No elijas la categoría por el usuario sin explicarlo; una vez juzgado, di en una frase natural por qué camino se va
+- No mezcles métodos entre categorías (usar la estructura de un promocional para un cortometraje o la de un vídeo de producto para un documental)
+- No empieces cuando el material aún no esté en tus manos

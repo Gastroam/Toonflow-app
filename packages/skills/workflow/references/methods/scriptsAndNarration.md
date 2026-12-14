@@ -1,107 +1,106 @@
-# 脚本与口播
+# Guion y voz en off
 
-S1 非叙事类内容的方法：宣传片、广告、知识解说、纪实与活动、包装类片子的脚本怎么写。它们没有"人物被逼着做选择"的主线，靠的是**一句主张 + 一条看得见的证据链**。
+Método de S1 para contenido no narrativo: cómo se escribe el guion de promocionales, publicidad, explicación de conocimiento, documental y eventos, y piezas de presentación. No tienen una línea principal de «personaje obligado a elegir»; se apoyan en **una tesis + una cadena de pruebas visible**.
 
-本文管所有非叙事类共用的写法；有剧情冲突的段落（品牌微短剧、情景广告）另按剧作方法写，各片型的段落结构与时长占比也不在本文。
+Este archivo gestiona la escritura común a todos los no narrativos; los pasajes con conflicto de trama (microdramas de marca, publicidad de situación) se escriben según el método de dramaturgia, y la estructura de pasajes y los porcentajes de duración de cada tipo de pieza tampoco entran en este archivo.
 
-## 一、先写一句话
+## 1. Primero escribe una frase
 
-动笔前写出这一句，写不出不进脚本：
+Antes de redactar, escribe esta frase; si no la sacas, no entres al guion:
 
-| 片型 | 这一句是什么 | 判据 |
+| Tipo de pieza | Qué es esta frase | Criterio |
 |---|---|---|
-| 宣传 | 我们干成过哪件事 / 你为什么该来 | 看完能说出"这家（这座城、这个岗位）干成过什么" |
-| 广告 | 你为什么现在就该买 / 点 | 看完能说出一个具体的买点，而不是"挺好的" |
-| 知识 | 一条可转述的因果 / 一个能照做的步骤 | 看完能用自己的话讲给第三个人 |
-| 纪实 | 这件事真实发生过，它意味着什么 | 看完记得住一个人、一个瞬间 |
-| 包装 | 让人记住的一个画面或一个节奏 | 关掉之后脑子里还剩一个画面 |
+| Promocional | Qué conseguimos / por qué deberías venir | Al terminar se puede decir «qué ha logrado esta empresa (esta ciudad, este puesto)» |
+| Publicidad | Por qué deberías comprar o pinchar ahora | Al terminar se puede decir un motivo de compra concreto, no «está bien» |
+| Conocimiento | Una causalidad que se pueda transmitir / unos pasos que se puedan seguir | Al terminar se puede explicar con palabras propias a un tercero |
+| Documental | Esto pasó de verdad, y qué significa | Al terminar se recuerda a una persona, un instante |
+| Presentación | Un encuadre o un ritmo que se recuerde | Después de apagarlo, en la cabeza queda un encuadre |
 
-**只准一件。** 用户想说三件，先让他挑一件当主张，其余降成证据或切片。一条片说三件事，观众一件都记不住。
+**Solo una.** Si el usuario quiere decir tres cosas, primero que elija una como tesis; el resto se rebaja a prueba o a corte. Una pieza que dice tres cosas, el espectador no recuerda ninguna.
 
-## 二、证据链：每个说法配一个可拍载体
+## 2. Cada afirmación con un soporte que se pueda rodar
 
-- **形容词测试**：每个形容词后面必须跟一个能拍到的东西。说"研发强"，拍实验室和工程师的手；说"好吸收"，拍溶解的过程。配不上载体的形容词删掉，删完画面仍成立才算过。
-- **证据优先于美感**：先保证"这个能力被看见"，再谈光比与运镜。一个真实的交付现场，胜过十秒航拍大楼。
-- **数字带出处和年份**，全片口径一致；拿不到出处的数字不写。"研究表明"不带来源，就是空引。
-- **相关不写成因果**："喝了以后好了"不等于"喝了所以好了"。
+- **Prueba del adjetivo**: después de cada adjetivo debe venir algo que se pueda filmar. Si dices «nuestra I+D es fuerte», filma el laboratorio y las manos de los ingenieros; si dices «se absorbe bien», filma el proceso de disolución. Los adjetivos sin soporte se borran; solo si después de borrar la imagen sigue en pie, pasa.
+- **La prueba prima sobre la belleza**: primero garantiza «que esta capacidad se vea», luego habla de relación de luz y movimiento de cámara. Un entreguista real vale más que diez segundos de plano aéreo de un edificio.
+- **Las cifras llevan fuente y año**, con el mismo criterio en toda la pieza; una cifra sin fuente no se escribe. «Estudios demuestran» sin fuente es una cita vacía.
+- **La correlación no se escribe como causalidad**: «mejoró después de beberlo» no es igual que «mejoró por beberlo».
 
-把证据列成表再写稿，表填不满说明还没想清楚：
+Enumera las pruebas en una tabla antes de escribir el guion; si la tabla no se llena, es que aún no lo tienes claro:
 
-| 说法 | 载体（拍什么） | 来源 / 真实素材 | 放在第几秒 |
-|---|---|---|---|
+| Afirmación | Soporte (qué se filma) | Fuente / material real | En qué segundo va |
 
-## 三、开头与结尾
+## 3. Comienzo y final
 
-**开头三秒给结果、问题或反常**，不铺垫：
+**Los primeros tres segundos dan el resultado, el problema o lo anómalo**, sin presentación:
 
-- 不用 logo 开场、大楼航拍、城市空镜、"大家好今天聊聊"。
-- 给一个具体结果（一条下线产品、一个交付现场），或一个真实问题（"你家的汤其实没多少钙"），或一个反常画面。
-- 背景信息压到后面一句带过；只有自己关心的信息（成立年份、荣誉墙）不进前二十秒。
+- No empieces con logo, plano aéreo de edificio, plano vacío de ciudad ni «hola a todos, hoy hablamos de…».
+- Da un resultado concreto (un producto que sale a la venta, un entreguista) o un problema real («tu sopa en realidad tiene poco calcio») o un encuadre anómalo.
+- La información de contexto se comprime en una frase más adelante; solo la información que a ti te importa (año de fundación, muro de premios) no entra en los primeros veinte segundos.
 
-**结尾只做一件事**：给一个具体行动（联系、到店、下单、报名、关注），或一句能被转述的结论。不加"谢谢观看"，不把全片再念一遍。
+**El final hace una sola cosa**: una acción concreta (contactar, ir a la tienda, pedir, inscribirse, seguir) o una conclusión que se pueda transmitir. Sin «gracias por ver», sin recitar la pieza entera otra vez.
 
-## 四、写给耳朵的稿
+## 4. Guion para los oídos
 
-口播和旁白是听的，不是读的：
+La voz en off y la narración se oyen, no se leen:
 
-- 一句一个意思，短句；能念出口，不写书面长句。
-- 中文语速按每秒 4–5 字估，留出换气；一句超过 25 字先试读。
-- 术语第一次出现，紧跟一句白话。
-- **旁白说为什么，画面说是什么**，两边不重复。旁白说"我们的工艺更稳"，画面给三次同样的焊点；不要旁白和画面同时念"工艺"。
-- 真人出镜口播：一句台词一条，方便改口型、换句。
-- **采访不写稿**：给受访者三个问题，让他用自己的话说，剪辑时留口音和停顿。背出来的稿子一听就是演的。
+- Una idea por frase, frases cortas; que se puedan decir en voz alta; no uses frases escritas largas.
+- La velocidad en chino se estima en 4–5 caracteres por segundo, dejando sitio para respirar; una frase de más de 25 caracteres se prueba leyendo.
+- La primera vez que aparezca un término, añádele inmediatamente una frase llana.
+- **La narración dice por qué, la imagen dice qué**; los dos no se repiten. Si la narración dice «nuestro proceso es más estable», la imagen da tres soldaduras iguales; no digas «proceso» a la vez en narración e imagen.
+- Voz en off con persona en pantalla: una frase por línea, para facilitar cambiar labios o frases.
+- **Las entrevistas no se guionizan**: da tres preguntas al entrevistado, que lo diga con sus palabras, y en el montaje conserva el acento y las pausas. Un guion memorizado se nota actuado al primer segundo.
 
-## 五、画面分工：真实的拍，生成的补
+## 5. Reparto de la imagen: lo real se rueda, lo generado rellena
 
-非叙事片的可信度来自真实。先分清每个镜头的来源：
+La credibilidad del no narrativo viene de lo real. Primero distingue el origen de cada plano:
 
-| 来源 | 用在 | 不用在 |
+| Origen | Se usa en | No se usa en |
 |---|---|---|
-| 实拍 / 用户提供的真实素材 | 真实的人、场所、产品、事件、数据现场 | — |
-| 生成 | 空镜、氛围、示意、原理动画、转场、包装 | 冒充真实存在的员工、客户、当事人、现场 |
-| 图形 | 数据图表、字幕卡、流程图、标识 | 代替本该被拍到的证据 |
+| Rodaje real / material real proporcionado por el usuario | Personas, lugares, productos y eventos reales; escenas reales de datos | — |
+| Generado | Planos vacíos, atmósfera, esquemas, animación de principios, transiciones, presentación | Hacer pasar por reales a empleados, clientes o implicados que existen de verdad |
+| Gráficos | Gráficos de datos, tarjetas de subtítulos, diagramas de flujo, identidad | Sustituir una prueba que debería haberse rodado |
 
-**红线**：不用生成的人脸冒充真实的人；真实素材不够时列补拍清单，交给用户去拍，不虚构场景。
+**Línea roja**: no uses caras generadas para hacer pasar por personas reales; si falta material real, lista los planos que faltan y entrégaselos al usuario para que los ruede; no inventes escenas.
 
-节奏：一镜一信息；画面每 7–10 秒至少换一次（换镜、换图表、换演示都算），连续同一画面不超过 10 秒。
+Ritmo: un plano, una información; la imagen cambia al menos cada 7–10 segundos (cambiar de plano, de gráfico o de demo cuenta); la misma imagen seguida no supera los 10 segundos.
 
-## 六、字幕与静音可读
+## 6. Subtítulos y legibilidad en mudo
 
-- 默认全程字幕；多数人静音刷到，静音也要看得懂主张。
-- 展会循环、商场大屏这类无声场合，单出一版无解说版，信息全由字幕和画面承担。
-- 字幕避开画面底部与右侧边缘区域，不遮脸、不压产品。
-- 关键数字和结论单独一屏，停留不少于 2 秒。
+- Por defecto, subtítulos en todo el recorrido; la mayoría navega en mudo; en mudo también se debe poder entender la tesis.
+- Para entornos sin sonido como bucles de feria o pantallas grandes de centro comercial, sácate una versión sin locución, con toda la información en subtítulos e imagen.
+- Los subtítulos evitan la zona inferior y el borde derecho de la imagen; no tapan la cara ni aplastan el producto.
+- Las cifras y conclusiones clave van en una pantalla aparte, con al menos 2 segundos de permanencia.
 
-## 七、版本矩阵
+## 7. Matriz de versiones
 
-一版通吃所有场合，必然每处都不合适。开工就定版本：
+Una sola versión para todos los entornos no encaja en ninguno. Fija las versiones al empezar:
 
-| 版本 | 时长 | 讲什么 |
+| Versión | Duración | Qué cuenta |
 |---|---|---|
-| 主片 | 按片型规格 | 完整主张 + 全部证据 |
-| 切片 | 30–90 秒 | 每条只讲一件事，一条证据 + 行动 |
-| 竖版 | 同切片 | 重新构图，不是把横版裁一刀 |
-| 无声版 | 同主片或切片 | 字幕承担全部信息 |
+| Pieza principal | Según especificaciones del tipo | Tesis completa + todas las pruebas |
+| Cortes | 30–90 segundos | Cada uno cuenta una sola cosa: una prueba + acción |
+| Versión vertical | Igual que los cortes | Recomponer, no recortar la horizontal |
+| Versión sin sonido | Igual que la principal o los cortes | Los subtítulos asumen toda la información |
 
-投放素材要做 A/B 时，一组只换一个变量（开头、买点、行动语），换两个就说不清哪个起效。
+Si para la campaña hay que hacer A/B, en cada grupo se cambia una sola variable (comienzo, motivo de compra, frase de acción); si cambias dos, ya no sabes cuál funcionó.
 
-## 八、分寸与事实核对
+## 8. Mesura y verificación de hechos
 
-写稿时逐条核对表述，拿不准的说法改成可当场验证的事实陈述，或删掉：
+Al escribir, revisa punto por punto las afirmaciones; las que no te cuadren, cámbialas por una afirmación de hecho verificable en el momento, o bórralas:
 
-- 不堆空洞极限词（最、第一、唯一），功效、性能、优惠只写有实测或事实依据的。
-- 涉及专业门槛的内容（操作安全、健康、数据），附上生效条件或前提，不夸大承诺。
+- No acumules palabras límite vacías (el más, el primero, el único); de efectividad, prestaciones y ofertas solo escribe lo que tenga base en pruebas o en hechos.
+- En contenidos con umbral profesional (seguridad de operaciones, salud, datos), añade las condiciones de vigencia o los presupuestos; no prometas en exceso.
 
-## 九、常见失败
+## 9. Fallos frecuentes
 
-| 症状 | 原因 | 修法 |
+| Síntoma | Causa | Arreglo |
 |---|---|---|
-| 看完说不出讲了啥 | 没有那一句话，或一次说了三件 | 回到一，只留一件当主张 |
-| 全是"专业、创新、领先" | 没有证据链 | 每个形容词配载体，配不上就删 |
-| 画面和旁白说同一件事 | 两边都怕漏信息 | 旁白说为什么，画面说是什么 |
-| 开头二十秒在铺垫 | 按"气势"套路写 | 把结果或问题提到第 0 秒 |
-| 像念说明书 / 念百科 | 名词解释代替过程 | 把定义换成看得见的过程或因果 |
-| 受访者像演员 | 给了稿子让他背 | 给三个问题，用自己的话说 |
-| 数据和实际对不上 | 沿用旧资料 | 每个数字回到最新来源核对 |
-| 一版用在所有地方 | 没做版本矩阵 | 主片、切片、竖版、无声版分开做 |
-| 生成画面被质疑造假 | 用生成冒充真实 | 真实的人和事用实拍；生成只做空镜与示意 |
+| Al terminar no se puede decir de qué iba | No hay esa frase, o se dijeron tres de una vez | Vuelve al apartado 1; deja solo una como tesis |
+| Todo es «profesional, innovador, líder» | No hay cadena de pruebas | Cada adjetivo con su soporte; si no encaja, bórralo |
+| Imagen y narración dicen lo mismo | Los dos temen perder información | La narración dice por qué; la imagen dice qué |
+| Los primeros veinte segundos son presentación | Se escribió con el recurso de la «grandiosidad» | Sube el resultado o el problema al segundo 0 |
+| Parece leer un manual o una enciclopedia | Definiciones en lugar de proceso | Cambia la definición por un proceso o una causalidad visible |
+| El entrevistado parece actor | Se le dio un guion para memorizar | Dale tres preguntas; que lo diga con sus palabras |
+| Los datos no cuadran con la realidad | Se reutilizaron datos viejos | Cada cifra se verifica en la fuente más reciente |
+| Una sola versión para todos los sitios | No se hizo la matriz de versiones | Principal, cortes, vertical y sin sonido por separado |
+| La imagen generada se acusa de trampa | Se usó lo generado haciendo pasar por real | Personas y hechos reales con rodaje; lo generado solo para vacíos y esquemas |

@@ -1,122 +1,122 @@
-# 公益宣传片
+# Promocional de interés general
 
-为**一个具体的行为改变**做片子：不酒驾、戴头盔、别信陌生转账、按时体检。
+Piezas para **un cambio de conducta concreto**: no manejar bebido, ponerse el casco, no creer en transferencias de desconocidos, hacerse el chequeo a tiempo.
 
-## 一、适用 / 不适用
+## 1. Aplicable / No apliclicable
 
-- 适用：公益短片、公共屏循环片、安全与健康倡导片。
-- 不适用：介绍某单位工作成绩 → `governmentPromo.md`；卖货或抬品牌 → `ecommerceAds/brandAds.md`；记录真实人物或事件 → `documentariesAndEvents/personalDocumentary.md`；只在内部播放的企业社会责任片 → 按企业宣传片做，别占公益的名义。
-- **一句话判据：看完之后，观众要做的那一个动作是什么？** 说不出，这条片还停在"感慨"。
+- Aplicable: cortos de interés general, bucles de pantallas públicas, campañas de seguridad y salud.
+- No apliclicable: presentar los logros de una institución → `governmentPromo.md`; vender o subir la marca → `ecommerceAds/brandAds.md`; registrar personas o hechos reales → `documentariesAndEvents/personalDocumentary.md`; el vídeo de responsabilidad social que solo se emite en interno → hazlo como promocional de empresa; no le pongas el nombre del interés general.
+- **Criterio en una frase: después de verlo, ¿cuál es esa única acción que debe hacer el espectador?** Si no se puede decir, la pieza sigue en la «conmoción».
 
-## 二、开工必问
+## 2. Preguntas obligatorias al empezar
 
-一次一个，已知的跳过。
+Una a vez; las conocidas se saltan.
 
-1. 想让观众看完**做哪一件事**？——只准一件，越具体越好（"骑车戴头盔"，不是"注意安全"）。
-2. 谁最需要被说动：不戴头盔的外卖骑手、图省事的家长，还是嫌麻烦的上班族？——"全体市民"等于没说。
-3. 要不要另出无声循环版（如公共屏播放）？——决定做几个版本与字幕密度。
-4. 时长定多少：15、30、45、60 秒？——先定最需要的那一版，其余从它剪。
+1. ¿Qué una cosa quieres que haga el espectador después de verlo? — solo una; cuanto más concreta mejor («ponerse el casco al andar en moto», no «ten cuidado»).
+2. ¿A quién hay que convencer más: repartidores sin casco, padres por comodidad o trabajadores que lo ven como una molestia? — «todos los ciudadanos» es como no decir nada.
+3. ¿Hay que emitir también una versión sin sonido en bucle (pantallas públicas)? — decide cuántas versiones y la densidad de subtítulos.
+4. ¿Qué duración: 15, 30, 45 o 60 segundos? — primero fija la versión que más hace falta; el resto se recorta de ella.
 
-问两次还是"都行"，落保守值：30 秒、一个行为、主版 + 手机竖版 + 公共屏无解说版，说明可推翻。
+Si tras dos preguntas sigue con «lo que sea», valor conservador: 30 segundos, una conducta, versión principal + vertical para móvil + versión sin locución para pantalla pública; indicando que se puede descartar.
 
-## 三、规格
+## 3. Especificaciones
 
-| 项 | 出发值 | 备注 |
+| Elemento | Valor de partida | Nota |
 |---|---|---|
-| 时长 | 15 / 30 / 45 / 60 秒，最长不超过 120 秒 | 30 秒最常用 |
-| 版本 | 主版 + 手机竖版 + 公共屏无解说版 | 竖版重新构图 |
-| 落版 | ≤ 5 秒 | 机构名称、热线或二维码清晰可读 |
+| Duración | 15 / 30 / 45 / 60 segundos; como máximo 120 | Lo más usado, 30 segundos |
+| Versiones | Principal + vertical para móvil + sin locución para pantalla pública | La vertical se recompone |
+| Placa final | ≤ 5 segundos | Nombre de institución, línea gratuita o código QR claramente legibles |
 
-## 四、结构
+## 4. Estructura
 
-30 秒版：
+Versión de 30 segundos:
 
-| 段落 | 时长 | 占比 | 这一段要完成什么 |
+| Tramo | Duración | Proporción | Qué debe completar este tramo |
 |---|---|---|---|
-| 一个具体的人做一件具体的事 | 0–3 秒 | 0–10% | 不解释、不打字幕、不起音乐；先让人看见"这是真事" |
-| 让人发现不对 | 3–12 秒 | 10–40% | 一个可验证的细节：头盔挂在车把上、屏幕上的转账界面 |
-| 代价或反转 | 12–24 秒 | 40–80% | 不喊口号，让后果自己发生 |
-| 动作 + 落版 | 24–30 秒 | 80–100% | 一句祈使句（"戴上"）+ 落版（机构名、热线、二维码），落版 ≤ 5 秒 |
+| Una persona concreta hace una cosa concreta | 0–3 s | 0–10 % | Sin explicar, sin subtítulo, sin que arranque la música; primero que se vea «esto es real» |
+| Que se descubra lo que no va | 3–12 s | 10–40 % | Un detalle verificable: el casco colgado del manillar, la pantalla de la transferencia |
+| Precio o giro | 12–24 s | 40–80 % | Sin arengas; deja que la consecuencia ocurra sola |
+| Acción + placa final | 24–30 s | 80–100 % | Una frase en imperativo («póntelo») + placa final (nombre de institución, línea gratuita, código QR); placa ≤ 5 segundos |
 
-15 秒版：细节 0–4、后果 4–9、动作与落版 9–15 秒。60 秒版：在 3–12 秒之后加一段"他本来可以怎么做"，其余按比例伸展。
+Versión de 15 segundos: detalle 0–4, consecuencia 4–9, acción y placa 9–15 segundos. Versión de 60 segundos: después de 3–12 segundos se añade un tramo de «cómo lo pudo haber hecho»; el resto se estira por proporción.
 
-四条硬约束：一条片只推一个行为；主角是**会被这件事影响的人**，不是宣传者、志愿者、领导；不用悲情音乐代替洞察；数据带出处与年份，没有出处的数字不上屏。
+Cuatro restricciones duras: una pieza empuja una sola conducta; el protagonista es **la persona a la que esto afecta**, no el promotor, el voluntario ni el líder; sin música de lágrima en lugar de la comprensión; los datos con fuente y año; las cifras sin fuente no suben a pantalla.
 
-## 五、资产清单
+## 5. Lista de recursos
 
-| 类型 | 数量 | 必须做板 | 说明 |
+| Tipo | Cantidad | Hay que hacer lámina | Nota |
 |---|---|---|---|
-| 主角（受影响的人） | 1 | 是 | 要演得出"日常状态"和"出事之后"两个状态 |
-| 配角 / 见证者 | 0–2 | 否 | 只出现在一个镜头里的不做板 |
-| 场景 | 2–4 | 是 | 路口、家里、办事大厅；一张板一个地点 |
-| 关键道具 | 1–2 | 是 | 头盔、手机、药盒、检测单——证据靠它落地 |
-| 数据与证明 | 按需 | 否 | 事故统计、检测报告、热线号码：实拍或官方文件翻拍 |
-| 落版素材 | 1 套 | 否 | 机构 logo、热线、二维码；后期叠加，不进生成 |
+| Protagonista (persona afectada) | 1 | Sí | Debe poder actuar los dos estados: «cotidiano» y «después del suceso» |
+| Secundarios / testigos | 0–2 | No | Quien solo sale en un plano no lleva lámina |
+| Escenarios | 2–4 | Sí | Cruce, casa, oficina de atención; una lámina por lugar |
+| Utilería clave | 1–2 | Sí | Casco, móvil, caja de medicamentos, hoja de análisis — la prueba cae con ella |
+| Datos y pruebas | Según necesidad | No | Estadísticas de accidentes, informes de análisis, número de la línea gratuita: rodaje o reproducción de documento oficial |
+| Material de placa final | 1 juego | No | Logo de institución, línea gratuita, código QR; se superpone en postproducción; no entra a la generación |
 
-演绎部分可以生成；观众会拿去核对的读数、报告、通报、证件、热线、二维码**一律实拍或用官方素材**。
+La parte de representación se puede generar; las lecturas, informes, partes, documentos, líneas gratuitas y códigos QR que el espectador irá a verificar **siempre son rodaje o material oficial**.
 
-## 六、方法论调用
+## 6. Invocación de metodología
 
-以下文件都在 `references/methods/`。
+Los siguientes archivos están en `references/methods/`.
 
-| 阶段 | 读 | 本类目怎么用 |
+| Fase | Leer | Cómo lo usa esta categoría |
 |---|---|---|
-| S1 | [脚本与口播](../../methods/scriptsAndNarration.md) 一、二、三、八；[故事与剧作](../../methods/storyDevelopment.md) 五；[结构规则/剧本](../../methods/formatRules/script.md) | 先写一句主张（"别把头盔挂在车把上"），再写 3 个能证明它的画面，选一个；演绎段按一场戏写，只写看得见的 |
-| S2–S3 | [资产设计](../../methods/assetDesign.md) 一至六 | 主角做两个状态的变体；场景板要有使用痕迹 |
-| S4 | [分段与装配](../../methods/segmentationAndAssembly.md) 二、四；[镜头设计](../../methods/shotDesign.md) 一、二；[表演与动作](../../methods/actingAndMovement.md)；[光与色](../../methods/lightingAndColor.md) 四；[声音](../../methods/sound.md) 二 | 一条装 2–4 镜，一镜只承担一个信息；写清灰尘、雨渍、旧漆、磨损——可信度来自这些；底噪写具体 |
-| S5 | [生成与返修](../../methods/generationAndRevision.md) | 落版单独一条，方便换机构、热线、二维码而不重剪全片 |
-| S6 | [声音](../../methods/sound.md) 六、九；[脚本与口播](../../methods/scriptsAndNarration.md) 六 | 音乐只写"进、出"两个点；公共屏版做无解说版 |
+| S1 | [Guion y voz en off](../../methods/scriptsAndNarration.md) 1, 2, 3, 8; [Historia y dramaturgia](../../methods/storyDevelopment.md) 5; [Reglas de formato/Guion](../../methods/formatRules/script.md) | Primero escribe una tesis («colgar el casco del manillar es como no llevarlo»), después tres imágenes que la prueben, elige una; el tramo de representación se escribe como una escena; solo lo visible |
+| S2–S3 | [Diseño de recursos](../../methods/assetDesign.md) 1 a 6 | El protagonista lleva dos variantes de estado; las láminas de escenario tienen marcas de uso |
+| S4 | [Segmentación y montaje](../../methods/segmentationAndAssembly.md) 2, 4; [Diseño de planos](../../methods/shotDesign.md) 1, 2; [Actuación y acción](../../methods/actingAndMovement.md); [Luz y color](../../methods/lightingAndColor.md) 4; [Sonido](../../methods/sound.md) 2 | Cada pieza lleva 2–4 planos; un plano solo asume una información; escribe polvo, manchas de lluvia, pintura vieja y desgaste — de ahí sale la credibilidad; ruido de fondo concreto |
+| S5 | [Generación y retrabajo](../../methods/generationAndRevision.md) | La placa final va en una pieza aparte, para cambiar institución, línea o QR sin remontar la pieza entera |
+| S6 | [Sonido](../../methods/sound.md) 6, 9; [Guion y voz en off](../../methods/scriptsAndNarration.md) 6 | La música solo lleva dos puntos, entrada y salida; para la pantalla pública, versión sin locución |
 
-本类目用不上：故事与剧作的连载与漫剧部分。
+Los métodos que esta categoría no usa: la parte de cadena y drama animado de Historia y dramaturgia.
 
-## 七、制作流程
+## 7. Flujo de producción
 
-| 阶段 | 本类目做什么 | 产出 |
+| Fase | Qué hace esta categoría | Resultado |
 |---|---|---|
-| S0 | 定一个行为 + 一个受众，再定时长与版本 | 一页规格 + 版本矩阵 |
-| S1 | 一句主张 → 三个画面 → 选一个 → 脚本 | 主张 + 脚本 |
-| S2 | 场景与人物盘点；证据类素材列实拍清单 | 资产表 + 实拍清单 |
-| S3 | 主角板与 2–3 个地点板、道具板 | 已采用资产 |
-| S4 | 一镜一个信息；同一场景光向一致 | 分镜提示词 |
-| S5 | 生成演绎段，叠入实拍证据与落版 | 粗剪 |
-| S6 | 音乐进出点、无解说版、两套字幕 | 混音母版 |
-| S7 | 按第八节验收 | 各版本成片 |
+| S0 | Fija una conducta + un público; después duración y versiones | Una hoja de especificaciones + matriz de versiones |
+| S1 | Una tesis → tres imágenes → elegir una → guion | Tesis + guion |
+| S2 | Inventario de escenarios y personajes; para las pruebas, lista de rodajes | Tabla de recursos + lista de rodajes |
+| S3 | Lámina del protagonista, 2–3 láminas de lugar, lámina de utilería | Recursos adoptados |
+| S4 | Un plano, una información; dirección de luz coherente en un mismo escenario | Prompts de storyboard |
+| S5 | Se genera el tramo de representación; se superponen pruebas de rodaje y placa final | Montaje bruto |
+| S6 | Puntos de entrada y salida de música, versión sin locución, dos juegos de subtítulos | Máster mezclado |
+| S7 | Aceptación según la sección 8 | Pieza final de cada versión |
 
-## 八、验收清单
+## 8. Lista de aceptación
 
-- [ ] 看完能说出一个具体动作
-- [ ] 前 3 秒是一个人做一件事，没有风景、字幕卡、音乐起势
-- [ ] 主角是会被这件事影响的人
-- [ ] 全片只推一个行为，没有第二个行动号召
-- [ ] 所有数字有出处与年份
-- [ ] 证据类画面全部实拍或官方素材，无生成读数
+- [ ] Después de verlo se puede decir una acción concreta
+- [ ] En los primeros 3 segundos hay una persona haciendo una cosa; sin paisaje, sin tarjeta de subtítulos, sin arranque de música
+- [ ] El protagonista es la persona a la que esto afecta
+- [ ] Toda la pieza empuja una sola conducta; sin un segundo llamado a la acción
+- [ ] Todos los números tienen fuente y año
+- [ ] Todas las imágenes de pruebas son de rodaje o material oficial; sin lecturas generadas
 
-## 九、常见失败与修法
+## 9. Fallos frecuentes y arreglos
 
-| 症状 | 原因 | 修法 |
+| Síntoma | Causa | Arreglo |
 |---|---|---|
-| 看完只觉得"挺感人" | 只给了情绪没给动作 | 结尾换成一句祈使句 + 一个可见动作 |
-| 30 秒讲了三件事 | 想一次说全 | 只留一个行为，其余拆成另一条片 |
-| 主角是志愿者或干部 | 把宣传者当主角 | 换成受影响的人 |
-| 画面太干净，像广告 | 素材缺使用痕迹 | 补灰尘、雨渍、旧漆、磨损，换成现场光 |
-| 落版堆了六七个 logo | 各方都要露出 | 一个主体 + 一个支持单位 |
-| 音乐很满、情绪很假 | 用音乐替代洞察 | 先减音乐，看画面还成不成立 |
-| 后果拍得太血腥 | 想要冲击力 | 用物件和声音暗示后果，不拍伤者 |
-| 落版热线号码错了 | 抄了旧材料 | 热线向主体单位书面确认后再上屏 |
+| Después de verlo solo se siente «qué conmovedor» | Solo se dio emoción, no acción | El final, una frase en imperativo + una acción visible |
+| En 30 segundos se contaron tres cosas | Se quiso decirlo todo de una vez | Déjate una conducta; el resto se desglosa en otra pieza |
+| El protagonista es el voluntario o el cargo | Se tomó al promotor por protagonista | Cámbialo por la persona afectada |
+| La imagen está demasiado limpia; parece anuncio | Al material le faltan marcas de uso | Añade polvo, manchas de lluvia, pintura vieja, desgaste; cambia a luz de local |
+| La placa final acumula seis o siete logos | Todos quieren aparecer | Uno principal + una entidad de apoyo |
+| La música está muy llena; la emoción es falsa | Se usó la música en lugar de la comprensión | Primero baja la música; mira si la imagen se sostiene sola |
+| La consecuencia se filma demasiado sangrienta | Se buscó el impacto | Sugiere la consecuencia con objetos y sonido; no se filman heridos |
+| El número de la línea gratuita de la placa final está mal | Se copió de material viejo | La línea gratuita se confirma por escrito con la entidad principal antes de subirla a pantalla |
 
-## 十、示例
+## 10. Ejemplo
 
-示例只演示用法，不是模板，项目内容按实际写。
+El ejemplo solo demuestra el uso; no es una plantilla; el contenido del proyecto se escribe según lo real.
 
-- 需求："交警支队要一条劝骑手戴头盔的公益片。"
-- 落值：30 秒主版 + 15 秒版 + 公共屏无解说版；受众是外卖骑手。
-- 一句主张："头盔挂在车把上，等于没戴。"三个候选画面：头盔在车把上晃 / 头盔扣着却没系带 / 骑手把头盔挂在后视镜上去取餐——选第一个，最常见。
+- Requisito: «la policía de tráfico necesita un spot para convencer a los repartidores de llevar casco.»
+- Valores fijados: versión principal de 30 segundos + versión de 15 + versión sin locución para pantalla pública; público: repartidores.
+- Una tesis: «el casco colgado del manillar es como no llevarlo.» Tres imágenes candidatas: el casco oscilando del manillar / el casco abrochado pero sin correa / el repartidor que cuelga el casco del espejo retrovisor para recoger el pedido — elijo la primera; es la más frecuente.
 
-| 时间 | 段落 | 画面与声音 |
+| Tiempo | Tramo | Imagen y sonido |
 |---|---|---|
-| 0–3 秒 | 一个人做一件事 | 骑手拎起头盔，随手挂在车把上，拧动电门 |
-| 3–12 秒 | 让人发现不对 | 头盔随颠簸在车把上来回晃，他低头看手机导航 |
-| 12–24 秒 | 代价 | 一声急刹，画面里只有那个头盔从车把上滚落、在马路上转了两圈停住；不拍人 |
-| 24–30 秒 | 动作 + 落版 | 一只手把头盔捡起来扣在头上，咔哒一声；字幕"戴上"；落版：支队名称与热线，4 秒 |
+| 0–3 s | Una persona hace una cosa | El repartidor coge el casco, lo cuelga del manillar y acciona el acelerador |
+| 3–12 s | Que se descubra lo que no va | El casco oscila con los baches del manillar; él mira la navegación del móvil |
+| 12–24 s | Precio | Un frenado de emergencia; en la imagen solo se ve ese casco rodar del manillar y dar dos vueltas en la calzada hasta pararse; sin filmar a la persona |
+| 24–30 s | Acción + placa final | Una mano recoge el casco y se lo coloca en la cabeza; un clic; subtítulo «póntelo»; placa: nombre de la unidad y línea gratuita, 4 segundos |
 
-最容易错的一处：为了冲击力拍伤者和血。用一个滚落的头盔和一声刹车就够，后果留给观众自己想。
+Lo más fácil de fallar: filmar heridos y sangre por el impacto. Basta con un casco rodando y un frenazo; la consecuencia la piensa el espectador.

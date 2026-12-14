@@ -1,80 +1,80 @@
-# SOP 模板
+# Plantilla de SOP
 
-新增或修改类目 SOP 时照这份写。执行制作时不用读本文件。
+Al añadir o modificar un SOP de categoría, escríbelo con esta plantilla. Durante la producción no hace falta leer este archivo.
 
-SOP 只写**本类目的取值和偏离**。通用做法一律引用 `references/methods/`，不复述：板上不要边缘光、十次测试、尾帧接力的条件、负向怎么写、止损阶梯……这些都已在方法论里写全，SOP 只写"本类目在这里取什么值、哪里和通用做法不一样"。
+El SOP solo escribe **los valores y desviaciones de esta categoría**. Las prácticas generales se citan siempre desde `references/methods/`; no se repiten: sin luz de borde en la lámina, diez pruebas, condiciones del relevo de fotograma final, cómo se escriben los negativos, escalera de parada… todo eso ya está escrito completo en la metodología; el SOP solo escribe «qué valores toma esta categoría aquí y en qué se diferencia de la práctica general».
 
-## 固定结构
+## Estructura fija
 
 ```markdown
-# {子类名}
+# {nombre de la subcategoría}
 
-{两三句：这一类交付什么；一句话判据。}
+{Dos o tres frases: qué entrega esta categoría; una frase de criterio.}
 
-## 一、适用 / 不适用
+## 1. Aplicable / No apliclicable
 
-- 适用：……
-- 不适用：…… → 去哪个 SOP；不归本 skill 的写明
-- **一句话判据**：……
+- Aplicable: …
+- No apliclicable: … → a qué SOP va; lo que no pertenece a esta skill, indicarlo
+- **Criterio en una frase**: …
 
-## 二、开工必问
+## 2. Preguntas obligatorias al empezar
 
-一次一个，按顺序，已知的跳过；最多五问，每问后写"——决定什么"。只问影响片子内容、结构与制作的问题。
-最后一句：答不上来时落的保守值，并说明可推翻。保守值只落规格类的值（时长、比例、条数、版本）；决定这是哪部片子的方向（故事、主张、画风）问不出来时，给两版让用户挑，不替他落。
+Una a vez, en orden, las conocidas se saltan; como máximo cinco preguntas; tras cada una escribe «—qué decide». Solo se preguntan cosas que afectan al contenido, la estructura y la producción de la pieza.
+Última frase: el valor conservador que se anota cuando no se puede responder, y que se puede descartar. El valor conservador solo se anota en valores de especificación (duración, relación, número de piezas, versión); la dirección que define de qué va la pieza (historia, tesis, estilo visual) si no se puede preguntar, se dan dos versiones para que elija el usuario; no se decide por él.
 
-## 三、规格
+## 3. Especificaciones
 
-| 项 | 出发值 | 备注 |
-只写决定结构的数：时长、集数或条数、段数、字数、版本。
-不写模型时长上限与参考数（引用结构规则的"容量"）；不写死画幅（画幅按项目偏好，只写本类目对画幅的要求，如"竖版要重新构图"）。
+| Elemento | Valor de partida | Nota |
+Solo se escriben los números que deciden la estructura: duración, episodios o piezas, segmentos, caracteres, versión.
+No se escriben el límite de duración del modelo ni el número de referencias (se cita la «capacidad» de las reglas de estructura); no se fija el formato (el formato va por preferencia del proyecto; solo se escribe lo que esta categoría exige del formato, como «la vertical hay que recomponer»).
 
-## 四、结构
+## 4. Estructura
 
-| 段落 | 时长 | 占比 | 这一段要完成什么 |
-一张基准时长的表，区间首尾相接、从 0 到 100%；其他时长一句话按占比换算。
-三条硬约束。
+| Tramo | Duración | Proporción | Qué debe completar este tramo |
+Una tabla de duración de referencia; los intervalos se encajan de extremo a extremo, de 0 al 100 %; las demás duraciones se convierten por proporción en una frase.
+Tres restricciones duras.
 
-## 五、资产清单
+## 5. Lista de recursos
 
-| 类型 | 数量 | 必须做板 | 说明 |
-一句话写清：哪些生成、哪些用真实素材、哪些绝不生成。
+| Tipo | Cantidad | Hay que hacer lámina | Nota |
+Una frase clara: qué se genera, qué se usa con material real, qué nunca se genera.
 
-## 六、方法论调用
+## 6. Invocación de metodología
 
-以下文件都在 `references/methods/`。
-| 阶段 | 读 | 本类目怎么用 |
-按 S1 / S2–S3 / S4 / S5 / S6 列；"读"写到节，"怎么用"只写本类目的取值或偏离。
-最后一句：本类目用不上的方法。
+Los siguientes archivos están en `references/methods/`.
+| Fase | Leer | Cómo lo usa esta categoría |
+Se lista por S1 / S2–S3 / S4 / S5 / S6; en «leer» se llega al apartado; en «cómo lo usa» solo los valores o desviaciones de esta categoría.
+Última frase: los métodos que esta categoría no usa.
 
-## 七、制作流程
+## 7. Flujo de producción
 
-| 阶段 | 本类目做什么 | 产出 |
-S0–S7 八行都在。某阶段本类目不做，写"不做"和原因。
+| Fase | Qué hace esta categoría | Resultado |
+Las ocho filas de S0–S7 están. Si esta categoría no hace algo en una fase, escribe «no lo hace» y el motivo.
 
-## 八、验收清单
+## 8. Lista de aceptación
 
-- [ ] 可检查的条目；数字与第三、四节一致
+- [ ] Ítems comprobables; los números coinciden con las secciones 3 y 4.
 
-## 九、常见失败与修法
+## 9. Fallos frecuentes y arreglos
 
-| 症状 | 原因 | 修法 |
-只写本类目特有的；通用失败（换脸、越轴、平光、口型漂……）不写，去 [生成与返修](../methods/generationAndRevision.md) 二。
+| Síntoma | Causa | Arreglo |
+Solo los propios de esta categoría; los fallos generales (cambio de cara, eje cruzado, luz plana, deriva de labios…) no se escriben, van a [Generación y retrabajo](../methods/generationAndRevision.md), apartado 2.
 
-## 十、示例
+## 10. Ejemplo
 
-开头一句：示例只演示用法，不是模板，项目内容按实际写。
-- 需求：用户原话一句
-- 落值：第二节问完后定下的规格
-- 一句话：本类目的判据落到这个例子上是什么
-- 结构落地：按第四节基准时长，逐段写出这一条实际放什么画面和声音
-- 第一份产出：本类目 S1 或 S4 的关键产物（提示词开头、镜卡、证据表、拍点表、步骤卡……），只写一小段
-- 最容易错的一处：这个例子里最可能翻车的地方和对策
+Frase de apertura: el ejemplo solo demuestra el uso; no es una plantilla; el contenido del proyecto se escribe según lo real.
+- Requisito: una frase con las palabras textuales del usuario
+- Valores fijados: las especificaciones decididas tras las preguntas de la sección 2
+- Frase: cómo cae el criterio de esta categoría en este ejemplo
+- Estructura aterrizada: según la duración de referencia de la sección 4, escribe tramo por tramo qué imágenes y sonido lleva esta pieza de verdad
+- Primer entregable: el producto clave de S1 o S4 de esta categoría (cabecera de prompt, ficha de plano, tabla de pruebas, tabla de tiempos, tarjeta de pasos…), solo un fragmento
+- Lo más fácil de fallar: dónde es más probable que se caiga este ejemplo y la contramedida
 ```
 
-## 写作规则
+## Reglas de escritura
 
-1. **不复述方法论。** 想写一条通用规则时，先查它在不在方法论里；在，就在第六节引用；不在，先补进方法论，再引用。
-2. **同一个数只有一个值。** 第三、四、七、八节里同一项的数字必须一致；时间码区间首尾相接。
-3. **真实与生成分开。** 纪实、宣传、电商、赛事这类真实性优先的类目，写清生成只补什么；不用生成的人脸、读数、现场冒充真实。
-4. **示例要和本文数字一致。** 第十节的时间码落在第四节的区间里，规格落在第三节的范围里；示例里出现的提示词遵守所选模型的结构规则。
-5. **人话。** 按 `references/responseStyle.md` 的口气写给执行者看，不写"该方案""维度""闭环链路"。
+1. **No repitas la metodología.** Antes de querer escribir una regla general, comprueba si está en la metodología; si está, cita en la sección 6; si no está, primero complétala en la metodología y después cita.
+2. **Un mismo número, un solo valor.** En las secciones 3, 4, 7 y 8 los números del mismo ítem deben coincidir; los intervalos de código de tiempo se encajan de extremo a extremo.
+3. **Real y generado por separado.** En categorías donde la autenticidad prima (documental, promocional, e-commerce, competiciones), deja claro qué solo rellena la generación; no usar caras generadas, lecturas ni escenas reales para hacer pasar por real.
+4. **El ejemplo debe coincidir con los números de este archivo.** Los códigos de tiempo de la sección 10 caen en los intervalos de la sección 4; las especificaciones en el rango de la sección 3; los prompts que aparezcan en el ejemplo obedecen las reglas de estructura del modelo elegido.
+5. **Lenguaje llano.** Escribe en el tono de `references/responseStyle.md` para quien ejecuta; no escribas «la presente solución», «dimensión», «cadena de cierre».

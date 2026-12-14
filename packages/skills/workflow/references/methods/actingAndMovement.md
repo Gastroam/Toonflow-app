@@ -1,106 +1,106 @@
-# 表演与动作
+# Actuación y acción
 
-S4 画面里有人时读：怎么把表演和动作写成镜头里可执行的指令。表演不是情绪展示，是"想要什么、什么挡着、他为此做了什么"，摄影机只是把这件事拍下来。
+Se lee en S4 cuando hay personas en la imagen: cómo escribir la actuación y la acción como instrucciones ejecutables en el plano. La actuación no es exhibición de emociones; es «qué quiere, qué se lo impide, qué hace por ello»; la cámara solo lo filma.
 
-台词内容、声音身份、机位不在本文。人与人的距离按四区取值：亲密 < 0.5 米（爱或暴力）、个人 0.5–1.2 米（信任）、社交 1.2–3.5 米（公事、戒备）、公共 > 3.5 米（疏离、等级）；距离一变＝节拍一变。
+El contenido del diálogo, la identidad del sonido y la posición de cámara no entran en este archivo. La distancia entre personas se toma de cuatro zonas: íntima < 0,5 metros (amor o violencia), personal 0,5–1,2 metros (confianza), social 1,2–3,5 metros (asuntos, recelo), pública > 3,5 metros (distancia, jerarquía); un cambio de distancia = un cambio de tiempo.
 
-**什么时候必须过这一层**：画面里有脸、有手、有一个人站着（哪怕只是一双手）。只有纯空镜、纯环境、无人插入镜、产品特写可以跳过。
+**Cuándo hay que pasar por esta capa obligatoriamente**: en la imagen hay cara, manos o alguien de pie (aunque sean solo un par de manos). Solo se pueden saltar los planos puramente vacíos, de puro ambiente, los de inserción sin personas y los primeros planos de producto.
 
-## 一、五根支柱
+## 1. Los cinco pilares
 
-每场戏、每个角色，五根支柱缺一根表演就垮：
+En cada escena y cada personaje, si falta un pilar la actuación se derrumba:
 
-| 支柱 | 一句话 | 要能回答 |
+| Pilar | En una frase | Debe poder responder |
 |---|---|---|
-| 目标 | 打给某个对手的及物动词 | 我要他做什么 |
-| 障碍与赌注 | 外部对手、时间，或内部的骄傲 | 拿不到会失去什么，而且这让他害怕 |
-| 战术 | 逼 / 哄 / 羞辱 / 求 / 挑衅 / 交易 / 威胁 / 拖 | 失败时换哪一招 |
-| 节拍 | 用一种方式要一件事的那一段 | 2–4 个，每次变化在身体上看得见 |
-| 潜台词 | 真目标与嘴上台词之差 | 他说的和他想要的差在哪 |
+| Objetivo | Verbo transitivo dirigido a un oponente | Qué quiero que haga él |
+| Obstáculo y apuestas | Oponente externo, tiempo o orgullo interno | Qué pierdo si no lo consigo, y eso me da miedo |
+| Táctica | presionar / convencer / humillar / suplicar / provocar / regatear / amenazar / demorar | Qué jugada cambio cuando fallo |
+| Tiempo | Un tramo de pedir una cosa de una manera | 2–4; cada cambio se ve en el cuerpo |
+| Subtexto | Diferencia entre el objetivo real y el diálogo de boca | En qué se diferencia lo que dice de lo que quiere |
 
-目标必须及物："让他把钱放回桌上"可演，"他很内疚"不可演。赌注决定镜头松紧：越让角色害怕，镜头越敢往脸上推。
+El objetivo debe ser transitivo: «que devuelva el dinero a la mesa» se puede actuar; «él se siente muy culpable», no. Las apuestas deciden la holgura de la cámara: cuanto más le tengas miedo al personaje, más se atreverá la cámara a empujar hacia su cara.
 
-## 二、战术与节拍
+## 2. Táctica y tiempo
 
-一个战术演到底是死戏。活人在战术失败时会换招——从逼改成哄，从哄改成交易——换招那一下就是节拍。节拍在四处结束，每次结束都落成一次停顿、姿态变化、语速变化或视线移动：
+Un solo táctica actuado hasta el final es una escena muerta. Una persona viva cambia de jugada cuando la táctica falla — de presionar a convencer, de convencer a regatear —; el momento del cambio es el tiempo. El tiempo termina en cuatro sitios, y cada fin se materializa en una pausa, un cambio de postura, un cambio de velocidad o un movimiento de mirada:
 
-| 结束于 | 下一拍变成什么 |
+| Termina en | El siguiente tiempo se convierte en |
 |---|---|
-| 目标达成 | 换新目标，或收进下一场 |
-| 战术失败 | 换战术动词（最常见） |
-| 新信息到达 | 目标不变，筹码或风险变了 |
-| 权力偏移 | 谁占上风变了，身体与距离先变 |
+| Objetivo alcanzado | Objetivo nuevo, o se cierra en la siguiente escena |
+| Táctica fallida | Cambio del verbo de táctica (lo más frecuente) |
+| Información nueva llega | El objetivo no cambia, las fichas o el riesgo sí |
+| Desplazamiento de poder | Quién manda cambia; el cuerpo y la distancia cambian primero |
 
-十秒内行为毫无变化＝演平了；每两秒乱变一次＝没有因果。
+Diez segundos sin ningún cambio de conducta = actuación plana; cambiar cada dos veces por segundo = sin causalidad.
 
-## 三、潜台词
+## 3. El subtexto
 
-潜台词不靠演，靠"说着假台词、追着真目标"自己漏出来。从五个标记里任选两个搭进戏：不是问题的"问题"；把同一件事问两遍；话题突然切换；不合时宜的玩笑（挡住脆弱）；短得过分的回答（"行。""当然。"）。
+El subtexto no se actúa; se deja escapar «diciendo un diálogo falso y persiguiendo un objetivo real». Elige dos de cinco marcas y mételas en la escena: la «pregunta» que no es pregunta; preguntar lo mismo dos veces; cambio brusco de tema; broma fuera de lugar (que tapa la fragilidad); respuesta excesivamente corta («vale.», «claro.»).
 
-填栏测试："台词说的是＿＿，他其实想的是＿＿"，两栏必须不同。
+Prueba de las dos columnas: «el diálogo dice＿＿, en realidad piensa＿＿»; las dos columnas deben ser distintas.
 
-## 四、倾听
+## 4. Escuchar
 
-表演质量在台词之间。四条全写：
+La calidad de la actuación está entre frases. Escribe las cuatro:
 
-| 标记 | 可直接用的写法 |
+| Marca | Forma lista para usar |
 |---|---|
-| 反应早于话尾 | 他话还没说完，她的脸已经先答了。 |
-| 先有念头再有词 | 回答之前有一段看得见的停顿——他在决定说什么。 |
-| 评估的时刻 | 消息落下后她停住两秒：目光失焦，喉咙动了一下，然后才开口。 |
-| 来自对手的传染 | 他吼，她反而把声音压得更低。 |
+| La reacción va antes del final de la frase | Antes de que él termine de hablar, su cara ya ha contestado. |
+| Primero la idea, luego la palabra | Antes de responder hay una pausa visible — está decidiendo qué decir. |
+| El momento de la evaluación | Después de que cae la noticia se para dos segundos: mirada perdida, la garganta se mueve, y entonces habla. |
+| El contagio del oponente | Él grita; ella en cambio baja aún más la voz. |
 
-反应落在**对方开口之后、话尾之前**；等台词说完才反应，出来就是一张死脸。不说话的人要写"嘴唇静止，只有呼吸与眨眼"。
+La reacción cae **después de que el otro abre la boca y antes del final de la frase**; si se espera a que acabe el diálogo para reaccionar, sale una cara muerta. A quienes no hablan hay que escribirles «labios quietos, solo respiración y parpadeos».
 
-## 五、身体与眼睛
+## 5. Cuerpo y ojos
 
-**身体先于心理**，四件事写对，心理不用写：
+**El cuerpo va antes que la psicología**; si aciertas cuatro cosas, la psicología no hace falta escribirla:
 
-| 参数 | 高 / 快 | 低 / 慢 |
+| Parámetro | Alto / rápido | Bajo / lento |
 |---|---|---|
-| 重心 | 胸、下巴前送——自信、攻击 | 肩垮——疲惫、恐惧、臣服 |
-| 节奏 | 快而碎——紧张、兴奋 | 慢而省——掌控、威胁（最危险的人动得最少） |
-| 开合 | 开肩、摊开手掌 | 交叉手臂、低头 |
-| 呼吸 | 高而快——恐慌 | 低而缓——控制；憋住的呼吸＝憋住的情绪 |
+| Centro de gravedad | Pecho y barbilla hacia delante — confianza, agresión | Hombros caídos — cansancio, miedo, sumisión |
+| Ritmo | Rápido y quebrado — tensión, excitación | Lento y ahorrado — control, amenaza (la persona más peligrosa se mueve menos) |
+| Apertura | Hombros abiertos, palmas extendidas | Brazos cruzados, cabeza baja |
+| Respiración | Alta y rápida — pánico | Baja y sosegada — control; respiración contenida = emoción contenida |
 
-**每人一件手上事**，说话时手不停；最重的那个字落在他**停下**手上事的那一刻。手的每一句都要有接触对象："手指摩挲杯沿"合格，"手在动"不合格。一镜里手的主动作最多一个、次要动作最多一个；戒指、伤口这类固定物在镜末确认一次。
+**Cada persona con una cosa en las manos**; mientras habla, las manos no se paran; la palabra más caída cae en el momento en que **detiene** la cosa de las manos. Cada frase de las manos debe tener objeto de contacto: «los dedos rozan el borde del vaso» vale; «la mano se mueve», no. En un plano, la acción principal de las manos como máximo una y la secundaria como máximo una; las cosas fijas como anillos o heridas se confirman una vez al final del plano.
 
-**地位是做出来的**：高地位＝头稳、动作慢、凝视长、答前有停顿、占空间、动别人的东西；低地位＝忙乱、摸脸摸头发、话碎、赔笑、用眼睛请示。最好看的是地位的断裂：老板显出一秒恐惧，下属突然不笑了。
+**El estatus se hace**: estatus alto = cabeza firme, movimientos lentos, mirada larga, pausa antes de responder, ocupa espacio, mueve cosas de otros; estatus bajo = prisas, tocarse la cara y el pelo, frases rotas, sonrisa de disculpa, mirar pidiendo permiso con los ojos. Lo más bonito es la rotura de estatus: el jefe enseña un segundo de miedo, el subordinado deja de reír de golpe.
 
-**眼睛写得越具体越不假**，死眼是生成表演的头号破绽：
+**Cuanto más específico se escriben los ojos, menos falsos son**; los ojos muertos son el primer fallo de la actuación generada:
 
-1. 微扫视，对准他注意的人或物，不冻结在一个点上
-2. 眨眼频率随状态变：压力下急促连眨，掌控中缓慢平静
-3. 眼神光读起来是湿的、活的
-4. 受控的静止是被选择的：眨眼稀少、缓慢、有意，视线仍带意图移动
-5. 眼睛比头早半拍到达目标
-6. 换拍时眨眼频率、凝视稳定度、眼神温度一起变
+1. Microsacádidas, apuntando a la persona o el objeto de su atención; no congelados en un punto.
+2. La frecuencia de parpadeo cambia con el estado: bajo presión, parpadeos rápidos y seguidos; en control, lentos y calmados.
+3. El brillo de los ojos se lee húmedo y vivo.
+4. La quietud controlada es elegida: parpadeos escasos, lentos, intencionados, con la mirada aún moviéndose con intención.
+5. Los ojos llegan al objetivo medio tiempo antes que la cabeza.
+6. Al cambiar de tiempo, la frecuencia de parpadeo, la estabilidad de la mirada y la temperatura de la mirada cambian juntos.
 
-视线写三段路径：起点 → 途经 → 落点（画外左、画外右、某人、镜头）。看镜头与看画外一镜里二选一。
+La mirada se escribe en tres tramos: origen → por dónde pasa → destino (fuera de cuadro a la izquierda, fuera de cuadro a la derecha, alguien, la cámara). Mirar a la cámara y mirar fuera de cuadro: una de dos por plano.
 
-**镜头越紧，动作越少**：大特写只剩眼睛和念头。
+**Cuanto más cerrado el plano, menos acciones**: en el gran primer plano solo quedan ojos y pensamientos.
 
-## 六、把情绪写成可表演的指令
+## 6. Escribe las emociones como instrucciones actuables
 
-模型渲染不了抽象词。"她很悲伤"等于把表演交给模型猜；要写成**哪个部位、什么顺序、到什么程度**：
+El modelo no puede renderizar palabras abstractas. «Ella está muy triste» es entregar la actuación a la suerte del modelo; hay que escribir **qué parte, en qué orden, hasta qué grado**:
 
-- 每个情绪词都能指到一个部位（眼睑、嘴角、下颌、喉结、肩线、呼吸、手指）；指不到就不合格。
-- 每个抽象词至少换成两个物理项，其中至少一次写到眼睛或眼睑。
-- 表情要有时间结构：**起始状态 → 触发点 → 第二状态 → 收尾姿态**。触发点必须是画面里的事件（举杯、对视、台词落点），不能是"她想到了什么"。
+- Cada palabra de emoción debe apuntar a una parte (párpados, comisuras, mandíbula, nuez, línea de hombros, respiración, dedos); si no apunta, no vale.
+- Cada palabra abstracta se cambia por al menos dos elementos físicos, y al menos una vez se toca el ojo o el párpado.
+- La expresión tiene estructura temporal: **estado inicial → punto de gatillo → segundo estado → postura de cierre**. El gatillo debe ser un evento en la imagen (brindar, mirarse, punto de caída de la frase); no puede ser «en algo se le ocurrió».
 
-> 表情：平静、眼睑半垂；她把酒杯举到唇边却没有喝，右嘴角先于左嘴角慢慢扬起一点克制的笑；随后目光越过镜头，笑容淡去，停在静止的等待姿态。
+> Expresión: serena, párpados a media asta; ella lleva la copa a los labios pero no bebe; la comisura derecha se levanta antes que la izquierda en una sonrisa contenida; después la mirada cruza la cámara, la sonrisa se desvanece y se queda en la postura de espera inmóvil.
 
-动作写"类型 + 幅度 + 速度"：小是克制，大是爆发；慢给观众读细节的时间，快是能量或惊慌。移动写清**方向、移动中面朝哪、停下后面朝哪**，再补一句锁身（"身体不转向，脸与胸口全程朝向对方"）——只写"后退一步"，会被读成先转身再后退。移动和运镜不要同时激烈。
+La acción se escribe como «tipo + amplitud + velocidad»: poco es contención, mucho es estallido; lento da tiempo al espectador a leer el detalle, rápido es energía o pánico. En el movimiento se deja claro **dirección, hacia dónde mira en movimiento, hacia dónde mira al pararse**, y añade una frase de bloqueo del cuerpo («el cuerpo no gira; cara y pecho hacia el otro en todo momento») — si solo escribes «retrocede un paso», se leerá como primero gira y luego retrocede. El movimiento y el movimiento de cámara no deberían ser intensos a la vez.
 
-非说话的角色也要至少一句身体指令，否则会变成雕像。
+Los personajes que no hablan también necesitan al menos una instrucción corporal; si no, se convertirán en estatuas.
 
-**写实短剧与非写实漫剧的表演分寸不同**：竖屏写实短剧画幅窄、节奏密，靠眼神微变化加贴身强戏剧动作（攥紧纸张、把文件拍上桌面、撤步避开触碰、抬起的手停在半空）外化交锋，少排绕场踱步等吃画幅的碎步；非写实漫剧减少生活化琐碎小动作，把篇幅集中给"起势—爆发—定住"的关键姿态剪影与放大一档的反应对比，画风允许时可在喜剧缓冲拍做夸张表情反应，但正剧对峙仍要守住重心、距离与视线因果，也不改动画风锁定的头身比例。
+**El tacto del actor difiere entre el cortometraje vertical realista y el drama animado no realista**: en el vertical realista el encuadre es estrecho y el ritmo denso; la confrontación se exterioriza con microcambios de mirada y acciones dramáticas pegadas (apretar el papel, golpear el expediente sobre la mesa, retroceder para esquivar el contacto, la mano levantada que se detiene en el aire); se evitan los pasos menudos que comen encuadre como dar vueltas. En el drama animado se reducen los gestos cotidianos menudos y se concentra el espacio en las siluetas clave de «arranque — estallido — congelación» y en un escalón más de contraste de reacciones; cuando el estilo visual lo admite, en los tiempos de respiro cómico se pueden hacer expresiones exageradas, pero en el enfrentamiento serio se siguen sosteniendo centro de gravedad, distancia y causalidad de la mirada, y tampoco se cambian las proporciones de cabeza y cuerpo que fija el estilo visual.
 
-## 七、角色主档
+## 7. Ficha maestra del personaje
 
-反复出现的角色写一份**表演主档**：150–220 字，一段，写一次，之后每场改写进当下。外形归资产板，音色另写一条固定的音色块，都不进主档。
+Los personajes que salen repetidamente llevan una **ficha maestra de actuación**: 150–220 caracteres, un párrafo, se escribe una vez y en cada escena se reescribe a lo de ese momento. El aspecto va en la lámina de recursos; el timbre va en un bloque de timbre fijo aparte; ninguno de los dos entra en la ficha maestra.
 
-八条写法：只写可观察行为（不写"他很紧张"，写颤抖的下唇、沉重的吞咽）；每个习惯带扳机（`习惯 + 何时 / 为何`——没有扳机的习惯是装饰）；步态有名字并拆开重心、步幅、躯干、头；至少一个"但当……时"的转折；恰好一个软化对象；不写服装、相机、颜色；体格承载经历。
+Ocho formas de escribirla: solo conducta observable (no «está nervioso», es el labio inferior tembloroso y la deglución pesada); cada hábito con detonante (`hábito + cuándo / por qué` — un hábito sin detonante es decoración; la marcha lleva nombre y se descompone en centro de gravedad, zancada, torso, cabeza; al menos un giro de «pero cuando…»; exactamente un objeto de suavización; sin ropa, cámara ni color; la complexión carga la experiencia.
 
 ```text
 ［名字］，［年龄、体格、姿态——身体就是他经历的记录］。［一句话的内在动力，解释他为什么这样动］。
@@ -111,98 +111,98 @@ S4 画面里有人时读：怎么把表演和动作写成镜头里可执行的�
 ［可选：唯一能让他的脸真正软下来的人或物］。
 ```
 
-**每场改写，不照贴**：主档回答"他是谁"，照贴的结果是角色永远同一个姿态。五个转换：步态用不上就转移能量（坐进沙发的踱步者，变成不安的微晃、撕纸）；习惯保留扳机只换外壳；眼睛重新对准本场目标；节拍做成可见事件；声音一个字不动。只写在场角色；写成一个流畅段落。
+**Se reescribe en cada escena, no se pega tal cual**: la ficha maestra responde a «quién es»; pegarla tal cual deja al personaje siempre en la misma postura. Cinco conversiones: si la marcha no sirve, transfiere la energía (el que daba vueltas sentado se convierte en un microbalanceo incómodo, en romper papel); el hábito conserva el detonante y solo cambia la cáscara; los ojos se rearientan al objetivo de esta escena; los tiempos se convierten en eventos visibles; el sonido no cambia ni una palabra. Solo los personajes presentes; escrito como un párrafo fluido.
 
-## 八、群戏
+## 8. Escena de grupo
 
-同步的群戏一眼就假——真人以波的形式反应：
+Una actuación sincronizada de grupo se ve falsa de un vistazo; las personas reaccionan en forma de ola:
 
-- **反应错开**：一个人先懂，第二个半拍后懂，第三个没懂。
-- **每个事件之后，给看见它的那张脸**——反应比动作值钱。
-- **威胁出现时全部停下**：喧闹到静止的对比就是标点。
-- **移动＝动机**：贴近（升级）/ 转过身（轻蔑或藏脸）/ 别人坐着自己站着（夺取支配）/ 冲突中坐下（反直觉的权力）/ 停在门口（决定的临界点）。
-- **退化会累积**：被磨耗的角色把磨损扛在身上（更灰、更重、反应更慢），不在场与场之间重置。
+- **Reacción escalonada**: uno entiende primero, el segundo medio tiempo después, el tercero no ha entendido.
+- **Después de cada evento, la cara que lo vio** — la reacción vale más que la acción.
+- **Cuando aparece la amenaza, todos se paran**: el contraste entre alboroto y quietud es la puntuación.
+- **Moverse = motivo**: acercarse (escalar) / darse la vuelta (desprecio u ocultar la cara) / alguien sentado y otro de pie (usurpar dominio) / sentarse en medio de un conflicto (poder contraintuitivo) / pararse en la puerta (umbral de la decisión).
+- **La degradación se acumula**: el personaje desgastado lleva el desgaste encima (más gris, más pesado, reacciones más lentos); no se resetea entre escena y escena.
 
-## 九、怎么判"演得假"
+## 9. Cómo juzgar «la actuación se ve falsa»
 
-看片时先给症状编号，不许写"感觉假"；查表取修法；一次只修一种。
+Al ver la pieza, primero numera los síntomas; no se permite escribir «se siente falso»; consulta la tabla y toma el arreglo; una sola corrección cada vez.
 
-| 症状 | 原因 | 修法 |
+| Síntoma | Causa | Arreglo |
 |---|---|---|
-| 脸直接"做"情绪 | 把情绪当表演目标 | 把脸从任务里拿开，写目标，给手上一件事 |
-| 第一秒就在演结局 | 角色被写成知道结局 | 只写他此刻知道的 |
-| 对方说话时一张空脸 | 反应没有提前 | 反应落在对方开口之后、话尾之前 |
-| 全场一个颜色 | 单一战术 | 标节拍，每拍换一个战术动词 |
-| 说"大"就张开手 | 手势在图解台词 | 手势先于想法、与台词相反，或者没有 |
-| 无铺垫的眼泪、暴怒 | 情绪没有代价与阶梯 | 从克制到破防搭梯子 |
-| 混混有舞者体态 | 体态没从经历推出 | 先定重心、节奏、磨损 |
-| 街头角色说书面语 | 语言没有身份的杂质 | 打断、吞尾音、重复 |
-| 眯眼、慢转头、威胁停顿 | 威胁被演成仪式 | 威胁日常化，暴力没有前奏 |
-| 所有人同时同幅反应 | 群演被当成一个开关 | 反应成波，强度各异 |
-| 静默里什么都没发生 | 静默里没装事件 | 填评估或手上事，填不上就剪 |
-| 强事件后立刻恢复 | 状态被当成开关 | 状态有惯性，余波带进下一拍 |
-| 表演在向观众眨眼 | 演员不相信情境 | 完全相信；喜剧当正剧演 |
-| 大特写上满脸小动作 | 用大动作填小画幅 | 越紧越少动 |
-| 凝视、不眨眼、眼神发干 | 眼睛没有微行为 | 按五节写眼睛六条 |
-| 写"没人动"得到冻帧 | 没有可拍的微事件 | 每 1–2 秒一个可见微事件 |
+| La cara «hace» la emoción directamente | Se tomó la emoción como objetivo de actuación | Saca la cara de la tarea; escribe el objetivo; da una cosa en las manos |
+| Desde el segundo actúa el desenlace | Se escribió al personaje como si supiera el final | Escribe solo lo que él sabe en este momento |
+| Cara vacía mientras el otro habla | La reacción no se adelantó | La reacción cae después de que el otro abre la boca y antes del final de la frase |
+| Toda la escena de un solo color | Táctica única | Marca los tiempos; en cada tiempo cambia el verbo de táctica |
+| Al decir «grande» abre las manos | El gesto está ilustrando el diálogo | El gesto va antes que la idea, o en contra del diálogo, o no hay |
+| Lágrimas y rabia sin preparación | La emoción sin coste ni escalera | Construye la escalera desde la contención hasta la caída de la defensa |
+| El matón con postura de bailarín | La postura no sale de la experiencia | Primero fija centro de gravedad, ritmo y desgaste |
+| Un personaje de calle habla en registro culto | El idioma sin impurezas de identidad | Cortes de palabra, sonidos tragados, repeticiones |
+| Mirada entrecerrada, cabeza que gira lenta, pausas de amenaza | La amenaza actuada como ritual | La amenaza cotidiana; la violencia sin preámbulo |
+| Todos reaccionan a la vez y con la misma amplitud | Los extras como un interruptor | Reacción en ola, intensidades distintas |
+| En el silencio no ocurre nada | El silencio sin evento | Rellena con evaluación o cosa en las manos; si no encaja, recorta |
+| Recuperación inmediata tras un evento fuerte | El estado como interrupto | El estado tiene inercia; la cola entra en el siguiente tiempo |
+| La actuación le guiña el ojo al espectador | El actor no cree en la situación | Cree del todo; la comedia se actúa como drama |
+| En el gran primer plano la cara llena de gestos | Llenar el encuadre pequeño con acciones grandes | Cuanto más cerrado, menos movimiento |
+| Mirada fija, sin parpadear, ojos secos | Ojos sin microcomportamiento | Los seis puntos de ojos de la sección 5 |
+| Escribir «nadie se mueve» y sale un fotograma congelado | No hay microevento que filmar | Un microevento visible cada 1–2 segundos |
 
-发布看两档：**≤ 2 分重写，主镜瞄准 ≥ 4 分**。
+Para publicar se puntuó en dos niveles: **≤ 2 puntos, reescribir; apuntar a ≥ 4 en el plano principal**.
 
-| 分 | 状态 | 判据 |
+| Puntos | Estado | Criterio |
 |---|---|---|
-| 0 | 人体模型 | 台词念了，行为没有 |
-| 1 | 朗诵者 | 被指示出来的情绪，在图解的身体 |
-| 2 | 勤奋者 | 目标能猜出来，但只有一个战术、反应迟、停顿是空的 |
-| 3 | 匠人 | 目标与节拍成立、会听对手；缺潜台词、缺意外的选择 |
-| 4 | 活人 | 连续行为、对比的战术、与台词分离的潜台词、反应先于台词、至少一个意外但真实的选择 |
-| 5 | 磁铁 | 4 全都有，并且同时演两件真话（道歉又在辩护） |
+| 0 | Maniquí | Se dicen las frases, no hay conducta |
+| 1 | Recitador | Emoción indicada, cuerpo ilustrando |
+| 2 | Aplicado | El objetivo se adivina, pero una sola táctica, reacciones lentas, pausas vacías |
+| 3 | Artesano | Objetivo y tiempos se sostienen, sabe escuchar al oponente; falta subtexto, falta una elección inesperada |
+| 4 | Persona viva | Conducta continua, tácticas en contraste, subtexto separado del diálogo, reacción antes del diálogo, al menos una elección inesperada pero real |
+| 5 | Imán | Todo lo del 4, y además actúa a la vez dos verdades (pide disculpas y a la vez se defiende) |
 
-## 十、运动机制
+## 10. Mecánica del movimiento
 
-模型不知道质量，除非把质量翻译成运动。每个位移说得出**施力者、受力者、反作用**；至少一个接触点写到几何级（手在哪、脚踩哪、物体靠哪）；布料与头发永远比身体晚半拍，然后回落。
+El modelo no conoce la masa, a menos que traduzcas la masa en movimiento. Cada desplazamiento debe poder decir **quién fuerza, quién recibe, la reacción**; al menos un punto de contacto escrito a nivel geométrico (dónde está la mano, dónde pisa el pie, de qué se apoya el objeto); la tela y el pelo siempre medio tiempo detrás del cuerpo, y luego caen de vuelta.
 
-**机制链不缺环**：
+**La cadena mecánica sin eslabones que falten**:
 
-- 走：脚跟触地 → 重量转移 → 髋部移动 → 前掌蹬地 → 身体沉降
-- 跑：真实触地、抬膝、反向摆臂、躯干前倾、步幅变化
-- 持重物：手臂承重、手腕随质量转、加速与减速、轨迹连续
-- 液体：附着、滴落、积聚、染色，抛物线，留下湿痕
-- 粒子：顺风，前中后三层
+- Caminar: talón al suelo → traslación de peso → cadera avanza → empuje del metatarso → el cuerpo se hunde
+- Correr: apoyo real, rodilla arriba, brazos en contra, torso inclinado, cambio de zancada
+- Objeto pesado: brazo que soporta, muñeca que gira con la masa, aceleración y desaceleración, trayectoria continua
+- Líquido: adherencia, goteo, acumulación, mancha, parábola, deja rastro húmedo
+- Partículas: con el viento, en tres capas (delantera, media, trasera)
 
-**接触五段**（打斗、碰撞、搬运按顺序写）：
+**Los cinco tramos del contacto** (lucha, colisión, carga, en orden):
 
-| 段 | 必写 |
+| Tramo | Debe escribirse |
 |---|---|
-| 接触前 | 重心转移、发力肢蓄力（没有蓄力，命中像贴图） |
-| 接触点 | 手在哪、脚踩哪、物体靠哪 |
-| 形变 | 攻击手臂先压缩再伸展；物件受压弯下、松手回弹、余震一次 |
-| 反作用 | 受力者躯干折叠后退约 40 厘米；落地弯膝、重量沉进地面 |
-| 余波 | 尘土碎屑、布料头发晚半拍回落；压痕留在原地，带到下一镜 |
+| Antes del contacto | Traslación de peso, carga del miembro que fuerza (sin carga, el impacto parece un pegado) |
+| Punto de contacto | Dónde está la mano, dónde pisa el pie, de qué se apoya el objeto |
+| Deformación | El brazo atacante se comprime primero y después se extiende; el objeto se curva al presionar, rebota al soltar, un eco de onda |
+| Reacción | El torso del que recibe se pliega y retrocede unos 40 cm; al caer, rodillas dobladas, el peso se hunde en el suelo |
+| Cola | Polvo y escombros, tela y pelo caen medio tiempo después; la marca se queda en el sitio y se lleva al siguiente plano |
 
-**写状态，不写过渡。** 判据：这段运动能不能用"某一拍"复述？能，写机制链；只是"从 A 到 B 的过程"，写已到达的状态。想要拔枪，写"已经是拔枪中段：枪已离开腰带，枪口正在抬起"，否则得到手在腰上摸索、枪没出来。
+**Escribe estados, no transiciones.** Criterio: ¿este tramo de movimiento se puede resumir «en un tiempo»? Si sí, escribe la cadena mecánica; si solo es «el proceso de A a B», escribe el estado ya alcanzado. Si quieres desenvainar, escribe «ya en plena fase de desenvainar: el arma ha salido del cinturón, la boca se está levantando»; si no, saldrá la mano tanteándose en la cintura y el arma sin salir.
 
-**时间块切动作**：一个时间块只做一个动作（"边后退边前进"不合格）；整镜动作总量不超过可用时长；变速必须声明（"全程实时"或"只在冲击瞬间放慢到四成"）。
+**Bloques de tiempo que cortan la acción**: un bloque de tiempo hace una sola acción («retrocediendo y avanzando a la vez» no vale); el total de acciones del plano no supera la duración disponible; los cambios de velocidad se declaran («tiempo real en todo» o «solo en el instante del impacto al 40 %»).
 
-## 十一、物理：逐材质写行为
+## 11. Física: comportamiento por material
 
-物理块是一串**逐材质的行为句**，不是一句"重力真实、质感厚重"。湿与干分开写；三类接触各一条；写机制句不写观感句（"湿帽衫粘着身体往下坠"能执行，"重力真实"只能被猜）；后果留到下一镜。
+El bloque de física es una tira de **frases de comportamiento por material**, no una frase de «gravedad real, textura pesada». Húmedo y seco se escriben por separado; una frase por cada una de las tres categorías de contacto; frases de mecanismo, no de apariencia («la sudadera mojada se pega al cuerpo y cae» es ejecutable; «gravedad real» solo se puede adivinar); las consecuencias quedan para el siguiente plano.
 
-| 材质 / 接触 | 写法 |
+| Material / contacto | Cómo se escribe |
 |---|---|
-| 湿布料 | 粘着皮肤、拖、坠着走；褶皱积在关节处 |
-| 干布料 | 翻动、鼓起、回落；衣角比身体慢半拍 |
-| 湿头发 | 一缕缕慢慢剥离，发梢拖在水面上 |
-| 干头发 | 随动、回弹、落定 |
-| 水 | 挂在表面、聚成股、滴落；砸进水面立起水冠、散出水环；留下湿痕慢慢变暗 |
-| 金属 | 受压弯下、松手回弹、余震一次 |
-| 木 | 受压微微形变，榫卯一声轻响，人起身后回弹 |
-| 鞋底—地面 | 鞋底咬住地面压出印子，砂石往两侧散 |
-| 手—物 | 手掌压进物件，指节发白 |
-| 身体—家具 | 家具被压出形变、往受力方向偏；压痕留在原地 |
+| Tela mojada | Se pega a la piel, arrastra, cae arrastrándose; los pliegues se acumulan en las articulaciones |
+| Tela seca | Se vuelve, se abomba, cae de vuelta; el bajo de la prenda medio tiempo detrás del cuerpo |
+| Pelo mojado | Mechones que se separan despacio, las puntas arrastran sobre el agua |
+| Pelo seco | Sigue el movimiento, rebota, se asienta |
+| Agua | Se cuelga de la superficie, forma mechones, gota; al caer levanta corona y anillo; deja rastro húmedo que oscurece despacio |
+| Metal | Se curva al presionar, rebota al soltar, un eco de onda |
+| Madera | Se deforma levemente al presionar, un clic suave de la junta, rebota cuando la persona se levanta |
+| Suela — suelo | La suela muerde el suelo y deja huella, la arena se dispersa a los lados |
+| Mano — objeto | La palma se hunde en el objeto, los nudillos se ponen blancos |
+| Cuerpo — mueble | El mueble se deforma y se inclina hacia donde se ejerce la fuerza; la marca se queda en el sitio |
 
-两段可以直接加的料：
+Dos ingredientes que se pueden añadir directamente:
 
-- **打击感**（只用于动作、打斗）：接触那一刻 1–2 帧白闪、3 帧顿帧、短暂震屏；攻击手臂先压缩再伸展；受力者躯干折叠后退；尘土碎屑、细拖尾。
-- **空气分层**（只用于大外景、建立镜头）：空气约占画面一半；分三层明度——高层薄云最暗、中层雾带居中、地平线亮带最亮；水面倒影重复这三层。
+- **Sensación de impacto** (solo para acción y lucha): en el instante del contacto 1–2 fotogramas de destello blanco, 3 fotogramas de congelación, temblor breve de pantalla; el brazo atacante se comprime y extiende; el torso del que recibe se pliega y retrocede; polvo, escombros y estela fina.
+- **Estratificación del aire** (solo para exteriores grandes y planos de establecimiento): el aire ocupa cerca de la mitad de la imagen; tres capas de luminosidad — nubes altas lo más oscuro, banda de niebla intermedia en el centro, franja de horizonte lo más claro; el reflejo del agua repite estas tres capas.
 
-动物步态与人群个体行为没有可靠写法，按因果、重量、接触三件套近似，不编四足步态。
+La marcha de los animales y la conducta individual de las multitudes no tienen forma fiable de escribir; se aproximan con el trío de causalidad, masa y contacto; no se inventen marchas de cuatro patas.

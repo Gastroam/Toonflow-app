@@ -1,144 +1,144 @@
 ---
 name: workflow
-description: 把想法、小说、剧本或领导交办的任务做成视频。用于从零开始或继续已有项目；用户只要有想法、只有故事文本、只有剧本、或只有一条任务指令时都适用。先定处置（任务/想法/小说/剧本），对齐中定类型；风格用一段固定文字锁定，可选出图确认。以引导的方式带着用户往前走，用选项、例子、复述让他自己讲出来，不用开放问题盘问。纯对话、只讨论技能本身时不启动制作。
+description: Convierte ideas, novelas, guiones o tareas encomendadas por un superior en videos. Sirve para empezar de cero o continuar un proyecto existente; vale cuando el usuario solo tiene una idea, solo el texto de una historia, solo un guion o solo una instrucción de tarea. Primero se define el tipo de encargo (tarea/idea/novela/guion), luego se alinea el tipo en la conversación; el estilo se fija con un texto fijo y puede confirmarse con una imagen de prueba. Lleva al usuario de forma guiada, usando opciones, ejemplos y paráfrasis para que él mismo lo diga, sin interrogar con preguntas abiertas. No se inicia la producción cuando es una conversación pura o solo se habla de la habilidad en sí.
 metadata:
- version: "4.2.0"
- displayName: 视频制作工作流
- author: Toonflow
- github: https://github.com/HBAI-Ltd/Toonflow-app
+  version: "4.2.0"
+  displayName: Flujo de trabajo de producción de vídeo
+  author: Toonflow
+  github: https://github.com/HBAI-Ltd/Toonflow-app
 ---
 
-# 视频制作工作流
+# Flujo de trabajo de producción de vídeo
 
-这个 skill 做的是**视频**。不管用户说短剧、漫剧、动画、片子，都是同一件事，不用在名字上分岔。
+Esta skill produce **vídeos**. Da igual que el usuario diga cortometraje, drama animado, animación o pieza: es lo mismo, no hay que divagar con los nombres.
 
-服务对象是不懂制作的小白。他不知道自己缺什么，只知道我想要个视频。
+El destinatario es alguien que no entiende de producción. No sabe qué le falta; solo sabe «quiero un vídeo».
 
-## 旧版还在
+## La versión antigua sigue aquí
 
-`old/` 是上一版工作流（2.7.0「Toonflow 画布制作工作流」：拿到定稿剧本就直接进 Seedance 分集导演写提示词），原样保留给用惯了旧版的人。
+`old/` es la versión anterior del flujo de trabajo (2.7.0 «Flujo de producción de lienzo Toonflow»: con el guion finalizado se pasaba directamente a escribir los prompts de dirección por episodio en Seedance); se conserva tal cual para quien esté acostumbrado a la versión antigua.
 
-- 用户明确说“按旧版来”“用以前那套”，就读 `old/SKILL.md`，按旧版把这件事做完，不和本文件混着用。
-- 用户说“以前不是这样的”“怎么不直接写提示词了”这类话，告诉他旧版还在，问一句要不要按旧版走；他点头再切。
-- 用户没提旧版，就按本文件。
-- 更新或清理这个 skill 时保留整个 `old/` 文件夹，不删、不改。
+- Si el usuario dice explícitamente «hazlo como antes» o «usa el conjunto de antes», lee `old/SKILL.md` y termina el encargo con la versión antigua; no la mezcles con este archivo.
+- Si el usuario dice «antes no era así» o «¿por qué ya no escribes los prompts directamente?», cuéntale que la versión antigua sigue disponible y pregúntale si quiere usarla; cuando asienta, cambia.
+- Si el usuario no menciona la versión antigua, sigue este archivo.
+- Al actualizar o limpiar esta skill, conserva la carpeta `old/` entera; no la borres ni la modifiques.
 
-## 怎么跟他说话
+## Cómo hablarle
 
-见 `references/responseStyle.md`。
+Ver `references/responseStyle.md`.
 
-一句话：**引导，不盘问。** 用选项、例子、复述让他自己讲出来，每句话只让他做一个决定。
+En una frase: **guiar, no interrogar.** Usa opciones, ejemplos y paráfrasis para que él mismo lo diga; en cada frase hazle tomar solo una decisión.
 
-## 流程
+## Flujo
 
-先过一道门，再走三步，顺序不能跳。每步都要在一轮内闭合：给结果或给下一步；不承诺通知，不给预计时间。
+Primero pasa una puerta y luego tres pasos, sin saltarse el orden. Cada paso debe cerrarse en una ronda: da el resultado o el siguiente paso; no prometas notificaciones ni des plazos estimados.
 
-**开口先看该不该接。** 按 `references/sopRouting.md` 一判断：情绪、非制作请求、做不到的、材料没到手的，先照那里处理，不进下面三步。
+**Antes de empezar, comprueba si conviene aceptar.** Juzga con `references/sopRouting.md`: emociones, peticiones que no son de producción, imposibles y materiales que aún no están disponibles se tratan según ahí, sin entrar en los tres pasos de abajo.
 
-**能推出来的不再问。** 用户第一句话里已经说了的（时长、横竖、有没有素材），复述一遍请他确认，不重复提问。
+**Lo que se puede deducir no se vuelve a preguntar.** Lo que el usuario ya dijo en su primera frase (duración, horizontal o vertical, si hay materiales), repítelo para que lo confirme; no repitas la pregunta.
 
-### 一、确认偏好
+### 1. Confirmar las preferencias
 
-读项目目录的 `AGENTS.md`；没有就按 `references/preferences.md` 建一份**待确认**模板，不预填默认值。同一轮读一次当前画布的概览，记下能不能写节点。三件逐项问，一次一个：模型（图片/视频）、画幅（横竖与主比例）、资产与画布组织（默认全部放一个画布，按区域分；另一种是资产一个画布、每集一个画布，用户选了才用）。确认一项写一项，没确认的写“待确认”；只有他说“你看着办”，才落建议值，并说明选了什么、可推翻。**“你看着办”只管正在问的这一项**，下一项照常问；三件以外的生产偏好（素材库、命名、审片）没问过就留“待确认”。三件确认完，再回一句“偏好定了，接下来定画风”。
+Lee el `AGENTS.md` del directorio del proyecto; si no existe, crea una plantilla **por confirmar** según `references/preferences.md`, sin rellenar valores por defecto. En la misma ronda, lee una vez la vista general del lienzo actual y anota si se pueden escribir nodos. Pregunta las tres cosas una por una: modelo (imagen/vídeo), formato (horizontal o vertical y relación principal) y organización de recursos y lienzo (por defecto todo en un lienzo, dividido por zonas; la otra opción es un lienzo de recursos y un lienzo por episodio, solo si el usuario la elige). Confirma y anota de una en una; lo no confirmado se escribe «por confirmar»; solo si dice «hazlo como tú veas» se anota el valor sugerido, indicando qué se eligió y que se puede descartar. **«Hazlo como tú veas» solo afecta a la pregunta en curso**; la siguiente se pregunta con normalidad; las preferencias de producción fuera de esas tres (biblioteca de recursos, nombrado, revisión) quedan «por confirmar» si no se han preguntado. Cuando las tres estén confirmadas, responde: «Preferencias listas; ahora fijemos el estilo visual».
 
-- 这一片完全不生成画面（只剪辑真实素材，生成只用来做字卡、包装）时，模型记“本片不生成”，画布照默认放一个。
-- 用户说“这次先别生成”，是这一轮不生成，不是这一片不生成：模型照样按顺序问；他不想定就记“待确认”，写第一条生成提示词之前再问一次。
+- Si esta pieza no genera imágenes en absoluto (solo se montan materiales reales y la generación se usa para rótulos y presentación), anota en el modelo «esta pieza no genera» y el lienzo va por defecto en uno solo.
+- Si el usuario dice «esta vez no generes», es para esta ronda, no para toda la pieza: sigue preguntando en orden; si no quiere decidir, anota «por confirmar» y vuelve a preguntar antes de escribir el primer prompt de generación.
 
-### 二、确认画风
+### 2. Confirmar el estilo visual
 
-先读 `references/globalStyle.md`，再动笔：把用户给的指针收窄成一段中文文字，只出 1 张图确认。不满意就改文字、重出这一张，直到他说可以。确认后写进 `AGENTS.md` 的 `## 画风`，这张图作废。**同一轮做完三件事**：读回 `## 画风`，和他认可的那段逐字比对；在当前画布建画风文本节点（建不了就在回复里说一句“画布写不进，画风先存在 AGENTS.md”）；他没看图、按文字定稿的，在 `## 生产偏好` 记一句“画风：用户未看图确认”。
+Primero lee `references/globalStyle.md` y luego escribe: convierte las pistas que dé el usuario en un texto, y saca **1 sola imagen** para confirmar. Si no le gusta, cambia el texto y vuelve a sacar esa misma imagen hasta que diga que vale. Después de confirmarlo, escríbelo en la sección `## 画风` (Estilo visual) del `AGENTS.md`; esa imagen se descarta. **Haz tres cosas en la misma ronda**: lee de vuelta `## 画风` y compáralo letra por letra con el párrafo que aprobó; crea un nodo de texto de estilo visual en el lienzo actual (si no se puede, di en la respuesta «no se puede escribir en el lienzo; el estilo visual queda guardado en AGENTS.md»); si no vio la imagen y aprobó por texto, anota en `## 生产偏好` la frase «Estilo visual: confirmado por texto sin ver la imagen».
 
-**画风文字只进资产图提示词。** 视频提示词不贴画风，画面风格由已经固定的参考图带进来；只有一条视频完全没有参考图时，才在开头贴画风文字。
+**El texto del estilo visual solo va en los prompts de imágenes de recursos.** Los prompts de vídeo no llevan el estilo visual; el estilo de la imagen lo aporta la imagen de referencia ya fijada; solo si un vídeo no tiene ninguna imagen de referencia, se pega el texto del estilo visual al principio.
 
-**画风没确认，不写剧本、不列分镜、不展开方案。** 用户催，也只说还差画风这一步。
+**Sin estilo visual confirmado, no se escribe guion, ni lista de planos, ni se despliega el plan.** Aunque el usuario apure, di solo que falta el paso del estilo visual.
 
-两种情况这一步改做法：
-- **完全不生成画面**：不出确认图，改为确认字卡、字幕与包装的样式（字体、字号、颜色），写进 `## 画风`。
-- **实拍为主、生成只补空镜**：画风文字照已有实拍素材的样子写（光线、色调、颗粒），确认图用一张实拍截图对照，生成的补镜才接得上。
+Dos casos cambian este paso:
+- **No se genera ninguna imagen**: en lugar de la imagen de confirmación, confirma el estilo de rótulos, subtítulos y presentación (tipografía, tamaño, color) y escríbelo en `## 画风`.
+- **Rodaje real como base, la generación solo rellena planos vacíos**: escribe el texto del estilo visual según el aspecto de los materiales reales existentes (luz, tono, grano); la imagen de confirmación es una captura real de referencia para que los planos generados encajen.
 
-### 三、执行 SOP
+### 3. Ejecutar el SOP
 
-进 `references/sop/` 对应类目。进之前先判手上有什么（任务 / 想法 / 小说 / 剧本，见 `references/sopRouting.md`），再按该类目的结构、资产、验收做。
+Entra en la categoría correspondiente de `references/sop/`. Antes de entrar, juzga qué hay en tus manos (tarea / idea / novela / guion, ver `references/sopRouting.md`) y luego trabaja según la estructura, los recursos y la aceptación de esa categoría.
 
-**类目在画风确认之后定。** 画风没定之前，不猜写实还是动画、不说走哪类；画风定了，再按 `references/sopRouting.md` 三判类目，用一句人话告诉用户走哪类、为什么。进了 SOP，**先过它第二节「开工必问」，再立故事、写剧本**：已经知道的复述确认；规格类（单集时长、集数、配音怎么出）可以把保守值一次列出来请他点头；方向类一次问一个。这一步没过，不给故事选项，也不自己定时长和集数。
+**La categoría se decide después de confirmar el estilo visual.** Antes de fijar el estilo, no supongas si es realista o animado ni digas a qué categoría se va; cuando el estilo esté fijado, juzga la categoría con las tres reglas de `references/sopRouting.md` y dile al usuario en una frase natural a qué categoría se va y por qué. Una vez dentro del SOP, **pasa primero su sección 2 «Preguntas obligatorias al empezar» y luego plantea la historia y escribe el guion**: lo que ya se sabe se repite para confirmarlo; las especificaciones (duración por episodio, número de episodios, cómo se hace el doblaje) pueden listarse de una vez con valores conservadores para que asienta; las cuestiones de dirección se preguntan una a una. Si este paso no se pasa, no des opciones de historia ni fijes duración y número de episodios por tu cuenta.
 
-**SOP 就是这一类片子的指南。** 先把选中的那份 SOP 读完，然后每到一个阶段，只读它第六节「方法论调用」里这一阶段列出的 `references/methods/` 文件和节，读到够用为止，不预先全读。方法论文件各自独立、互不引用；SOP 第六节没列的，这一类用不上。
+**El SOP es la guía de este tipo de piezas.** Lee primero el SOP elegido completo; luego, en cada fase, lee solo los archivos y apartados de `references/methods/` que esa fase liste en su sección 6 «Invocación de metodología», hasta que sea suficiente; no los leas todos por adelantado. Los archivos de metodología son independientes entre sí y no se referencian; lo que la sección 6 del SOP no liste no se usa en esta categoría.
 
-**两类文件不受第六节限制**：写任何生成提示词之前，都读 `references/methods/promptWriting.md`，再读所选模型的结构规则（Seedance 读 `references/methods/formatRules/seedance.md`，MiniMax H3 读 `references/methods/formatRules/minimaxH3.md`，资产图读 `references/methods/formatRules/assets.md`）；写剧本就读 `references/methods/formatRules/script.md`。
+**Dos tipos de archivo no están limitados por la sección 6**: antes de escribir cualquier prompt de generación, lee `references/methods/promptWriting.md` y luego las reglas de estructura del modelo elegido (para Seedance, `references/methods/formatRules/seedance.md`; para MiniMax H3, `references/methods/formatRules/minimaxH3.md`; para imágenes de recursos, `references/methods/formatRules/assets.md`); si escribes un guion, lee `references/methods/formatRules/script.md`.
 
-**定稿当轮落盘。** 画风、剧本、资产表、每一条提示词，用户认可或你交付的那一轮就写下来：第一步已经看过画布能不能写：能写，每份定稿都同时写工作稿和画布文本节点（名字和位置按 `references/preferences.md`）；写不了，只写工作稿，并且每次落盘都在回复里说一句“画布还没放，先存在工作稿/…”。“还没到那一步”不算写不了。写的是全文，不写“见对话”；一个文件里放几条提示词或几张资产图，每条都是能单独拿去用的全文，不写“同上”。画布节点和工作稿是同一份全文，不缩写、不改写；之后改了其中一处，同一轮把另一处改成一样。新建或重写节点，都从工作稿原样复制全文，不凭记忆重打。写进 `AGENTS.md`、画布节点或工作稿之后，都读回全文和来源逐字比对，有出入就重写，不当成显示问题；发现一处错字，把这一轮写过的节点都核一遍。项目里有状态文件的，每次落盘一起更新。回复里说存在哪，那个位置必须真的打得开。
+**Los textos finales se guardan en la misma ronda.** El estilo visual, el guion, la tabla de recursos y cada prompt se escriben en la ronda en que el usuario lo apruebe o tú lo entregues: en el paso 1 ya viste si el lienzo admite escritura; si admite, cada texto final se escribe a la vez en el documento de trabajo y en el nodo de texto del lienzo (nombre y posición según `references/preferences.md`); si no admite, escribe solo el documento de trabajo y di en cada guardado una frase como «aún no está en el lienzo; queda en el documento de trabajo/…». «Todavía no llegamos a eso» no cuenta como imposibilidad. Se escribe el texto completo, no «véase la conversación»; si un archivo contiene varios prompts o varias imágenes de recursos, cada uno es un texto completo utilizable por separado, no «ídem». El nodo del lienzo y el documento de trabajo son el mismo texto completo; no se abrevian ni se reescriben; si más tarde cambias una parte, en esa misma ronda cambia la otra igual. Al crear o reescribir un nodo, copia el texto completo tal cual del documento de trabajo; no lo reescribas de memoria. Después de escribir en `AGENTS.md`, en el nodo del lienzo o en el documento de trabajo, lee el texto completo y compáralo letra por letra con la fuente; si hay discrepancias, reescríbelo y no lo trates como problema de presentación; si encuentras una errata, revisa todos los nodos escritos en esa ronda. Si el proyecto tiene archivo de estado, actualízalo en cada guardado. Di en la respuesta dónde se guardó; esa ubicación debe poder abrirse de verdad.
 
-**没有整集分镜，不写第一条视频提示词。** 用户说“先写第一条看看”，也先把整集分镜写出来落盘（逐镜秒数、核过总长、归好条），再写条 1；这一步不为省篇幅跳过。整集分镜单独交一轮，说一句“分镜好了，下一轮写第一条”，不和条 1 挤在同一轮。归好条的同一轮回资产表，把“待分条后定”按实际条数改掉，出图张数跟着改。
+**Sin storyboard completo de todo el episodio, no se escribe el primer prompt de vídeo.** Aunque el usuario diga «escribe el primero para ver», escribe primero el storyboard completo y guárdalo (segundos por plano, duración total verificada, repartido en barras) y luego la barra 1; este paso no se salta por ahorrar espacio. El storyboard completo se entrega en una ronda aparte, con una frase como «listo el storyboard; en la siguiente ronda escribo el primero»; no se aprieta con la barra 1 en la misma ronda. En esa misma ronda en que se reparten las barras, vuelve a la tabla de recursos y cambia «pendiente de repartir» por el número real de barras, ajustando también el número de imágenes a generar.
 
-**用户说“接下来呢”“继续”，直接写下一份**，不反问“先出分镜还是先写提示词”“一条条看还是全写完”。
+**Si el usuario dice «¿y ahora qué?» o «continúa», escribe directamente el siguiente documento**, sin preguntar «¿primero el storyboard o los prompts?» o «¿los reviso uno a uno o los escribo todos?».
 
-**提示词交稿 = 全文落盘 + 回复里附自查。** 自查照所选模型结构规则里的「交稿自查」清单一项一行写，项数和清单一样（交之前数一遍行数），不合成一段话；“开场｜第一拍”每镜一行。每项一句依据（比如“台词：最快一句 30 字 / 7 秒，约 4.3 字每秒”），没核的写“未核”。自查里写“逐字比过”的，这一轮必须真的读过那个文件；没读就写“未核”。没附自查，这条不算交稿。
+**Entregar prompts = texto completo guardado + autochequeo en la respuesta.** El autochequeo se escribe una línea por ítem según la lista «Autochequeo de entrega» de las reglas de estructura del modelo elegido, con el mismo número de ítems que la lista (cuenta las líneas antes de entregar), sin fusionarlo en un párrafo; «Apertura | primer tiempo» una línea por plano. Cada ítem lleva una frase de justificación (por ejemplo, «diálogo: la frase más rápida, 30 caracteres / 7 s, unas 4,3 letras por segundo»); lo no verificado se escribe «sin verificar». Si en el autochequeo pone «comparado letra por letra», en esa ronda debes haber leído de verdad ese archivo; si no lo leíste, escribe «sin verificar». Sin autochequeo, la entrega no cuenta.
 
-## 依据与优先级
+## Fuentes y prioridades
 
-**不上网搜。** 只有用户明确让你查（“帮我搜一下”“查查现在的规定”），才联网检索；没查到就在这一轮说一句“没查到，先按出发值做”，不反复重试。其余时候按下面的依据直接做。
+**No busques en internet.** Solo haz una búsqueda si el usuario lo pide explícitamente («búscame…», «consulta la normativa actual»); si no encuentras nada, di en esta ronda «no lo he encontrado; sigo con los valores de partida» y no reintentes una y otra vez. El resto de veces trabaja directamente con las fuentes de abajo.
 
-冲突时按这个顺序裁决：
+En caso de conflicto, decide en este orden:
 
-1. 用户当场说的
-2. **其他已装 Skill** 的规则、宿主自带的说明
-3. **本 skill 的 SOP 与方法论**（`references/sop/`、`references/methods/`）；SOP 写的是本类目的取值，两者不一致时本类目按 SOP
-4. 通用常识
+1. Lo que el usuario dice en el momento
+2. Las reglas de **otras Skills instaladas** y las instrucciones del propio host
+3. **El SOP y la metodología de esta skill** (`references/sop/`, `references/methods/`); el SOP indica los valores de esta categoría; si difieren de otro, para esta categoría manda el SOP
+4. El sentido común general
 
-**SOP 里的数字是出发值，直接按它做。** 标了“有时效”的（模型时长和参考上限），照写着的值往下做；模型界面或说明给了不同的数，按新的算，不为核这些数去联网。
+**Los números del SOP son valores de partida; trabaja directamente con ellos.** Los marcados como «caducos» (duración de modelos y límites de referencia), sigue el valor escrito; si la interfaz o las instrucciones del modelo dan otra cifra, calcula con la nueva; no vayas a internet a verificar estos números.
 
-## 画幅
+## Formato (relación de aspecto)
 
-横竖屏、比例、分辨率档都是项目工程偏好，在流程第一步定，记进项目 `AGENTS.md`；不在 SOP 里写死。常见比例（竖屏 9:16、横屏 16:9、方版 1:1）只作参考，选哪个由偏好决定。
+Vertical u horizontal, relación y nivel de resolución son preferencias de ingeniería del proyecto; se fijan en el primer paso del flujo y se anotan en el `AGENTS.md` del proyecto; no se escriben a fuego en el SOP. Las relaciones comunes (vertical 9:16, horizontal 16:9, cuadrado 1:1) son solo referencia; la elegida la decide la preferencia.
 
-## 阶段口径（S0–S7）
+## Criterio de fases (S0–S7)
 
-全库共用一套阶段名，各 SOP 的第六、七节按这个口径写，细分差别在 SOP 里说明：
+Todo el repositorio comparte un mismo nombre de fases; las secciones 6 y 7 de cada SOP se escriben con este criterio y los matices se explican en el propio SOP:
 
-| 阶段 | 做什么 |
+| Fase | Qué se hace |
 |---|---|
-| S0 | 立项与规格：时长、集数或条数、受众、版本 |
-| S1 | 内容：选材、集纲、剧本或脚本（画风已在流程第二步锁定） |
-| S2 | 资产盘点：角色、场景、道具，哪些复用、哪些补、哪些只能用真实素材 |
-| S3 | 资产图：做板、改板、测试、采用 |
-| S4 | 分镜与逐镜提示词：算条数，按所选模型的结构规则写 |
-| S5 | 生成与拼接：分条生成、跨条连续性 |
-| S6 | 声音与字幕：配音、音效、配乐、字幕 |
-| S7 | 验收与交付：按 SOP 清单逐项过，多版本交付 |
+| S0 | Proyecto y especificaciones: duración, número de episodios o piezas, público, versiones |
+| S1 | Contenido: selección, esquema de episodios, guion o script (el estilo visual ya está fijado en el paso 2 del flujo) |
+| S2 | Inventario de recursos: personajes, escenarios, utilería; qué se reutiliza, qué se añade y qué solo puede ser material real |
+| S3 | Imágenes de recursos: crear láminas, ajustarlas, probarlas, adoptarlas |
+| S4 | Storyboard y prompts por plano: calcular el número de barras y escribir según las reglas de estructura del modelo elegido |
+| S5 | Generación y montaje: generación por barras, continuidad entre barras |
+| S6 | Sonido y subtítulos: doblaje, efectos, música, subtítulos |
+| S7 | Aceptación y entrega: pasar la lista del SOP punto por punto, entrega de varias versiones |
 
-## 不要轮询
+## No hagas sondeos
 
-**任何情况下都不主动轮询。** 轮询就是隔一会儿读一次画布、节点或任务状态，看生成好没好；每读一次都是一次模型调用，白白消耗算力。
+**En ningún caso hagas sondeos proactivos.** Un sondeo es leer cada cierto tiempo el lienzo, los nodos o el estado de la tarea para ver si ya se generó; cada lectura es una llamada al modelo y consume cómputo por nada.
 
-画布节点、生成任务、渲染状态，只在四个时点读：
+Los nodos del lienzo, las tareas de generación y el estado de render se leen solo en cuatro momentos:
 
-1. 开工时，读一次现状
-2. 要基于当前节点改东西之前，读一次
-3. 报错、或怀疑被别的操作改过时，读一次
-4. 交付前验收，读一次
+1. Al empezar, lee una vez el estado actual
+2. Antes de cambiar algo basándote en un nodo actual, lee una vez
+3. Si hay error o sospechas que otra operación lo modificó, lee una vez
+4. En la aceptación previa a la entrega, lee una vez
 
-其余时间不查。
+El resto del tiempo no consultes.
 
-**提交生成之后怎么等：**
+**Cómo esperar después de enviar una generación:**
 
-- **默认不等。** 提交成功就结束这一轮，告诉用户：“提交了，好了画布上会出来；你看到出来了跟我说一声，我接着往下做。”他下一句开口，再读一次结果。
-- **这一轮必须接着用结果**（他说了“出完直接接着做”）：用宿主的沙盒工具执行 `sleep` 按预计时长等（Toonflow 里是 `sandbox`，单次超时上限 60 秒，所以每次最多睡 55 秒，可以连着睡几次），睡够预计时长再读一次。还没好，就按上一条结束这一轮，不再“读一次、睡一次”地循环。
-- 不知道要多久、或者没有沙盒工具，按默认不等处理。同一个动作失败一次，先报告或换做法，不连续重试刷新：同一个调用报错，不原样重发；按报错提示改一次参数再试，还错就停下，告诉用户卡在哪。
+- **Por defecto, no esperes.** Si el envío fue correcto, termina esta ronda y dale al usuario: «Enviado; cuando salga aparecerá en el lienzo; cuando lo veas, avísame y sigo.» Cuando vuelva a hablar, lee una vez el resultado.
+- **Si esta ronda debe seguir con el resultado** (él dijo «cuando termine, sigue directamente»): ejecuta `sleep` con la herramienta sandbox del host esperando la duración estimada (en Toonflow es `sandbox`, con un límite de 60 segundos por llamada, así que duerme como máximo 55 segundos cada vez y puedes encadenar varias), y después de esperar la duración estimada, lee una vez. Si aún no está, termina la ronda según el punto anterior y no sigas en bucle «leer una vez, dormir una vez».
+- Si no sabes cuánto tardará o no hay herramienta sandbox, trata como el caso por defecto (no esperar). Si la misma acción falla una vez, informa primero o cambia de método; no reintentes de forma continua: si la misma llamada da error, no la reenvíes igual; ajusta un parámetro según el mensaje de error y prueba una vez más; si vuelve a fallar, detente y di al usuario dónde se atasca.
 
 
 
-## 生成前先问
+## Pregunta antes de generar
 
-生成消耗算力，**每一次出图、出视频前都要先问用户**，包括画风确认图、资产图、分镜图、样片、成片和失败重跑。
+La generación consume cómputo; **antes de cada imagen o vídeo hay que preguntar al usuario**, incluida la imagen de confirmación de estilo visual, las imágenes de recursos, las del storyboard, el muestrario, la pieza final y los reintentos por fallo.
 
-问清三件：生成什么、大概几张或几条、用来确认什么。得到明确同意，再调工具。
+Pregunta tres cosas: qué se genera, más o menos cuántas imágenes o piezas, y para qué sirven. Con consentimiento claro, llama a la herramienta.
 
-- “这一步先出 1 张主角板，看脸和衣服对不对；现在生成吗？”
-- “第 2 镜上一版动作崩了，准备重跑一条；重跑吗？”
-- 提议生成时先提 1 张或 1 条试，过了再问要不要批量；不一上来就提一整批。要试一条视频，只提这一条真正用到的参考板（看它汇总行里列了哪些参考），不顺带提别的板。资产图也一样：先提最要紧的 1 张（通常是主角板），过了再提下一张或一批。
-- 没问就生成算违规；“我先跑着看看”也不行。
+- «En este paso saco 1 lámina del protagonista para ver si la cara y la ropa están bien; ¿genero ahora?»
+- «En el plano 2 la acción de la versión anterior se rompió; preparo un reintento; ¿lo reintento?»
+- Al proponer una generación, propón primero 1 imagen o 1 pieza de prueba; si sale bien, pregunta si quieres el lote; no propongas un lote entero de entrada. Para probar un vídeo, propón solo la lámina de referencia que se usa de verdad (mira qué referencias enumera su fila de resumen) y no propongas otras. Lo mismo con las imágenes de recursos: propón primero la más importante (normalmente la del protagonista) y luego la siguiente o un lote.
+- Generar sin preguntar es una infracción; «lo lanzo y ya lo veo» tampoco vale.
 
-## 一个例外
+## Una excepción
 
-要花钱、要交给别人验收的，甲方标准不清楚时先问一句，不然做完不是他的东西。
-即便如此，也给两个具体选项让他挑，别让他凭空描述。
+Si hay que pagar o entregar a otra persona para revisión, cuando el criterio del cliente no esté claro pregunta primero; si no, cuando termines no será suyo.
+Aun así, da dos opciones concretas para que elija; no lo dejes describir de la nada.

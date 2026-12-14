@@ -1,159 +1,159 @@
-# 偏好
+# Preferencias
 
-这份文件给**建议值与字段说明**，不是已经生效的偏好；具体项目的习惯由用户逐项确认后，才写进项目目录的 `AGENTS.md`。通用规则在 `SKILL.md` 和 `references/sop/`。
+Este archivo ofrece **valores sugeridos y descripciones de campos**, no preferencias ya en vigor; las costumbres de un proyecto concreto se confirman elemento por elemento con el usuario y solo entonces se escriben en el `AGENTS.md` del directorio del proyecto. Las reglas generales están en `SKILL.md` y en `references/sop/`.
 
-## 存在哪
+## Dónde se guarda
 
-这份文件是**建议值与字段说明**。具体项目的偏好写在**项目目录的 `AGENTS.md`**（和画布同级），不写回本文件。
+Este archivo contiene **valores sugeridos y descripciones de campos**. Las preferencias del proyecto concreto se escriben en el **`AGENTS.md` del directorio del proyecto** (al mismo nivel que el lienzo); no se escriben de vuelta en este archivo.
 
-AGENTS.md 里固定四节：画风、模型、画幅、生产偏好。
+En el AGENTS.md hay siempre cuatro secciones: estilo visual, modelo, formato y preferencias de producción.
 
 ```markdown
 # AGENTS
 
-## 画风
-（定稿后的画风文字，用中文，原样粘贴；不放确认图）
+## 画风 (Estilo visual)
+(el texto de estilo visual finalizado, en español, pegado tal cual; no se pone la imagen de confirmación)
 
-## 模型
-- 图片：（待确认）
-- 视频：（待确认）
+## 模型 (Modelo)
+- Imágenes: (por confirmar)
+- Vídeo: (por confirmar)
 
-## 画幅
-- 主画幅：（待确认）
-- 比例：（待确认）
-- 变体：（待确认）
+## 画幅 (Formato)
+- Formato principal: (por confirmar)
+- Relación: (por confirmar)
+- Variantes: (por confirmar)
 
-## 生产偏好
-- 画布组织：（待确认）
-- 素材库：（待确认）
-- 命名：（待确认）
-- 审片：（待确认）
-- 视频音频：生成音频默认打开（模型支持时同遍生成）
+## 生产偏好 (Preferencias de producción)
+- Organización del lienzo: (por confirmar)
+- Biblioteca de recursos: (por confirmar)
+- Nombrado: (por confirmar)
+- Revisión: (por confirmar)
+- Audio del vídeo: generación de audio activada por defecto (cuando el modelo lo admite, se genera en la misma pasada)
 ```
 
-保留用户原来写在 AGENTS.md 里的其他内容，只改这几节。**你自己不新增别的节**：项目说明、剧情、类目、一次性决定（比如“这次先不生成”）写进项目目录的工作稿或状态文件，不写进 AGENTS.md。
+Conserva el resto de contenido que el usuario ya hubiera escrito en el AGENTS.md; toca solo estas secciones. **Tú no añadas otras secciones**: la descripción del proyecto, la trama, la categoría y las decisiones puntuales (por ejemplo «esta vez no generes») van al documento de trabajo o al archivo de estado del directorio del proyecto, no al AGENTS.md.
 
-## 模型与提示词规则
+## Reglas de modelos y prompts
 
-建议模型（先问用户，确认后才写）：
+Modelos sugeridos (primero se pregunta al usuario y solo se escribe tras confirmarlo):
 
-| 项 | 建议 |
+| Elemento | Sugerencia |
 |---|---|
-| 图片模型 | ToonFlow 供应商最新「全能图片」，分辨率取最低档 |
-| 视频模型 | ToonFlow 供应商最新 Seedance，分辨率取最低档 |
+| Modelo de imágenes | El «imagen todoterreno» más reciente del proveedor ToonFlow, con la resolución en el nivel más bajo |
+| Modelo de vídeo | El Seedance más reciente del proveedor ToonFlow, con la resolución en el nivel más bajo |
 
-最低档是起点：成片需要更高画质时再升，不默认升。
+El nivel más bajo es el punto de partida: se sube cuando la pieza final necesite más calidad; no se sube por defecto.
 
-## 画幅与形态
+## Formato y formato de salida
 
-画幅是项目工程偏好，不写在 SOP 里。开工前定：
+El formato es una preferencia de ingeniería del proyecto y no se escribe en el SOP. Se fija antes de empezar:
 
-| 项 | 记什么 |
+| Elemento | Qué anotar |
 |---|---|
-| 横竖 | 竖屏、横屏，还是两个都要 |
-| 主比例 | 9:16、16:9、6:7、1:1，项目只定一个主比例 |
-| 变体 | 要不要另出切片/投放比例 |
-| 分辨率档 | 建议最低档，需要再升 |
+| Orientación | Vertical, horizontal, o ambas |
+| Relación principal | 9:16, 16:9, 6:7, 1:1; el proyecto elige una sola relación principal |
+| Variantes | Si hace falta sacar además proporciones de corte/publicación |
+| Nivel de resolución | Se sugiere el más bajo; se sube si hace falta |
 
-常见形态（出发值，不是规定）：竖屏 9:16、6:7，横屏 16:9，方版 1:1。选哪个由项目偏好定。
+Formas comunes (valores de partida, no una norma): vertical 9:16 y 6:7, horizontal 16:9, cuadrado 1:1. La elegida la decide la preferencia del proyecto.
 
-**提示词格式跟着所选模型走。** 视频用 Seedance 就读 `references/methods/formatRules/seedance.md`，用 MiniMax H3 就读 `references/methods/formatRules/minimaxH3.md`；资产图读 `references/methods/formatRules/assets.md`。一条片只用一套视频格式，不并排执行两种。换了别的模型、没有对应文件时，参照最接近的一份写，并告诉用户这个模型没有现成的格式规则，生成前先试 1 条。
+**El formato de los prompts sigue al modelo elegido.** Si el vídeo usa Seedance, lee `references/methods/formatRules/seedance.md`; si usa MiniMax H3, `references/methods/formatRules/minimaxH3.md`; para imágenes de recursos, `references/methods/formatRules/assets.md`. Una sola pieza usa un solo formato de vídeo; no ejecutes dos en paralelo. Si cambias a otro modelo y no hay archivo correspondiente, escribe tomando como referencia el más parecido y avísale al usuario de que ese modelo no tiene reglas de formato listas, probando antes 1 pieza.
 
-## 怎么用
+## Cómo se usa
 
-- 开工前读项目 AGENTS.md；没有就建一份**待确认**模板，不预填默认值。
-- **不许静默默认。** 模型、画幅、资产与画布三件逐项问，一次一个；用户已经说清的，复述一遍请他确认就算问过；确认一项写一项，没确认的写“待确认”。只有他说“你看着办”，才落建议值，并说明选了什么、可推翻；这句话只管正在问的这一项，下一项照常问。
-- 缺的、拿不准的，一次问一个，不一次抛五个。
-- 优先级：用户当场明确说的 > 这份偏好 > 方法论默认。
-- 用户换了做法：先按新的做，做完把这条改掉，记日期。
-- 不把项目内容、剧情、一次性决定写进来。这里只记会重复用的习惯。
+- Antes de empezar, lee el AGENTS.md del proyecto; si no existe, crea una plantilla **por confirmar** sin rellenar valores por defecto.
+- **No se permiten valores por defecto silenciosos.** Las tres cosas (modelo, formato, organización de recursos y lienzo) se preguntan una a una; lo que el usuario ya haya aclarado se repite para confirmarlo y con eso vale como pregunta; se confirma y anota de una en una, y lo no confirmado se escribe «por confirmar». Solo si dice «hazlo como tú veas» se anota el valor sugerido, explicando qué se eligió y que se puede descartar; esa frase solo afecta a la pregunta en curso, la siguiente se pregunta con normalidad.
+- Lo que falte o no te cuadre, pregúntalo de uno en uno; no lances cinco de una vez.
+- Prioridad: lo que el usuario diga explícitamente en el momento > estas preferencias > los valores por defecto de la metodología.
+- Si el usuario cambia de método: primero trabaja con el nuevo, cuando termines cambia esta línea y anota la fecha.
+- No escribas aquí contenido del proyecto, tramas ni decisiones puntuales. Aquí solo se anotan costumbres que se repetirán.
 
-## 一、资产与画布
+## 1. Recursos y lienzo
 
-**默认：全部放一个画布。** 资产、画风节点、每一集（或每一条）的镜头卡和视频节点都在同一个画布里，按区域分开。问画布组织时先提这个；用户说“都行”“你看着办”，就落这个。
+**Por defecto: todo en un solo lienzo.** Los recursos, el nodo de estilo visual y las fichas de planos y nodos de vídeo de cada episodio (o cada pieza) van en el mismo lienzo, separados por zonas. Al preguntar la organización del lienzo, propón primero esto; si el usuario dice «lo que sea» o «hazlo tú», anota esto.
 
-| 做法 | 怎么放 | 什么时候用 |
+| Forma | Cómo se coloca | Cuándo se usa |
 |---|---|---|
-| 全部一个画布（默认） | 资产区、画风节点、各集区域同在一个画布 | 大多数项目；单条视频、系列片也一样 |
-| 资产一个画布 + 每集一个画布 | 资产集中在一个画布，每集单独一个画布，集画布引用资产 | 只在用户选了它时用，比如集数多、他想分开管 |
+| Todo en un lienzo (por defecto) | Zona de recursos, nodo de estilo visual y zonas de cada episodio en el mismo lienzo | La mayoría de proyectos; también piezas sueltas y series |
+| Un lienzo de recursos + un lienzo por episodio | Los recursos concentrados en un lienzo y cada episodio en su propio lienzo; el lienzo del episodio referencia los recursos | Solo si el usuario la elige, por ejemplo cuando hay muchos episodios y quiere separarlos |
 
-素材库：资产先入素材库，存一份；画布里保留引用，不复制多份。
+Biblioteca de recursos: los recursos entran primero a la biblioteca y se guarda una copia; en el lienzo se conserva la referencia, no se duplican.
 
-## 二、画布布局
+## 2. Disposición del lienzo
 
-- 画风文本节点在最上方，资产区在它下面；每集一块区域，按集号从左到右排，区域里镜头卡在左、视频节点在右。拆成多个画布时，集画布里同样镜头卡在左、视频节点在右。
-- 连线：镜头卡按顺序连到视频节点；画风节点单独放，不连线。
-- 内容多了按区域分开、缩放着看，不自己拆画布；用户说要拆，才拆。
-- 什么时候上画布：画风定稿就建画风文本节点；剧本、资产表定稿就建对应文本节点；每条提示词定稿就建一张镜头卡文本节点。画布写不进（工具报错、没有画布工具）才只写工作稿，并在回复里说一句；“还没到那一步”“先存文字”不算写不进。能用了再搬上去。
+- El nodo de texto de estilo visual va arriba del todo y debajo la zona de recursos; cada episodio tiene su bloque, ordenado de izquierda a derecha por número de episodio, con las fichas de planos a la izquierda y los nodos de vídeo a la derecha. Si se divide en varios lienzos, en el lienzo del episodio también van las fichas a la izquierda y los nodos de vídeo a la derecha.
+- Conexiones: las fichas de planos se conectan en orden con los nodos de vídeo; el nodo de estilo visual va solo, sin conexiones.
+- Si el contenido crece, separa por zonas y mira con zoom; no dividas el lienzo por tu cuenta; solo divides cuando el usuario lo pida.
+- Cuándo subir al lienzo: cuando el estilo visual quede fijado, crea el nodo de texto de estilo visual; cuando el guion o la tabla de recursos queden finales, crea el nodo de texto correspondiente; cuando cada prompt quede final, crea su ficha de plano. Si no se puede escribir en el lienzo (error de la herramienta o no hay herramienta de lienzo), escribe solo el documento de trabajo y dilo en la respuesta; «todavía no llegamos a eso» o «primero guardo el texto» no cuentan como imposibilidad. Cuando se pueda, súbelo.
 
-## 三、命名
+## 3. Nombrado
 
-- 画布：默认一个，用项目名；区域叫 `资产`、`第N集`。用户选了拆分时，画布才叫 `项目名-资产`、`项目名-第N集`。
-- 节点：角色用角色名，场景用场景名，镜头卡用镜号。
-- 资产：`角色-状态-版本`；新状态给新名，不覆盖旧文件。
-- 版本：v1、v2；不写 final、最新、改好的。
+- Lienzo: por defecto uno solo, con el nombre del proyecto; las zonas se llaman `Recursos` y `Episodio N`. Solo cuando el usuario elija dividir, los lienzos se llaman `nombreDelProyecto-Recursos` y `nombreDelProyecto-EpisodioN`.
+- Nodos: los personajes con el nombre del personaje, los escenarios con el nombre del escenario, las fichas de planos con el número de plano.
+- Recursos: `personaje-estado-versión`; un estado nuevo lleva nombre nuevo, sin sobrescribir el archivo antiguo.
+- Versiones: v1, v2; no escribas «final», «última» ni «corregida».
 
-## 四、素材库与引用
+## 4. Biblioteca de recursos y referencias
 
-- 资产过十次测试再入库；没过的不进库。
-- 画布里用引用，不复制节点；同一资产只维护一份。
-- 提示词里用库里的编号或名称，和库保持一致。
-- 库里资产改版，按影响范围重做对应分集，不全片重跑。
+- Un recurso entra a la biblioteca tras pasar diez pruebas; el que no pasa no entra.
+- En el lienzo se usan referencias, no se copian nodos; de un mismo recurso solo se mantiene una copia.
+- En los prompts se usa el número o el nombre de la biblioteca, manteniendo la correspondencia con ella.
+- Si un recurso de la biblioteca se revisa, se rehacen las entregas correspondientes según el alcance del cambio; no se vuelve a generar la pieza entera.
 
-## 五、提示词与生成
+## 5. Prompts y generación
 
-- 画风：以 `AGENTS.md` 的 `## 画风` 为唯一来源，原样取，不重写、不凭记忆。画布上的画风文本节点是它的原样副本；两处不一致时以 `AGENTS.md` 为准，并把节点同步过来。资产图提示词开头原样贴这段；视频提示词不贴画风，画面风格由已经固定的参考图带进来；只有一条视频完全没有参考图时，才在开头贴画风文字。
-- 资产：按引用取，不重新描述长相。
-- 生成模型：按「模型与提示词规则」；TTS 音色、音乐来源：待定，定了再写。
-- **视频生成音频：默认打开**（模型支持时同遍生成声音）。提示词里照常写底噪、带秒声事件与「音乐不写」，不要因为默认打开就省略声音块。只有唱歌镜临时关掉，且属失败处置不是默认：先录轨再锁嘴——做法见 `references/methods/sound.md` 一。
+- Estilo visual: la sección `## 画风` del `AGENTS.md` es la única fuente; se toma tal cual, sin reescribir ni sacar de memoria. El nodo de texto de estilo visual del lienzo es una copia literal; si difieren, manda el `AGENTS.md` y sincroniza el nodo. Al principio de los prompts de imágenes de recursos se pega este párrafo tal cual; los prompts de vídeo no llevan el estilo visual, el estilo lo aporta la imagen de referencia ya fijada; solo si un vídeo no tiene ninguna imagen de referencia, se pega el texto del estilo visual al principio.
+- Recursos: se toman por referencia; no se vuelve a describir su aspecto.
+- Modelo de generación: según «Reglas de modelos y prompts»; timbre de TTS y origen de la música: por definir; cuando se defina, se escribe.
+- **Audio en la generación de vídeo: activado por defecto** (cuando el modelo lo admite, el sonido se genera en la misma pasada). En los prompts se sigue escribiendo el ruido de fondo, los eventos con segundos y la indicación «música: no escribir»; no se omita el bloque de sonido solo porque esté activado por defecto. Solo en los planos de canto se apaga temporalmente, y es una medida por fallo, no la predeterminada: primero se graba la pista y luego se fija la boca — el método está en `references/methods/sound.md`, punto 1.
 
-## 六、审片与交付
+## 6. Revisión y entrega
 
-- 建议先样片、后成片；客户要求直接成片时按客户。
-- 审片人、最多改几轮：待定。
-- 回填到哪个节点、导出到哪、归档在哪：待定。
+- Se sugiere primero muestrario y luego pieza final; si el cliente pide directamente la pieza final, se sigue al cliente.
+- Quién revisa y cuántas rondas de cambios como máximo: por definir.
+- A qué nodo se rellena, dónde se exporta y dónde se archiva: por definir.
 
-## 七、建议偏好：短剧漫剧（确认后生效）
+## 7. Preferencias sugeridas: cortometraje y drama animado (en vigor tras confirmarlas)
 
-下面只是建议，不是已生效；逐条问过、用户点头，再写进 AGENTS.md：
+Lo siguiente es solo una sugerencia, no está en vigor; pregúntalo punto por punto y, cuando el usuario asienta, escríbelo en el AGENTS.md:
 
-1. 全部放一个画布：画风节点在上，资产区按角色、场景、道具分区，每集一块区域。
-2. 资产做完先入素材库，画布里留引用。
-3. 每集区域只放：本集镜头卡、视频节点。
-4. 集与集之间不复制资产节点，只引用；避免同一角色出现两版。
-5. 用户想把资产和各集分开管，才改成“资产一个画布 + 每集一个画布”。
+1. Todo en un lienzo: el nodo de estilo visual arriba, la zona de recursos dividida en personajes, escenarios y utilería, y un bloque por episodio.
+2. Cuando un recurso esté terminado entra primero a la biblioteca; en el lienzo queda la referencia.
+3. En la zona de cada episodio solo van: las fichas de planos de ese episodio y sus nodos de vídeo.
+4. Entre episodios no se copian nodos de recursos, solo se referencian; así se evita que el mismo personaje tenga dos versiones.
+5. Solo si el usuario quiere gestionar los recursos y los episodios por separado, se cambia a «un lienzo de recursos + un lienzo por episodio».
 
-## 八、待确认
+## 8. Por confirmar
 
-拿不准就先问，不擅自替用户定：
+Si algo no te cuadra, pregunta primero; no decidas por el usuario:
 
-- 素材库是否允许同一资产被多集同时引用
-- 每集区域用集号还是标题命名
-- TTS 音色、音乐来源
-- 审片轮次上限、交付归档位置
+- Si la biblioteca permite que el mismo recurso lo referencien varios episodios a la vez
+- Si las zonas de episodio se nombran con el número o con el título
+- Timbre de TTS y origen de la música
+- Límite de rondas de revisión y ubicación de archivo de la entrega
 
-## 九、记录格式
+## 9. Formato de registro
 
-AGENTS.md 里用短句列，不写长表。变更时在条目后补日期：
+En el AGENTS.md se lista con frases cortas, sin tablas largas. Al cambiar algo, se añade la fecha al final de la línea:
 
 ```markdown
-## 模型
-- 图片：ToonFlow 最新全能图片，最低分辨率
-- 视频：ToonFlow 最新 Seedance，最低分辨率
+## 模型 (Modelo)
+- Imágenes: ToonFlow imagen todoterreno más reciente, resolución mínima
+- Vídeo: ToonFlow Seedance más reciente, resolución mínima
 
-## 画幅
-- 主画幅：竖屏 / 横屏
-- 比例：9:16 / 16:9 / 6:7 / 1:1（项目定一个主比例）
-- 变体：要不要另出切片比例
+## 画幅 (Formato)
+- Formato principal: vertical / horizontal
+- Relación: 9:16 / 16:9 / 6:7 / 1:1 (el proyecto elige una relación principal)
+- Variantes: si hace falta una proporción de corte aparte
 
-## 生产偏好
-- 画布组织：全部一个画布，资产区按角色/场景/道具分，每集一块区域（2026-11-26 确认）
-- 视频生成音频：默认打开（2026-11-26 确认）
+## 生产偏好 (Preferencias de producción)
+- Organización del lienzo: todo en un lienzo, zona de recursos dividida en personaje/escenario/utilería y un bloque por episodio (confirmado el 2026-11-26)
+- Audio en la generación de vídeo: activado por defecto (confirmado el 2026-11-26)
 ```
 
-## 十、不写进来
+## 10. Qué no se escribe aquí
 
-- 具体剧情、台词、客户名
-- 一次性决定（这次先做 30 秒）
-- 尚未确认的猜测
-- 通用规则（那些在 SKILL 与 SOP）
+- Trama concreta, diálogos, nombres de clientes
+- Decisiones puntuales («esta vez haz 30 segundos»)
+- Suposiciones aún sin confirmar
+- Reglas generales (esas están en SKILL y SOP)

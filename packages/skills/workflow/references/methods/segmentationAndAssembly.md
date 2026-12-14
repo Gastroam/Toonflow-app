@@ -1,119 +1,119 @@
-# 分段与装配
+# Segmentación y montaje
 
-S0 估时长、S4 拆分镜时用：一个故事要生成几条、每条装几镜、在哪秒切、跨条怎么接上。每镜画面怎么决定、块怎么排，不在本文。
+Se usa en S0 para estimar duraciones y en S4 al desglosar el storyboard: cuántas piezas hay que generar de una historia, cuántos planos lleva cada pieza, en qué segundo se corta y cómo se enlazan entre piezas. Cómo se decide la imagen de cada plano y cómo se ordenan los bloques no entra en este archivo.
 
-## 一、先判形态
+## 1. Primero juzga la forma
 
-用户给了几个动作：一个＝**单镜**；有对话来回＝**场景**；有起承转合＝**段落**。形态判错，后面全是返工。
+Cuántos acciones da el usuario: una = **plano único**; hay ida y vuelta de diálogo = **escena**; hay inicio, desarrollo, nudo y desenlace = **segmento**. Si la forma se juzga mal, todo lo demás es retrabajo.
 
-## 二、估时长与条数
+## 2. Estimar duración y número de piezas
 
-**时长＝分项累加 + 并行取大 + 顺序相扣**，不是字数乘系数。分项估五样：说完对白、完成动作、辨认画内信息、反应停顿、转场。能边说边做的重叠段取大，必须看完再反应的依次累加。
+**Duración = suma de elementos + máximo de los paralelos + enganches en serie**; no es número de caracteres por un coeficiente. Estima cinco elementos: decir el diálogo, completar la acción, reconocer la información en cuadro, pausa de reacción, transición. Los tramos que se hacen mientras se habla toman el máximo; los que exigen ver antes de reaccionar se suman en serie.
 
-> 算例：对白要 12 秒，全程边说边封箱 8 秒，重叠段计 12 秒；随后读封条 4 秒、反应 2 秒、转场 2 秒，共约 20 秒。若封箱必须等对白说完才开始，就顺序累加。
+> Ejemplo de cálculo: el diálogo necesita 12 segundos, el sellar de caja mientras se habla ocupa 8 segundos, el tramo paralelo cuenta 12; después leer el sello 4 segundos, reacción 2, transición 2, unos 20 segundos en total. Si el sellar debe esperar a que termine el diálogo, se suma en serie.
 
-只有梗概没有细节时，按可见节拍估区间（`△`、台词各算一拍）：60 秒约 12–24 拍，90 秒约 18–36 拍，120 秒约 24–48 拍；写明假设。
+Cuando solo hay sinopsis sin detalles, estima el intervalo por tiempos visibles (cada `△` y cada frase de diálogo cuentan como un tiempo): 60 segundos, unos 12–24 tiempos; 90 segundos, 18–36; 120 segundos, 24–48; indica los supuestos.
 
-四个时长分开记、不互相推算：剧情所需时间、模型单次上限、生成素材总时长、最终剪辑时长。
+Cuatro duraciones se registran por separado y no se derivan una de otra: el tiempo que necesita la trama, el límite por generación del modelo, la duración total del material generado y la duración del montaje final.
 
-**先出整集分镜，再归条。** 逐场按内容估每一镜的秒数，写成整集分镜，再按单次上限归条；不先定“6 条 × 15 秒”再把内容平均塞进去。
+**Primero el storyboard completo de la episodio, luego el reparto en piezas.** Estima los segundos de cada plano escena por escena y escríbelo como storyboard completo; después reparte en piezas según el límite por generación; no fijes primero «6 piezas × 15 segundos» y luego rellenes el contenido por igual.
 
-**分镜写完，逐镜相加核一次总长。** 和定好的单集时长差出一成以上，当场删镜或并镜，不拖到写提示词时再更正。归条定了，回资产表把按条数待定的项改掉。
+**Cuando el storyboard esté escrito, suma plano por plano y comprueba la duración total una vez.** Si difiere en más de un diez por cuento de la duración del episodio fijada, borra o fusiona planos en el momento; no lo dejes para corregir al escribir los prompts. Cuando el reparto esté fijo, vuelve a la tabla de recursos y cambia los ítems que estaban «pendientes de número de piezas».
 
-**条数＝⌈总时长 ÷ 单次上限⌉。** 单次上限按所用模型的能力（以平台界面或模型说明为准），换模型只换上限，公式不变。这是预算公式，不是质量公式：它只回答"要生成几次"，不回答"该切多碎"。
+**Número de piezas = ⌈duración total ÷ límite por generación⌉.** El límite por generación según la capacidad del modelo usado (lo que indique la interfaz de la plataforma o la documentación del modelo); al cambiar de modelo solo cambia el límite, la fórmula no. Esta es la fórmula del presupuesto, no de la calidad: solo responde «cuántas veces hay que generar», no «en cuántos trozos cortar».
 
-- 前 n−1 条填到上限，最后一条吃余数；余数短于模型的单次下限（常见是 4 秒）就改成均分。
-- 只在上限处拆：70 秒按 30 秒上限是 30 + 30 + 10，不拆成 25 + 25 + 20——多一刀，就多一次世界重建。
-- 不满上限时用真内容补：反打、细节插入、环境覆盖、短暂的节拍停顿；不靠放慢动作。
-- 生成时长开到本条实际需要的长度，镜头切换写在正文里，不靠平台的自动多镜开关。
+- Las primeras n−1 piezas se llenan hasta el límite; la última se lleva el resto; si el resto es más corto que el mínimo por generación del modelo (normalmente 4 segundos), cámbialo a reparto por igual.
+- Solo se divide en el límite: 70 segundos con límite de 30 es 30 + 30 + 10; no se parte en 25 + 25 + 20 — un corte de más es una reconstrucción de mundo de más.
+- Cuando no se llena el límite, rellena con contenido real: contrapicado, inserción de detalles, cobertura de ambiente, breves pausas de ritmo; no acelerando o ralentizando la acción.
+- La duración de generación se pone a la longitud que esta pieza necesita de verdad; los cambios de plano se escriben en el cuerpo; no se apoya en el interruptor automático de multiplano de la plataforma.
 
-| 总时长 | 单次上限 | 条数 | 每条 |
+| Duración total | Límite por generación | Piezas | Cada una |
 |---|---|---|---|
-| 15 秒（4 + 5 + 6 秒三镜） | 15 秒 | 1 | 15 秒，三镜两次硬切 |
-| 70 秒 | 30 秒 | 3 | 30 + 30 + 10 |
-| 90 秒 | 15 秒 | 6 | 6 × 15 |
+| 15 segundos (tres planos de 4 + 5 + 6) | 15 segundos | 1 | 15 segundos, tres planos con dos cortes secos |
+| 70 segundos | 30 segundos | 3 | 30 + 30 + 10 |
+| 90 segundos | 15 segundos | 6 | 6 × 15 |
 
-把同一场的三镜拆成三条独立短片，代价是三次重启、三次调光、三次换脸。
+Trocear los tres planos de una misma escena en tres cortos independientes cuesta tres reinicios, tres reajustes de luz y tres cambios de cara.
 
-## 三、片段是生成单位，镜头是观看单位
+## 3. El clip es la unidad de generación; el plano es la unidad de visualización
 
-场次承载连续戏；片段是一次生成；镜头是片段里的观看单位。一个片段可以含多镜，共用一份提示词、一个视频节点、一次生成，不按分镜表每行建一个节点。
+La escena sostiene la acción continua; el clip es una generación; el plano es la unidad de visualización dentro del clip. Un clip puede llevar varios planos, con un solo prompt, un nodo de vídeo y una generación; no se crea un nodo por cada fila de la tabla de storyboard.
 
-**片段边界选在这四处**：动作结果、话轮反应、信息揭示、阶段目标变化。不机械填满模型上限；完整的交接、接触或决定性反应尽量留在一次生成里。
+**Los límites del clip se eligen en estos cuatro sitios**: resultado de la acción, reacción a la turno de habla, revelación de información, cambio de objetivo de fase. No rellenes mecánicamente el límite del modelo; los intercambios completos, los contactos o las reacciones decisivas se mantienen en una generación en lo posible.
 
-> 例：甲把信放在桌上、乙读后抬眼——在乙读完并抬眼后收第一段，第二段从这个已到达的状态开始。在"手刚碰到信"时切断，再让下一段凭空变成已读完，就是反面。
+> Ejemplo: A deja la carta sobre la mesa, B la lee y levanta la mirada — el primer clip termina después de que B termine de leer y levante la mirada; el segundo empieza desde ese estado ya alcanzado. Cortar en «la mano acaba de tocar la carta» y que el siguiente clip aparezca de la nada ya leído es el ejemplo contrario.
 
-**分镜只落到文字和镜号。** 多参考直接生成的输入是资产图加文字，中间不需要首帧图；不为每个片段先产一张首帧图。
+**El storyboard solo baja a texto y número de plano.** La entrada de la generación directa con varias referencias son imágenes de recursos más texto; en medio no hace falta imagen de fotograma inicial; no produzcas una imagen de fotograma inicial por cada clip.
 
-## 四、镜卡：每镜要答得出什么
+## 4. Ficha de plano: qué debe poder responder cada plano
 
-一镜填四栏：
+Un plano rellena cuatro columnas:
 
-| 栏 | 内容 |
+| Columna | Contenido |
 |---|---|
-| 素材 | 地点、内外、时间、画内所有人及状态、道具、动作 1–3 句、台词原文、秒数 |
-| 调度 | 这一镜的目标（一句话）；任务（角色为得到想要的做了什么，一个动词：审问、揭穿、羞辱）；变化（从开头到结尾变了什么）；走位；表演 |
-| 镜头 | 景别、焦段、机位、运动 |
-| 剪辑 | 切点秒数、和前后镜的关系 |
+| Material | Lugar, interior/exterior, hora, todas las personas en cuadro y su estado, utilería, acción en 1–3 frases, texto original del diálogo, segundos |
+| Puesta en escena | El objetivo de este plano (una frase); la tarea (qué hizo el personaje para conseguir lo que quiere, un verbo: interrogar, desenmascarar, humillar); el cambio (qué cambió del principio al fin); el movimiento de actores; la actuación |
+| Cámara | Tamaño de plano, focal, posición, movimiento |
+| Edición | Segundos del punto de corte, relación con los planos anterior y siguiente |
 
-素材和镜头靠材料就能填；**调度填不满才是真问题**——目标或任务缺一条，这条提示词一定写不出来。
+Material y cámara se rellenan con el material a mano; **que la puesta en escena no se rellene es el problema de verdad** — si falta el objetivo o la tarea, ese prompt no se podrá escribir de seguro.
 
-- **每镜要答得出"变了什么"**：开头一句、结尾一句，两句一样就砍掉这镜。
-- **一个说话人一个切分点**：一镜一人一句台词，回答放进下一镜。两人对答走正反打：两个机位写进同一条的切点表，而不是两句台词塞进同一镜。
+- **Cada plano debe poder responder «qué cambió»**: una frase al inicio y una al final; si las dos son iguales, bórralo.
+- **Un hablante, un punto de división**: un plano, una persona, una frase de diálogo; la respuesta va en el siguiente plano. Dos que dialogan van en contrapicado: las dos posiciones de cámara se escriben en la tabla de cortes de la misma pieza, no dos frases de diálogo metidas en el mismo plano.
 
-## 五、有些内容要改内容，不是改提示词
+## 5. Hay contenidos que se cambian en el contenido, no en el prompt
 
-模型拍不出来，不是措辞不好。四类在分镜时就改：
+Si el modelo no puede filmarlo, no es que la redacción sea mala. Cuatro tipos se cambian ya en el storyboard:
 
-- **过渡动作改成状态**："投掷中，手臂已展开，重量已转到前脚"能成；"伸手进包、掏出、抡起"会塌。
-- **一镜两个大动作就拆**：破门单独一镜、放在动作链最前，走近另起一镜；否则人走到门口就开始磨蹭。
-- **动作总量不超过可用时长**：8 秒里塞 20 秒的动作，必然被压成乱码。
-- **同框超过 15 人换写法**：人群做成一个资产，加前景几个配角，写"画面边缘都是身体"，不写人数。
+- **La acción de transición se convierte en estado**: «en pleno lanzamiento, el brazo ya extendido, el peso transferido a la pierna delantera» funciona; «meter la mano en el bolso, sacar, levantar» se derrumba.
+- **Dos acciones grandes en un plano se dividen**: forzar la puerta va en un plano aparte, al principio de la cadena de acciones; el acercamiento abre otro plano; si no, la persona llega a la puerta y se queda atascada.
+- **El total de acciones no supera la duración disponible**: meter 20 segundos de acción en 8 se comprimirá inevitablemente a garabato.
+- **Más de 15 personas en cuadro cambia de redacción**: la multitud se convierte en un recurso, con unos cuantos secundarios en primer plano; escribe «bordes de la imagen llenos de cuerpos», no el número de personas.
 
-## 六、单镜还是多镜
+## 6. Plano único o multiplano
 
-先问"一个机位拍得完吗"。拍得完，又没有下面的理由，就是单镜。
+Primero pregunta «¿se puede rodar con una sola posición de cámara?». Si se puede, y no hay ninguna de las razones de abajo, es plano único.
 
-改多镜的理由：用户要求剪切或蒙太奇；插入镜、正反打；一个机位放不下这个动作；关键细节要特写；两个同时发生的反应要从不同角度看见；一场戏同时要地理、反应和细节；预告式、碎片化、记忆、梦、冲击、卡点剪辑。"想切得好看"不算；"冲击""卡点"也要指得到具体秒数和动作。
+Razones para pasar a multiplano: el usuario pide cortes o montaje; planos de inserción y contrapicado; una posición de cámara no cabe esta acción; un detalle clave necesita primer plano; dos reacciones simultáneas deben verse desde ángulos distintos; una escena necesita a la vez geografía, reacción y detalle; montaje de avance, fragmentado, recuerdo, sueño, impacto, al ritmo. «Quiero que quede bonito al cortar» no cuenta; «impacto» y «al ritmo» también deben apuntar a segundos y acciones concretos.
 
-多镜写在同一条里，内部硬切，不拆成多次生成——拆开就是每次一个新世界。
+El multiplano se escribe en la misma pieza, con cortes internos; no se divide en varias generaciones — dividirlo es un mundo nuevo cada vez.
 
-## 七、切点纪律
+## 7. Disciplina de los puntos de corte
 
-- **所有切点逐条列全，写绝对秒数**："0.0 秒 / 3.5 秒 / 6.5 秒处硬切"。表外的每一秒模型都会自己发明。末尾加一句锁："每一次换机位都在这张切点表里，按秒数落地。"
-- **切在动作中、动作未完成的那一帧**；切在静止处，观众看到的是"跳"。连载剧集的集末卡点镜停在悬念峰值态（如手悬在半空未落、真相刚露半截、瞳孔骤缩定住，并在结束前 0.5 秒保持该姿态留出剪辑余量），不往下写泄气的收尾拍；集末关键卡点镜宜与前序过场分开归条，方便单独返修打磨钩子力度。
-- **每条首尾各留 0.5 秒**：动作 0.5 秒后才开始，结束前 0.5 秒已完成，留给剪辑。
-- 正文不用"然后 / 接着 / 随后"描述切点；淡入淡出、叠化、转场特效一个都不写，只用硬切。
+- **Todos los puntos de corte se listan completos, con segundos absolutos**: «corte seco en el segundo 0.0 / 3.5 / 6.5». Cada segundo fuera de la tabla lo inventará el modelo. Añade al final una frase de bloqueo: «cada cambio de cámara está en esta tabla de cortes y se materializa por segundos».
+- **Córtese en mitad de la acción, en el fotograma en que la acción no ha terminado**; si se corta en un punto estático, el espectador ve un «salto». En episodios de cadena, el plano de corte final del episodio se detiene en el estado de pico del suspense (como la mano suspendida en el aire a punto de caer, la verdad asomando a medias, las pupilas contraídas y congeladas, manteniendo esa postura 0,5 segundos antes del final para dejar margen de montaje); no se escribe un remate que desinfla; el plano de corte final clave conviene separarlo de las transiciones anteriores al repartir en piezas, para poder retocar por separado la fuerza del gancho.
+- **En cada pieza se dejan 0,5 segundos al principio y al final**: la acción empieza 0,5 segundos después y termina 0,5 segundos antes; para el montaje.
+- En el cuerpo no se describen los cortes con «y luego / a continuación / después»; fundidos, disolvencias y efectos de transición no se escriben ninguno; solo cortes secos.
 
-## 八、起态：第 0 秒要满员
+## 8. Estado inicial: en el segundo 0 todo el mundo debe estar
 
-不写死起态，模型会先花预算拍一个漂亮空镜，再让人物迟到、位置随机。每条都要写一段**开场状态**：所有人已在场在位、谁在哪、朝着什么、手上有什么、什么已经在动，再落一句锁："所有主体已就位，之后不再有人入画。"（剧情要求有人入画时，写清入画秒数与方向。）
+Si no clavas el estado inicial, el modelo primero gastará presupuesto en un bonito plano vacío y luego hará que los personajes lleguen tarde y aparezcan en posiciones aleatorias. Cada pieza lleva un párrafo de **estado de apertura**: todas las personas ya presentes y colocadas, quién está dónde, hacia dónde mira, qué llevan en las manos, qué ya se está moviendo; y cierra con una frase de bloqueo: «todos los sujetos están colocados; a partir de aquí nadie más entra en cuadro.» (Cuando la trama pide que alguien entre en cuadro, escribe el segundo y la dirección de entrada.)
 
-- 多镜的第一镜可以做 0.5–1 秒的安置：较宽的景别、全员在位、无台词、无动作。这一秒不放台词。
-- 承接上一场时，把上一场台词的尾巴写进这一段开头，口型和语气就接得上。
-- 单人、无协作时纯文字就够；多人协作、要复现走位时，可以另出一张白底站位示意图（只画人物与图例，不画网格底纹）。它是示意，不是首帧，不当场景参考。
+- El primer plano del multiplano puede hacer 0,5–1 segundo de colocación: un encuadre más amplio, todo el mundo en posición, sin diálogo y sin acción. En ese segundo no va diálogo.
+- Cuando continúa de la escena anterior, escribe el final de la frase anterior de la escena al principio de este párrafo; así los labios y el tono enlazan.
+- Con una sola persona y sin colaboración basta el texto; con varias personas colaborando o cuando haya que reproducir el movimiento de actores, puede sacarse una plantilla de posiciones sobre fondo blanco (solo personajes y leyenda, sin cuadrícula de fondo). Es un esquema, no un fotograma inicial; no sirve como referencia de escena.
 
-## 九、跨条连续
+## 9. Continuidad entre piezas
 
-**每条都是密封文件**：模型没有上一条的记忆。拆成多条时，每条重写光向、镜头、服装、伤势、道具、方位，绝不写"接上一条""同上""继续"这类指向上文的词。
+**Cada pieza es un archivo sellado**: el modelo no recuerda la pieza anterior. Al dividir en varias, en cada pieza se reescriben dirección de luz, cámara, ropa, heridas, utilería y orientación; nunca se escriben palabras que apunten al contexto como «siguiendo la pieza anterior», «ídem» o «continúa».
 
-下一条的起态用**已采用片段的实际结尾**核对七项：位置、朝向、持物、动作进度、状态变化、已知信息、持续声音。还没有实际视频时，可以先按剧本写预期起止状态，标明是计划。
+El estado inicial de la pieza siguiente se verifica con **el final real del clip adoptado** en siete puntos: posición, orientación, objetos en las manos, progreso de la acción, cambios de estado, información conocida, sonido persistente. Cuando aún no hay vídeo real, puedes escribir el estado inicial y final previsto según el guion, indicando que es un plan.
 
-**每一刀交一次账**，按受影响的组填：
+**Cada corte rinde cuentas una vez**, rellenando según el grupo afectado:
 
-| 组 | 核对 |
+| Grupo | Comprobación |
 |---|---|
-| 人 | 在场人物、视线目标、左右关系、情绪进展 |
-| 地 | 场景地理、屏幕方向、光的方向 |
-| 物与状态 | 服装、伤、道具、手的状态、血雪泥汗水火烟、物体状态 |
-| 不许 | 动作重置、瞬移、无动机改地标距离、切后多人多物 |
+| Personas | Quién está presente, objetivo de la mirada, relación izquierda-derecha, progreso emocional |
+| Lugar | Geografía de la escena, dirección en pantalla, dirección de la luz |
+| Objetos y estado | Ropa, heridas, utilería, estado de las manos, sangre/nieve/barro/sudor/fuego/humo, estado de los objetos |
+| Prohibiciones | Reinicio de la acción, teletransporte, cambio de distancias a puntos de referencia sin motivo, personas u objetos de más tras el corte |
 
-每镜再过五句锁：首帧占位（硬切后第一帧已有什么）、谁在哪一侧距谁多远、视线与身体朝向、与固定地标的距离、切完什么必须没变。**地标邻近单独写**：把人和门框、柱子、桌沿绑在一起，能压住整个人连同空间一起漂移。
+Cada plano pasa además cinco frases de bloqueo: ocupación del primer fotograma (qué hay ya en el primer fotograma tras el corte), quién está a qué lado y a qué distancia de quién, mirada y orientación del cuerpo, distancia a puntos de referencia fijos, qué debe seguir sin cambios después del corte. **La proximidad a puntos de referencia se escribe aparte**: atar a la persona al marco de la puerta, al pilar o al borde de la mesa sirve para sujetar a toda la persona junto con el espacio cuando se desplaza.
 
-用上一条末帧当下一条首帧（尾帧接力）是条件式做法，不是默认：只在拆条后确实接不上、而且接头是近景时才用；宽景接头改为重写光向与几何。
+Usar el último fotograma de la pieza anterior como el primero de la siguiente (relevo de fotograma final) es una práctica condicional, no por defecto: solo cuando después de dividir de verdad no se puede continuar y el empalme es en primer plano; en empalmes de plano amplio, en su lugar reescribe la dirección de luz y la geometría.
 
-## 十、常量先行
+## 10. Las constantes van primero
 
-两条以上提示词里必须一模一样的东西，开工前在项目层写成逐字常量：外观描述、空间地图、照明合同、音色、常用锁句（画风不进视频提示词，由参考图带进来）。判据只有一个：它在两个以上镜头里必须完全相同。答不出的不进常量。
+Lo que en dos o más prompts debe ser idéntico, se escribe como constante literal en el nivel del proyecto antes de empezar: descripción de apariencia, mapa espacial, contrato de iluminación, timbre, frases de bloqueo habituales (el estilo visual no entra en los prompts de vídeo; lo aportan las imágenes de referencia). El criterio es solo uno: debe ser idéntico en dos planos o más. Lo que no puedas responder no entra como constante.
 
-常量写在一个固定位置——画布上的常量文本节点或项目状态文件，不写进 AGENTS.md（那里只放画风与偏好）；逐镜只改动作、时间轴、机位、视角和本镜特有的锁，其余逐字粘贴。换措辞等于让模型重新采样：相邻两镜同一角色的服装、发色、口音微妙不同，观众说不清哪里怪，只觉得"不是同一部片"。
+La constante se escribe en una posición fija — el nodo de texto de constantes en el lienzo o el archivo de estado del proyecto; no en el AGENTS.md (ahí solo van estilo y preferencias); en cada plano solo se cambian la acción, la línea de tiempo, la cámara, la vista y los bloqueos propios de ese plano; lo demás se pega literal. Cambiar la redacción es hacer que el modelo muestree de nuevo: si la ropa, el color de pelo o el acento del mismo personaje en dos planos adyacentes difieren sutilmente, el espectador no sabrá decir qué le raya, solo sentirá «no es la misma película».

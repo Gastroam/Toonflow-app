@@ -1,227 +1,227 @@
-# MiniMax H3 提示词结构
+# Estructura de los prompts de MiniMax H3
 
-MiniMax H3 视频提示词的格式与用法。H3 把提示词当一条时间轴按顺序读，音画同遍生成。情绪一律写成部位、顺序、程度，不写抽象情绪词。
+Formato y uso de los prompts de vídeo de MiniMax H3. H3 lee el prompt como una línea temporal en orden y genera audio e imagen en la misma pasada. Las emociones se escriben siempre como parte, orden y grado; nunca como palabras abstractas de emoción.
 
-**本文是"一律中文"的例外**：键名、镜头标记、标签、词表、固定句式是模型的固定语法，必须原样用英文，不翻译、不改大小写、不造新词。键值里的叙述用中文。
+**Este archivo es la excepción a la regla de «siempre en chino»**: los nombres de claves, el marcado de planos, las etiquetas, el vocabulario fijo y las frases fijas son la sintaxis fija del modelo y deben usarse en inglés tal cual, sin traducir, sin cambiar mayúsculas y sin inventar palabras nuevas. La narración dentro de los valores de las claves se escribe en chino.
 
-## 一、什么时候选 H3
+## 1. Cuándo elegir H3
 
-两套格式的差别在结构载体：H3 是"键 + 一条连续时间线"，Seedance 是"块 + 分层位置"。一条片只用一套。
+La diferencia entre los dos formatos está en el soporte estructural: H3 es «clave + una línea temporal continua»; Seedance es «bloque + posición jerárquica». Una pieza usa un solo formato.
 
-| 需要 | 选 |
+| Necesidad | Elección |
 |---|---|
-| 音画同遍、口型对准、多语种对白 | H3 |
-| 逐个参考写保留程度（完全保留 / 部分保留 / 只迁移动作） | H3 六键 |
-| 单条时长或参考数超出 H3 上限 | Seedance |
-| 空间地理、照明合同、逐材质物理、成组锁定写得很细 | Seedance |
+| Audio e imagen en la misma pasada, sincronización de labios, diálogos multilingües | H3 |
+| Escribir el grado de conservación por referencia (conservar entero / conservar parcialmente / transferir solo el movimiento) | Las seis claves de H3 |
+| La duración de la pieza o el número de referencias supera el límite de H3 | Seedance |
+| Geografía espacial, contrato de iluminación, física por material, bloqueos por grupos muy detallados | Seedance |
 
-中途换格式必然丢东西，先认损再转：
+Cambiar de formato a mitad implica perder cosas; primero reconoce la pérdida y luego convierte:
 
-| 方向 | 丢什么 | 补救 |
+| Dirección | Qué se pierde | Remedio |
 |---|---|---|
-| H3 → Seedance | 四级保留词没有等价物 | 在逐张职责句里写"只提供 X，其余由提示词给出" |
-| H3 → Seedance | 说话人绑定、收尾动作、锁嘴句 | 落进 Seedance 的台词条件块 |
-| Seedance → H3 | 正向锁定、逐材质物理、照明合同、空间地理 | 压成散文和少量否定，精度必损 |
-| Seedance → H3 | 六种剪切类型、共用参考编号 | 改成 `[Shot N] At MM:SS.mmm`；改用 Subject / Picture / Video / Audio 四套标签 |
+| H3 → Seedance | Las palabras de conservación de cuatro niveles no tienen equivalente | Escribe en las frases de responsabilidad individual «solo aporta X; lo demás lo da el prompt» |
+| H3 → Seedance | Vinculación del hablante, acción de cierre, frase de bloqueo de labios | Bájalas al bloque condicional de diálogo de Seedance |
+| Seedance → H3 | Bloqueo positivo, física por material, contrato de iluminación, geografía espacial | Cógelas en prosa y unos pocos negativos; la precisión se pierde seguro |
+| Seedance → H3 | Los seis tipos de corte y la numeración de referencias compartida | Cámbialos por `[Shot N] At MM:SS.mmm`; usa las cuatro familias de etiquetas Subject / Picture / Video / Audio |
 
-## 二、容量（有时效）
+## 2. Capacidad (caduca)
 
-照这个值做；用户或平台界面给了不同的数，按新的算。
+Trabaja con estos valores; si el usuario o la interfaz de la plataforma dan otra cifra, calcula con la nueva.
 
-| 项 | 出发值 |
+| Elemento | Valor de partida |
 |---|---|
-| 时长 | 4–15 整数秒 |
-| 分辨率 | 768P 或 2K |
-| 帧率 | 24fps |
-| 音频 | 与画面同遍生成；支持中、英、法、德、意、日、韩、葡、俄、西、阿拉伯语 |
-| 画幅 | adaptive、21:9、16:9、4:3、1:1、3:4、9:16；纯文生必须给具体比例 |
-| 参考上限 | 9 图 / 3 视频 / 3 音频，单次合计不超过 12 个文件；音频不能是唯一参考 |
-| 模式互斥 | 单图锚定与"可复用主体"互斥；首尾双帧锚定只用两张图 |
-| 提示词上限 | 7000 字符 |
-| 参数面 | 没有 seed、negative prompt、guidance；否定写成散文（见九）；节点参数不进正文 |
+| Duración | 4–15 segundos enteros |
+| Resolución | 768P o 2K |
+| Frecuencia de imágenes | 24fps |
+| Audio | Se genera junto con la imagen; admite chino, inglés, francés, alemán, italiano, japonés, coreano, portugués, ruso, español y árabe |
+| Formato | adaptive, 21:9, 16:9, 4:3, 1:1, 3:4, 9:16; en texto puro hay que dar una relación concreta |
+| Límite de referencias | 9 imágenes / 3 vídeos / 3 audios, hasta 12 archivos en total por generación; el audio no puede ser la única referencia |
+| Modos excluyentes | El anclaje de una imagen y el «sujeto reutilizable» se excluyen mutuamente; el anclaje de dos fotogramas (inicio y fin) usa solo dos imágenes |
+| Límite del prompt | 7000 caracteres |
+| Parámetros | No hay seed, negative prompt ni guidance; los negativos se escriben en prosa (ver sección 9); los parámetros de nodo no entran al cuerpo |
 
-## 三、键结构
+## 3. Estructura de claves
 
-键顺序固定。三键和六键的区别不是详略，是**有没有参考关系**。
+El orden de las claves es fijo. La diferencia entre tres claves y seis claves no es de detalle, sino de **si existe relación de referencia**.
 
-**三键**（没有跨镜复用的主体）：
+**Tres claves** (sin sujetos reutilizados entre planos):
 
 ```
-integrated_multimodal_description: {逐镜时间线；说话人 (S1) 与 <d>[语言] 台词</d>；镜头同步声也写在这里}
-overall_soundscape: {环境声、动作声、非语言人声；音频参考关系}
-non_diegetic_music: {乐器、节奏、动态变化；或 N/A}
+integrated_multimodal_description: {línea temporal por plano; hablante (S1) y <d>[idioma] diálogo</d>; el sonido sincrónico del plano también va aquí}
+overall_soundscape: {sonido ambiente, sonido de acciones, voz no verbal; relación con referencias de audio}
+non_diegetic_music: {instrumentos, ritmo, cambios dinámicos; o N/A}
 ```
 
-**六键**（命中下面任一条就升）：同一角色、场景或道具要跨镜复用；需要动作迁移；需要音频复制或参考；需要在 summary 里声明任务类型；需要逐参考写保留程度。
+**Seis claves** (se sube si se cumple cualquiera de estas): el mismo personaje, escenario o utilería debe reutilizarse entre planos; hace falta transferir acciones; hace falta copiar o referenciar audio; hay que declarar el tipo de tarea en el summary; hay que escribir el grado de conservación por referencia.
 
 ```
 subject_definitions:
-<Subject 1> {内容}，来自 <Picture 1>，保留 {具体特征}。
-<Video 1> 承担 {编辑 / 延续 / 结构角色}（如适用）。
-<Audio 1> 为 <Subject 1> (S1) 提供 copy 或 reference（如适用）。
+<Sujeto 1> {contenido}, procedente de <Picture 1>, conserva {rasgos concretos}.
+<Video 1> asume {rol de edición / continuación / estructura} (si aplica).
+<Audio 1> aporta copy o reference para <Sujeto 1> (S1) (si aplica).
 
 summary:
-{任务类型标签 + 主要参考关系，一段话}
+{etiqueta del tipo de tarea + relaciones principales de referencia, un párrafo}
 
 retention_analysis:
-{每个参考的保留方式}
+{modo de conservación de cada referencia}
 
 detailed_description:
-{逐镜按播放顺序写，参考标签在生效处内联}
+{escrito plano a plano en orden de reproducción; las etiquetas de referencia van en línea en el punto donde aplican}
 
 overall_soundscape:
-{环境声、动作声、非语言人声；音频参考关系}
+{sonido ambiente, sonido de acciones, voz no verbal; relación con referencias de audio}
 
 non_diegetic_music:
-{配乐与参考音频的关系；或 N/A}
+{relación entre la música y los audios de referencia; o N/A}
 ```
 
-六个键全部保留；用不到的 `<Video N>` / `<Audio N>` 行删掉；无配乐写 `N/A`。summary 和 retention_analysis 不当画面描述写，否则正文变说明书还挤占字数。
+Las seis claves se conservan todas; las líneas `<Video N>` / `<Audio N>` que no se usen se borran; sin música se escribe `N/A`. summary y retention_analysis no se escriben como descripción de imagen; si no, el cuerpo se convierte en un manual y además consume caracteres.
 
-## 四、镜头标记
+## 4. Marcado de planos
 
-| 位置 | 写法 |
+| Posición | Cómo se escribe |
 |---|---|
-| 第一镜 | `[Shot 1]`，不带时间戳 |
-| 后续每镜 | `[Shot N] At MM:SS.mmm` |
-| 时间戳 | 严格递增，不超过总时长 |
+| Primer plano | `[Shot 1]`, sin marca de tiempo |
+| Cada plano siguiente | `[Shot N] At MM:SS.mmm` |
+| Marca de tiempo | Estrictamente creciente, sin superar la duración total |
 
-时间戳缺失或不递增，会切成幻灯片。距离变化优先用运镜表达，不硬切成新镜。
+Si falta la marca de tiempo o no es creciente, se corta en diapositivas. Los cambios de distancia se expresan preferiblemente con movimiento de cámara; no se fuerza un corte a plano nuevo.
 
-## 五、内联标签
+## 5. Etiquetas en línea
 
-| 标签 | 语义 |
+| Etiqueta | Semántica |
 |---|---|
-| `<Subject N>` | 从资产提取的可复用内容：人、物、场景、服装、道具、界面、风格、动作、效果 |
-| `<Picture N>` | 图片本身作为首帧、尾帧、关键帧、构图锚点或分镜方案 |
-| `<Video N>` | 源视频被编辑 / 延续，或提供镜头、节奏、计时结构，或承担动作迁移 |
-| `<Audio N>` | 被使用的音频：复制，或参考音色、音乐、节拍 |
+| `<Subject N>` | Contenido reutilizable extraído de recursos: personas, objetos, escenarios, ropa, utilería, interfaces, estilo, movimientos, efectos |
+| `<Picture N>` | La imagen en sí como fotograma inicial, final, fotograma clave, ancla de composición o plan de storyboard |
+| `<Video N>` | El vídeo de origen se edita / continúa, o aporta plano, ritmo o estructura de tiempos, o asume la transferencia de movimiento |
+| `<Audio N>` | El audio que se usa: copia, o referencia de timbre, música o compás |
 
-- 图片只用来定义角色、产品、场景、服装时，写在 `<Subject N>` 的定义里，不单列 `<Picture N>`；图片本身锚定某帧时才单列。
-- 一个 `<Subject N>` 可同时引用图、视频、音频。
-- 固定句式里写 `Image 1` / `Video 1` 裸名；其余位置写 `<Picture N>` / `<Video N>`。
+- Cuando la imagen solo sirve para definir personaje, producto, escenario o ropa, se escribe dentro de la definición de `<Subject N>`; no se lista `<Picture N>` aparte; solo se lista aparte cuando la imagen en sí ancla un fotograma.
+- Un `<Subject N>` puede referenciar a la vez imagen, vídeo y audio.
+- En las frases fijas se usa el nombre desnudo `Image 1` / `Video 1`; en el resto de posiciones, `<Picture N>` / `<Video N>`.
 
-## 六、对白与口型
+## 6. Diálogo y labios
 
-| 形式 | 写法 |
+| Forma | Cómo se escribe |
 |---|---|
-| 单人对白 | `(S1)：<d>[语言] {原文}</d>` |
-| 多人同说 | `(S1,S2)：<d>[语言] {原文}</d>` |
-| 画外音 | 声明 off-screen，画内可见角色嘴唇闭合 |
-| 跨镜续说 | `<scenetrans>` |
-| 中途截断 | `<cutoff>` |
-| 无对白 | 显式写"无台词，嘴唇全程闭合" |
-| 屏幕文字 | 英文双引号引原文：`写着 "{原文}"` |
+| Diálogo de una persona | `(S1)：<d>[idioma] {original}</d>` |
+| Varias hablando a la vez | `(S1,S2)：<d>[idioma] {original}</d>` |
+| Voz en off | Se declara off-screen; el personaje visible en cuadro tiene los labios cerrados |
+| Continuación entre planos | `<scenetrans>` |
+| Cortado a mitad | `<cutoff>` |
+| Sin diálogo | Escribe explícitamente «sin diálogo, labios cerrados en todo momento» |
+| Texto en pantalla | Cita el original entre comillas dobles inglesas: `escrito "{original}"` |
 
-说话人编号按发声顺序 `(S1)`、`(S2)`，同一人后续镜头复用同一编号；身份、语气、动作写在标签外。
+La numeración de hablantes sigue el orden de emisión `(S1)`, `(S2)`; la misma persona reutiliza su número en los planos siguientes; la identidad, el tono y la acción se escriben fuera de la etiqueta.
 
-**口型在生成层喂对，不留给后期**：
+**Los labios se alimentan bien en la capa de generación; no se dejan para la postproducción**:
 
-1. 每镜 `<d>` 里最多一句台词，长句拆镜——长句是口型漂移的第一诱因。
-2. 台词后跟一个收尾动作（转头、放下杯子、垂眼），并写嘴唇闭合；否则说完嘴还在动。
-3. 对白镜景别在中近景以内，主体太小别赌口型。
-4. 声音描述写语气与节奏（低沉地、慢慢地说）；同一角色的音色描述逐镜一字不改。
-5. 用音频参考时，剪到目标片段，起止留一点静默，长度与视频匹配。
-6. 台词必须进 `<d>`；没进引号，声音会变成画外音、嘴不动。
+1. En cada plano, como máximo una frase dentro de `<d>`; las frases largas se dividen en planos — la frase larga es la primera causa de deriva de labios.
+2. Después de cada frase, una acción de cierre (girar la cabeza, dejar el vaso, bajar la mirada) y escribe los labios cerrados; si no, la boca sigue moviéndose después de hablar.
+3. Los planos de diálogo se quedan en plano medio-corto o más cerrado; con el sujeto demasiado pequeño no se apuesta por los labios.
+4. La descripción de sonido escribe tono y ritmo («en voz baja», «hablando despacio»); la descripción del timbre del mismo personaje no cambia ni un carácter entre planos.
+5. Al usar audio de referencia, recórtalo al fragmento objetivo, dejando un poco de silencio al principio y al final, con una duración que encaje con el vídeo.
+6. La frase de diálogo debe entrar en `<d>`; si no entra entre comillas, el sonido se convierte en voz en off y la boca no se mueve.
 
-## 七、固定词表
+## 7. Vocabulario fijo
 
-**任务类型**（summary 用，可用 `+` 组合）：`keyframe completion` / `reference generation` / `video editing` / `video continuation` / `audio reuse` / `audio reference`
+**Tipo de tarea** (para summary; se pueden combinar con `+`): `keyframe completion` / `reference generation` / `video editing` / `video continuation` / `audio reuse` / `audio reference`
 
-**保留词**（retention_analysis 用）：
+**Palabras de conservación** (para retention_analysis):
 
-- 视觉：`fully_preserved`（列出具体不变的特征）/ `partially_preserved`（写明改了哪部分）/ `attribute_transfer` / `weak_reference`（只类别相似）
-- 音频：`fully_copy` / `partially_copy` / `reference` / `weak_reference`
+- Visual: `fully_preserved` (lista los rasgos concretos que no cambian) / `partially_preserved` (indica qué parte cambió) / `attribute_transfer` / `weak_reference` (solo categoría similar)
+- Audio: `fully_copy` / `partially_copy` / `reference` / `weak_reference`
 
-**运镜**：
+**Movimiento de cámara**:
 
-| 类型 | 词 |
+| Tipo | Palabra |
 |---|---|
-| 变焦 | Zoom In / Zoom Out |
-| 纵深 | Push In / Pull Out |
-| 横移 | Truck Left / Truck Right |
-| 升降 | Pedestal Up / Pedestal Down |
-| 摇 | Pan Left / Pan Right / Tilt Up / Tilt Down |
-| 环绕 | Arc Shot |
-| 跟随 | Tracking Shot |
-| 主观 | POV |
-| 旋转 | Roll Clockwise / Roll Counterclockwise |
-| 抖动 | Shake Slightly / Shake Strongly |
-| 静止 | Static Shot |
+| Zoom | Zoom In / Zoom Out |
+| Profundidad | Push In / Pull Out |
+| Traslación lateral | Truck Left / Truck Right |
+| Subida y bajada | Pedestal Up / Pedestal Down |
+| Barrido | Pan Left / Pan Right / Tilt Up / Tilt Down |
+| Órbita | Arc Shot |
+| Seguimiento | Tracking Shot |
+| Subjetiva | POV |
+| Rotación | Roll Clockwise / Roll Counterclockwise |
+| Temblor | Shake Slightly / Shake Strongly |
+| Fija | Static Shot |
 
-修饰接在运镜词后：幅度 `with small amplitude` / `with large amplitude`，速度 `at slow speed` / `at fast speed`（中等不写）。运镜写成句子，不用括号指令。想锁帧必须写 `Static Shot`。
+Los modificadores van detrás de la palabra de movimiento: amplitud `with small amplitude` / `with large amplitude`, velocidad `at slow speed` / `at fast speed` (la media no se escribe). El movimiento se escribe como frase, no como instrucción entre paréntesis. Si hay que congelar el fotograma, obligatoriamente `Static Shot`.
 
-## 八、固定句式
+## 8. Frases fijas
 
-原样使用，不增删词。对齐句独占一行，写在正文键之前。
+Se usan tal cual, sin añadir ni quitar palabras. La frase de alineación va en una línea aparte, antes de las claves del cuerpo.
 
 ```
-单图锚定（首帧）：
+Anclaje de una imagen (fotograma inicial):
 For the target video, at 0.00 seconds, <Picture 1> from [Shot 1] is fully referenced.
 
-双图锚定（首帧 + 尾帧）：
+Anclaje de dos imágenes (inicio + fin):
 Picture 1 from [Shot 1] aligns to 0.00 seconds; Picture 2 from the actual final [Shot N] aligns to the exact S.SS-second end time.
 
-单图锚定（仅尾帧）：
+Anclaje de una imagen (solo fotograma final):
 <Picture 1> from the actual final [Shot N] aligns to the exact S.SS-second end time.
 
-中途帧锚定：
+Anclaje de fotograma intermedio:
 At {MM:SS.mmm}, the composition aligns to <Picture N>.
 
-动作迁移：
+Transferencia de movimiento:
 Use Image 1 for the subject's appearance and identity.
 Use Video 1 for the body movement only.
 The subject from Image 1 performs the same movement as Video 1,
 in a plain studio with soft even lighting, full body in frame.
 ```
 
-无图锚定时没有对齐行，正文从 `integrated_multimodal_description:` 开始。动作迁移的保留声明写进 retention_analysis：`Video 1 的身体动作、节奏与走位被 attribute_transfer 到 <Subject 1>，保留表演时序但不复制画面。`
+Sin anclaje de imagen no hay línea de alineación; el cuerpo empieza por `integrated_multimodal_description:`. La declaración de conservación de la transferencia de movimiento va en retention_analysis: `Video 1 的身体动作、节奏与走位被 attribute_transfer 到 <Sujeto 1>，保留表演时序但不复制画面。`
 
-## 九、否定与参考的能力边界
+## 9. Fronteras de capacidad de negativos y referencias
 
-**没有 negative prompt，散文否定是唯一的负向控制**，写在 detailed_description 末尾或独立一行。必锁三类：
+**No hay negative prompt; la negación en prosa es el único control negativo**, y se escribe al final de detailed_description o en una línea aparte. Hay que bloquear tres categorías:
 
-- **台词提到的物品不等于画面物品**：台词说"我记得那把枪"，画面就不该出现枪。
-- **不要配乐就显式写"无配乐"**；要配乐就写乐器、节奏、动态，不要同时又写 `N/A`。
-- **不该出现的角色或人群单独一条。**
+- **Lo que menciona el diálogo no es lo que hay en la imagen**: si el diálogo dice «recuerdo esa pistola», en la imagen no debe aparecer ninguna pistola.
+- **Si no quieres música, escribe explícitamente «sin música»**; si quieres música, escribe instrumentos, ritmo y dinámica; no escribas a la vez `N/A`.
+- **Los personajes o grupos que no deberían aparecer, en una línea aparte.**
 
-逐条自问：模型最可能多画什么、少画什么、动哪个道具、改哪件衣服。否定写成"不要奇怪的东西"，模型不知道锁什么。
+Pregúntate punto por punto: ¿qué es lo que el modelo probablemente dibujará de más, qué dejará de dibujar, qué objeto moverá, qué prenda cambiará? Si la negación se escribe como «sin cosas raras», el modelo no sabe qué bloquear.
 
-**动作迁移是语义级跟随，不是骨骼级锁定**：迁移句写明 `body movement only`；retention_analysis 用 `attribute_transfer` 并写"不复制画面"；每个动作写谁、做什么、幅度、速度、结束态；旋转或复杂运镜加中途帧锚定；多角色同框每人一句独立动作。只写"参考视频的动作"，外观会一起被搬；保留项写成 `fully_preserved`，整段画面会被复制。
+**La transferencia de movimiento es un seguimiento semántico, no un bloqueo de esqueleto**: la frase de transferencia indica `body movement only`; en retention_analysis se usa `attribute_transfer` y se escribe «sin copiar la imagen»; cada movimiento escribe quién, qué hace, amplitud, velocidad y estado final; en rotaciones o movimientos complejos se añade anclaje de fotograma intermedio; con varios personajes en cuadro, una acción independiente por persona. Si solo escribes «el movimiento del vídeo de referencia», la apariencia se trasladará también; si la conservación se escribe como `fully_preserved`, se copiará el cuadro entero.
 
-**机位写成空间关系**：机位在哪、朝哪拍、主体面朝哪、背景是什么，四样至少写两样。背景是验证机位的锚点，换机位背景描述要跟着变；正反打两镜方向相反、机位侧成对（甲在右肩后朝乙拍，乙就在左肩后朝甲拍）。只写"过肩拍"会得到随机高度与朝向。
+**La cámara se escribe como relación espacial**: dónde está la cámara, hacia dónde filma, hacia dónde mira el sujeto, qué hay de fondo; de las cuatro, al menos dos. El fondo es el ancla para verificar la cámara; si cambias la cámara, la descripción del fondo debe cambiar; en un contrapicado los dos planos van en direcciones opuestas y las cámaras en par (A filma a B desde detrás de su hombro derecho, B filma a A desde detrás de su hombro izquierdo). Si solo escribes «plano por encima del hombro», obtendrás altura y orientación aleatorias.
 
-## 十、坏了怎么回查
+## 10. Cómo revisar cuando algo sale mal
 
-每个失败对到下面一行，只改那一行的根因。
+Cada fallo se corresponde con una de las líneas de abajo; cambia solo la causa raíz de esa línea.
 
-| 现象 | 根因 | 修法 |
+| Síntoma | Causa raíz | Arreglo |
 |---|---|---|
-| 动作不对、顺序乱 | 没按时间写，一镜多个主变化 | 逐镜逐拍写，每镜一个主变化加结束态 |
-| 表情僵硬、像雕像 | 情绪没物理化，非说话角色没给指令 | 补目光、眼睑、嘴角、呼吸、手 |
-| 口型乱动、漂移 | 无对白未锁嘴、未绑说话人、长句未拆、台词后无收尾 | 按六节口型六条 |
-| 声音变画外音、嘴不动 | 台词没进 `<d>` | 台词进 `<d>` |
-| 角色漂移、换装 | 保留项没列具体特征，服装状态未声明 | 补 `<Subject N>` 定义与保留特征；换装就换描述 |
-| 镜头乱切、变幻灯片 | 时间戳缺失或不递增 | 时间戳递增，距离变化用运镜 |
-| 想锁帧结果在动 | 没写 `Static Shot` | 补 `Static Shot` |
-| 音乐不对 | 用抽象词写配乐，或音频键互相矛盾 | 写乐器、节奏、动态，或 `N/A` |
-| 背景翻转 | 旋转运镜只给一张背景参考 | 加中途帧锚定 |
+| Acciones mal, orden revuelto | No se escribió por tiempo, varios cambios principales en un plano | Escribe plano a plano y tiempo a tiempo; un cambio principal por plano más estado final |
+| Expresión rígida, de estatua | La emoción no se materializó físicamente; a los personajes que no hablan no se les dio instrucción | Añade mirada, párpados, comisuras, respiración, manos |
+| Labios moviéndose mal, deriva | Sin diálogo no se bloquearon labios, no se vinculó al hablante, frase larga sin dividir, sin acción de cierre tras la frase | Según los seis puntos de labios de la sección 6 |
+| El sonido se vuelve voz en off, la boca no se mueve | La frase no entró en `<d>` | Que la frase entre en `<d>` |
+| El personaje deriva, cambia de ropa | En la conservación no se listaron rasgos concretos, no se declaró el estado de la ropa | Completa la definición de `<Subject N>` y los rasgos conservados; si cambia de ropa, cambia la descripción |
+| Cortes caóticos, efecto diapositiva | Falta la marca de tiempo o no es creciente | Marcas de tiempo crecientes; los cambios de distancia con movimiento de cámara |
+| Quería congelar y se movía | No se escribió `Static Shot` | Añade `Static Shot` |
+| La música no corresponde | La música se escribió con palabras abstractas o las claves de audio se contradicen | Escribe instrumentos, ritmo y dinámica, o `N/A` |
+| El fondo se voltea | Un movimiento de rotación con solo una referencia de fondo | Añade anclaje de fotograma intermedio |
 
-终验一句话：逐镜脑补一遍，每一镜都能看到画面、听到声音、知道镜头怎么动。
+Verificación final en una frase: repasa plano a plano imaginándolo; en cada plano debes poder ver la imagen, oír el sonido y saber cómo se mueve la cámara.
 
-## 十一、交稿自查
+## 11. Autochequeo de entrega
 
-每条提示词交出去之前逐项核。结果在回复里交代，一项一行，每项写依据（比如“参考编号：本条 1–3 连号，定义与正文一致”），拿不准的写“未核”，不写空泛的“全过”，不合成一段话；不粘进提示词正文。
+Antes de entregar cada prompt, revisa punto por punto. El resultado se explica en la respuesta, un ítem por línea, cada ítem con su justificación (por ejemplo, «numeración de referencias: en esta pieza van correlativas 1–3, las definiciones coinciden con el cuerpo»); lo que no te cuadre se escribe «sin verificar»; no escribas un genérico «todo correcto», no lo fusiones en un párrafo; no se pega al cuerpo del prompt.
 
-- [ ] 整条提示词全文已经存下：画布上的镜头卡文本节点，或项目目录的工作稿文件；不是只在对话里
-- [ ] 一个文件里写几条，每条都是能单独拿去用的全文：不写“同上一条”
-- [ ] 描述里没贴画风文字、没重述画风（参考图已经带着风格）；只有这一条完全没有参考图时，才把画风文字放在第一个描述键（三键的 `integrated_multimodal_description`、六键的 `detailed_description`）开头，且与 `AGENTS.md` 的 `## 画风` 一字不差
-- [ ] 键名、标签、固定词表照本文写英文，键的顺序没动
-- [ ] 否定只以散文出现在描述末尾，正文其余部分是正面状态
-- [ ] 逐镜对照开场与第一拍：开场里已经做完的动作，描述里不再做一遍；人物的位置和朝向（脸、躯干、车头）前后一致
-- [ ] 只演本条分镜范围里的动作：上一条做完的不再做，下一条的不提前
-- [ ] 按相机在哪一侧核一遍：背对相机的人看不到脸，不写脸上的光和表情；上一条在场的人和动物，这一条要么在画里，要么写清去向；一只手同时只拿一样东西
-- [ ] 时间戳逐镜递增，各镜加起来等于本条时长；本条时长是整数秒，落在单次范围内
-- [ ] 台词全部进 `<d>`，与剧本一字不差；每镜 `<d>` 最多一句；无对白的镜写了嘴唇闭合
-- [ ] 每句台词的时间窗够念：字数 ÷ 时间窗秒数不超过 5；逐句算出来写进自查，超了就拆镜或延长
-- [ ] `<Subject N>`、`<Picture N>` 从 1 连号，定义与正文一致；还没出图的参考写“待补：{资产名}”，不当成已经绑定
+- [ ] El texto completo del prompt ya está guardado: el nodo de texto de la ficha de plano en el lienzo, o el archivo de trabajo del directorio del proyecto; no solo en la conversación
+- [ ] Si un archivo contiene varios prompts, cada uno es un texto completo utilizable por separado; no se escribe «ídem al anterior»
+- [ ] En la descripción no se ha pegado el texto de estilo visual ni se repite el estilo visual (ya lo aportan las imágenes de referencia); solo cuando esta pieza no tiene ninguna imagen de referencia se pone el texto de estilo visual al principio de la primera clave de descripción (`integrated_multimodal_description` en tres claves, `detailed_description` en seis), idéntico carácter por carácter al `## 画风` del `AGENTS.md`
+- [ ] Los nombres de claves, las etiquetas y el vocabulario fijo están en inglés según este archivo, y el orden de las claves no se ha movido
+- [ ] La negación solo aparece en prosa al final de la descripción; el resto del cuerpo son estados positivos
+- [ ] Comparación plano a plano de apertura y primer tiempo: una acción ya hecha en la apertura no se repite en la descripción; la posición y orientación del personaje (cara, torso, morro del coche) son coherentes antes y después
+- [ ] Solo se representan las acciones del alcance de esta pieza: lo ya hecho en la pieza anterior no se repite, y las de la siguiente no se adelantan
+- [ ] Revisa según en qué lado está la cámara: quien da la espalda a la cámara no se le ve la cara, no se escriba luz ni expresión facial; quien estuvo presente en la pieza anterior (personas y animales) en esta pieza o está en el cuadro o se indica claramente a dónde fue; una mano solo lleva un objeto cada vez
+- [ ] Las marcas de tiempo aumentan plano a plano; la suma de los planos es igual a la duración de la pieza; la duración es un número entero de segundos y cae en el rango por generación
+- [ ] Todas las frases de diálogo están en `<d>`, idénticas al guion carácter por carácter; como máximo una frase por plano en `<d>`; en los planos sin diálogo se ha escrito los labios cerrados
+- [ ] La ventana de tiempo de cada frase alcanza para decirla: caracteres ÷ segundos de ventana no supera 5; calcula cada frase y escribe el resultado en el autochequeo; si se pasa, divide el plano o alarga
+- [ ] `<Subject N>` y `<Picture N>` van correlativos desde 1, con las definiciones coherentes con el cuerpo; una referencia cuya imagen aún no existe se escribe como「待补：{recurso}」(pendiente: {recurso}) y no se cuenta como vinculada

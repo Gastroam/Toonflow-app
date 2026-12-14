@@ -22,9 +22,10 @@ import ar from "./locales/ar.json" with { type: "json" };
 import fa from "./locales/fa.json" with { type: "json" };
 import tr from "./locales/tr.json" with { type: "json" };
 import pt from "./locales/pt.json" with { type: "json" };
+import es from "./locales/es.json" with { type: "json" };
 
 export type Locale = "zh-CN" | "zh-TW" | "en" | "ja" | "ru" | "vi" | "th" | "ko" | "hi"
-  | "id" | "ms" | "fil" | "bn" | "ur" | "ta" | "te" | "mr" | "pa" | "ar" | "fa" | "tr" | "pt";
+  | "id" | "ms" | "fil" | "bn" | "ur" | "ta" | "te" | "mr" | "pa" | "ar" | "fa" | "tr" | "pt" | "es";
 export interface MessageDescriptor { id: string; values?: Record<string, unknown> }
 export type Catalogs = Partial<Record<Locale, Record<string, string>>>;
 export const supportedLocales: { code: Locale; name: string }[] = [
@@ -36,9 +37,9 @@ export const supportedLocales: { code: Locale; name: string }[] = [
   { code: "bn", name: "বাংলা" }, { code: "ur", name: "اردو" }, { code: "ta", name: "தமிழ்" },
   { code: "te", name: "తెలుగు" }, { code: "mr", name: "मराठी" }, { code: "pa", name: "ਪੰਜਾਬੀ" },
   { code: "ar", name: "العربية" }, { code: "fa", name: "فارسی" }, { code: "tr", name: "Türkçe" },
-  { code: "pt", name: "Português (Brasil)" },
+  { code: "pt", name: "Português (Brasil)" }, { code: "es", name: "Español" },
 ];
-const catalogs: Catalogs = { "zh-TW": zhTw, en, ja, ru, vi, th, ko, hi, id, ms, fil, bn, ur, ta, te, mr, pa, ar, fa, tr, pt };
+const catalogs: Catalogs = { "zh-TW": zhTw, en, ja, ru, vi, th, ko, hi, id, ms, fil, bn, ur, ta, te, mr, pa, ar, fa, tr, pt, es };
 let activeLocale: Locale = "zh-CN";
 const listeners = new Set<(locale: Locale) => void>();
 const formatters = new Map<string, IntlMessageFormat>();

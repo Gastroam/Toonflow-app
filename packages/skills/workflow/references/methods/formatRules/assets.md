@@ -1,35 +1,35 @@
-# 资产图提示词结构
+# Estructura de los prompts de imágenes de recursos
 
-角色板、场景图、道具板的提示词模板与槽位。只管模板与槽位，不管哪些东西该做成资产。
+Plantillas y huecos para los prompts de fichas de personaje, vistas de escenario y fichas de utilería. Solo se ocupan de la plantilla y los huecos; no de qué cosas deben convertirse en recurso.
 
-## 一、通用约定
+## 1. Convenciones generales
 
-| 项 | 规则 |
+| Elemento | Regla |
 |---|---|
-| 首槽 | 句首固定放 `{画风文字}`（`AGENTS.md` 里 `## 画风` 原样全文），再接资产类型与主体；一个文件放几张，每张都从画风全文起，不写“同上” |
-| 占位符 | `{…}` 必填；标"有真实参考才填写"的行，没有参考就整行删掉 |
-| 参考 | `{{ref N}}`，只写真实存在的参考 |
-| 生成参数 | 模型、比例、分辨率在平台设置；参考模式按实际能力选 |
-| 文字与标注 | 除剧情需要保留的实际文字或图案外，不写说明字、水印、尺寸标注 |
-| 画面里的号码 | 电话、车牌、门牌、楼号、单号照剧情写，写法和资产表、剧本一致 |
-| 单集人物 | 只为跨两条以上片段出镜的单集人物出图，命名带集号（如“客户-第1集”），不入素材库 |
-| 篇幅 | 一个资产一个目标，中文约 150–300 字 |
+| Primer hueco | Al principio de la frase va fijo `{texto de estilo visual}` (el texto completo de `## 画风` del `AGENTS.md`), y después el tipo de recurso y el sujeto; si un archivo lleva varias imágenes, cada una empieza por el texto completo del estilo visual; no se escribe «ídem» |
+| Marcadores | `{…}` es obligatorio; las líneas marcadas como «rellenar solo si hay referencia real» se borran enteras si no hay referencia |
+| Referencias | `{{ref N}}`; solo se escriben referencias que existan de verdad |
+| Parámetros de generación | Modelo, relación y resolución se configuran en la plataforma; el modo de referencia se elige según la capacidad real |
+| Texto y anotaciones | Aparte del texto o dibujo real que la trama pida conservar, no se escriben letras de explicación, marcas de agua ni cotas de medida |
+| Números en la imagen | Teléfonos, matrículas, números de puerta, de edificio y de pedido se escriben según la trama, con la misma escritura que en la tabla de recursos y en el guion |
+| Personajes de un solo episodio | Solo se saca imagen de los personajes de un episodio que salen en más de dos piezas; el nombre lleva el número de episodio (como «cliente-Episodio 1») y no entra a la biblioteca de recursos |
+| Extensión | Un recurso, un objetivo, unos 150–300 caracteres chinos |
 
-## 二、版式（新建时的默认）
+## 2. Maquetación (predeterminada al crear)
 
-| 资产 | 版式 |
+| Recurso | Maquetación |
 |---|---|
-| 角色 | 一张横排参考板：头部特写、正面全身、右侧 90° 全身、背面全身 |
-| 场景 | 一张空间主视图：前、中、后景，宽的 3/4 视角 |
-| 道具 | 一张 2×2 参考板：左上正面、右上右侧 90°、左下背面、右下局部细节 |
+| Personaje | Una lámina de referencia horizontal: primer plano de cabeza, cuerpo completo de frente, cuerpo completo de perfil derecho 90°, cuerpo completo de espaldas |
+| Escenario | Una vista principal del espacio: primer, medio y fondo, en ámbar amplio de 3/4 |
+| Utilería | Una lámina de referencia 2×2: arriba izquierda frontal, arriba derecha perfil 90° derecho, abajo izquierda espaldas, abajo derecha detalle en primer plano |
 
-用户已确认的版式、够用的旧图优先沿用。多视图始终是同一个主体，各视角的结构、材质、尺寸关系、状态一致。
+Las maquetaciones ya confirmadas por el usuario y las imágenes antiguas que sirvan tienen prioridad. Las múltiples vistas son siempre el mismo sujeto; la estructura, los materiales, las relaciones de tamaño y el estado son coherentes entre vistas.
 
-## 三、角色参考板
+## 3. Lámina de referencia de personaje
 
 ```text
 {画风文字}角色参考板，同一角色为{名称、身份或物种、年龄或生长阶段}。
-外观锚点：{轮廓、体型、头部特征、表皮或毛发、配色、服装及必要识别物}。
+外观锚点：{轮廓、体型、头部特征、皮肤或毛发、配色、服装及必要识别物}。
 同一画面横向排列：头部特写、正面完整全身、右侧90°完整全身、背面完整全身。
 各视角身份与状态一致，全身尺度一致，完整保留{适用身体结构}，不裁切、不重叠。
 {自然静态姿态}，中性表情，双手空着，{符合画风的简洁背景与均匀柔和的光照或平涂方式}，没有边缘光。
@@ -37,19 +37,19 @@
 保留已确认服装、徽记等必要文字或图案；无剧情场景、额外角色、手持道具、动作过程、无关说明字、水印或尺寸标注。
 ```
 
-| 序 | 槽 | 内容 |
+| # | Hueco | Contenido |
 |---|---|---|
-| 1 | 画风 + 身份 | 画风文字；名称、身份或物种、年龄或生长阶段 |
-| 2 | 外观锚点 | 轮廓、体型、头部特征、表皮或毛发、配色、服装、必要识别物 |
-| 3 | 版式 | 四视图横向排列 |
-| 4 | 一致性 | 身份与状态一致、全身尺度一致、完整保留身体结构、不裁切不重叠 |
-| 5 | 姿态与背景 | 自然静态姿态、中性表情、双手空着、背景与光照，无边缘光 |
-| 6 | 参考（条件） | `{{ref N}}` 来源、改变的项、保留的项 |
-| 7 | 保留与排除 | 保留服饰徽记；排除剧情场景、额外角色、手持道具、说明字、水印 |
+| 1 | Estilo visual + identidad | Texto de estilo visual; nombre, identidad o especie, edad o fase de crecimiento |
+| 2 | Anclas de apariencia | Contorno, complexión, rasgos de cabeza, piel o pelaje, paleta, ropa y señales de identificación necesarias |
+| 3 | Maquetación | Cuatro vistas en fila horizontal |
+| 4 | Coherencia | Identidad y estado coherentes, escala de cuerpo completo coherente, estructura corporal conservada entera, sin recortes ni solapes |
+| 5 | Poses y fondo | Pose estática natural, expresión neutra, manos vacías, fondo e iluminación, sin luz de borde |
+| 6 | Referencia (condicional) | Origen de `{{ref N}}`, qué se cambia, qué se conserva |
+| 7 | Conservar y excluir | Conservar ropa y emblemas; excluir escena de trama, personajes extras, utilería en mano, letras de explicación, marcas de agua |
 
-版式约束：特写保留完整头部到锁骨附近；三个全身视角保留头顶、身体、四肢、脚，不裁头、不截身、不切脚；视图互不遮挡。需要无表情 + 微笑两张特写时，另出一张，写明"同一副牙齿与下颌"。
+Restricciones de maquetación: el primer plano conserva la cabeza entera hasta cerca de las clavículas; las tres vistas de cuerpo completo conservan la coronilla, el cuerpo, las extremidades y los pies; sin cortar cabeza, truncar cuerpo ni cortar pies; las vistas no se ocultan entre sí. Si hacen falta dos primeros planos (sin expresión + sonrisa), sácalos en una imagen aparte e indica «mismos dientes y mandíbula».
 
-## 四、场景主视图
+## 4. Vista principal de escenario
 
 ```text
 {画风文字}场景主视图：{场景名、室内外、地理或建筑类型、时段与天气}。
@@ -60,18 +60,18 @@
 {有真实参考才填写：使用 {{ref N}} 保持哪些布局和材质，仅改变哪个时段、状态或视角。}
 ```
 
-| 序 | 槽 | 内容 |
+| # | Hueco | Contenido |
 |---|---|---|
-| 1 | 画风 + 场景 | 画风文字；场景名、室内外、建筑类型、时段与天气 |
-| 2 | 前中后景 | 前景进入元素；中景活动区与固定物件；后景边界与远处结构 |
-| 3 | 空间关系 | 出入口、通道、稳定地标、相对位置、活动空间 |
-| 4 | 材质与视觉 | 材质、配色、表面痕迹、光照或平涂方式；一条光逻辑 |
-| 5 | 视图 | 3/4 视角、观察高度和方向；排除人物、人影、故事动物、剧情动作、标注 |
-| 6 | 参考（条件） | `{{ref N}}` 保持的布局与材质；改变的时段、状态或视角 |
+| 1 | Estilo visual + escenario | Texto de estilo visual; nombre del escenario, interior/exterior, tipo geológico o arquitectónico, momento y clima |
+| 2 | Primer, medio y fondo | Elementos de entrada al espacio en el primer plano; zona de actividad y objetos fijos en el medio; límites y estructuras lejanas en el fondo |
+| 3 | Relaciones espaciales | Entradas y salidas, pasillos, puntos de referencia estables, posiciones relativas, espacio de actividad |
+| 4 | Materiales y visual | Materiales, paleta, marcas reales de superficie e iluminación o forma de pintura plana según el estilo visual; una sola lógica de luz |
+| 5 | Vista | Ángulo de 3/4, altura y dirección de observación; sin personas, sombras, animales de trama, acciones ni anotaciones |
+| 6 | Referencia (condicional) | Distribución y materiales conservados de `{{ref N}}`; momento, estado o vista que se cambia |
 
-一张图一个地点；地点过宽时写明"本图只出现其中这一部分"。需要环视板时按用户已确认的布局。
+Una imagen, un lugar; si el lugar es demasiado amplio, indica «en esta imagen solo aparece esta parte». Si hace falta una lámina de recorrido, sigue la distribución ya confirmada por el usuario.
 
-## 五、道具资产
+## 5. Recurso de utilería
 
 ```text
 {画风文字}道具资产，唯一物件为{名称、形制、用途、材质、配色、尺寸关系与状态}。
@@ -82,22 +82,22 @@
 无人物、手部、额外物件和剧情背景；{需要保留的实际文字：精确文案 + 字体字重颜色，或写明"表面空白、无品牌"}，无无关标注或水印。
 ```
 
-| 序 | 槽 | 内容 |
+| # | Hueco | Contenido |
 |---|---|---|
-| 1 | 画风 + 物件 | 画风文字；名称、形制、用途、材质、配色、尺寸关系、状态 |
-| 2 | 关键结构 | 功能部件、装饰、影响识别的细节 |
-| 3 | 展示方式 | 默认 2×2；用户确认版式时替换 |
-| 4 | 一致性 | 同一结构状态、完整、不裁切、背景与光照 |
-| 5 | 参考（条件） | `{{ref N}}` 保持的结构；改变的状态 |
-| 6 | 排除与文字 | 无人物、手部、额外物件、剧情背景；文字给精确文案或写空白 |
+| 1 | Estilo visual + objeto | Texto de estilo visual; nombre, forma, uso, material, paleta, relaciones de tamaño, estado |
+| 2 | Estructura clave | Piezas funcionales, decoración, detalles que afectan al reconocimiento en la trama |
+| 3 | Forma de exhibición | 2×2 por defecto; se sustituye cuando el usuario confirma otra maquetación |
+| 4 | Coherencia | Misma estructura y estado, completo, sin recortes, fondo e iluminación |
+| 5 | Referencia (condicional) | Estructuras conservadas de `{{ref N}}`; estado que se cambia |
+| 6 | Excluir y texto | Sin personas, manos, objetos extras ni fondo de trama; el texto lleva el contenido exacto o se indica vacío |
 
-局部特写只放大真实存在的结构；道具独立摆放，不带人物、手臂或握持姿态。
+El primer plano de detalle solo amplía estructuras que existan de verdad; la utilería se coloca sola, sin personas, brazos ni poses de agarre.
 
-## 六、变体与修图
+## 6. Variantes y retoque
 
-**变体**沿用对应资产的模板：以最近一次状态的实际图为 `{{ref N}}`；未变项写进保留项，此前仍有效的伤势与损坏也写进保留项；改变的部位、服装、物件或状态写进改动项。缺基础图时标明"待补参考"，不假装图生图。
+**Las variantes** reutilizan la plantilla del recurso correspondiente: la imagen real del estado más reciente sirve como `{{ref N}}`; lo que no cambia va en lo conservado, y las heridas y daños que siguen vigentes también; lo que cambia (zona, ropa, objeto o estado) va en lo modificado. Si falta la imagen base, indica «referencia pendiente»; no finjas que es imagen a imagen.
 
-**修图**（只改一处）用四行：
+**El retoque** (cambiar una sola cosa) usa cuatro líneas:
 
 ```text
 目标：{一句话}。
@@ -106,12 +106,12 @@
 只改{再写一遍这一处}，其余完全相同。
 ```
 
-要改两处以上，或动构图、身份、景别，就回到对应模板重建整板。
+Si hay que cambiar más de dos cosas, o se toca la composición, la identidad o el tamaño de plano, vuelve a la plantilla correspondiente y reconstruye la lámina entera.
 
-## 七、不进正文
+## 7. No entra al cuerpo
 
-| 内容 | 处理 |
+| Contenido | Tratamiento |
 |---|---|
-| 模型、比例、分辨率 | 平台设置 |
-| 表演、运镜、对白 | 归视频提示词，不进资产图 |
-| 设计推导、出处 | 留在资产表 |
+| Modelo, relación, resolución | Configuración de la plataforma |
+| Actuación, movimiento de cámara, diálogo | Van al prompt de vídeo; no entran a la imagen de recursos |
+| Razonamiento del diseño, procedencia | Se quedan en la tabla de recursos |

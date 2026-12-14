@@ -1,112 +1,114 @@
-# 风格确定
+# Fijar el estilo
 
-**风格不是词，是一组轴上的取值。** 风格确定要做的事只有一件：把用户给的东西，翻译成一个点，写成一段固定文字，冻结。
+**El estilo no es una palabra; es un conjunto de valores sobre ejes.** Fijar el estilo solo hace una cosa: traducir lo que da el usuario a un punto, escribirlo como un texto fijo y congelarlo.
 
-下面所有规则都是从这句话推出来的，不是逐条补的。
+Todas las reglas de abajo se deducen de esa frase; no están añadidas una a una.
 
-## 一、模型：风格是一个轴空间
+## 1. Modelo: el estilo es un espacio de ejes
 
-任何画面，都在这十四个轴上有一个位置：
+Cualquier imagen tiene una posición en estos catorce ejes:
 
-媒介与工艺 / 年代感 / 造型与线条 / 写实度 / 色板 / 光影 / 材质与纹理 / 形体比例 / 空间与构图 / 信息密度 / 镜头语言 / 调性 / 完成度 / 边界
+Medio y técnica / sensación de época / formas y línea / grado de realismo / paleta / luz y sombra / materiales y texturas / proporciones corporales / espacio y composición / densidad de información / lenguaje de cámara / tono / acabado / límites
 
-**边界**这一轴管“最容易跑偏到哪一侧”，但要写成正面：说清这一侧应该是什么样，不写“不要 X”。这段文字会原样贴在每张资产图提示词最前面，“不要三维”“不鲜艳”会把三维、鲜艳带进参考图，再跟着参考图进每一条视频。
+El eje **límites** rige «hacia qué lado se corre más fácil», pero se escribe en positivo: di cómo debe ser este lado, no escribas «sin 3D». Este texto se pega tal cual al principio de cada prompt de imágenes de recursos; frases como «sin 3D» o «sin colores vivos» meterían el 3D y los colores vivos en la imagen de referencia, y de ahí a cada vídeo.
 
-**镜头语言**这一轴只写全片的视角与景别习惯（平视为主、近景多、机位与人眼齐平），不写镜内运动：推、拉、摇、移每条在提示词里定，还要服从所选模型的规则。
+El eje **lenguaje de cámara** solo describe la perspectiva y los tamaños de plano habituales de la pieza (a la altura de los ojos como base, muchos planos cortos, cámara a la altura del ojo humano); no describe movimientos dentro del plano: acercamiento, alejamiento, barrido y traslación se fijan en cada prompt, y además deben obedecer las reglas del modelo elegido.
 
-**一部具体的片子，是这个空间里的一个点。** 一个风格词，是空间里的一大块区域。一句"要高级感"，是一个方向不明的区域。
+**Una pieza concreta es un punto en ese espacio.** Una palabra de estilo es una zona grande del espacio. Una frase como «que se sienta premium» es una zona de dirección incierta.
 
-用户给的任何东西——词、作品名、图、形容词、一句"就那种感觉"——**都只是指针，不是取值。**
+Cualquier cosa que dé el usuario — una palabra, el nombre de una obra, una imagen, un adjetivo, un «esa sensación» — **solo es un puntero, no un valor.**
 
-于是任务就定死了：**照着指针，把区域收窄成一个点，再把那个点写成文字。**
+La tarea queda fijada: **siguiendo el puntero, estrecha la zona hasta un punto y escribe ese punto como texto.**
 
-这一步不需要为"用户给的是图"或"用户给的是导演名"分别写规则。指针的精度不同，读法相同。
+Este paso no necesita reglas distintas para «el usuario da una imagen» o «el usuario da el nombre de un director». Los punteros tienen distinta precisión; la lectura es la misma.
 
-## 二、三条不变量
+## 2. Tres invariantes
 
-**单值律。** 每个轴只能落一个值。落两个，就是没落定。约数也是两个值：“七八头身”要落成“7 头身”。
+**Ley de valor único.** Cada eje solo puede recibir un valor. Si recibe dos, no está fijado. Una aproximación también son dos valores: «entre siete y ocho cabezas» debe fijarse en «7 cabezas».
 
-**可观察律。** 每个值都要能被画面验证——说得出长什么样。说不出，就是还没落。“电影的分寸”“看着舒服”“国漫感”都说不出长什么样，要换成光从哪来、色板几个色、脸怎么画。
+**Ley de observabilidad.** Cada valor debe poder verificarse en la imagen — hay que saber decir cómo se ve. Si no se sabe decir, aún no está fijado. «El tacto cinematográfico», «se ve cómodo» o «aire de animación china» no dicen cómo se ven; hay que cambiarlos por de dónde viene la luz, cuántos colores tiene la paleta y cómo se dibujan las caras.
 
-**去指针律。** 定稿的文字，把原来那个指针拿掉，还得成立。拿掉就散，说明写的是指针，不是取值。
+**Ley de quitar el puntero.** El texto final debe seguir en pie cuando se retire el puntero original. Si al quitarlo se deshace, significa que se escribió el puntero y no el valor.
 
-三条不变量管着后面的一切。真遇到没见过的输入，拿这三条去套，比翻清单快。
+Los tres invariantes gobiernan todo lo demás. Si aparece una entrada nunca vista, aplicar estas tres es más rápido que pasar la lista.
 
-## 三、转译四步
+## 3. Los cuatro pasos de la traducción
 
-**一、读数。** 顺着指针，把十四个轴能读出来的读出来。指针越具体，读得出的越多：图比作品名读得多，作品名比词读得多，形容词几乎读不出。
+**Uno, lectura.** Siguiendo el puntero, sácalo todo lo que se pueda leer de los catorce ejes. Cuanto más específico el puntero, más se lee: una imagen se lee más que el nombre de una obra, el nombre de una obra más que una palabra, un adjetivo casi no se lee.
 
-**二、补空。** 读不出来的轴，要么按专业判断补一个最保守可执行的值，要么问（问的判据见下一节）。
+**Dos, relleno.** Los ejes que no se pueden leer se rellenan con el valor más conservador y ejecutable según criterio profesional, o se preguntan (el criterio de preguntar está en la sección siguiente).
 
-**三、收敛。** 把活着的指针、读出来的值、补上的值合成一个点。合成完要回读一遍：这十四个值放在一起，能不能同时成立。
+**Tres, convergencia.** Fusiona los punteros vivos, los valores leídos y los rellenos en un punto. Después de fusionar, vuelve a leer: ¿estos catorce valores juntos pueden valer a la vez?
 
-**四、去指针。** 把词、作品名、图、导演名从文字里全删掉，再读一遍。还成立，算转译完成。
+**Cuatro, quitar el puntero.** Borra del texto la palabra, el nombre de la obra, la imagen y el nombre del director, y léelo otra vez. Si sigue en pie, la traducción está terminada.
 
-读数是照抄，补空是判断，收敛是合成，去指针是验收。四步缺一，出来的一定是平均值或者大杂烩。
+La lectura es copiar, el relleno es juzgar, la convergencia es fusionar y el quitado es la aceptación. Si falta uno de los cuatro, lo que sale es una media o un guiso.
 
-## 四、问什么
+## 4. Qué preguntar
 
-**只问一类问题：读不出来、而且答错会变成另一部片子的轴。**
+**Solo se pregunta una clase de pregunta: la que no se puede leer y cuya respuesta equivocada convertiría la pieza en otra.**
 
-判断标准只有一条：**这个轴答错，是"另一种片子"，还是"另一种细节"？**
+El criterio es uno solo: **si este eje se responde mal, ¿es «otra película» o «otro detalle»?**
 
-- 是另一种片子 → 问
-- 只是细节差别 → 自己定
+- Es otra película → preguntar
+- Es solo un detalle → decidir tú
 
-所以"给谁看"要问——给孩子的和给客户的，是两种片子。"色板第 3 个色是赭石还是砖红"不用问——那是细节。
+Así que «para quién es» sí se pregunta — para niños y para clientes son dos películas. «¿El tercer color de la paleta es ocre o rojo ladrillo» no hace falta preguntarlo — eso es un detalle.
 
-这条判据不依赖轴的名字。以后轴加了、换了，判据不用改。
+Este criterio no depende de los nombres de los ejes. Si mañana se añaden o cambian, el criterio sigue valiendo.
 
-**写实还是非写实，几乎总会变成另一部片子。** 用户没说，就在这根轴上给两版（一版写实、一版非写实），不在画风之前替他猜。
+**Realismo o no realismo casi siempre convierte la pieza en otra.** Si el usuario no lo ha dicho, da en ese eje dos versiones (una realista y otra no realista); no se lo adivines antes del estilo visual.
 
-问的节奏和例外（默认一次一个、三种情况可以一次列三件、同一条问两次就落值）见 `references/responseStyle.md`。
+El ritmo de las preguntas y las excepciones (una por defecto; en tres casos se pueden listar tres de una vez; si la misma pregunta se hace dos veces, se anota un valor) están en `references/responseStyle.md`.
 
-**同一轴问两次还是"随便"：只是细节的轴，落一个最保守可行的值，说明理由，告诉他可以推翻；会变成另一部片子的轴，写两段不同的文字版本，各用一句话说看起来像什么，让他挑一段，挑完再出那 1 张确认图。** 不追第三次：追问到第三次，不是问信息，是在为难他。
+**Si tras dos preguntas sigue con «lo que sea» en el mismo eje:** si es un eje de detalle, anota el valor más conservador viable, explica el motivo y dile que se puede descartar; si es un eje que convertiría la pieza en otra, escribe dos versiones de texto distintas, di en una frase cómo se ve cada una, deja que elija un párrafo y solo después sácale esa 1 imagen de confirmación. No preguntes una tercera vez: preguntar por tercera vez no es pedir información, es complicarle la vida.
 
-## 五、两种失败，两种药
+## 5. Dos fallos, dos remedios
 
-风格做砸，只有两种：
+Cuando el estilo sale mal, solo hay dos formas:
 
-**抖。** 同一段文字跑几次，结果不一样。这是稳定性失败。
+**Temblores.** El mismo texto, varias ejecuciones, resultados distintos. Es un fallo de estabilidad.
 
-**错。** 跑几次都一样，但不像用户要的。这是保真度失败。
+**Error.** Varias ejecuciones idénticas, pero no se parece a lo que el usuario quiere. Es un fallo de fidelidad.
 
-两种都要查，只查一种必然漏。
+Hay que revisar los dos; revisar solo uno siempre deja pasar algo.
 
-**抖的病因也只有两种：**
+**Las causas del temblor también son dos:**
 
-- 某个轴还空着 → **补值**
-- 某个轴上落了两个值 → **删掉一个**
+- Algún eje sigue vacío → **rellena el valor**
+- Algún eje tiene dos valores → **borra uno**
 
-怎么分？**看变的幅度。** 细节在变（色相偏一点、颗粒多少）是缺项；范式在变（这张写实那张卡通）是冲突。
+¿Cómo distinguir? **Mira la magnitud del cambio.** Si cambian detalles (un matiz de tono, la cantidad de grano) es una falta de información; si cambia el patrón (esta realista, aquella dibujada) es un conflicto.
 
-冲突的处方是减法。补，只会让两个值更硬，抖得更厉害。
+La receta del conflicto es la resta. Rellenar solo haría más duros los dos valores y aumentaría el temblor.
 
-## 六、冲突与融合是同一件事
+## 6. Conflicto y fusión son lo mismo
 
-因为风格是轴空间，所以：
+Como el estilo es un espacio de ejes:
 
-**冲突** = 同一个轴上落了两个值。默认处置是选一个；选不出来，再走下面的分治三条。
+**Conflicto** = dos valores en el mismo eje. El tratamiento por defecto es elegir uno; si no se puede elegir, se usan las tres vías de división de abajo.
 
-**融合** = 不同轴分别取值，再定主轴和比例。不是把两个风格"拼起来"，是**给每个轴分配来源**。
+**Fusión** = valores distintos por ejes distintos, y luego se define el eje principal y las proporciones. No es «pegar» dos estilos; es **asignar un origen a cada eje**.
 
-两者都不需要专门的方法论，它们是"轴空间"这个模型的直接推论。
+Ninguna de las dos necesita una metodología propia; son consecuencia directa del modelo del «espacio de ejes».
 
-**融合必须写清比例。** 同一组轴，霓虹占一半和霓虹只出现在招牌上，是两个片子。比例写成可观察的句子，不写权重符号。
+**La fusión debe escribir las proporciones.** Con el mismo conjunto de ejes, «neón en la mitad» y «neón solo en los carteles» son dos películas. Las proporciones se escriben en frases observables, no con símbolos de peso.
 
-**逐轴分配要落盘。** 哪个轴取自哪个来源，写进同一个文件，跟风格文字一起版本化。不落盘，下一镜就得靠记忆，而记忆会漂。
+**La asignación eje por eje se guarda en disco.** Qué eje sale de qué origen, escrito en el mismo archivo y versionado junto con el texto de estilo. Si no se guarda en disco, el siguiente plano depende de la memoria, y la memoria se desvía.
 
-**不可调和就走分治。** 三条路，从便宜到贵：
+**Si es irreconciliable, división.** Tres caminos, de barato a caro:
 
-- 切分：按时间（A 段 / B 段）或按元素（人物 / 环境）各自成段
-- 分层：主风格一段，指定镜号另贴例外段，例外段绝不混进主段
-- 两版：差异太大，出两版让用户挑，不硬拼成第三物
+- División: por tiempo (tramo A / tramo B) o por elemento (personajes / entorno), cada uno en su párrafo
+- Capas: un párrafo de estilo principal, y para los planos indicados se pega aparte el párrafo de excepción; el párrafo de excepción nunca se mezcla con el principal
+- Dos versiones: si la diferencia es demasiado grande, saca dos versiones para que elija el usuario; no lo fuerces a un tercer híbrido
 
-## 七、写出来是什么样
+## 7. Cómo se ve escrito
 
-"迪士尼"翻完，大概是这样一段。每一项都落在值上，没有指针，也没有否定句（调性、年代感、写实度、信息密度这四项这里没写，实际交付时要按片补上）：
+Traducido «Disney», sale más o menos un párrafo así. Cada elemento cae en un valor, sin punteros ni frases negativas (tono, sensación de época, realismo y densidad de información no aparecen aquí; en la entrega real hay que añadirlos según la pieza):
 
-**一律中文。** 定稿文字只用中文写：不夹英文术语、英文提示词、模型名、平台名。作品名在转译时已经删掉；画面要求一律用中文说清。
+**Siempre en chino.** El texto final del estilo se escribe solo en chino: sin términos en inglés mezclados, sin prompts en inglés, sin nombres de modelo ni de plataforma. El nombre de la obra ya se borró en la traducción; los requisitos de imagen se dicen siempre en chino. (Las reglas de formato confirman el idioma del cuerpo de los prompts: ver `references/methods/formatRules/seedance.md`.)
+
+Ejemplo — así se ve el párrafo final en chino (así es como se pega en los prompts):
 
 ```
 经典二维手绘动画，赛璐璐上色。闭合的黑色描边，粗细均匀，转角圆润，线条连续。
@@ -121,61 +123,61 @@
 笔触平滑；明暗反差温和，暗部透亮。
 ```
 
-整段里没有"迪士尼"三个字，也没有"经典""高级"这种词——去指针律过了。原来想写的“不要三维、不要低饱和”都改成了“始终是平面的二维绘制”“色彩饱和而明亮”。
+En todo el párrafo no aparece la palabra «Disney», ni palabras como «clásico» o «premium»: la ley de quitar el puntero ha pasado. Lo que se quería escribir como «sin 3D, sin saturación baja» se convirtió en「始终是平面的二维绘制」(siempre dibujo plano 2D) y「色彩饱和而明亮」(colores saturados y luminosos).
 
-这段只对应手绘这一条路。要三维，整段换掉，不是改几个词。
+Este párrafo corresponde solo a la vía del dibujo a mano. Si se quiere 3D, se cambia el párrafo entero; no se cambian unas cuantas palabras.
 
-## 八、验证
+## 8. Verificación
 
-**稳定性（可选）。** 同一段文字跑两三次，看是不是同一个点；不稳就回去改文字，不是多抽几次碰运气。
+**Estabilidad (opcional).** Ejecuta el mismo texto dos o tres veces y mira si cae en el mismo punto; si no es estable, vuelve a cambiar el texto; no saques más muestras a ver qué sale.
 
-**一张图确认。** 定稿后只出 1 张给他看。不满意就改文字，再重出这一张，直到他说可以；不一次出多张让他挑，也不换参考图。
+**Una imagen de confirmación.** Cuando esté finalizado, sácale solo 1 para que la vea. Si no le gusta, cambia el texto y vuelve a sacar esa misma imagen hasta que diga que vale; no le saques varias de una vez para que elija, ni cambies la imagen de referencia.
 
-**怎么出。** 同一段文字、同一个主体，出 1 张。改一轮只改文字，不改图。
+**Cómo se saca.** El mismo texto, el mismo sujeto, 1 imagen. En cada ronda de cambios solo se cambia el texto, no la imagen.
 
-**他看完这一张。** 认可，冻结；指出哪里不像，**改文字重出这一张，不换图**；说不上来，让他指一处不对，再改一句。
+**Él ve esa imagen.** Si la aprueba, se congela; si señala algo que no se parece, **cambia el texto y vuelve a sacar esa misma imagen, sin cambiar la imagen**; si no sabe explicarlo, pídele que señale una cosa mal y cambia una frase más.
 
-**可以跳过。** 他说不用看、赶时间、或者信你，就按文字版往下做，说清楚"后面看到图觉得不对随时说"，在 AGENTS.md 的 `## 生产偏好` 或项目工作稿里标一句"画风：用户未看图确认"；不写进 `## 画风`，那一节会原样贴进每条提示词。
+**Se puede saltar.** Si dice que no hace falta verla, que tiene prisa o que confía en ti, sigue con la versión de texto; deja claro que «si al ver la imagen algo no cuadra, dilo en cualquier momento»; anota en `## 生产偏好` del AGENTS.md o en el documento de trabajo del proyecto la frase «Estilo visual: confirmado por texto sin ver la imagen»; no lo escribas en `## 画风`, que esa sección se pega tal cual en cada prompt.
 
-**判定前先排干扰。** 场景复杂度和随机性先统一，再判断是不是提示词的问题。
+**Antes de juzgar, quita interferencias.** Primero unifica la complejidad y la aleatoriedad de la escena; después decide si el problema es del prompt.
 
-## 九、冻结
+## 9. Congelar
 
-定稿之后，这段文字是全片常量。每次出资产图都原样贴在最前面，一个字不改；视频提示词不贴，风格由已经固定的参考图带进来。
+Después de fijarlo, este texto es una constante de toda la pieza. En cada imagen de recursos se pega tal cual al principio, sin cambiar ni un carácter; en los prompts de vídeo no se pega, el estilo lo aporta la imagen de referencia ya fijada.
 
-同义改写会让约束漂移，不值得拿一整片赌。
+Parafrasear haría derivar las restricciones; no vale la pena apostar una pieza entera por eso.
 
-**"同一段"管的是别改，管不了这段本身是不是单值。**
-一段里两个答案，贴同一段照样抖，而且是整镜级别地抖。单值靠单值律保证，不靠冻结。
+**«El mismo texto» obliga a no cambiarlo; no garantiza que ese texto tenga valor único.**
+Dos respuestas dentro de un párrafo, pegado igual, tiembla igual — y a nivel de plano completo. El valor único lo garantiza la ley de valor único, no la congelación.
 
-两种语言只执行一份。并排贴出去，等于每一镜都在改写。
+Dos idiomas se ejecutan solo uno. Pegarlos uno al lado del otro es reescribir cada plano.
 
-## 十、落盘：写进项目目录的 AGENTS.md
+## 10. Guardado en disco: escribir en el AGENTS.md del directorio del proyecto
 
-定稿之后，画风文字固定写进**项目目录的 AGENTS.md**（和画布同级），不散落在提示词或分镜卡里。
+Después de fijarlo, el texto del estilo visual se escribe fijo en el **AGENTS.md del directorio del proyecto** (al mismo nivel que el lienzo); no se dispersa por prompts ni por fichas de planos.
 
-- 在 AGENTS.md 里开一节 `## 画风`，正文只放这段定稿文字；不写故事、台词、分镜、资产、解释，也不写确认日期、用户原话、“文字确认”这类备注。
-- 画风只存文字：确认用的图不写进 AGENTS.md、不挂画布、不作参考图、不入素材库。
-- 一个项目一处。已有 `## 画风` 就替换这一节，不重复开节。
-- 落盘的就是他看过、认可的那段，一字不改。落盘前想改一句，先把改后的全文给他看，他点头再写。写完读回 `## 画风`，和他认可的那段逐字比对，一个字不同就重写。
-- 完全不生成画面的片子，这一节写字卡、字幕与包装的样式（字体、字号、颜色、位置），不出确认图。
-- 实拍为主、生成只补空镜的片子，这段文字照已有实拍素材写（光线、色调、颗粒、镜头质感），确认时拿生成的那一张和一张实拍截图并排对照。
-- 保留 AGENTS.md 里其他内容（模型、画幅、生产偏好，和用户自己写的内容），只改画风这一节。
-- 它是全片唯一来源：每张资产图提示词都从这一节原样复制，不另存、不重写。视频提示词不贴画风，画面风格由已经固定的参考图带进来；只有一条视频完全没有参考图时，才在开头贴画风文字。
-- 改风格只改这一节，再按影响范围重做；不要到几十条提示词里逐条改词。
-- 落盘前核六件事：是不是定稿版；有没有残留指针（作品名、导演名、参考图、“国漫感”这类词）；有没有混进分镜或台词；有没有否定句（以“不、无、别、避免、不要”起头的，改成正面）；有没有两可值或说不出样子的词（“七八头身”“电影感”）；有没有点名本片的地点、道具、角色（“卷帘门”“电动车”“猫毛”）——画风写的是怎么画，不写画什么，材质写成“金属有锈和划痕”这类通用说法；天气（雨、雪）、地点类型（街景、临街小店）、具体物件（纸箱、手机屏、灯箱）也算“画什么”，写进场景与提示词，不进画风。
+- En el AGENTS.md abre una sección `## 画风`; el cuerpo lleva solo este texto final; no escribas la historia, los diálogos, el storyboard, los recursos, explicaciones, ni fechas de confirmación, palabras textuales del usuario ni notas como «confirmado por texto».
+- El estilo visual solo guarda texto: la imagen de confirmación no se escribe en el AGENTS.md, no se cuelga del lienzo, no se usa como imagen de referencia ni entra a la biblioteca de recursos.
+- Un sitio por proyecto. Si ya existe `## 画风`, reemplaza esa sección; no abras otra.
+- Lo que se guarda en disco es exactamente el párrafo que él vio y aprobó, sin cambiar ni un carácter. Si antes de guardar quieres cambiar una frase, muéstrale primero el texto completo cambiado; cuando asienta, escríbelo. Después de escribir, lee `## 画风` y compáralo letra por letra con el párrafo aprobado; si difiere en un carácter, reescríbelo.
+- En las piezas que no generan imagen, esta sección describe el estilo de rótulos, subtítulos y presentación (tipografía, tamaño, color, posición) y no se saca imagen de confirmación.
+- En las piezas de rodaje real donde la generación solo rellena planos vacíos, este texto se escribe según los materiales reales existentes (luz, tono, grano, textura de cámara); en la confirmación se compara la imagen generada con una captura real, lado a lado.
+- Conserva el resto del contenido del AGENTS.md (modelo, formato, preferencias de producción y lo que el usuario haya escrito); toca solo la sección del estilo visual.
+- Es la única fuente de toda la pieza: cada prompt de imágenes de recursos se copia tal cual de esta sección; no se guarda en otro sitio ni se reescribe. Los prompts de vídeo no llevan el estilo visual; el estilo lo aporta la imagen de referencia ya fijada; solo si un vídeo no tiene ninguna imagen de referencia, se pega el texto del estilo visual al principio.
+- Para cambiar el estilo, cambia solo esta sección y luego rehaz lo que alcance el impacto; no te pongas a cambiar palabras decenas de prompts uno por uno.
+- Antes de guardar, revisa seis cosas: ¿es la versión final?; ¿quedan punteros residuales (nombre de obra, nombre de director, imagen de referencia, palabras como «aire de animación china»)?; ¿se coló algo de storyboard o de diálogos?; ¿hay frases negativas (las que empiezan por «sin, no, evitar, no llevar» — cámbialas a positivas)?; ¿hay valores ambiguos o palabras sin forma definida («entre siete y ocho cabezas», «aire cinematográfico»)?; ¿nombra lugares, utilería o personajes concretos de esta pieza («persiana metálica», «moto eléctrica», «pelo de gato»)? — el estilo visual dice cómo se dibuja, no qué se dibuja; los materiales se escriben de forma genérica como «metal con óxido y rayones»; el tiempo (lluvia, nieve), el tipo de lugar (calle, tiendas a pie de calle) y los objetos concretos (cajas de cartón, pantallas de móvil, cajas de luz) también cuentan como «qué se dibuja» y van en el escenario y los prompts, no en el estilo visual.
 
-## 十一、不做的事
+## 11. Qué no se hace
 
-- 不把指针原样写进提示词（词、作品名、导演名、平台名、文件名）
-- 不让一个轴落两个值
-- 不在画风文字里写否定句（它会原样贴进每张资产图提示词）
-- 不在画风里写镜内运动（推拉摇移在每条提示词里定）
-- 不用补值的方式修冲突
-- 不用图替代那段文字（图是取证和验收，不是载体）
-- 不用"同一段"代替"单值"
-- 不并排执行两种语言
-- 不靠多抽几次碰运气
-- 不把画风分散写进每张分镜卡（画布上只存一份，出资产图时从画风节点复制）
-- 不写英文风格词或英文提示词（要中文能说清）；模型要求的固定英文语法（如 MiniMax H3 的键名、标签、词表）不算风格词，照模型要求写
-- 不承诺 100% 一致
+- No se escriben punteros tal cual en los prompts (palabras, nombres de obra, nombres de director, nombres de plataforma, nombres de archivo)
+- No se deja un eje con dos valores
+- No se escriben frases negativas en el texto de estilo visual (se pega tal cual en cada prompt de imágenes de recursos)
+- No se escriben movimientos de cámara en el estilo visual (acercamientos, alejamientos, barridos y traslaciones se fijan en cada prompt)
+- No se arregla un conflicto rellenando valores
+- No se sustituye el texto por una imagen (la imagen es para pruebas y aceptación, no el soporte)
+- No se sustituye «el mismo texto» por «valor único»
+- No se ejecutan dos idiomas a la vez
+- No se confía en sacar más muestras a ver qué sale
+- No se dispersa el estilo visual por cada ficha de planos (en el lienzo se guarda una copia; al sacar imágenes de recursos se copia desde el nodo de estilo visual)
+- No se escriben palabras de estilo en inglés ni prompts en inglés (debe poder decirse en chino); la sintaxis fija que exige el modelo (como nombres de claves, etiquetas y vocabulario de MiniMax H3) no cuenta como palabra de estilo y se escribe según pide el modelo
+- No se promete un 100 % de consistencia

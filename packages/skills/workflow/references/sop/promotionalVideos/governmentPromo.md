@@ -1,127 +1,127 @@
-# 政务宣传片
+# Promocional institucional
 
-主体是党政机关、事业单位、国央企、开发区、街道乡镇，目的是报工作、树形象、讲政策、报项目。周期通常是同规模商业片的 1.5–2 倍。
+El sujeto son órganos de partido y gobierno, instituciones públicas, empresas estatales y centrales, zonas de desarrollo, calles y municipios; el objetivo es informar del trabajo, proyectar imagen, explicar políticas y anunciar proyectos. El ciclo suele ser de 1,5 a 2 veces el de un comercial del mismo tamaño.
 
-## 一、适用 / 不适用
+## 1. Aplicable / No apliclicable
 
-- 适用：**汇报片**（给上级、评审专家、同级单位看）、**形象公开片**（给公众看）、**政策解读片**（把一个新政策讲明白）；有明确验收人，要走审片流程。
-- 不适用：推动一个公益行为 → `publicServicePromo.md`；商业公司实力片 → `companyPromo.md`；产品、招聘、文旅 → 对应 SOP；会议记录、活动回顾 → `documentariesAndEvents/`。
-- **一句话判据：这条片是给"要作判断的人"看，还是给"要被说服的人"看？** 前者是政务片，后者才可能是公益片或形象片。
+- Aplicable: **vídeo de informe** (para superiores, expertos evaluadores, unidades del mismo nivel), **vídeo público de imagen** (para la ciudadanía), **vídeo de interpretación de política** (explicar bien una política nueva); hay un validador claro y hay que pasar por el proceso de revisión.
+- No apliclicable: impulsar una conducta de interés general → `publicServicePromo.md`; vídeo de capacidad de empresa comercial → `companyPromo.md`; producto, reclutamiento y turismo → sus SOP; registro de reunión o resumen de evento → `documentariesAndEvents/`.
+- **Criterio en una frase: ¿esta pieza es para quien «va a juzgar» o para quien «hay que convencer»?** Lo primero es institucional; lo segundo puede ser de interés general o de imagen.
 
-## 二、开工必问
+## 2. Preguntas obligatorias al empezar
 
-一次一个。这是交付型任务，可以在第一轮把场合、时长、审片人一次问齐。
+Una a vez. Es un encargo de entrega; en la primera ronda se pueden preguntar de una vez ocasión, duración y revisor.
 
-1. 给谁看、在什么场合放：上级检查、评审会、人代会，还是公开发布？——决定汇报路数还是公开路数。
-2. 最想让对方记住**哪一件事**？——只准一件。
-3. 有哪些**能核的数**（投入、覆盖、增长、排名、办件量），出处是哪份材料？——数据是政务片的骨头。
-4. 谁拍板、要过几道审？——决定先出脚本还是先出粗剪，以及排期。
+1. ¿Para quién y en qué ocasión se emite: inspección de superiores, reunión de evaluación, asamblea de ciudadanos o publicación pública? — decide si se va por la vía de informe o por la pública.
+2. ¿Qué **una cosa** quieres que recuerden? — solo una.
+3. ¿Qué **cifras verificables** hay (inversión, cobertura, crecimiento, ranking, número de trámites) y de qué material sale la fuente? — los datos son el hueso del vídeo institucional.
+4. ¿Quién da el visto bueno y por cuántas revisiones pasa? — decide si primero guion o primero montaje bruto, y el calendario.
 
-问两次还是"都行"，落保守值：汇报片、5 分钟、另出竖版切片与无解说版，说明可推翻。
+Si tras dos preguntas sigue con «lo que sea», valor conservador: vídeo de informe, 5 minutos, además corte vertical y versión sin locución; indicando que se puede descartar.
 
-## 三、规格
+## 3. Especificaciones
 
-| 项 | 出发值 | 备注 |
+| Elemento | Valor de partida | Nota |
 |---|---|---|
-| 汇报片 | 5–8 分钟 | 超过 10 分钟，领导大概率看不完 |
-| 形象公开片 | 1–3 分钟 | 对外发布、政务新媒体、大厅循环 |
-| 政策解读片 | 60–180 秒 | 一条只讲一个政策点 |
-| 解说密度 | 每分钟约 180–200 字 | 超了就是念稿 |
-| 版本矩阵 | 汇报版 + 公开版 + 竖版切片 3–5 条 + 无解说版 | |
-| 审片轮次 | 3–5 轮常态，每轮按 2–3 天排期 | 不按"一遍过"报交期 |
+| Vídeo de informe | 5–8 minutos | Más de 10 minutos, el líder probablemente no lo termina |
+| Público de imagen | 1–3 minutos | Publicación externa, redes institucionales, bucle de sala |
+| Interpretación de política | 60–180 segundos | Una pieza, un punto de política |
+| Densidad de locución | Unos 180–200 caracteres por minuto | Si se pasa, es leer el papel |
+| Matriz de versiones | Versión de informe + versión pública + 3–5 cortes verticales + versión sin locución | |
+| Rondas de revisión | 3–5 lo habitual; 2–3 días por ronda | No se promete entrega «de una pasada» |
 
-## 四、结构
+## 4. Estructura
 
-汇报片 6 分钟：
+Vídeo de informe de 6 minutos:
 
-| 段落 | 时长 | 占比 | 这一段要完成什么 |
+| Tramo | Duración | Proporción | Qué debe completar este tramo |
 |---|---|---|---|
-| 破题定位 | 0:00–0:30 | 0–8.3% | 一句话说清"你是谁、干了什么、干到什么程度"；不要航拍全景 + 大气音乐 |
-| 成果展示 | 0:30–5:00 | 8.3–83.3% | 数据线、场景线、人物线三线交织，一条一条往前推 |
-| 展望收尾 | 5:00–6:00 | 83.3–100% | 下一步方向 + 时间节点 + 量化目标；不喊口号 |
+| Planteamiento y posicionamiento | 0:00–0:30 | 0–8.3 % | En una frase, «quién eres, qué has hecho, hasta dónde»; sin plano aéreo panorámico + música solemne |
+| Exhibición de logros | 0:30–5:00 | 8.3–83.3 % | Tres líneas entrelazadas — datos, escenas, personas — avanzando una a una |
+| Perspectiva y cierre | 5:00–6:00 | 83.3–100 % | Dirección siguiente + hitos temporales + objetivos cuantificados; sin arengas |
 
-三线怎么交织：**数据线**只用对方书面确认过的数字，具体到个位；**场景线**说到产业园就拍车间生产线，说到民生就拍办事大厅，声画同步；**人物线**基层干部、受益群众各一句真话，给问题不给稿。
+Cómo se entrelazan las tres líneas: la **línea de datos** solo usa cifras confirmadas por escrito por la otra parte, hasta la unidad; la **línea de escena** al hablar del parque industrial filma la línea de montaje del taller, al hablar de民生 filma la sala de atención, con sonido e imagen sincronizados; la **línea de personas** da una frase verdadera cada uno a cuadros de base y beneficiarios; se dan preguntas, no guion.
 
-公开片 90 秒：0–10 秒一个结果或问题；10–30 秒"我们做了什么"；30–75 秒一件最有说服力的事；75–90 秒一个可去的入口（大厅、网站、热线）。
+Público de 90 segundos: 0–10 segundos un resultado o un problema; 10–30 «qué hemos hecho»; 30–75 la cosa más convincente; 75–90 una puerta a la que se puede ir (sala, web, línea gratuita).
 
-三条硬约束：开场 30 秒内说清定位；解说与画面不重复；每个形容词后面跟一个可拍载体，跟不上的删掉。
+Tres restricciones duras: en los primeros 30 segundos queda claro el posicionamiento; la locución y la imagen no se repiten; tras cada adjetivo, un soporte que se pueda filmar; lo que no encaja, se borra.
 
-## 五、资产清单
+## 5. Lista de recursos
 
-| 类型 | 数量 | 必须做板 | 说明 |
+| Tipo | Cantidad | Hay que hacer lámina | Nota |
 |---|---|---|---|
-| 真实场景 | 6–10 | 核心 3–4 个（仅生成空镜时） | 政务大厅、车间、工地、田间、社区 |
-| 出镜人物 | 4–6 | 统一形象 | 负责人、经办人、一线员工、群众 |
-| 数据与图表 | 3–6 | 否 | 后期做；数字回到最新报表、公报核对 |
-| 证照与牌匾 | 按需 | 否 | 实拍，文字清晰可读 |
-| 地图 | 按需 | 否 | 只用官方标准地图，不自行绘制边界 |
-| 领导画面 | 按需 | 否 | 用单位提供的素材或按安排实拍 |
+| Escenas reales | 6–10 | 3–4 núcleos (solo al generar planos vacíos) | Sala de atención, taller, obra, campo, comunidad |
+| Personajes en pantalla | 4–6 | Imagen unificada | Responsable, personal gestor, empleado de primera línea, ciudadanía |
+| Datos y gráficos | 3–6 | No | Se hacen en postproducción; las cifras se verifican en el informe o boletín más reciente |
+| Licencias y placas | Según necesidad | No | Rodaje; texto claramente legible |
+| Mapa | Según necesidad | No | Solo mapa oficial estándar; no se dibujan fronteras por cuenta propia |
+| Imágenes de líderes | Según necesidad | No | Con material proporcionado por la unidad o rodaje según lo previsto |
 
-数据、公文、地图、证照、领导画面、群众面孔**全部实拍或用官方素材，不得生成，尤其不得生成读数与文字**。生成只做空镜、氛围、不含具体数字的示意动画。
+Datos, documentos oficiales, mapas, licencias, imágenes de líderes y caras de ciudadanía **todo rodaje o material oficial; prohibido generar, especialmente lecturas y textos**. La generación solo hace planos vacíos, ambiente y animaciones esquemáticas sin cifras concretas.
 
-## 六、方法论调用
+## 6. Invocación de metodología
 
-以下文件都在 `references/methods/`。
+Los siguientes archivos están en `references/methods/`.
 
-| 阶段 | 读 | 本类目怎么用 |
+| Fase | Leer | Cómo lo usa esta categoría |
 |---|---|---|
-| S1 | [脚本与口播](../../methods/scriptsAndNarration.md) 一至八 | 先做证据链表（每条成果 → 一个数 → 一个场景 → 一个人），再写脚本；把"贯彻落实"翻成具体动作与可核事实；解说逐句过禁用词 |
-| S2–S3 | [资产设计](../../methods/assetDesign.md) 一、二、四；[光与色](../../methods/lightingAndColor.md) 七 | 只给要生成的空镜场景做板；同一栋楼不同时段分开记状态 |
-| S4 | [镜头设计](../../methods/shotDesign.md) 一、二；[分段与装配](../../methods/segmentationAndAssembly.md) 二；[光与色](../../methods/lightingAndColor.md) 四 | 只为空镜、转场写提示词，一条装 1–2 个空镜；空镜也要有信息（一条生产线、一个办件窗口），不要"云海 + 朝阳"；不生成任何带文字的界面 |
-| S5 | [画布与交付](../../methods/canvasAndDelivery.md) 三 | 实拍为主线；审片意见逐轮落文字、保留修改对照表 |
-| S6 | [声音](../../methods/sound.md) 九；[脚本与口播](../../methods/scriptsAndNarration.md) 六 | 解说、音乐、音效三层分开；字幕逐字核对专名与数字 |
+| S1 | [Guion y voz en off](../../methods/scriptsAndNarration.md) 1 a 8 | Primero la tabla de cadena de pruebas (cada logro → una cifra → una escena → una persona); después el guion; traduce «implementar y ejecutar» a acciones concretas y hechos verificables; la locución se revisa frase a frase contra las palabras prohibidas |
+| S2–S3 | [Diseño de recursos](../../methods/assetDesign.md) 1, 2, 4; [Luz y color](../../methods/lightingAndColor.md) 7 | Solo se hace lámina a las escenas de plano vacío que haya que generar; el mismo edificio en distintos momentos se registran como estados aparte |
+| S4 | [Diseño de planos](../../methods/shotDesign.md) 1, 2; [Segmentación y montaje](../../methods/segmentationAndAssembly.md) 2; [Luz y color](../../methods/lightingAndColor.md) 4 | Prompt solo para planos vacíos y transiciones; 1–2 vacíos por pieza; el vacío también debe tener información (una línea de montaje, una ventanilla de trámite); sin «mar de nubes + sol naciente»; no se genera ninguna interfaz con texto |
+| S5 | [Lienzo y entrega](../../methods/canvasAndDelivery.md) 3 | El rodaje es la línea principal; las opiniones de revisión se bajan a texto ronda a ronda; se conserva la tabla de contraste de cambios |
+| S6 | [Sonido](../../methods/sound.md) 9; [Guion y voz en off](../../methods/scriptsAndNarration.md) 6 | Locución, música y efectos en tres capas separadas; los subtítulos se verifican letra por letra en nombres propios y cifras |
 
-本类目用不上：故事与剧作、表演与动作。
+Los métodos que esta categoría no usa: Historia y dramaturgia, y Actuación y acción.
 
-## 七、制作流程
+## 7. Flujo de producción
 
-| 阶段 | 本类目做什么 | 产出 |
+| Fase | Qué hace esta categoría | Resultado |
 |---|---|---|
-| S0 | 定受众与场合、版本矩阵、审片链条与轮次 | 规格 + 版本表 |
-| S1 | 证据链表 → 脚本；数字请对方书面确认 | 证据链表 + 脚本 |
-| S2 | 场景与真人盘点；列必须实拍、可用官方素材的清单 | 资产表 + 实拍清单 |
-| S3 | 空镜场景做板；不做领导形象板 | 已采用资产 |
-| S4 | 空镜与示意镜写提示词 | 分镜 + 提示词 |
-| S5 | 实拍为主线，生成补空镜与转场 | 素材库 + 粗剪 |
-| S6 | 解说、音乐、音效、无解说版、字幕 | 混音母版 |
-| S7 | 逐轮审片对齐，各版本按第八节验收 | 各版本成片 + 修改对照表 |
+| S0 | Fija público y ocasión, matriz de versiones, cadena de revisiones y rondas | Especificaciones + tabla de versiones |
+| S1 | Tabla de cadena de pruebas → guion; las cifras se confirman por escrito con la otra parte | Tabla de cadena de pruebas + guion |
+| S2 | Inventario de escenarios y personas reales; lista de lo que debe ser rodaje o material oficial | Tabla de recursos + lista de rodajes |
+| S3 | Lámina a las escenas de plano vacío; sin lámina de imagen de líder | Recursos adoptados |
+| S4 | Prompts para planos vacíos y esquemáticos | Storyboard + prompts |
+| S5 | Rodaje como línea principal; la generación rellena vacíos y transiciones | Biblioteca de material + montaje bruto |
+| S6 | Locución, música, efectos, versión sin locución, subtítulos | Máster mezclado |
+| S7 | Alineación de revisiones ronda a ronda; aceptación de cada versión según la sección 8 | Pieza final de cada versión + tabla de contraste de cambios |
 
-## 八、验收清单
+## 8. Lista de aceptación
 
-- [ ] 30 秒内说清定位，没有航拍开场与 logo 动画
-- [ ] 每个数字有出处、有年份、口径全片一致
-- [ ] 称谓、机构简称、政策表述准确；地图用官方标准地图
-- [ ] 领导画面、群众面孔、证照、公文、数据屏全部实拍或官方素材，无生成内容
-- [ ] 审片意见逐轮对齐，最后一轮已合入
-- [ ] 无解说版无声也能看懂
+- [ ] En 30 segundos queda claro el posicionamiento; sin empezar con plano aéreo ni animación de logo
+- [ ] Cada cifra tiene fuente, año; el criterio es el mismo en toda la pieza
+- [ ] Tratamientos, abreviaturas de institución y formulaciones de política correctas; mapa oficial estándar
+- [ ] Imágenes de líderes, caras de ciudadanía, licencias, documentos oficiales y pantallas de datos: todo rodaje o material oficial; sin contenido generado
+- [ ] Las opiniones de revisión se alinean ronda a ronda; la última ronda ya está incorporada
+- [ ] La versión sin locución se entiende sin sonido
 
-## 九、常见失败与修法
+## 9. Fallos frecuentes y arreglos
 
-| 症状 | 原因 | 修法 |
+| Síntoma | Causa | Arreglo |
 |---|---|---|
-| 开场 30 秒航拍 + 大楼 + 音乐 | 按"气势"套路写 | 一句话定位 + 一个具体结果；航拍挪去做转场 |
-| 解说写成工作报告 | 把材料直接抄进旁白 | 每句问一次"这句能拍吗"；回 S1 做证据链表 |
-| 时长失控 | 什么都想放 | 汇报片压到 5–8 分钟，放不下的进附件 |
-| 审片改了七八轮 | 红线没在 S0 划清 | 先列"不能碰"清单，脚本阶段就报 |
-| 群众镜头像摆拍 | 安排群众念台词 | 拍真实办事过程，只取一句他自己的话 |
-| 展望段画大饼 | 没有时间节点 | 每条展望写清时间节点与量化目标 |
+| Los primeros 30 segundos: plano aéreo + edificio + música | Se siguió el molde de la «grandiosidad» | Una frase de posicionamiento + un resultado concreto; el plano aéreo, a transición |
+| La locución es un informe de trabajo | Se copió el material a la locución | Pregunta en cada frase «¿esto se puede filmar?»; vuelve a S1 a la tabla de cadena de pruebas |
+| La duración se descontrola | Se quiso meter todo | Comprime el vídeo de informe a 5–8 minutos; lo que no cabe, a anexos |
+| La revisión cambia siete u ocho rondas | Los límites no se marcaron en S0 | Primero lista «lo que no se puede tocar»; se reporta ya en la fase de guion |
+| Los planos de ciudadanía parecen preparados | Se programó a la gente para leer frases | Filma el trámite real; solo se toma una frase suya |
+| El bloque de perspectiva promete de más | No hay hitos temporales | En cada perspectiva, escribe hito temporal y objetivo cuantificado |
 
-## 十、示例
+## 10. Ejemplo
 
-示例只演示用法，不是模板，项目内容按实际写；表里的数字是示意，实际必须由对方书面确认。
+El ejemplo solo demuestra el uso; no es una plantilla; el contenido del proyecto se escribe según lo real; los números de la tabla son ilustrativos y en lo real deben confirmarse por escrito.
 
-- 需求："街道要给区里汇报'一网通办'这两年做得怎么样。"
-- 落值：汇报片 6 分钟 + 90 秒公开版 + 无解说版；给区领导和评审看；最想让人记住"老人也能自己办"。
-- 一句话：30 秒内说清"某街道两年里把 80% 的证明事项搬到了线上，老人也能在自助机上自己办"。
+- Requisito: «la calle debe informar a distrito de cómo ha ido estos dos años el “trámite en una sola red”».
+- Valores fijados: vídeo de informe de 6 minutos + versión pública de 90 segundos + versión sin locución; para el liderazgo del distrito y los evaluadores; lo que más se quiere que recuerden es «los mayores también lo hacen solos».
+- Frase: en 30 segundos queda claro «en dos años una calle ha pasado el 80 % de las certificaciones a la línea y los mayores pueden hacerlo solos en el autotrámite».
 
-证据链表（S1 的产物）：
+Tabla de cadena de pruebas (producto de S1):
 
-| 成果 | 一个数（出处） | 一个场景 | 一个人 |
+| Logro | Una cifra (fuente) | Una escena | Una persona |
 |---|---|---|---|
-| 少跑腿 | 线上办结 × 万件（街道年报，已书面确认） | 办事大厅，一位老人第一次自己在自助机上打出证明 | 窗口经办人："她试了三次，第三次是自己按的。" |
-| 办得快 | 平均办结时间从 × 天降到 × 天 | 后台审批界面的实拍 | 审批科科长 |
-| 老人不掉队 | 社区帮办点 × 个 | 帮办员在居民家里用平板办医保 | 帮办员与那位居民 |
+| Menos desplazamientos | × decenas de miles de trámites resueltos en línea (anual de la calle, confirmado por escrito) | Sala de atención; un mayor que por primera vez imprime solo su certificado en el autotrámite | Gestora de ventanilla: «Lo intentó tres veces; a la tercera lo pulsó ella misma.» |
+| Se resuelve más rápido | El tiempo medio de resolución bajó de × días a × días | Rodaje real de la interfaz de aprobación en segundo plano | Jefe de la sección de aprobaciones |
+| Los mayores no se quedan atrás | × puntos de ayuda comunitaria | Un auxiliar tramita el seguro médico en la casa del vecino con una tablet | El auxiliar y aquel vecino |
 
-生成只用于一条转场空镜：清晨街道主路的远景，不含任何文字、标识、数据屏。
+La generación solo se usa en un plano vacío de transición: el tramo principal de la calle al amanecer, sin ningún texto, logotipo ni pantalla de datos.
 
-最容易错的一处：数字还没书面确认就写进解说。没确认的数先空着，宁可这一条证据换成场景。
+Lo más fácil de fallar: meter la locución con cifras sin confirmar por escrito. Las cifras sin confirmar se dejan vacías; mejor se cambia esa prueba por una de escena.

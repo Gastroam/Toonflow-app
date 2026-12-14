@@ -1,150 +1,150 @@
-# Seedance 提示词结构
+# Estructura de los prompts de Seedance
 
-Seedance 视频提示词的格式：块序、标签、参考绑定、镜头标记、锁句、容量、多段拼接。只管格式，不管每镜画面怎么决定。
+Formato de los prompts de vídeo de Seedance: orden de bloques, etiquetas, vinculación de referencias, marcado de planos, frases de bloqueo, capacidad y empalme por segmentos. Solo se ocupa del formato; no de cómo se decide la imagen de cada plano.
 
-## 一、书写约定
+## 1. Convenciones de escritura
 
-| 部分 | 规则 |
+| Parte | Regla |
 |---|---|
-| 正文语言 | 中文 |
-| 块标签 | 中文包在【】里：`【场景背景】`；全篇一致。项目已有英文模板时可沿用英文标签，但一条片只用一种 |
-| 画风 | 不写。画面风格由参考图带进来（资产图已经按画风出好、固定）；只有这一条完全没有参考图时，才在最前面加一块 `【画风】`，正文是 `AGENTS.md` 的画风文字原样，不计入下面的 13 块 |
-| 台词、歌词、屏幕文字 | 保留原语言原文，不翻译 |
-| 数字、时间、比例 | 原样写：`47°`、`0:00–0:03`、`2.39:1` |
-| 生成参数 | 分辨率、模型在平台设置，不进正文 |
+| Idioma del cuerpo | Chino |
+| Etiquetas de bloque | En chino, dentro de 【】: `【场景背景】`; coherente en todo el texto. Si el proyecto ya tiene una plantilla en inglés, pueden usarse etiquetas en inglés, pero una pieza usa un solo idioma |
+| Estilo visual | No se escribe. El estilo de la imagen lo aporta las imágenes de referencia (los recursos ya se han generado según el estilo visual y están fijados); solo cuando esta pieza no tiene ninguna imagen de referencia se añade al principio un bloque `【画风】` con el texto de estilo visual del `AGENTS.md` literal; no cuenta para los 13 bloques de abajo |
+| Diálogos, letras y texto en pantalla | Se conservan en su idioma original, sin traducir |
+| Números, tiempos, relaciones | Se escriben tal cual: `47°`, `0:00–0:03`, `2.39:1` |
+| Parámetros de generación | Resolución y modelo se configuran en la plataforma; no entran al cuerpo |
 
-## 二、块序（13 块）
+## 2. Orden de bloques (13 bloques)
 
-13 块按顺序写，没命中的整块删掉，不留空标题。顺序背后是四层：先立身份（谁、在哪、怎么拍），再写光学与身体（怎么看、怎么动、怎么亮），再写模拟（物理与声音），最后是强制（锁定与约束）。
+Los 13 bloques se escriben en orden; el que no aplique se borra entero, sin título vacío. Detrás del orden hay cuatro capas: primero se establece la identidad (quién, dónde, cómo se rueda), luego óptica y cuerpo (cómo se ve, cómo se mueve, cómo se ilumina), después simulación (física y sonido) y por último lo forzado (bloqueos y restricciones).
 
-| # | 块 | 写什么 | 何时可省 |
+| # | Bloqué | Qué se escribe | Cuándo se puede omitir |
 |---|---|---|---|
-| 1 | 场景背景 | 两句：发生什么 + 这一条要交付什么 | 不省 |
-| 2 | 激活参考 | 参考汇总 + 逐张职责（见四） | 无参考时省 |
-| 3 | 拍摄模式 | 几镜、在哪秒切、总时长；画幅见下 | 不省 |
-| 4 | 空间地理 | 地图九项：机位、朝向、前中后景、地标、人物位置、路径、光向 | 单一封闭空间且无走位时可简写 |
-| 5 | 开场状态 | 每镜一段：每人的位置、朝向（脸、躯干朝画面哪边；车、门这类有方向的物件朝哪边）、手上有什么、重心；就位锁"所有主体已就位，之后不再有人入画" | 不省 |
-| 6 | 光学镜头 | 每镜视角 + 相机距离 + 可见结果 + 镜头锁 | 无镜头语言要求时省 |
-| 7 | 风格 | 本条特有的取值：色比、本场质感；不重述画风，参考图已经带出来的不写 | 参考图已覆盖时省 |
-| 8 | 运镜 | 逐镜运镜（一镜一条主轴），或"机位固定" | 不省 |
-| 9 | 动作时间轴 | 每镜一整段：段首锁机位，段内 2–5 个微事件带秒数，切点单独一行 | 不省 |
-| 10 | 光照 | 八项：主光源、方向、相机在光哪一侧、主体明暗面、背景亮度、曝光优先、允许的高光、明暗比 | 不省 |
-| 11 | 物理 | 逐材质的行为句：湿与干分开写，接触点、重量、后果留到下一镜 | 静物空镜可省 |
-| 12 | 音频 | 底噪 + 带秒数的声事件 + 远近 + 收尾 | 不省（没有声音也写现场声） |
-| 13 | 正向锁定 | 本条的失败预防，10–20 条短句，用 `·` 分隔 | 不省 | 本文六、七 |
+| 1 | 场景背景 (fondo de escena) | Dos frases: qué ocurre + qué entrega esta pieza | No se omite |
+| 2 | 激活参考 (activar referencias) | Resumen de referencias + responsabilidad de cada una (ver sección 4) | Se omite si no hay referencias |
+| 3 | 拍摄模式 (modo de rodaje) | Cuántos planos, en qué segundo se corta, duración total; el formato, ver abajo | No se omite |
+| 4 | 空间地理 (geografía espacial) | El mapa de nueve elementos: posición de cámara, orientación, primer/medio/fondo, punto de referencia, posición de personajes, recorridos, dirección de luz | En un espacio cerrado único sin movimientos puede acortarse |
+| 5 | 开场状态 (estado de apertura) | Un párrafo por plano: posición de cada uno, orientación (cara y torso hacia dónde de la imagen; objetos con dirección como coches o puertas hacia dónde), qué lleva en las manos, centro de gravedad; al terminar, bloqueo «todos los sujetos están colocados; a partir de aquí nadie más entra en cuadro» | No se omite |
+| 6 | 光学镜头 (óptica y lente) | Perspectiva + distancia de cámara por plano + resultado visible + bloqueo de lente | Se omite si no hay requisitos de lenguaje de cámara |
+| 7 | 风格 (estilo) | Valores propios de esta pieza: proporción de color, textura de esta escena; no se repite el estilo visual, lo que ya aportan las referencias no se escribe | Se omite si las referencias ya lo cubren |
+| 8 | 运镜 (movimiento de cámara) | Movimiento por plano (un eje principal por plano), o「机位固定」(cámara fija) | No se omite |
+| 9 | 动作时间轴 (línea de tiempo de acciones) | Un párrafo completo por plano: al inicio se clava cámara y encuadre, dentro 2–5 microeventos con segundos, punto de corte en línea aparte | No se omite |
+| 10 | 光照 (iluminación) | Ocho elementos: fuente principal, dirección, en qué lado de la luz está la cámara, cara iluminada y en sombra del sujeto, brillo del fondo, prioridad de exposición, altas luces permitidas, relación luz-sombra | No se omite |
+| 11 | 物理 (física) | Frase de comportamiento por material: húmedo y seco por separado, puntos de contacto, peso y consecuencias quedan para el siguiente plano | Se omite en bodegones y planos vacíos |
+| 12 | 音频 (audio) | Ruido de fondo + eventos sonoros con segundos + cercanía y lejanía + cierre | No se omite (aunque no haya sonido, se escribe el sonido del lugar) |
+| 13 | 正向锁定 (bloqueo positivo) | La prevención de fallos de esta pieza, 10–20 frases cortas separadas con `·` | No se omite | ver secciones 6 y 7 |
 
-**画幅写不写**：只有能保证这一行永远与平台输出参数一致时才写进拍摄模式（做成项目常量、和平台设置一起改）；不能保证就删掉，写错比不写更糟。
+**Si se escribe o no el formato (relación de aspecto)**: solo se escribe en el modo de rodaje si se puede garantizar que esa línea coincidirá siempre con los parámetros de salida de la plataforma (como constante del proyecto, cambiada junto a la configuración de la plataforma); si no se puede garantizar, bórrala; escribirlo mal es peor que no escribirlo.
 
-## 三、条件块
+## 3. Bloques condicionales
 
-按镜头需要插入，没有就不写：
+Se insertan según necesite el plano; si no, no se escriben:
 
-| 条件块 | 什么时候加 | 插在哪 |
+| Bloque condicional | Cuándo se añade | Dónde se inserta |
 |---|---|---|
-| 谁是谁 | 两个角色长得像、容易互换 | 开场状态之前 |
-| 表演任务 | 画面里有活人：目标 / 障碍 / 战术 / 潜台词 | 开场状态之后 |
-| 台词 | 有人说话：谁说、时间窗、原文、音色块、谁闭嘴 | 动作时间轴之后（或把台词落点并进动作时间轴） |
-| 面部细节 | 特写里的眼睛、眨眼、微表情 | 动作时间轴之后 |
-| 构图 | 构图有硬要求（对称、前景遮挡、留白） | 光学镜头之后 |
-| 材质 | 本条有需要强调的材质或胶片质感 | 物理之前 |
-| 连续性 | 承接上一条的服装、伤势、道具状态 | 正向锁定之前 |
-| 一镜到底锁 | 单镜不切 | 运镜之后 |
-| 负向 | 只在同一症状在三镜以上重复时 | 全篇最后 |
+| 谁是谁 (quién es quién) | Dos personajes se parecen y se pueden confundir | Antes del estado de apertura |
+| 表演任务 (tarea de actuación) | Hay personas vivas en la imagen: objetivo / obstáculo / táctica / subtexto | Después del estado de apertura |
+| 台词 (diálogo) | Alguien habla: quién, ventana de tiempo, texto original, bloque de timbre, quién calla | Después de la línea de tiempo de acciones (o integrar el punto de diálogo en la línea de tiempo) |
+| 面部细节 (detalle facial) | Ojos, parpadeos y microexpresiones en primeros planos | Después de la línea de tiempo de acciones |
+| 构图 (composición) | Requisitos duros de composición (simetría, obstrucción en primer plano, espacio en blanco) | Después de óptica y lente |
+| 材质 (material) | Materiales o textura de película que haya que destacar en esta pieza | Antes de física |
+| 连续性 (continuidad) | Ropa, heridas o estado de utilería que continúa de la pieza anterior | Antes del bloqueo positivo |
+| 一镜到底锁 (bloqueo de plano único) | Un plano sin cortes | Después del movimiento de cámara |
+| 负向 (negativo) | Solo cuando el mismo síntoma se repite en tres planos o más | Al final de todo |
 
-## 四、参考绑定
+## 4. Vinculación de referencias
 
-- 每个参考写 `{{ref N}}`；图片、视频、音频**共用一套编号**，按绑定顺序连号，一个号只用一次。编号每条各自从 `{{ref 1}}` 起，不沿用全片资产表的编号。
-- 汇总行：`本段共 {N} 个参考：{{ref 1}} {是什么}、{{ref 2}} {是什么}。`
-- 范围句（紧跟汇总行，只写一次）：`图片与视频参考只控制身份、几何与外观，不控制构图、裁切、机位高度与角度。`
-- 单张职责，一到三句，写它拥有什么、不拥有什么：
-  - 图片：`{{ref N}}——{资产名}参考：只提供 {脸 / 建筑与材质 / 物件结构}；{机位与动作} 由提示词给出。`
-  - 视频：`{{ref N}}——{资产名}参考：只提供 {动作节奏 / 运镜}；其余由提示词给出。`
-  - 音频：`{{ref N}}——{音频类型}：只提供 {音色 / 节拍}；画面动作与它对位，不反过来。`
-- 视频、音频参考注明用法：`复制`（照搬）或 `参考`（只取特征）。
-- 优先级：身份 > 空间与动作 > 光学与光 > 风格。地点参考不覆盖本镜机位，风格参考不覆盖身份与光。
+- Cada referencia se escribe como `{{ref N}}`; las imágenes, los vídeos y el audio **comparten una misma numeración**, correlativa según el orden de vinculación, y un número se usa una sola vez. La numeración empieza en `{{ref 1}}` en cada pieza; no hereda la numeración de la tabla de recursos de toda la obra.
+- Línea de resumen: `本段共 {N} 个参考：{{ref 1}} {qué es}、{{ref 2}} {qué es}。` (En esta pieza hay {N} referencias: {{ref 1}} {qué es}, {{ref 2}} {qué es}.)
+- Frase de alcance (pegada al resumen, una sola vez): `图片与视频参考只控制身份、几何与外观，不控制构图、裁切、机位高度与角度。` (Las referencias de imagen y vídeo solo controlan identidad, geometría y apariencia; no controlan composición, recorte, altura ni ángulo de cámara.)
+- Responsabilidad individual, de una a tres frases, qué tiene y qué no tiene cada una:
+  - Imagen: `{{ref N}}——{recurso}参考：只提供 {cara / edificios y materiales / estructura de objetos}；{cámara y acciones} 由提示词给出。` ({{ref N}} — referencia de {recurso}: solo aporta {cara / edificios y materiales / estructura de objetos}; {cámara y acciones} los da el prompt.)
+  - Vídeo: `{{ref N}}——{recurso}参考：只提供 {ritmo de acciones / movimiento de cámara}；其余由提示词给出。` ({{ref N}} — referencia de {recurso}: solo aporta {ritmo de acciones / movimiento de cámara}; lo demás lo da el prompt.)
+  - Audio: `{{ref N}}——{tipo de audio}：只提供 {timbre / compás}；画面动作与它对位，不反过来。` ({{ref N}} — {tipo de audio}: solo aporta {timbre / compás}; las acciones de la imagen se sincronizan con él, no al revés.)
+- Las referencias de vídeo y de audio indican su uso: `复制` (réplica literal) o `参考` (solo se toman características).
+- Prioridad: identidad > espacio y acciones > óptica y luz > estilo. La referencia de lugar no sobrescribe la cámara de este plano; la referencia de estilo no sobrescribe la identidad ni la luz.
 
-## 五、镜头标记、切点与镜头锁
+## 5. Marcado de planos, puntos de corte y bloqueos de lente
 
-| 元素 | 写法 |
+| Elemento | Cómo se escribe |
 |---|---|
-| 镜头编号 | `镜头 1 —`、`镜头 2 —` |
-| 时长与切点 | 绝对秒数：`0.0 秒 / 3.5 秒 / 6.5 秒处硬切` |
-| 剪切类型 | 只用六种：硬切、冲击切、匹配切、插入切、反打切、甩切 |
-| 收尾声明 | `总时长约 {S} 秒。镜头数 {N}。剪切数 {M}。` |
-| 量的写法 | 位置用画面百分比（`x36% / y64%`）或三分法；距离用米；色温用 K |
+| Número de plano | `镜头 1 —`, `镜头 2 —` |
+| Duración y punto de corte | Segundos absolutos: `0.0 秒 / 3.5 秒 / 6.5 秒处硬切` (corte seco en el segundo 0.0 / 3.5 / 6.5) |
+| Tipo de corte | Solo seis: corte seco, corte de impacto, corte de coincidencia, plano de inserción, contrapicado, barrido |
+| Declaración de cierre | `总时长约 {S} 秒。镜头数 {N}。剪切数 {M}。` (Duración total aprox. {S} segundos. Número de planos {N}. Número de cortes {M}.) |
+| Cómo se escriben las cantidades | Posición con porcentaje de la imagen (`x36% / y64%`) o regla de tercios; distancia en metros; temperatura de color en K |
 
-**镜头锁**：每镜开头写 `镜头锁：约 X° 对角视角`，结尾写 `镜头检查：X° 保持，无漂移`，两处 X 同值。换视角只发生在硬切。**镜内不推、不拉、不变焦**：要更宽，只让相机往后退、保持同一焦段；镜头设计里想要的推拉，在这里改成"硬切 + 机位前后移"，或拆成两次生成。
+**Bloqueo de lente**: al inicio de cada plano se escribe `镜头锁：约 X° 对角视角` (bloqueo de lente: vista diagonal de aprox. X°) y al final `镜头检查：X° 保持，无漂移` (comprobación de lente: X° mantenido, sin deriva); las dos X, el mismo valor. El cambio de vista solo ocurre en un corte seco. **Dentro del plano no se acerca, no se aleja, no se hace zoom**: para un encuadre más amplio, solo retrocede la cámara y mantén la misma focal; los acercamientos o alejamientos que se quieran en el diseño se convierten aquí en «corte seco + movimiento físico de cámara» o se dividen en dos generaciones.
 
-按焦段选一把锁，逐字粘：
+Elige un bloqueo según la focal y pégalo literal:
 
-| 锁 | 句子 |
+| Bloqueo | Frase |
 |---|---|
-| 长焦锁 | 本镜全段锁定长焦，不换镜头、不漂移焦段。要更宽的画面，只把相机往后退，保持同一焦段；背景每一帧都保持压缩与化开。 |
-| 广角锁 | 本镜全段锁定广角，任何部分都不变成长焦人像。环境始终围绕主体可见，相机始终贴近，保持广角的空间扩张与纵深。 |
-| 标准锁 | 自然人眼透视，平实中性，没有广角畸变，也没有长焦压缩。 |
-| 多镜锁 | 全片同一颗镜头，约 X° 对角视角；段内与段间焦段不变。 |
+| Teleobjetivo | 本镜全段锁定长焦，不换镜头、不漂移焦段。要更宽的画面，只把相机往后退回，保持同一焦段；背景每一帧都保持压缩与化开。 (Todo este plano bloqueado en teleobjetivo; sin cambiar de lente ni derivar de focal. Para un encuadre más amplio, solo retrocede la cámara manteniendo la misma focal; el fondo conserva en cada fotograma la compresión y el desenfoque.) |
+| Gran angular | 本镜全段锁定广角，任何部分都不变成长焦人像。环境始终围绕主体可见，相机始终贴近，保持广角的空间扩张与纵深。 (Todo este plano bloqueado en gran angular; ninguna parte se convierte en retrato de teleobjetivo. El entorno sigue visible alrededor del sujeto, la cámara siempre cerca, conservando la expansión espacial y la profundidad del gran angular.) |
+| Estándar | 自然人眼透视，平实中性，没有广角畸变，也没有长焦压缩。 (Perspectiva natural del ojo humano, llana y neutra, sin distorsión de gran angular ni compresión de teleobjetivo.) |
+| Multiplano | 全片同一颗镜头，约 X° 对角视角；段内与段间焦段不变。 (La pieza entera con la misma lente, vista diagonal de aprox. X°; la focal no cambia dentro ni entre segmentos.) |
 
-## 六、身份锁与地点锁
+## 6. Bloqueos de identidad y de lugar
 
-身份锁四级，每条只选一级，不叠写：
+Bloqueos de identidad en cuatro niveles; cada pieza elige solo uno, sin acumular:
 
-| 级 | 用在 | 句子 |
+| Nivel | Se usa en | Frase |
 |---|---|---|
-| 1 | 单镜单参考 | 与参考完全一致。 |
-| 2 | 跨镜，全片同一景别 | 与参考完全一致——这张脸属于参考。 |
-| 3 | 跨镜且换景别（近景、特写来回） | 与参考完全一致——这张脸属于参考，在每一个景别上都属于它。 |
-| 4 | 机位也必须锁死（反打、一镜到底），或参考图构图在抢戏 | 与参考完全一致——参考只拥有这张脸，不拥有机位；机位另写，不从参考继承。 |
+| 1 | Un plano, una referencia | 与参考完全一致。 (Idéntico a la referencia.) |
+| 2 | Entre planos, mismo tamaño de plano en toda la pieza | 与参考完全一致——这张脸属于参考。 (Idéntico a la referencia; esta cara pertenece a la referencia.) |
+| 3 | Entre planos y con cambio de tamaño de plano (primer plano y detalle de ida y vuelta) | 与参考完全一致——这张脸属于参考，在每一个景别上都属于它。 (Idéntico a la referencia; esta cara pertenece a la referencia y en cada tamaño de plano le pertenece.) |
+| 4 | La cámara también debe clavarse (contrapicado, plano único) o la composición de la imagen de referencia se está comiendo la escena | 与参考完全一致——参考只拥有这张脸，不拥有机位；机位另写，不从参考继承。 (Idéntico a la referencia; la referencia solo posee esta cara, no posee la cámara; la cámara se escribe aparte, no se hereda de la referencia.) |
 
-地点参考之后一两句内必须跟一句：`机位角度不继承——场景图只提供"这个地方"，不提供相机。` 不写，每镜都会像从同一张地点照裁出来，人物永远同一个朝向。
+Después de una referencia de lugar, en uno o dos frases debe seguir esta frase: `机位角度不继承——场景图只提供"这个地方"，不提供相机。` (El ángulo de cámara no se hereda; la imagen de escenario solo aporta «este lugar», no aporta la cámara.) Si no se escribe, cada plano parecerá recortado de la misma foto del lugar y el personaje siempre mirará al mismo sitio.
 
-也可以不用锁句，只靠第四节的逐张职责句锁住同一功能；两种选一种，全片一致。
+También puede usarse sin frase de bloqueo, apoyándose solo en las frases de responsabilidad individual de la sección 4; elige una de las dos formas y mantenla en toda la pieza.
 
-## 七、正向锁定与负向的位置
+## 7. Posición del bloqueo positivo y del negativo
 
-- 正向锁定放在 13 块的最后，10–20 条短句，每条一个可检查的事实：谁在哪一侧、光源在哪、物件几个、画面里几个人。
-- 写成正面状态："机位始终在两人连线南侧"，不写"不越轴"。
-- 负向默认不开块；同一症状在三镜以上重复才开，放在全篇最后，短语用 `·` 分隔，只列本片真实出过的问题。
-- 自检用的禁令表、分析、缺陷记录不粘进正文。
+- El bloqueo positivo va al final de los 13 bloques, en 10–20 frases cortas, cada una con un hecho comprobable: quién está en qué lado, dónde está la fuente de luz, cuántos objetos hay, cuántas personas hay en la imagen.
+- Se escribe como estado positivo: 「机位始终在两人连线南侧」(la cámara está siempre al sur de la línea que une a las dos personas), no「不越轴」(sin cruzar el eje).
+- El negativo no abre bloque por defecto; solo se abre cuando el mismo síntoma se repite en tres planos o más, al final de todo, con frases separadas por `·`, listando solo los problemas que de verdad han salido en esta pieza.
+- Las listas de prohibiciones de autochequeo, los análisis y los registros de defectos no se pegan al cuerpo.
 
-## 八、容量（有时效）
+## 8. Capacidad (caduca)
 
-下表是写作时的出发值，照它算条数；用户或平台界面给了不同的数，按新的算。
+La tabla de abajo son valores de partida al escribir; calcula el número de piezas con ellos; si el usuario o la interfaz de la plataforma dan otra cifra, calcula con la nueva.
 
-| 项 | 出发值 |
+| Elemento | Valor de partida |
 |---|---|
-| 单次生成时长 | Seedance 2.0 约 4–15 整秒；Seedance 2.5 约 4–30 整秒 |
-| 参考上限 | 以平台界面显示为准；参考视频、音频每段另有时长限制 |
-| 参考数与模式 | 1 张图走图生视频，2 张走首尾帧，3 张以上走参考生视频；部分平台可把 1–2 张当参考而非首尾帧 |
-| 分辨率 | 480p / 720p / 1080p，按项目偏好取最低档起步 |
-| 提示词字数上限 | 以平台界面显示为准；超了按块删减：先删物理细节与可选条件块，开场状态、动作时间轴、光照、正向锁定不删 |
-| 画幅 | 16:9、9:16、1:1、4:3、3:4、21:9、自适应 |
-| 音频 | 模型支持时同遍生成 |
+| Duración por generación | Seedance 2.0: unos 4–15 segundos enteros; Seedance 2.5: unos 4–30 segundos enteros |
+| Límite de referencias | Lo que indique la interfaz de la plataforma; los vídeos y audios de referencia tienen además su propio límite de duración |
+| Número de referencias y modo | 1 imagen → vídeo desde imagen; 2 → primer y último fotograma; 3 o más → vídeo desde referencia; en algunas plataformas, 1–2 imágenes pueden tratarse como referencia y no como primer/último fotograma |
+| Resolución | 480p / 720p / 1080p; empezar por el nivel más bajo según la preferencia del proyecto |
+| Límite de caracteres del prompt | Lo que indique la interfaz de la plataforma; si se pasa, recorta por bloques: primero los detalles físicos y los bloques condicionales opcionales; no se borran el estado de apertura, la línea de tiempo de acciones, la iluminación ni el bloqueo positivo |
+| Formato | 16:9, 9:16, 1:1, 4:3, 3:4, 21:9, adaptativo |
+| Audio | Cuando el modelo lo admite, se genera en la misma pasada |
 
-## 九、多段拼接
+## 9. Empalme por segmentos
 
-成片超过单次上限时按段切：条数＝⌈总时长 ÷ 单次上限⌉。
+Cuando la pieza final supera el límite por generación, se corta en segmentos: número de piezas = ⌈duración total ÷ límite por generación⌉.
 
-- **默认每段各写各的**光向、几何与开场状态，靠提示词对齐，不靠接力。
-- 拼接点选在动作停顿或切点上，不选在运动中间。
-- **尾帧接力是条件式，不是默认**：拆条后确实接不上、而且接头是近景时，才取上一段的末帧作下一段的首帧；宽景接头接力收益很小，改为重写光向与几何。要用之前先问用户。
-- 拿资产板或某张图直接当首帧时，图生视频常按原图比例输出，不保证 9:16 或 16:9。要固定画幅，先按目标画幅补画布再生成，或改用首尾帧模式并写明画幅。
+- **Por defecto, cada segmento escribe el suyo**: dirección de luz, geometría y estado de apertura; la alineación se hace con los prompts, no por relevo.
+- El punto de empalme se elige en una pausa de acción o en un punto de corte, no en mitad de un movimiento.
+- **El relevo del último fotograma es condicional, no por defecto**: solo cuando después de dividir de verdad no se puede continuar y el empalme es en primer plano, se toma el fotograma final del segmento anterior como fotograma inicial del siguiente; en empalmes de plano amplio el relevo aporta muy poco; en su lugar, reescribe la dirección de luz y la geometría. Pregunta al usuario antes de usarlo.
+- Cuando se usa una lámina de recurso o una imagen cualquiera como primer fotograma, el vídeo desde imagen suele salir con la proporción de la imagen original; no garantiza 9:16 ni 16:9. Para fijar el formato, primero rehace el lienzo al formato objetivo antes de generar, o cambia al modo de primer y último fotograma e indica el formato.
 
-## 十、不进正文
+## 10. No entra al cuerpo
 
-| 内容 | 放哪 |
+| Contenido | Dónde va |
 |---|---|
-| 分析、目标、平台说明、缺陷记录、修改意见 | 工作稿 |
-| 分辨率、模型 | 平台设置 |
-| 场号、集数、剧本头 | 工作文档 |
-| 自检清单 | 不粘进成稿 |
+| Análisis, objetivos, instrucciones de la plataforma, registro de defectos, comentarios de revisión | Documento de trabajo |
+| Resolución, modelo | Configuración de la plataforma |
+| Número de escena, número de episodio, cabecera del guion | Documento de trabajo |
+| Lista de autochequeo | No se pega al texto final |
 
-## 十一、项目已有自定块序时
+## 11. Cuando el proyecto ya tiene su propio orden de bloques
 
-项目里已经有一套自己的块名与块数（比如用户或团队沉淀的模板），按项目块序写：**整段覆盖 13 块，不混用、不互相映射**；块可以删，顺序不变。稿头注明"本项目按自定块序"。通用 13 块只用来查漏。
+Si el proyecto ya tiene sus propios nombres y número de bloques (por ejemplo, una plantilla sedimentada por el usuario o el equipo), escribe según el orden del proyecto: **cubre los 13 bloques por completo, sin mezclar ni mapear entre sí**; los bloques pueden borrarse, el orden no cambia. En la cabecera del texto, anota «本项目按自定块序» (este proyecto usa un orden de bloques propio). Los 13 bloques genéricos solo se usan para detectar omisiones.
 
-## 十二、骨架示例
+## 12. Ejemplo de esqueleto
 
-两镜、10 秒、竖屏短剧的一条。示例只演示格式，不是固定模板；方括号是要按项目替换的内容。
+Una pieza de dos planos, 10 segundos, cortometraje vertical. El ejemplo solo demuestra el formato; no es una plantilla fija; entre corchetes va el contenido que hay que reemplazar según el proyecto.
 
 ```text
 【场景背景】深夜单元楼下，老陈把信封交给小周。这一条要交付：小周发现信封里的钱不够。
@@ -184,26 +184,26 @@ Seedance 视频提示词的格式：块序、标签、参考绑定、镜头标�
 总时长约 10 秒。镜头数 2。剪切数 1。
 ```
 
-## 十三、交稿自查
+## 13. Autochequeo de entrega
 
-每条提示词交出去之前逐项核。结果在回复里交代，一项一行，每项写依据（比如“参考编号：本条 1–3 连号，汇总行与正文一致”），拿不准的写“未核”，不写空泛的“全过”，不合成一段话；不粘进提示词正文。“开场｜第一拍”每镜一行，比如：
+Antes de entregar cada prompt, revisa punto por punto. El resultado se explica en la respuesta, un ítem por línea, cada ítem con su justificación (por ejemplo, «numeración de referencias: en esta pieza van correlativas 1–3, el resumen coincide con el cuerpo»); lo que no te cuadre se escribe «sin verificar»; no escribas un genérico «todo correcto», no lo fusiones en un párrafo; no se pega al cuerpo del prompt. «Apertura | primer tiempo» una línea por plano, por ejemplo:
 
 ```
 镜头 1｜开场：他跨坐车上，脸朝画面左，手机贴在右耳｜第一拍 0.6 秒：手机从耳边放下
 镜头 2｜开场：手机已扣在左腿上｜第一拍 4.5 秒：他抬头看向画面右（手机不再动）
 ```
 
-- [ ] 整条提示词全文已经存下：画布上的镜头卡文本节点，或项目目录的工作稿文件；不是只在对话里
-- [ ] 一个文件里写几条，每条都是能单独拿去用的全文：不写“同上一条”“职责同上”“与上一条同一处”
-- [ ] 没有【画风】块，正文也没重述画风（参考图已经带着风格）；只有这一条完全没有参考图时才加【画风】块，且与 `AGENTS.md` 的 `## 画风` 一字不差（这一轮读过 AGENTS.md 再比）
-- [ ] 正文没有否定式主句；负向块只在同一症状三镜以上重复时才开
-- [ ] 逐镜写一行“开场｜第一拍”对照：开场是动作开始之前的状态，第一拍是从这个状态出发的第一个变化；开场里已经做完的动作（手机已经扣在腿上），时间轴里不再做一遍
-- [ ] 台词与剧本一字不差，这一条该覆盖的台词不多不少；剧本里没有的台词不加
-- [ ] 每句台词的时间窗够念：字数 ÷ 时间窗秒数不超过 5（35 字至少 7 秒）；逐句算出来写进自查，超了就拆句、拆镜或延长
-- [ ] 正向锁定、台词行、动作时间轴里写到的画面位置（左、右、中央）和朝向（脸、躯干、车头朝哪边）彼此一致；锁定里写“始终”的状态，时间轴里不变；“之后不再有人入画”之后没有人或车入画；时间轴里的动作（起身、取下手机），在开场状态或前一拍里有来处
-- [ ] 只演本条分镜范围里的动作：上一条已经做完的不再做，下一条的动作不提前
-- [ ] 按相机在哪一侧核一遍：背对相机的人看不到脸，不写脸上的光和表情；上一条在场的人和动物，这一条要么在画里，要么写清去向；同一个物件不能既“没碰到”又被压到、推到；一只手同时只拿一样东西
-- [ ] 【开场状态】每镜一段，段数和动作时间轴的镜数一样
-- [ ] 一镜只有一个人开口；两个人对话就拆镜，或把台词落点按先后写清，没说话的人写嘴唇闭合
-- [ ] 参考编号本条从 1 连号、不跳号，汇总行、职责句、正文里的编号一致；还没出图的参考在汇总行写“{{ref N}} 待补：{资产名}”，不当成已经绑定
-- [ ] 各镜秒数加起来等于本条时长；本条时长是整秒，落在所选模型单次范围内
+- [ ] El texto completo del prompt ya está guardado: el nodo de texto de la ficha de plano en el lienzo, o el archivo de trabajo del directorio del proyecto; no solo en la conversación
+- [ ] Si un archivo contiene varios prompts, cada uno es un texto completo utilizable por separado: no se escribe «ídem al anterior», «misma responsabilidad que arriba» ni «mismo sitio que la pieza anterior»
+- [ ] No hay bloque 【画风】 y el cuerpo no repite el estilo visual (ya lo aportan las referencias); solo se añade el bloque 【画风】 cuando esta pieza no tiene ninguna imagen de referencia, y va idéntico carácter por carácter al `## 画风` del `AGENTS.md` (léelo en esta ronda antes de comparar)
+- [ ] El cuerpo no tiene frases principales negativas; el bloque negativo solo se abre cuando el mismo síntoma se repite en tres planos o más
+- [ ] Hay una línea por plano con la comparación «apertura | primer tiempo»: la apertura es el estado antes de empezar la acción y el primer tiempo es el primer cambio que sale de ese estado; una acción ya hecha en la apertura (el móvil ya sujetado a la pierna) no se repite en la línea de tiempo
+- [ ] Los diálogos van idénticos al guion, ni de más ni de menos para esta pieza; no se añaden frases que no estén en el guion
+- [ ] La ventana de tiempo de cada frase alcanza para decirla: caracteres ÷ segundos de ventana no supera 5 (35 caracteres, al menos 7 segundos); calcula cada frase y escribe el resultado en el autochequeo; si se pasa, divide la frase, divide el plano o alarga
+- [ ] Las posiciones (izquierda, derecha, centro) y orientaciones (cara, torso, morro del coche) escritas en el bloqueo positivo, en la línea de diálogo y en la línea de tiempo son coherentes entre sí; lo que en el bloqueo dice «siempre» no cambia en la línea de tiempo; después de «a partir de aquí nadie más entra en cuadro» no entra nadie ni ningún coche; las acciones de la línea de tiempo (levantarse, coger el móvil) tienen su origen en el estado de apertura o en el tiempo anterior
+- [ ] Solo se representan las acciones del alcance de esta pieza: lo ya hecho en la pieza anterior no se repite, y las acciones de la siguiente no se adelantan
+- [ ] Revisa según en qué lado está la cámara: quien da la espalda a la cámara no se le ve la cara, no se escriba luz ni expresión facial; quien estuvo presente en la pieza anterior (personas y animales) en esta pieza o está en el cuadro o se indica claramente a dónde fue; un mismo objeto no puede estar a la vez «sin tocarlo» y ser presionado o empujado; una mano solo lleva un objeto cada vez
+- [ ] 【开场状态】un párrafo por plano, con el mismo número de párramos que de planos en la línea de tiempo
+- [ ] En un plano solo habla una persona; si hay dos dialogando, divide el plano o escribe los puntos de diálogo en orden, y a quien no habla se le escribe los labios cerrados
+- [ ] La numeración de referencias va correlativa desde 1 en esta pieza, sin saltos; el resumen, las frases de responsabilidad y la numeración del cuerpo coinciden; una referencia cuya imagen aún no existe se escribe en el resumen como「{{ref N}} 待补：{recurso}」({{ref N}} pendiente: {recurso}) y no se cuenta como vinculada
+- [ ] La suma de los segundos de cada plano es igual a la duración de esta pieza; la duración de la pieza es un número entero de segundos y cae dentro del rango por generación del modelo elegido

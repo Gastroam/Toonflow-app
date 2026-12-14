@@ -1,145 +1,145 @@
-# 互动剧
+# Drama interactivo
 
-观众在播放中做选择、选完立刻看到不同后果的剧：主干 + 选择节点 + 若干结局。分支必须承重，不是把一条线剪成几段。
+Drama en el que el espectador elige durante la reproducción y ve al instante consecuencias distintas: tronco + nodos de elección + varios finales. Las ramas deben sostener peso; no es cortar una línea en trozos.
 
-## 一、适用 / 不适用
+## 1. Aplicable / No apliclicable
 
-- 适用：互动剧（剧情自然发展、交互弱）与互动影游（选择驱动、交互强、可带解谜）。
-- 不适用：只有一条线 → 按体量走 `portraitDrama.md` / `landscapeDrama.md`；只是弹幕吐槽、评论区投票、不改剧情 → 单元剧或竖屏短剧，别套互动壳；操作、关卡、数值成长是主体的小游戏 → 超出本 skill，先划边界。
-- **一句话判据：把"选择"删掉，故事还完整吗？** 完整，互动是装饰；不完整，分支才承重。
+- Aplicable: drama interactivo (la trama se desarrolla de forma natural, interacción débil) y videojuego-drama interactivo (elección como motor, interacción fuerte, puede llevar puzzles).
+- No apliclicable: solo hay una línea → según el volumen, `portraitDrama.md` / `landscapeDrama.md`; solo hay comentarios tipo barras de danmu, votos en la sección de comentarios y no cambia la trama → comedia por episodios o cortometraje vertical; no le pongas una carcasa interactiva; los minijuegos cuyo cuerpo son operación, niveles y crecimiento numérico → fuera de esta skill; primero marca el límite.
+- **Criterio en una frase: si borras «la elección», ¿la historia sigue completa?** Si está completa, la interacción es decorado; si no está completa, las ramas sostienen peso.
 
-**先定一件事**：做互动剧还是互动影游。两者的节点密度、制作量都不一样，中途改就是重做。
+**Primero fija una cosa**: ¿drama interactivo o videojuego-drama interactivo? La densidad de nodos y el volumen de producción de ambos son distintos; cambiar a mitad de camino es rehacer.
 
-## 二、开工必问
+## 2. Preguntas obligatorias al empezar
 
-一次一个，已知的跳过。
+Una a vez; las conocidas se saltan.
 
-1. 观众什么时候做选择：**一个**关键抉择，还是每 1–2 分钟一次？——决定互动剧还是互动影游，也决定成本。
-2. 主干多长、每个结局多长？——由此算出单条路径、分支总时长、结局数，缺一个就估不出钱。
-3. 这个选择的**代价**是什么：失去谁、失去什么、暴露什么？——没有代价，观众选哪个都无所谓。
-4. 分支要"换一条路"还是"换一个结果"？——换路要重做整套素材，换结果只多做一段。
+1. ¿Cuándo elige el espectador: **una** decisión clave, o cada 1–2 minutos? — decide drama interactivo o videojuego-drama interactivo, y también el coste.
+2. ¿Cuánto mide el tronco y cuánto cada final? — de ahí se calcula la duración de una ruta, la duración total de ramas y el número de finales; si falta uno, no se puede estimar el dinero.
+3. ¿Cuál es el **precio** de esta elección: perder a quién, perder qué, exponer qué? — sin precio, al espectador le da igual lo que elija.
+4. ¿La rama «cambia de camino» o «cambia de resultado»? — cambiar de camino obliga a rehacer todo el material; cambiar de resultado solo añade un tramo.
 
-问两次还是"都行"：做互动剧还是互动影游，各说一句会是什么样让他挑；其余落保守值：主干占比 ≥ 70%、3 个结局、单条路径 ≥ 30 分钟，说明可推翻。
+Si tras dos preguntas sigue con «lo que sea»: drama interactivo o videojuego-drama interactivo, cuenta en una frase cómo sería cada uno y deja que elija; el resto con valor conservador: proporción del tronco ≥ 70 %, 3 finales, ruta individual ≥ 30 minutos, indicando que se puede descartar.
 
-## 三、规格
+## 3. Especificaciones
 
-| 项 | 出发值 | 备注 |
+| Elemento | Valor de partida | Nota |
 |---|---|---|
-| 单条路径时长 | ≥ 30 分钟 | 走完一个结局的时长 |
-| 分支总时长 | 所有分支段相加 ≥ 60 分钟 | 与单条路径是两个数，别混算 |
-| 主干占比 | ≥ 70% | 共用段 ÷ 单条路径时长；分叉越晚，这个数越高 |
-| 节点时长 | 10–30 秒 | 讲清一个动作或一句关键台词 |
-| 单次选择 | 2–3 个选项 | 超过 3 个，观众开始瞎点 |
-| 结局数 | 3–6 个 | 所有结局回答同一个问题 |
+| Duración de una ruta | ≥ 30 minutos | Lo que dura recorrer un final |
+| Duración total de ramas | Suma de todos los tramos de rama ≥ 60 minutos | Son dos números distintos de la ruta individual; no los mezcles |
+| Proporción del tronco | ≥ 70 % | Tramo compartido ÷ duración de ruta; cuanto más tardía la bifurcación, más alto |
+| Duración del nodo | 10–30 segundos | Deja clara una acción o una frase clave |
+| Elección individual | 2–3 opciones | Con más de 3, el espectador empieza a pinchar a lo loco |
+| Número de finales | 3–6 | Todos los finales responden a la misma pregunta |
 
-**先算钱再写剧本**：物理总长 = 主干 + 各分支独有段之和。例：主干 30 分钟 + 3 个结局各 10 分钟独有段 = 物理总长 60 分钟；单条路径 40 分钟；主干占比 30 ÷ 40 = 75%。一条分支多 30 秒，整部多出的是 30 秒乘以分支数。
+**Primero se calcula el dinero y después se escribe el guion**: longitud física total = tronco + suma de los tramos exclusivos de cada rama. Ejemplo: tronco de 30 minutos + 3 finales con tramos exclusivos de 10 minutos = longitud física total de 60 minutos; ruta individual de 40 minutos; proporción del tronco 30 ÷ 40 = 75 %. Una rama de 30 segundos de más son 30 segundos por número de ramas en toda la obra.
 
-## 四、结构
+## 4. Estructura
 
-30 分钟主干：
+Tronco de 30 minutos:
 
-| 段落 | 时间轴 | 占主干 | 这一段要完成什么 |
+| Tramo | Línea temporal | Del tronco | Qué debe completar este tramo |
 |---|---|---|---|
-| 冷开场 | 0:00–1:00 | 0–3.3% | 一个"马上要出事"的具体处境，让人知道自己在替谁做决定 |
-| 处境成立 | 1:00–3:00 | 3.3–10% | 谁想要什么、谁拦着、代价是什么；答不完，后面全是瞎选 |
-| 主干推进 | 3:00–26:00 | 10–86.7% | 事件与信息并行；每 60–90 秒一个"这件事还没完"的钩；每 3–5 分钟一个选择节点 |
-| 收束 | 26:00–30:00 | 86.7–100% | 汇合到主问题；留一句"如果当初选另一个"的回味，再进结局 |
+| Frío | 0:00–1:00 | 0–3.3 % | Una situación concreta de «ya va a pasar algo»; saber por quién se está decidiendo |
+| La situación se plantea | 1:00–3:00 | 3.3–10 % | Quién quiere qué, quién lo frena, cuál es el precio; si no se responde, lo demás es pinchar a lo loco |
+| Avance del tronco | 3:00–26:00 | 10–86.7 % | Evento e información en paralelo; un gancho de «esto aún no ha terminado» cada 60–90 segundos; un nodo de elección cada 3–5 minutos |
+| Cierre | 26:00–30:00 | 86.7–100 % | Se converge en la pregunta principal; se deja un regusto de «y si hubiera elegido lo otro»; después, final |
 
-分叉层（不计入主干占比）：
+Capa de bifurcación (no cuenta en la proporción del tronco):
 
-| 段落 | 时长 | 这一段要完成什么 |
+| Tramo | Duración | Qué debe completar este tramo |
 |---|---|---|
-| 选择节点 | 每 3–5 分钟一次（互动影游 1–2 分钟） | 节点前 3 秒把代价摆出来；选项文案只写动作，不剧透结果 |
-| 分叉段 | 每个分叉点 30 秒–3 分钟 | 每条只改一个变量：一个人、一件物、一句台词、一个空间角落 |
-| 结局 | 每条 30–60 秒 | 回答同一个问题；每个结局都能独立看懂 |
+| Nodo de elección | Cada 3–5 minutos (videojuego-drama, 1–2) | En los 3 segundos anteriores al nodo se muestra el precio; el texto de las opciones solo escribe acciones; sin spoiler del resultado |
+| Tramo de bifurcación | 30 s–3 min por punto | Cada uno cambia una sola variable: una persona, un objeto, una frase, un rincón del espacio |
+| Final | 30–60 s por uno | Responde a la misma pregunta; cada final se entiende solo |
 
-省钱的分叉策略：选择放中段（放开头观众对人物没感觉，放结尾看不到后果）；结局只在最后分叉；节点长度按"讲得清、留得住"定，不平均分配。
+Estrategia de ramas que ahorra dinero: las elecciones en el medio (al principio el espectador no siente nada por los personajes; al final no ve consecuencias); los finales solo se bifurcan al final; la longitud de los nodos según «que se entienda y que se sostenga», no repartida por igual.
 
-三条硬约束：不能有死路；不能有假分支（选 A 和选 B 不能看到同一段）；每个节点都能独立看懂。
+Tres restricciones duras: no puede haber caminos sin salida; no puede haber ramas falsas (elegir A y elegir B no puede verse el mismo tramo); cada nodo se entiende solo.
 
-## 五、资产清单
+## 5. Lista de recursos
 
-| 类型 | 数量 | 必须做板 | 说明 |
+| Tipo | Cantidad | Hay que hacer lámina | Nota |
 |---|---|---|---|
-| 主干人物 | 2–4 | 是 | 含"常态 + 关键变体" |
-| 分支专属人物 | 每条 0–1 | 否 | 只在那条分支出现，不做板 |
-| 主干空间 | 1–3 | 是（母版） | 分支共用母版，只换角落与陈设状态 |
-| 分支空间变体 | 按分支数 | 从母版改 | 只改一处（门开、灯灭、桌子挪了） |
-| 关键道具 | 2–3 | 是 | 分支的变量多半落在道具上：信在谁手里、杯子碎没碎 |
-| 选择界面素材 | 1 套 | 否 | 选项卡、倒计时、返回、重看；后期做，不进生成 |
+| Personajes del tronco | 2–4 | Sí | Incluye «estado normal + variante clave» |
+| Personajes exclusivos de rama | 0–1 por rama | No | Si solo salen en esa rama, no se hace lámina |
+| Espacio del tronco | 1–3 | Sí (plantilla) | Las ramas comparten la plantilla; solo cambian rincón y estado del mobiliario |
+| Variantes de espacio de rama | Según número de ramas | Se cambian desde la plantilla | Se cambia solo un sitio (puerta abierta, luz apagada, mesa movida) |
+| Utilería clave | 2–3 | Sí | La variable de la rama suele caer en la utilería: en manos de quién está la carta, si se rompió la copa |
+| Material de la interfaz de elección | 1 juego | No | Pestaña de opciones, cuenta atrás, volver, repetir; se hace en postproducción; no entra a la generación |
 
-资产表多一栏"分支"：哪个资产被哪几条分支引用，一眼看出复用率。
+La tabla de recursos añade una columna «rama»: qué recurso referencian qué ramas; de un vistazo se ve la tasa de reutilización.
 
-## 六、方法论调用
+## 6. Invocación de metodología
 
-以下文件都在 `references/methods/`。
+Los siguientes archivos están en `references/methods/`.
 
-| 阶段 | 读 | 本类目怎么用 |
+| Fase | Leer | Cómo lo usa esta categoría |
 |---|---|---|
-| S1 | [故事与剧作](../../methods/storyDevelopment.md) 一、四至七、九、十一；[结构规则/剧本](../../methods/formatRules/script.md) | 先画节点树再写剧本；分支段当"独立一场"写：进场带着代价，离场留下后果；选项文案单独写一稿 |
-| S2–S3 | [资产设计](../../methods/assetDesign.md) 一至七；[结构规则/资产](../../methods/formatRules/assets.md) 六 | 分支变体从母版改，未变项写进保留项 |
-| S4 | [分段与装配](../../methods/segmentationAndAssembly.md) 八至十；[镜头设计](../../methods/shotDesign.md) 五、六；[提示词写法](../../methods/promptWriting.md) 二 | 分支镜先抄主干镜的空间地图、照明、参考，再改那一处变量；分支第一镜与主干最后一镜同机位或同景别 |
-| S5 | [分段与装配](../../methods/segmentationAndAssembly.md) 九；[生成与返修](../../methods/generationAndRevision.md) | 顺序：主干 → 最贵的那条分支 → 其余；先验证汇合点接得上 |
-| S6 | [声音](../../methods/sound.md) | 一次选择要有听得出的反馈（一拍静默、一个低频、一声点击）；分支结尾音乐能回主菜单 |
+| S1 | [Historia y dramaturgia](../../methods/storyDevelopment.md) 1, 4 a 7, 9, 11; [Reglas de formato/Guion](../../methods/formatRules/script.md) | Primero dibuja el árbol de nodos y después escribe el guion; el tramo de rama se escribe como «una escena independiente»: entra con el precio, sale con consecuencias; el texto de las opciones se escribe en un borrador aparte |
+| S2–S3 | [Diseño de recursos](../../methods/assetDesign.md) 1 a 7; [Reglas de formato/Recursos](../../methods/formatRules/assets.md) 6 | Las variantes de rama se cambian desde la plantilla; lo que no cambia va en lo conservado |
+| S4 | [Segmentación y montaje](../../methods/segmentationAndAssembly.md) 8 a 10; [Diseño de planos](../../methods/shotDesign.md) 5, 6; [Cómo se escriben los prompts](../../methods/promptWriting.md) 2 | Los planos de rama primero copian del plano del tronco el mapa espacial, la iluminación y las referencias; después cambian esa variable; el primer plano de la rama va en la misma posición de cámara o el mismo tamaño de plano que el último plano del tronco |
+| S5 | [Segmentación y montaje](../../methods/segmentationAndAssembly.md) 9; [Generación y retrabajo](../../methods/generationAndRevision.md) | Orden: tronco → la rama más cara → el resto; primero verifica que el punto de convergencia enlaza |
+| S6 | [Sonido](../../methods/sound.md) | Una elección tiene una audible (un tiempo de silencio, un grave, un clic); al final de la rama, la música puede volver al menú principal |
 
-本类目用不上：脚本与口播。界面不在生成里做，全部后期叠加。
+Los métodos que esta categoría no usa: Guion y voz en off. La interfaz no se hace en la generación; se superpone toda en postproducción.
 
-## 七、制作流程
+## 7. Flujo de producción
 
-| 阶段 | 本类目做什么 | 产出 |
+| Fase | Qué hace esta categoría | Resultado |
 |---|---|---|
-| S0 | 定互动剧还是互动影游、单条路径、分支总时长、结局数；算制作量 | 规格 + 成本估算 |
-| S1 | 节点树：主干节点、选择点、分支、汇合点、结局，逐条编号；再写剧本 | 节点树 + 分支结构表 + 剧本 |
-| S2 | 按分支列复用表；先算哪条分支最贵 | 资产表（含分支引用） |
-| S3 | 主干人物与主干空间先做 | 已采用资产 |
-| S4 | 主干镜写全；分支镜只写"改哪一处 + 保留哪些项" | 分支编号的提示词（S01-A…） |
-| S5 | 主干 → 最贵分支 → 其余 | 已采用片段 + 拼接线表 |
-| S6 | 选择反馈音、分支音效、字幕 | 混音母版 + 分支音效表 |
-| S7 | 按第八节逐节点验收 | 成片 + 分支结构表 |
+| S0 | Decide drama interactivo o videojuego-drama, ruta individual, duración total de ramas y número de finales; calcula el volumen de producción | Especificaciones + estimación de coste |
+| S1 | Árbol de nodos: nodos del tronco, puntos de elección, ramas, puntos de convergencia, finales, numerados uno a uno; después el guion | Árbol de nodos + tabla de estructura de ramas + guion |
+| S2 | Tabla de reutilización por rama; primero calcula qué rama es la más cara | Tabla de recursos (con referencias de rama) |
+| S3 | Primero los personajes y espacios del tronco | Recursos adoptados |
+| S4 | Los planos del tronco se escriben completos; los de rama solo escriben «qué se cambia + qué se conserva» | Prompts numerados por rama (S01-A…) |
+| S5 | Tronco → la rama más cara → el resto | Clips adoptados + tabla de líneas de empalme |
+| S6 | Sonido de respuesta de elección, efectos de rama, subtítulos | Máster mezclado + tabla de efectos de rama |
+| S7 | Aceptación por nodo según la sección 8 | Pieza final + tabla de estructura de ramas |
 
-## 八、验收清单
+## 8. Lista de aceptación
 
-- [ ] 把"选择"删掉后故事不成立
-- [ ] 单条路径 ≥ 30 分钟，主干占比 ≥ 70%；分支总时长 ≥ 60 分钟
-- [ ] 结局 3–6 个，回答同一个问题；每个节点 10–30 秒
-- [ ] 每个选择节点前 3 秒能看到代价，选项 2–3 个且不剧透结果
-- [ ] 没有死路，没有假分支
-- [ ] 分支段与主干段同一张脸、同一件衣、同一间屋、同一光向
-- [ ] 每个节点能独立看懂
+- [ ] Si borras «la elección», la historia no se sostiene
+- [ ] Ruta individual ≥ 30 minutos, proporción del tronco ≥ 70 %; duración total de ramas ≥ 60 minutos
+- [ ] Finales 3–6, respondiendo a la misma pregunta; cada nodo de 10–30 segundos
+- [ ] En cada nodo de elección, en los 3 segundos anteriores se ve el precio; 2–3 opciones sin spoiler del resultado
+- [ ] Sin caminos sin salida, sin ramas falsas
+- [ ] El tramo de rama y el del tronco con la misma cara, la misma ropa, la misma habitación y la misma dirección de luz
+- [ ] Cada nodo se entiende solo
 
-## 九、常见失败与修法
+## 9. Fallos frecuentes y arreglos
 
-| 症状 | 原因 | 修法 |
+| Síntoma | Causa | Arreglo |
 |---|---|---|
-| 观众选完没感觉 | 选择放在结尾，看不到后果 | 前移到中段，选完立刻播不同的下一段 |
-| 分支越做越像两个故事 | 分叉太早，共用段太少 | 把分叉往后挪 |
-| 选 A 选 B 看到同一段 | 假分支 | 至少改一样可见的东西 |
-| 补做的分支一眼看得出 | 光向和空间没抄主干 | 分支镜先抄主干镜的空间与光，再改变量 |
-| 成本失控 | 只算总时长没算分支独有段 | 按"主干 + 分支数 × 独有段"估，先做最便宜的结构 |
-| 三个结局只是换了句台词 | 结局没换代价 | 每个结局换一个"失去的东西"，用画面交代 |
-| 节点短到看不懂 | 按平均时长切节点 | 每个节点给 10–30 秒，先保证一句台词或一个动作讲完 |
-| 汇合点接不上 | 两条分支结束时人物位置、持物不同 | 汇合前写死同一个起态，两条分支都落到它 |
-| 选项文案剧透了结果 | 写成"报警后真相大白" | 选项只写动作："打 110" / "先翻监控" |
+| El espectador elige y no siente nada | La elección está al final; no ve consecuencias | Adélitala al medio; elegido, se reproduce al instante el tramo siguiente distinto |
+| Las ramas acaban pareciendo dos historias | La bifurcación es demasiado temprana; poco compartido | Mueve la bifurcación más adelante |
+| Elegir A y elegir B se ve el mismo tramo | Rama falsa | Cambia al menos una cosa visible |
+| El tramo de rama hecho después se nota | No se copiaron dirección de luz y espacio del tronco | Los planos de rama primero copian espacio y luz del tronco; después cambian la variable |
+| El coste se descontrola | Solo se calculó la duración total, no los tramos exclusivos de rama | Estima con «tronco + número de ramas × tramo exclusivo»; primero haz la estructura más barata |
+| Los tres finales solo cambian una frase | El final no cambia de precio | En cada final cambia algo «que se pierde», contado con imagen |
+| Nodos tan cortos que no se entienden | Se cortaron nodos por duración media | Da a cada nodo 10–30 segundos; primero garantiza que una frase o una acción se terminan de contar |
+| El punto de convergencia no enlaza | Al terminar las dos ramas, la posición y los objetos del personaje son distintos | Antes de la bifurcación, fija a fuego el mismo estado inicial al que llegan ambas ramas |
+| El texto de las opciones spoilea el resultado | Se escribió «llamar a la policía y se aclara todo» | Las opciones solo escriben acciones: «llamar al 110» / «revisar primero las cámaras» |
 
-## 十、示例
+## 10. Ejemplo
 
-示例只演示用法，不是模板，项目内容按实际写。
+El ejemplo solo demuestra el uso; no es una plantilla; el contenido del proyecto se escribe según lo real.
 
-- 需求："想做个互动剧，让观众帮女主决定要不要报警。"
-- 落值：互动剧（交互弱）；主干 30 分钟，3 个结局各 10 分钟独有段 → 物理总长 60 分钟，单条路径 40 分钟，主干占比 30 ÷ 40 = 75%。
-- 一句话：三个结局都回答同一个问题——"她最后还住不住在这里？"
+- Requisito: «quiero hacer un drama interactivo para que el espectador ayude a la protagonista a decidir si llama a la policía.»
+- Valores fijados: drama interactivo (interacción débil); tronco de 30 minutos, 3 finales con tramos exclusivos de 10 minutos → longitud física total 60 minutos, ruta individual 40 minutos, proporción del tronco 30 ÷ 40 = 75 %.
+- Frase: los tres finales responden a la misma pregunta — «¿sigue viviendo aquí al final?»
 
-节点树（节选）：
+Árbol de nodos (extracto):
 
 ```text
-S01 主干 0:00–4:00  她下班回到合租屋，发现门锁被撬，自己的抽屉被翻过
-N1  选择节点 4:00（20 秒）  代价先摆出来：报警就要交出房东违规合租的证据，自己也可能被赶走
-    A "打 110"      → S02-A 独有段 2 分钟：民警上门，房东当场翻脸
-    B "先翻监控"    → S02-B 独有段 2 分钟：她在楼道监控里看见室友的男朋友
-    A、B 都落到同一个起态：她坐在楼道台阶上，手机屏幕亮着，室友从楼下上来 → 汇合 M1
-M1  主干 4:20–8:30 ……
-N2  选择节点 8:30 ……（之后每 3–5 分钟一个节点）
-E1 / E2 / E3  结局各 10 分钟，都回答"她还住不住在这里"
+S01 tronco 0:00–4:00  Ella vuelve del trabajo al piso compartido; encuentra la cerradura forzada y su cajón revuelto
+N1  nodo de elección 4:00 (20 s)  El precio primero: para llamar a la policía hay que entregar la prueba del alquiler ilegal del casero; a ella también pueden echar
+    A "llamar al 110"      → tramo exclusivo S02-A 2 min: la policía llega; el casero se enfada en el momento
+    B "revisar cámaras"    → tramo exclusivo S02-B 2 min: en las cámaras del rellano ve al novio de su compañera
+    A y B llegan al mismo estado inicial: ella sentada en los escalones del rellano, la pantalla del móvil encendida, su compañera sube desde abajo → convergencia M1
+M1  tronco 4:20–8:30 ……
+N2  nodo de elección 8:30 …… (después, un nodo cada 3–5 minutos)
+E1 / E2 / E3  finales de 10 minutos, todos responden a «¿sigue viviendo aquí»
 ```
 
-最容易错的一处：两条分支结束时她一个在家、一个在派出所，汇合点接不上。分叉前先定好汇合时的起态。
+Lo más fácil de fallar: al terminar las dos ramas, en una ella está en casa y en la otra en la comisaría; el punto de convergencia no enlaza. Antes de la bifurcación, fija el estado inicial con el que llegan las dos ramas.

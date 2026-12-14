@@ -1,130 +1,130 @@
-# 商品视频
+# Vídeo de producto
 
-回答一个问题：**这东西长什么样、多大、什么材质、怎么用。** 不负责让人记住品牌，也不靠一个真人说服人买。判据很硬：看完能说出"多大、什么材质、和别家差在哪"。
+Responde una pregunta: **cómo se ve, de qué tamaño, de qué material y cómo se usa.** No se responsabiliza de que la marca se recuerde, ni se apoya en una persona hablando a la cámara para convencer. El criterio es duro: en silencio se puede decir «de qué tamaño, de qué material y en qué se diferencia del resto».
 
-## 一、适用 / 不适用
+## 1. Aplicable / No apliclicable
 
-- 适用：平台商品主图视频、详情页视频、推荐流商品卡视频；展示外观、结构、材质、尺寸、配件、使用方式；一个 SKU，或主体不变的同款变体（换色、换尺码）。
-- 不适用：靠真人对镜头建立信任 → `salesPitch.md`；以 3 秒拦截和转化为唯一目标的投流素材 → `feedAds.md`；品牌定调 → `brandAds.md`；纯操作演示、商品只是道具 → `educationalVideos/skillTutorial.md`。
-- **一句话判据：静音看完，能不能说出"是什么、多大、什么材质"？**
+- Aplicable: vídeo principal de producto de plataforma, vídeo de página de detalle, vídeo de tarjeta de producto en feed de recomendación; muestra apariencia, estructura, material, dimensiones, accesorios y forma de uso; un SKU, o variantes del mismo modelo sin cambiar el sujeto (color, talla).
+- No apliclicable: construir confianza con una persona a la cámara → `salesPitch.md`; material de campaña cuyo único objetivo es interceptar en 3 segundos y convertir → `feedAds.md`; fijar tono de marca → `brandAds.md`; demostración pura de operación donde el producto es utilería → `educationalVideos/skillTutorial.md`.
+- **Criterio en una frase: visto en silencio, ¿se puede decir «qué es, de qué tamaño, de qué material»?**
 
-## 二、开工必问
+## 2. Preguntas obligatorias al empezar
 
-一次一个，每个给两个具体选项，已知的不问。
+Una a vez; cada pregunta con dos opciones concretas; lo conocido no se pregunta.
 
-1. **观众看完要能说出哪三件事？** "比如容量 1.2L、内胆 316 不锈钢、能进洗碗机。"——决定段落配比；超过 5 条要砍。
-2. **有实物可拍，还是只有图和参数？**——决定实拍还是生成，也决定参数敢不敢上屏。
-3. **要做多长：15 秒短版、30 秒标准版，还是 60 秒详版？**——决定每个卖点给几镜。
-4. **要不要一套素材出多尺寸（竖版、方版、横版）？**——决定构图留边。
+1. **¿Qué tres cosas debe poder decir el espectador al terminar?** «Por ejemplo: capacidad 1,2 L, interior de acero inoxidable 316, va al lavavajillas.» — decide la proporción de tramos; con más de 5, se recorta.
+2. **¿Hay objeto real para filmar, o solo hay imagen y parámetros?** — decide rodaje o generación, y también si los parámetros se atreven a subir a pantalla.
+3. **¿De cuánto: versión corta de 15 s, estándar de 30 s o detallada de 60 s?** — decide cuántos planos por argumento de venta.
+4. **¿Hace falta un juego de material en varios formatos (vertical, cuadrado, horizontal)?** — decide el margen de composición.
 
-"你看着办"就落：15–30 秒、三条卖点、有实物、出两种比例，说明可推翻。
+Si dice «hazlo tú», se anota: 15–30 segundos, tres argumentos de venta, con objeto real, dos relaciones de aspecto; indicando que se puede descartar.
 
-## 三、规格
+## 3. Especificaciones
 
-| 项 | 出发值 | 备注 |
+| Elemento | Valor de partida | Nota |
 |---|---|---|
-| 时长 | 15–90 秒，主体 15–45 秒 | 按卖点复杂程度选档 |
-| 数量 | 单商品通常最多 5 条 | 前几条展示位最重要 |
-| 卖点 | 3 条 | 一个卖点 1–2 镜 |
-| 画质纪律 | 首帧不是全屏纯色；不闪屏；无大面积纯色边框；不拉伸变形；不完全无声 | |
+| Duración | 15–90 segundos; el cuerpo, 15–45 | El nivel según la complejidad de los argumentos |
+| Cantidad | Por producto, normalmente hasta 5 | Los primeros emplazamientos son los más importantes |
+| Argumentos de venta | 3 | Un argumento, 1–2 planos |
+| Disciplina de calidad | El primer fotograma no es color puro a pantalla completa; sin parpadeo; sin bordes grandes de color puro; sin estirar ni deformar; nunca en silencio total | |
 
-## 四、结构
+## 4. Estructura
 
-30 秒基准：
+Referencia de 30 segundos:
 
-| 段落 | 时长 | 占比 | 这一段要完成什么 |
+| Tramo | Duración | Proporción | Qué debe completar este tramo |
 |---|---|---|---|
-| 定场全貌 | 0–2 秒 | 0–6.7% | 一眼看清是什么、多大；最像"实物在眼前"的角度 |
-| 三个卖点 | 2–11 秒 | 6.7–36.7% | 每个卖点一组镜：全景给位置、特写给证据；按用户在乎程度排 |
-| 尺寸规格 | 11–15.5 秒 | 36.7–51.7% | 给可比参照（手掌、A4 纸、常见同类物） |
-| 材质细节 | 15.5–20 秒 | 51.7–66.7% | 表面处理、接缝、纹理、厚薄；近到能看清工艺 |
-| 使用场景 | 20–26 秒 | 66.7–86.7% | 在真实环境里怎么被用；真实场景光 |
-| 收口 | 26–30 秒 | 86.7–100% | 回全貌或定版图；补一句规格或包装内含，不喊口号 |
+| Panorámica de ubicación | 0–2 s | 0–6.7 % | De un vistazo, qué es y de qué tamaño; el ángulo más parecido a «el objeto delante de ti» |
+| Tres argumentos de venta | 2–11 s | 6.7–36.7 % | Un juego de planos por argumento: el general da la posición, el cerrado da la prueba; ordenados por lo que al usuario le importa |
+| Dimensiones | 11–15.5 s | 36.7–51.7 % | Un referente comparable (palma, hoja A4, objeto corriente parecido) |
+| Detalle de material | 15.5–20 s | 51.7–66.7 % | Acabado, costuras, textura, grosor; lo bastante cerca para ver el oficio |
+| Escena de uso | 20–26 s | 66.7–86.7 % | Cómo se usa en un entorno real; luz real de escena |
+| Cierre | 26–30 s | 86.7–100 % | Vuelve a la panorámica o a la imagen de cierre; añade una especificación o el contenido del pack; sin arengas |
 
-15 秒档先保定场与收口的绝对时长，其余等比压缩。
+En el nivel de 15 segundos se fijan primero las duraciones absolutas de ubicación y cierre; el resto se comprime en proporción.
 
-三条硬约束：每 2–3 秒换一次信息，停顿超过 4 秒观众判定"没新东西"；尺寸必须有参照物；产品颜色是本色，不是被场景光染过的颜色。
+Tres restricciones duras: cada 2–3 segundos cambia la información; una pausa de más de 4 segundos, el espectador juzga que «no hay nada nuevo»; las dimensiones llevan referente; el color del producto es su color propio, no el que la luz de escena le tiñe.
 
-## 五、资产清单
+## 5. Lista de recursos
 
-| 资产 | 要不要 | 必须做板 | 说明 |
+| Recurso | Sí o no | Hay que hacer lámina | Nota |
 |---|---|---|---|
-| 产品 | 必须 | 是（2×2 道具板） | 决定全片"是不是同一个东西" |
-| 产品变体 | 换色换尺码才要 | 每变体一板 | 新状态新名字 |
-| 使用场景 | 有场景段就要 | 建议 | 一个场景一张 |
-| 手模 | 握持、上身效果才要 | 只做手 | |
-| 参照物 | 有尺寸段就要 | 否 | 用真实常见物，不造假比例 |
-| 包装内含 | 有开箱段就要 | 建议 | 与实物清单逐项对齐 |
+| Producto | Obligatorio | Sí (lámina de utilería 2×2) | Decide si «es el mismo objeto» en toda la pieza |
+| Variantes del producto | Solo al cambiar color o talla | Una lámina por variante | Estado nuevo, nombre nuevo |
+| Escena de uso | Si hay tramo de escena | Recomendado | Una imagen por escena |
+| Modelo de mano | Solo si hay agarre o efecto en el cuerpo | Solo manos | |
+| Referente | Si hay tramo de dimensiones | No | Objeto real y corriente; sin proporciones falsas |
+| Contenido del pack | Si hay tramo de desembalaje | Recomendado | Alineado punto por punto con la lista del objeto real |
 
-有实物时，材质与细节镜优先实拍；生成镜的产品外观必须引用同一张产品板。
+Cuando hay objeto real, los planos de material y detalle van primero en rodaje; en los planos generados, la apariencia del producto debe referenciar la misma lámina del producto.
 
-## 六、方法论调用
+## 6. Invocación de metodología
 
-以下文件都在 `references/methods/`。
+Los siguientes archivos están en `references/methods/`.
 
-| 阶段 | 读 | 本类目怎么用 |
+| Fase | Leer | Cómo lo usa esta categoría |
 |---|---|---|
-| S1 | [脚本与口播](../../methods/scriptsAndNarration.md) 一、二、六、八 | 产出不是剧本，是"卖点 → 证据镜头 → 参照物"对应表；台词可有可无 |
-| S2–S3 | [资产设计](../../methods/assetDesign.md) 三（道具）、四（道具板）、六；[结构规则/资产](../../methods/formatRules/assets.md) 五；[光与色](../../methods/lightingAndColor.md) 一 | 产品板先做先验收，文字给精确文案或写空白；场景参考的暖光不能当产品本色 |
-| S4 | [镜头设计](../../methods/shotDesign.md) 二、七、八；[表演与动作](../../methods/actingAndMovement.md) 十一；[提示词写法](../../methods/promptWriting.md) 一 | 产品镜优先平视 + 中长焦，避免广角拉歪比例；参照物与产品的相对位置写死；材质逐项写可见响应（拉丝有方向、磨砂透光看不清内部），不写"高级质感" |
-| S5 | [生成与返修](../../methods/generationAndRevision.md) 一 | 先出 3–5 秒材质测试镜，确认材质与颜色再批量 |
-| S6 | [声音](../../methods/sound.md) 二；[脚本与口播](../../methods/scriptsAndNarration.md) 六 | 字幕只标规格、卖点关键词、活动信息；补底噪，不完全无声 |
+| S1 | [Guion y voz en off](../../methods/scriptsAndNarration.md) 1, 2, 6, 8 | El producto no es un guion; es la tabla de correspondencia «argumento → plano de prueba → referente»; el diálogo es opcional |
+| S2–S3 | [Diseño de recursos](../../methods/assetDesign.md) 3 (utilería), 4 (lámina de utilería), 6; [Reglas de formato/Recursos](../../methods/formatRules/assets.md) 5; [Luz y color](../../methods/lightingAndColor.md) 1 | La lámina del producto se hace y se acepta primero; el texto lleva el contenido exacto o se escribe en blanco; la luz cálida de la referencia de escenario no sirve como color propio del producto |
+| S4 | [Diseño de planos](../../methods/shotDesign.md) 2, 7, 8; [Actuación y acción](../../methods/actingAndMovement.md) 11; [Cómo se escriben los prompts](../../methods/promptWriting.md) 1 | Los planos del producto priorizan vista frontal + teleobjetivo medio; evita el gran angular que deforma la proporción; la posición relativa del referente con el producto se fija a fuego; el material se escribe como respuesta visible (el cepillado tiene dirección, el mate deja pasar la luz sin ver el interior); sin «textura premium» |
+| S5 | [Generación y retrabajo](../../methods/generationAndRevision.md) 1 | Primero 3–5 segundos de plano de prueba de material; confirmado material y color, produce en lote |
+| S6 | [Sonido](../../methods/sound.md) 2; [Guion y voz en off](../../methods/scriptsAndNarration.md) 6 | Los subtítulos solo marcan especificaciones, palabras clave de argumento e información de campaña; se añade ruido de fondo; nunca silencio total |
 
-本类目用不上：故事与剧作、表演与动作的表演部分。
+Los métodos que esta categoría no usa: Historia y dramaturgia, y la parte de actuación de Actuación y acción.
 
-## 七、制作流程
+## 7. Flujo de producción
 
-| 阶段 | 本类目做什么 | 产出 |
+| Fase | Qué hace esta categoría | Resultado |
 |---|---|---|
-| S0 | 按第三节锁定时长、比例与数量；三条卖点必答 | 规格单 |
-| S1 | 卖点表 + 镜头对应表 | 卖点镜头表 |
-| S2 | 产品、变体、场景、参照物盘点 | 资产表 |
-| S3 | 产品板先做先验收 | 已采用资产 |
-| S4 | 一卖点一组镜，每组 1–2 镜 | 分镜提示词 |
-| S5 | 材质测试镜 → 批量；实拍与生成拼接 | 粗剪 |
-| S6 | 字幕、底噪、响度统一 | 混音版 |
-| S7 | 按第八节验收，各比例分别导出 | 各版本成片 |
+| S0 | Según la sección 3, fija duración, relación de aspecto y cantidad; los tres argumentos son obligatorios | Hoja de especificaciones |
+| S1 | Tabla de argumentos + tabla de correspondencia de planos | Tabla de argumentos y planos |
+| S2 | Inventario de producto, variantes, escenas y referentes | Tabla de recursos |
+| S3 | La lámina del producto se hace y se acepta primero | Recursos adoptados |
+| S4 | Un argumento, un juego de planos; cada juego 1–2 planos | Prompts de storyboard |
+| S5 | Plano de prueba de material → lote; rodaje y generación montados | Montaje bruto |
+| S6 | Subtítulos, ruido de fondo, loudness uniforme | Versión mezclada |
+| S7 | Aceptación según la sección 8; exportación por cada relación de aspecto | Pieza final de cada versión |
 
-## 八、验收清单
+## 8. Lista de aceptación
 
-- [ ] 三条卖点都能在画面里指出来，且与实物、参数一致
-- [ ] 尺寸段有可比参照物，比例没被镜头拉歪
-- [ ] 产品颜色与实物一致
-- [ ] 首帧不是全屏纯色，全片无闪屏
-- [ ] 比例与约定一致
-- [ ] 静音看一遍仍能看懂"是什么、多大、什么材质"
-- [ ] 包装内含与实物清单逐项对得上
+- [ ] Los tres argumentos se pueden señalar en la imagen y coinciden con el objeto real y con los parámetros
+- [ ] El tramo de dimensiones tiene referente comparable; la proporción no la ha deformado la cámara
+- [ ] El color del producto coincide con el real
+- [ ] El primer fotograma no es color puro a pantalla completa; sin parpadeos en toda la pieza
+- [ ] La relación de aspecto coincide con la acordada
+- [ ] Visto en silencio se entiende «qué es, de qué tamaño, de qué material»
+- [ ] El contenido del pack coincide punto por punto con la lista del objeto real
 
-## 九、常见失败与修法
+## 9. Fallos frecuentes y arreglos
 
-| 症状 | 原因 | 修法 |
+| Síntoma | Causa | Arreglo |
 |---|---|---|
-| 像渲染图不像实物 | 写了"高级质感""影棚光"，没写材质响应 | 逐材质写表面处理与物理；加有理由的使用痕迹 |
-| 尺寸说不清 | 没参照物，或参照物被放大 | 参照物同框、写死相对距离；必要时字幕标数字 |
-| 几个镜头像不同产品 | 没做产品板，或每镜重写外观 | 做板；每镜只引参考，删掉外观长描写 |
-| 卖点堆成参数表 | 按参数表顺序排 | 按在乎程度重排；参数进字幕不进旁白 |
-| 首帧被拒 | 纯色起幅或 logo 首帧 | 首帧换成产品全貌，定版图放结尾 |
-| 产品镜打了一圈轮廓光 | 按"高级感"拍 | 写真实场景光，轮廓光只在场景有依据时用 |
-| 生成镜里产品比实物大一圈 | 没有参照物，或参照物没写距离 | 参照物与产品同框，写死相对距离与尺寸 |
+| Parece render, no objeto real | Se escribió «textura premium», «luz de estudio»; no se escribió respuesta del material | Escribe por material el acabado y la física; añade marcas de uso con motivo |
+| Las dimensiones no se entienden | Sin referente, o el referente se amplió | Referente en el mismo cuadro; distancia relativa fijada a fuego; si hace falta, subtítulo con la cifra |
+| Varios planos parecen productos distintos | No se hizo lámina del producto o se reescribió la apariencia en cada plano | Haz la lámina; en cada plano solo referencia; borra las descripciones largas de apariencia |
+| Los argumentos se acumulan en tabla de parámetros | Se ordenaron por la tabla de parámetros | Reordena por lo que importa; los parámetros al subtítulo, no a la locución |
+| El primer fotograma lo rechazan | Arranque de color puro o primer fotograma de logo | Primer fotograma, panorámica del producto; la imagen de cierre, al final |
+| Los planos de producto llevan una vuelta de luz de contorno | Se rodó con mentalidad de «premium» | Escribe luz real de escena; la luz de contorno solo si la escena la justifica |
+| En los generados el producto es más grande que el real | Sin referente, o sin distancia escrita | Referente en el mismo cuadro con distancia relativa y tamaño fijados a fuego |
 
-## 十、示例
+## 10. Ejemplo
 
-示例只演示用法，不是模板，项目内容按实际写。
+El ejemplo solo demuestra el uso; no es una plantilla; el contenido del proyecto se escribe según lo real.
 
-- 需求："给我们 500ml 保温杯做个商品卡视频。"
-- 落值：30 秒、三条卖点、有实物；出竖版与方版。
-- 一句话：静音看完能说出"单手开盖、6 小时后还有 60°C、杯身不留指纹"。
+- Requisito: «hacednos una tarjeta de producto para un termo de 500 ml.»
+- Valores fijados: 30 segundos, tres argumentos de venta, con objeto real; versiones vertical y cuadrada.
+- Frase: en silencio se puede decir «apertura con una mano, a las 6 horas aún a 60 °C, el cuerpo no deja huellas».
 
-卖点镜头表（S1 的产物）：
+Tabla de argumentos y planos (producto de S1):
 
-| 卖点 | 证据镜头 | 参照物 | 时间 |
+| Argumento | Plano de prueba | Referente | Tiempo |
 |---|---|---|---|
-| 单手一键开盖 | 拇指按下，盖子弹开到 90° | 握杯的手 | 2–5 秒 |
-| 6 小时后还有 60°C | 温度计插进杯口，读数停留 2 秒（实拍） | 墙上的钟显示 6 小时后 | 5–8 秒 |
-| 杯身不留指纹 | 手握后松开，磨砂杯身无指印特写 | 旁边一只亮面杯留下指印 | 8–11 秒 |
+| Apertura con una mano | El pulgar pulsa y la tapa salta a 90° | La mano que sujeta el vaso | 2–5 s |
+| A las 6 horas aún a 60 °C | Termómetro metido en la boca del vaso; la lectura se queda 2 segundos (rodaje real) | El reloj de la pared marca las 6 horas después | 5–8 s |
+| El cuerpo no deja huellas | Se suelta tras sujetarlo; primer plano del cuerpo mate sin huellas | Un vaso de brillo al lado deja huella | 8–11 s |
 
-其余段：11–15.5 秒放进通勤包侧袋、手掌并排给尺寸；15.5–20 秒杯口螺纹与磨砂纹理特写；20–26 秒早高峰地铁上单手开盖喝水；26–30 秒回全貌 + "500ml，附杯刷"。
+El resto de tramos: 11–15,5 s se mete en el bolsillo lateral del bolso de trayecto; palma y lado a lado para el tamaño; 15,5–20 s primer plano de las roscas de la boca y la textura mate; 20–26 s apertura con una mano para beber en el metro hora punta; 26–30 s vuelta a la panorámica + «500 ml, con cepillo».
 
-使用场景那条可以生成，杯子外观引用产品板，地铁车厢写真实顶灯与窗外光；温度计读数那条必须实拍。
+El tramo de escena de uso se puede generar; la apariencia del vaso referencia la lámina del producto; en el vagón del metro se escriben los plafones reales y la luz por la ventana; el tramo de la lectura del termómetro tiene que ser rodaje real.
 
-最容易错的一处：6 小时保温的读数用生成画面糊过去。读数只能实拍，拍不到就不说这条卖点。
+Lo más fácil de fallar: disimular con imagen generada la lectura de las 6 horas de conservación. La lectura solo se filma en real; si no se puede filmar, no se dice este argumento.

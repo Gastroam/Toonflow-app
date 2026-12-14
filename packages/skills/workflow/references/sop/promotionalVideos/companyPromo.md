@@ -1,134 +1,134 @@
-# 企业宣传片
+# Promocional de empresa
 
-让看的人**相信这家公司做得到**：有真实场景、真人、数据与客户可拍。主片 2–5 分钟，另出切片与竖版。
+Que quien lo vea **crea que esta empresa es capaz de hacerlo**: hay escenas reales, personas reales, datos y clientes que se pueden filmar. Pieza principal de 2–5 minutos; además cortes y versión vertical.
 
-## 一、适用 / 不适用
+## 1. Aplicable / No apliclicable
 
-- 适用：公司形象片、实力片、招商片、展会循环片、官网首屏片、政府或投资人汇报片。
-- 不适用：要证明某个产品的具体性能 → `productPromo.md`；要让人投简历 → `recruitmentPromo.md`；要让人来旅游 → `cityTourism.md`；纯活动纪录、年会回顾 → `documentariesAndEvents/`。
-- **一句话判据：看完能不能说出"这家公司干成过哪件事"？** 说不出，拍的是自我介绍，不是实力片。
+- Aplicable: vídeo de imagen de empresa, de capacidad, de atracción de inversores, bucle de feria, de portada de web, de informe a gobierno o inversores.
+- No apliclicable: hay que probar el rendimiento concreto de un producto → `productPromo.md`; hay que conseguir que envíen currículums → `recruitmentPromo.md`; hay que conseguir que vengan de turismo → `cityTourism.md`; solo registro de evento o resumen de anual → `documentariesAndEvents/`.
+- **Criterio en una frase: al terminar, ¿se puede decir «qué ha logrado esta empresa»?** Si no se puede, lo que se rueda es una presentación de sí mismos, no un vídeo de capacidad.
 
-## 二、开工必问
+## 2. Preguntas obligatorias al empezar
 
-一次一个。这类是交付型任务，给谁看、多长、谁点头三件可以一次问清。
+Una a vez. Este tipo es encargo de entrega; quién lo ve, de cuánto tiempo y quién aprueba, se pueden preguntar las tres de una vez.
 
-1. 给谁看：客户、政府、投资人、展会路人，还是新员工？——决定先讲结果还是先讲"我们是谁"。
-2. 多长：60 秒、3 分钟，还是 5 分钟以上？——决定能放几条证据。
-3. 最想让对方记住哪一件事？——只准一件，说不出就先做这个决定。
-4. 有哪些真实场景和真人可以拍（车间、实验室、门店、工地、客户）？——决定实拍与补镜的范围。
-5. 谁拍板看片：老板、市场部，还是甲方？——决定要不要先出脚本再拍。
+1. ¿Para quién: clientes, gobierno, inversores, transeúntes de feria o empleados nuevos? — decide si se empieza por el resultado o por «quiénes somos».
+2. ¿De cuánto: 60 segundos, 3 minutos o más de 5? — decide cuántas pruebas caben.
+3. ¿Qué es lo que más quieres que recuerden? — solo una; si no puedes decirla, primero toma esa decisión.
+4. ¿Qué escenas reales y personas reales se pueden filmar (taller, laboratorio, tienda, obra, clientes)? — decide el alcance del rodaje y de los planos de relleno.
+5. ¿Quién da el visto bueno al visionado: el jefe, marketing o el cliente? — decide si hay que emitir guion antes de rodar.
 
-答不上来落保守值：3 分钟主片 + 3 条 60 秒切片 + 展会无声版，先出脚本再拍，说明可推翻。
+Si no se puede responder, valor conservador: pieza principal de 3 minutos + 3 cortes de 60 segundos + versión de feria sin sonido; primero guion y después rodaje; indicando que se puede descartar.
 
-## 三、规格
+## 3. Especificaciones
 
-| 项 | 出发值 | 备注 |
+| Elemento | Valor de partida | Nota |
 |---|---|---|
-| 主片时长 | 2–5 分钟，3 分钟常用 | 超过 5 分钟先问用途，通常该走专题片 |
-| 版本矩阵 | 1 条主片 + 3–5 条切片（30–90 秒，主推 60 秒）+ 展会无声循环版 | 一版通吃所有场合，必然每处都不合适 |
-| 证据 | 3 条能力，每条一个现场或一个人 | |
+| Duración de la pieza principal | 2–5 minutos; 3 lo habitual | Más de 5 minutos, primero pregunta el uso; normalmente debería ser un documental de asunto |
+| Matriz de versiones | 1 pieza principal + 3–5 cortes (30–90 s, el empujón 60 s) + versión de feria sin sonido en bucle | Una versión para todos los sitios no encaja en ninguno |
+| Pruebas | 3 capacidades; cada una, una escena o una persona | |
 
-## 四、结构
+## 4. Estructura
 
-3 分钟主片：
+Pieza principal de 3 minutos:
 
-| 段落 | 时长 | 占比 | 这一段要完成什么 |
+| Tramo | Duración | Proporción | Qué debe completar este tramo |
 |---|---|---|---|
-| 结果先行 | 0:00–0:20 | 0–11.1% | 一个具体结果或一个真实问题；不要大楼航拍、不要 logo 开场 |
-| 我们是谁 | 0:20–0:50 | 11.1–27.8% | 一句话定位 + 一个可核的数字（年限、产能、覆盖、客户数） |
-| 能力证据 | 0:50–2:10 | 27.8–72.2% | 三条能力，每条约 26 秒，各配一个现场或一个人 |
-| 人 | 2:10–2:40 | 72.2–88.9% | 一线员工或客户说一句只有这里才有的话 |
-| 收束 | 2:40–3:00 | 88.9–100% | 回到开头那个结果，给一个行动（联系、参观、合作） |
+| Primero el resultado | 0:00–0:20 | 0–11.1 % | Un resultado concreto o un problema real; sin plano aéreo de edificio, sin empezar con logo |
+| Quiénes somos | 0:20–0:50 | 11.1–27.8 % | Una frase de posicionamiento + un número verificable (años, capacidad, cobertura, número de clientes) |
+| Pruebas de capacidad | 0:50–2:10 | 27.8–72.2 % | Tres capacidades, unas 26 segundos cada una, cada una con una escena o una persona |
+| La gente | 2:10–2:40 | 72.2–88.9 % | Un empleado de primera línea o un cliente dice una frase que solo existe aquí |
+| Cierre | 2:40–3:00 | 88.9–100 % | Vuelve al resultado del principio y da una acción (contactar, visitar, colaborar) |
 
-60 秒切片：结果 0–5 秒、我们是谁 5–15 秒、一条能力证据 15–50 秒、行动 50–60 秒。90 秒切片：0–6 / 6–20 / 20–62 / 62–90 秒。
+Corte de 60 segundos: resultado 0–5 s, quiénes somos 5–15 s, una prueba de capacidad 15–50 s, acción 50–60 s. Corte de 90 segundos: 0–6 / 6–20 / 20–62 / 62–90 segundos.
 
-三条硬约束：每个形容词后面跟一个可拍载体；数据带出处与年份；前 20 秒不出现"成立于 ×× 年"这类只有自己关心的信息。
+Tres restricciones duras: tras cada adjetivo, un soporte que se pueda filmar; los datos con fuente y año; en los primeros 20 segundos no aparece información que solo te importa a ti como «fundada en el año ××».
 
-## 五、资产清单
+## 5. Lista de recursos
 
-| 类型 | 数量 | 必须做板 | 说明 |
+| Tipo | Cantidad | Hay que hacer lámina | Nota |
 |---|---|---|---|
-| 真实场景 | 6–10 | 核心 3–4 个 | 车间、实验室、门店、仓库、工地；一张板一个地点 |
-| 出镜人物 | 4–6 | 统一形象 | 负责人、工程师、一线员工、客户；服装与工牌统一 |
-| 产品与设备 | 按需 | 是 | 型号、涂装、界面文字与实际一致 |
-| 数据与资质 | 3–5 | 否 | 证书、专利、检测报告、客户名单；要拍到原件 |
-| 历史素材 | 按需 | 否 | 老照片、旧影像 |
+| Escenas reales | 6–10 | 3–4 núcleos | Taller, laboratorio, tienda, almacén, obra; una lámina por lugar |
+| Personajes en pantalla | 4–6 | Imagen unificada | Responsable, ingeniero, empleado de primera línea, cliente; ropa y acreditación unificadas |
+| Productos y equipos | Según necesidad | Sí | Modelo, pintura, texto de la interfaz coincidente con el real |
+| Datos y cualificaciones | 3–5 | No | Certificados, patentes, informes de análisis, lista de clientes; hay que filmar el original |
+| Material histórico | Según necesidad | No | Fotos antiguas, imágenes antiguas |
 
-真实场景优先：能实拍就不生成。生成只做空镜、氛围、示意、转场，不用生成人脸替代员工或客户。
+Prioridad al escenario real: si se puede rodar, no se genera. La generación solo hace planos vacíos, ambiente, esquemas y transiciones; no se usan caras generadas en lugar de empleados o clientes.
 
-## 六、方法论调用
+## 6. Invocación de metodología
 
-以下文件都在 `references/methods/`。
+Los siguientes archivos están en `references/methods/`.
 
-| 阶段 | 读 | 本类目怎么用 |
+| Fase | Leer | Cómo lo usa esta categoría |
 |---|---|---|
-| S1 | [脚本与口播](../../methods/scriptsAndNarration.md) 一至五、七、八 | 那一句话是"我们干成过哪件事"；先列三条能力的证据表再写稿；采访给问题不给稿 |
-| S2–S3 | [资产设计](../../methods/assetDesign.md) 一、二、四；[光与色](../../methods/lightingAndColor.md) 七 | 只给需要生成的空镜场景做板；同一栋楼不同时段分开记状态 |
-| S4 | [镜头设计](../../methods/shotDesign.md) 一、二、七；[分段与装配](../../methods/segmentationAndAssembly.md) 二；[光与色](../../methods/lightingAndColor.md) 四 | 只为空镜、转场、氛围写提示词；证据镜头优先于美感镜头 |
-| S5 | [画布与交付](../../methods/canvasAndDelivery.md) 三；[生成与返修](../../methods/generationAndRevision.md) | 实拍为主线，生成只补缺口 |
-| S6 | [声音](../../methods/sound.md) 六、九；[脚本与口播](../../methods/scriptsAndNarration.md) 六 | 解说、音乐、音效三层分开；展会版做无解说版 |
+| S1 | [Guion y voz en off](../../methods/scriptsAndNarration.md) 1 a 5, 7, 8 | Esa frase es «qué hemos logrado»; primero lista la tabla de pruebas de las tres capacidades y después escribe el guion; a la entrevista se le dan preguntas, no guion |
+| S2–S3 | [Diseño de recursos](../../methods/assetDesign.md) 1, 2, 4; [Luz y color](../../methods/lightingAndColor.md) 7 | Solo se hace lámina a las escenas de plano vacío que haya que generar; el mismo edificio en distintos momentos se registran como estados aparte |
+| S4 | [Diseño de planos](../../methods/shotDesign.md) 1, 2, 7; [Segmentación y montaje](../../methods/segmentationAndAssembly.md) 2; [Luz y color](../../methods/lightingAndColor.md) 4 | El prompt solo para planos vacíos, transiciones y ambiente; los planos de prueba priman sobre los de belleza |
+| S5 | [Lienzo y entrega](../../methods/canvasAndDelivery.md) 3; [Generación y retrabajo](../../methods/generationAndRevision.md) | El rodaje es la línea principal; la generación solo rellena huecos |
+| S6 | [Sonido](../../methods/sound.md) 6, 9; [Guion y voz en off](../../methods/scriptsAndNarration.md) 6 | Locución, música y efectos en tres capas separadas; para la feria se hace una versión sin locución |
 
-本类目用不上：故事与剧作、表演与动作的主档与群戏。
+Los métodos que esta categoría no usa: Historia y dramaturgia, y la ficha maestra y escena de grupo de Actuación y acción.
 
-## 七、制作流程
+## 7. Flujo de producción
 
-| 阶段 | 本类目做什么 | 产出 |
+| Fase | Qué hace esta categoría | Resultado |
 |---|---|---|
-| S0 | 先定用途与版本矩阵，再定时长 | 一页规格 + 版本表 |
-| S1 | 3–5 条能力的证据表 → 脚本；采访提纲 | 证据表 + 脚本 + 采访提纲 |
-| S2 | 盘点真实场景与真人，缺的列补拍清单；不虚构场景 | 资产表 + 补拍清单 |
-| S3 | 需要生成的空镜场景做板 | 已采用资产 |
-| S4 | 空镜、氛围镜写提示词 | 分镜 + 空镜提示词 |
-| S5 | 实拍素材为主线拼接；生成补空镜与转场 | 素材库 + 粗剪 |
-| S6 | 解说、音乐、音效、字幕 | 混音母版 |
-| S7 | 各版本按第八节分别验收 | 主片 + 切片 + 无声版 |
+| S0 | Primero uso y matriz de versiones; después duración | Una hoja de especificaciones + tabla de versiones |
+| S1 | Tabla de pruebas de 3–5 capacidades → guion; esquema de entrevista | Tabla de pruebas + guion + esquema de entrevista |
+| S2 | Inventario de escenas reales y personas reales; lo que falta va a la lista de rodajes; sin escenas inventadas | Tabla de recursos + lista de rodajes |
+| S3 | Lámina a las escenas de plano vacío que haya que generar | Recursos adoptados |
+| S4 | Prompts para planos vacíos y de ambiente | Storyboard + prompts de planos vacíos |
+| S5 | Montaje con el material de rodaje como línea principal; la generación rellena vacíos y transiciones | Biblioteca de material + montaje bruto |
+| S6 | Locución, música, efectos, subtítulos | Máster mezclado |
+| S7 | Aceptación de cada versión según la sección 8 | Pieza principal + cortes + versión sin sonido |
 
-## 八、验收清单
+## 8. Lista de aceptación
 
-- [ ] 1 条主片（2–5 分钟）+ 3–5 条切片，各版本单独成片
-- [ ] 20 秒内说清"这家公司做什么"，没有 logo 开场与大楼航拍
-- [ ] 每个形容词后面有可拍载体，删掉形容词画面仍成立
-- [ ] 三条能力各有一条证据，证据拍到原件或现场
-- [ ] 所有数字有出处与年份，口径全片一致
-- [ ] 展会循环版无声也能看懂
-- [ ] 竖版切片重新构过图，不是裁一刀
-- [ ] 员工与客户没有被生成人脸替代
+- [ ] 1 pieza principal (2–5 minutos) + 3–5 cortes; cada versión es una pieza aparte
+- [ ] En 20 segundos queda claro «qué hace esta empresa»; sin empezar con logo ni plano aéreo de edificio
+- [ ] Tras cada adjetivo hay un soporte que se puede filmar; si borras el adjetivo, la imagen se sostiene
+- [ ] Las tres capacidades tienen una prueba cada una; la prueba filma el original o la escena
+- [ ] Todos los números tienen fuente y año; el criterio es el mismo en toda la pieza
+- [ ] La versión de feria en bucle se entiende sin sonido
+- [ ] El corte vertical se ha recomcompuesto; no es un recorte
+- [ ] Empleados y clientes no han sido sustituidos por caras generadas
 
-## 九、常见失败与修法
+## 9. Fallos frecuentes y arreglos
 
-| 症状 | 原因 | 修法 |
+| Síntoma | Causa | Arreglo |
 |---|---|---|
-| 开场 20 秒航拍 + 大楼 + logo | 按"气势"套路写 | 换成结果或问题：一条下线产品、一个交付现场、一句客户的话 |
-| 老板讲话占 2 分钟 | 把汇报当宣传 | 老板只留一句判断，其余给一线与客户 |
-| 员工像演员 | 给了稿子让他背 | 给三个问题，用自己的话说，留停顿与口音 |
-| 数据和实际对不上 | 沿用旧资料 | 每个数字回到最新报表或证书核对 |
-| 证据全是图表，没有人 | 怕现场乱、人难约 | 每条证据配一个现场或一个人，图表只作补充 |
-| 空镜比证据还多 | 生成方便就多放 | 先排证据镜，空镜只放在段落之间当标点 |
+| Los 20 primeros segundos: plano aéreo + edificio + logo | Se escribió con el recurso de la «grandiosidad» | Cámbialo por resultado o problema: un producto que sale a la venta, un entreguista, una frase de cliente |
+| El discurso del jefe ocupa 2 minutos | Se tomó un informe por un promocional | Al jefe déjale solo una frase de valoración; el resto a primera línea y clientes |
+| Los empleados parecen actores | Se les dio un guion para memorizar | Dale tres preguntas; que lo digan con sus palabras; conserva pausas y acentos |
+| Los datos no cuadran con la realidad | Se reutilizaron datos viejos | Cada cifra se verifica en el informe o certificado más reciente |
+| Las pruebas son todas gráficos, sin gente | Miedo a que el set esté revuelto y a que la gente sea difícil de citar | Cada prueba con una escena o una persona; los gráficos solo como complemento |
+| Los planos vacíos superan a las pruebas | Como es fácil generar, se añaden más | Primero ordena los planos de prueba; los vacíos solo van entre tramos como puntuación |
 
-## 十、示例
+## 10. Ejemplo
 
-示例只演示用法，不是模板，项目内容按实际写；表里的数字是示意。
+El ejemplo solo demuestra el uso; no es una plantilla; el contenido del proyecto se escribe según lo real; los números de la tabla son ilustrativos.
 
-- 需求："给我们冷链物流公司做个宣传片，展会和官网都要用。"
-- 落值：3 分钟主片 + 3 条 60 秒切片 + 展会无声版；给客户看；最想让人记住"生鲜 24 小时到店"。
-- 一句话：看完能说出"这家公司能把草莓 24 小时从产地送上货架"。
+- Requisito: «haznos un promocional para una empresa de logística en frío; para feria y web.»
+- Valores fijados: pieza principal de 3 minutos + 3 cortes de 60 segundos + versión de feria sin sonido; para clientes; lo que más se quiere que recuerden es «producto fresco en tienda en 24 horas».
+- Frase: al terminar se puede decir «esta empresa puede llevar la fresa del origen al estante en 24 horas».
 
-| 时间 | 段落 | 放什么 |
+| Tiempo | Tramo | Qué se pone |
 |---|---|---|
-| 0:00–0:20 | 结果先行 | 凌晨 4 点，超市店员打开冷柜门，草莓上还挂着冷凝水 |
-| 0:20–0:50 | 我们是谁 | 一句话定位 + "每天 300 家门店"（出处：年度运营报表） |
-| 0:50–2:10 | 能力证据 | 三条，见下表 |
-| 2:10–2:40 | 人 | 夜班司机："这条线我跑了六年，草莓比我先到。" |
-| 2:40–3:00 | 收束 | 回到那个冷柜，给联系方式 |
+| 0:00–0:20 | Primero el resultado | A las 4 de la madrugada, un empleado de supermercado abre la puerta del congelador; en las fresas aún cuelga el agua de condensación |
+| 0:20–0:50 | Quiénes somos | Una frase de posicionamiento + «300 tiendas cada día» (fuente: informe anual de operaciones) |
+| 0:50–2:10 | Pruebas de capacidad | Tres, ver tabla de abajo |
+| 2:10–2:40 | La gente | Conductor de turno de noche: «Llevo seis años en esta ruta; las fresas llegan antes que yo.» |
+| 2:40–3:00 | Cierre | Vuelve a ese congelador; datos de contacto |
 
-证据表：
+Tabla de pruebas:
 
-| 说法 | 载体（拍什么） | 来源 | 放在第几秒 |
+| Afirmación | Soporte (qué se filma) | Fuente | En qué segundo va |
 |---|---|---|---|
-| 生鲜 24 小时到店 | 一箱草莓从产地装车到上架的完整过程 | 实拍；时效取运营报表 | 0:50–1:16 |
-| 全程温控 | 车厢温度记录仪屏幕特写 + 一段温度曲线 | 实拍 + 报表 | 1:16–1:43 |
-| 覆盖 300 家门店 | 调度大屏 + 一位司机一天跑的路线 | 实拍 + 图形 | 1:43–2:10 |
+| Producto fresco en tienda en 24 horas | El proceso completo de una caja de fresas desde cargar en el origen hasta poner en estante | Rodaje real; el tiempo, del informe de operaciones | 0:50–1:16 |
+| Control de temperatura en todo el trayecto | Primer plano de la pantalla del registrador de temperatura del compartimento + una curva de temperatura | Rodaje real + informe | 1:16–1:43 |
+| Cobertura de 300 tiendas | Pantalla de despacho + la ruta que recorre un conductor en un día | Rodaje real + gráficos | 1:43–2:10 |
 
-需要生成的只有一条转场空镜：凌晨城市高架上冷链车队的远景，按 Seedance 结构写，不出现公司标识与车牌。
+Lo único que hay que generar es un plano vacío de transición: la flota de logística en frío en la autopista elevada de madrugada, escrito según la estructura de Seedance, sin logotipos de empresa ni matrículas.
 
-最容易错的一处：把"24 小时到店"用生成画面演出来。这是全片的核心证据，必须实拍。
+Lo más fácil de fallar: representar «en tienda en 24 horas» con una imagen generada. Esta es la prueba central de toda la pieza; tiene que ser rodaje real.

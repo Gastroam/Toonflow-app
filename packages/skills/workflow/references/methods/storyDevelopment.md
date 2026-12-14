@@ -1,249 +1,246 @@
-# 故事与剧作
+# Historia y dramaturgia
 
-S1 叙事类内容的方法：从一个想法或一部小说，写出能一集接一集看的剧本。核心只有一件事——**保住"人物被逼着做选择"的因果**，其余都可以换。
+Método de S1 para contenido narrativo: de una idea o una novela, escribir un guion que se pueda ver episodio tras episodio. El núcleo es solo una cosa — **conservar la causalidad de «personaje obligado a elegir»**; todo lo demás se puede cambiar.
 
-本文只管写什么、怎么改，不管剧本格式；不适用于没有剧情冲突的非叙事片（宣传、广告、知识）。
+Este archivo solo gestiona qué escribir y cómo corregir; no el formato del guion; no se aplica a los no narrativos sin conflicto de trama (promocional, publicidad, conocimiento).
 
-| 手上是什么 | 读哪几节 |
+| Qué tienes en las manos | Qué secciones se leen |
 |---|---|
-| 只改一场，信息够 | 五、六、十二 |
-| 一个想法，要写一集 | 一 → 二 → 四 → 五 → 六 → 八 → 十二 |
-| 小说，写一集或几集 | 一 → 三 → 四 → 五 → 六 → 八 → 十二 |
-| 长篇、慢热、想大改、要连载 | 全读 |
-| 要交立项提报或投稿材料包 | 二、四、八、十一、十二 |
+| Solo cambiar una escena, la información alcanza | 5, 6, 12 |
+| Una idea, hay que escribir un episodio | 1 → 2 → 4 → 5 → 6 → 8 → 12 |
+| Novela, escribir uno o varios episodios | 1 → 3 → 4 → 5 → 6 → 8 → 12 |
+| Largo, de desarrollo lento, querer rehacer mucho, querer cadena | Leer todo |
+| Hay que entregar un informe de proyecto o un pack de envío | 2, 4, 8, 11, 12 |
 
-## 一、先分清事实、提案、未知
+## 1. Primero distingue hechos, propuestas e incógnitas
 
-收到材料或准备补一个动机、规则、答案之前，先分三栏：
+Antes de recibir el material o de completar un motivo, una regla o una respuesta, divide en tres columnas:
 
-| 栏 | 是什么 | 怎么用 |
+| Columna | Qué es | Cómo se usa |
 |---|---|---|
-| 事实 | 材料里实际发生的事件、说过的话、已建立的关系与规则 | 直接继承，记出处 |
-| 提案 | 为了串起剧情新补的动机、对白、桥段 | 标明是提案，让用户能推翻 |
-| 未知 | 作者没揭开的身份、信件内文、机制答案 | 保持未知，不替作者补答案 |
+| Hecho | Eventos que ocurren de verdad en el material, frases dichas, relaciones y reglas ya establecidas | Se hereda directamente; se conserva la procedencia |
+| Propuesta | Motivos, diálogos y situaciones añadidos para hilar la trama | Se marca como propuesta; el usuario puede descartarla |
+| Incógnita | Identidades que el autor no ha revelado, interior de cartas, respuesta al mecanismo | Se mantiene desconocida; no se completa la respuesta por el autor |
 
-"人物认为如此"不等于"故事证实如此"：传闻、谎言、不可靠叙述不能登记成真相。只读到摘要或记忆模糊的地方标成推断，别装作读完。
+«El personaje cree esto» no equivale a «la historia lo confirma»; rumores, mentiras y narradores no fiables no se registran como verdad. Donde solo has leído un resumen o la memoria es difusa, márcalo como inferencia; no finjas que lo has leído entero.
 
-缺口只在影响本次选择时处理；不让用户填问卷。开工前只挑一两个会改开头的问题问，一次一个：这次给谁看、偏什么气质；第一集结束想让人爽、笑、疼、紧张还是追一段关系；哪些人、关系、结局绝不能动。单场改写不用问。用户自带半截存量素材（已有大纲、人设或前几集初稿）时，先核对缺口，缺哪环补哪环，从对应节点切入，不推倒重来，也不跳过缺口直接写正文。
+Los huecos solo se tratan cuando afectan a la elección de esta ocasión; no le hagas un cuestionario al usuario. Antes de empezar, elige solo una o dos preguntas que cambien el comienzo, una a vez: ¿para quién es esta vez, qué tono se prefiere; al final del primer episodio se quiere que el espectador se alegre, se ría, le duela, esté tenso o persiga una relación; qué personas, relaciones y desenlace no se pueden tocar en absoluto. Cambiar una sola escena no requiere pregunta. Cuando el usuario trae material a medias (esquema existente, personajes o borradores de los primeros episodios), primero verifica los huecos, completa el que falte, entra por el nodo correspondiente; no lo empieces de cero ni saltes el hueco escribiendo el cuerpo directamente.
 
-**上下游咬合，不在正文层打补丁**：创意命题 → 人物欲望与缺陷 → 阶段节点 → 分集信息增量与卡点 → 单集场次与台词，下游受上游约束。写单集或拆场时一旦发现集纲不成立、人物动机圆不上，退回上游改人物设定或分集表，不靠临时加巧合、塞解释台词硬圆。
+**La mordida de aguas arriba y aguas abajo, sin parches en el cuerpo del texto**: planteamiento creativo → deseo y defecto del personaje → nodos de fase → incremento de información y ganchos por episodio → escenas y diálogos de cada episodio; aguas abajo está constreñido por aguas arriba. Al escribir un episodio o dividir en escenas, en cuanto el esquema del episodio no se sostenga o los motivos del personaje no cierren, retrocede aguas arriba a cambiar la ficha del personaje o la tabla de episodios; no lo parchees con casualidades o frases de explicación improvisadas.
 
-## 二、从想法立故事
+## 2. De la idea se plantea la historia
 
-用户只有情绪、题材或一句设定时，先收成一个**命题句**：什么样的人，必须完成什么，受什么阻碍，失败会失去什么。
+Cuando el usuario solo tiene emoción, tema o una premisa, primero condénsalo en una **frase-proposición**: qué tipo de persona, qué debe conseguir, qué lo obstaculiza, qué pierde si falla.
 
-- 抽象目标落到一次可识别的行动："追求自由"→"在家人回来前搬走自己的工作台"。
-- 命题还有另一半：他因何选择、从什么状态走到什么状态。主题由结果证明，不靠结尾一段道理。
-- **先避套路再发散**：动笔前排查同类题材已被写烂的套路与观众疲劳点，找出差异化切口。
-- 给用户三条彼此有差异的一句话故事，让他挑一条，再往下推；不要一条一条另造竞争故事。构思每条时心里先核齐五样——反差看点（30 字内）、主角开局困境、冲突或规则机制、情绪爽点、跟常见套路不一样在哪；端给用户时融成几句人话（谁被逼到什么绝路、靠什么翻盘、爽在哪），别列成五栏参数表。
-- 没有事件时，从一件日常事务里找"不能照常完成"的环节：谁处理、他为什么迟疑、一次处理会怎样影响别人。删掉设定里的新奇名词后仍有具体冲突，这个方向才站得住。
-- **挑定后先落定调四件套**：收敛出一句话卖点、全剧主线目标、最大阻力来源、贯穿全剧的核心悬念，对齐后再往下立人物和排集。
+- El objetivo abstracto baja a una acción reconocible: «perseguir la libertad» → «mover su mesa de trabajo antes de que vuelvan los de casa».
+- La proposición tiene otra mitad: por qué elige, de qué estado pasa a qué estado. El tema lo prueba el resultado, no un párrafo de moraleja al final.
+- **Primero evita los tópicos y luego diverge**: antes de escribir, detecta los tópicos ya desgastados del género y los puntos de fatiga del espectador; encuentra el ángulo diferenciador.
+- Dale al usuario tres historias de una frase que se diferencien entre sí; que elija una y sigue avanzando; no le vayas creando historias competidoras una a una. Al concebir cada una, revisa mentalmente las cinco: el contraste llamativo (en 30 caracteres), la situación de partida del protagonista, el mecanismo de conflicto o de regla, el punto de placer emocional, en qué se diferencia del tópico común; al presentarlas, funde eso en unas frases de lenguaje llano (a quién empujan a qué extremo, con qué se da la vuelta, qué placer tiene), no lo presentes como una tabla de cinco parámetros.
+- Cuando no hay evento, busca en un asunto cotidiano el eslabón que «no se puede completar con normalidad»: quién lo gestiona, por qué duda, cómo afectaría a otros una gestión. Si tras borrar los términos raros de la premisa sigue habiendo conflicto concreto, la dirección se sostiene.
+- **Una vez elegida, primero fija el cuarteto de tono**: condensa en una frase el gancho de venta, el objetivo de la línea principal de toda la serie, la fuente de mayor resistencia y el suspense central que recorre la obra; tras alinearlos, sigue adelante a plantar personajes y ordenar episodios.
 
-用户给了参考作品，先说清要借的是哪种**效果**（观众何时看懂任务、注意力怎样被安排），再为本项目设计自己的做法。不搬参考的角色组合、标志设定、对白和段落。
+Cuando el usuario da una obra de referencia, primero deja claro qué **efecto** se quiere tomar (cuándo entiende el espectador la tarea, cómo se organiza la atención) y después diseña el método propio de este proyecto. No se copian la combinación de personajes, la configuración distintiva, los diálogos ni los pasajes de la referencia.
 
-**入口不清时，先写一版探卡点，再定提纲。** 连载要先排分集表的，分集表每集只写一句：目标、阻力、集尾钩；拿第 1 集探卡点，写通了再展开后面的集，不先写满几十集的细纲。入口不清、两种开头都成立时，选一个最能代表这部戏的入口直接写一版：人物眼下的目标、最早的阻力、这部戏独有的局面放在一起。一次只改一个关键判断，才知道该修入口、人物、关系还是信息。写完自读五问：主角想要什么看得懂吗；阻力真实吗；有没有看得见的小结算；结尾的问题是人物自己闯出来的吗；最特别的局面有没有被写成通用套路。
+**Cuando la entrada no está clara, primero escribe una versión de prueba de ganchos y después fija el esquema.** Si hay que ordenar primero la tabla de episodios para una cadena, en la tabla cada episodio lleva solo una frase: objetivo, resistencia, gancho final; con el episodio 1 se exploran los ganchos; cuando funcione, despliega los episodios siguientes; no escribas primero decenas de episodios de detalle. Cuando la entrada no está clara y ambos comienzos se sostienen, elige el que mejor represente la pieza y escríbelo directamente: el objetivo actual del personaje, la resistencia más temprana y la situación única de esta pieza, juntos. En cada ronda cambia solo un juicio clave; así sabrás si hay que arreglar la entrada, los personajes, las relaciones o la información. Al terminar, léelo con cinco preguntas: ¿se entiende qué quiere el protagonista?; ¿la resistencia es real?; ¿hay pequeños balances visibles?; ¿el problema del final lo provocó el propio personaje?; ¿la situación más especial se escribió como tópico genérico?
 
-## 三、从小说起步
+## 3. Partir de la novela
 
-**先看五段**：开端、第一次真正转折、关系翻面、危机、最近章节。
+**Primero lee cinco tramos**: el inicio, el primer giro de verdad, la inversión de la relación, la crisis, los capítulos más recientes.
 
-**按变化单元切，不按章号平均切。** 变化单元＝改变了人物的欲望、知情、关系、风险或行动路径的那一段。一章可能没有变化，几章也可能只是一件事。
+**Corta por unidades de cambio, no por número de capítulo por igual.** Unidad de cambio = el tramo que cambió el deseo, el conocimiento, la relación, el riesgo o la ruta de acción del personaje. Un capítulo puede no tener cambio; varios capítulos pueden ser solo una cosa.
 
-材料分三种，修法不同：
+El material se divide en tres tipos, con distinto tratamiento:
 
-| 材料状态 | 怎么处理 |
+| Estado del material | Cómo se trata |
 |---|---|
-| 已经能拍：有目标、有人拦、他试过、结果变了 | 直接改写成场 |
-| 有效但不能直接拍：内心、说明、设定 | 换成动作、物件、空间、对话或关系压力 |
-| 人物被动、冲突原地、结果靠巧合 | 补目标、补对手筹码、补办法、补代价 |
+| Ya se puede rodar: hay objetivo, alguien lo frena, lo intentó, el resultado cambió | Se reescribe directamente en escena |
+| Válido pero no se puede rodar directamente: interior, explicación, premisa | Se convierte en acción, objeto, espacio, diálogo o presión de relación |
+| Personaje pasivo, conflicto estancado, resultado por casualidad | Completa objetivo, completa fichas del oponente, completa método, completa coste |
 
-常见薄处：主角总被推着走 → 给他有限资源下的办法，不是无端加能力；对手只会羞辱 → 补他的利益、责任、恐惧和反制；关系太平 → 让两个人为同一目标付不起同一种代价；设定空转 → 让规则具体地奖励、限制或反咬一个人。
+Puntos flacos frecuentes: el protagonista siempre lo empujan → dale un método con recursos limitados; no añadas capacidades sin motivo; el oponente solo humilla → completa sus intereses, responsabilidades, miedos y contraataques; la relación está demasiado plana → haz que las dos personas no puedan pagar el mismo tipo de precio por el mismo objetivo; la premisa gira en vacío → haz que la regla premie, restrinja o muerda a alguien de forma concreta.
 
-副线只有挤压主线选择、改变人物关系、或让旧代价回来时才进首批；群像里每个人接力的是对同一问题的不同办法，不是分戏份。
+Las líneas secundarias entran al primer lote solo cuando aprietan la elección de la línea principal, cambian la relación de los personajes o hacen volver un precio antiguo; en un grupo, cada uno transmite formas distintas de resolver el mismo problema, no reparte minutos.
 
-**定改法**，三档不分高低：
+**Fija el método de corrección**, tres niveles sin jerarquía:
 
-| 改法 | 用在 | 保住 |
+| Método | Se usa en | Conserva |
 |---|---|---|
-| 照着改 | 主线、关系、关键事件本身就好卖 | 人物为什么这么选；删重复、压解释、心里话换成可见行动 |
-| 加强 | 卖点清楚，但开头慢、冲突松、对手太好赢 | 人物抓手、世界规则、情感核心；入口、反制、余波写利落 |
-| 重搭 | 情感核值得留，原主线撑不起连续剧 | 人物底线、欲望、主题、不能改坏的关系；事件顺序与冲突机制重排 |
+| Corregir según lo que hay | Línea principal, relación, el evento clave en sí ya es vendible | Por qué el personaje elige así; borra repeticiones, comprime explicaciones, convierte lo que piensa en acción visible |
+| Reforzar | El gancho está claro, pero el inicio es lento, el conflicto flojo, el oponente demasiado fácil de vencer | Agarres del personaje, reglas del mundo, núcleo emocional; entrada, contraataque y cola se escriben nítidos |
+| Reconstruir | El núcleo emocional merece conservarse, la línea principal original no sostiene la serie | Línea baja del personaje, deseo, tema, relaciones que no se pueden estropear; reordena el orden de eventos y el mecanismo de conflicto |
 
-**场景目标可以改，人物欲望和因果不换。** 三条反作弊：胜利和转机不能来自巧合、旁人作证、对手突然变笨；加强是补目标、筹码、办法、代价，不是加吼叫、加恶人、加巧合；合并角色先看各自功能（施压、给资源、制造误会、见证变化、逼底线），合并后功能不能消失。
+**El objetivo de la escena se puede cambiar; el deseo y la causalidad del personaje no.** Tres reglas anti-trampa: victoria y giro no pueden venir de casualidad, de un testigo ni de que el oponente se vuelva de golpe tonto; reforzar es completar objetivo, fichas, método y precio; no es añadir gritos, villanos o casualidades; al fusionar personajes, primero mira la función de cada uno (presionar, dar recursos, crear malentendido, ser testigo del cambio, apretar la línea baja); tras fusionar, la función no puede desaparecer.
 
-动之前想清副作用：前置事件会改信息差；换可视载体会改人物"怎么知道"；重排关系戏会改亲疏与信任的来路。
+Antes de moverte, piensa los efectos secundarios: un evento adelantado cambia la brecha de información; cambiar el soporte visual cambia «cómo se entera» el personaje; reordenar las escenas de relación cambia el origen de la confianza y la cercanía.
 
-定下改法后，落出**四项改编清单**再动笔：必保的原著名场面与情绪爽点；删减或合并的冗余支线与过场人物；**前 3 集节奏前置方案**（慢热原著怎样把首次强冲突、身份反差或核心钩子提炼前置到开篇抓人，并补齐前置改掉的信息来路）；主要角色的功能强化与对手压迫感补齐。
+Una vez fijado el método, saca la **lista de adaptación de cuatro puntos** antes de escribir: las escenas famosas y los puntos de placer emocional del original que hay que conservar; las líneas secundarias redundantes y los personajes de transición que se borran o fusionan; el **plan de ritmo para los primeros 3 episodios** (cómo una obra de desarrollo lento extrae y adelanta al inicio el primer conflicto fuerte, el contraste de identidad o el gancho central para enganchar, y completa los orígenes de información que el cambio de adelanto deja); el refuerzo de la función de los personajes principales y el relleno de la presión del oponente.
 
-分析必须收口成三种结论之一：原文能直接写；保住情感核心后强化；先和用户聊明白大改方向。一句话说清，然后开写第一场，不要停在分析里。
+El análisis debe cerrar en una de tres conclusiones: el original se puede escribir directo; conservado el núcleo emocional, se refuerza; primero hablar con el usuario sobre la dirección de la gran corrección. Dilo en una frase y empieza la primera escena; no te quedes en el análisis.
 
-## 四、骨头：承重线、人物、关系
+## 4. Los huesos: línea de carga, personajes, relaciones
 
-**承重线**至少这五条：主角想要什么、最怕失去什么；关键对手图什么、底线在哪；哪段关系一出事就牵动全局；哪条信息一旦知道就回不去；哪件事一旦发生就收不回来。卖点是这几条线撞在一起时人物必须做的那个选择，不是题材标签。
+**Línea de carga**, al menos estas cinco: qué quiere el protagonista y qué teme perder más; qué busca el oponente clave y dónde está su línea baja; qué relación en cuanto pasa algo mueve todo el conjunto; qué información una vez conocida no tiene vuelta atrás; qué evento una vez ocurrido no se puede recoger. El gancho es la elección que el personaje debe hacer cuando estas líneas chocan; no una etiqueta de tema.
 
-**人物三层**：外在目标（要什么）、内在缺口（总在哪绊住）、防御方式（先算账、先讨好、先攻击、先说笑、还是消失）。给主角和关键对手各写一句动作线：想拿什么、靠什么办法、最怕失去什么、哪种代价永远不肯付。防御方式不靠口头禅区分，把人放进同一个目标，他们会自己分开。
+**Tres capas del personaje**: objetivo externo (qué quiere), carencia interna (dónde tropieza siempre), modo de defensa (primero calcula, primero ciega, primero ataca, primero bromea, o desaparece). Al protagonista y al oponente clave, escríbelos cada uno una frase de línea de acción: qué quiere conseguir, con qué método, qué teme perder más, qué precio nunca pagaría. El modo de defensa no se distingue por muletillas; pon a las dos personas en el mismo objetivo y se separarán solas.
 
-**主角深、配角浅**：
+**Protagonista profundo, secundarios superficiales**:
 
-- **主角立反差、底牌与软肋**：开局处境越受压、退路越窄，反击起势越有力；给外在公开身份与内在性格手段（或隐藏底牌）拉出强反差；特殊能力或筹码必须绑定致命弱点或使用代价，杜绝无代价平推，也不写为了推进剧情而突然降智的选择。
-- **配角按功能立人，一人一职**：常见七类功能定位——① 头号对手（终极阻力） ② 阶梯式前哨反派（承接前期交锋与阶段结算） ③ 情感搭档 ④ 关键盟友或补盲军师 ⑤ 信息源与递信人 ⑥ 喜剧或情绪缓冲阀 ⑦ 软肋或道德锚点（牵动主角底线）。两人功能重叠就合并；每个配角出场即亮标签，与主角有利益或情感死扣，并写明**退场或立场反转的节点**，不留任务结束还在场边干站的人。
+- **El protagonista se sostiene con contraste, carta oculta y talón de Aquiles**: cuanto más presionada la situación de partida y más estrechas las salidas, más poderoso el arranque del contraataque; saca un fuerte contraste entre la identidad pública externa y los medios de la personalidad interna (o la carta oculta); la capacidad especial o las fichas deben ir atadas a un punto débil mortal o a un coste de uso; prohíbe el avance sin coste; tampoco se escriben elecciones que de repente bajan la inteligencia para empujar la trama.
+- **Los secundarios se construyen por función, uno por puesto**: las siete funciones habituales — ① oponente número uno (resistencia final) ② villano de avanzadilla escalonado (asume los choques iniciales y los balances de fase) ③ pareja emocional ④ aliado clave o estratega que cubre puntos ciegos ⑤ fuente de información y mensajero ⑥ válvula de escape cómica o emocional ⑦ talón de Aquiles o ancla moral (mueve la línea baja del protagonista). Si dos se solapan en función, fúselos; cada secundario enseña su etiqueta al aparecer, tiene un nudo de interés o emoción con el protagonista, y se indica su **nodo de salida o de inversión de posición**; no dejes a nadie de pie en la banda trasera cuando su tarea terminó.
 
-**弧光**是旧办法一次次失效、代价越付越大，最后不得不换办法；不是忽然想通。人物不变也可以，但要看见他为什么守、守住付了什么。
+**El arco** es que los viejos métodos fallan una y otra vez, que el precio crece, y que al final no queda más remedio que cambiar de método; no es que de repente lo entienda. Que el personaje no cambie también puede ser, pero hay que ver por qué se aferra y qué costó sostener.
 
-**关系**同时有信任、权力、依赖、欲望和债。关系拐点＝原来能做的事突然不能做，原来不敢开口的突然能开口。翻面别只让人说"我信你"：让他把资源交出去、把门打开、替人撒谎、在关键处不再替人说话。
+**La relación** tiene a la vez confianza, poder, dependencia, deseo y deuda. Punto de inflexión de la relación = lo que antes podía hacer de repente no puede, lo que antes no se atrevía a pedir de repente puede. En la inversión no basta con que diga «confío en ti»: haz que entregue los recursos, que abra la puerta, que mienta por otro, que en el momento clave deje de hablar por otro.
 
-**信息差是关系戏的燃料**：观众先知道，看人物撞向危险；角色先知道，看他遮掩布局；双方各缺一块，看误读怎样推动行动。
+**La brecha de información es el combustible de la escena de relación**: el espectador sabe primero, mira al personaje embestir el peligro; el personaje sabe primero, mira cómo lo encubre y lo maquina; cada uno le falta un trozo, mira cómo la mala lectura impulsa la acción.
 
-两个测法：一句台词换给路人说也不别扭，是关系没写出来；删掉主角事情照样发生，是主角没进场。开写前再过**立人五核**：开局困境够不够痛；第 1 集能否一眼看懂主角要什么；头号对手的压迫感能否撑满全剧；有无功能撞车的配角；遮住名字能否靠说话习惯分清是谁。
+Dos pruebas: si una frase de diálogo se diera a un transeúnte y no resultaría rara, la relación no está escrita; si borras al protagonista y la historia igual ocurre, el protagonista no ha entrado. Antes de escribir, pasa el **núcleo de cinco al plantar al personaje**: ¿la situación de partida duele bastante?; ¿en el episodio 1 se entiende de un vistazo qué quiere el protagonista?; ¿la presión del oponente número uno sostiene la serie entera?; ¿hay secundarios con funciones chocantes?; ¿tapados los nombres, se puede distinguir quién es quién por la costumbre al hablar?
 
-## 五、一场戏
+## 5. Una escena
 
-写单集正文前，先在草稿里排好**单集施工图**：本集在全剧或当前付费卡里的位置、第几秒怎样接住上集钩子、本集唯一主导目标（一集只打透一个核心冲突，不贪多）、最大阻碍、新放出的关键信息、集尾抛给下集的钩子。拆完场次先问一句**能不能合场**——没有空间价值变化的换场直接并进相邻场次（竖屏短剧单集尽量压在 1–3 场内，少建无谓的新景、少冒跨场漂移风险）。
+Antes de escribir el cuerpo de un episodio, ordena en el borrador el **plano de construcción del episodio**: la posición de este episodio en la serie o en el bloque de pago actual, en qué segundo engancha el gancho del episodio anterior, el único objetivo dominante de este episodio (un episodio aborda un solo conflicto central; no codicies de más), el mayor obstáculo, la información clave que se revela nueva, el gancho que el final tira al siguiente. Tras dividir en escenas, pregunta primero **si se pueden fusionar escenas** — un cambio de escena sin cambio de valor espacial se fusiona con la escena vecina (el cortometraje vertical se comprime en 1–3 escenas por episodio en lo posible; se crean menos sets sin motivo y se arriesga menos a la deriva entre escenas).
 
-动笔写每一场之前答五问：谁想拿到什么；谁拦着、凭什么；他准备怎么拿；这一下改掉了什么（关系、信息、位置、筹码至少一样）；赢了之后麻烦落在哪。答不出，别用反转、狠话、特效遮过去。每场戏必须有**进场目的 + 冲突升级 + 退场变化**，禁止纯交代信息的过场戏。
+Antes de escribir cada escena, responde cinco preguntas: ¿qué quiere conseguir quién?; ¿quién lo frena y con qué derecho?; ¿cómo piensa conseguirlo?; ¿qué cambia con este golpe (relación, información, posición, fichas; al menos una)?; ¿dónde cae el problema después de ganar? Si no puedes responder, no lo tapes con giros, frases duras o efectos. Cada escena debe tener **propósito de entrada + escalada del conflicto + cambio de salida**; se prohíben las escenas de transición de solo información.
 
-- **场景目标**：有人来拿、来躲、来试、来换、来逼，另一个人不让。结束时至少一样东西的价值变了。
-- **进场**带着上一场没结的事，**离场**留一个看得见的后果（余波）。几场围着同一目标展开，直到一次转折改掉目标、办法或对手优势，形成一个段落。
-- **空间**先看谁占位置：谁坐谁站、谁靠门谁被堵、谁握着决定事情的东西。挪一下位置，优势就可能翻。
-- **物件**只有在被抢、被藏、被交出、被弄坏、被重新解释时才算参与冲突；不是给手找事做。
-- **台词是行动**：试探、躲、换、逼、拖、让、护、遮、求救。潜台词来自他不能说、不敢说、说了就丢位置的东西。熟人不讲彼此早知道的事；动作拍明白的事，台词不再解释。狠话必须有下文，否则不写。
-- **语气**靠称呼、句长、打断方式、绕开什么、拿谁开玩笑、对谁从不解释——这六样听得出是谁在说，不靠金句。下笔前筛三遍台词：哪一两句承担情绪爆破或翻面；哪些信息能删掉台词、改用眼神或动作交出来；各角色口气有没有写成同一种书面腔。
-- **心理写成可拍的选择**：怕＝不肯碰某件东西；怀疑＝先试探；后悔＝把说出去的话往回找补。
-- **群戏克制**：一两个人主争，其余人的站队、回避、交换眼神构成压力；开口的人要改局面，不必每人轮流一句。
+- **Objetivo de escena**: alguien viene a quitar, a esconder, a probar, a cambiar, a presionar; el otro no deja. Al terminar, al menos el valor de una cosa ha cambiado.
+- **Entra** con lo que la escena anterior no cerró; **sale** con una consecuencia visible (cola). Varias escenas giran alrededor de un mismo objetivo hasta que un giro cambia el objetivo, el método o la ventaja del oponente, formando un segmento.
+- **Espacio**: primero mira quién ocupa la posición: quién se sienta y quién está de pie, quién está junto a la puerta y quién está bloqueado, quién sostiene lo que decide la cosa. Mueve una posición y la ventaja puede voltearse.
+- **Objeto**: solo participa en el conflicto cuando se arrebata, se esconde, se entrega, se rompe o se reinterpreta; no es buscarle cosas a las manos.
+- **El diálogo es acción**: probar, esquivar, cambiar, presionar, demorar, ceder, proteger, tapar, pedir socorro. El subtexto viene de lo que no puede decir, no se atreve a decir o si lo dice pierde posición. Los conocidos no hablan de lo que ambos ya saben; lo que la acción filma claro, el diálogo ya no lo explica. Las frases duras deben tener consecuencia; si no, no se escriben.
+- **El tono** se oye por el trato, la longitud de frase, cómo interrumpe, qué esquiva, de quién se burla, a quién nunca explica — con estas seis se distingue quién habla; no por frases brillantes. Antes de escribir, filtra el diálogo tres veces: ¿qué una o dos frases asumen la explosión emocional o la inversión?; ¿qué información se puede borrar del diálogo y entregar con mirada o acción?; ¿el tono de cada personaje se ha escrito todo como el mismo registro culto?
+- **La psicología se escribe como elección filmable**: miedo = no tocar algo; sospecha = primero probar; arrepentimiento = intentar recoger lo que ya dijo.
+- **Escena de grupo con contención**: una o dos personas en la pelea principal; la toma de partido, la evitación y el cruce de miradas del resto componen la presión; quien habla debe cambiar el juego; no hace falta que cada uno diga una frase por turnos.
 
-删的标准：删掉后人物的判断和下一步完全不变，就删。
+Criterio de borrado: si al borrarlo el juicio y el siguiente paso del personaje no cambian en nada, bórralo.
 
-两个盲测：遮住台词，看动作和位置还看不看得出谁占上风；遮住动作读台词，听不听得出谁想要什么。两边都站不住，这场还没立起来。
+Dos pruebas a ciegas: tapa el diálogo y mira si por la acción y la posición todavía se ve quién manda; tapa la acción y lee el diálogo y escucha si se oye quién quiere qué. Si ninguno de los dos se sostiene, la escena aún no está levantada.
 
-## 六、场与场之间
+## 6. Entre escena y escena
 
-时间可以跳，因果不能断。观众接受过夜、换地方、略过赶路，不接受人物忽然知道了什么、忽然爱上谁、忽然改主意。
+El tiempo puede saltar; la causalidad no se corta. El espectador acepta pasar la noche, cambiar de sitio, saltarse el trayecto; no acepta que el personaje de repente se entere de algo, de repente se enamore o de repente cambie de opinión.
 
-下一场开场要能看懂四件事：谁到了这里、他在这里什么位置、为什么偏偏现在来、上一场哪件事把他推来的。
+La apertura de la siguiente escena debe permitir entender cuatro cosas: quién llegó aquí, qué posición tiene aquí, por qué justo ahora, y qué cosa de la escena anterior lo empujó hasta aquí.
 
-**知情、相信、行动是三件事。** 人拿到消息可以先否认、试探、利用、隐瞒、误用，然后才改关系；误会、悬疑、多视角都从这里长出来。
+**Saber, creer y actuar son tres cosas.** Cuando una persona recibe una noticia, primero puede negar, probar, aprovechar, ocultar, usar mal; y solo después cambia la relación; de aquí salen los malentendidos, el suspense y las múltiples perspectivas.
 
-两场之间带过去一样东西：一个后果、一条新信息、一件物、一笔人情、一件正在发生的事。余波要在下一场兑现：做了选择先付第一笔代价；拿到证据对手先改规则；说了承诺关系来要账。
+Entre dos escenas se lleva una cosa: una consecuencia, una información nueva, un objeto, un favor, algo que está ocurriendo. La cola se cobra en la siguiente escena: tras elegir, se paga el primer precio; con la prueba en mano, el oponente cambia primero las reglas; con la promesa dicha, la relación viene a cobrar.
 
-**集尾**停在人物下一步不得不做的事，并留下他必须回答的问题；不用假昏迷、无关来电、悬空物件糊过去。五个常用追问：谁拿到了定义局面的权力；哪条信息会推翻谁；为了继续走要舍掉什么；一段关系还能不能信；对手会怎样还手。落成具体集尾画面与台词时，可在**六种钩型**里轮换，避免集集同一种收法：身份或秘密即将败露、致命危机当头降临、意外反转当场翻盘、关键真相揭开一半、核心关系骤然翻面、绝境中底牌亮出。下一集前几秒必须正面接住上集集尾（回应、转向或加价），不能用空镜寒暄或拖延代替回答。
+**El final del episodio** para en lo que el personaje tiene que hacer a continuación y deja la pregunta que debe responder; sin falsos comas, llamadas irrelevantes ni objetos colgados para tapar. Cinco preguntas habituales: quién ha conseguido el poder que define la situación; qué información tirará a quién; qué hay que dejar para seguir; si una relación todavía se puede creer; cómo devolverá el golpe el oponente. Al materializar el final concreto con encuadre y diálogo, puedes rotar entre **seis tipos de gancho** para que no termine siempre igual: identidad o secreto a punto de salir, crisis mortal encima, giro inesperado que da la vuelta en el momento, verdad clave revelada a medias, relación central que se voltea de golpe, carta oculta al descubierto en una encrucijada. Los primeros segundos del siguiente episodio deben responder de frente al final del anterior (respuesta, giro o subida de precio); no se sustituye con planos vacíos de saludo ni con retrasos.
 
-## 七、悬念
+## 7. Suspense
 
-先有一个清楚的问题：谁在撒谎、证据会落到谁手里、这个人会不会背叛。问题越具体，观众越知道自己在等什么。
+Primero ten una pregunta clara: quién miente, en manos de quién caerá la prueba, si esta persona traicionará. Cuanto más concreta la pregunta, más sabe el espectador qué está esperando.
 
-线索通常走三步：第一次只是异常；第二次被验证，人物改策略；后来被推翻或换义，关系与立场跟着变。
+La pista normalmente pasa por tres pasos: la primera vez solo es una anomalía; la segunda se verifica y el personaje cambia de estrategia; más tarde se tira o se le cambia el sentido, y la relación y la posición cambian con ella.
 
-延迟回答不是拖：旧问题可以不答，但它的价值要变——从"是谁"到"他为什么这么做"，再到"知道以后谁先付代价"。误导可以有，但真相揭开时观众要能回看出自己哪里读错，而不是作者临时换了答案。
+Retrasar la respuesta no es alargar: la pregunta vieja puede no responderse, pero su valor debe cambiar — de «quién es» a «por qué lo hace», y después a «una vez sabido, quién paga primero». Puede haber engaño, pero cuando se revele la verdad el espectador debe poder releer dónde leyó mal; no que el autor cambiara la respuesta en caliente.
 
-悬疑最有力的时刻往往不是揭晓，是人物拿到一半真相还得立刻行动：让他赌错、藏错、信错。
+El momento más fuerte del suspense muchas veces no es el revelado, es que el personaje recibe media verdad y debe actuar de inmediato: haz que apueste mal, esconda mal, crea mal.
 
-## 八、节奏、篇幅与情绪
+## 8. Ritmo, extensión y emoción
 
-**开头**先放一件收不回来的事：有人要失去什么、必须抢什么，或一段关系回不到原样。观众要很快看懂谁在难处、想怎么脱身、为什么难；不需要立刻知道全部背景。
+**El comienzo** pone primero algo que no se puede recoger: alguien va a perder algo, hay que arrebatar algo, o una relación no vuelve a ser la misma. El espectador debe entender pronto quién está en un aprieto, cómo quiere salir y por qué es difícil; no necesita saber todo el fondo de inmediato.
 
-一集靠两条线一起走：**事件推进**（抢、躲、交易、揭露、失败、反制）和**信息推进**（谁知道了、谁误会了、谁发现被利用）。只有揭露没有行动是讲课，只有动作没有新理解是打闹。张力来自不能两全：期限、资源、秘密、立场、体面、人情债。单集内部通常按**三段比例**铺开：承接起势（约两成，接住上集悬念并亮出本集目标）→ 冲突升级与拉扯（约五成半，试错、受阻、加码）→ 爆发反转与集尾留钩（约两成半，在冲突最高点切断）。快节奏连载里，每 15 秒或每 3–5 句台词就得推进一次信息、攻守或动作，不排冷场寒暄。
+Un episodio avanza con dos líneas a la vez: **avance de evento** (arrebatar, esconder, regatear, revelar, fallar, contraatacar) y **avance de información** (quién se enteró, quién se equivocó, quién descubrió que lo usaban). Solo revelación sin acción es una clase; solo acción sin comprensión nueva es un alboroto. La tensión viene de no poder tener las dos cosas: plazo, recursos, secreto, posición, dignidad, deuda de favor. Dentro del episodio normalmente se despliega en **proporción de tres tramos**: arranque que asume (unas dos décimas, recoge el suspense anterior y enseña el objetivo del episodio) → escalada y tirantez (unas cinco décimas y media, prueba, bloqueo, subida de apuestas) → estallido, giro y gancho final (unas dos décimas y media, corte en el pico del conflicto). En la cadena de ritmo rápido, cada 15 segundos o cada 3–5 frases hay que avanzar información, ataque-defensa o acción; no se programan saludos de relleno.
 
-- **高光**是两难里做出符合人物、又改局面的选择，不是众人震惊。
-- **催泪**靠想说不能说、想留必须走、终于拿到却已经晚了；失去要有来路。
-- **爽感**要有看得见的压制、能翻局的筹码、有成本的反击、落地的结算。
-- **笑点**别让故事停：越想端着的人越被自己的办法出卖；精明的人被迫说真话；互相看不顺眼的人不得不联手。笑过以后，信息、关系、筹码、代价至少变一样。不用网络梗，不贬低弱者。
+- **El momento brillante** es la elección en la encrucijada que es conforme al personaje pero cambia el juego; no que todos se asombren.
+- **La lágrima** se apoya en querer decir y no poder, querer quedarse y tener que irse, por fin conseguir y ya ser tarde; la pérdida debe tener origen.
+- **El placer** necesita represión visible, fichas para dar la vuelta, contraataque con coste y balance aterrizado.
+- **La risa** no detenga la historia: cuanto más quiere mantener la compostura, más lo delata su propio método; el listo obligado a decir la verdad; los que no se soportan que tienen que aliarse. Después de reír, información, relación, ficha o precio debe haber cambiado al menos una cosa. Sin memes de internet; sin menospreciar a los débiles.
 
-**篇幅从"这一版最需要观众经历的那一次改变"推出**：理解它的前提、改变的过程、承受后果的时间。四个症状：
+**La extensión sale de «el cambio que esta versión necesita que el espectador experimente»**: los supuestos para entenderlo, el proceso del cambio, el tiempo para soportar las consecuencias. Cuatro síntomas:
 
-| 症状 | 处理 |
+| Síntoma | Trato |
 |---|---|
-| 行动容易结束，后文只能不断添事 | 写清完成条件，查环境与人物是否真会阻止；危险要改变可用路线；不用陌生援手解决 |
-| 每次尝试看起来都一样 | 追踪一次补救留下的新问题；策略必须改变，不是加大事故规模 |
-| 结果清楚，人物却像没经历过 | 对比他面对相似处境的做法，把内在变化落到一次不同的选择 |
-| 只等一个解释，中段没事可看 | 等待中的人仍有当前任务；每条新信息让某个判断成立或失效 |
+| La acción termina fácil y el resto solo añade cosas | Escribe claro las condiciones de finalización; comprueba si el entorno y los personajes de verdad van a impedirlo; el peligro debe cambiar las rutas disponibles; no se resuelve con ayuda de un desconocido |
+| Cada intento parece igual | Sigue el nuevo problema que deja un remedio; la estrategia debe cambiar, no ampliar el accidente |
+| El resultado es claro pero el personaje parece no haberlo vivido | Compara cómo enfrenta situaciones similares; baja el cambio interior a una elección distinta |
+| Solo espera una explicación y en el medio no hay nada que ver | Quien espera sigue con una tarea actual; cada información nueva hace válido o inválido un juicio |
 
-快慢不是秒表：重复的场景、目标、反应就合并，把选择提前；关系刚翻面、刚付代价、观众刚明白关键信息时，停一下让余波落地。压缩时删重复解释，不删人物做选择的来路。
+Rápido o lento no es el cronómetro: escenas, objetivos y reacciones repetidas se fusionan; elige adelantar la elección; justo cuando la relación se acaba de voltear, se acaba de pagar un precio o el espectador acaba de entender una información clave, para un momento para que la cola aterrice. Al comprimir, borra explicaciones repetidas; no borres el origen de la elección del personaje.
 
-**长篇骨架与六类承重节点**：几十集的连载先按起承转合划清阶段区间（短剧偏单线强推、每 10–15 集一次阶段爆发；漫剧偏等级、地图或规则层级的阶梯升级），把六类关键节点钉到具体集数——① 激励事件（打破原有平衡） ② 首次反击（前 3 集内立稳追看爽感） ③ 中点大反转（身份暴露或规则改写，彻底重洗力量对比） ④ 至暗时刻（主角失去外力或底牌被克，陷入绝境） ⑤ 终极对决（主线总爆发） ⑥ 结局收束（清算与余韵）。排节点时同步答清弧光三问：主角的性格缺陷怎样在前期让他吃亏；哪一个节点逼得旧办法彻底失效、发生蜕变；终局胜利怎样证明他完成了这趟变化。
+**Esqueleto de obra larga y seis tipos de nodo de carga**: una cadena de decenas de episodios primero delimita los tramos con inicio, desarrollo, nudo y desenlace (el cortometraje tiende a línea única con empujón fuerte, con un estallido de fase cada 10–15 episodios; el drama animado tiende a escalera de niveles, mapas o capas de reglas), y clava los seis tipos de nodo clave en episodios concretos — ① evento incitador (rompe el equilibrio previo) ② primer contraataque (afirma en los 3 primeros episodios el placer de seguir) ③ gran giro de mitad (exposición de identidad o reescritura de reglas; reordena del todo la correlación de fuerzas) ④ momento más oscuro (el protagonista pierde apoyo externo o su carta es contrarrestada; se queda en una encrucijada) ⑤ enfrentamiento definitivo (estallido total de la línea principal) ⑥ desenlace (liquidación y cola). Al ordenar los nodos, responde a la vez las tres preguntas del arco: cómo el defecto del protagonista lo perjudica al principio; qué nodo obliga a que el método viejo falle del todo y haya transformación; cómo la victoria final prueba que completó este cambio.
 
-**付费卡点编排（一卡 / 二卡 / 三卡）**：连载按付费或阶段区间排波浪式螺旋曲线：
+**Orden de bloques de pago (tarjeta 1 / 2 / 3)**: la cadena ordena una curva en espiral por oleadas según el pago o el intervalo de fase:
 
-| 卡序 | 常见区间 | 编排铁律 |
+| Orden de tarjeta | Intervalo habitual | Regla de oro del orden |
 |---|---|---|
-| 一卡 | 第 1–10 / 15 集 | 决定免费引流与首付转化：前 3 集立稳处境、主矛盾与首次小结算；卡内排 1–2 次小高潮蓄力，一卡尾集拉满全剧首个顶级悬念；严禁在一卡掏空底牌、过早和解，或在卡尾把矛盾画上句号 |
-| 二卡 | 一卡后至第 25 / 35 集 | 卡首第 1 集立刻兑现上一卡尾集的悬念（拖延注水必掉留存）；爽点落地紧跟新危机，推入阶梯升级的新对手或更高阻力 |
-| 三卡及后续 | 二卡后至完结 | 每 2–3 集一小钩、卡尾一大钩，推进核心真相与终局清算；全剧绝不连排两集冲突低谷 |
+| Tarjeta 1 | Episodios 1–10 / 15 | Decide el gancho gratuito y la conversión del primer pago: los 3 primeros episodios afianzan situación, conflicto principal y primer pequeño balance; dentro de la tarjeta se programan 1–2 miniestallidos de acumulación; el último episodio de la tarjeta sube al máximo el primer gran suspense de la serie; está prohibido vaciar la carta en la tarjeta 1, reconciliarse demasiado pronto o cerrar el conflicto en el final de tarjeta |
+| Tarjeta 2 | Después de la 1 hasta el episodio 25 / 35 | El primer episodio de la tarjeta cobra de inmediato el suspense del final de la tarjeta anterior (la demora con relleno hace caer la retención); el punto de placer se aterriza seguido de la nueva crisis; empuja a la escalera con un oponente nuevo o una resistencia mayor |
+| Tarjeta 3 y siguientes | Después de la 2 hasta el final | Cada 2–3 episodios un gancho pequeño, en el final de tarjeta un gancho grande; impulsa la verdad central y la liquidación final; en toda la serie nunca se programan dos episodios seguidos de valle de conflicto |
 
-## 九、大戏
+## 9. La gran escena
 
-大戏不是那一刻才开始：前面埋的本事、承诺、漏洞、误会、人情债，到这一刻被迫兑现。**铺垫 → 兑现 → 余波。**
+La gran escena no empieza en ese momento: las habilidades, promesas, grietas, malentendidos y deudas enterrados antes son obligados a cobrarse aquí. **Preparación → cobro → cola.**
 
-写之前答六问：它从前文哪儿长出来；人物被逼到哪两条路；对手能拿捏什么；两条路各要失去什么；人物最后亲手选了什么；观众看见什么结果、这笔账以后怎么回来。筹码要具体（一份证据、一个名分、一次站队、一笔资源、一条底线），结果也要具体。
+Antes de escribir, responde seis preguntas: ¿de dónde sale de la trama anterior?; ¿hasta qué dos caminos se ve empujado el personaje?; ¿qué puede apretar el oponente?; ¿qué pierde cada uno de los dos caminos?; ¿qué eligió al final el propio personaje?; ¿qué resultado ve el espectador y cómo vuelve esta cuenta después? Las fichas deben ser concretas (una prueba, un nombre, una toma de posición, un recurso, una línea baja), y el resultado también concreto.
 
-四种常用来路：策略翻盘（把旧规则、旧证据、对手习惯反过来用）；关系站队；底线选择（为守一件事真的失去别的）；真相改写判断。
+Cuatro orígenes habituales: giro de estrategia (usar al revés las reglas, pruebas y costumbres del oponente); toma de posición de relación; elección de línea baja (perder de verdad otra cosa por sostener una); la verdad que reescribe el juicio.
 
-对手不能只负责震惊：高光落地后，他可以改规则、扣证据、撤资源、抢先公开、让人来讨债。胜中有失，下一段才有新问题。结果很大人物却没选择，回去补选择；人物赢了对手却不能还手，回去补反制。
+El oponente no puede solo asombrarse: tras aterrizar el momento brillante, puede cambiar las reglas, retener pruebas, retirar recursos, publicar primero, mandar a alguien a cobrar. En la victoria hay pérdida; si no, el siguiente segmento no tiene problema nuevo. Si el resultado es grande pero el personaje no eligió, vuelve y añade la elección; si el personaje ganó pero el oponente no puede devolver el golpe, vuelve y añade el contraataque.
 
-自测：换一群人物，这场还成立吗？成立说明还没写专属。不是每场都写大，只给前面确实埋过线的那一场。
+Autocomprobación: ¿cambiaría esta escena de personajes y seguiría en pie? Si sigue en pie, significa que aún no es exclusiva. No todas las escenas se escriben en grande; solo la que de verdad enterró una línea antes.
 
-## 十、规则型漫剧
+## 10. Drama animado de reglas
 
-**要不要做成漫剧，在定改法时就判**：故事里有没有一条能反复逼人物做选择的规则（世界规则、身份错位、职业机制、关系机制都算）。没有，就别为奇观硬塞系统、升级、特效，按普通短剧写。
+**Si merece convertirse en drama animado se juzga al fijar el método de corrección**: ¿hay en la historia una regla que pueda obligar repetidamente al personaje a elegir (reglas de mundo, desplazamiento de identidad, mecanismo de profesión, mecanismo de relación — todo cuenta)? Si no, no metas a la fuerza sistema, niveles ni efectos por el espectáculo; escríbelo como cortometraje normal.
 
-首集让人看见四件事：主角为什么不能按普通方式活；这一集非抢、非守、非拦不可的是什么；规则怎样第一次打乱计划；他赢下一小局后，对手怎样合理还手。先让人看见变化，再补解释。
+El primer episodio deja ver cuatro cosas: por qué el protagonista no puede vivir de la manera común; qué en este episodio hay que arrebatar, defender o impedir sí o sí; cómo la regla desordena el plan por primera vez; cómo tras ganar una pequeña ronda el oponente puede devolver de forma razonable. Primero deja ver el cambio; después completa la explicación.
 
-规则第一次出现，最好一手给机会、一手添麻烦。它要有能反复看见、又会变化的画面结果：让他进不去、藏不住、站错边、失去资源，或突然拿到不该有的东西。设定名词不做成字幕；拿掉特效和字幕，人物的办法和代价还得成立。
+La primera vez que aparece la regla, lo mejor es que con una mano dé oportunidad y con la otra añada problemas. Debe tener un resultado visual que se pueda ver repetidamente y que cambie: que no pueda entrar, que no pueda esconderse, que se ponga del lado equivocado, que pierda recursos, o que de repente consiga algo que no debería. Los términos de la premisa no se convierten en subtítulos; quitados los efectos y los subtítulos, el método y el precio del personaje deben seguir en pie.
 
-**同一个规则第二次回来，要让人重新理解第一次**：换一个人接住同一条信息；同一证据变硬或被推翻；原来以为是好处的规则开始要债。规则通常从新奇走到验证、误判、代价、发现边界；长线推进要把能力层级、地图或阶段目标做成看得见的升级阶梯，每阶段预埋高燃或高甜的关键画面锚点（一帧能记住的名场面），少排细碎生活过渡，把篇幅让给关键姿态张力、夸张反应反差与规则正面对撞。别把每集写成同一种循环，一集也别同时抛太多新势力、新名词。
+**Cuando la misma regla vuelve por segunda vez, debe hacer reinterpretar la primera**: otra persona recibe la misma información; la misma prueba se endurece o se tira; la regla que se creía ventaja empieza a cobrar. La regla normalmente va de la novedad a la verificación, la mala lectura, el precio y el descubrimiento del límite; en la progresión larga, los niveles de capacidad, el mapa o los objetivos de fase se convierten en una escalera visual de subida; en cada fase se entierra de antemano un ancla de imagen clave (una escena famosa que se recuerda en un fotograma); se programan pocos tránsitos cotidianos menudos y se cede el espacio a la tensión de la postura clave, el contraste de reacciones exageradas y el choque frontal de la regla. No conviertas cada episodio en el mismo ciclo; ni un episodio lance demasiados poderes nuevos ni términos nuevos a la vez.
 
-## 十一、连续写作的记录
+## 11. Registro de escritura continua
 
-按需要建，不预建。单场改写一本不建；单集试写只记方向；多集连写三本齐。
+Se crea según haga falta; no se crea por adelantado. Para cambiar una sola escena no se crea uno; para probar un episodio se anota solo la dirección; para escribir varios episodios seguidos, los tres completos.
 
-**方向笔记**（长篇开工前）：最不能丢的人物、关系、主题、结局；可以放心调的；原文看到哪儿、哪儿只是听说；观众为什么继续看；最适合先写哪个局面。原文与新增戏的对照：
+**Notas de dirección** (antes de empezar una obra larga): lo que no se puede perder (personajes, relación, tema, desenlace); lo que se puede ajustar con tranquilidad; hasta dónde se ha leído el original y dónde solo se ha oído de oídas; por qué el espectador sigue viendo; qué situación conviene escribir primero. Contraste entre original y escenas nuevas:
 
-| 原文在哪 | 这件事是什么 | 谁知道、谁误会 | 为什么留、调或补 |
-|---|---|---|---|
+| Dónde está el original | Qué es esto | Quién sabe, quién se equivoca | Por qué se conserva, se ajusta o se completa |
 
-**分批集纲卡**（首集探路跑通、按卡连载展开时）：每次按一卡或 10–15 集一批往前排，保证精度，让阶段高潮与付费卡点重合或紧邻。每集对齐六项——集数与集名、出场人物、主要场景（竖屏短剧控 1–3 场，漫剧按需放宽）、核心事件（起—承—转与信息增量）、集尾钩子、卡位标记（标明【关键节点 / 一卡尾集 / 付费卡点 / 常规推进】）。
+**Tarjetas de esquema por lotes** (cuando el primer episodio de prueba funciona y se despliega por bloques): cada vez se ordena por una tarjeta o un lote de 10–15 episodios, garantizando la precisión y haciendo que el estallido de fase coincida o quede pegado al bloque de pago. Cada episodio alinea seis elementos — número y título de episodio, personajes que salen, escena principal (el cortometraje vertical se limita a 1–3 escenas; el drama animado se amplía según haga falta), evento central (inicio-desarrollo-giro e incremento de información), gancho final, marca de bloque (indica【nodo clave / final de tarjeta 1 / bloque de pago / avance normal】).
 
-**分集笔记**（每集写完、下一集开写前）——只记"每集变了什么"：
+**Notas por episodio** (terminado cada episodio, antes de empezar el siguiente) — solo anota «qué cambió en este episodio»:
 
-| 集数 | 这集争什么 | 小结算落在哪 | 情绪从哪翻到哪 | 下一集得接住什么 |
-|---|---|---|---|---|
+| Episodio | Qué se disputa aquí | Dónde cae el pequeño balance | De qué emoción a qué otra gira | Qué debe recoger el siguiente |
 
-**连续性笔记**（每写完一场）——只记"谁知道、谁误会"：
+**Notas de continuidad** (tras terminar cada escena) — solo anota «quién sabe, quién se equivoca»:
 
-| 事情 | 谁知道 | 谁误会 | 从哪得来 | 留下什么后果 |
-|---|---|---|---|---|
+| Asunto | Quién sabe | Quién se equivoca | De dónde lo saca | Qué consecuencia deja |
 
-另给每个主要人物记一句：他眼下想要什么、最怕失去什么、把谁当盟友/工具/威胁。关系变了，记清是信任、权力、依赖还是债变了。两本别打架：知情只记连续性，变化只记分集。
+Además, anota para cada personaje principal una frase: qué quiere ahora, qué teme perder más, a quién toma como aliado/herramienta/amenaza. Cuando cambie la relación, anota si cambió la confianza, el poder, la dependencia o la deuda. Que los dos cuadernos no se pisen: lo de saber solo va en continuidad; lo de cambio solo va por episodio.
 
-同一个规则、误会或麻烦回来时，别重播惊愕和逃避；换人看见、证据变硬、被逼行动、代价更重，总得比上次更难。
+Cuando vuelva una misma regla, malentendido o problema, no repitas la conmoción y la evasión; que la vea otra persona, que la prueba se endurezca, que se vea obligado a actuar, que el precio sea más pesado; tiene que ser más difícil que la última vez.
 
-## 十二、交稿前诊断
+## 12. Diagnóstico antes de entregar
 
-格式查完，再查戏。
+Revisado el formato, revisa la escena.
 
-**七种症状，三类根病。** 症状：主角被推着走；人物说话不像一个人；对手太好赢；一场戏结束什么也没变；赢完就没事；原著被写成通用台词；情绪很重却不落人。先修三类根病——**主角不行动、对手没力量、因果断掉**——台词、节奏和情绪往往跟着恢复。一次只修一类。
+**Siete síntomas, tres raíces.** Síntomas: el protagonista lo empujan; los personajes no hablan como una persona; el oponente es demasiado fácil de vencer; al terminar una escena no cambió nada; ganado, ya no pasa nada; el original escrito como diálogo genérico; la emoción pesada pero no cae en la persona. Primero arregla las tres raíces — **el protagonista no actúa, el oponente no tiene fuerza, la causalidad está cortada** —; el diálogo, el ritmo y la emoción suelen recuperarse solos. Una raíz cada vez.
 
-| 症状 | 修法 |
+| Síntoma | Arreglo |
 |---|---|
-| 主角被推着走 | 把转机换成他亲手做的一件事，并让他付代价 |
-| 说话不像一个人 | 回到各自要什么、怕什么、能拿什么、绝不肯做什么 |
-| 对手太好赢 | 给对手资源、程序、信息、立场或感情上的自保 |
-| 一场结束什么也没变 | 合并，或让人作出决定、发现新事、交换条件、误会加深 |
-| 赢完就没事 | 让胜利带来暴露、债、失信、时间压力或更难的问题 |
-| 原著变通用台词 | 回到原著最具体的一件物、一条规矩、一段旧账、一句只有这两人才有的口气 |
-| 情绪重却不落人 | 把情绪落到选择上，而不是加重台词 |
+| El protagonista lo empujan | Cambia el giro por algo que él hace con las manos, y que pague precio |
+| No hablan como una persona | Vuelve a qué quiere cada uno, qué teme, qué puede conseguir, qué nunca pagaría |
+| El oponente es demasiado fácil de vencer | Dale al oponente recursos, procedimiento, información, posición o autopreservación emocional |
+| Al terminar no cambia nada | Fusiona, o haz que alguien decida, descubra algo nuevo, intercambie condiciones, profundice el malentendido |
+| Ganado, ya no pasa nada | Haz que la victoria traiga exposición, deuda, pérdida de confianza, presión de tiempo o un problema más difícil |
+| El original se vuelve genérico | Vuelve a lo más concreto del original: un objeto, una regla, una vieja cuenta, una entonación que solo estos dos tienen |
+| La emoción pesada pero no cae en la persona | Baja la emoción a la elección; no le cargues de más al diálogo |
 
-**四目标测试**：每个调度动作必须改变四样之一——对方的理解、空间距离、手中筹码、下一句策略。说不出的删掉。
+**Prueba de cuatro objetivos**: cada acción de dirección debe cambiar una de cuatro — la comprensión del otro, la distancia espacial, las fichas en la mano, la estrategia de la siguiente frase. Lo que no puedas decir, bórralo.
 
-**收尾七问**：主角现在要什么；谁真能拦住；他在哪一下改变了局面；对方怎样还手；关系变了什么；这一集最记得住的瞬间为什么只能发生在这部戏里；结尾的人还得回答什么。
+**Siete preguntas de cierre**: qué quiere ahora el protagonista; quién de verdad puede frenarlo; en qué golpe cambió el juego; cómo devuelve el golpe el otro; qué cambió en la relación; por qué el momento más memorable de este episodio solo podía pasar en esta pieza; qué tiene que seguir respondiendo el personaje del final.
 
-**连载分集六检**（成批交集纲或整卡剧本前通查）：有没有连续两集无信息增量、无实质冲突推进的"水集"；上集尾钩与下集开头是否严丝合缝；付费卡点集尾的情绪与悬念是否推到顶峰且未提前把矛盾解完；主角智商与选择是否全程受人设约束；对手是否有有效反制而非无脑叫嚣；前期埋下的伏笔与代价在后文有没有回收。
+**Seis comprobaciones de cadena** (antes de entregar un lote de esquemas o un bloque de guion completo): ¿hay episodios «de agua» seguidos sin incremento de información ni avance real de conflicto?; ¿el gancho final del episodio anterior encaja a calzar con el inicio del siguiente?; ¿la emoción y el suspense del final de bloque de pago están en el pico y no se ha resuelto el conflicto antes de tiempo?; ¿la inteligencia y las elecciones del protagonista están en todo momento constreñidas por su ficha?; ¿el oponente tiene contraataques efectivos y no solo ladridos sin cerebro?; ¿las pistas y los precios enterrados al principio se cobran después?
 
-**读者四问**（找真人试读）：哪里看懂了；哪里以为你在解释；哪个动作让他改观；接下来最想知道什么。没看懂先找知情、动机、关系、规则哪一处没落在行动上；听到的是卡点，不是判决。
+**Cuatro preguntas del lector** (prueba con personas de verdad): dónde se entendió; dónde creyó que estabas explicando; qué acción le hizo cambiar de opinión; qué quiere saber ahora. Si no se entiende, primero busca qué de saber/motivo/relación/regla no aterrizó en la acción; lo que se oye es un bloqueo, no un veredicto.
 
-**立项提报与投稿材料包**（需向制片方或甲方提报立项时，全部从已确认成果一致裁剪，不另编设定）：
+**Pack de informe de proyecto y envío** (cuando hay que presentar un informe a la productora o al cliente; todo se recorta de resultados ya confirmados; no se inventan ajustes):
 
-1. **基础信息与一句话卖点**：剧名（含 2–3 个备选）、剧种与画风形态、题材标签、集数与单集时长；一句话卖点压在 30 字内，点透核心反差与爽点。
-2. **对标参考与故事简介**：列 1–2 部近期同赛道作品写清"同款情绪抓手 + 本剧差异点"；故事简介控在 200–350 字，交代主角开局困境、核心机制或反转、主线目标，**结尾留悬念，绝不剧透终局底牌**。
-3. **人物小传、阶段脉络与样集**：3–5 名主要角色各 80–150 字，突出身份反差、欲望与关系死扣；分阶段大纲（300–500 字）标明起承转合与卡点设计；附一卡范围（前 10–15 集）简明分集表（每集 2–3 句并标卡点）及前 1–3 集（或首卡）成品剧本。
+1. **Información básica y gancho en una frase**: título de la serie (con 2–3 alternativas), género y forma de estilo visual, etiquetas de tema, número de episodios y duración por episodio; el gancho en una frase en menos de 30 caracteres, destapando el contraste central y el punto de placer.
+2. **Referencias de comparación y sinopsis**: 1–2 obras recientes del mismo carril, dejando claro «gancho emocional de la misma especie + punto de diferencial de esta serie»; la sinopsis en 200–350 caracteres, contando la situación de partida del protagonista, el mecanismo o giro central y el objetivo de la línea principal; **al final, suspense; nunca se destapa la carta final**.
+3. **Biografía de personajes, trama por fases y episodio de muestra**: 3–5 personajes principales de 80–150 caracteres cada uno, destacando contraste de identidad, deseo y nudo de relación; esquema por fases (300–500 caracteres) indicando inicio-desarrollo-nudo-desenlace y diseño de bloques; adjunta el esquema conciso del rango de la tarjeta 1 (primeros 10–15 episodios, 2–3 frases por episodio y marcando el bloque) y el guion terminado de los primeros 1–3 episodios (o la primera tarjeta).
 
-交出前核六件事：剧名、人名、身份、设定在全套材料里完全一致；卖点与简介未漏结局底牌；字数压在提报上限内且易扫读；卡点位置与开篇钩子标注清晰；小传未偏离原定人设；样集剧本的格式与篇幅合乎所选轨道。
+Antes de entregar, comprueba seis cosas: título, nombres, identidades y ajustes son idénticos en todo el pack; el gancho y la sinopsis no destapan el final; el recuento de caracteres está dentro del límite de presentación y es fácil de escanear; la posición de los bloques y el gancho de apertura están anotados con claridad; las biografías no se desvían de las fichas originales; el formato y la extensión del guion de muestra cumplen la vía elegida.

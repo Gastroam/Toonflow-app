@@ -1,135 +1,135 @@
-# 竖屏短剧
+# Cortometraje vertical
 
-一集 60–90 秒、一连几十集的竖屏连续剧，靠集集有钩让人想看下一集。判据只有一条：每一集结尾都留下一个人物自己闯出来、必须回答的问题。
+Serie vertical de 60–90 segundos por episodio y decenas de episodios seguidos, que se sostiene con un gancho en cada episodio para querer ver el siguiente. Un solo criterio: cada final de episodio deja una pregunta que el propio personaje se ha buscado y que debe responder.
 
-## 一、适用 / 不适用
+## 1. Aplicable / No apliclicable
 
-- 适用：竖屏、单集 60–90 秒、成系列（40–80 集）的真人或 AI 仿真人短剧；手上是小说、剧本或一个"爽点设定"，要拆成一集接一集的连续剧。
-- 不适用：单集 5 分钟以上的横屏连续剧 → `landscapeDrama.md`；二次元、国漫、日漫这类非写实画风 → `aiComicDrama.md`（看画风，不看是不是 AI 生成）；静帧加位移 → `motionComic.md`；只有一条、目的是让人知道或买 → `promotionalVideos/`、`ecommerceAds/`。
-- **一句话判据：相邻两集能不能对调？** 能对调，你写的是单元剧，去 `episodicSitcom.md`；不能对调，才按本文件做连续钩。
+- Aplicable: vertical, episodios de 60–90 segundos, en serie (40–80 episodios), cortometraje real o de IA realista; en las manos hay una novela, un guion o una «premisa de punto de placer» que hay que trocear en una serie episodio a episodio.
+- No apliclicable: series horizontales de 5 minutos o más por episodio → `landscapeDrama.md`; estilos no realistas como ACG, animación china o japonesa → `aiComicDrama.md` (se mira el estilo visual, no si es generado por IA); fotogramas fijos con desplazamiento → `motionComic.md`; si solo hay una pieza y el objetivo es que se sepan o compren → `promotionalVideos/`, `ecommerceAds/`.
+- **Criterio en una frase: ¿se pueden intercambiar dos episodios contiguos?** Si se pueden, estás escribiendo una comedia por episodios; ve a `episodicSitcom.md`; si no se pueden, entonces sí se hace con ganchos encadenados según este archivo.
 
-## 二、开工必问
+## 2. Preguntas obligatorias al empezar
 
-一次一个，答完再问下一个，已知的跳过。
+Una a vez; respondida, la siguiente; las conocidas se saltan.
 
-1. 一集多长、总共多少集？——决定条数与制作量。
-2. 主角现在什么处境、最怕失去什么？——决定开场钩子立不立得住。
-3. 对手拿什么压着他、第一集结束想让人爽还是悬着？——决定首集冲突走向。
-4. 配音怎么出：模型原生音频，还是外部 TTS 或真人？——决定口型镜的写法。
+1. ¿Cuánto dura un episodio y cuántos en total? — decide el número de piezas y el volumen de producción.
+2. ¿En qué situación está el protagonista ahora y qué teme perder más? — decide si el gancho de apertura se sostiene.
+3. ¿Con qué aprieta el oponente y al final del primer episodio se quiere placer o suspense? — decide la dirección del conflicto del primer episodio.
+4. ¿Cómo sale el doblaje: audio nativo del modelo, TTS externo o persona real? — decide la escritura de los planos de labios.
 
-问两次还是"都行"，落保守值：90 秒、60 集、原生音频，说明可推翻；主角处境与冲突方向问不出来，给两版具体的让他挑。
+Si tras dos preguntas sigue con «lo que sea», anota el valor conservador: 90 segundos, 60 episodios, audio nativo, indicando que se puede descartar; si no se puede preguntar la situación del protagonista ni la dirección del conflicto, da dos versiones concretas para que elija.
 
-## 三、规格
+## 3. Especificaciones
 
-| 项 | 出发值 | 备注 |
+| Elemento | Valor de partida | Nota |
 |---|---|---|
-| 单集时长 | 60–90 秒 | 90 秒是常用档 |
-| 集数 | 40–80 集 | 前 3 集定留存；先做前 3 集再决定铺满 |
-| 单集场次 | ≤ 3 场、出场 ≤ 3 人 | 观众不用记第四个人 |
-| 条数 | 单集时长 ÷ 所选模型单次上限，向上取整 | 算法见方法论 [分段与装配](../../methods/segmentationAndAssembly.md) 二；先定条数再写剧本 |
+| Duración por episodio | 60–90 segundos | 90 segundos es el nivel habitual |
+| Número de episodios | 40–80 | Los 3 primeros deciden la retención; haz primero los 3 primeros y después decide si despliegas el resto |
+| Escenas por episodio | ≤ 3 escenas, ≤ 3 personas que salen | El espectador no tiene que recordar a una cuarta persona |
+| Número de piezas | Duración del episodio ÷ límite por generación del modelo elegido, redondeado hacia arriba | El cálculo está en la metodología [Segmentación y montaje](../../methods/segmentationAndAssembly.md), apartado 2; primero se fija el número de piezas y después se escribe el guion |
 
-## 四、结构
+## 4. Estructura
 
-90 秒单集：
+Episodio de 90 segundos:
 
-| 段落 | 时长 | 占比 | 这一段要完成什么 |
+| Tramo | Duración | Proporción | Qué debe completar este tramo |
 |---|---|---|---|
-| 开门 | 0–3 秒 | 0–3.3% | 一句台词或一个动作把人物推进冲突；不交代背景、不打字幕卡 |
-| 三连钩 | 3–12 秒 | 3.3–13.3% | 三次信息递进：身份翻一次、动机翻一次、关系翻一次 |
-| 升级 | 12–45 秒 | 13.3–50% | 对手加码；主角第一次用错办法，付出可见代价 |
-| 峰值 | 45–75 秒 | 50–83.3% | 被逼到边缘，做出一个会改局面的选择 |
-| 切断 | 75–90 秒 | 83.3–100% | 在冲击点切，不在余韵点切；留一个必须回答的问题 |
+| Apertura | 0–3 s | 0–3.3 % | Una frase o una acción empujan al personaje al conflicto; sin contexto, sin tarjeta de subtítulos |
+| Triple gancho | 3–12 s | 3.3–13.3 % | Tres progresiones de información: identidad se voltea una vez, motivo se voltea una vez, relación se voltea una vez |
+| Escalada | 12–45 s | 13.3–50 % | El oponente sube las apuestas; el protagonista usa por primera vez el método equivocado y paga un precio visible |
+| Pico | 45–75 s | 50–83.3 % | Empujado al borde, hace una elección que cambiará el juego |
+| Corte | 75–90 s | 83.3–100 % | Corta en el punto de impacto, no en el de respiro; deja una pregunta que hay que responder |
 
-60 秒版按同一占比：0–2 / 2–8 / 8–30 / 30–50 / 50–60 秒，段落任务不变。
+La versión de 60 segundos con las mismas proporciones: 0–2 / 2–8 / 8–30 / 30–50 / 50–60 segundos; las tareas de cada tramo no cambian.
 
-系列层：第 1 集前 30 秒交代处境、规则、代价；每 5–10 集一次中结算（赢一局或失去一样东西）；最后一集回答主问题，不新开谜。集尾钩型轮换：身份逆转、绝境、隐藏身份、倒计时、揭露。
+A nivel de serie: los primeros 30 segundos del episodio 1 explican situación, reglas y precios; cada 5–10 episodios un balance mediano (ganar una ronda o perder algo); el último episodio responde la pregunta principal, sin abrir un misterio nuevo. Rotación de tipos de gancho al final: inversión de identidad, encrucijada, identidad oculta, cuenta atrás, revelación.
 
-三条硬约束：单集出场 ≤ 3 人；每 15 秒至少一次信息变化（身份、动机、关系、筹码）；集末问题由人物自己闯出来，不靠来电、昏迷、巧合。
+Tres restricciones duras: por episodio salen ≤ 3 personas; cada 15 segundos al menos un cambio de información (identidad, motivo, relación, fichas); la pregunta final la busca el propio personaje, no una llamada, un coma ni una casualidad.
 
-## 五、资产清单
+## 5. Lista de recursos
 
-| 类型 | 数量 | 必须做板 | 说明 |
+| Tipo | Cantidad | Hay que hacer lámina | Nota |
 |---|---|---|---|
-| 主角 | 1 | 是 | 四视图 + 无表情特写 + 微笑特写 |
-| 对手 | 1 | 是 | 与主角并排看轮廓、体量、明度能否分开 |
-| 常驻配角 | ≤ 2 | 否，有旧图就复用 | 只在对白里出现的不做 |
-| 主场景 | 3–5 | 是（母版） | 家、公司或店、街、医院或餐厅；不同时段记状态，不重做 |
-| 关键道具 | 2–3 | 视剧情 | 证据、信物、手机；靠它传信息或触发事件才做 |
-| 服装与伤势变体 | 按集 | 否 | 从上一状态改，新状态独立命名 |
+| Protagonista | 1 | Sí | Cuatro vistas + primer plano sin expresión + primer plano sonriente |
+| Oponente | 1 | Sí | Mirar de lado con el protagonista si contorno, volumen y luminosidad se pueden separar |
+| Secundarios fijos | ≤ 2 | No; si hay imagen antigua, se reutiliza | Los que solo salen en el diálogo no se hacen |
+| Escenario principal | 3–5 | Sí (plantilla) | Casa, empresa o tienda, calle, hospital o restaurante; los distintos momentos se registran como estados, no se rehacen |
+| Utilería clave | 2–3 | Según la trama | Prueba, recuerdo, móvil; se hace si con ello se transmite información o se desencadena un evento |
+| Variantes de ropa y heridas | Según episodio | No | Se cambian desde el estado anterior; estado nuevo, nombre nuevo |
 
-全部画面由生成完成；事实类画面（证件、通报、检测读数）出现时按真实样式做，不编造可被当真的信息。
+Toda la imagen se genera; cuando aparezcan imágenes de tipo falso (documentos, partes, lecturas de análisis), se hacen con el estilo real; no se inventa información que pueda tomarse por verdadera.
 
-## 六、方法论调用
+## 6. Invocación de metodología
 
-以下文件都在 `references/methods/`。
+Los siguientes archivos están en `references/methods/`.
 
-| 阶段 | 读 | 本类目怎么用 |
+| Fase | Leer | Cómo lo usa esta categoría |
 |---|---|---|
-| S1 | [故事与剧作](../../methods/storyDevelopment.md) 一、二或三（想法读二，小说读三）、四、五、六、八、十一、十二；[结构规则/剧本](../../methods/formatRules/script.md) | 按变化单元与付费卡点切集，一集只解决一件事；集尾按 六 的追问与六种钩型轮换；单集 ≤ 3 场 |
-| S2–S3 | [资产设计](../../methods/assetDesign.md) 一至六 | 立资产三条件严格执行，单集新出场的人不进资产；主角、对手、主场景三张板先过十次测试 |
-| S4 | [分段与装配](../../methods/segmentationAndAssembly.md) 二、四、七、八；[镜头设计](../../methods/shotDesign.md) 二、六；[表演与动作](../../methods/actingAndMovement.md)；[声音](../../methods/sound.md) 五 | 一条装 3–5 镜、每镜 4–8 秒；一句台词一镜方便改口型；默认中近景与特写，主体在画面中间六成宽度内 |
-| S5 | [分段与装配](../../methods/segmentationAndAssembly.md) 九；[生成与返修](../../methods/generationAndRevision.md) | 先跑通第 1 集全流程再批量；集末镜单独一条，方便重跑 |
-| S6 | [声音](../../methods/sound.md) 九；[脚本与口播](../../methods/scriptsAndNarration.md) 六 | 配音先于口型；冲击点给音效；字幕避开画面底部与右侧边缘 |
+| S1 | [Historia y dramaturgia](../../methods/storyDevelopment.md) 1, 2 o 3 (idea → 2, novela → 3), 4, 5, 6, 8, 11, 12; [Reglas de formato/Guion](../../methods/formatRules/script.md) | Corta los episodios por unidades de cambio y bloques de pago; un episodio resuelve una sola cosa; el final rota las cinco preguntas del apartado 6 y los seis tipos de gancho; ≤ 3 escenas por episodio |
+| S2–S3 | [Diseño de recursos](../../methods/assetDesign.md) 1 a 6 | Aplica estrictamente las tres condiciones de hacer recurso; quien sale nuevo en un solo episodio no entra a recursos; las tres láminas de protagonista, oponente y escenario principal pasan primero las diez pruebas |
+| S4 | [Segmentación y montaje](../../methods/segmentationAndAssembly.md) 2, 4, 7, 8; [Diseño de planos](../../methods/shotDesign.md) 2, 6; [Actuación y acción](../../methods/actingAndMovement.md); [Sonido](../../methods/sound.md) 5 | Cada pieza lleva 3–5 planos de 4–8 segundos; una frase de diálogo por plano para cambiar labios fácil; por defecto planos medios y primeros planos; el sujeto dentro del 60 % central del ancho de imagen |
+| S5 | [Segmentación y montaje](../../methods/segmentationAndAssembly.md) 9; [Generación y retrabajo](../../methods/generationAndRevision.md) | Primero pasa el flujo completo del episodio 1 y después produce en lote; el plano final del episodio va en una pieza aparte para reintentar fácil |
+| S6 | [Sonido](../../methods/sound.md) 9; [Guion y voz en off](../../methods/scriptsAndNarration.md) 6 | El doblaje va antes que los labios; en los puntos de impacto, efectos; los subtítulos evitan la zona inferior y el borde derecho |
 
-本类目用不上：脚本与口播的证据链、版本矩阵。
+Los métodos que esta categoría no usa: la cadena de pruebas y la matriz de versiones de Guion y voz en off.
 
-## 七、制作流程
+## 7. Flujo de producción
 
-| 阶段 | 本类目做什么 | 产出 |
+| Fase | Qué hace esta categoría | Resultado |
 |---|---|---|
-| S0 | 定单集时长、集数；按第三节算条数 | 一页规格表 |
-| S1 | 先写分集表，再写前 3 集剧本；不按章号切 | 分集表 + 前 3 集剧本 |
-| S2 | 只列会复用的；单集新出场的人不进素材库，跨两条以上出镜的做一张单集参考图 | 资产表（含状态与出处） |
-| S3 | 主角、对手、主场景三张板先做，测试通过再开工 | 已采用资产 |
-| S4 | 一集按条数切，集末镜单独一条 | 每集提示词 |
-| S5 | 第 1 集全流程跑通再批量；跨条按方法论重写光向、服装、伤势 | 已采用片段 |
-| S6 | 配音、音效、字幕 | 混音版 |
-| S7 | 按第八节逐集验收 | 成片 |
+| S0 | Fija duración por episodio y número de episodios; calcula las piezas según la sección 3 | Una hoja de especificaciones |
+| S1 | Primero la tabla de episodios, después el guion de los 3 primeros; no cortes por número de capítulo | Tabla de episodios + guion de los 3 primeros |
+| S2 | Solo lista lo que se reutilizará; quien sale nuevo en un solo episodio no entra a la biblioteca; quien sale en más de dos piezas lleva una imagen de referencia de episodio | Tabla de recursos (con estado y procedencia) |
+| S3 | Primero las tres láminas de protagonista, oponente y escenario; tras pasar las pruebas, se empieza | Recursos adoptados |
+| S4 | El episodio se corta según el número de piezas; el plano final del episodio en una pieza aparte | Prompts por episodio |
+| S5 | Primero el flujo completo del episodio 1 y después lote; entre piezas se reescribe dirección de luz, ropa y heridas según la metodología | Clips adoptados |
+| S6 | Doblaje, efectos, subtítulos | Versión mezclada |
+| S7 | Aceptación por episodio según la sección 8 | Pieza final |
 
-## 八、验收清单
+## 8. Lista de aceptación
 
-- [ ] 单集 60–90 秒；条数与第三节算法一致
-- [ ] 前 3 秒有冲突或一句强台词，没有风景、没有字幕卡
-- [ ] 每 15 秒至少一次信息变化
-- [ ] 单集 ≤ 3 场、出场 ≤ 3 人
-- [ ] 集末切在冲击点，问题由人物自己闯出来
-- [ ] 单句台词 ≤ 38 字，配音有换气空间
-- [ ] 每条 3–5 镜、每镜 4–8 秒，切点写绝对秒数
-- [ ] 字幕不遮脸、不压底部与右侧边缘
-- [ ] 跨集连续：服装、伤势、道具状态、光向至少三项核对过
+- [ ] Episodio de 60–90 segundos; el número de piezas coincide con el algoritmo de la sección 3
+- [ ] En los primeros 3 segundos hay conflicto o una frase fuerte; sin paisajes, sin tarjeta de subtítulos
+- [ ] Cada 15 segundos al menos un cambio de información
+- [ ] Episodio ≤ 3 escenas, ≤ 3 personas que salen
+- [ ] El final corta en el punto de impacto; la pregunta la busca el propio personaje
+- [ ] Frase de diálogo ≤ 38 caracteres; el doblaje tiene espacio para respirar
+- [ ] Cada pieza 3–5 planos de 4–8 segundos; los cortes con segundos absolutos
+- [ ] Los subtítulos no tapan la cara ni aplastan la zona inferior ni el borde derecho
+- [ ] Continuidad entre episodios: al menos tres de ropa, heridas, estado de utilería y dirección de luz verificados
 
-## 九、常见失败与修法
+## 9. Fallos frecuentes y arreglos
 
-| 症状 | 原因 | 修法 |
+| Síntoma | Causa | Arreglo |
 |---|---|---|
-| 前 3 秒是城市空镜 | 按宣传片思维开场 | 换成人物正在做的动作，第一句台词就是冲突 |
-| 90 秒里塞了 3 分钟信息 | 把一集写成一场完整戏 | 砍到一件事：一个目标、一个阻力、一次反转 |
-| 反转靠巧合或来电 | 没提前埋筹码 | 补对手的筹码和主角的办法（故事与剧作 三） |
-| 每集钩子长得一样 | 只用一种钩型 | 五种钩型轮换 |
-| 竖屏里全是大远景 | 沿用横屏景别 | 改中近景，用前后景关系代替横向信息 |
-| 集末"满意收尾" | 切晚了 | 在冲击点切断，宁可少 5 秒 |
-| 人物超过 3 个记不住 | 群像没分级 | 合并功能相同的角色，或把一人降成"只被提到" |
-| 开门那句 3 秒说不完 | 台词太长 | 开门台词压到 12 字以内，动作先于台词 |
-| 第 8 集前后大量流失 | 一直加压不结算 | 每 5–10 集让主角赢一局或失去一样东西 |
-| 主角一直被欺负没有反击 | 只写压制不写办法 | 每集给主角一个有限资源下的办法，哪怕这次失败 |
+| Los primeros 3 segundos son un plano vacío de ciudad | Se abrió con mentalidad de promocional | Cámbialo por la acción que está haciendo el personaje; la primera frase es el conflicto |
+| En 90 segundos se metió información de 3 minutos | Se escribió un episodio como una escena completa | Redúcelo a una cosa: un objetivo, una resistencia, un giro |
+| El giro depende de casualidad o de una llamada | No se enterraron fichas con antelación | Completa las fichas del oponente y el método del protagonista (Historia y dramaturgia, apartado 3) |
+| El gancho de cada episodio es el mismo | Solo se usó un tipo de gancho | Rota los cinco tipos de gancho |
+| En vertical todo son planos generales | Se heredaron los tamaños de plano horizontales | Cambia a planos medios y usa la relación primer plano-fondo en lugar de la información horizontal |
+| «Final satisfactorio» al final del episodio | Se cortó tarde | Corta en el punto de impacto; mejor 5 segundos de menos |
+| Más de 3 personajes y no se les recuerda | El grupo no se clasificó | Fusiona personajes con la misma función o rebaja a uno a «solo mencionado» |
+| La frase de apertura no cabe en 3 segundos | El diálogo es demasiado largo | Aprieta la frase de apertura a 12 caracteres; la acción va antes que la frase |
+| Caída masiva alrededor del episodio 8 | Se siguió presionando sin cobrar | Cada 5–10 episodios deja que el protagonista gane una ronda o pierda algo |
+| El protagonista siempre lo aprietan y no contraataca | Solo se escribió represión, no método | Dale al protagonista un método con recursos limitados en cada episodio, aunque esta vez falla |
 
-## 十、示例
+## 10. Ejemplo
 
-示例只演示用法，不是模板，项目内容按实际写。
+El ejemplo solo demuestra el uso; no es una plantilla; el contenido del proyecto se escribe según lo real.
 
-- 需求："想做个复仇爽剧，女主被赶出家门，后来回来打脸。"
-- 落值：90 秒、60 集；所选模型单次上限按 15 秒算 → 一集 6 条，集末镜单独一条。
-- 一句话：第 1 集的集尾问题是"遗嘱上那个签名是谁签的？"
+- Requisito: «quiero hacer una serie de venganza; a la protagonista la echan de casa; después vuelve para darle una lección.»
+- Valores fijados: 90 segundos, 60 episodios; el límite por generación del modelo elegido se calcula a 15 segundos → 6 piezas por episodio; el plano final del episodio en una pieza aparte.
+- Frase: el problema del final del episodio 1 es «¿quién firmó esa firma en el testamento?»
 
-| 时间 | 段落 | 画面与声音 |
+| Tiempo | Tramo | Imagen y sonido |
 |---|---|---|
-| 0–3 秒 | 开门 | 灵堂门口，继母把女主的行李箱踢出门槛："这个家没你的位置。" |
-| 3–12 秒 | 三连钩 | 身份翻：她亮出律所工牌，她是这桩遗产案的代理律师；动机翻：她不是来闹，是来查父亲的死因；关系翻：继母身边站着的是她前未婚夫 |
-| 12–45 秒 | 升级 | 继母当众宣读遗嘱，全部财产归继子；她当场质疑笔迹（第一次用错办法），被众人推出灵堂，手腕被门框划破 |
-| 45–75 秒 | 峰值 | 她回到灵堂，在父亲遗像前拿出一支旧录音笔——公开，还是私下拿去要挟继母？她按下播放键 |
-| 75–90 秒 | 切断 | 录音里父亲说"遗嘱我还没签"，切在继母脸色变的那一下 |
+| 0–3 s | Apertura | En la puerta del salón fúnebre, la madrastra patea la maleta de la protagonista fuera del umbral: «En esta casa no hay sitio para ti.» |
+| 3–12 s | Triple gancho | Identidad se voltea: enseña su acreditación de despacho; es la abogada delegada del caso de herencia. Motivo se voltea: no viene a hacer escándalo, viene a investigar la muerte de su padre. Relación se voltea: junto a la madrastra está su exprometido |
+| 12–45 s | Escalada | La madrastra lee el testamento en público; toda la fortuna para el hijastro. Ella impugna la letra en el momento (primer uso del método equivocado); la empujan fuera del salón fúnebre; la muñeca se le raspa contra el marco de la puerta |
+| 45–75 s | Pico | Vuelve al salón y saca un viejo grabador ante el retrato del padre — ¿en público o en privado para chantajear a la madrastra? Pulsa reproducir |
+| 75–90 s | Corte | En la grabación el padre dice «el testamento aún no lo he firmado»; corta en el instante en que el rostro de la madrastra cambia |
 
-第 1 条提示词的开头（Seedance，节选）：
+Cabecera del primer prompt (Seedance, extracto):
 
 ```text
 【场景背景】傍晚灵堂门口，继母把女主的行李箱踢出门槛。这一条要交付：她被赶出门，却亮出律所工牌。
@@ -138,4 +138,4 @@
 【动作时间轴】镜头 1 —（0.0–4.0 秒）机位与构图锁定。0.5 秒 继母右脚一蹬，箱子滑出门槛；0.8 秒 继母："这个家没你的位置。"；2.6 秒 箱子撞上女主小腿停住，她低头看了一眼，没有后退。4.0 秒硬切，切在她抬眼的那一帧。
 ```
 
-最容易错的一处：开头写成灵堂全景或葬礼铺垫。第一秒就要是踢箱子这个动作。
+Lo más fácil de fallar: que el inicio se escriba como plano general del salón fúnebre o como presentación del funeral. El primer segundo debe ser la acción de patear la maleta.

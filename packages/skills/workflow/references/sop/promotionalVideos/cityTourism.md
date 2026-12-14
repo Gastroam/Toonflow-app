@@ -1,130 +1,130 @@
-# 城市文旅
+# Turismo urbano
 
-让人来：给一个非来不可的理由，并把"怎么来、来了做什么"说清。主片 2–4 分钟，另出 3–5 条竖版切片。
+Que la gente venga: dale un motivo imposible de rechazar y deja claro «cómo se viene y qué se hace al llegar». Pieza principal de 2–4 minutos; además 3–5 cortes verticales.
 
-## 一、适用 / 不适用
+## 1. Aplicable / No apliclicable
 
-- 适用：城市、区县、景区、文旅局的形象片、季节性推广片、节庆片、线路片。
-- 不适用：招商引资、产业园区推介 → `companyPromo.md`（对象是投资人）；单一景区门票、酒店产品 → `productPromo.md`；纯航拍风光合集、无人物无信息的延时 → 观众记不住，先重写脚本。
-- **一句话判据：看完的人知不知道"为什么现在去、去了做什么、怎么去"？** 只记得"风景很美"，不是文旅片。
+- Aplicable: vídeos de imagen de ciudad, distrito, atracción, oficina de turismo; de promoción estacional, de fiesta, de ruta.
+- No apliclicable: atracción de inversión, promoción de parque industrial → `companyPromo.md` (el objeto son inversores); entrada de una sola atracción, producto de hotel → `productPromo.md`; recopilación pura de paisajes con plano aéreo o time-lapse sin personas ni información → el espectador no lo recuerda; primero reescribe el guion.
+- **Criterio en una frase: ¿quien lo ve sabe «por qué ir ahora, qué hacer al llegar y cómo llegar»?** Si solo recuerda «qué paisaje más bonito», no es un vídeo de turismo.
 
-## 二、开工必问
+## 2. Preguntas obligatorias al empezar
 
-一次一个。
+Una a vez.
 
-1. 给谁看：周边 3 小时高铁圈、全国、入境，还是本地市民？——决定交通信息与语言。
-2. 现在最缺什么：知名度、淡季客流、过夜率，还是二次消费？——决定片子的目标动作。
-3. 哪个东西"只有这里有"（一道菜、一门手艺、一个时辰、一句话）？——决定创意主张。
-4. 有没有线下承接：活动、优惠、装置、预约、演艺？——没有承接，片子只涨播放不涨客流。
+1. ¿Para quién: círculo de tren de 3 horas alrededor, todo el país, turismo de entrada o ciudadanos locales? — decide la información de transporte y el idioma.
+2. ¿Qué falta ahora: notoriedad, flujo en temporada baja, tasa de pernocta o consumo secundario? — decide la acción objetivo de la pieza.
+3. ¿Qué cosa «solo hay aquí» (un plato, un oficio, una hora del día, una frase)? — decide la tesis creativa.
+4. ¿Hay algo que recoge en el mundo real: evento, promoción, instalación, reserva, espectáculo? — si no hay nada que recoge, la pieza solo sube reproducciones, no flujo.
 
-答不上来落保守值：3 分钟主片 + 3 条竖版切片、周边 3 小时高铁圈、目标动作是"来过一夜"，说明可推翻。
+Si no se puede responder, valor conservador: pieza principal de 3 minutos + 3 cortes verticales; círculo de tren de 3 horas; acción objetivo «pasar una noche»; indicando que se puede descartar.
 
-## 三、规格
+## 3. Especificaciones
 
-| 项 | 出发值 | 备注 |
+| Elemento | Valor de partida | Nota |
 |---|---|---|
-| 主片时长 | 2–4 分钟 | 常见 3 分半左右 |
-| 切片 | 3–5 条、30–60 秒 | 一条只讲一个点：一道菜、一个时辰、一条街 |
-| 可带走的东西 | 1 个 | 一张优惠券、一枚印章、一句能在评论区复述的话 |
-| 字幕 | 地名、店名、价格、时间必须上字幕 | 方言与外语都要标 |
+| Duración de la pieza principal | 2–4 minutos | Lo habitual, unos 3 minutos y medio |
+| Cortes | 3–5 de 30–60 segundos | Cada uno cuenta un solo punto: un plato, una hora, una calle |
+| Algo para llevarse | 1 | Un cupón, un sello, una frase que se pueda repetir en los comentarios |
+| Subtítulos | Nombres de lugar, de tienda, precios y horas van obligatoriamente a subtítulo | Dialecto y lenguas extranjeras se marcan |
 
-## 四、结构
+## 4. Estructura
 
-3 分钟主片：
+Pieza principal de 3 minutos:
 
-| 段落 | 时长 | 占比 | 这一段要完成什么 |
+| Tramo | Duración | Proporción | Qué debe completar este tramo |
 |---|---|---|---|
-| 具体的人 | 0:00–0:05 | 0–2.8% | 一个具体的人、一句方言、一个动作；不要航拍开场 |
-| 为什么现在来 | 0:05–0:30 | 2.8–16.7% | 一个情绪理由（累了、想带孩子看真的），不说"历史悠久" |
-| 可体验一：吃 | 0:30–1:00 | 16.7–33.3% | 一道菜，从做到吃，给店名与价格区间 |
-| 可体验二：看 | 1:00–1:30 | 33.3–50% | 一个只有这里能看到的场面或手艺，给时间与地点 |
-| 可体验三：做 | 1:30–2:00 | 50–66.7% | 一件能上手的事（做、穿、坐、走），给预约方式 |
-| 城市性格 | 2:00–2:30 | 66.7–83.3% | 一条街、一个夜晚、一种节奏；让人相信这里值得待两天 |
-| 怎么来 | 2:30–3:00 | 83.3–100% | 交通、最佳季节、优惠、可带走的东西；给一个动作 |
+| Una persona concreta | 0:00–0:05 | 0–2.8 % | Una persona concreta, un dialecto, una acción; sin empezar con plano aéreo |
+| Por qué ir ahora | 0:05–0:30 | 2.8–16.7 % | Un motivo emocional (cansado, quiere que los hijos vean lo de verdad); sin «ciudad milenaria» |
+| Experiencia uno: comer | 0:30–1:00 | 16.7–33.3 % | Un plato, desde hacerlo hasta comerlo; con nombre de tienda y rango de precio |
+| Experiencia dos: ver | 1:00–1:30 | 33.3–50 % | Un espectáculo o un oficio que solo se ve aquí; con hora y lugar |
+| Experiencia tres: hacer | 1:30–2:00 | 50–66.7 % | Algo que se puede probar con las manos (hacer, vestir, sentarse, caminar); con forma de reserva |
+| Personalidad de la ciudad | 2:00–2:30 | 66.7–83.3 % | Una calle, una noche, un ritmo; que se crea que aquí vale la pena quedarse dos días |
+| Cómo se viene | 2:30–3:00 | 83.3–100 % | Transporte, mejor temporada, promociones, algo para llevarse; con una acción |
 
-切片：一条只留一个可体验点 + 一个动作；竖版 0–2 秒必须出现具体的人、食物或手艺。
+Cortes: cada uno deja un punto de experiencia + una acción; en vertical, en 0–2 segundos debe aparecer una persona, comida u oficio concreto.
 
-三条硬约束：5 秒内出现具体的人；至少 3 个可导航地点（地图搜得到、名字与字幕一致）；必须有 1 个可执行动作（扫码、领券、预约）。
+Tres restricciones duras: en 5 segundos aparece una persona concreta; al menos 3 lugares navegables (que se encuentren en el mapa; nombre igual que el subtítulo); debe haber 1 acción ejecutable (escanear cupón, recoger, reservar).
 
-## 五、资产清单
+## 5. Lista de recursos
 
-| 类型 | 数量 | 必须做板 | 说明 |
+| Tipo | Cantidad | Hay que hacer lámina | Nota |
 |---|---|---|---|
-| 地标 / 街区 | 6–10 | 核心 4–5 个 | 一个地点一张；声明"本段只出现其中这一部分" |
-| 非遗 / 手艺 | 2–4 | 是 | 动作流程要能拍完整，不只拍成品 |
-| 店铺 / 摊主 | 3–5 | 否 | 真实店名、真实人物 |
-| 食物 | 3–6 | 否 | 从做到吃的完整动作 |
-| 交通 / 活动物料 | 按需 | 否 | 高铁站、接驳、印章、优惠券；信息要能核 |
+| Hitos / calles | 6–10 | 4–5 núcleos | Una imagen por lugar; declara «en este tramo solo aparece esta parte» |
+| Patrimonio / oficio | 2–4 | Sí | El flujo de la acción debe poder filmarse completo; no solo el producto acabado |
+| Tiendas / vendedores | 3–5 | No | Nombre real de tienda, personas reales |
+| Comida | 3–6 | No | La acción completa desde hacerlo hasta comerlo |
+| Transporte / material de evento | Según necesidad | No | Estación de tren, enlaces, sellos, cupones; la información debe poder verificarse |
 
-真实素材优先。生成只做氛围、转场、示意，**不用生成画面替代真实景点**——游客到现场会对不上。
+Prioridad al material real. La generación solo hace ambiente, transiciones y esquemas; **no uses imagen generada en lugar de una atracción real** — quien llegue al sitio lo notará.
 
-## 六、方法论调用
+## 6. Invocación de metodología
 
-以下文件都在 `references/methods/`。
+Los siguientes archivos están en `references/methods/`.
 
-| 阶段 | 读 | 本类目怎么用 |
+| Fase | Leer | Cómo lo usa esta categoría |
 |---|---|---|
-| S1 | [脚本与口播](../../methods/scriptsAndNarration.md) 一至八 | 那一句话是"你为什么现在该来"；用一个具体的人称、理由、动作代替"千年古城"；证据表里每个地点都能导航 |
-| S2–S3 | [资产设计](../../methods/assetDesign.md) 一、二、三（场景）、四（地点板）；[光与色](../../methods/lightingAndColor.md) 七 | 只给要生成的转场与氛围场景做板；定主视觉色 |
-| S4 | [镜头设计](../../methods/shotDesign.md) 一、二、四；[分段与装配](../../methods/segmentationAndAssembly.md) 二 | 只为转场、氛围、示意写提示词；运镜写清起止，避免随机环绕 |
-| S5 | [画布与交付](../../methods/canvasAndDelivery.md) 三 | 实拍为主线 |
-| S6 | [声音](../../methods/sound.md) 二、六、九 | 方言、叫卖、锅气、脚步是内容，比配乐更可信；同期声、环境声、音乐三层分开 |
+| S1 | [Guion y voz en off](../../methods/scriptsAndNarration.md) 1 a 8 | Esa frase es «por qué deberías venir ahora»; usa una persona, un motivo y una acción concretos en lugar de «ciudad milenaria»; en la tabla de pruebas, cada lugar es navegable |
+| S2–S3 | [Diseño de recursos](../../methods/assetDesign.md) 1, 2, 3 (escenario), 4 (lámina de lugar); [Luz y color](../../methods/lightingAndColor.md) 7 | Solo se hace lámina a las escenas de transición y ambiente que haya que generar; se fija el color visual principal |
+| S4 | [Diseño de planos](../../methods/shotDesign.md) 1, 2, 4; [Segmentación y montaje](../../methods/segmentationAndAssembly.md) 2 | Prompt solo para transiciones, ambiente y esquemas; el movimiento se escribe con inicio y fin claros; evita órbitas aleatorias |
+| S5 | [Lienzo y entrega](../../methods/canvasAndDelivery.md) 3 | El rodaje es la línea principal |
+| S6 | [Sonido](../../methods/sound.md) 2, 6, 9 | El dialecto, el pregón, el sartén y los pasos son contenido; creíbles más que la música; sonido sincrónico, ambiente y música en tres capas separadas |
 
-本类目用不上：故事与剧作、表演与动作。
+Los métodos que esta categoría no usa: Historia y dramaturgia, y Actuación y acción.
 
-## 七、制作流程
+## 7. Flujo de producción
 
-| 阶段 | 本类目做什么 | 产出 |
+| Fase | Qué hace esta categoría | Resultado |
 |---|---|---|
-| S0 | 先定客源与目标动作，再定时长 | 规格表 + 目标动作 |
-| S1 | 创意主张 + 可带走的东西 → 排点位 → 脚本 | 主张卡 + 脚本 |
-| S2 | 盘点点位与开放时间；标出可拍时段 | 点位表 |
-| S3 | 需生成的场景做板 | 已采用资产 |
-| S4 | 按点位写分镜；转场与氛围写提示词 | 分镜 + 提示词 |
-| S5 | 实拍为主线，生成补转场 | 素材库 + 粗剪 |
-| S6 | 同期声、环境声、音乐、字幕 | 混音母版 |
-| S7 | 主片与切片分别验收；核价格与营业状态 | 主片 + 切片 |
+| S0 | Primero origen de visitantes y acción objetivo; después duración | Hoja de especificaciones + acción objetivo |
+| S1 | Tesis creativa + algo para llevarse → ordenar puntos → guion | Tarjeta de tesis + guion |
+| S2 | Inventario de puntos y horarios; marca las franjas que se pueden filmar | Tabla de puntos |
+| S3 | Lámina a las escenas que haya que generar | Recursos adoptados |
+| S4 | Storyboard por puntos; prompts para transiciones y ambiente | Storyboard + prompts |
+| S5 | Rodaje como línea principal; la generación rellena transiciones | Biblioteca de material + montaje bruto |
+| S6 | Sonido sincrónico, ambiente, música, subtítulos | Máster mezclado |
+| S7 | Aceptación de la pieza principal y los cortes por separado; verifica precios y estado de apertura | Pieza principal + cortes |
 
-## 八、验收清单
+## 8. Lista de aceptación
 
-- [ ] 5 秒内出现具体的人、食物或手艺，没有航拍开场
-- [ ] 有一个说得清的情绪理由
-- [ ] 至少 3 个可导航地点，字幕名字与地图一致
-- [ ] 有 1 个可执行动作
-- [ ] 价格、营业时间、场次核对准确；方言、店名、地名文字无误
-- [ ] 没有用生成画面替代真实景点
-- [ ] 有线下承接
+- [ ] En 5 segundos aparece una persona, comida u oficio concreto; sin empezar con plano aéreo
+- [ ] Hay un motivo emocional explicable
+- [ ] Al menos 3 lugares navegables; el nombre del subtítulo coincide con el del mapa
+- [ ] Hay 1 acción ejecutable
+- [ ] Precios, horarios y sesiones verificados; texto de dialecto, tienda y lugar correcto
+- [ ] No se ha usado imagen generada en lugar de una atracción real
+- [ ] Hay algo que recoge en el mundo real
 
-## 九、常见失败与修法
+## 9. Fallos frecuentes y arreglos
 
-| 症状 | 原因 | 修法 |
+| Síntoma | Causa | Arreglo |
 |---|---|---|
-| 开场 30 秒航拍 | 按风光片套路 | 换成一个人在做一件事；航拍留到中段当标点 |
-| 宣传语堆砌 | 没有具体主张 | 一个理由一个动作，写成一句人话 |
-| 只有景没有人 | 怕真人不好拍 | 找摊主、手艺人、游客 |
-| 点位已停业 | 没核最新信息 | 逐个核营业状态与交通，标出替代点 |
-| 主片 5 分钟 | 什么都想放 | 砍到 3 分钟，删掉的做成切片 |
-| 非遗当背景板 | 只拍成品 | 拍完整动作流程与人的手 |
-| 切片用了主片没有的新地点 | 切片单独找素材 | 切片从主片的点位里长出来，一条一个点 |
-| 价格写成"实惠" | 没去问 | 写价格区间，并注明核对日期 |
+| 30 segundos de plano aéreo al inicio | Se siguió el molde del vídeo de paisajes | Cámbialo por una persona haciendo algo; el plano aéreo, al medio como puntuación |
+| Acumulación de eslogan | No hay tesis concreta | Un motivo, una acción; escrito en lenguaje llano |
+| Solo hay paisaje, no hay gente | Miedo a que las personas sean difíciles de filmar | Busca vendedores, artesanos, turistas |
+| El punto ya está cerrado | No se verificó la información más reciente | Verifica uno a uno el estado de apertura y el transporte; marca puntos de sustitución |
+| La pieza principal dura 5 minutos | Se quiso meter todo | Redúcelo a 3 minutos; lo quitado se convierte en cortes |
+| El patrimonio es fondo de escena | Solo se filmó el producto acabado | Filma el flujo completo de la acción y las manos de la persona |
+| Los cortes usan lugares nuevos que la pieza principal no tiene | Los cortes buscaron material por separado | Los cortes brotan de los puntos de la pieza principal; uno por punto |
+| El precio escrito es «asequible» | No se fue a preguntar | Escribe el rango de precio y anota la fecha de verificación |
 
-## 十、示例
+## 10. Ejemplo
 
-示例只演示用法，不是模板，项目内容按实际写；地名用"某县"代替。
+El ejemplo solo demuestra el uso; no es una plantilla; el contenido del proyecto se escribe según lo real; los nombres de lugar se sustituyen por «un condado».
 
-- 需求："我们县想在 11 月淡季拉一波周边城市的游客。"
-- 落值：3 分钟主片 + 4 条竖版切片；客源是周边 3 小时高铁圈；目标动作是"来过一夜"；线下承接：老街米粉店凭券送一碗早餐。
-- 一句话：看完知道"累了就来这儿吃一碗早上五点的米粉，高铁下来公交 15 分钟"。
+- Requisito: «nuestro condado quiere traer turistas de las ciudades vecinas en la temporada baja de noviembre.»
+- Valores fijados: pieza principal de 3 minutos + 4 cortes verticales; origen de visitantes: círculo de tren de 3 horas; acción objetivo: «pasar una noche»; algo que recoge en el mundo real: la tienda de fideos de la calle vieja regala un desayuno con el cupón.
+- Frase: al terminar se sabe «si estás cansado, ven a comerse un plato de fideos a las cinco de la mañana; del tren, autobús 15 minutos».
 
-点位表（S2 的产物）：
+Tabla de puntos (producto de S2):
 
-| 点位 | 地图上搜得到的名字 | 开放时间 | 怎么拍 |
+| Punto | Nombre que se encuentra en el mapa | Horario | Cómo se filma |
 |---|---|---|---|
-| 米粉店 | 某县老街 × 记米粉 | 5:00–13:00 | 实拍：凌晨开灶到第一碗出锅 |
-| 晒腊肉的巷子 | 某县 × 巷 | 冬至前后 | 实拍 |
-| 竹编工坊 | 某县竹编非遗工坊 | 需提前一天预约 | 实拍完整编织流程 |
-| 江边夜景 | 某县滨江步道 | 全天 | 实拍；转场用一条生成的江雾空镜 |
+| Tienda de fideos | Fideos «Ji» de la calle vieja del condado | 5:00–13:00 | Rodaje real: desde encender el hornillo de madrugada hasta el primer plato |
+| Callejo del secado de carne | Callejo del condado | Alrededor del solsticio de invierno | Rodaje real |
+| Taller de tejido de bambú | Taller de patrimonio de tejido de bambú del condado | Reserva un día antes | Rodaje del proceso completo de tejido |
+| Paisaje nocturno junto al río | Paseo ribereño del condado | Todo el día | Rodaje real; para la transición, un plano vacío de niebla del río generado |
 
-0:00–0:05 是米粉店阿婆凌晨揭开锅盖，热汽扑上镜头；2:30–3:00 给高铁站到老街的公交线路和"米粉券"的领取方式。
+De 0:00–0:05, la abuela de la tienda de fideos destapa la olla de madrugada y el vapor da a la cámara; de 2:30–3:00, la línea de autobús de la estación de tren a la calle vieja y la forma de recoger el «cupón de fideos».
 
-最容易错的一处：竹编工坊淡季不开门，就用生成画面补。景点和手艺只能实拍，拍不到就换点位。
+Lo más fácil de fallar: el taller de tejido de bambú no abre en temporada baja y se rellena con imagen generada. Las atracciones y los oficios solo se filman en real; si no se pueden filmar, cambia de punto.

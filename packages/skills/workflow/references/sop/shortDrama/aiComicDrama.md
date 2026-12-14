@@ -1,131 +1,131 @@
-# AI漫剧
+# Drama animado IA
 
-用视频模型生成**连续画面**的连载漫剧：人物真的在动、有表演，跨镜是同一张脸。骨架是一条能反复逼人物做选择的规则。
+Serie animada de **imágenes continuas** generadas con modelo de vídeo: los personajes se mueven de verdad, hay actuación, y entre planos es la misma cara. El esqueleto es una regla que puede obligar repetidamente al personaje a elegir.
 
-## 一、适用 / 不适用
+## 1. Aplicable / No apliclicable
 
-- 适用：二次元、国漫、日漫这类非写实画风，用视频模型连续生成画面；单集 60–120 秒、60 集以上的连载；也做预告与切片。故事里有一条反复逼人物做选择的规则（世界规则、身份错位、职业机制、关系机制）。
-- 不适用：写实的真人或 AI 仿真人短剧 → `portraitDrama.md`（单集 5 分钟以上 → `landscapeDrama.md`）；真人实拍或真人换脸 → 不按本文件；静帧加推拉、局部动效 → `motionComic.md`；单条品牌片、宣传片 → `promotionalVideos/`。
-- **一句话判据：画风是不是非写实的二次元、国漫、日漫？** 是，按本文件；写实的真人或仿真人，回 `portraitDrama.md`。
-- 故事再自查一句：把那条规则删掉，故事还剩几成？删掉就散，骨架才立住；删得掉，先补一条能反复逼人物做选择的规则，不换类目。
+- Aplicable: estilos no realistas como ACG, animación china o japonesa, generando imágenes en continuo con el modelo de vídeo; episodios de 60–120 segundos, series de 60 o más episodios; también se hacen avances y cortes. En la historia hay una regla que obliga repetidamente al personaje a elegir (reglas de mundo, desplazamiento de identidad, mecanismo de profesión, mecanismo de relación).
+- No apliclicable: cortometraje real o de IA realista → `portraitDrama.md` (episodios de 5 minutos o más → `landscapeDrama.md`); rodaje real o cambio de cara real → no según este archivo; fotogramas fijos con acercamientos o efectos parciales → `motionComic.md`; pieza de marca única, promocional → `promotionalVideos/`.
+- **Criterio en una frase: ¿el estilo visual es no realista ACG, animación china o japonesa?** Si sí, según este archivo; real o realista, vuelve a `portraitDrama.md`.
+- Autocomprobación extra de la historia en una frase: si borras esa regla, ¿cuánto le queda a la historia? Si al borrarla se deshace, el esqueleto se sostiene; si se puede borrar, primero completa una regla que pueda obligar repetidamente a elegir; no cambies de categoría.
 
-## 二、开工必问
+## 2. Preguntas obligatorias al empezar
 
-一次一个。
+Una a vez.
 
-1. 画风走哪条：日漫、国漫，还是三渲二？——决定资产路线（画风本身在流程第二步用一段文字锁定；要写实仿真人，换 `portraitDrama.md`）。
-2. 单集多长、多少集？——决定条数与制作量。
-3. 故事里的那条核心规则是什么、用一次要付什么代价？——决定首集立不立得住。
-4. 配音怎么出：模型原生音频，还是外部 TTS 或真人？——决定口型镜的写法。
+1. ¿Qué línea de estilo visual: animación japonesa, china o 3D estilizado2D? — decide la vía de recursos (el propio estilo visual se fija con un texto en el paso 2 del flujo; si es realista o realista de IA, cambia a `portraitDrama.md`).
+2. ¿Cuánto dura un episodio y cuántos? — decide el número de piezas y el volumen de producción.
+3. ¿Cuál es la regla central de la historia y cuánto cuesta usarla una vez? — decide si el primer episodio se sostiene.
+4. ¿Cómo sale el doblaje: audio nativo del modelo, TTS externo o persona real? — decide la escritura de los planos de labios.
 
-答不上来落保守值：90 秒、先做 12 集试水、原生音频（画风在流程第二步定，不在这里落），说明可推翻；核心规则问不出来，给两条不同机制让他挑。
+Si no se puede responder, valor conservador: 90 segundos, primero 12 episodios de prueba, audio nativo (el estilo visual se fija en el paso 2 del flujo, no aquí), indicando que se puede descartar; si no se puede preguntar la regla central, da dos mecanismos distintos para que elija.
 
-## 三、规格
+## 3. Especificaciones
 
-| 项 | 出发值 | 备注 |
+| Elemento | Valor de partida | Nota |
 |---|---|---|
-| 单集时长 | 60–120 秒 | AI 短剧单集已基本固定在 1–2 分钟 |
-| 集数 | 60–100 集 | 首季先做 12–20 集试水，再决定是否铺满 |
-| 条数 | 单集时长 ÷ 所选模型单次上限，向上取整 | 条数决定跨条漂移的次数，不只是预算 |
+| Duración por episodio | 60–120 segundos | El cortometraje IA ya se ha fijado básicamente en 1–2 minutos |
+| Episodios | 60–100 | La primera temporada, primero 12–20 de prueba; después decide si despliega el resto |
+| Número de piezas | Duración del episodio ÷ límite por generación del modelo, redondeado hacia arriba | El número de piezas decide las veces que hay deriva entre piezas; no es solo presupuesto |
 
-## 四、结构
+## 4. Estructura
 
-90 秒单集：
+Episodio de 90 segundos:
 
-| 段落 | 时长 | 占比 | 这一段要完成什么 |
+| Tramo | Duración | Proporción | Qué debe completar este tramo |
 |---|---|---|---|
-| 规则露头 | 0–3 秒 | 0–3.3% | 一个异常：规则第一次起作用，不解释名词 |
-| 处境与代价 | 3–15 秒 | 3.3–16.7% | 主角为什么不能按普通方式活；不用规则要付什么 |
-| 赢第一小局 | 15–45 秒 | 16.7–50% | 规则一手给机会、一手添麻烦；主角用它拿到一样东西 |
-| 规则反咬 | 45–70 秒 | 50–77.8% | 代价落地：赢了这一局，失去另一样 |
-| 对手还手 | 70–90 秒 | 77.8–100% | 对手合理反制，留一个必须回答的问题 |
+| La regla asoma | 0–3 s | 0–3.3 % | Una anomalía: la regla actúa por primera vez; sin explicar términos |
+| Situación y precio | 3–15 s | 3.3–16.7 % | Por qué el protagonista no puede vivir de la manera común; qué paga por no usar la regla |
+| Primera pequeña victoria | 15–45 s | 16.7–50 % | La regla da oportunidad con una mano y problemas con la otra; el protagonista consigue algo con ella |
+| La regla muerde | 45–70 s | 50–77.8 % | El precio aterriza: gana esta ronda, pierde otra |
+| El oponente devuelve | 70–90 s | 77.8–100 % | Contraataque razonable del oponente; deja una pregunta que hay que responder |
 
-60 秒版：0–2 / 2–10 / 10–30 / 30–47 / 47–60 秒；120 秒版：0–4 / 4–20 / 20–60 / 60–93 / 93–120 秒。
+Versión de 60 segundos: 0–2 / 2–10 / 10–30 / 30–47 / 47–60 segundos; versión de 120 segundos: 0–4 / 4–20 / 20–60 / 60–93 / 93–120 segundos.
 
-规则曲线：1–3 集新奇（给机会）→ 4–10 集验证（可重复）→ 11–20 集误判（以为是好处）→ 21–40 集代价（开始要债）→ 40 集后边界（被改写或付出终极代价）。同一条规则第二次回来，要让人重新理解第一次。
+Curva de la regla: episodios 1–3 novedad (da oportunidad) → 4–10 verificación (se puede repetir) → 11–20 mala lectura (se cree que es ventaja) → 21–40 precio (empieza a cobrar) → a partir del 40 límite (se reescribe o se paga el precio definitivo). Cuando la misma regla vuelve por segunda vez, debe hacer reinterpretar la primera.
 
-三条硬约束：每集至少一处规则的新变化（新用法、新代价、新边界），靠画面被看见，不靠字幕解释名词；每镜 4–8 秒且镜内有动作起止，不是"图片呼吸"；打斗与特效必须有物理反应。
+Tres restricciones duras: cada episodio al menos un cambio nuevo de la regla (nuevo uso, nuevo precio, nuevo límite), visto en la imagen, no explicado en subtítulos; cada plano de 4–8 segundos con inicio y fin de acción dentro del plano, no «respiración de imagen»; las peleas y los efectos deben tener reacción física.
 
-## 五、资产清单
+## 5. Lista de recursos
 
-| 类型 | 数量 | 必须做板 | 说明 |
+| Tipo | Cantidad | Hay que hacer lámina | Nota |
 |---|---|---|---|
-| 主角 | 1 | 是 | 四视图 + 无表情 / 微笑两张特写 |
-| 对手 | 1 | 是 | 与主角并排看轮廓、配色、体量 |
-| 常驻配角 | 2–3 | 是 | 漫剧观众靠色块认人，配色不能撞 |
-| 场景母版 | 4–6 | 是 | 一个地点一张 |
-| 规则道具 | 2–4 | 是 | 徽记、器皿、界面、凭证；规则要靠它被看见 |
-| 服装 / 伤势变体 | 按集 | 否 | 从上一状态改，新状态独立命名 |
+| Protagonista | 1 | Sí | Cuatro vistas + dos primeros planos (sin expresión / sonriente) |
+| Oponente | 1 | Sí | Mirar de lado con el protagonista: contorno, paleta, volumen |
+| Secundarios fijos | 2–3 | Sí | El público del drama animado reconoce a las personas por manchas de color; las paletas no pueden chocar |
+| Plantillas de escenario | 4–6 | Sí | Una imagen por lugar |
+| Utilería de regla | 2–4 | Sí | Emblema, vaso, interfaz, credencial; la regla debe verse con ello |
+| Variantes de ropa / heridas | Según episodio | No | Se cambian desde el estado anterior; estado nuevo, nombre nuevo |
 
-全部画面由生成完成；一张脸只留一个身份来源。
+Toda la imagen se genera; una cara tiene una sola fuente de identidad.
 
-## 六、方法论调用
+## 6. Invocación de metodología
 
-以下文件都在 `references/methods/`。
+Los siguientes archivos están en `references/methods/`.
 
-| 阶段 | 读 | 本类目怎么用 |
+| Fase | Leer | Cómo lo usa esta categoría |
 |---|---|---|
-| S1 | [故事与剧作](../../methods/storyDevelopment.md) 一、二或三（想法读二，小说读三）、四、八、十、十一、十二；[结构规则/剧本](../../methods/formatRules/script.md) | 先把规则写成一句可执行的话，再按一卡/二卡排集纲；首集按 十 的"四件事"写；每集只改规则的一处 |
-| S2–S3 | [资产设计](../../methods/assetDesign.md) 一至七 | 角色按配色可分性筛，场景按复用次数筛；四张板（主角、对手、主场景、规则道具）先过测试 |
-| S4 | [分段与装配](../../methods/segmentationAndAssembly.md) 二至十；[镜头设计](../../methods/shotDesign.md)；[表演与动作](../../methods/actingAndMovement.md) 十、十一；[光与色](../../methods/lightingAndColor.md) 四；[声音](../../methods/sound.md) 五 | 一条装 3–5 镜；对白镜、打斗镜、空镜分开写；打斗写接触五段与打击感 |
-| S5 | [分段与装配](../../methods/segmentationAndAssembly.md) 九；[生成与返修](../../methods/generationAndRevision.md) | 先做第 1 集整集；失败先改词 |
-| S6 | [声音](../../methods/sound.md) 九 | 外部配音时配音先于口型；规则触发点给音效 |
+| S1 | [Historia y dramaturgia](../../methods/storyDevelopment.md) 1, 2 o 3 (idea → 2, novela → 3), 4, 8, 10, 11, 12; [Reglas de formato/Guion](../../methods/formatRules/script.md) | Primero escribe la regla como una frase ejecutable; después ordena el esquema por tarjeta 1 / 2; el primer episodio se escribe con las «cuatro cosas» del apartado 10; cada episodio solo cambia una cosa de la regla |
+| S2–S3 | [Diseño de recursos](../../methods/assetDesign.md) 1 a 7 | Filtra personajes por separabilidad de paleta; escenarios por número de reutilizaciones; las cuatro láminas núcleo (protagonista, oponente, escenario principal, utilería de regla) pasan primero las pruebas |
+| S4 | [Segmentación y montaje](../../methods/segmentationAndAssembly.md) 2 a 10; [Diseño de planos](../../methods/shotDesign.md); [Actuación y acción](../../methods/actingAndMovement.md) 10, 11; [Luz y color](../../methods/lightingAndColor.md) 4; [Sonido](../../methods/sound.md) 5 | Cada pieza lleva 3–5 planos; los planos de diálogo, de pelea y los vacíos se escriben por separado; en la pelea se escriben los cinco tramos del contacto y la sensación de impacto |
+| S5 | [Segmentación y montaje](../../methods/segmentationAndAssembly.md) 9; [Generación y retrabajo](../../methods/generationAndRevision.md) | Primero el episodio 1 completo; ante un fallo, primero cambia palabras |
+| S6 | [Sonido](../../methods/sound.md) 9 | Con doblaje externo, el doblaje va antes que los labios; en los disparadores de la regla, efectos |
 
-本类目用不上：脚本与口播。
+Los métodos que esta categoría no usa: Guion y voz en off.
 
-## 七、制作流程
+## 7. Flujo de producción
 
-| 阶段 | 本类目做什么 | 产出 |
+| Fase | Qué hace esta categoría | Resultado |
 |---|---|---|
-| S0 | 定单集时长、集数与条数 | 规格表 |
-| S1 | 规则卡 → 12 集集纲 → 首集剧本 | 规则卡 + 集纲 + 首集剧本 |
-| S2 | 角色、场景、规则道具盘点 | 资产表 |
-| S3 | 四张核心板先做并测试 | 已采用资产 |
-| S4 | 先出整集分镜（逐镜秒数，每镜 4–8 秒），核总长，再归条写逐条提示词；对白镜单独成条，不先定条数再平均切；归条后回资产表，把单集人物的“待分条后定”按实际条数改掉 | 整集分镜 + 每集提示词 |
-| S5 | 第 1 集整集跑通再批量 | 已采用片段 |
-| S6 | 配音、音效、字幕 | 混音版 |
-| S7 | 按第八节验收 | 成片 + 资产列表、剧集列表、提示词与片段 |
+| S0 | Fija duración por episodio, número de episodios y piezas | Hoja de especificaciones |
+| S1 | Tarjeta de regla → esquema de 12 episodios → guion del primer episodio | Tarjeta de regla + esquema + guion del primero |
+| S2 | Inventario de personajes, escenarios y utilería de regla | Tabla de recursos |
+| S3 | Primero las cuatro láminas núcleo, con pruebas | Recursos adoptados |
+| S4 | Primero el storyboard completo del episodio (segundos por plano, 4–8 s cada uno), verifica la duración total y reparte en piezas escribiendo los prompts por pieza; los planos de diálogo van en pieza aparte; no se fija primero el número de piezas para partirlo por igual; tras repartir, vuelve a la tabla de recursos y cambia el «pendiente de número de piezas» de los personajes de un solo episodio según el número real | Storyboard completo + prompts por episodio |
+| S5 | Primero el episodio 1 completo y después lote | Clips adoptados |
+| S6 | Doblaje, efectos, subtítulos | Versión mezclada |
+| S7 | Aceptación según la sección 8 | Pieza final + lista de recursos, lista de episodios, prompts y clips |
 
-## 八、验收清单
+## 8. Lista de aceptación
 
-- [ ] 单集 60–120 秒；条数与第三节一致；每条 3–5 镜、每镜 4–8 秒
-- [ ] 主角在不同动作、景别、地点下都认得出是同一人（测试记录在）
-- [ ] 每集至少一处规则新变化，靠画面被看见
-- [ ] 打斗与特效有物理反应，不是慢动作糊过去
-- [ ] 对白镜口型对得上
-- [ ] 跨集连续：服装、伤势、道具状态、规则代价至少三项对上
+- [ ] Episodio de 60–120 segundos; el número de piezas coincide con la sección 3; cada pieza 3–5 planos de 4–8 segundos
+- [ ] El protagonista se reconoce como la misma persona bajo distintas acciones, tamaños de plano y lugares (con registro de pruebas)
+- [ ] Cada episodio tiene al menos un cambio nuevo de la regla, visto en la imagen
+- [ ] Las peleas y los efectos tienen reacción física; no se disuelven en cámara lenta
+- [ ] En los planos de diálogo los labios cuadran
+- [ ] Continuidad entre episodios: al menos tres de ropa, heridas, estado de utilería y precio de la regla cuadrados
 
-## 九、常见失败与修法
+## 9. Fallos frecuentes y arreglos
 
-| 症状 | 原因 | 修法 |
+| Síntoma | Causa | Arreglo |
 |---|---|---|
-| 图片微微呼吸冒充漫剧 | 用动态漫做法做漫剧 | 镜内要有动作起止与结果，或转 `motionComic.md` |
-| 设定靠字幕 | 规则没做成可见事件 | 让规则让人进不去、藏不住、站错边、失去资源 |
-| 每集重复同一爽点 | 规则没有升级 | 按规则曲线换阶段 |
-| 30 秒塞 12 个镜头 | 按剪辑思维写提示词 | 砍到 3–5 镜，切点写绝对秒数 |
-| 声音与画不同步 | 先出画后配音 | 先定配音时长，再按语音节拍写动作时间轴 |
-| 爆款预期过高 | 供给大、爆款率低 | 先做 12–20 集试水，用数据决定是否铺满 |
-| 规则的代价只说不演 | 代价没有画面 | 让代价落到一个可见行为：她叫不出熟人的名字、认错人 |
-| 同一角色两集之间发色变了 | 变体从母版重造 | 从上一集的已采用状态改 |
-| 打斗像在放慢动作 | 没写接触与反作用 | 写接触五段与打击感，全程实时，只在冲击瞬间放慢 |
+| La imagen respira un poco y se hace pasar por drama animado | Se hizo drama animado con técnica de manga dinámico | El plano necesita inicio y fin de acción con resultado; o cambia a `motionComic.md` |
+| La premisa va en subtítulos | La regla no se hizo evento visible | Haz que la regla impida entrar, impedir esconderse, poner del lado equivocado o perder recursos |
+| Cada episodio repite el mismo punto de placer | La regla no escala | Cambia de fase según la curva de la regla |
+| 12 planos en 30 segundos | Se escribió el prompt con mentalidad de montaje | Redúcelo a 3–5 planos; cortes con segundos absolutos |
+| Sonido e imagen desincronizados | Primero se hizo la imagen y después el doblaje | Primero fija la duración del doblaje; después escribe la línea de tiempo de acciones al ritmo de las sílabas |
+| Expectativa de éxito viral demasiado alta | Mucha oferta, baja tasa de éxito | Primero 12–20 episodio de prueba; deja que los datos decidan si se despliega el resto |
+| El precio de la regla solo se dice y no se actúa | El precio no tiene imagen | Haz que el precio caiga en una conducta visible: no recuerda el nombre de un conocido, confunde a una persona |
+| El color de pelo del mismo personaje cambia entre episodios | Las variantes se recrearon desde la maestra | Se cambian desde el estado adoptado del episodio anterior |
+| La pelea parece cámara lenta | No se escribieron contacto y reacción | Escribe los cinco tramos del contacto y la sensación de impacto; tiempo real en todo, lento solo en el instante del impacto |
 
-## 十、示例
+## 10. Ejemplo
 
-示例只演示用法，不是模板，项目内容按实际写。
+El ejemplo solo demuestra el uso; no es una plantilla; el contenido del proyecto se escribe según lo real.
 
-- 需求："想做个国风漫剧，女主有个特殊能力，但用了要付代价。"
-- 落值：国漫、90 秒、先做 12 集试水、原生音频；单次上限按 15 秒算 → 一集 6 条。
-- 规则卡：摸到一件物件，能听见它上一个主人最后说的一句话；代价是每听一次，忘掉自己的一段记忆；边界留到 40 集以后再揭。
+- Requisito: «quiero hacer un drama animado de estilo nacional con una protagonista con una habilidad especial, pero usarla tiene un precio.»
+- Valores fijados: animación china, 90 segundos, primero 12 episodios de prueba, audio nativo; límite por generación a 15 segundos → 6 piezas por episodio.
+- Tarjeta de regla: al tocar un objeto, se oye la última frase que dijo su dueño anterior; el precio es que cada vez que la oyes, olvidas un recuerdo propio; el límite se revela a partir del episodio 40.
 
-| 时间 | 段落 | 画面与声音 |
+| Tiempo | Tramo | Imagen y sonido |
 |---|---|---|
-| 0–3 秒 | 规则露头 | 当铺学徒小禾摸到一把铜锁，耳边响起一个女人的声音"别开门"，她的手指僵住 |
-| 3–15 秒 | 处境与代价 | 掌柜要她三天内估出一批来路不明的古董，不然当铺抵给钱庄；不用能力看不出真假，用一次就忘一段——她已经想不起母亲的脸 |
-| 15–45 秒 | 赢第一小局 | 她摸出一件假货，当众揭穿钱庄的人，拿回当铺地契 |
-| 45–70 秒 | 规则反咬 | 她忘了掌柜长什么样，把地契交给了冒充掌柜的钱庄打手 |
-| 70–90 秒 | 对手还手 | 钱庄少东家拿着地契走进来，手里也有一把一样的铜锁——他是不是也听得见？ |
+| 0–3 s | La regla asoma | En la casa de empeños, la aprendiz He toca un candado de cobre; a su oído suena la voz de una mujer: «no abras la puerta»; sus dedos se quedan rígidos |
+| 3–15 s | Situación y precio | El dueño le pide que en tres días evalúe un lote de antigüedades de procedencia desconocida o la casa de empeños pasa al banco; sin la habilidad no distingue lo falso; usarla una vez cuesta un recuerdo — ya no recuerda la cara de su madre |
+| 15–45 s | Primera pequeña victoria | Saca una falsificación, desenmascara en público al hombre del banco y recupera la escritura de la casa de empeños |
+| 45–70 s | La regla muerde | Ha olvidado a qué se parece el dueño y entrega la escritura al matón del banco que se hace pasar por el dueño |
+| 70–90 s | El oponente devuelve | El heredero del banco entra con la escritura en mano; en la otra mano lleva un candado de cobre igual — ¿él también oye? |
 
-规则露头镜的动作时间轴与物理（节选）：
+Línea de tiempo de acción y física del plano en que la regla asoma (extracto):
 
 ```text
 【动作时间轴】镜头 1 —（0.0–4.0 秒）机位与构图锁定，特写小禾的右手与铜锁。0.5 秒 她的指尖碰到锁面；1.0 秒 画外一个女人低声说："别开门。"；1.6 秒 她的手指停住，指节发白；2.8 秒 她把手缓缓收回半寸，铜锁仍在原位。4.0 秒硬切。
@@ -133,4 +133,4 @@
 【台词】画外女声（1.0–1.6 秒）："别开门。"画面里没有人说话，小禾嘴唇闭合。
 ```
 
-最容易错的一处：用字幕解释"读物术"之类的名词。让观众看见她摸锁、听见声音、手停住，比任何字幕都清楚。
+Lo más fácil de fallar: usar subtítulos para explicar términos como «lectura de objetos». Que el espectador la vea tocar el candado, oiga la voz y vea la mano detenerse es más claro que cualquier subtítulo.

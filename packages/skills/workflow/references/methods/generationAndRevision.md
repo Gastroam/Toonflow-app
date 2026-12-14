@@ -1,123 +1,123 @@
-# 生成与返修
+# Generación y retrabajo
 
-S5 用：开抽之前定预算和过线标准；一镜不对时归到哪一层、先动哪一处、什么时候止损。具体修法在各对应方法里，本文负责分诊和纪律。
+Se usa en S5: antes de empezar a sacar muestras, fija el presupuesto y el criterio de aprobación; cuando un plano sale mal, a qué capa pertenece, qué se toca primero y cuándo se detiene. Las correcciones concretas están en cada método correspondiente; este archivo se ocupa de la triage y la disciplina.
 
-每一次生成都要先问用户：生成什么、几张或几条、用来确认什么。
+Toda generación se pregunta antes al usuario: qué se genera, cuántas imágenes o piezas, y para qué sirven.
 
-## 一、开抽之前：预算与过线标准
+## 1. Antes de empezar: presupuesto y criterio de aprobación
 
-开抽之前就写下"抽几次、什么算过"，别抽到一半凭心情决定。问用户要授权时，把这两样一起说清。
+Antes de empezar escribe «cuántas veces y qué cuenta como aprobado»; no decidas a media sacada según el ánimo. Cuando pidas autorización al usuario, explica estas dos cosas a la vez.
 
-| 镜头 | 预算 |
+| Tipo de plano | Presupuesto |
 |---|---|
-| 主镜 | 4–8 次，超过就改词 |
-| 过场、交代 | 2–3 次 |
-| 群像、多人对话、复杂手部、镜面与水面 | 6–12 次，先拆镜降难度 |
-| 低分辨率试抽 | 2–4 次 |
+| Plano principal | 4–8 veces; si se pasa, cambia palabras |
+| Transiciones y planos de enlace | 2–3 veces |
+| Grupos, diálogo de varias personas, manos complejas, espejos y superficies de agua | 6–12 veces; primero divide el plano para bajar la dificultad |
+| Prueba a baja resolución | 2–4 veces |
 
-写下用途分配再动手："本镜预算 6 次：3 次同词、2 次换光向、1 次换机位"。主镜只抽 2 次、过场却抽 8 次，是最常见的预算错位。
+Escribe la asignación de uso antes de moverte: «presupuesto de este plano: 6 veces: 3 con las mismas palabras, 2 cambiando la dirección de luz, 1 cambiando la cámara». Dar solo 2 muestras al plano principal y 8 a la transición es el desajuste de presupuesto más frecuente.
 
-**五项各打 1–5 分**：
+**Cinco ítems, cada uno de 1 a 5 puntos**:
 
-| 项 | 1 分（直接弃） | 5 分（主镜想要的） |
+| Ítem | 1 punto (descartar directamente) | 5 puntos (lo que quieres en el plano principal) |
 |---|---|---|
-| 脸 | 换了人、五官漂移、死眼 | 极端表情下仍是同一个人，眼神有微行为 |
-| 光 | 平光、脸被补亮、没有真正的黑、光向反了 | 单一动机光源、明暗比可数、高光只在允许处 |
-| 空间 | 越轴、瞬移、家具漂移、纵深塌平 | 机位与轴线全对，地标距离与参考一致 |
-| 动作 | 漂浮、穿模、不成形 | 重量转移、接触点、布料延迟都在 |
-| 表演 | 挤表情、等提示、死脸 | 连续行为、反应先于台词、一个意外但真实的选择 |
+| Cara | Cambió de persona, rasgos flotando, ojos muertos | Bajo una expresión extrema sigue siendo la misma persona, con microcomportamiento en la mirada |
+| Luz | Luz plana, cara rellenada, sin negro real, dirección de luz invertida | Una sola fuente motivada, relación luz-sombra contable, altas luces solo donde se permiten |
+| Espacio | Eje cruzado, teletransporte, muebles flotando, profundidad aplastada | Cámara y eje correctos, distancias a puntos de referencia iguales a la referencia |
+| Acción | Flotar, atravesar objetos, no tomar forma | Traslación de peso, puntos de contacto, retardo de tela presentes |
+| Actuación | Forzar expresiones, esperar indicación, cara muerta | Comportamiento continuo, reacción antes del final de la frase, una elección inesperada pero real |
 
-弃与过：任一项 1 分立即弃；脸、光、空间任一低于 3 分弃；主镜总分 ≥ 17 且表演 ≥ 4 才过；过场总分 ≥ 12 且脸 ≥ 3 就过。抽完只打勾排序，不再商量。
+Descarte y aprobación: cualquier ítem con 1 punto se descarta al instante; cara, luz o espacio por debajo de 3 puntos, descartar; el plano principal aprueba con total ≥ 17 y actuación ≥ 4; la transición aprueba con total ≥ 12 y cara ≥ 3. Después de sacar las muestras solo se puntúa y se ordena; no se discute.
 
-**抽 20 条选不出一条，是标准没写，不是数量不够。** 评价一条提示词写得好不好，看"5 次里中几次"，不看"这一次中没中"。
+**Si con 20 muestras no eliges ni una, el criterio no está escrito, no que falten muestras.** Para juzgar si un prompt está bien escrito, mira «cuántas veces acierta en 5»; no «si esta vez acertó».
 
-## 二、分诊：先钉到层，再上阶梯
+## 2. Triage: primero clava la capa, luego sube la escalera
 
-改之前先把症状钉到一层：
+Antes de corregir, clava el síntoma en una capa:
 
-| 看到的 | 层 | 先查什么 |
+| Lo que ves | Capa | Qué comprobar primero |
 |---|---|---|
-| 下一镜换了人、换了脸 | 身份 | 是否只挂了一张身份参考；外貌描写是否和参考图竞争；身份锁写没写 |
-| 镜头滑向中景、该压缩的没压缩、脸变形 | 光学 | 一镜是否锁死一个视角；是否写了视角 + 距离 + 结果；有没有写"超广角拍脸" |
-| 画面平、脸被补亮、没有真正的黑 | 光 | 曝光优先、允许的高光、明暗比、光向是否写明 |
-| 动作飘、道具没重量、像游戏引擎 | 运动与物理 | 接触点、重量转移、在途状态写没写；动作总量是否超时长 |
-| 机位一动空间就散、越轴、瞬移、道具变两个 | 空间与尺度 | 每场是否有一份不变的空间地图；轴线、地标距离、物件数量写没写 |
-| 脸在演、身体在休息、死眼、群演同步 | 表演 | 有没有目标与战术；反应是否早于话尾；每 1–2 秒有没有可见微事件 |
-| 台词、嘴型、音色跨镜漂 | 台词与声音 | 音色块是否逐字一致；不说话的人是否写了嘴唇静止 |
-| 上一镜的人或物混进本镜、多出一个人 | 上下文 | 正文里有没有"之前、同上、接上一镜"；参考是否只挂本镜出场的 |
-| 越禁越出现 | 负向 | 描述性正文里有没有"不要 X"；改成正面状态 |
-| 板上的轮廓光、影棚光进了每个镜头 | 板与镜头的分界 | 板上是否有边缘光或影棚光；板只交身份、结构、本色 |
+| El siguiente plano cambió de persona o de cara | Identidad | Si solo cuelga una referencia de identidad; si la descripción de apariencia compite con la imagen de referencia; si está escrito el bloqueo de identidad |
+| La cámara se desliza a plano medio, lo que debía comprimirse no comprime, la cara se deforma | Óptica | Si un plano clava una sola vista; si se escribió vista + distancia + resultado; si se escribió «cara con gran angular» |
+| Imagen plana, cara rellenada, sin negro real | Luz | Si están escritos prioridad de exposición, altas luces permitidas, relación luz-sombra y dirección de luz |
+| Acción flotando, utilería sin peso, como motor de juego | Movimiento y física | Si se escribieron puntos de contacto, traslación de peso, estado en tránsito; si el total de acciones supera la duración |
+| Al mover la cámara el espacio se desmonta, eje cruzado, teletransporte, un objeto se vuelve dos | Espacio y escala | Si hay un mapa espacial invariable por escena; si se escribieron eje, distancias a puntos de referencia y número de objetos |
+| La cara actúa y el cuerpo descansa, ojos muertos, extras sincronizados | Actuación | Si hay objetivo y táctica; si la reacción es antes del final de la frase; si cada 1–2 segundos hay un microevento visible |
+| Diálogo, labios y timbre derivan entre planos | Diálogo y sonido | Si el bloque de timbre es idéntico carácter por carácter; si a quienes no hablan se les escribió los labios quietos |
+| Personas u objetos del plano anterior se cuelan en este, aparece una persona de más | Contexto | Si en el cuerpo hay «antes, ídem, siguiendo el plano anterior»; si las referencias solo cuelgan de las que salen en este plano |
+| Cuanto más prohibido, más aparece | Negativo | Si en el cuerpo descriptivo hay «sin X»; cámbialo por estado positivo |
+| Luz de borde de la lámina o luz de estudio entra en cada plano | Frontera entre lámina y plano | Si la lámina tiene luz de borde o de estudio; la lámina solo aporta identidad, estructura y color propio |
 
-然后按五档**一次只上一档**：
+Después, por cinco escalones, **un escalón cada vez**:
 
-1. **改词**：描述、单位、视角、锁。最便宜，第一次失败只许动这一档。
-2. **改参考或资产**：同一处第二次坏，才允许动资产。只坏过一次就重做板，会把好板重做三遍而问题还在提示词里。
-3. **改参数**：换条数、换时长、换视角、唱歌镜临时关生成音频。
-4. **改内容**：动作在时长内做不完、复杂动作放在中段，回分镜改：过渡动作改成已到达的状态，一镜两个大动作拆开。
-5. **只能绕**：模型先验，见四。
+1. **Cambiar palabras**: descripción, unidades, vista, bloqueo. Lo más barato; en el primer fallo solo se permite tocar este escalón.
+2. **Cambiar referencia o recurso**: solo si el mismo sitio falla por segunda vez se permite tocar el recurso. Si solo ha fallado una vez y ya rehaces la lámina, reharás tres veces una lámina buena mientras el problema sigue en el prompt.
+3. **Cambiar parámetros**: número de piezas, duración, vista; en planos de canto, apaga temporalmente el audio generado.
+4. **Cambiar contenido**: si la acción no cabe en la duración o la acción compleja está en el medio, vuelve al storyboard; la acción de transición se convierte en estado ya llegado; dos acciones grandes en un plano se dividen.
+5. **Solo se puede rodear**: a priori del modelo, ver apartado 4.
 
-三条纪律：**只补失败的那一段**，不整条重写——会把对的部分一起丢掉，下一版也没法比较。**回读参考素材，不回读上一版提示词**——连续几版都打在错的那一端，通常是描述已经和素材脱钩。**说得出错在哪一层再改**；文本自检通过但结果仍偏，记为生成偏差，不倒推改剧情，也不承诺改几句就一定成。
+Tres disciplinas: **rellena solo el tramo que falló**, no reescribas el prompt entero — tirarías lo que está bien y la versión siguiente no se podría comparar. **Vuelve a leer el material de referencia, no el prompt de la versión anterior** — si varias versiones seguidas fallan en el mismo extremo, normalmente es que la descripción se ha desacoplado del material. **Di en qué capa está el error antes de corregir**; si el autochequeo de texto pasa pero el resultado sigue desviado, anótalo como desviación de generación; no retrocedas a cambiar la trama y no prometas que con cambiar unas cuantas frases acertará seguro.
 
-## 三、同词重抽，还是改
+## 3. Remuestreo con las mismas palabras o cambio
 
-| 类别 | 例子 | 处置 |
+| Categoría | Ejemplo | Tratamiento |
 |---|---|---|
-| 抽得出来 | 构图轻微偏、光比略偏、手位高低、动作快慢、表演的随机细节 | 同词重抽 |
-| 抽不出来 | 身份漂移、越轴瞬移、漂浮穿模、镜头性格错、参考构图被继承、冒出文字水印、群像同步 | 改词 / 改参考 |
-| 灰区 | 复杂手部、多人对话、镜面水面、拥挤人群 | 先拆镜降难度，再给小预算 |
+| Sale con remuestreo | Composición ligeramente desviada, relación de luz un poco fuera, altura de las manos, velocidad de la acción, detalles aleatorios de actuación | Remuestreo con las mismas palabras |
+| No sale con remuestreo | Deriva de identidad, eje cruzado y teletransporte, flotar y atravesar, carácter de cámara equivocado, composición de la referencia heredada, texto o marca de agua que aparece, sincronía de grupos | Cambiar palabras / cambiar referencia |
+| Zona gris | Manos complejas, diálogo de varias personas, espejos y agua, multitudes apretadas | Primero divide el plano para bajar la dificultad; luego, presupuesto pequeño |
 
-四条纪律：
+Cuatro disciplinas:
 
-1. **一轮只变一个量**：种子、一句措辞、一张参考、换模型，一次只动一样。
-2. **前 2–3 次用原词重抽**，先排除随机性，再谈改词。
-3. **同词三次不中就停**，改词、改参考或拆镜，然后重新数三次。不许在同一条词上抽到第九次。
-4. **命中就归档**，写清它锚住的是什么：脸、光、几何还是构图。
+1. **En una ronda solo cambia una cosa**: semilla, una frase, una referencia, el modelo; una cada vez.
+2. **Las primeras 2–3 veces, remuestrea con las palabras originales**, primero descarta la aleatoriedad, luego habla de cambiar palabras.
+3. **Tres veces con las mismas palabras sin acertar, para**; cambia palabras, referencias o divide el plano, y vuelve a contar tres. No se llega a la novena muestra con las mismas palabras.
+4. **Cuando acierte, archiva**, dejando claro qué ancló: la cara, la luz, la geometría o la composición.
 
-低分辨率里选中不等于成片：记下参数 → 同词升档重跑 → 重新打一次脸分。升档后脸崩、皮肤发蜡，说明这条只在低分辨率成立。
+Que salga elegido en baja resolución no es igual que la pieza final: anota los parámetros → sube de nivel con las mismas palabras y vuelve a ejecutar → vuelve a puntuar la cara. Si al subir de nivel la cara se rompe o la piel queda encerada, esta muestra solo valía en baja resolución.
 
-## 四、修不了的：模型先验
+## 4. Lo que no se puede corregir: a priori del modelo
 
-连改两版仍同一症状，先在这张表里裁定。命中就换结构，不再加描述。
+Si tras dos versiones de cambio sigue el mismo síntoma, decide primero con esta tabla. Si acierta, cambia de estructura; no añadas más descripción.
 
-| 看到的 | 病因 | 怎么办 |
+| Lo que ves | Causa | Qué se hace |
 |---|---|---|
-| 平光、脸被补亮 | 补光先验 | 半可修：写死逆光曝光、允许脸进深阴影；仍平就改侧逆光构图或夜景 |
-| 越禁越出现 | 否定把概念注入画面 | 可修：改正面句，两侧夹住 |
-| 15 人以上塌成 3–5 人 | 人群被当成可数个体 | 绕：人群当资产 + 前景配角，写边缘身体不写人数 |
-| 写"超广角"一拍脸就变形 | 取最广的刻板印象 | 绕：写度数加距离 |
-| 复合运镜被平均 | 一镜两种运镜 | 绕：只留一条主轴 |
-| 嘴对空、拒绝唱歌 | 能力缺失 | 绕：先录轨、关生成音频、锁嘴型、后期铺轨 |
-| 形容词没有约束力 | 装饰词扩大采样空间 | 可修：换成可检查的事实 |
-| 尾条只剩一两秒 | 时长机制 | 绕：重排条数，改成均分 |
-| 器材词几乎无效 | 视频模型不认器材 | 绕：视频写结果，器材词只给图片 |
+| Luz plana, cara rellenada | A priori de relleno de luz | Semi-corregible: escribe a fuego la exposición contraluz y permite que la cara entre en sombra profunda; si sigue plana, cambia a composición contraluz o escena nocturna |
+| Cuanto más prohibido, más aparece | La negación inyecta el concepto en la imagen | Corregible: cambia a frase positiva y acótala por los dos lados |
+| Más de 15 personas colapsa a 3–5 | La multitud se toma como individuos contables | Rodear: la multitud como recurso + secundarios en primer plano; escribe cuerpos en los bordes, no el número de personas |
+| Escribir «gran angular» y la cara se deforma al primer tiempo | Toma el estereotipo más extremo | Rodear: escribe grados más distancia |
+| Movimiento de cámara compuesto promediado | Dos movimientos en un plano | Rodear: deja solo un eje principal |
+| Boca al vacío, se niega a cantar | Falta de capacidad | Rodear: primero la pista, apaga el audio generado, clava los labios, coloca la pista en post |
+| Los adjetivos no restringen nada | Las palabras decorativas amplían el espacio de muestreo | Corregible: cámbialas por hechos comprobables |
+| El último clip solo queda uno o dos segundos | Mecanismo de duración | Rodear: reordena los clips y reparte por igual |
+| Las palabras de equipo casi no sirven | El modelo de vídeo no reconoce equipo | Rodear: en el vídeo escribe el resultado; las palabras de equipo solo para imágenes |
 
-裁定成"绕"的，把绕法写进项目状态文件，下一版直接用。
+Cuando se decida «rodea», escribe el método de rodeo en el archivo de estado del proyecto; la versión siguiente lo usa directamente.
 
-## 五、止损：看失败同不同形
+## 5. Dónde parar: mira si el fallo es de la misma forma
 
-- **每次坏在同一处（同形）** → 只改那一行词，别动结构。
-- **每次坏法都不一样（不同形）** → 简化镜头，不简化句子：拆两半、删一个动作、换角度。
-- 同一镜换到十几版还没过，就换镜头，不换句子。到这一步说明它已在模型能力边界外，继续打是沉没成本。
-- 过了止损线不再提交原措辞。只删形容词没有用——镜头本身装不下，删词救不了。
+- **Si siempre falla en el mismo sitio (misma forma)** → cambia solo esa línea de palabras; no toques la estructura.
+- **Si cada vez falla distinto (distinta forma)** → simplifica el plano, no la frase: divide en dos, borra una acción, cambia de ángulo.
+- Si un mismo plano lleva más de diez versiones sin pasar, cambia de plano, no de frase. En ese punto ya está fuera del límite de capacidad del modelo; seguir picando es coste hundido.
+- Pasada la línea de parada, no vuelvas a enviar la redacción original. Borrar solo adjetivos no sirve — el plano en sí no cabe; borrar palabras no lo salva.
 
-> 例：门怎么都撞不开，演员在门口磨蹭后冻住。解法是把"已在破门中"写到这一条开头，接近的过程另起一镜。
+> Ejemplo: la puerta no se abre de ninguna manera, el actor se demora en la puerta y se congela. La solución es escribir «ya está forzando la puerta» al principio de este plano, y el proceso de acercamiento va en otro plano.
 
-## 六、失败先归到一个词
+## 6. Primero reduce el fallo a una palabra
 
-返工时先问：这次失败能不能归到**一个词**？能，就记进项目的触发词台账，按词族清，不按单词清：
+Al rehacer, pregúntate primero: ¿este fallo se puede reducir a **una palabra**? Si sí, anótalo en el registro de palabras disparadoras del proyecto y límpialo por familias de palabras, no por palabra suelta:
 
-| 触发词（词族） | 模型实际做了什么 | 改成什么 |
+| Palabra disparadora (familia) | Qué hizo el modelo en realidad | Cámbialo por |
 |---|---|---|
-| 柔、柔和、轻轻地 | 柔光、柔焦、软影 | 低、轻、小、微弱 |
+| 柔、柔和、轻轻地 (suave, suavemente, con cuidado) | Luz suave, foco suave, sombras blandas | bajo, ligero, pequeño, débil |
 
-只记"眼睛看起来很假"这种现象，下次无法检索，照犯；只记单词不记词族，"轻柔"就会漏掉。
+Si solo registras fenómenos como «los ojos se ven muy falsos», la próxima vez no se podrá buscar y se volverá a cometer; si registras la palabra suelta y no la familia, «轻柔» (suave y ligero) se escapará.
 
-## 七、把判断固化成规则
+## 7. Convierte los juicios en reglas
 
-规则库是伤疤录，不是美学宣言：只有"因为没写它而废过一个镜头"的判断才值得固化。写之前过三问：
+La biblioteca de reglas es un registro de cicatrices, no un manifiesto estético: solo merecen fijarse los juicios que «hayan tirado un plano por no haberlo escrito». Antes de escribir una, pasa las tres preguntas:
 
-1. 跨镜会复现吗？偶发的只记日志。
-2. 能绑到具体的块或槽吗？答不出"改哪里"的不写。
-3. 只在这部片成立吗？是就写进项目状态文件或画布上的规则节点；跨片都成立，才提议改进本 skill 的方法论。
+1. ¿Se reproduce entre planos? Lo ocasional solo va al registro.
+2. ¿Se puede atar a un bloque o hueco concreto? Si no puedes responder «dónde cambiar», no la escribas.
+3. ¿Solo vale en esta pieza? Si es así, va al archivo de estado del proyecto o al nodo de reglas del lienzo; si vale en todas las piezas, ahí se propone mejorar la metodología de esta skill.
 
-条目一律三段式：**症状 → 修法 → 放进哪一块**。新坑追加新条目，旧条目不重排不删除。规则写了不等于被遵守：定期拿几条已通过的提示词回查，规则没被执行就补，不把"写进文档"当成"生效"。
+Los ítems son siempre de tres partes: **síntoma → arreglo → en qué bloque se pone**. Los fallos nuevos se añaden como ítems nuevos; los viejos no se reordenan ni se borran. Que una regla esté escrita no significa que se cumpla: periódicamente toma unos prompts ya aprobados y revísalos; si la regla no se ejecutó, complétala; no des por «en vigor» algo que solo está «escrito en un documento».

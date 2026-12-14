@@ -1,135 +1,135 @@
-# 横屏短剧
+# Cortometraje horizontal
 
-单集 5–20 分钟、集内有完整起承转合的横屏连续剧。和竖屏短剧的区别不在画幅，在一集是不是一个完整的故事单元。
+Serie horizontal de 5–20 minutos por episodio con un inicio-desarrollo-nudo-desenlace completo dentro del episodio. La diferencia con el cortometraje vertical no está en el formato, está en si un episodio es una unidad de historia completa.
 
-## 一、适用 / 不适用
+## 1. Aplicable / No apliclicable
 
-- 适用：横屏、单集 5–20 分钟、成系列（12–24 集中剧，或 30–80 集横屏短剧）；一集有自己的起承转合，不是 90 秒钩子的拼接。
-- 不适用：单集 60–90 秒的钩子连续剧 → `portraitDrama.md`；二次元、国漫、日漫这类非写实画风、单集 60–120 秒 → `aiComicDrama.md`；非写实画风但单集 5 分钟以上，集结构按本文件，资产与画面口径按 `aiComicDrama.md`；企业、城市、产品形象片 → `promotionalVideos/`。
-- **一句话判据：换到电视上连看两集，第二集还需不需要倒回去看？** 需要，是竖屏钩子剧的加长版，回 `portraitDrama.md`；不需要，才是集内完整的横屏短剧。
+- Aplicable: horizontal, episodios de 5–20 minutos, en serie (12–24 episodios de media serie, o 30–80 de cortometraje horizontal); cada episodio tiene su propio inicio-desarrollo-nudo-desenlace; no es un collage de ganchos de 90 segundos.
+- No apliclicable: series de ganchos de 60–90 segundos por episodio → `portraitDrama.md`; estilos no realistas como ACG, animación china o japonesa con episodios de 60–120 segundos → `aiComicDrama.md`; estilo no realista pero episodios de 5 minutos o más, con la estructura del episodio según este archivo y los recursos e imágenes según `aiComicDrama.md`; vídeos de imagen de empresa, ciudad o producto → `promotionalVideos/`.
+- **Criterio en una frase: ¿puestas en la televisión a ver dos episodios seguidos, hay que rebobinar el segundo?** Si hay que rebobinar, es una versión alargada de la serie de ganchos vertical; vuelve a `portraitDrama.md`; si no hace falta, entonces es el cortometraje horizontal de episodio completo.
 
-## 二、开工必问
+## 2. Preguntas obligatorias al empezar
 
-一次一个，已知的跳过。
+Una a vez; las conocidas se saltan.
 
-1. 一集多长：5–10 分钟，还是 10–20 分钟？——决定结构与成本。
-2. 什么类型：悬疑、年代、古装、现实？——决定叙事节奏与资产路线。
-3. 整季准备做多少集，先做前三集样集还是铺整季？——决定体量与排期。
-4. 配音怎么出：模型原生音频，还是外部配音？——决定对白与混音方式。
+1. ¿Cuánto dura un episodio: 5–10 minutos o 10–20? — decide estructura y coste.
+2. ¿Qué género: suspense, época, traje histórico, realismo? — decide el ritmo narrativo y la vía de recursos.
+3. ¿Cuántos episodios se preparan para la temporada entera; primero los tres primeros como muestra o se despliega la temporada completa? — decide volumen y calendario.
+4. ¿Cómo sale el doblaje: audio nativo del modelo o doblaje externo? — decide el diálogo y el mezclado.
 
-答不上来落保守值：10 分钟、12 集、先做前三集、原生音频；类型问不出来就给两个具体题材让他挑，说明可推翻。
+Si no se puede responder, valor conservador: 10 minutos, 12 episodios, primero los tres primeros, audio nativo; si no se puede preguntar el género, da dos temas concretos para que elija, indicando que se puede descartar.
 
-## 三、规格
+## 3. Especificaciones
 
-| 项 | 出发值 | 备注 |
+| Elemento | Valor de partida | Nota |
 |---|---|---|
-| 单集时长 | 5–20 分钟，5–10 分钟最稳 | 常见单集 ≤ 20 分钟 |
-| 集数 | 12–24 集，或 30–80 集 | 首季常见 12 集起 |
-| 单集场次 | ≤ 6 场，单场说话人 ≤ 5 位 | |
-| 条数 | 单集时长 ÷ 所选模型单次上限，向上取整 | 10 分钟按 30 秒上限约 20 条、按 15 秒上限约 40 条；按场拆条，不按镜拆条 |
+| Duración por episodio | 5–20 minutos; 5–10 lo más estable | Lo habitual, ≤ 20 minutos |
+| Episodios | 12–24, o 30–80 | La primera temporada suele empezar en 12 |
+| Escenas por episodio | ≤ 6 escenas; por escena ≤ 5 hablantes | |
+| Número de piezas | Duración del episodio ÷ límite por generación del modelo, redondeado hacia arriba | 10 minutos con límite de 30 s ≈ 20 piezas; con límite de 15 s ≈ 40; se parte por escena, no por plano |
 
-## 四、结构
+## 4. Estructura
 
-10 分钟单集：
+Episodio de 10 minutos:
 
-| 段落 | 时长 | 占比 | 这一段要完成什么 |
+| Tramo | Duración | Proporción | Qué debe completar este tramo |
 |---|---|---|---|
-| 冷开场 | 0:00–0:40 | 0–6.7% | 先给一件已经发生的事的后果，人物在收拾残局；不解释前情 |
-| 建置 | 0:40–2:30 | 6.7–25% | 谁要什么、谁挡着、他准备怎么拿；本集目标落地 |
-| 第一次转折 | 2:30–4:30 | 25–45% | 办法失效或被对手反用；目标被迫改变 |
-| 对抗升级 | 4:30–7:30 | 45–75% | 对手反制、代价加码；关系翻一次面 |
-| 集末 | 7:30–10:00 | 75–100% | 小结算落地（得到或失去一样东西）+ 一个必须回答的问题 |
+| Frío | 0:00–0:40 | 0–6.7 % | Primero las consecuencias de algo ya ocurrido; el personaje recoge los restos; sin explicar lo anterior |
+| Planteamiento | 0:40–2:30 | 6.7–25 % | Quién quiere qué, quién lo frena, cómo piensa conseguirlo; aterriza el objetivo del episodio |
+| Primer giro | 2:30–4:30 | 25–45 % | El método falla o el oponente lo usa al revés; el objetivo se ve obligado a cambiar |
+| Escalada del enfrentamiento | 4:30–7:30 | 45–75 % | Contraataque del oponente, subida de precios; la relación se voltea una vez |
+| Final | 7:30–10:00 | 75–100 % | Balance pequeño aterrizado (ganar o perder algo) + una pregunta que hay que responder |
 
-5 分钟版：冷开场 0:00–0:20，建置 0:20–1:10，一次转折 1:10–3:20，集末 3:20–5:00。20 分钟版：冷开场 0:00–1:00，建置 1:00–5:00，第一次转折 5:00–9:00，对抗升级 9:00–17:00（两段各 4 分钟），集末 17:00–20:00。
+Versión de 5 minutos: frío 0:00–0:20, planteamiento 0:20–1:10, un giro 1:10–3:20, final 3:20–5:00. Versión de 20 minutos: frío 0:00–1:00, planteamiento 1:00–5:00, primer giro 5:00–9:00, escalada 9:00–17:00 (dos tramos de 4 minutos), final 17:00–20:00.
 
-整季：1–3 集建置世界与主问题，每集一个独立小案；4–9 集对抗与翻面，每 2–3 集变一次关系或筹码；10–12 集收束主问题，留续订钩，但不新开一群新势力。
+Temporada entera: episodios 1–3 plantean el mundo y la pregunta principal, cada episodio con su pequeño caso independiente; episodios 4–9 enfrentamiento e inversión, la relación o las fichas cambian cada 2–3 episodios; episodios 10–12 cierran la pregunta principal y dejan gancho de renovación, sin abrir un grupo nuevo de fuerzas.
 
-三条硬约束：单集 ≤ 6 场、单场说话人 ≤ 5 位；冷开场 40 秒内必须出现人；集末问题由本集的选择产生，不靠"下集预告"。
+Tres restricciones duras: por episodio ≤ 6 escenas y por escena ≤ 5 hablantes; en el frío debe aparecer una persona en 40 segundos; la pregunta final nace de la elección de este episodio; no de «avance del siguiente».
 
-## 五、资产清单
+## 5. Lista de recursos
 
-| 类型 | 数量 | 必须做板 | 说明 |
+| Tipo | Cantidad | Hay que hacer lámina | Nota |
 |---|---|---|---|
-| 主要角色 | 5–8 | 是 | 双主角 + 关键对手必做；并排看轮廓与明度 |
-| 群像 / 配角 | 按场次 | 分级 | 小群体给稳定标识；大群体只定允许出现的外观范围 |
-| 场景 | 8–12（母版 + 子区域） | 核心 4–5 个 | 一条街、一栋楼先做母版，子区域从母版取 |
-| 关键道具 | 5–8 | 视剧情 | 证据、凶器、信件、工牌；靠它传信息或翻局 |
-| 年代 / 伤势变体 | 按集 | 否 | 换装、持续伤势、时间跳跃才建 |
+| Personajes principales | 5–8 | Sí | Doble protagonista + oponente clave obligatorio; mirar de lado contorno y luminosidad |
+| Grupo / secundarios | Según escenas | Clasificar | Grupo pequeño con marca estable; grupo grande solo define el rango de apariencias permitido |
+| Escenarios | 8–12 (plantilla + subzonas) | 4–5 núcleos | Una calle, un edificio primero la plantilla; las subzonas salen de la plantilla |
+| Utilería clave | 5–8 | Según la trama | Prueba, arma, carta, acreditación; con ello se transmite información o se voltea el juego |
+| Variantes de época / heridas | Según episodio | No | Solo cambio de ropa, herida persistente o salto temporal |
 
-载具与动物按道具规则做，给结构板，不给"氛围图"。
+Vehículos y animales se hacen con las reglas de utilería; se les da lámina de estructura, no «imagen de ambiente».
 
-## 六、方法论调用
+## 6. Invocación de metodología
 
-以下文件都在 `references/methods/`。
+Los siguientes archivos están en `references/methods/`.
 
-| 阶段 | 读 | 本类目怎么用 |
+| Fase | Leer | Cómo lo usa esta categoría |
 |---|---|---|
-| S1 | [故事与剧作](../../methods/storyDevelopment.md) 一、二或三（想法读二，小说读三）、四至九、十一、十二；[结构规则/剧本](../../methods/formatRules/script.md) | 先写整季三幕，再写前 3 集；每集一个独立小结算；连载要建分集笔记与连续性笔记 |
-| S2–S3 | [资产设计](../../methods/assetDesign.md) 一至六 | 角色按"同框分不分得开"筛，做"谁是谁"；场景先母版后子区域 |
-| S4 | [分段与装配](../../methods/segmentationAndAssembly.md) 二、三、六至九；[镜头设计](../../methods/shotDesign.md) 二至七；[表演与动作](../../methods/actingAndMovement.md) | 按场拆条；每场先定轴线（谁在门侧、谁在窗侧），反打不越轴；群像站位每条重写 |
-| S5 | [分段与装配](../../methods/segmentationAndAssembly.md) 九；[生成与返修](../../methods/generationAndRevision.md) | 先做第 1 集整集，确认节奏后再批量 |
-| S6 | [声音](../../methods/sound.md) | 对白先混，音乐后铺；做有对白与无对白两版声音 |
+| S1 | [Historia y dramaturgia](../../methods/storyDevelopment.md) 1, 2 o 3 (idea → 2, novela → 3), 4 a 9, 11, 12; [Reglas de formato/Guion](../../methods/formatRules/script.md) | Primero los tres actos de la temporada entera, después los 3 primeros episodios; cada episodio con su pequeño balance independiente; en cadena hay que crear notas por episodio y notas de continuidad |
+| S2–S3 | [Diseño de recursos](../../methods/assetDesign.md) 1 a 6 | Los personajes se filtran por «¿se pueden separar en cuadro?»; se hace el «quién es quién»; escenarios primero plantilla y después subzonas |
+| S4 | [Segmentación y montaje](../../methods/segmentationAndAssembly.md) 2, 3, 6 a 9; [Diseño de planos](../../methods/shotDesign.md) 2 a 7; [Actuación y acción](../../methods/actingAndMovement.md) | Se parte por escena; en cada escena primero se fija el eje (quién junto a la puerta, quién junto a la ventana); el contrapicado no cruza el eje; las posiciones del grupo se reescriben en cada pieza |
+| S5 | [Segmentación y montaje](../../methods/segmentationAndAssembly.md) 9; [Generación y retrabajo](../../methods/generationAndRevision.md) | Primero el episodio 1 completo; confirmado el ritmo, produce en lote |
+| S6 | [Sonido](../../methods/sound.md) | Primero se mezcla el diálogo, después se pone la música; se hacen dos versiones de sonido, con y sin diálogo |
 
-本类目用不上：脚本与口播。
+Los métodos que esta categoría no usa: Guion y voz en off.
 
-## 七、制作流程
+## 7. Flujo de producción
 
-| 阶段 | 本类目做什么 | 产出 |
+| Fase | Qué hace esta categoría | Resultado |
 |---|---|---|
-| S0 | 先定 5–10 还是 10–20 分钟，再定集数与条数 | 规格表 |
-| S1 | 整季三幕 → 前 3 集完整剧本 | 集纲 + 前三集剧本 |
-| S2 | 角色、场景母版、关键道具盘点 | 资产表 + 场景关系图 |
-| S3 | 核心 4–5 个场景和主要角色先做板并测试 | 已采用资产 |
-| S4 | 按场拆条，长镜头单独标注 | 分场提示词 |
-| S5 | 第 1 集整集跑通再批量 | 已采用片段 |
-| S6 | 对白、音效、配乐、字幕 | 混音母版 |
-| S7 | 按第八节逐集验收 | 成片 |
+| S0 | Primero decide 5–10 o 10–20 minutos; después episodios y piezas | Hoja de especificaciones |
+| S1 | Tres actos de la temporada → guion completo de los 3 primeros episodios | Esquema de temporada + guion de los tres primeros |
+| S2 | Inventario de personajes, plantillas de escenario y utilería clave | Tabla de recursos + mapa de relaciones de escenario |
+| S3 | Primero las láminas de los 4–5 escenarios núcleo y los personajes principales, con pruebas | Recursos adoptados |
+| S4 | Se parte por escena; los planos largos se marcan aparte | Prompts por escena |
+| S5 | Primero el episodio 1 completo y después lote | Clips adoptados |
+| S6 | Diálogo, efectos, música, subtítulos | Máster mezclado |
+| S7 | Aceptación por episodio según la sección 8 | Pieza final |
 
-## 八、验收清单
+## 8. Lista de aceptación
 
-- [ ] 单集 5–20 分钟；集数 12–24 或 30–80
-- [ ] 条数与第三节一致；每条 3–5 镜
-- [ ] 冷开场 40 秒内出现人，而且是一个后果，不是一段交代
-- [ ] 单集有独立小结算：得到或失去一样具体的东西
-- [ ] 单集 ≤ 6 场、单场说话人 ≤ 5 位，每场都有场景目标，没有纯过场
-- [ ] 同框 5 人以上时，至少 3 人靠轮廓、服装、站位能分开
-- [ ] 集末问题由本集的选择产生；下一集开头回应上一集的问题
+- [ ] Episodio de 5–20 minutos; 12–24 o 30–80 episodios
+- [ ] El número de piezas coincide con la sección 3; cada pieza 3–5 planos
+- [ ] El frío presenta una persona en 40 segundos, y es una consecuencia, no una explicación
+- [ ] Cada episodio tiene un pequeño balance independiente: ganar o perder algo concreto
+- [ ] Episodio ≤ 6 escenas, por escena ≤ 5 hablantes; cada escena tiene objetivo de escena; sin escenas de puro trámite
+- [ ] Con más de 5 personas en cuadro, al menos 3 se pueden separar por contorno, ropa y posición
+- [ ] La pregunta final nace de la elección de este episodio; el inicio del siguiente responde a la pregunta del anterior
 
-## 九、常见失败与修法
+## 9. Fallos frecuentes y arreglos
 
-| 症状 | 原因 | 修法 |
+| Síntoma | Causa | Arreglo |
 |---|---|---|
-| 节奏像加长版竖屏，信息过密 | 用 90 秒思维写 10 分钟 | 每场留一个反应或余波的节拍，允许人物停一下 |
-| 单集 18 分钟，内容只有 6 分钟 | 用空镜和走路凑时长 | 砍到 8–9 分钟，或补一场真正的对抗 |
-| 集末靠"下集预告" | 本集没有结算 | 把结算提前到 90% 处，最后 10% 只留问题 |
-| 20 分钟版第 12 分钟塌 | 中段缺一次转折 | 中点补"办法失效"，集末结算推迟到 90% |
-| 场景越拍越不像同一个地方 | 母版没定，每次重做 | 先做场景母版，子区域只取一部分 |
-| 每场都在开会说话 | 冲突只靠对白 | 给每场一个可争夺的物件或位置：诱饵包裹、钥匙、座位 |
-| 第 2 集开头又从头交代一遍 | 怕新观众看不懂 | 只重复一次起态，前情用一个物件带过 |
-| 群戏站位每条乱跳 | 站位没写成常量 | 每场写一次空间地图与轴线，本场每条逐字粘贴 |
+| El ritmo es como un vertical alargado, información demasiado densa | Se escribió 10 minutos con mentalidad de 90 segundos | Deja en cada escena un tiempo de reacción o de cola; permite que el personaje se pare un momento |
+| Episodio de 18 minutos con contenido de 6 | Se rellenó duración con planos vacíos y caminatas | Redúcelo a 8–9 minutos, o añade un enfrentamiento de verdad |
+| El final depende del «avance del siguiente» | Este episodio no tiene balance | Adelanta el balance al 90 %; en el último 10 % deja solo la pregunta |
+| La versión de 20 minutos se desploma en el minuto 12 | Falta un giro en el medio | En el punto medio añade «el método falla»; el balance final se pospone al 90 % |
+| Los escenarios cada vez parecen menos el mismo sitio | No se fijó la plantilla; se rehace cada vez | Primero la plantilla de escenario; las subzonas solo toman una parte |
+| Cada escena es una reunión hablando | El conflicto solo va en el diálogo | Dale a cada escena un objeto o posición por disputar: paquete cebo, llave, asiento |
+| El inicio del episodio 2 vuelve a explicar todo desde cero | Miedo a que el espectador nuevo no entienda | Repite solo una vez el estado inicial; lo anterior se salta con un objeto |
+| Las posiciones del grupo saltan en cada pieza | La posición no se escribió como constante | Escribe una vez el mapa espacial y el eje por escena; pega literal en cada pieza de esa escena |
 
-## 十、示例
+## 10. Ejemplo
 
-示例只演示用法，不是模板，项目内容按实际写。
+El ejemplo solo demuestra el uso; no es una plantilla; el contenido del proyecto se escribe según lo real.
 
-- 需求："做一个老小区的悬疑剧，退休老刑警查案那种。"
-- 落值：10 分钟、12 集、悬疑；单次上限按 15 秒算 → 一集约 40 条，按场拆。
-- 一句话：第 1 集的小结算是"他拿回了怀表"，集末问题是"谁知道他亡妻的名字？"
+- Requisito: «hacer una serie de suspense en una urbanización antigua; el tipo de policía jubilado que investiga.»
+- Valores fijados: 10 minutos, 12 episodios, suspense; límite por generación a 15 segundos → unas 40 piezas por episodio, cortadas por escena.
+- Frase: el balance del episodio 1 es «recuperó el reloj de bolsillo»; la pregunta final es «¿quién sabe el nombre de su difunta esposa?»
 
-| 时间 | 段落 | 这一集放什么 |
+| Tiempo | Tramo | Qué lleva este episodio |
 |---|---|---|
-| 0:00–0:40 | 冷开场 | 凌晨，退休刑警老顾蹲在楼道里，把一地被拆开的快递盒翻过来看面单——这已经是第七次 |
-| 0:40–2:30 | 建置 | 他要在周五业委会开会前找出拆快递的人，否则物业要装收费快递柜，楼里老人的代收点就没了；物业经理拦着；他的办法：在三楼放一个装着旧怀表的诱饵包裹 |
-| 2:30–4:30 | 第一次转折 | 包裹没被拆，第二天却出现在他家门口，面单上写着他亡妻的名字——办法被反用 |
-| 4:30–7:30 | 对抗升级 | 物业经理在业委会上说他老糊涂；独居的女邻居小林承认快递是她拆的，她在找一封寄错的信——两人关系翻面 |
-| 7:30–10:00 | 集末 | 他拿回怀表（得到一样东西），怀表背面多了一行刻字；谁知道他亡妻的名字？ |
+| 0:00–0:40 | Frío | De madrugada, el policía jubilado Gu agachado en el rellano, dándole la vuelta a los paquetes de reparto abiertos del suelo para mirar la etiqueta — ya es la séptima vez |
+| 0:40–2:30 | Planteamiento | Quiere encontrar al que abre los paquetes antes del viernes en la reunión de la asociación de vecinos; si no, la administración instalará casillas de reparto de pago y desaparece el punto de recarga para los mayores del edificio; el gerente se lo impide; su método: un paquete cebo con un viejo reloj de bolsillo en el tercero |
+| 2:30–4:30 | Primer giro | El paquete no se abre, pero al día siguiente aparece ante su puerta, con el nombre de su difunta esposa en la etiqueta — el método se ha usado en su contra |
+| 4:30–7:30 | Escalada | El gerente dice en la reunión que está senil; la vecina sola Lin reconoce que fue ella quien abrió los paquetes; busca una carta enviada a la equivocada — la relación de los dos se voltea |
+| 7:30–10:00 | Final | Recupera el reloj de bolsillo (gana algo); en el dorso del reloj hay una línea más de grabado; ¿quién sabe el nombre de su difunta esposa? |
 
-场次表（≤ 6 场）：1-1 夜·内 楼道 / 1-2 日·内 物业办公室 / 1-3 夜·内 三楼楼道 / 1-4 日·外 老顾家门口 / 1-5 日·内 业委会活动室 / 1-6 夜·内 小林家。
+Tabla de escenas (≤ 6): 1-1 Noche·Int rellano / 1-2 Día·Int oficina de la administración / 1-3 Noche·Int rellano del tercero / 1-4 Día·Ext puerta de casa de Gu / 1-5 Día·Int sala de la asociación de vecinos / 1-6 Noche·Int casa de Lin.
 
-1-5 的空间常量（本场每条逐字粘贴）：
+Constante espacial de la 1-5 (pegada literal en cada pieza de esta escena):
 
 ```text
 业委会活动室：长桌东西向摆在房间中央，门在画面右侧墙上，两扇窗在左侧墙。老顾始终坐在长桌靠窗一侧，物业经理坐在靠门一侧，两人隔桌相距 1.5 米。相机始终在长桌南侧。日光从左侧窗户照进来，影子朝画面右方。
 ```
 
-最容易错的一处：冷开场写成"老顾平常的一天"。冷开场要的是一件已经发生的事的后果。
+Lo más fácil de fallar: escribir el frío como «un día cualquiera de Gu». El frío necesita las consecuencias de algo que ya ha ocurrido.

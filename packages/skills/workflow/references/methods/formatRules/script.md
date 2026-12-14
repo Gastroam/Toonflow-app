@@ -1,168 +1,168 @@
-# 剧本格式
+# Formato de guion
 
-剧本是给演员、导演和制作看的，不是分镜。它只写**看得见、听得到**的东西，不写机位、焦段、运镜和剪辑点——那些属于镜头设计。本文只管格式与交稿自检，不管戏写得好不好。
+El guion es para actores, dirección y producción; no es el storyboard. Solo escribe lo que se **ve y se oye**; no escribas posición de cámara, focal, movimiento ni puntos de corte — eso pertenece al diseño de planos. Este archivo solo se ocupa del formato y del autochequeo de entrega; no de si la escena está bien escrita.
 
-## 一、整体结构
-
-```text
-第1集
-
-1-1 夜·外 单元楼下
-人物：老陈、小周
-△老陈把信封折了两折，塞回口袋。
-小周：你等了三个钟头，就为了跟我说没有？
-△老陈把手从口袋上拿开，转身去按电梯。
-老陈：我说的是，这钱不能当着你的面给。
-
-出场人物：老陈、小周
-```
-
-| 级 | 写法 | 作用 |
-|---|---|---|
-| 集 | `第1集` 独占一行 | 分集 |
-| 场 | `1-1 夜·外 单元楼下` | 场号 + 时间 + 内外 + 地点 |
-| 人物行 | `人物：老陈、小周` | 本场真正出场的人 |
-| 动作行 | `△…` | 看得见、也有用的动作与反应 |
-| 台词行 | `老陈：…` | 角色名 + 冒号 + 台词 |
-| 场末 | `出场人物：老陈、小周` | 给制作汇总 |
-
-剧本正文之后如果还要写备注，先另起一行写 `<!-- 剧本结束 -->`，免得备注里的"第3集"被当成新的一集。
-
-## 二、场次头
-
-格式：`场号 时·内外 地点`
-
-| 项 | 取值 |
-|---|---|
-| 场号 | `集号-场号`，如 `1-1`；同一集内连续，不跳号、不重复；每集从 1 重新起 |
-| 时 | 日 / 夜 / 晨 / 昏 |
-| 内外 | 内 / 外；按镜头所在的空间判：楼道、走廊、电梯、车里、店里算内，楼下、街边、天台算外 |
-| 地点 | 可用专名，如"单元楼下""售票厅"；同一地点前后叫法一致 |
-
-换景就写新场次头，不用"后来""接着"代替切场。场次头一行写全四项、顺序固定，时与内外之间用 `·`，不加“第一场”“场景：”这类标签。
-
-同一地点在剧本、资产表、提示词里用同一个名字：剧本写“六号楼楼下”，资产表就不叫“六号楼402门口”；两处确实是两个地点，就各开场次、各立资产。
-
-## 三、人物行与场末汇总
-
-- `人物：` 只列本场**真正出场**的人，不写只被提到的角色。
-- 场末 `出场人物：` 与本场 `人物：` 一致；制作需要时可加备注（如"儿童演员一名"）。
-- 同一个人全剧一个名字；别名、称谓变化在资产表里合并，不在剧本里混用。角色名不超过 12 个字。
-
-## 四、动作行
-
-`△` 开头，一行一件事。**必须满足**：看得见；删掉之后，人物的判断或下一步会变。
-
-可以写：动作与反应（推门、松手、后退半步）；物件与空间（信压在杯子下、门只开了一条缝）；转场（灯灭、车驶出画）；直接服务冲突的细节（签字前停了一秒）。
-
-不要写：心理活动（"他心里一沉"→改成动作或停手）；拍不到的判断（"她意识到他在撒谎"→改成她的反应）；镜头语言（特写、推近、切到）；表演形容词（愤怒地、尴尬地）。抽象情绪一律落成身体与物件的可见变化：把"愤怒"写成"指节捏白，杯底重重磕上桌面"，把"震惊"写成"瞳孔微缩，手里的文件滑落在地"。漫剧里的气场外放、能力触发或夸张反应（仅在该项目画风允许时），同样用 `△` 写成画面里看得见的形态与光影结果，不贴 `【特效】【Q版】` 这类后期标签。
-
-一个 `△` 塞五件事就拆开。
-
-## 五、台词与声源标记
-
-格式：`角色名：台词`
-
-- 写人能念出口的话，不写书面长句。单句别太长，给配音、呼吸和对手反应留空间；快节奏竖屏短剧常态交锋多用 15 字以内的短句（单句硬上限仍按第九节 D01 的 38 字核），一句台词最好同时完成"当场攻防 + 顺带递出信息"。
-- 台词里不解释动作；动作归 `△`。一句台词后需要反应，另起一行 `△`。每 3–5 句台词之间宜穿插一次可见动作或反应变化，不连排十几句干对白。
-- 语气尽量用动作表达；确实表达不了，才在**角色名后**加短括号：`值班员（低声）：窗口要关了。` 不把括号写进台词正文。
-- **独白与现场声克制**：写实短剧慎用 `心声` 与 `旁白`，优先靠动作外化；漫剧可适度用 `心声` 或 `旁白` 加速信息传递（占全集一两成以内），但单次连续不超过 2 句。推动剧情的现场声响（酒杯碎裂、门锁弹开）写进 `△`，配乐留给后期，剧本正文不贴 `【BGM】【音效】` 标签。
-
-**声源标记**写在角色名位置，全剧统一用一套：
-
-| 标记 | 用途 |
-|---|---|
-| `画外音` | 人不在画面里说话 |
-| `旁白` | 叙述者 |
-| `心声` | 人物内心独白 |
-| `书声` | 画面上的书信、文件被读出 |
-| `系统音` | 广播、提示音、电子播报 |
-| `画面字` | 屏幕上出现的文字（字幕、招牌、消息） |
-
-屏幕文字用英文双引号引原文，不翻译、不改写：`画面字："明日休息"`。
-
-| 情况 | 写法 |
-|---|---|
-| 两人同时开口 | `小周、老陈（重叠）：…` |
-| 被打断 | 在打断处加 `——`，被截断的台词不加句号 |
-| 沉默或停顿 | 用 `△` 写可见的停顿（"△老陈没接话，把杯子转了一圈"），不写"（沉默）" |
-| 电话、对讲、广播 | 按声源标记（`画外音` / `系统音`），另一头的反应用 `△` 写 |
-
-## 六、多集写法
-
-- 一集一个 `第N集` 段；每集场号从 1 重新起，不跨集连号。
-- **开局前 3 行直接入戏**：首个 `△` 与首句台词直接承接上集钩子或切入当场冲突，不写进门问好、落座寒暄等无效过场。跨集连续的动作，在下一集重复一次起态，不假设读者记得。
-- 集尾就是最后一场的最后一行：停在未落下的动作、刚抛出的炸弹台词或骤变的反应上，留出人物下一步不得不面对的问题；不写总结感叹，也不额外加 `【切黑】【卡点】` 或"悬念说明"。
-
-## 七、时长估算
-
-只有梗概、还没细节时用这张表估节奏；已有完整对白与动作时，按实际展开逐项累加估时。可见节拍＝`△`、台词、声源标记各算一拍；台词字数不计标点与括号。
-
-| 片长 | 可见节拍 | 台词字数上限（约） |
-|---|---|---|
-| 60 秒 | 12–24 | 300 |
-| 90 秒 | 18–36 | 440 |
-| 120 秒 | 24–48 | 580 |
-| 180 秒 | 36–72 | 850 |
-| 240 秒 | 48–96 | 1100 |
-
-节拍低于区间，通常是某场被写成了一句话；高于区间，检查是否赶场。连同 `△` 在内，60–120 秒竖屏短剧单集全文常见在 300–550 字（对白约占六到七成），90–180 秒漫剧常见在 400–750 字。
-
-## 八、常见格式错误
-
-| 错误 | 改法 |
-|---|---|
-| 把分镜写进剧本（镜号、景别、运镜） | 删掉，移到镜头设计；剧本只留可见动作 |
-| 台词里夹大段动作 | 拆成 `△` 行 |
-| 一个 `△` 写五件事 | 拆成多行，每行一个可见变化 |
-| 场号跳号或重复 | 按顺序重排 |
-| `人物：` 写了没出场的人 | 只留真正出场的 |
-| 用"后来""接着"代替切场 | 写新场次头 |
-| 台词正文里写括号表演指导 | 改成动作，或移到角色名后的短括号 |
-| 屏幕文字写成意译 | 引号内保留原文 |
-| 夹带 `【特写】【BGM】【音效】【卡点】` 或 `（OS）` | 景别运镜移到分镜，配乐留给后期，现场声响写进 `△`，声源统一用第五节六种标记，集尾不打标签 |
-
-## 九、交稿自检
-
-交稿前逐项扫一遍。阈值是提示，不是合格线：剧情需要可以更密或更静，但要知道自己越了哪条。全部通过不等于戏好。
-
-| 编号 | 检查 | 阈值 / 处理 |
-|---|---|---|
-| S01 | 每场有场次头 | 缺就按 `1-1 日·内 地点` 补 |
-| S02 | 单集场次 | 超过 6 场，逐场看价值有没有变，没变就并；有变就保留并承担制作成本 |
-| F01 | 每场有 `人物：` | 补齐 |
-| F02 | 每场有 `出场人物：`，且与 `人物：` 一致 | 补齐、对齐 |
-| V01 | 有 `△` 行 | 整集没有 `△`，补表演、空间或转场的可见依据 |
-| V02 | 单条 `△` | 超过约 80 字，拆成更清楚的表演或镜头重点 |
-| T01 | 可见节拍低于七节下限 | 刻意留白可忽略，否则补戏 |
-| T02 | 可见节拍高于七节上限 | 检查是否赶场 |
-| T03 | 台词总字数超七节上限 | 试读确认配音能否放下 |
-| D01 | 单句台词 | 超过约 38 字，试读确认配音、呼吸与对手反应空间 |
-| D02 | 台词正文里的括号语气 | 改为可见动作，或移到角色名后 |
-| C01 | 单场说话人 | 超过 5 位，检查调度、抢话与可懂度 |
-
-另查四项：场号逐集从 1 连续；同一角色全剧同名；同一地点在剧本和资产表里同名（一字不差，“四楼走廊”和“七号楼四楼走廊”算两个名字）；门牌、单号这类号码在剧本和资产表里同一个写法（汉字和阿拉伯数字不混用）。
-
-**自检结果要交出来。** 剧本交稿时，在剧本正文之后另起一行写结果，每项写数字或依据，比如“自检：S01 四场都有场次头；S02 4 场；T01/T02 可见节拍 34（90 秒区间 18–36）；T03 台词约 190 字；D01 最长一句 22 字；F01、F02、C01 未核”。没过的项写原因或已经怎么改；拿不准的写“未核”，不顺手写成“全过”；数字逐行数出来；“约”只用在逐行数过、误差在一成以内的数上，没逐行数就写“未核”，不估一个像样的数。这一行不进剧本正文。
-
-## 十、示例
+## 1. Estructura general
 
 ```text
-第2集
+Episodio 1
 
-2-1 日·内 售票厅
-人物：老陈、小周、值班员
-△老陈把两张票放在台面上，没有推过去。
-小周：你昨晚说没有。
-△老陈看了一眼值班员。
-老陈：现在有了。
-书声："退票须本人持身份证办理"
-△小周把票推回去，手指压着票角。
-小周：那你自己去退。
-△值班员抬头，又低下去。
-值班员（低声）：窗口要关了。
+1-1 Noche·Exterior Bajo el edificio
+Personajes: Chen, Zhou
+△Chen dobla el sobre por la mitad y lo vuelve a meter en el bolsillo.
+Zhou: Llevas tres horas esperando solo para decirme que no hay.
+△Chen se quita la mano del bolsillo y se gira a pulsar el ascensor.
+Chen: Lo que dije es que este dinero no se puede darte delante de ti.
 
-出场人物：老陈、小周、值班员
+En escena: Chen, Zhou
 ```
 
-这一场示范了：场次头、`人物：`、`△` 写可见反应、`书声` 标记、角色名后的短括号，以及用 `△` 承载停顿。
+| Nivel | Cómo se escribe | Función |
+|---|---|---|
+| Episodio | `Episodio 1` en una línea aparte | Divide los episodios |
+| Escena | `1-1 Noche·Exterior Bajo el edificio` | Número de escena + hora + interior/exterior + lugar |
+| Línea de personajes | `Personajes: Chen, Zhou` | Quién sale de verdad en esta escena |
+| Línea de acción | `△…` | Acciones y reacciones visibles y útiles |
+| Línea de diálogo | `Chen: …` | Nombre del personaje + dos puntos + diálogo |
+| Final de escena | `En escena: Chen, Zhou` | Resumen para producción |
+
+Si después del cuerpo del guion hay que poner notas, empieza una línea nueva con `<!-- Fin del guion -->`, para que un «Episodio 3» de las notas no se tome como un episodio nuevo.
+
+## 2. Cabecera de escena
+
+Formato: `n° hora·Interior/Exterior lugar`
+
+| Elemento | Valor |
+|---|---|
+| Número de escena | `n°Episodio-n°Escena`, como `1-1`; correlativo dentro del mismo episodio, sin saltos ni repeticiones; cada episodio empieza de 1 |
+| Hora | Día / Noche / Amanecer / Atardecer |
+| Interior/Exterior | Int / Ext; se juzga por el espacio del plano: rellano, pasillo, ascensor, dentro de un coche, dentro de una tienda, cuentan como int; bajo el edificio, a pie de calle, azotea, cuentan como ext |
+| Lugar | Puede llevar nombre propio, como «bajo el edificio» o «taquilla»; el mismo lugar se llama igual de principio a fin |
+
+Al cambiar de escena se escribe una cabecera nueva; no sustituyas el cambio de escena con «más tarde» o «seguidamente». La cabecera lleva los cuatro elementos completos en una línea y en orden fijo, con `·` entre la hora y el interior/exterior, sin etiquetas como «primera escena» o «escena:».
+
+El mismo lugar lleva el mismo nombre en el guion, la tabla de recursos y los prompts: si en el guion es «bajo el edificio 6», en la tabla de recursos no lo llames «puerta del 402 del edificio 6»; si son realmente dos lugares distintos, abre una escena y un recurso para cada uno.
+
+## 3. Línea de personajes y resumen final
+
+- `Personajes:` lista solo quien **sale de verdad** en la escena; no se listan los que solo se mencionan.
+- El `En escena:` del final coincide con el `Personajes:` de la escena; si producción lo necesita, se añade una nota (como «un actor infantil»).
+- La misma persona lleva un solo nombre en toda la obra; alias y cambios de trato se unifican en la tabla de recursos, no se mezclan en el guion. El nombre del personaje no supera los 12 caracteres.
+
+## 4. Línea de acción
+
+Empieza con `△`, una cosa por línea. **Debe cumplir**: ser visible; si se borra, el juicio o el siguiente paso del personaje cambian.
+
+Se puede escribir: acciones y reacciones (empujar la puerta, soltar, retroceder un paso); objetos y espacio (la carta prensada bajo el vaso, la puerta entreabierta); transiciones (se apaga la luz, el coche sale de cuadro); detalles que sirven de conflicto (una pausa de un segundo antes de firmar).
+
+No se escriba: actividad psicológica («se le cayó el ánimo» → cámbialo por una acción o por dejar de actuar); juicios que la cámara no capta («ella se da cuenta de que miente» → cámbialo por su reacción); lenguaje de cámara (primer plano, acercamiento, corte a); adjetivos de actuación (con enfado, con vergüenza). Las emociones abstractas se traducen siempre en cambios visibles de cuerpo y objetos: la «ira» se escribe como «los nudillos se le ponen blancos, el vaso golpea fuerte la mesa»; la «sorpresa», como «las pupilas se contraen, el expediente se le resbala de las manos». En el drama animado, la emisión de aura, la activación de poderes o las reacciones exageradas (solo si el estilo visual del proyecto lo admite) también se escriben con `△` como formas y efectos de luz visibles en la imagen; no se pegan etiquetas de postproducción como `【特效】` o `【Q版】`.
+
+Si un `△` lleva cinco cosas, divídelo.
+
+## 5. Diálogo y marcas de fuente de sonido
+
+Formato: `Nombre: diálogo`
+
+- Escribe frases que se puedan decir en voz alta; no uses frases escritas largas. Las frases individuales no son demasiado largas; deja espacio al doblaje, a la respiración y a la reacción del interlocutor; en el cortometraje vertical de ritmo rápido los enfrentamientos suelen usar frases de menos de 15 caracteres (el límite duro individual sigue siendo el de D01 en la sección 9, 38 caracteres); una frase de diálogo conviene que haga a la vez «ataque y defensa en el momento + de paso entregue información».
+- El diálogo no explica acciones; las acciones van al `△`. Si después de una frase hace falta una reacción, empieza una línea nueva con `△`. Cada 3–5 frases conviene intercalar una acción visible o un cambio de reacción; no apiles más de diez frases de diálogo seco.
+- El tono se expresa con acciones en lo posible; solo si de verdad no se puede, añade un paréntesis corto **después del nombre del personaje**: `Guardia (en voz baja): La ventanilla va a cerrarse.` No metas el paréntesis dentro del cuerpo del diálogo.
+- **Mesura en monólogos y sonidos en directo**: en el cortometraje realista usa con prudencia `pensamiento` y `voz en off`; prioriza exteriorizar con acciones; en el drama animado puede usarse con moderación `pensamiento` o `voz en off` para acelerar la entrega de información (dentro de una quinta o sexta parte del episodio), pero nunca más de 2 frases seguidas. Los sonidos en directo que impulsan la trama (romper una copa, saltar el cerrojo) se escriben en el `△`; la música se queda para la postproducción; el cuerpo del guion no lleva etiquetas `【BGM】` ni `【音效】`.
+
+**Las marcas de fuente de sonido** se escriben en la posición del nombre del personaje, con un solo juego en toda la obra:
+
+| Marca | Uso |
+|---|---|
+| `voz en off` | Alguien habla sin estar en la imagen |
+| `narrador` | El narrador |
+| `pensamiento` | Monólogo interior del personaje |
+| `voz leída` | Cartas o documentos que se leen en pantalla |
+| `sonido de sistema` | Megafonía, tonos de aviso, avisos electrónicos |
+| `texto en pantalla` | Texto que aparece en pantalla (subtítulos, rótulos, mensajes) |
+
+El texto en pantalla se cita entre comillas dobles, sin traducir ni reescribir: `texto en pantalla: "Mañana se descansa"`.
+
+| Caso | Cómo se escribe |
+|---|---|
+| Dos hablan a la vez | `Zhou, Chen (solapado): …` |
+| Interrumpido | Añade `——` en el punto de interrupción; la frase cortada no lleva punto final |
+| Silencio o pausa | Escribe la pausa visible con `△` («△Chen no contesta y da una vuelta al vaso»), no escribas «(silencio)» |
+| Teléfono, walkie-talkie, megafonía | Según la marca de fuente (`voz en off` / `sonido de sistema`); la reacción del otro lado se escribe con `△` |
+
+## 6. Cómo se escriben varios episodios
+
+- Un episodio por bloque `Episodio N`; la numeración de escenas de cada episodio empieza de 1; no se continúa la numeración entre episodios.
+- **Las 3 primeras líneas entran directamente en la acción**: el primer `△` y la primera frase continúan el gancho del episodio anterior o abren el conflicto del momento; no se escriben transiciones inválidas como saludar al entrar o conversar al sentarse. Una acción que continúa entre episodios se repite en el siguiente con su estado inicial; no se asume que el lector lo recuerde.
+- El final del episodio es la última línea de la última escena: para en una acción que no cae, en una frase-bomba recién lanzada o en una reacción brusca, dejando el problema al que el personaje tendrá que enfrentarse en su siguiente paso; no escribas resúmenes ni exclamaciones, ni añadas `【切黑】`, `【卡点】` ni una «explicación del suspense».
+
+## 7. Estimación de duración
+
+Solo cuando hay sinopsis y aún no hay detalles, usa esta tabla para estimar el ritmo; con diálogo y acciones completos, suma punto por punto según el despliegue real. Ritmo visible = cada `△`, cada frase de diálogo y cada marca de fuente cuentan como un tiempo; en el recuento de caracteres de diálogo no se cuentan puntuación ni paréntesis.
+
+| Duración | Tiempos visibles | Límite de caracteres de diálogo (aprox.) |
+|---|---|---|
+| 60 segundos | 12–24 | 300 |
+| 90 segundos | 18–36 | 440 |
+| 120 segundos | 24–48 | 580 |
+| 180 segundos | 36–72 | 850 |
+| 240 segundos | 48–96 | 1100 |
+
+Si los tiempos están por debajo del rango, normalmente es que alguna escena se ha reducido a una frase; si están por encima, comprueba si se van de prisa. Contando los `△`, el texto completo de un episodio de cortometraje vertical de 60–120 segundos suele llevar entre 300 y 550 caracteres (el diálogo ocupa entre seis y siete décimas); el de un drama animado de 90–180 segundos, entre 400 y 750.
+
+## 8. Errores de formato frecuentes
+
+| Error | Corrección |
+|---|---|
+| Escribir el storyboard en el guion (número de plano, tamaño de plano, movimiento) | Bórralo y móvelo al diseño de planos; en el guion solo quedan las acciones visibles |
+| Diálogos con trozos de acción dentro | Divídelos en líneas `△` |
+| Un `△` con cinco cosas | Divídelo en varias líneas, una por cambio visible |
+| Número de escena con saltos o repeticiones | Reordénalo en secuencia |
+| `Personajes:` con quien no sale | Deja solo a quien sale de verdad |
+| Sustituir el cambio de escena con «más tarde» o «seguidamente» | Escribe la cabecera de escena nueva |
+| Paréntesis de dirección de actuación dentro del cuerpo del diálogo | Cámbialo por acción o muévelo al paréntesis corto tras el nombre |
+| Texto en pantalla escrito parafraseado | Conserva el original entre comillas |
+| Colar `【特写】【BGM】【音效】【卡点】` o `【OS】` | Tamaño de plano y movimiento al storyboard, música a la postproducción, sonidos en directo al `△`, fuentes unificadas con las seis marcas de la sección 5, y sin etiquetas al final del episodio |
+
+## 9. Autochequeo de entrega
+
+Antes de entregar, repasa punto por punto. Los umbrales son pistas, no una línea de aprobación: la trama puede necesitar más densidad o más calma, pero sabe qué umbral estás cruzando. Que pase todo no significa que la escena esté bien.
+
+| Código | Comprobación | Umbral / tratamiento |
+|---|---|---|
+| S01 | Cada escena tiene cabecera | Si falta, complétala como `1-1 Día·Int lugar` |
+| S02 | Escenas por episodio | Más de 6 escenas: revisa escena por escena si el valor ha cambiado; si no cambió, únelas; si cambió, consérvalas y asume el coste de producción |
+| F01 | Cada escena tiene `Personajes:` | Complétalo |
+| F02 | Cada escena tiene `En escena:`, y coincide con `Personajes:` | Complétalo y alinéalo |
+| V01 | Hay líneas `△` | Si el episodio entero no tiene ninguna, añade justificación visible de actuación, espacio o transición |
+| V02 | Un `△` individual | Si supera unos 80 caracteres, divídelo en actuación o prioridad de plano más claras |
+| T01 | Tiempos visibles por debajo del mínimo de la sección 7 | El blanco intencional se puede ignorar; en caso contrario, añade escena |
+| T02 | Tiempos visibles por encima del máximo de la sección 7 | Comprueba si se va de prisa |
+| T03 | Total de caracteres de diálogo por encima del máximo de la sección 7 | Lee en voz alta para confirmar si el doblaje lo admite |
+| D01 | Frase de diálogo individual | Si supera unos 38 caracteres, lee en voz alta para confirmar espacio de doblaje, respiración y reacción |
+| D02 | Paréntesis de tono en el cuerpo del diálogo | Cámbialo por acción visible o muévelo tras el nombre |
+| C01 | Quienes hablan en una escena | Más de 5: revisa la puesta en escena, los solapamientos y la inteligibilidad |
+
+Además, comprueba cuatro cosas: la numeración de escenas empieza en 1 y es correlativa en cada episodio; el mismo personaje se llama igual en toda la obra; el mismo lugar se llama igual en el guion y en la tabla de recursos (carácter por carácter; «pasillo de la cuarta planta» y «pasillo de la cuarta planta del edificio 7» cuentan como dos nombres); los números como puertas o pedidos llevan la misma escritura en el guion y en la tabla de recursos (sin mezclar cifras en caracteres chinos con cifras arábigas).
+
+**Los resultados del autochequeo se entregan.** Al entregar el guion, en una línea aparte después del cuerpo escribe el resultado; cada ítem con su número o justificación, por ejemplo: «autochequeo: S01 las cuatro escenas tienen cabecera; S02 4 escenas; T01/T02 tiempos visibles 34 (rango de 90 s: 18–36); T03 diálogo aprox. 190 caracteres; D01 frase más larga 22 caracteres; F01, F02, C01 sin verificar». En los ítems que no pasen, escribe el motivo o cómo se ha corregido; lo que no te cuadre escribe «sin verificar»; no lo dejes como «todo correcto»; los números se cuentan línea por línea; «aprox.» solo se usa en números contados línea por línea con un margen inferior al 10 %; si no los has contado, escribe «sin verificar» y no estimes una cifra presentable. Esta línea no entra en el cuerpo del guion.
+
+## 10. Ejemplo
+
+```text
+Episodio 2
+
+2-1 Día·Int Taquilla
+Personajes: Chen, Zhou, Guardia
+△Chen deja dos billetes en el mostrador y no los acerca.
+Zhou: Anoche dijiste que no.
+△Chen le echa un vistazo al guardia.
+Chen: Ahora sí.
+voz leída: "Para devolver el billete hay que presentar el DNI en persona"
+△Zhou devuelve el billete presionando con los dedos la esquina.
+Zhou: Entonces devuélvelo tú.
+△El guardia levanta la cabeza y la vuelve a bajar.
+Guardia (en voz baja): La ventanilla va a cerrarse.
+
+En escena: Chen, Zhou, Guardia
+```
+
+Esta escena demuestra: la cabecera de escena, `Personajes:`, el `△` con reacciones visibles, la marca `voz leída`, el paréntesis corto tras el nombre del personaje y el uso de `△` para las pausas.

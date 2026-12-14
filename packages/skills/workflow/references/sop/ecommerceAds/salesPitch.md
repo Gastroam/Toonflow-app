@@ -1,126 +1,126 @@
-# 带货口播
+# Voz en off de venta
 
-卖的不是参数，是**"我信这个人"**：我为什么用它、我踩过什么坑、你现在该不该买。人是主角，产品是证据。判据：把产品换成同类竞品，这条脚本还成立吗？成立，写的是人；不成立，写的是参数，回 `productVideo.md`。
+Lo que se vende no son parámetros; es **«confío en esta persona»**: por qué lo uso yo, en qué me he equivocado, si deberías comprarlo ahora. La persona es la protagonista; el producto es la prueba. Criterio: si cambias el producto por otro de la misma categoría, ¿este guion sigue en pie? Si sigue, estás escribiendo de la persona; si no, estás escribiendo parámetros; vuelve a `productVideo.md`.
 
-## 一、适用 / 不适用
+## 1. Aplicable / No apliclicable
 
-- 适用：达人、店主、素人对镜头口播带货；短视频挂车、私域推荐；一个主讲人 + 1–3 件产品。
-- 不适用：无真人的纯产品展示 → `productVideo.md`；以 3 秒拦截为唯一目标的投流素材 → `feedAds.md`；品牌定调 → `brandAds.md`；不带货的知识输出 → `educationalVideos/scienceExplainer.md`；从直播回放里剪 → `livestreamClips.md`。
-- **前提：主讲人是真人还是数字人，先定死。** 数字人要在前 3 秒让人看出这是账号的固定形象，不能像某位真人，也不能声称"亲测""我用了三年"。
+- Aplicable: creadores, dueños de tienda y gente común hablando a la cámara para vender; vídeos cortos con carrito, recomendación en círculo cerrado; un orador principal + 1–3 productos.
+- No apliclicable: exhibición pura de producto sin persona → `productVideo.md`; material de campaña cuyo único objetivo es interceptar en 3 segundos → `feedAds.md`; fijar tono de marca → `brandAds.md`; salida de conocimiento sin venta → `educationalVideos/scienceExplainer.md`; recortado de retransmisión en vivo → `livestreamClips.md`.
+- **Premiso: el orador es persona real o digital, se fija de una vez.** El digital debe hacer ver en los primeros 3 segundos que es la imagen fija de la cuenta; no puede parecer una persona real ni afirmar «probado por mí», «lo llevo tres años».
 
-## 二、开工必问
+## 2. Preguntas obligatorias al empezar
 
-一次一个，每个给两个具体选项。
+Una a vez; cada una con dos opciones concretas.
 
-1. **谁在说？** "你本人出镜，还是账号的固定主播或数字人？"——决定做不做人物板，也决定"亲测"能不能说。
-2. **说给谁听？** "经常加班到凌晨的运营，还是娃刚上幼儿园、手头紧的宝妈？"——身份越具体，前 5 秒越抓人。
-3. **只推一件，还是几件里挑一件重点讲？**——超过 3 件必须拆条，一条只卖一个决定。
-4. **有什么能当场验证的东西？** "温度计、秒表、称、检测报告——哪个能拍进画面？"——没有可验证证据，只能靠喊。
-5. **落地动作是什么？** "小黄车、评论区暗号，还是直播间几点？"——只能有一个。
+1. **¿Quién habla?** «¿Tú en persona, o el presentador fijo de la cuenta o el digital?» — decide si se hace lámina de personaje y también si se puede decir «probado por mí».
+2. **¿A quién se le habla?** «¿A personal de operaciones que hace horas extras hasta de madrugada, o a madres con el niño recién en guardería y ajustadas de dinero?» — cuanto más concreta la identidad, más enganchan los primeros 5 segundos.
+3. **¿Se empuja uno solo, o de varios se elige uno para hablar en profundidad?** — con más de 3 hay que partir la pieza; una pieza, una decisión.
+4. **¿Qué hay que se pueda verificar en el momento?** «Termómetro, cronómetro, báscula, informe de análisis — ¿cuál se puede filmar?» — sin prueba verificable, solo se puede gritar.
+5. **¿Cuál es la acción de aterrizaje?** «Carrito, palabra clave en comentarios o la hora del directo» — solo puede haber una.
 
-"你看着办"就落：本人出镜、单一身份标签、一件主推、一个可验证证据、一个购物车指令，说明可推翻。
+Si dice «hazlo tú», se anota: en persona, una sola etiqueta de identidad, un producto principal empujado, una prueba verificable, una instrucción de carrito; indicando que se puede descartar.
 
-## 三、规格
+## 3. Especificaciones
 
-| 项 | 出发值 | 备注 |
+| Elemento | Valor de partida | Nota |
 |---|---|---|
-| 时长 | 30–90 秒，常见 30–60 秒 | 低于 20 秒讲不完 |
-| 单条产品数 | 1 件（最多 3 件，须同一决策） | 多品拆条 |
-| 台词密度 | 每秒 4–5 字 | 超过 6 字每秒，听不清也看不过来 |
-| 字幕 | 全程硬字幕，一屏一行 | 静音可读 |
+| Duración | 30–90 segundos; lo habitual 30–60 | Por debajo de 20 no da tiempo a contar |
+| Productos por pieza | 1 (como máximo 3, con la misma decisión) | Varios productos, se parte la pieza |
+| Densidad de diálogo | 4–5 caracteres por segundo | Más de 6 por segundo ni se oye ni se lee |
+| Subtítulos | Subtítulo fijo en todo el recorrido; una línea por pantalla | Legible en mudo |
 
-## 四、结构
+## 4. Estructura
 
-60 秒基准，前 8 秒决定生死：
+Referencia de 60 segundos; los primeros 8 segundos deciden la vida o muerte:
 
-| 段落 | 时长 | 占比 | 这一段要完成什么 |
+| Tramo | Duración | Proporción | Qué debe completar este tramo |
 |---|---|---|---|
-| 认知冲突 | 0–3 秒 | 0–5% | 一句反常识的话或一个反常画面，破掉"广告"预期；不说"大家好、今天推荐" |
-| 身份锚定 | 3–8 秒 | 5–13.3% | 点名一个人群标签（职业 + 状态 + 痛点细节），让目标人认领自己 |
-| 痛点三连 | 8–25 秒 | 13.3–41.7% | "你有没有…→ 结果导致…→ 现在终于…"，用场景不用参数 |
-| 可验证证据 | 25–52 秒 | 41.7–86.7% | 一个能当场看见的测试（读数、计时、称重、对比）；小而真胜过大而空 |
-| 零思考指令 | 52–60 秒 | 86.7–100% | 一个动作 + 一个可见利益，路径唯一 |
+| Conflicto cognitivo | 0–3 s | 0–5 % | Una frase anticonvencional o una imagen anómala; rompe la expectativa de «anuncio»; sin «hola a todos, hoy os recomiendo» |
+| Anclaje de identidad | 3–8 s | 5–13.3 % | Nombra una etiqueta de público (oficio + estado + detalle de dolor), que el objetivo se reclame |
+| Trío de puntos de dolor | 8–25 s | 13.3–41.7 % | «¿Te ha pasado que… → el resultado fue… → y ahora por fin…»; con escena, no con parámetros |
+| Prueba verificable | 25–52 s | 41.7–86.7 % | Un test que se puede ver en el momento (lectura, tiempo, peso, comparación); pequeño y gana a grande y vacío |
+| Instrucción sin pensar | 52–60 s | 86.7–100 % | Una acción + un beneficio visible; camino único |
 
-30 秒版：0–2 / 2–5 / 5–12 / 12–26 / 26–30 秒。
+Versión de 30 segundos: 0–2 / 2–5 / 5–12 / 12–26 / 26–30 segundos.
 
-变体策略：痛点、证据、指令三段不动，只换前两段做 3–5 个开头测人群。
+Estrategia de variantes: los tramos de punto de dolor, prueba e instrucción no se tocan; solo se cambian los dos primeros para hacer 3–5 aperturas y probar público.
 
-## 五、资产清单
+## 5. Lista de recursos
 
-| 资产 | 要不要 | 必须做板 | 说明 |
+| Recurso | Sí o no | Hay que hacer lámina | Nota |
 |---|---|---|---|
-| 主讲人 | 必须 | 是（角色板） | 真人出镜时实拍；数字人做原创形象板，跨条复用 |
-| 主讲人服装变体 | 换季、换人设才要 | 每变体一板 | 从上一状态改 |
-| 产品 | 必须 | 是（2×2 道具板） | 证据镜头要看清结构 |
-| 验证工具 | 有证据段就要 | 否 | **证据镜头必须实拍，读数不得由生成产出** |
-| 生活场景 | 至少 1 个 | 建议 | 家、工位、车内；真实环境光 |
+| Orador principal | Obligatorio | Sí (lámina de personaje) | Con persona real, rodaje; con digital, lámina de imagen original, reutilizada entre piezas |
+| Variantes de ropa del orador | Solo al cambiar de temporada o de personaje | Una lámina por variante | Se cambian desde el estado anterior |
+| Producto | Obligatorio | Sí (lámina de utilería 2×2) | Los planos de prueba deben ver la estructura |
+| Herramientas de verificación | Si hay tramo de prueba | No | **El plano de prueba debe ser rodaje real; la lectura no la puede producir la generación** |
+| Escenas de vida | Al menos 1 | Recomendado | Casa, puesto, interior de coche; luz real de entorno |
 
-## 六、方法论调用
+## 6. Invocación de metodología
 
-以下文件都在 `references/methods/`。
+Los siguientes archivos están en `references/methods/`.
 
-| 阶段 | 读 | 本类目怎么用 |
+| Fase | Leer | Cómo lo usa esta categoría |
 |---|---|---|
-| S1 | [脚本与口播](../../methods/scriptsAndNarration.md) 一、三、四、八 | 先写逐字稿，再标时间码，再决定切几镜；拆成 8–15 字短句，念一遍计时，超时砍句子不砍信息 |
-| S2–S3 | [资产设计](../../methods/assetDesign.md) 四（角色板）、五、六 | 数字人板重点测"不同动作、景别下认不认得出" |
-| S4 | [分段与装配](../../methods/segmentationAndAssembly.md) 四（一个说话人一个切分点）；[表演与动作](../../methods/actingAndMovement.md) 四、五、六；[声音](../../methods/sound.md) 四、五；[结构规则/minimax_h3](../../methods/formatRules/minimaxH3.md) 六 | 一句台词一镜；口型镜不做大动作；每镜 2–5 个微动作（抬眼、点头、手抬起）；产品特写单独出，不和人脸同镜抢焦；锁死同一张脸、同一件衣、同一间屋 |
-| S5 | [生成与返修](../../methods/generationAndRevision.md) 一、三 | 先出前 8 秒，不对就停，别往下批量 |
-| S6 | [声音](../../methods/sound.md) 九；[脚本与口播](../../methods/scriptsAndNarration.md) 六 | 真声优先；TTS 逐句调停顿与重音；字幕与台词逐字对齐；音乐压在人声下 |
+| S1 | [Guion y voz en off](../../methods/scriptsAndNarration.md) 1, 3, 4, 8 | Primero el guion literal; después marca los códigos de tiempo; después decide en cuántos planos se corta; se parte en frases cortas de 8–15 caracteres; se lee en voz alta cronometrando; si se pasa de tiempo, se cortan frases, no información |
+| S2–S3 | [Diseño de recursos](../../methods/assetDesign.md) 4 (lámina de personaje), 5, 6 | La lámina del digital se prueba sobre todo en «¿se reconoce bajo distintas acciones y tamaños de plano?» |
+| S4 | [Segmentación y montaje](../../methods/segmentationAndAssembly.md) 4 (un hablante, un punto de división); [Actuación y acción](../../methods/actingAndMovement.md) 4, 5, 6; [Sonido](../../methods/sound.md) 4, 5; [Reglas de formato/minimax_h3](../../methods/formatRules/minimaxH3.md) 6 | Una frase, un plano; en los planos de labios no hay acciones grandes; en cada plano 2–5 microacciones (mirar arriba, asentir, levantar la mano); el primer plano del producto va aparte, sin pelearse el foco con la cara; se clava la misma cara, la misma ropa, la misma habitación |
+| S5 | [Generación y retrabajo](../../methods/generationAndRevision.md) 1, 3 | Primero los primeros 8 segundos; si no está bien, para; no produzcas en lote |
+| S6 | [Sonido](../../methods/sound.md) 9; [Guion y voz en off](../../methods/scriptsAndNarration.md) 6 | Voz real con prioridad; con TTS se ajustan pausas y acentos frase a frase; subtítulo y diálogo alineados letra por letra; la música por debajo de la voz |
 
-本类目用不上：故事与剧作。
+Los métodos que esta categoría no usa: Historia y dramaturgia.
 
-## 七、制作流程
+## 7. Flujo de producción
 
-| 阶段 | 本类目做什么 | 产出 |
+| Fase | Qué hace esta categoría | Resultado |
 |---|---|---|
-| S0 | 定主讲人身份、时长与证据方式 | 规格 + 约束 |
-| S1 | 逐字稿 → 时间码 → 开头变体 | 逐字稿 + 开头矩阵 |
-| S2 | 主讲人、产品、验证工具、场景盘点 | 资产表 |
-| S3 | 人物板 + 产品板 | 已采用资产 |
-| S4 | 一句一镜，口型镜与产品镜分开 | 分镜提示词 |
-| S5 | 前 8 秒先跑通再批量；证据镜实拍叠入 | 粗剪 |
-| S6 | 配音、字幕、混音 | 混音版 |
-| S7 | 按第八节验收；静音只看字幕测一遍 | 主版 + 开头变体 |
+| S0 | Fija identidad del orador, duración y forma de la prueba | Especificaciones + restricciones |
+| S1 | Guion literal → códigos de tiempo → variantes de apertura | Guion literal + matriz de aperturas |
+| S2 | Inventario de orador, producto, herramientas de verificación y escenas | Tabla de recursos |
+| S3 | Lámina de personaje + lámina del producto | Recursos adoptados |
+| S4 | Una frase, un plano; planos de labios y de producto por separado | Prompts de storyboard |
+| S5 | Primero los primeros 8 segundos; los planos de prueba en rodaje real, superpuestos | Montaje bruto |
+| S6 | Doblaje, subtítulos, mezcla | Versión mezclada |
+| S7 | Aceptación según la sección 8; prueba en mudo solo con subtítulos | Versión principal + variantes de apertura |
 
-## 八、验收清单
+## 8. Lista de aceptación
 
-- [ ] 前 3 秒没有"大家好、今天给大家推荐"
-- [ ] 3–8 秒里有一个具体到职业和状态的人群标签
-- [ ] 痛点段是场景，不是参数罗列
-- [ ] 有一个能当场看见读数的证据镜头，且是实拍
-- [ ] 结尾只有一个动作指令
-- [ ] 全程同一张脸、同一件衣服、同一间屋
-- [ ] 台词与口型对得上
-- [ ] 静音看字幕能看懂在卖什么、卖给谁
-- [ ] 字幕无错字（人名、品牌名、规格数字重点核）
+- [ ] En los primeros 3 segundos no hay «hola a todos, hoy os recomiendo»
+- [ ] Entre 3 y 8 segundos hay una etiqueta de público concreta en oficio y estado
+- [ ] El tramo de puntos de dolor es escena, no lista de parámetros
+- [ ] Hay un plano de prueba con lectura visible y es rodaje real
+- [ ] Al final, una sola instrucción de acción
+- [ ] Toda la pieza, la misma cara, la misma ropa, la misma habitación
+- [ ] El diálogo y los labios cuadran
+- [ ] Visto en mudo con subtítulos se entiende qué se vende y a quién
+- [ ] Subtítulos sin errores (nombres, marcas y cifras de especificación verificados con especial cuidado)
 
-## 九、常见失败与修法
+## 9. Fallos frecuentes y arreglos
 
-| 症状 | 原因 | 修法 |
+| Síntoma | Causa | Arreglo |
 |---|---|---|
-| 前 3 秒就掉人 | 开头在自我介绍或报产品名 | 换成反常识断言或反常画面；把"我"换成"你" |
-| 像念稿不像说话 | 逐字稿是书面语、句子太长 | 拆短句，加口语连接词，念一遍删拗口处 |
-| 有流量没转化 | 证据太虚，或指令太绕 | 换可验证证据；指令压到一个动作 + 一个可见利益 |
-| 一条塞三件货 | 想一次讲完 | 拆条，每条一个决策 |
-| 读数镜被快切切没了 | 节奏太快 | 读数镜停留 ≥ 2 秒，字幕同步打出数字 |
-| 口播只喊空话"最健康""零涂层最安全" | 没给可见证据 | 换成能当场验证、而且真的当场验证过的事实，比如把测试过程完整拍进画面 |
+| Se pierde gente en los primeros 3 segundos | La apertura es presentación propia o nombre del producto | Cámbialo por una afirmación anticonvencional o una imagen anómala; cambia «yo» por «tú» |
+| Suena a leer guion, no a hablar | El guion literal es registro culto y frases largas | Parte en frases cortas, añade nexos coloquiales; léelo en voz alta y borra lo trabado |
+| Hay tráfico pero no conversión | La prueba es demasiado vaga o la instrucción es enredada | Cambia a prueba verificable; comprime la instrucción a una acción + un beneficio visible |
+| Una pieza con tres productos | Se quiso contar todo de una vez | Parte la pieza; una pieza, una decisión |
+| El plano de la lectura lo borra un corte rápido | El ritmo es demasiado rápido | El plano de lectura se queda ≥ 2 segundos; el subtítulo saca la cifra en sincronía |
+| La voz en off solo grita vacío («lo más sano», «cero recubrimiento, lo más seguro») | No se dio prueba visible | Cambia a un hecho que se pueda verificar en el momento y que de verdad se haya verificado; por ejemplo, filmar completo el proceso de prueba |
 
-## 十、示例
+## 10. Ejemplo
 
-示例只演示用法，不是模板，项目内容按实际写。
+El ejemplo solo demuestra el uso; no es una plantilla; el contenido del proyecto se escribe según lo real.
 
-- 需求："我是店主，自己出镜卖一口不粘炒锅。"
-- 落值：店主本人出镜（可以说亲测）；60 秒；一件主推；证据是"钢丝球擦 100 下后煎蛋不粘"；落地动作是购物车。
-- 一句话：把锅换成别家的，这条脚本就不成立——因为证据是她当场擦的那 100 下。
+- Requisito: «soy dueña de tienda y salgo yo a vender una sartén antiadherente.»
+- Valores fijados: la dueña en persona (puede decir «probado por mí»); 60 segundos; un producto empujado; la prueba es «tras frotar 100 veces con estropajo de acero, el huevo no se pega»; acción de aterrizaje: el carrito.
+- Frase: si cambias la sartén por otra de la marca, este guion ya no se sostiene — porque la prueba son esos 100 frotamientos que ella hace en el momento.
 
-逐字稿（节选，一句一镜）：
+Guion literal (extracto, un plano por frase):
 
-| 时间 | 镜号 | 台词 | 画面 |
+| Tiempo | N.º | Diálogo | Imagen |
 |---|---|---|---|
-| 0–3 秒 | 1 | "我拿钢丝球擦了这口锅一百下。" | 她举着钢丝球，锅在灶上 |
-| 3–8 秒 | 2 | "一个人租房、下班只想十分钟搞定晚饭的，听我说完。" | 中景，她看镜头 |
-| 8–25 秒 | 3–5 | "煎个蛋粘一锅底——洗锅洗到不想做饭——后来我换了这口。" | 三镜：粘锅的旧锅、水池里的碗、她把新锅放上灶 |
-| 25–52 秒 | 6–9 | "擦完一百下，不放油，打个蛋……你看，自己滑出来了。" | 计数字幕从 1 跳到 100；蛋滑出锅的特写停留 2 秒 |
-| 52–60 秒 | 10 | "左下角小黄车，今天下单送一把木铲。" | 她指向画面左下角 |
+| 0–3 s | 1 | «He frotado esta sartén cien veces con estropajo de acero.» | Ella sostiene el estropajo; la sartén en el fuego |
+| 3–8 s | 2 | «Si alquilas, y a las diez de la noche solo quieres resolver la cena en diez minutos, escúchame hasta el final.» | Plano medio; ella mira a la cámara |
+| 8–25 s | 3–5 | «Un huevo se pega al fondo → lavar la sartén hasta que ya no quieres cocinar → después cambié a esta.» | Tres planos: la sartén vieja pegada, los platos en el fregadero, ella pone la nueva en el fuego |
+| 25–52 s | 6–9 | «Después de cien frotamientos, sin aceite, rompo un huevo… mira, sale solo.» | El subtítulo de conteo salta de 1 a 100; el huevo resbalando, primer plano que se queda 2 segundos |
+| 52–60 s | 10 | «El carrito de la esquina inferior izquierda; hoy al pedir, regalo una espátula de madera.» | Ella señala la esquina inferior izquierda de la imagen |
 
-最容易错的一处：为了显得自然把擦锅的过程剪成三秒快切。观众要看见擦了很多下，计数字幕和停留时间都不能省。
+Lo más fácil de fallar: por parecer natural, cortar el proceso de frotar en tres segundos de corte rápido. El espectador tiene que ver que se frotó muchas veces; ni el subtítulo de conteo ni el tiempo de permanencia se pueden ahorrar.

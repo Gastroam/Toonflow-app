@@ -1,135 +1,135 @@
-# 单元情景剧
+# Comedia de situaciones por episodios
 
-每集一个独立故事，观众随便挑一集都能进来。撑住一整季的是**固定人物 + 固定空间 + 固定规则**，不是一条主线。
+Cada episodio es una historia independiente; el espectador puede entrar por cualquier episodio. Lo que sostiene una temporada entera es **personaje fijo + espacio fijo + regla fija**, no una línea principal.
 
-## 一、适用 / 不适用
+## 1. Aplicable / No apliclicable
 
-- 适用：情景喜剧、家庭单元剧、职场单元剧、志怪民俗单元剧（一事一单元）。一季 10–20 个单元，一个单元 1–3 集；目的是让人笑着（或疼一下）看完，下一集还愿意来。
-- 不适用：有主线贯穿、必须按顺序看 → `portraitDrama.md` / `landscapeDrama.md`；有分支要观众选 → `interactiveDrama.md`；静帧加位移 → `motionComic.md`；一集只讲一个知识点 → `educationalVideos/scienceExplainer.md`。
-- **一句话判据：把任意一集抽掉，整季还成立吗？** 成立才是单元剧；不成立就是连续剧。
+- Aplicable: comedia de situaciones, comedia familiar por episodios, laboral por episodios, extraños y folclore por episodios (un asunto por unidad). Una temporada de 10–20 unidades; una unidad de 1–3 episodios; el objetivo es que la gente termine riendo (o doliéndose un poco) y quiera volver al siguiente.
+- No apliclicable: hay una línea principal que recorre todo y hay que ver en orden → `portraitDrama.md` / `landscapeDrama.md`; hay ramas que el espectador elige → `interactiveDrama.md`; fotogramas fijos con desplazamiento → `motionComic.md`; un episodio explica un solo concepto → `educationalVideos/scienceExplainer.md`.
+- **Criterio en una frase: si quitas cualquier episodio, ¿la temporada entera se sigue sosteniendo?** Si se sostiene, es por episodios; si no, es en cadena.
 
-## 二、开工必问
+## 2. Preguntas obligatorias al empezar
 
-一次一个，已知的跳过。
+Una a vez; las conocidas se saltan.
 
-1. 固定下来的是什么：**一个空间**（家、办公室、小店）、**一组人**，还是**一条规则**（每集来一件邪物、一个客人、一桩投诉）？——这是整季的"单元引擎"，定不下来别写第二集。
-2. 一集多长、一季几个单元？——决定每个单元能装几场、要备多少道具。
-3. 这一集结束，**什么变了一格**：关系、位置，还是信息？——只把事办完、什么都不变的单元，观众记不住。
-4. 观众在哪一下笑出来（或疼一下）？——说不出来就还没有戏，只有情节。
+1. ¿Qué queda fijado: **un espacio** (casa, oficina, tienda pequeña), **un grupo de gente** o **una regla** (cada episodio llega un objeto extraño, un cliente, una queja)? — este es el «motor de unidades» de la temporada; si no se fija, no escribas el segundo episodio.
+2. ¿Cuánto dura un episodio y cuántas unidades tiene una temporada? — decide cuántas escenas cabe en cada unidad y cuánta utilería preparar.
+3. Al terminar este episodio, **¿qué se movió una casilla**: relación, posición o información? — las unidades que solo resuelven el asunto y no cambian nada, el espectador no las recuerda.
+4. ¿En qué punto se ríe (o duele) el espectador? — si no puedes decirlo, aún no hay escena; solo hay trama.
 
-问两次还是"都行"，落保守值：单集 4 分钟、一季 12 个单元，说明可推翻；单元引擎与情绪落点问不出来，给两版具体的让他挑。
+Si tras dos preguntas sigue con «lo que sea», valor conservador: episodio de 4 minutos, 12 unidades por temporada, indicando que se puede descartar; si no se puede preguntar el motor de unidades ni el punto emocional, da dos versiones concretas para que elija.
 
-## 三、规格
+## 3. Especificaciones
 
-| 项 | 出发值 | 备注 |
+| Elemento | Valor de partida | Nota |
 |---|---|---|
-| 单集时长 | 3–5 分钟，主推 4 分钟 | 全季一套时长 |
-| 单元 / 集数 | 一季 10–20 个单元，一个单元 1–3 集 | 一个单元讲完一件事，不留跨集主线 |
-| 单集场次 | ≤ 3 场，同一固定空间 | 场次一多，固定空间的红利就没了 |
-| 固定场景 | 一季 1–2 个主场景母版 | 换地点＝换一季，不是换一集 |
-| 条数 | 单集时长 ÷ 所选模型单次上限，向上取整 | 条数决定排期，不决定结构 |
+| Duración por episodio | 3–5 minutos; el empujón, 4 minutos | Un solo criterio de duración para toda la temporada |
+| Unidades / episodios | Temporada de 10–20 unidades; una unidad de 1–3 episodios | Una unidad cuenta una cosa; sin línea principal entre episodios |
+| Escenas por episodio | ≤ 3 escenas, en el mismo espacio fijo | Con muchas escenas se pierde la ventaja del espacio fijo |
+| Escenarios fijos | 1–2 plantillas de escenario principal por temporada | Cambiar de sitio = cambiar de temporada, no de episodio |
+| Número de piezas | Duración del episodio ÷ límite por generación del modelo, redondeado hacia arriba | El número de piezas decide el calendario; no la estructura |
 
-## 四、结构
+## 4. Estructura
 
-一集 4 分钟：
+Episodio de 4 minutos:
 
-| 段落 | 时长 | 占比 | 这一段要完成什么 |
+| Tramo | Duración | Proporción | Qué debe completar este tramo |
 |---|---|---|---|
-| 冷开场 | 0:00–0:20 | 0–8.3% | 直接进一件反常的事；不上集回顾、不解释人物关系、不打剧名卡 |
-| 单元问题成立 | 0:20–0:50 | 8.3–20.8% | 谁想要什么、谁不让、为什么偏偏今天；不用记前情也跟得上 |
-| 试错两轮 | 0:50–2:40 | 20.8–66.7% | 两个办法各失败一次；每次失败改掉一样东西（筹码、信息、位置） |
-| 结算 | 2:40–3:40 | 66.7–91.7% | 有人付了代价、关系变了一格；笑点和痛点都落在动作上 |
-| 回稳态留钩 | 3:40–4:00 | 91.7–100% | 空间复原到开场状态，留一件"这一集才知道的事" |
+| Frío | 0:00–0:20 | 0–8.3 % | Directo a un asunto anómalo; sin repaso del anterior, sin explicar relaciones, sin tarjeta de título |
+| El problema de la unidad se plantea | 0:20–0:50 | 8.3–20.8 % | Quién quiere qué, quién no deja, por qué justamente hoy; se sigue sin recordar lo anterior |
+| Dos rondas de prueba y error | 0:50–2:40 | 20.8–66.7 % | Dos métodos fallan uno cada vez; cada fallo cambia algo (fichas, información, posición) |
+| Balance | 2:40–3:40 | 66.7–91.7 % | Alguien paga un precio, la relación se mueve una casilla; el chiste y el punto de dolor caen en la acción |
+| Vuelta al estado y gancho | 3:40–4:00 | 91.7–100 % | El espacio vuelve al estado de apertura; se deja «una cosa que solo se sabe en este episodio» |
 
-3 分钟版：0:00–0:15 / 0:15–0:45 / 试错一轮 0:45–1:55 / 1:55–2:45 / 2:45–3:00。5 分钟版：0:00–0:25 / 0:25–1:00 / 1:00–3:30 / 3:30–4:40 / 4:40–5:00。
+Versión de 3 minutos: 0:00–0:15 / 0:15–0:45 / una ronda de prueba 0:45–1:55 / 1:55–2:45 / 2:45–3:00. Versión de 5 minutos: 0:00–0:25 / 0:25–1:00 / 1:00–3:30 / 3:30–4:40 / 4:40–5:00.
 
-**系列层靠三样**：固定搭配（一组人怎么凑在一起，这是观众回来的理由）；运行规则（每单元按同一逻辑启动，能写在一张卡片上，如"邪物出现 → 欲望冲突 → 因果闭环"）；内容土壤（一类能持续长出新故事的题材资源，土壤不够，第 6 集就开始重复）。
+**La serie se sostiene con tres cosas**: la pareja fija (cómo se junta ese grupo de gente; esta es la razón por la que el espectador vuelve); la regla de funcionamiento (cada unidad arranca con la misma lógica, escribible en una tarjeta, como «aparece el objeto extraño → conflicto de deseo → cierre causal»); el suelo de contenido (un recurso de temas que puede seguir brotando historias nuevas; si el suelo no alcanza, desde el episodio 6 empieza a repetirse).
 
-三条硬约束：单集 ≤ 3 场；一季固定场景 1–2 个；笑点、痛点落在可见动作或物件上，不靠台词解释"这很好笑"。
+Tres restricciones duras: episodio ≤ 3 escenas; por temporada 1–2 escenarios fijos; los chistes y los puntos de dolor caen en acciones u objetos visibles; no se apoya en el diálogo que explique «qué gracioso».
 
-## 五、资产清单
+## 5. Lista de recursos
 
-| 类型 | 数量 | 必须做板 | 说明 |
+| Tipo | Cantidad | Hay que hacer lámina | Nota |
 |---|---|---|---|
-| 核心人物 | 3–4 | 是 | 四视图 + 无表情 / 微笑两张特写 |
-| 常驻配角 | ≤ 3 | 否，有旧图复用 | 每单元只出现一次的不做板 |
-| 固定空间 | 1–2 | 是（空间母版） | 子区域靠母版取，不另起一张 |
-| 单元道具 | 每集 1 件 | 是 | 这一集的笑点、痛点靠它落地 |
-| 临时人物 | 每集 ≤ 2 | 否 | 只服务这一集，不进资产表 |
-| 服装变体 | 每单元可换 | 从上一状态改 | 轮廓、体量、识别物不变 |
+| Personajes núcleo | 3–4 | Sí | Cuatro vistas + dos primeros planos (sin expresión / sonriente) |
+| Secundarios fijos | ≤ 3 | No; si hay imagen antigua, reutiliza | Quien solo sale una vez por unidad no lleva lámina |
+| Espacio fijo | 1–2 | Sí (plantilla espacial) | Las subzonas salen de la plantilla; no se crea otra |
+| Utilería de unidad | 1 por episodio | Sí | Con ella caen el chiste y el punto de dolor de este episodio |
+| Personajes temporales | ≤ 2 por episodio | No | Sirven solo a este episodio; no entran a la tabla de recursos |
+| Variantes de ropa | Se pueden cambiar por unidad | Se cambian desde el estado anterior | Contorno, volumen y elementos de identificación no cambian |
 
-钱花在反复出现的三样上（人、空间、规则道具），不花在每集新景。事实类画面（证件、通报、检测读数）出现时不编造可被当真的信息。
+El dinero se gasta en las tres cosas que salen repetidas (gente, espacio, utilería de regla), no en sets nuevos cada episodio. Cuando aparezcan imágenes de tipo falso (documentos, partes, lecturas de análisis), no se inventa información que pueda tomarse por verdadera.
 
-## 六、方法论调用
+## 6. Invocación de metodología
 
-以下文件都在 `references/methods/`。
+Los siguientes archivos están en `references/methods/`.
 
-| 阶段 | 读 | 本类目怎么用 |
+| Fase | Leer | Cómo lo usa esta categoría |
 |---|---|---|
-| S1 | [故事与剧作](../../methods/storyDevelopment.md) 二、五、八（笑点）、十二；[结构规则/剧本](../../methods/formatRules/script.md) | 先写 5 个单元的一句话，每句必须是"只能发生在这组人身上"；单集 ≤ 3 场，比剧本自检默认的 6 场更严 |
-| S2–S3 | [资产设计](../../methods/assetDesign.md) 一至七 | 只立反复出现的三样；空间母版要读得出体积 |
-| S4 | [分段与装配](../../methods/segmentationAndAssembly.md) 二、八至十；[镜头设计](../../methods/shotDesign.md) 五、六；[表演与动作](../../methods/actingAndMovement.md) 二、八；[声音](../../methods/sound.md) 二、三 | 空间地图做成全季常量，每集逐字粘贴，只改陈设；喜剧节奏靠一拍静默（停手、对视、低头）；群戏一两人主争，其余人站队 |
-| S5 | [分段与装配](../../methods/segmentationAndAssembly.md) 九；[生成与返修](../../methods/generationAndRevision.md) | 先跑满一个单元再批量；跨集核对陈设、光向、人物轮廓 |
-| S6 | [声音](../../methods/sound.md) | 一季一套环境声底；笑点处留半拍静默；不用罐头笑声 |
+| S1 | [Historia y dramaturgia](../../methods/storyDevelopment.md) 2, 5, 8 (chistes), 12; [Reglas de formato/Guion](../../methods/formatRules/script.md) | Primero escribe cinco unidades de una frase; cada frase debe ser «solo puede pasar a este grupo de gente»; episodio ≤ 3 escenas, más estricto que los 6 por defecto del autochequeo del guion |
+| S2–S3 | [Diseño de recursos](../../methods/assetDesign.md) 1 a 7 | Solo se levantan las tres cosas repetidas; la plantilla espacial debe poder leerse el volumen |
+| S4 | [Segmentación y montaje](../../methods/segmentationAndAssembly.md) 2, 8 a 10; [Diseño de planos](../../methods/shotDesign.md) 5, 6; [Actuación y acción](../../methods/actingAndMovement.md) 2, 8; [Sonido](../../methods/sound.md) 2, 3 | El mapa espacial se convierte en constante de toda la temporada, pegado literal en cada episodio, cambiando solo el mobiliario; el ritmo cómico se apoya en un tiempo de silencio (manos paradas, mirarse, bajar la cabeza); en la escena de grupo, una o dos personas en la pelea principal y el resto tomando partido |
+| S5 | [Segmentación y montaje](../../methods/segmentationAndAssembly.md) 9; [Generación y retrabajo](../../methods/generationAndRevision.md) | Primero completa una unidad entera y después lote; entre episodios se verifica mobiliario, dirección de luz y contornos de personaje |
+| S6 | [Sonido](../../methods/sound.md) | Un fondo de ambiente por temporada; en el chiste, medio tiempo de silencio; sin risas enlatadas |
 
-本类目用不上：脚本与口播。
+Los métodos que esta categoría no usa: Guion y voz en off.
 
-## 七、制作流程
+## 7. Flujo de producción
 
-| 阶段 | 本类目做什么 | 产出 |
+| Fase | Qué hace esta categoría | Resultado |
 |---|---|---|
-| S0 | 先定单元引擎，再定单集时长与单元数 | 规格 + 引擎卡片 |
-| S1 | 5 个单元的一句话 → 首单元剧本；不写跨集主线 | 单元表 + 首单元剧本 |
-| S2 | 只立反复出现的三样；临时人物与单元道具各归各集 | 资产表（含复用范围） |
-| S3 | 空间母版与核心人物先做 | 已采用资产 |
-| S4 | 每集从空间母版起手，只换道具与临时人物；末镜单独一条 | 每集提示词 |
-| S5 | 跑满一个单元再批量 | 已采用片段 |
-| S6 | 环境声、静默拍、字幕 | 混音母版 + 字幕 |
-| S7 | 按第八节验收，乱序抽集连看 | 成片 |
+| S0 | Primero el motor de unidades; después duración por episodio y número de unidades | Especificaciones + tarjeta del motor |
+| S1 | Cinco unidades de una frase → guion de la primera unidad; sin línea principal entre episodios | Tabla de unidades + guion de la primera |
+| S2 | Solo las tres cosas repetidas; los personajes temporales y la utilería de unidad van cada uno a su episodio | Tabla de recursos (con alcance de reutilización) |
+| S3 | Primero la plantilla espacial y los personajes núcleo | Recursos adoptados |
+| S4 | Cada episodio empieza desde la plantilla espacial; solo cambia utilería y personajes temporales; el plano final en pieza aparte | Prompts por episodio |
+| S5 | Primero una unidad completa y después lote | Clips adoptados |
+| S6 | Ambiente, tiempos de silencio, subtítulos | Máster mezclado + subtítulos |
+| S7 | Aceptación según la sección 8; ver episodios seguidos en orden aleatorio | Pieza final |
 
-## 八、验收清单
+## 8. Lista de aceptación
 
-- [ ] 单集 3–5 分钟；一季 10–20 个单元
-- [ ] 乱序抽 3 集连看，每集都能独立看懂
-- [ ] 开场 20 秒内进入反常事件，没有风景、没有字幕卡
-- [ ] 单集 ≤ 3 场，场场在固定空间；同一扇窗、同一张桌、同一盏灯至少有一个在画
-- [ ] 单元结束时至少变了一格（关系、位置、信息）
-- [ ] 笑点、痛点落在可见动作或物件上，遮住台词仍成立
+- [ ] Episodio de 3–5 minutos; temporada de 10–20 unidades
+- [ ] Tres episodios seguidos en orden aleatorio; cada uno se entiende solo
+- [ ] En los primeros 20 segundos se entra en el asunto anómalo; sin paisajes, sin tarjeta de subtítulos
+- [ ] Episodio ≤ 3 escenas, todas en el espacio fijo; al menos una de la misma ventana, la misma mesa o la misma lámpara en cuadro
+- [ ] Al terminar la unidad se movió al menos una casilla (relación, posición, información)
+- [ ] El chiste y el punto de dolor caen en una acción u objeto visible; tapando el diálogo, se sostienen
 
-## 九、常见失败与修法
+## 9. Fallos frecuentes y arreglos
 
-| 症状 | 原因 | 修法 |
+| Síntoma | Causa | Arreglo |
 |---|---|---|
-| 看到第 4 集像连续剧的下半段 | 把跨集主线当成留存手段 | 每集重写冷开场，前情只留一件物或一句话 |
-| 每集都靠同一个笑点 | 单元引擎只有一个梗 | 换规则不换人物：加一条"这一集才生效的规矩" |
-| 固定空间拍成了好几个房间 | 空间地图没做成常量 | 回到空间母版，锁死出入口、主活动区、稳定地标 |
-| 结尾强行升华 | 怕观众没看懂 | 换成一件具体的事：谁把东西放下了、谁先走了 |
-| 4 分钟塞了 10 分钟信息 | 把完整故事压成一集 | 砍到一个目标、一个阻力、一次结算 |
-| 一季越拍越像模板 | 内容土壤不够 | 回 S1 补题材土壤，缺土壤就缩季数 |
-| 第 2 集就要观众记人名 | 配角功能重叠 | 每人只留一个可见标签，超过 3 个就合并 |
-| 固定人物每集一个样子 | 只靠口头禅区分 | 同一个人用同一套办法处理每集的事，有时成、有时砸 |
-| 临时人物抢了主角的戏 | 单元问题落在客人身上 | 客人带来问题，解决问题的必须是固定人物 |
+| Ver el episodio 4 parece la segunda mitad de una serie | Se tomó la línea principal entre episodios como método de retención | Reescribe el frío de cada episodio; de lo anterior se deja solo un objeto o una frase |
+| Cada episodio depende del mismo chiste | El motor de unidades tiene un solo giro | Cambia de regla, no de personaje: añade «una norma que solo funciona en este episodio» |
+| El espacio fijo se convirtió en varios cuartos | El mapa espacial no se hizo constante | Vuelve a la plantilla espacial; clava entradas, zona de actividad principal y puntos de referencia estables |
+| El final se eleva a la fuerza | Miedo a que el espectador no entienda | Cámbialo por algo concreto: quién dejó algo, quién se fue primero |
+| En 4 minutos se metió información de 10 | Se comprimió una historia completa en un episodio | Redúcelo a un objetivo, un obstáculo, un balance |
+| Cuanto más se rueda, más parece plantilla | El suelo de contenido no alcanza | Vuelve a S1 a completar el suelo de temas; si falta suelo, reduce la temporada |
+| El episodio 2 pide que recuerden nombres | Las funciones de los secundarios se solapan | Deja a cada uno una sola etiqueta visible; con más de tres, fúselos |
+| El personaje fijo es distinto cada episodio | Solo se distingue por muletillas | La misma persona trata las cosas de cada episodio con el mismo método; a veces funciona, a veces sale mal |
+| El personaje temporal se come el papel del protagonista | El problema de la unidad cae en el invitado | El invitado trae el problema; quien lo resuelve debe ser el personaje fijo |
 
-## 十、示例
+## 10. Ejemplo
 
-示例只演示用法，不是模板，项目内容按实际写。
+El ejemplo solo demuestra el uso; no es una plantilla; el contenido del proyecto se escribe según lo real.
 
-- 需求："想做个暖一点的单元剧，每集一个小故事，在一个修车铺里。"
-- 落值：4 分钟一集、一季 12 个单元；单元引擎：固定空间（小区门口的修车铺）+ 固定的人（老板老周、学徒阿杰、隔壁奶茶店店主）+ 规则（每集来一辆"有故事的车"）。
-- 一句话：这一集变了一格的是"修车铺和奶茶店的关系松了一点"。
+- Requisito: «quiero hacer una comedia un poco cálida; cada episodio una historia pequeña, en un taller de coches.»
+- Valores fijados: 4 minutos por episodio, 12 unidades por temporada; motor de unidades: espacio fijo (taller de coches a la entrada de la urbanización) + gente fija (el dueño Zhou, el aprendiz Jie, el dueño de la tienda de té de al lado) + regla (cada episodio llega un «coche con historia»).
+- Frase: lo que se movió una casilla en este episodio es «la relación entre el taller y la tienda de té se aflojó un poco».
 
-| 时间 | 段落 | 画面与声音 |
+| Tiempo | Tramo | Imagen y sonido |
 |---|---|---|
-| 0:00–0:20 | 冷开场 | 一个穿西装的男人把一辆旧轿车推进铺子，后备箱一路弹开、合上、又弹开 |
-| 0:20–0:50 | 单元问题成立 | 他要在下午三点前修好后备箱锁——婚礼要用这辆车去接新娘，车是他父亲留下的；老周说这锁的零件早停产了 |
-| 0:50–2:40 | 试错两轮 | 阿杰网上买到"同款"锁，装上发现钥匙对不上，只剩一小时；老周想拆奶茶店冰柜的锁芯改装，店主不肯，两家第一次翻脸 |
-| 2:40–3:40 | 结算 | 老周用一根鞋带把后备箱系死，打了个蝴蝶结；新郎看着结笑了，他父亲当年也这么系过 |
-| 3:40–4:00 | 回稳态留钩 | 铺子恢复原样，半截鞋带挂在工具墙上；奶茶店店主隔着门问能不能借把钳子 |
+| 0:00–0:20 | Frío | Un hombre con traje empuja un coche viejo al taller; el maletero se abre, se cierra y vuelve a abrirse por el camino |
+| 0:20–0:50 | El problema de la unidad se plantea | Quiere arreglar la cerradura del maletero antes de las tres de la tarde; para la boda usará este coche a recoger a la novia; el coche se lo dejó su padre; Zhou dice que las piezas de esa cerradura dejaron de fabricarse hace tiempo |
+| 0:50–2:40 | Dos rondas de prueba y error | Jie compra por internet una cerradura «del mismo modelo»; al montarla, la llave no encaja; queda una hora; Zhou quiere sacar la cerradura de la congeladora de la tienda de té y adaptarla; la dueña no quiere; las dos casas se enfadan por primera vez |
+| 2:40–3:40 | Balance | Zhou amarra el maletero con una agujeta y hace un lazo; el novio mira el lazo y se ríe; su padre lo ataba así en su día |
+| 3:40–4:00 | Vuelta al estado y gancho | El taller queda como al principio; media agujeta colgada en la pared de herramientas; la dueña de la tienda de té pregunta por la puerta si le pueden prestar unas tenazas |
 
-空间常量（全季每条逐字粘贴）：
+Constante espacial (pegada literal en cada pieza de toda la temporada):
 
 ```text
 修车铺：卷帘门朝南，开在画面右侧；门内 3 米是举升机；左墙整面是工具墙，挂满扳手和一卷旧鞋带；后墙一扇小窗正对奶茶店的后门。午后阳光从卷帘门斜照进来，影子朝画面左后方。
 ```
 
-最容易错的一处：笑点写成台词抖机灵。这一集的笑点和痛点都在那根鞋带上，遮住台词也成立。
+Lo más fácil de fallar: escribir el chiste como un remate de diálogo. El chiste y el punto de dolor de este episodio están en esa agujeta; tapando el diálogo, se sostienen.

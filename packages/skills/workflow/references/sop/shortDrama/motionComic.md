@@ -1,131 +1,131 @@
-# 动态漫
+# Manga dinámico
 
-用**静帧 + 确定性的图层运动**做的漫画视频：分格推进、推拉摇移、局部动效（眨眼、发丝、口型）、配音与字幕。成本在"画"和"排"，不在"生成"。
+Vídeos de cómic hechos con **fotograma fijo + movimiento de capas determinista**: avance por viñetas, acercamientos y barridos, efectos locales (parpadeos, mechones, labios), doblaje y subtítulos. El coste está en «dibujar» y «componer», no en «generar».
 
-## 一、适用 / 不适用
+## 1. Aplicable / No apliclicable
 
-- 适用：已有漫画、条漫、IP 插画要视频化；或预算周期不足以做连续生成。单集 60–90 秒、成系列的竖屏连载。
-- 不适用：需要连续表演、大运动、打斗长镜头 → `aiComicDrama.md`；真人实拍 → 不按本文件；单条品牌、产品、城市片 → `promotionalVideos/`。
-- **一句话判据：画面里有没有"从 A 动到 B"的连续过程？** 只有缩放、位移、图层视差，按本文件；有角色完成一整段连续动作，去 `aiComicDrama.md`。
+- Aplicable: ya hay cómic, tira de cómic o ilustración de IP que hay que convertir en vídeo; o el presupuesto o el ciclo no alcanzan para generación continua. Episodios de 60–90 segundos, serie vertical en cadena.
+- No apliclicable: hace falta actuación continua, movimiento grande, peleas en planos largos → `aiComicDrama.md`; rodaje real → no según este archivo; pieza única de marca, producto o ciudad → `promotionalVideos/`.
+- **Criterio en una frase: ¿hay en la imagen un proceso continuo «de A se mueve hasta B»?** Solo hay zoom, desplazamiento y paralaje de capas → este archivo; hay un personaje que completa una acción continua → `aiComicDrama.md`.
 
-## 二、开工必问
+## 2. Preguntas obligatorias al empezar
 
-一次一个。
+Una a vez.
 
-1. 画面素材从哪来：手上已有漫画或插画，还是要新画？——决定工作量与一致性基线。
-2. 单集多长、多少集？——决定分格密度与产能。
-3. 动效做到哪一级：微动（呼吸、发丝）、中动（推拉 + 局部），还是接近动画？——决定成本与失败率。
-4. 配音怎么出：TTS、真人，还是先无声看节奏？——决定口型与停顿。
+1. ¿De dónde sale el material visual: ya hay cómic o ilustración, o hay que dibujar nuevo? — decide el volumen de trabajo y la línea base de consistencia.
+2. ¿Cuánto dura un episodio y cuántos? — decide la densidad de viñetas y la capacidad.
+3. ¿Hasta qué nivel llegan los efectos: micro (respiración, mechones), medio (acercamiento + local), o casi animación? — decide el coste y la tasa de fallo.
+4. ¿Cómo sale el doblaje: TTS, persona real, o primero ver el ritmo sin sonido? — decide los labios y las pausas.
 
-答不上来落保守值：新画、60 秒、中动、TTS，说明可推翻。
+Si no se puede responder, valor conservador: dibujo nuevo, 60 segundos, medio, TTS, indicando que se puede descartar.
 
-## 三、规格
+## 3. Especificaciones
 
-| 项 | 出发值 | 备注 |
+| Elemento | Valor de partida | Nota |
 |---|---|---|
-| 单集时长 | 60–90 秒 | 60 秒是底线 |
-| 分格 | 一格 3–5 秒；60 秒 12–20 格、90 秒 18–30 格 | 格数 = 单集时长 ÷ 格长；任何一格超过 6 秒，必须靠运镜或对白撑住 |
-| 台词 | 单集 ≤ 12 句，一句一格 | |
+| Duración por episodio | 60–90 segundos | 60 segundos es el mínimo |
+| Viñetas | Una viñeta de 3–5 s; en 60 s, 12–20 viñetas; en 90 s, 18–30 | Número de viñetas = duración ÷ longitud de viñeta; cualquier viñeta de más de 6 s debe sostenerse con cámara o diálogo |
+| Diálogo | ≤ 12 frases por episodio; una frase por viñeta | |
 
-## 四、结构
+## 4. Estructura
 
-60 秒单集：
+Episodio de 60 segundos:
 
-| 段落 | 时长 | 占比 | 这一段要完成什么 |
+| Tramo | Duración | Proporción | Qué debe completar este tramo |
 |---|---|---|---|
-| 定帧钩 | 0–2 秒 | 0–3.3% | 一张信息量最大的画：人物在冲突现场，不是风景 |
-| 三格推进 | 2–10 秒 | 3.3–16.7% | 三格三句台词，每格换一次信息（谁、要什么、被什么挡着） |
-| 对话与动效 | 10–40 秒 | 16.7–66.7% | 每 3–5 秒一次画面变化（换格、推拉、局部动），台词推进冲突 |
-| 反转定格 | 40–52 秒 | 66.7–86.7% | 一格大画，把前面的理解翻一次 |
-| 集末 | 52–60 秒 | 86.7–100% | 一句台词或一个动作留下必须回答的问题 |
+| Gancho fijo | 0–2 s | 0–3.3 % | Una imagen con más información: el personaje en el sitio del conflicto; no paisaje |
+| Tres viñetas de avance | 2–10 s | 3.3–16.7 % | Tres viñetas, tres frases; cada viñeta cambia una información (quién, qué quiere, qué lo frena) |
+| Diálogo y efectos | 10–40 s | 16.7–66.7 % | Un cambio de imagen cada 3–5 s (cambio de viñeta, acercamiento, movimiento local); el diálogo empuja el conflicto |
+| Giro fijo | 40–52 s | 66.7–86.7 % | Una viñeta grande que voltea la comprensión anterior |
+| Final | 52–60 s | 86.7–100 % | Una frase o una acción deja una pregunta que hay que responder |
 
-90 秒版按同一占比：0–3 / 3–15 / 15–60 / 60–78 / 78–90 秒。
+La versión de 90 segundos con las mismas proporciones: 0–3 / 3–15 / 15–60 / 60–78 / 78–90 segundos.
 
-系列层：第 1 集 10 秒内让人看懂"这是什么规则、什么关系"；每 5 集一次小结算；最后一集回答主问题。
+A nivel de serie: el episodio 1 deja entender en 10 segundos «qué regla es esta, qué relación hay»; cada 5 episodios un pequeño balance; el último episodio responde la pregunta principal.
 
-三条硬约束：每 3–5 秒必须有一次画面变化；单集台词 ≤ 12 句，一句一格；集末停在一句没说完的话或一个动作上。
+Tres restricciones duras: cada 3–5 segundos debe haber un cambio de imagen; ≤ 12 frases por episodio, una frase por viñeta; el final para en una frase sin terminar o en una acción.
 
-## 五、资产清单
+## 5. Lista de recursos
 
-| 类型 | 数量 | 必须做板 | 说明 |
+| Tipo | Cantidad | Hay que hacer lámina | Nota |
 |---|---|---|---|
-| 主角设定 | 1 套 | 是 | 三视图 + 6–9 张表情（喜、怒、悲、惊、尬、冷、笑、哭） |
-| 配角设定 | 2–3 | 是 | 靠发色、轮廓、服装色块区分 |
-| 场景 | 3–5 | 是（分层） | 每张拆前景、中景、背景三层，供视差与推拉；固定一个 3/4 视角 |
-| 道具 | 2–4 | 视剧情 | 证据、信物、手机界面；要能单独动 |
-| 动效素材 | 按格 | 否 | 眨眼、口型、发丝、雨雪、光斑，各 2–3 帧循环 |
+| Ficha del protagonista | 1 juego | Sí | Tres vistas + 6–9 expresiones (alegría, ira, tristeza, sorpresa, vergüenza, frío, risa, llanto) |
+| Fichas de secundarios | 2–3 | Sí | Se distinguen por color de pelo, contorno y manchas de color de la ropa |
+| Escenarios | 3–5 | Sí (en capas) | Cada uno se parte en primer, medio y fondo para el paralaje y el acercamiento; vista 3/4 fija |
+| Utilería | 2–4 | Según la trama | Prueba, recuerdo, interfaz de móvil; debe poder moverse sola |
+| Material de efectos | Según viñeta | No | Parpadeo, labios, mechones, lluvia y nieve, destellos; 2–3 fotogramas en bucle cada uno |
 
-**分层是硬要求**：不拆层只能整张推拉，做不出视差，观众会觉得是 PPT。生成只用在资产图和少数局部动效镜（雨、烟、光）；画面运动靠合成参数，不靠视频生成。
+**La segmentación en capas es requisito duro**: sin capas solo se puede acercar la imagen entera; no hay paralaje y el espectador sentirá que es un PPT. La generación solo se usa en imágenes de recursos y en unos pocos planos de efecto local (lluvia, humo, luz); el movimiento de la imagen va por parámetros de composición, no por generación de vídeo.
 
-## 六、方法论调用
+## 6. Invocación de metodología
 
-以下文件都在 `references/methods/`。
+Los siguientes archivos están en `references/methods/`.
 
-| 阶段 | 读 | 本类目怎么用 |
+| Fase | Leer | Cómo lo usa esta categoría |
 |---|---|---|
-| S1 | [故事与剧作](../../methods/storyDevelopment.md) 五、六、八、十；[结构规则/剧本](../../methods/formatRules/script.md) 五 | 写"分格脚本"而不是分镜：每格一句台词、一个画面任务；单句 ≤ 38 字 |
-| S2–S3 | [资产设计](../../methods/assetDesign.md) 一至七；[结构规则/资产](../../methods/formatRules/assets.md) | 表情先补够再开工；分层导出时保持同一构图与光向；变体从上一状态改 |
-| S4 | [镜头设计](../../methods/shotDesign.md) 二、三；[光与色](../../methods/lightingAndColor.md) 六（二维的控制对象） | 每格写动效参数（起止缩放、位移、时长、缓动、是否循环）；局部动效镜才写视频提示词，单镜 |
-| S5 | [生成与返修](../../methods/generationAndRevision.md) | 只用于局部动效镜 |
-| S6 | [声音](../../methods/sound.md) 九 | 配音先定，再排格、对口型 |
+| S1 | [Historia y dramaturgia](../../methods/storyDevelopment.md) 5, 6, 8, 10; [Reglas de formato/Guion](../../methods/formatRules/script.md) 5 | Escribe un «guion de viñetas» en lugar de un storyboard: una frase y una tarea de imagen por viñeta; frase ≤ 38 caracteres |
+| S2–S3 | [Diseño de recursos](../../methods/assetDesign.md) 1 a 7; [Reglas de formato/Recursos](../../methods/formatRules/assets.md) | Primero completa las expresiones antes de empezar; al exportar por capas se conserva el mismo encuadre y dirección de luz; las variantes se cambian desde el estado anterior |
+| S4 | [Diseño de planos](../../methods/shotDesign.md) 2, 3; [Luz y color](../../methods/lightingAndColor.md) 6 (objetos de control del 2D) | En cada viñeta se escriben los parámetros de efecto (zoom inicio-fin, desplazamiento, duración, suavizado, si buclea); solo los planos de efecto local llevan prompt de vídeo, un solo plano |
+| S5 | [Generación y retrabajo](../../methods/generationAndRevision.md) | Solo para planos de efecto local |
+| S6 | [Sonido](../../methods/sound.md) 9 | Primero se fija el doblaje; después se ordenan las viñetas y se ajustan los labios |
 
-本类目用不上：分段与装配（不做连续生成）、表演与动作的运动机制。
+Los métodos que esta categoría no usa: Segmentación y montaje (no hay generación continua) y la mecánica del movimiento de Actuación y acción.
 
-## 七、制作流程
+## 7. Flujo de producción
 
-| 阶段 | 本类目做什么 | 产出 |
+| Fase | Qué hace esta categoría | Resultado |
 |---|---|---|
-| S0 | 定动效等级与单集格数 | 规格表 + 格数表 |
-| S1 | 分格脚本 | 分格表（格号、时长、台词、动效） |
-| S2 | 先盘已有素材，能复用不新画；表情不够先补 | 资产表 + 缺口清单 |
-| S3 | 主角三视图、表情、3–5 张分层场景 | 已采用资产 |
-| S4 | 每格动效参数；少数局部动效镜写提示词 | 动效参数表 |
-| S5 | 按参数合成；局部动效镜生成后叠入 | 合成片 |
-| S6 | 配音、对口型、字幕、音效 | 混音版 |
-| S7 | 按第八节验收 | 成片 |
+| S0 | Fija el nivel de efectos y el número de viñetas del episodio | Hoja de especificaciones + tabla de viñetas |
+| S1 | Guion de viñetas | Tabla de viñetas (número, duración, diálogo, efecto) |
+| S2 | Primero inventaría el material existente; si se puede reutilizar, no se dibuja nuevo; si faltan expresiones, complétalas | Tabla de recursos + lista de huecos |
+| S3 | Tres vistas del protagonista, expresiones, 3–5 escenarios en capas | Recursos adoptados |
+| S4 | Parámetros de efecto por viñeta; prompt solo en unos pocos planos de efecto local | Tabla de parámetros de efecto |
+| S5 | Se compone según los parámetros; los planos de efecto local se generan y se superponen | Pieza compuesta |
+| S6 | Doblaje, labios, subtítulos, efectos | Versión mezclada |
+| S7 | Aceptación según la sección 8 | Pieza final |
 
-## 八、验收清单
+## 8. Lista de aceptación
 
-- [ ] 单集 60–90 秒；60 秒 12–20 格、90 秒 18–30 格
-- [ ] 每格 3–5 秒，无一格超过 6 秒；每 3–5 秒有一次画面变化
-- [ ] 单集台词 ≤ 12 句，一句一格；单句 ≤ 38 字
-- [ ] 前景、中景、背景层次正确，推拉时不错位、不切边
-- [ ] 角色跨格一致：发色、瞳色、服装、疤痣位置
-- [ ] 对白优先，配乐压在对白下面；口型和停顿与配音对得上
-- [ ] 字幕不遮脸、不压底部与右侧边缘
+- [ ] Episodio de 60–90 segundos; 60 s → 12–20 viñetas, 90 s → 18–30
+- [ ] Cada viñeta de 3–5 segundos, ninguna de más de 6; un cambio de imagen cada 3–5 segundos
+- [ ] ≤ 12 frases por episodio, una frase por viñeta; frase ≤ 38 caracteres
+- [ ] Las capas de primer, medio y fondo correctas; al acercar, sin desfases ni bordes cortados
+- [ ] El personaje es coherente entre viñetas: color de pelo, color de iris, ropa, posición de cicatrices y lunares
+- [ ] El diálogo tiene prioridad; la música por debajo del diálogo; los labios y las pausas cuadran con el doblaje
+- [ ] Los subtítulos no tapan la cara ni aplastan la zona inferior ni el borde derecho
 
-## 九、常见失败与修法
+## 9. Fallos frecuentes y arreglos
 
-| 症状 | 原因 | 修法 |
+| Síntoma | Causa | Arreglo |
 |---|---|---|
-| 像 PPT，一张图停 10 秒 | 格数太少、没做动效 | 补到规格格数，每格给推拉或局部动 |
-| 动效太大，像幻灯片切换 | 位移、缩放过量 | 单格位移 ≤ 画面 8%、缩放 1.0→1.15 以内，用缓动不用线性 |
-| 图层切边、错位 | 分层时没对齐 | 用同一构图导出三层，边缘各留 5% 余量 |
-| 配音比画面快 | 先做画面后配音 | 先定配音时长，再排格 |
-| 表情不够用，全靠台词 | 表情没做够 | 先补 6–9 张表情，再分格 |
-| 背景透视和角色对不上 | 场景不是同一视角 | 场景固定一个 3/4 视角，角色按这个视角摆 |
-| 90 秒版后半段拖 | 格数照 60 秒版抄 | 按 18–30 格重排，多出的格给反转与集末 |
-| 雨雪特效遮住脸 | 粒子层压在角色层之上 | 粒子放到角色层之后，或避开脸部区域 |
-| 同一角色每格大小忽大忽小 | 没定角色在画面里的尺度 | 每种景别定一个角色高度占比，全集沿用 |
+| Parece PPT; una imagen parada 10 segundos | Pocas viñetas, sin efectos | Completa hasta el número de viñetas de la especificación; en cada viñeta, acercamiento o movimiento local |
+| El efecto es demasiado grande; parece transición de diapositivas | Desplazamiento o zoom excesivos | Desplazamiento por viñeta ≤ 8 % de la imagen, zoom de 1,00 a 1,15 como máximo; usa suavizado, no lineal |
+| Las capas se cortan o desalinean | Al segmentar no se alinearon | Exporta las tres capas con el mismo encuadre; deja un margen del 5 % en cada borde |
+| El doblaje va más rápido que la imagen | Primero la imagen y después el doblaje | Primero fija la duración del doblaje; después ordena las viñetas |
+| No hay suficientes expresiones; todo depende del diálogo | No se completaron las expresiones | Primero completa 6–9 expresiones; después divide en viñetas |
+| La perspectiva del fondo no encaja con el personaje | El escenario no es de la misma vista | Escenario con vista 3/4 fija; el personaje se coloca según esa vista |
+| La versión de 90 segundos arrastra en la segunda mitad | Se copiaron las viñetas de la de 60 | Reordena a 18–30 viñetas; las viñetas de más van al giro y al final |
+| Los efectos de lluvia o nieve tapan la cara | La capa de partículas va sobre la capa del personaje | La capa de partículas va detrás de la del personaje, o evita la zona de la cara |
+| El mismo personaje cambia de tamaño en cada viñeta | No se fijó la escala del personaje en la imagen | Fija una altura relativa del personaje por tamaño de plano y reutilízala en todo el episodio |
 
-## 十、示例
+## 10. Ejemplo
 
-示例只演示用法，不是模板，项目内容按实际写。
+El ejemplo solo demuestra el uso; no es una plantilla; el contenido del proyecto se escribe según lo real.
 
-- 需求："我有一部自己画的条漫，想做成竖屏动态漫。"
-- 落值：已有条漫、60 秒、中动、TTS；60 秒按一格 3–5 秒排 15 格。
-- 一句话：第 1 集结束时的问题是"门后那个人为什么认得这只猫？"
+- Requisito: «tengo una tira de cómic dibujada por mí y quiero hacerla manga dinámico vertical.»
+- Valores fijados: tira existente, 60 segundos, efecto medio, TTS; 60 segundos ordenados en 15 viñetas de 3–5 segundos.
+- Frase: la pregunta al final del episodio 1 es «¿por qué esa persona detrás de la puerta reconoce a este gato?»
 
-分格表（节选）：
+Tabla de viñetas (extracto):
 
-| 格号 | 时间 | 台词 | 画面任务 | 动效参数 |
+| N.º | Tiempo | Diálogo | Tarea de imagen | Parámetro de efecto |
 |---|---|---|---|---|
-| 01 | 0–2 秒 | — | 定帧钩：雨夜，外卖员抱着一只湿透的猫站在陌生人家门口 | 缩放 1.00→1.06，缓出，雨丝层循环 |
-| 02 | 2–5 秒 | "这是你家的猫吗？" | 门开一条缝 | 门板层横移 3%，缓入缓出 |
-| 03 | 5–8 秒 | "它叫豆豆。" | 门缝里露出半张脸 | 角色层上移 2%，眨眼 2 帧 |
-| 04 | 8–10 秒 | "可它三年前就丢了。" | 猫的眼睛特写 | 缩放 1.10→1.15，瞳孔层轻微放大 |
-| …… | | | | |
-| 11 | 40–52 秒 | "那天送它走的人，是你。" | 反转定格：一格大画，墙上贴着外卖员三年前的照片 | 视差：前景门框 4%，背景墙 1% |
-| 15 | 57–60 秒 | "你……" | 集末：外卖员后退半步，雨伞掉在地上 | 雨伞层下落 6%，停住不循环 |
+| 01 | 0–2 s | — | Gancho fijo: noche de lluvia, un repartidor con un gato empapado ante la puerta de una casa desconocida | Zoom 1,00→1,06, salida suave, capa de lluvia en bucle |
+| 02 | 2–5 s | «¿Es este gato de tu casa?» | La puerta se abre una rendija | Capa de la puerta se desplaza 3 %, entrada y salida suaves |
+| 03 | 5–8 s | «Se llama Doudou.» | Por la rendija asoma media cara | Capa del personaje sube 2 %, parpadeo de 2 fotogramas |
+| 04 | 8–10 s | «Pero se perdió hace tres años.» | Primer plano de los ojos del gato | Zoom 1,10→1,15, capa de las pupilas se amplía levemente |
+| … | | | | |
+| 11 | 40–52 s | «La persona que lo mandó ese día fuiste tú.» | Giro fijo: una viñeta grande; en la pared hay una foto del repartidor de hace tres años | Paralaje: marco de la puerta 4 %, pared 1 % |
+| 15 | 57–60 s | «Tú…» | Final: el repartidor retrocede un paso; el paraguas cae al suelo | Capa del paraguas cae 6 %, se para sin bucle |
 
-最容易错的一处：反转那一格塞两句台词。一句一格，第二句挪到下一格。
+Lo más fácil de fallar: meter dos frases en la viñeta del giro. Una frase por viñeta; la segunda frase se mueve a la viñeta siguiente.
