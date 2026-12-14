@@ -75,6 +75,7 @@ import { ElMessage, type ButtonInstance } from "element-plus";
 import { IconArrowLeft, IconCloudUpload, IconFolder, IconPhotoPlus, IconPlus } from "@tabler/icons-vue";
 import axios from "axios";
 import { zip } from "fflate";
+import { translate } from "@toonflow/i18n/vue";
 import type { ExploreSubmission, ExploreUploadSignature, ExploreUploadSignatureParams } from "@toonflow/server/channel";
 import http from "@/lib/http";
 import useWorkspaceFiles from "@/lib/workspaceFiles";
@@ -184,7 +185,7 @@ async function prepareProject(project: NonNullable<typeof selectedProject.value>
 
 async function uploadFile(file: File, kind: ExploreUploadSignatureParams["kind"], token: string, signal: AbortSignal): Promise<string> {
   signal.throwIfAborted();
-  uploadStatus.value = kind === "cover" ? "正在上传封面…" : kind === "video" ? "正在上传作品视频…" : "正在上传项目…";
+  uploadStatus.value = kind === "cover" ? translate("正在上传封面…") : kind === "video" ? translate("正在上传作品视频…") : translate("正在上传项目…");
   uploadProgress.value = 0;
   const signature = await http<ExploreUploadSignature>({
     method: "POST", url: "/api/channel/community/getExploreUploadSignature", data: { kind, fileName: file.name },
@@ -217,7 +218,7 @@ async function publishWork() {
   submitting.value = true;
   uploadError.value = "";
   uploadProgress.value = null;
-  uploadStatus.value = project ? "正在打包项目…" : "正在准备上传…";
+  uploadStatus.value = project ? translate("正在打包项目…") : translate("正在准备上传…");
   try {
     const archive = project ? await prepareProject(project, request.signal) : undefined;
     const coverKey = await uploadFile(image, "cover", token, request.signal);

@@ -474,11 +474,11 @@ async function sendQueuedMessage(streamingBehavior: "steer" | "followUp") {
             compacting.value = false;
             queue.value = session.queue ?? { runId: session.runId ?? "", revision: 0, steering: [], followUp: [] };
             for (const message of queue.value.steering) showSteeringMessage(message);
-            message = "会话状态已更新，草稿已保留，请重新发送";
+            message = translate("会话状态已更新，草稿已保留，请重新发送");
             refreshed = true;
           }
         } catch {
-          message += "；读取最新会话状态失败，请重新打开对话";
+          message += "；" + translate("读取最新会话状态失败，请重新打开对话");
         }
       }
       if (!requestController.signal.aborted) {

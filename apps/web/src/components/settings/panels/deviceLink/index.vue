@@ -88,7 +88,7 @@
               <el-select v-if="(status?.addresses.length ?? 0) > 1" v-model="selectedAddress" aria-label="局域网地址">
                 <el-option v-for="address in status?.addresses ?? []" :key="address" :label="address" :value="address" />
               </el-select>
-              <code v-else class="connectionAddress">{{ selectedAddress || '未找到可用地址' }}</code>
+              <code v-else class="connectionAddress">{{ selectedAddress || 'dirección no encontrada' }}</code>
               <p class="description">无法连接时可尝试其他地址，并检查电脑防火墙是否允许 Toonflow 联网。</p>
             </el-form-item>
             <el-form-item v-if="addressMode === 'public'" label="公网 HTTPS 地址">

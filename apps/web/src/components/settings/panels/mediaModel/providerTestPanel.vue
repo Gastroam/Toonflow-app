@@ -292,9 +292,9 @@ async function run() {
   let parameters: unknown;
   try {
     const parsed: unknown = JSON.parse(extraParameters.value || "{}");
-    parameters = parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : "更多请求参数必须是 JSON 对象，已省略原文";
+    parameters = parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : translate("更多请求参数必须是 JSON 对象，已省略原文");
   }
-  catch { parameters = "更多请求参数不是有效 JSON，已省略原文"; }
+  catch { parameters = translate("更多请求参数不是有效 JSON，已省略原文"); }
   lastRequest = { model: selectedModelId.value, prompt: prompt.value, parameters };
   const currentConfig = formApi.value?.formData() ?? configValues.value;
   secrets = [...collectSecrets(currentConfig), ...collectSecrets(parameters)];
@@ -366,12 +366,12 @@ function sendFeedback() {
   }))].sort((left, right) => right.length - left.length);
   function redact(value: unknown, key = "", depth = 0): unknown {
     if (secretFields.test(key) || key === "config") return "[已隐藏]";
-    if (/^(?:data|b64_json|base64)$/.test(key) && typeof value === "string") return "[媒体数据已省略]";
-    if (depth > 20) return "[嵌套内容已省略]";
+    if (/^(?:data|b64_json|base64)$/.test(key) && typeof value === "string") return translate("[媒体数据已省略]");
+    if (depth > 20) return translate("[嵌套内容已省略]");
     if (Array.isArray(value)) return value.map(item => redact(item, "", depth + 1));
     if (value && typeof value === "object") {
       const object = value as Record<string, unknown>;
-      return Object.fromEntries(Object.entries(object).map(([field, item]) => [field, field === "data" && object.type === "base64" ? "[参考素材已省略]" : redact(item, field, depth + 1)]));
+      return Object.fromEntries(Object.entries(object).map(([field, item]) => [field, field === "data" && object.type === "base64" ? translate("[参考素材已省略]") : redact(item, field, depth + 1)]));
     }
     if (typeof value !== "string") return value;
     if (/^\s*(?:\{|\[|")/.test(value)) {
@@ -388,8 +388,8 @@ function sendFeedback() {
         catch { return match; }
       })
       .replace(/((?:api[_-]?key|secret|token|password|authorization|cookie|credential|private[_-]?key|access[_-]?key|signature)["']?\s*[:=]\s*["']?)[^\s"',;}&<>]+/gi, "$1[已隐藏]")
-      .replace(/data:[^;,\s]+;base64,[a-zA-Z0-9+/=\s]+/g, "[参考素材已省略]")
-      .replace(/("(?:data|b64_json|base64)"\s*:\s*")[^"]*(")/gi, "$1[媒体数据已省略]$2")
+      .replace(/data:[^;,\s]+;base64,[a-zA-Z0-9+/=\s]+/g, translate("[参考素材已省略]"))
+      .replace(/("(?:data|b64_json|base64)"\s*:\s*")[^"]*(")/gi, "$1" + translate("[媒体数据已省略]") + "$2")
       .slice(0, 4000);
   }
   const content = JSON.stringify(redact({ provider: lastProvider, model: lastModel, error: errorMessage.value, request: lastRequest, logs: logs.value.slice(-12) }), null, 2);

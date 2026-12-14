@@ -24,7 +24,7 @@
         </div>
         <footer class="modelFooter">
           <div v-if="model.available" class="billingSummary">
-            <span class="billingLabel">{{ billingLabels[model.billing.type] }}</span>
+            <span class="billingLabel">{{ translate(billingLabels[model.billing.type]) }}</span>
             <div v-if="model.billing.type === 0" class="pricePreview">
               <span><span class="priceLabel">输入</span>{{ formatPrice(model.billing.inputPrice, model) }}</span>
               <span><span class="priceLabel">输出</span>{{ formatPrice(model.billing.outputPrice, model) }}</span>
@@ -47,7 +47,7 @@
         </div>
         <p v-if="selectedModel.description" class="modelDescription">{{ selectedModel.description }}</p>
         <template v-if="selectedModel.available">
-          <h3>{{ billingLabels[selectedModel.billing.type] }}</h3>
+          <h3>{{ translate(billingLabels[selectedModel.billing.type]) }}</h3>
           <p v-if="selectedModel.currency !== 'cny'" class="currencyNote">外币标价，实际扣费按当天汇率计算（人民币结算）。</p>
           <dl v-if="selectedModel.billing.type === 0 || selectedModel.billing.type === 1" class="priceList">
             <template v-if="selectedModel.billing.type === 0">
@@ -90,7 +90,7 @@
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watch } from "vue";
-import { translate } from "@toonflow/i18n/vue";
+import { markMessages, translate } from "@toonflow/i18n/vue";
 import { IconChevronRight, IconSearch } from "@tabler/icons-vue";
 import { modelIcon } from "@toonflow/model-icons";
 import DOMPurify from "dompurify";
@@ -112,7 +112,7 @@ const detailsVisible = ref(false);
 const typeLabels: Record<ModelType, string> = { text: "文本", image: "图片", video: "视频", audio: "音频" };
 const typeOptions = computed(() => [{ label: translate("全部"), value: "all" }, ...Object.entries(typeLabels)
   .filter(([value]) => props.scope !== "media" || value !== "text").map(([value, label]) => ({ value, label }))]);
-const billingLabels: Record<number, string> = { 0: "按 Token 计费", 1: "按次计费", 3: "阶梯计费", 4: "规则计费", 5: "分时计费" };
+const billingLabels: Record<number, string> = markMessages({ 0: "按 Token 计费", 1: "按次计费", 3: "阶梯计费", 4: "规则计费", 5: "分时计费" });
 const numberFormat = new Intl.NumberFormat("zh-CN", { maximumFractionDigits: 8 });
 const filteredModels = computed(() => {
   const keyword = search.value.trim().toLocaleLowerCase();
