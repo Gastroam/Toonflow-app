@@ -292,7 +292,7 @@ export async function run(
       // 每次模型请求按当前分支取模式，评审通过后同一轮的下一步即可执行。
       if (!compacting && !parentFile) {
         const planPrompt = readAgentPlan(history).active ? planInstructions : "";
-        context = { ...context, systemPrompt: [context.systemPrompt, planPrompt, replyLanguageInstruction].filter(Boolean).join("\n\n") };
+        context = { ...context, systemPrompt: [replyLanguageInstruction, context.systemPrompt, planPrompt].filter(Boolean).join("\n\n") };
       }
       const stream = await streamFunction(model, context, options);
       // ACT: 摘要落盘前拒绝空正文，压缩、重试和普通回复仍由 SDK 处理。

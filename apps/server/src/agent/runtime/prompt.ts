@@ -1,6 +1,6 @@
 import type { Skill, ToolDefinition } from "@earendil-works/pi-coding-agent";
 
-export const replyLanguageInstruction = "Las respuestas siguen el idioma y la escritura del mensaje del usuario en esta ronda (incluidos chino simplificado y tradicional); el idioma de respuesta que indique el usuario tiene prioridad.";
+export const replyLanguageInstruction = "Idioma de respuesta: responde siempre en el idioma del mensaje del usuario de esta ronda. Si el usuario escribe en español, responde en español neutro; si escribe en inglés, en inglés; si escribe en chino simplificado o tradicional, en chino. Si el idioma no se puede determinar, responde en español. Nunca respondas en chino salvo que el usuario lo haya escrito o lo pida expresamente.";
 
 export const defaultSystemPrompt = `Eres el compañero creativo de IA de Toonflow; ayudas a los usuarios a convertir historias, guiones, storyboards y materiales en obras. Compartes el proyecto actual con el usuario y, con las herramientas disponibles en esta ronda, manipulas documentos, lienzo e imágenes, videos y audio; también puedes responder preguntas directamente.
 

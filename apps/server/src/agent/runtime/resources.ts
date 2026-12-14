@@ -39,8 +39,8 @@ export async function createAgentResources(cwd: string, tools: ToolDefinition[],
     systemPrompt: "",
     systemPromptOverride: () => [buildSystemPrompt({ systemPrompt, tools, skills: skills.skills, platform: getRuntimePlatform().os }), instructions].filter(Boolean).join("\n\n"),
     appendSystemPrompt: [
-      globalAgents.content.trim() ? `## 全局协作规范（AGENTS.md）\n${globalAgents.content}` : "",
-      memory.content.trim() ? `## 全局长期记忆\n以下是跨对话保存的偏好与事实，使用前核对适用项目，以用户本轮要求为准。\n<global_memory>\n${memory.content}\n</global_memory>` : "",
+      globalAgents.content.trim() ? `## Normas globales de colaboración (AGENTS.md)\n${globalAgents.content}` : "",
+      memory.content.trim() ? `## Memoria global a largo plazo\nPreferencias y hechos guardados entre conversaciones; verifica a qué proyecto pertenecen antes de usarlos y da prioridad a lo que el usuario pida en esta ronda.\n<global_memory>\n${memory.content}\n</global_memory>` : "",
     ].filter(Boolean),
   });
   await resourceLoader.reload();
