@@ -36,11 +36,24 @@ const defaultGflowPaths = [
   "/usr/bin/gflow",
 ];
 
+const imageRefCaps: Record<string, number> = {
+  nano2: 10,
+  "nano2-lite": 3,
+  nano3: 14,
+};
+const videoRefCaps: Record<string, number> = {
+  omni_1_2_flash: 7,
+  veo_3_1_lite: 3,
+  veo_3_1_lite_lower_priority: 3,
+};
+const omniEndFrameMaxDuration = 10;
+const veoR2vDuration = 8;
+
 type GoogleFlowModel = {
   id: string;
   label: string;
   type: "image" | "video";
-  mode: ("text" | "singleImage")[];
+  mode: (ImageMode | VideoMode)[];
   imageSizes?: string[];
   imageRatios?: string[];
   durationResolutionMap?: { duration: number[]; resolution: string[]; ratio?: string[] }[];
@@ -52,7 +65,7 @@ const googleFlowModels: GoogleFlowModel[] = [
     id: "nano2",
     label: "Nano Banana 2.1",
     type: "image" as const,
-    mode: ["text" as const],
+    mode: ["text", "singleImage", "multiReference"],
     imageSizes: ["1K"],
     imageRatios: allowedImageRatios,
   },
@@ -60,7 +73,7 @@ const googleFlowModels: GoogleFlowModel[] = [
     id: "nano2-lite",
     label: "Nano Banana 2 Lite",
     type: "image" as const,
-    mode: ["text" as const],
+    mode: ["text", "singleImage", "multiReference"],
     imageSizes: ["1K"],
     imageRatios: allowedImageRatios,
   },
@@ -68,7 +81,7 @@ const googleFlowModels: GoogleFlowModel[] = [
     id: "nano3",
     label: "Nano Banana 3",
     type: "image" as const,
-    mode: ["text" as const],
+    mode: ["text", "singleImage", "multiReference"],
     imageSizes: ["1K"],
     imageRatios: allowedImageRatios,
   },
@@ -76,7 +89,7 @@ const googleFlowModels: GoogleFlowModel[] = [
     id: "veo_3_1_lite",
     label: "Veo 3.1 Lite",
     type: "video" as const,
-    mode: ["text" as const, "singleImage" as const],
+    mode: ["text", "singleImage", "endFrameOptional", "startEndRequired", ["imageReference:3"]],
     durationResolutionMap: [{ duration: veoLiteDurations, resolution: [flowDefaultResolution], ratio: allowedVideoRatios }],
     rules: [maxCreditsRule],
   },
@@ -84,7 +97,7 @@ const googleFlowModels: GoogleFlowModel[] = [
     id: "veo_3_1_lite_lower_priority",
     label: "Veo 3.1 Lite (Low Priority)",
     type: "video" as const,
-    mode: ["text" as const, "singleImage" as const],
+    mode: ["text", "singleImage", "endFrameOptional", "startEndRequired", ["imageReference:3"]],
     durationResolutionMap: [{ duration: veoLiteDurations, resolution: [flowDefaultResolution], ratio: allowedVideoRatios }],
     rules: [maxCreditsRule],
   },
@@ -92,7 +105,7 @@ const googleFlowModels: GoogleFlowModel[] = [
     id: "omni_1_2_flash",
     label: "Omni 1.2 Flash",
     type: "video" as const,
-    mode: ["text" as const, "singleImage" as const],
+    mode: ["text", "singleImage", "endFrameOptional", "startEndRequired", ["imageReference:7"]],
     durationResolutionMap: [{ duration: omniFlashDurations, resolution: ["360p", "720p"], ratio: allowedVideoRatios }],
     rules: [maxCreditsRule],
   },
@@ -306,17 +319,17 @@ async function readStagedVideo(stagingDir: string, filePath: string, signal?: Ab
   return { type: "binary", mediaType: "video", data: bytes, mimeType };
 }
 
-async function stageInitialImage(stagingDir: string, image: MediaInput): Promise<string> {
+async function stageInputImage(stagingDir: string, image: MediaInput, fileStem: string): Promise<string> {
   const bytes = image.type === "base64"
     ? Buffer.from(image.data.replace(/^data:[^;]+;base64,/, ""), "base64")
     : image.type === "binary" ? Buffer.from(image.data) : null;
-  if (!bytes || !bytes.byteLength || bytes.byteLength > maxMediaSize) fail("首帧参考图无效或超过 100 MB");
+  if (!bytes || !bytes.byteLength || bytes.byteLength > maxMediaSize) fail("参考图片无效或超过 100 MB");
   const mimeType = detectMimeType(bytes, image.mimeType ?? "");
-  if (!allowedImageMimeTypes.has(mimeType)) fail(`首帧参考图格式不受支持：${mimeType}`);
+  if (!allowedImageMimeTypes.has(mimeType)) fail(`参考图片格式不受支持：${mimeType}`);
   const meta = await createMediaTools().inspectImage({ type: "binary", data: bytes, mimeType }).catch(() => null);
-  if (!meta || meta.width <= 0 || meta.height <= 0) fail("首帧参考图解码或尺寸校验失败");
+  if (!meta || meta.width <= 0 || meta.height <= 0) fail("参考图片解码或尺寸校验失败");
   const ext = mimeType === "image/png" ? "png" : mimeType === "image/webp" ? "webp" : "jpg";
-  const target = join(stagingDir, `initial_frame.${ext}`);
+  const target = join(stagingDir, `${fileStem}.${ext}`);
   await writeAtomic(target, bytes, { exclusive: true });
   return target;
 }
@@ -395,12 +408,23 @@ function validateImageRequest(request: ImageRequest) {
   const model = googleFlowModels.find(item => item.id === request.model && item.type === "image");
   if (!model) fail(`Google Flow 不支持图片模型 ${request.model}`);
   if (request.mask) fail("Google Flow 不支持局部重绘遮罩（mask）");
-  if (request.images?.length) fail("Google Flow GF-1 仅支持文生图；参考图生图将在 GF-2 后开放");
-  if (request.n !== undefined && request.n !== 1) fail("Google Flow GF-1 每次仅支持生成 1 张图片");
+  const referenceImages = request.images ?? [];
+  const maxRefs = imageRefCaps[model.id] ?? 0;
+  if (referenceImages.length > maxRefs) {
+    fail(`${model.label} 最多支持 ${maxRefs} 张参考图片，当前传入 ${referenceImages.length} 张`);
+  }
+  const mode = (request as ImageRequest & { mode?: ImageMode }).mode;
+  if (mode !== undefined && !["text", "singleImage", "multiReference"].includes(mode)) {
+    fail(`Google Flow 不支持图片生成模式 ${String(mode)}`);
+  }
+  if (mode === "text" && referenceImages.length > 0) fail("文生图模式不能附带参考图片");
+  if (mode === "singleImage" && referenceImages.length !== 1) fail("单图参考模式需要提供 1 张参考图片");
+  if (mode === "multiReference" && referenceImages.length < 1) fail("多图参考模式至少需要提供 1 张参考图片");
+  if (request.n !== undefined && request.n !== 1) fail("Google Flow 每次仅支持生成 1 张图片");
   if (request.size && request.size !== "1K") fail("Google Flow 仅支持原生 1K 分辨率，不支持放大规格");
   const ratio = request.ratio || "1:1";
   if (!allowedImageRatios.includes(ratio)) fail(`Google Flow 不支持画幅比例 ${ratio}`);
-  return { model: request.model, aspect: ratio };
+  return { model: request.model, aspect: ratio, referenceImages };
 }
 
 function parseMaxCredits(value: unknown) {
@@ -415,26 +439,82 @@ function parseMaxCredits(value: unknown) {
 function validateVideoRequest(request: VideoRequest, requireCreditCap: boolean) {
   const model = googleFlowModels.find(item => item.id === request.model && item.type === "video");
   if (!model) fail(`Google Flow 不支持视频模型 ${request.model}`);
-  if (request.mode !== undefined && request.mode !== "text" && request.mode !== "singleImage") {
-    fail(`Google Flow GF-3 不支持视频生成模式 ${String(request.mode)}`);
-  }
-  if (request.videos?.length || request.audios?.length || request.lastFrame) {
-    fail("Google Flow GF-3 仅支持文生视频与单图生视频，不支持参考视频、参考音频或尾帧");
-  }
-  if (request.images && request.images.length > 1) {
-    fail("Google Flow GF-3 仅支持单张首帧图片，不支持多图参考");
+  if (request.videos?.length || request.audios?.length) {
+    fail("Google Flow 视频暂不支持参考视频或参考音频");
   }
   if (request.generateAudio !== undefined) {
     fail("Google Flow 视频模型不支持自定义音频生成开关（generateAudio）");
   }
-  const initialImage = request.firstFrame ?? request.images?.[0];
-  if (request.mode === "singleImage" && !initialImage) fail("单图生视频模式需要提供一张首帧图片");
-  if (request.mode === "text" && initialImage) fail("文生视频模式不能附带参考图片");
+
+  const images = request.images ?? [];
+  const maxRefs = videoRefCaps[model.id] ?? 0;
+  let initialImage: MediaInput | undefined;
+  let endImage: MediaInput | undefined;
+  let referenceImages: MediaInput[] = [];
+  let gflowMode: "t2v" | "i2v" | "r2v" = "t2v";
+
+  if (Array.isArray(request.mode)) {
+    const refToken = request.mode.find(item => /^imageReference:\d+$/.test(item));
+    if (!refToken || request.mode.some(item => !/^imageReference:\d+$/.test(item))) {
+      fail(`Google Flow 不支持视频参考模式 ${JSON.stringify(request.mode)}`);
+    }
+    if (request.firstFrame || request.lastFrame) {
+      fail("多图参考生视频模式 (r2v) 不能同时使用首帧或尾帧参数");
+    }
+    if (!images.length) fail("多图参考生视频模式至少需要提供 1 张参考图片");
+    if (images.length > maxRefs) {
+      fail(`${model.label} 多图参考生视频最多支持 ${maxRefs} 张参考图片，当前传入 ${images.length} 张`);
+    }
+    gflowMode = "r2v";
+    referenceImages = images;
+  } else if (request.mode === "text") {
+    if (request.firstFrame || request.lastFrame || images.length) {
+      fail("文生视频模式不能附带参考图片或首尾帧");
+    }
+    gflowMode = "t2v";
+  } else if (request.mode === "singleImage") {
+    if (request.lastFrame || images.length > 1) {
+      fail("单图生视频模式仅支持 1 张首帧图片，不支持尾帧或多图参考");
+    }
+    initialImage = request.firstFrame ?? images[0];
+    if (!initialImage) fail("单图生视频模式需要提供一张首帧图片");
+    gflowMode = "i2v";
+  } else if (request.mode === "endFrameOptional" || request.mode === "startEndRequired") {
+    if (images.length > 2) fail("首尾帧生视频模式最多支持首帧与尾帧共 2 张图片");
+    initialImage = request.firstFrame ?? images[0];
+    endImage = request.lastFrame ?? images[1];
+    if (!initialImage) fail("首尾帧生视频模式必须提供首帧图片（不支持仅提供尾帧）");
+    if (request.mode === "startEndRequired" && !endImage) fail("首尾帧必填模式需要同时提供首帧与尾帧图片");
+    gflowMode = "i2v";
+  } else if (request.mode !== undefined) {
+    fail(`Google Flow 不支持视频生成模式 ${String(request.mode)}`);
+  } else if (request.firstFrame || request.lastFrame) {
+    initialImage = request.firstFrame ?? images[0];
+    endImage = request.lastFrame ?? images[1];
+    if (!initialImage) fail("Google Flow 不支持仅提供尾帧，必须同时提供首帧图片");
+    gflowMode = "i2v";
+  } else if (images.length === 1) {
+    initialImage = images[0];
+    gflowMode = "i2v";
+  } else if (images.length > 1) {
+    if (images.length > maxRefs) {
+      fail(`${model.label} 多图参考生视频最多支持 ${maxRefs} 张参考图片，当前传入 ${images.length} 张`);
+    }
+    gflowMode = "r2v";
+    referenceImages = images;
+  }
+
   const aspect = request.ratio || "9:16";
   if (!allowedVideoRatios.includes(aspect)) fail(`Google Flow 视频不支持画幅比例 ${aspect}`);
   const allowedDurations = model.id === "omni_1_2_flash" ? omniFlashDurations : veoLiteDurations;
   if (request.duration !== undefined && !allowedDurations.includes(request.duration)) {
     fail(`模型 ${model.label} 不支持 ${request.duration} 秒时长`);
+  }
+  if (model.id === "omni_1_2_flash" && endImage && request.duration !== undefined && request.duration > omniEndFrameMaxDuration) {
+    fail(`Omni 1.2 Flash 使用尾帧插值时最长支持 ${omniEndFrameMaxDuration} 秒时长`);
+  }
+  if (model.id !== "omni_1_2_flash" && gflowMode === "r2v" && request.duration !== undefined && request.duration !== veoR2vDuration) {
+    fail(`${model.label} 多图参考生视频 (r2v) 仅支持 ${veoR2vDuration} 秒时长`);
   }
   let resolution: string | undefined;
   if (model.id === "omni_1_2_flash") {
@@ -449,7 +529,7 @@ function validateVideoRequest(request: VideoRequest, requireCreditCap: boolean) 
   if (requireCreditCap && maxCredits === null) {
     fail("请先在模型设置中填写「最大积分上限 (max_credits)」（非负整数）以防止超额扣费");
   }
-  return { model: model.id, aspect, duration: request.duration, resolution, initialImage, maxCredits };
+  return { model: model.id, aspect, duration: request.duration, resolution, gflowMode, initialImage, endImage, referenceImages, maxCredits };
 }
 
 export function createGoogleFlowRuntimeProvider(
@@ -525,14 +605,17 @@ export function createGoogleFlowRuntimeProvider(
       if (!isGoogleFlowGenerationAuthorized()) {
         fail("Google Flow 自动生成当前已锁定，需先完成上游访问许可确认与 GF-2 授权", 403);
       }
-      const { model, aspect } = validateImageRequest(request);
+      const { model, aspect, referenceImages } = validateImageRequest(request);
       const stagingId = randomUUID();
       const stagingDir = await ensureStagingDir(stagingId);
       onStaging?.(stagingId);
       const outFile = "output.png";
-      await saveTaskData?.({ stage: "submitting", stagingId, outFile, model, aspect });
+      await saveTaskData?.({ stage: "submitting", stagingId, outFile, model, aspect, refCount: referenceImages.length });
       let generated = false;
       try {
+        const stagedRefs = await Promise.all(
+          referenceImages.map((image, index) => stageInputImage(stagingDir, image, `ref_${String(index + 1).padStart(2, "0")}`)),
+        );
         await withGflowMcp({ spend: true, stagingDir, signal }, async callTool => {
           const reply = await callTool("gflow_generate_image", {
             prompt: request.prompt,
@@ -541,6 +624,7 @@ export function createGoogleFlowRuntimeProvider(
             count: 1,
             out_file: outFile,
             wait: true,
+            ...(stagedRefs.length ? { reference_images: stagedRefs } : {}),
           });
           const files = Array.isArray(reply.files) ? reply.files.filter((item): item is string => typeof item === "string") : [];
           const candidatePath = files[0] ? (relative(stagingDir, resolve(stagingDir, files[0])).startsWith("..") ? outFile : files[0]) : outFile;
@@ -573,21 +657,25 @@ export function createGoogleFlowRuntimeProvider(
       if (!isGoogleFlowGenerationAuthorized()) {
         fail("Google Flow 自动生成当前已锁定，需先完成上游访问许可确认与 GF-2/GF-3 授权", 403);
       }
-      const { model, aspect, duration, resolution, initialImage, maxCredits } = validateVideoRequest(request, true);
+      const { model, aspect, duration, resolution, gflowMode, initialImage, endImage, referenceImages, maxCredits } = validateVideoRequest(request, true);
       await requireFfprobePath();
       const stagingId = randomUUID();
       const stagingDir = await ensureStagingDir(stagingId);
       onStaging?.(stagingId);
       const outFile = "output.mp4";
-      await saveTaskData?.({ stage: "submitting", mediaType: "video", stagingId, outFile, model, aspect });
+      await saveTaskData?.({ stage: "submitting", mediaType: "video", stagingId, outFile, model, aspect, gflowMode });
       let generated = false;
       let recoveredMediaId: string | undefined;
       try {
-        const initialFramePath = initialImage ? await stageInitialImage(stagingDir, initialImage) : undefined;
+        const initialFramePath = initialImage ? await stageInputImage(stagingDir, initialImage, "initial_frame") : undefined;
+        const endFramePath = endImage ? await stageInputImage(stagingDir, endImage, "end_frame") : undefined;
+        const stagedRefs = await Promise.all(
+          referenceImages.map((image, index) => stageInputImage(stagingDir, image, `ref_${String(index + 1).padStart(2, "0")}`)),
+        );
         await withGflowMcp({ spend: true, stagingDir, signal }, async callTool => {
           const reply = await callTool("gflow_generate_video", {
             prompt: request.prompt,
-            mode: initialFramePath ? "i2v" : "t2v",
+            mode: gflowMode,
             model,
             aspect,
             count: 1,
@@ -597,6 +685,8 @@ export function createGoogleFlowRuntimeProvider(
             ...(duration !== undefined ? { duration } : {}),
             ...(resolution !== undefined ? { resolution } : {}),
             ...(initialFramePath ? { initial_frame: initialFramePath } : {}),
+            ...(endFramePath ? { end_frame: endFramePath } : {}),
+            ...(stagedRefs.length ? { reference_images: stagedRefs } : {}),
           });
           const mediaId = typeof reply.flow_media_id === "string" ? reply.flow_media_id
             : typeof reply.media_id === "string" ? reply.media_id : undefined;
