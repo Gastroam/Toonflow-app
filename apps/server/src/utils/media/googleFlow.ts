@@ -239,19 +239,35 @@ export async function cleanupGoogleFlowStaging(stagingId: string) {
   await rm(dir, { recursive: true, force: true });
 }
 
-async function probeVideoPlayable(path: string, signal?: AbortSignal) {
+async function requireFfprobePath() {
   const status = await getFfmpegStatus().catch(() => null);
   const ffprobePath = status && !status.tools.ffprobe.error ? status.tools.ffprobe.path : null;
-  if (!ffprobePath) return;
+  if (!ffprobePath) {
+    throw Object.assign(new Error("FFprobe 不可用，请先在「设置 → 插件市场 → FFmpeg」安装后再执行视频生成"), {
+      name: "FfmpegRequiredError",
+      code: "FFMPEG_REQUIRED",
+      status: 424,
+    });
+  }
+  return ffprobePath;
+}
+
+async function probeVideoPlayable(path: string, signal?: AbortSignal) {
+  const ffprobePath = await requireFfprobePath();
+  const boundedSignal = signal ? AbortSignal.any([signal, AbortSignal.timeout(15_000)]) : AbortSignal.timeout(15_000);
   const proc = Bun.spawn([ffprobePath, "-v", "error", "-show_entries", "format=duration", "-show_entries", "stream=codec_type,width,height", "-of", "json", path], {
     stdout: "pipe",
     stderr: "pipe",
     windowsHide: true,
   });
   const onAbort = () => { proc.kill("SIGKILL"); };
-  signal?.addEventListener("abort", onAbort, { once: true });
+  boundedSignal.addEventListener("abort", onAbort, { once: true });
   try {
     const [stdout, exitCode] = await Promise.all([new Response(proc.stdout).text(), proc.exited]);
+    if (boundedSignal.aborted) {
+      signal?.throwIfAborted();
+      fail("Google Flow 输出视频 FFprobe 校验超时", 504);
+    }
     if (exitCode !== 0) fail("Google Flow 输出视频无法通过 FFprobe 解码校验", 502);
     const parsed = JSON.parse(stdout) as { format?: { duration?: string }; streams?: { codec_type?: string; width?: number; height?: number }[] };
     const videoStream = parsed.streams?.find(s => s.codec_type === "video");
@@ -260,7 +276,7 @@ async function probeVideoPlayable(path: string, signal?: AbortSignal) {
       fail("Google Flow 输出视频缺少有效的视频流或时长元数据", 502);
     }
   } finally {
-    signal?.removeEventListener("abort", onAbort);
+    boundedSignal.removeEventListener("abort", onAbort);
   }
 }
 
@@ -339,12 +355,16 @@ async function withGflowMcp<T>(
       const text = Array.isArray(result.content)
         ? result.content.filter((item): item is { type: "text"; text: string } => item?.type === "text" && typeof item.text === "string").map(item => item.text).join("\n")
         : "";
-      if (result.isError) {
-        const message = typeof structured.error === "string" ? structured.error : text || `gflow tool ${name} failed`;
-        fail(message, 502);
+      let parsedText: Record<string, unknown> = {};
+      if (!Object.keys(structured).length && text) {
+        try { parsedText = record(JSON.parse(text)); } catch { parsedText = {}; }
       }
-      if (Object.keys(structured).length) return structured;
-      try { return record(JSON.parse(text)); } catch { return { text }; }
+      const payload = Object.keys(structured).length ? structured : parsedText;
+      if (result.isError) {
+        const message = typeof payload.error === "string" ? payload.error : text || `gflow tool ${name} failed`;
+        throw Object.assign(new Error(message), { status: 502, gflowPayload: payload });
+      }
+      return Object.keys(payload).length ? payload : { text };
     });
   } finally {
     options.signal?.removeEventListener("abort", onAbort);
@@ -374,14 +394,20 @@ function validateImageRequest(request: ImageRequest) {
 }
 
 function parseMaxCredits(value: unknown) {
-  if (typeof value === "number" && Number.isInteger(value) && value >= 0) return value;
-  if (typeof value === "string" && /^\d+$/.test(value.trim())) return Number(value.trim());
+  if (typeof value === "number") return Number.isSafeInteger(value) && value >= 0 ? value : null;
+  if (typeof value === "string" && /^\d+$/.test(value.trim())) {
+    const parsed = Number(value.trim());
+    return Number.isSafeInteger(parsed) && parsed >= 0 ? parsed : null;
+  }
   return null;
 }
 
 function validateVideoRequest(request: VideoRequest, requireCreditCap: boolean) {
   const model = googleFlowModels.find(item => item.id === request.model && item.type === "video");
   if (!model) fail(`Google Flow 不支持视频模型 ${request.model}`);
+  if (request.mode !== undefined && request.mode !== "text" && request.mode !== "singleImage") {
+    fail(`Google Flow GF-3 不支持视频生成模式 ${String(request.mode)}`);
+  }
   if (request.videos?.length || request.audios?.length || request.lastFrame) {
     fail("Google Flow GF-3 仅支持文生视频与单图生视频，不支持参考视频、参考音频或尾帧");
   }
@@ -523,7 +549,6 @@ export function createGoogleFlowRuntimeProvider(
         const asset = await readStagedImage(stagingDir, outFile);
         if (!asset) fail("Google Flow 暂存图片校验失败", 502);
         await saveTaskData?.({ stage: "staged", stagingId, outFile, model, aspect });
-        if (!saveTaskData) await rm(stagingDir, { recursive: true, force: true }).catch(() => {});
         return [asset];
       } catch (error) {
         if (!generated) {
@@ -539,12 +564,14 @@ export function createGoogleFlowRuntimeProvider(
         fail("Google Flow 自动生成当前已锁定，需先完成上游访问许可确认与 GF-2/GF-3 授权", 403);
       }
       const { model, aspect, duration, resolution, initialImage, maxCredits } = validateVideoRequest(request, true);
+      await requireFfprobePath();
       const stagingId = randomUUID();
       const stagingDir = await ensureStagingDir(stagingId);
       onStaging?.(stagingId);
       const outFile = "output.mp4";
       await saveTaskData?.({ stage: "submitting", mediaType: "video", stagingId, outFile, model, aspect });
       let generated = false;
+      let recoveredMediaId: string | undefined;
       try {
         const initialFramePath = initialImage ? await stageInitialImage(stagingDir, initialImage) : undefined;
         await withGflowMcp({ spend: true, stagingDir, signal }, async callTool => {
@@ -561,8 +588,12 @@ export function createGoogleFlowRuntimeProvider(
             ...(resolution !== undefined ? { resolution } : {}),
             ...(initialFramePath ? { initial_frame: initialFramePath } : {}),
           });
-          const mediaId = typeof reply.media_id === "string" ? reply.media_id : undefined;
-          if (mediaId) await saveTaskData?.({ stage: "generated", mediaType: "video", stagingId, outFile, model, aspect, mediaId });
+          const mediaId = typeof reply.flow_media_id === "string" ? reply.flow_media_id
+            : typeof reply.media_id === "string" ? reply.media_id : undefined;
+          if (mediaId) {
+            recoveredMediaId = mediaId;
+            await saveTaskData?.({ stage: "generated", mediaType: "video", stagingId, outFile, model, aspect, mediaId });
+          }
           const files = Array.isArray(reply.files) ? reply.files.filter((item): item is string => typeof item === "string") : [];
           const candidatePath = files[0] ? (relative(stagingDir, resolve(stagingDir, files[0])).startsWith("..") ? outFile : files[0]) : outFile;
           if (candidatePath !== outFile) {
@@ -580,10 +611,16 @@ export function createGoogleFlowRuntimeProvider(
         const asset = await readStagedVideo(stagingDir, outFile, signal);
         if (!asset) fail("Google Flow 暂存视频校验失败", 502);
         await saveTaskData?.({ stage: "staged", mediaType: "video", stagingId, outFile, model, aspect });
-        if (!saveTaskData) await rm(stagingDir, { recursive: true, force: true }).catch(() => {});
         return [asset];
       } catch (error) {
-        if (!generated) {
+        const payload = record((error as { gflowPayload?: unknown } | null)?.gflowPayload);
+        const errMediaId = typeof payload.flow_media_id === "string" ? payload.flow_media_id
+          : typeof payload.media_id === "string" ? payload.media_id : undefined;
+        if (errMediaId && errMediaId !== recoveredMediaId) {
+          recoveredMediaId = errMediaId;
+          await saveTaskData?.({ stage: "generated", mediaType: "video", stagingId, outFile, model, aspect, mediaId: errMediaId }).catch(() => {});
+        }
+        if (!generated && !recoveredMediaId) {
           const existing = await readStagedVideo(stagingDir, outFile, signal).catch(() => null);
           if (!existing) await rm(stagingDir, { recursive: true, force: true }).catch(() => {});
         }
@@ -608,7 +645,8 @@ export function createGoogleFlowRuntimeProvider(
         await withGflowMcp({ spend: false, stagingDir, signal }, async callTool => {
           const reply = await callTool("gflow_download_media", { media_id: mediaId, out_dir: stagingDir });
           const files = Array.isArray(reply.files) ? reply.files.filter((item): item is string => typeof item === "string") : [];
-          const downloadedPath = files[0] ?? reply.file;
+          const downloadedPath = typeof reply.path === "string" ? reply.path
+            : typeof reply.file === "string" ? reply.file : files[0];
           if (typeof downloadedPath === "string") {
             const downloaded = await readStagedVideo(stagingDir, downloadedPath, signal);
             if (downloaded) await writeAtomic(join(stagingDir, outFile), downloaded.data);
