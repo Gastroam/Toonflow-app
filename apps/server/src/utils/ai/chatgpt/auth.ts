@@ -273,7 +273,11 @@ export async function startChatgptOAuth(): Promise<{ attemptId: string; authoriz
           signal: AbortSignal.timeout(20_000),
         });
         if (!tokenResponse.ok) {
-          throw new Error(`令牌交换失败（HTTP ${tokenResponse.status}）`);
+          const errorBody = await tokenResponse.json().catch(() => null) as { error?: unknown; error_description?: unknown } | null;
+          const oauthErr = typeof errorBody?.error === "string" ? errorBody.error : "";
+          const oauthDesc = typeof errorBody?.error_description === "string" ? errorBody.error_description : "";
+          const detail = [oauthErr, oauthDesc].filter(Boolean).join(": ");
+          throw new Error(`Token exchange failed (HTTP ${tokenResponse.status})${detail ? ` — ${detail}` : ""}`);
         }
         const tokens = tokenResponseSchema.parse(await tokenResponse.json());
         if (!tokens.id_token) {
