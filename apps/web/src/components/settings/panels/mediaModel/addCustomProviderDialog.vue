@@ -301,7 +301,7 @@ async function addProvider() {
     }
     if (!addedProvider.value) {
       const payload = isUrlImport.value ? { url: sourceUrl.value.trim() } : { source: source.value };
-      const response = await withTerminalConfirm(allowTerminal => axios.post<{ data: MediaProvider }>("/api/providers/media/add", { ...payload, allowTerminal }));
+      const response = await withTerminalConfirm(allowTerminal => axios.post<{ data: MediaProvider }>("/api/providers/media/add", { ...payload, allowTerminal }, { headers: { "x-toonflow-workspace": "1" } }));
       if (!response) return;
       addedProvider.value = response.data.data;
       emit("added", response.data.data);
