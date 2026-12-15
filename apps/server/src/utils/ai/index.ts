@@ -11,6 +11,9 @@ import { resolveWorkspacePath } from "@/utils/workspace/files";
 import { getReadableFileMimeType } from "@/lib/documentFormats";
 import { readDocument } from "@/utils/documents";
 import { getConfiguredProviders, getModelLimits, getModelReasoning, getProviderBaseUrl, providerSchema } from "@/utils/ai/provider";
+import { chatgptProviderId, getActiveAccount, getValidAccessToken } from "@/utils/ai/chatgpt/credentials";
+import { fetchChatgptModels } from "@/utils/ai/chatgpt/models";
+import { createChatgptFetch, normalizeChatgptPayload } from "@/utils/ai/chatgpt/responses";
 import { modelGateway, requireDirectModelAccess } from "@/utils/multiTenant/gateway";
 import { createBillingUsageTracker } from "@/utils/ai/billingUsage";
 
@@ -18,6 +21,40 @@ export { fetchProviderModels } from "@/utils/ai/models";
 export { accountProviderSchema, getAccountProvider, getAccountToken, getConfiguredProviders, getModelLimits, getModelReasoning, providerSchema, reasoningEffortsSchema } from "@/utils/ai/provider";
 
 export async function getConfiguredModel(providerId: string, modelId: string) {
+  if (providerId.toLowerCase() === chatgptProviderId) {
+    requireDirectModelAccess();
+    const account = await getActiveAccount();
+    if (!account) throw Object.assign(new Error("请先在设置中连接 ChatGPT 账号"), { status: 401 });
+    await getValidAccessToken(account.registrationId);
+    const models = await fetchChatgptModels();
+    const matched = models.find(item => item.modelId === modelId);
+    if (!matched) throw Object.assign(new Error("所选 ChatGPT 模型不可用，请刷新模型列表后重试"), { status: 400 });
+    const entry = { id: matched.modelId, label: matched.label };
+    const reasoning = getModelReasoning("openai", entry, "openai-responses");
+    const provider: z.infer<typeof providerSchema> = {
+      apiUrl: "https://api.openai.com/v1",
+      apiKey: "oauth",
+      protocol: "openai-responses",
+      models: [entry],
+    };
+    return {
+      provider,
+      model: {
+        ...entry,
+        ...reasoning,
+        compat: { ...reasoning.compat, supportsMaxOutputTokens: false, supportsLongCacheRetention: false },
+        contextWindow: matched.contextWindow,
+        maxOutputTokens: matched.maxOutputTokens,
+      },
+      baseUrl: "https://api.openai.com/v1",
+      execution: undefined,
+      route: undefined,
+      revision: undefined,
+      publicProviderId: chatgptProviderId,
+      publicModelId: matched.modelId,
+      chatgptRegistrationId: account.registrationId,
+    };
+  }
   const execution = modelGateway.enabled() ? await modelGateway.resolve("text", providerId, modelId) : undefined;
   const resolved = execution?.upstream;
   const parsed = providerSchema.safeParse(resolved?.provider ?? getConfiguredProviders().find(item => item?.id === providerId));
@@ -35,6 +72,7 @@ export async function getConfiguredModel(providerId: string, modelId: string) {
     provider,
     model: { ...model, label: execution?.route.label ?? model.label, ...getModelReasoning(upstreamProviderId, model, provider.protocol), contextWindow: limits.contextWindow, maxOutputTokens: limits.maxTokens },
     baseUrl, execution, route: execution?.route, revision: execution?.revision, publicProviderId: providerId, publicModelId: modelId,
+    chatgptRegistrationId: undefined as string | undefined,
   };
 }
 
@@ -190,6 +228,7 @@ export function streamAi(
   signal: AbortSignal,
   references: Awaited<ReturnType<typeof readAiReferences>> = [],
 ) {
+  const isChatgpt = configured.publicProviderId === chatgptProviderId;
   const { provider, model: configuredModel, baseUrl } = configured;
   const model: Model<typeof provider.protocol> = {
     id: configuredModel.id, name: configuredModel.label, provider: "toonflow", api: provider.protocol, baseUrl,
@@ -197,11 +236,13 @@ export function streamAi(
     cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
     contextWindow: configuredModel.contextWindow,
     maxTokens: configuredModel.maxOutputTokens,
+    ...(isChatgpt ? { compat: { supportsMaxOutputTokens: false, supportsLongCacheRetention: false } } : {}),
   };
   const usageTracker = createBillingUsageTracker(provider.protocol);
   const files = createFileTransport({ ...provider, apiUrl: baseUrl }, {
     signal, ...(configured.route ? { fetch: usageTracker.fetch(globalThis.fetch) } : {}),
   });
+  const baseTransportFetch = isChatgpt ? createChatgptFetch(configured.chatgptRegistrationId, files.fetch) : files.fetch;
   const requestContext = configured.route ? {
     ...context,
     messages: context.messages.map(message => message.role === "assistant"
@@ -219,8 +260,8 @@ export function streamAi(
     maxRetries: configured.route ? 0 : 3,
     fetch: Object.assign((input: Parameters<typeof fetch>[0], init?: Parameters<typeof fetch>[1]) => {
       if (!configured.execution) requireDirectModelAccess();
-      return files.fetch(input, init);
-    }, files.fetch),
+      return baseTransportFetch(input, init);
+    }, baseTransportFetch),
     onPayload: async (payload) => {
       let body = payload as Record<string, unknown>;
       if (references.length) {
@@ -236,6 +277,7 @@ export function streamAi(
           ] }
           : message) };
       }
+      if (isChatgpt) body = normalizeChatgptPayload(body);
       await files.prepare(body);
       const imageBytes = getRequestFiles(body).filter(file => file.mimeType.toLowerCase().startsWith("image/")).reduce((sum, file) => sum + file.inlineBytes, 0);
       if (imageBytes > (provider.maxRequestImageBytes ?? 20 * 1024 * 1024)
