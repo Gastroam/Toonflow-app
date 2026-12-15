@@ -28,6 +28,7 @@ export default router.put("/", validateFields({ expectedRevision: z.number().int
   path: ["desktopUpdateCustomUrl"], message: "选择自定义更新源前，请先填写有效地址",
 }) }), async (req, res) => {
   u.mcpControl.assertAppRequest(req);
+  u.workspace.assertLocalWorkstation(req);
   const { settings } = req.body;
   const user = u.multiTenant.requestIdentity(req);
   if (user?.role === "user") {

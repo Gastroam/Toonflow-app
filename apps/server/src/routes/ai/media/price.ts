@@ -11,6 +11,7 @@ export default Router().post("/", validateFields({
   videoDurations: z.array(z.number().finite().positive().max(3600)).max(64).optional(),
 }), async (req, res) => {
   u.mcpControl.assertAppRequest(req);
+  u.workspace.assertLocalWorkstation(req);
   const { directory, mediaType, fresh, videoDurations, ...request } = req.body;
   const schema = (mediaType === "image" ? u.mediaSchemas.imageGenerationSchema : mediaType === "video" ? u.mediaSchemas.videoGenerationSchema : u.mediaSchemas.audioGenerationSchema).extend({ prompt: z.string().trim().max(100000) });
   const parsed = schema.safeParse(request, validationOptions());

@@ -11,6 +11,7 @@ export default Router().put("/", validateFields({
   revision: z.string().regex(/^[a-f0-9]{64}$/),
   allowTerminal: z.boolean().optional(),
 }), async (req, res) => {
+  u.workspace.assertLocalWorkstation(req);
   if ((req.body.source === undefined) === (req.body.models === undefined)) {
     return res.status(400).json(error("请提供供应商代码或模型配置，不能同时提供"));
   }

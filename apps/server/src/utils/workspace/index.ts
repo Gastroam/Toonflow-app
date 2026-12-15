@@ -44,6 +44,12 @@ export function isLocalWorkspaceRequest(req: Request) {
   return isLocalHostRequest(req) && sameOrigin && req.get("x-toonflow-workspace") === "1";
 }
 
+export function assertLocalWorkstation(req: Request, message = "只允许本机桌面端访问个人工作站功能") {
+  if (conf.get("settings", {}).multiTenantEnabled !== true && !isLocalWorkspaceRequest(req)) {
+    throw Object.assign(new Error(message), { status: 403 });
+  }
+}
+
 export async function resolveWorkspace(req: Request, path: string) {
   if (!isAbsolute(path)) throw Object.assign(new Error("工作目录必须是绝对路径"), { status: 400 });
   const user = req.res?.locals.multiTenantUser;
