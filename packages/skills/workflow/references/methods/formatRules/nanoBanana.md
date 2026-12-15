@@ -2,7 +2,7 @@
 
 Aplica a los modelos locales de `googleFlow`: `nano2` (Nano Banana 2.1), `nano2-lite` (Nano Banana 2 Lite) y `nano3` (Nano Banana 3).
 
-1. **Criterio de selección:** Usa `nano2` para borradores rápidos e iteración de encuadre, `nano2-lite` para pruebas ligeras y `nano3` para escenas con mayor detalle compositivo, siempre que `readiness` sea `ready` (actualmente `locked` hasta completar autorización).
+1. **Criterio de selección:** Usa `nano2` para borradores rápidos e iteración de encuadre, `nano2-lite` para pruebas ligeras y `nano3` para escenas con mayor detalle compositivo, verificando siempre `readiness: "ready"` mediante `node:getConfig`.
 2. **Capacidades nativas actuales:** Solo modo texto a imagen (`text`), `1` imagen por solicitud, resolución nativa `1K` y proporciones `1:1`, `9:16`, `16:9`, `4:3`, `3:4`.
 3. **Estructura de prompt:** Sujeto principal + acción o pose + entorno y arquitectura + iluminación, atmósfera y textura en prosa directa en el idioma de trabajo del proyecto (sin etiquetas Seedance).
 4. **Uso de referencias:** Deshabilitado en la integración GF-1 actual (`images` y `mask` se rechazan).

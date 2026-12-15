@@ -42,7 +42,7 @@ Descubre siempre los proveedores y modelos reales del nodo mediante `node:getCon
 | Estado (`readiness`) | Cómo presentarlo al usuario |
 |---|---|
 | `ready` | **Elegibilidad de configuración local** (credenciales locales presentes y sin bloqueo local; **no** garantiza cuota/habilitación remota, calificación funcional previa ni permiso de gasto sin aprobación explícita): preséntalo primero con sus modos, proporciones, resoluciones, duraciones y tope/coste aplicable. |
-| `locked` | **Configurado pero bloqueado** (ej. Google Flow mientras siga el bloqueo de autorización): muéstralo como bloqueado; no lo propongas como ejecutable ahora. |
+| `locked` | **Configurado pero bloqueado** (cuando un proveedor tenga bloqueo de autorización en tiempo de ejecución): muéstralo como bloqueado; no lo propongas como ejecutable ahora. |
 | `unconfigured` | **Sin credenciales o sin configurar** (ej. falta API Key): indica qué falta en Ajustes antes de poder generar. |
 | `unknown` | **Disponibilidad desconocida**: advierte que no está calificado ni confirmado antes de proponerlo. |
 
