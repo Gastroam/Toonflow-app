@@ -40,6 +40,7 @@
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from "vue";
+import { translate } from "@toonflow/i18n/vue";
 import { ElButton, ElDialog, ElInput } from "element-plus";
 import { IconAlertCircle, IconArrowLeft, IconArrowRight, IconBrowser, IconLoader2, IconMaximize, IconRefresh, IconX } from "@tabler/icons-vue";
 import "element-plus/es/components/base/style/css";
@@ -93,13 +94,13 @@ const statusLabel = computed(() => ({
 })[status.value]);
 const toolError = computed(() => {
   const tool = latestTool.value;
-  if (tool?.status === "interrupted") return "浏览器操作已中断";
+  if (tool?.status === "interrupted") return translate("浏览器操作已中断");
   if (tool?.status !== "error") return "";
   try {
     const result: unknown = JSON.parse(tool.result ?? "null");
     if (result && typeof result === "object" && "error" in result && typeof result.error === "string") return result.error;
   } catch { /* 工具失败也可能返回普通文本。 */ }
-  return tool.result?.trim() || "浏览器操作失败";
+  return tool.result?.trim() || translate("浏览器操作失败");
 });
 const operationLabel = computed(() => {
   const tool = latestTool.value;
@@ -206,7 +207,7 @@ function stopStream() {
   streamController = undefined;
 }
 
-function endSession(message = "该浏览器会话已结束，无法继续观看") {
+function endSession(message = translate("该浏览器会话已结束，无法继续观看")) {
   resetInput();
   sessionEnded = true;
   status.value = "ended";
@@ -301,7 +302,7 @@ async function connect(scope: BrowserScope, sessionId: string, controller: Abort
 function frameError() {
   resetInput();
   status.value = "error";
-  connectionMessage.value = "浏览器画面读取失败";
+  connectionMessage.value = translate("浏览器画面读取失败");
 }
 
 function focusInput() {

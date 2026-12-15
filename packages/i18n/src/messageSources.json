@@ -221,7 +221,8 @@
     "packages/multiTenant/adminWeb/pages/models.vue",
     "packages/multiTenant/adminWeb/pages/providers.vue",
     "packages/providerWeb/modelEditorDialog.vue",
-    "packages/providerWeb/providerEditor.vue"
+    "packages/providerWeb/providerEditor.vue",
+    "packages/ext/md/src/index.vue"
   ],
   "场景名称不能为空": [
     "apps/web/src/pages/home/pages/trumanMap/index.vue"
@@ -413,7 +414,8 @@
     "apps/web/src/pages/home/pages/explore/exploreProcess.vue"
   ],
   "正文": [
-    "apps/web/src/pages/home/pages/explore/exploreProcess.vue"
+    "apps/web/src/pages/home/pages/explore/exploreProcess.vue",
+    "packages/ext/md/src/index.vue"
   ],
   "提示词": [
     "apps/web/src/pages/home/pages/explore/exploreProcess.vue",
@@ -1163,12 +1165,14 @@
     "apps/web/src/pages/workspace/panels/canvas/components/nodeMenu.vue",
     "apps/web/src/components/settings/panels/deviceLink/index.vue",
     "apps/web/src/lib/canvasShortcuts.ts",
-    "apps/desktop/src/index.ts"
+    "apps/desktop/src/index.ts",
+    "packages/ext/md/src/index.vue"
   ],
   "重做": [
     "apps/web/src/pages/workspace/panels/canvas/components/nodeMenu.vue",
     "apps/web/src/lib/canvasShortcuts.ts",
-    "apps/desktop/src/index.ts"
+    "apps/desktop/src/index.ts",
+    "packages/ext/md/src/index.vue"
   ],
   "粘贴中…": [
     "apps/web/src/pages/workspace/panels/canvas/components/nodeMenu.vue"
@@ -1294,12 +1298,14 @@
   "放大": [
     "apps/web/src/pages/workspace/panels/canvas/components/canvasControls.vue",
     "apps/web/src/lib/i18n.ts",
-    "apps/web/src/lib/canvasShortcuts.ts"
+    "apps/web/src/lib/canvasShortcuts.ts",
+    "packages/ext/image/src/index.vue"
   ],
   "缩小": [
     "apps/web/src/pages/workspace/panels/canvas/components/canvasControls.vue",
     "apps/web/src/lib/i18n.ts",
-    "apps/web/src/lib/canvasShortcuts.ts"
+    "apps/web/src/lib/canvasShortcuts.ts",
+    "packages/ext/image/src/index.vue"
   ],
   "适合屏幕": [
     "apps/web/src/pages/workspace/panels/canvas/components/canvasControls.vue"
@@ -1354,7 +1360,9 @@
     "apps/web/src/components/agent/mentionContent.vue",
     "apps/web/src/components/agent/attachmentPreview.vue",
     "apps/web/src/components/agent/mentionThumbnail.vue",
-    "apps/web/src/components/videoPlayer.vue"
+    "apps/web/src/components/videoPlayer.vue",
+    "packages/ext/media/src/index.vue",
+    "packages/ext/image/src/index.vue"
   ],
   "选择本地素材": [
     "apps/web/src/pages/workspace/panels/canvas/components/assetLibrary.vue"
@@ -1796,7 +1804,8 @@
   "确定": [
     "apps/web/src/pages/workspace/panels/canvas/index.vue",
     "apps/web/src/components/generationCostDialog.vue",
-    "packages/providerWeb/modelEditorDialog.vue"
+    "packages/providerWeb/modelEditorDialog.vue",
+    "packages/ext/md/src/index.vue"
   ],
   "断开连接": [
     "apps/web/src/pages/workspace/panels/canvas/index.vue"
@@ -2143,7 +2152,8 @@
     "apps/web/src/components/modelPopover.vue",
     "apps/web/src/components/agent/menu.vue",
     "apps/web/src/components/videoPlayer.vue",
-    "packages/multiTenant/adminWeb/pages/users.vue"
+    "packages/multiTenant/adminWeb/pages/users.vue",
+    "packages/ext/txt/src/index.vue"
   ],
   "关闭其他标签": [
     "apps/web/src/pages/workspace/panels/document/components/editorTab.vue"
@@ -2412,10 +2422,12 @@
     "apps/web/src/pages/workspace/panels/document/components/workspaceSearch.vue"
   ],
   "查找文本": [
-    "apps/web/src/pages/workspace/panels/document/components/workspaceSearch.vue"
+    "apps/web/src/pages/workspace/panels/document/components/workspaceSearch.vue",
+    "packages/ext/txt/src/index.vue"
   ],
   "区分大小写": [
-    "apps/web/src/pages/workspace/panels/document/components/workspaceSearch.vue"
+    "apps/web/src/pages/workspace/panels/document/components/workspaceSearch.vue",
+    "packages/ext/txt/src/index.vue"
   ],
   "搜索": [
     "apps/web/src/pages/workspace/panels/document/components/workspaceSearch.vue",
@@ -6115,7 +6127,8 @@
   "正在读取…": [
     "apps/web/src/components/settings/panels/personalization/index.vue",
     "apps/web/src/components/agent/mentionContent.vue",
-    "apps/web/src/components/agent/attachmentPreview.vue"
+    "apps/web/src/components/agent/attachmentPreview.vue",
+    "packages/ext/media/src/index.vue"
   ],
   "有未保存的修改": [
     "apps/web/src/components/settings/panels/personalization/index.vue"
@@ -8826,10 +8839,12 @@
     "apps/web/src/lib/i18n.ts"
   ],
   "上一个": [
-    "apps/web/src/lib/i18n.ts"
+    "apps/web/src/lib/i18n.ts",
+    "packages/ext/txt/src/index.vue"
   ],
   "下一个": [
-    "apps/web/src/lib/i18n.ts"
+    "apps/web/src/lib/i18n.ts",
+    "packages/ext/txt/src/index.vue"
   ],
   "错误": [
     "apps/web/src/lib/i18n.ts"
@@ -9107,7 +9122,8 @@
     "apps/web/src/lib/clipboard.ts"
   ],
   "图片读取失败": [
-    "apps/web/src/lib/clipboard.ts"
+    "apps/web/src/lib/clipboard.ts",
+    "packages/ext/image/src/index.vue"
   ],
   "当前环境无法处理图片": [
     "apps/web/src/lib/clipboard.ts"
@@ -11911,7 +11927,8 @@
     "apps/server/src/utils/localModel/video/processing.ts",
     "apps/server/src/utils/localModel/audio/separation.ts",
     "apps/server/src/utils/localModel/image/upscale.ts",
-    "apps/server/src/utils/workspace/files.ts"
+    "apps/server/src/utils/workspace/files.ts",
+    "packages/ext/md/src/markdownContent.ts"
   ],
   "技能文件超出目录范围": [
     "apps/server/src/utils/skills/files.ts"
@@ -14660,5 +14677,270 @@
   ],
   "请填写接口地址": [
     "packages/providerWeb/providerEditor.vue"
+  ],
+  "节点文档宿主未就绪": [
+    "packages/ext/canvasNode/src/index.vue"
+  ],
+  "节点加载失败": [
+    "packages/ext/canvasNode/src/index.vue"
+  ],
+  "采样率（Hz）": [
+    "packages/ext/media/src/index.vue"
+  ],
+  "声道": [
+    "packages/ext/media/src/index.vue"
+  ],
+  "单声道": [
+    "packages/ext/media/src/index.vue"
+  ],
+  "双声道": [
+    "packages/ext/media/src/index.vue"
+  ],
+  "采样格式": [
+    "packages/ext/media/src/index.vue"
+  ],
+  "PCM 不包含格式信息，请按文件实际参数设置。多声道数据按交错排列读取。": [
+    "packages/ext/media/src/index.vue"
+  ],
+  "媒体读取失败": [
+    "packages/ext/media/src/index.vue"
+  ],
+  "PCM 预览失败": [
+    "packages/ext/media/src/index.vue"
+  ],
+  "查找": [
+    "packages/ext/txt/src/index.vue"
+  ],
+  "替换": [
+    "packages/ext/txt/src/index.vue"
+  ],
+  "无匹配": [
+    "packages/ext/txt/src/index.vue"
+  ],
+  "关闭查找": [
+    "packages/ext/txt/src/index.vue",
+    "packages/ext/md/src/index.vue"
+  ],
+  "替换为": [
+    "packages/ext/txt/src/index.vue"
+  ],
+  "全部替换": [
+    "packages/ext/txt/src/index.vue"
+  ],
+  "原始大小": [
+    "packages/ext/image/src/index.vue"
+  ],
+  "适应窗口": [
+    "packages/ext/image/src/index.vue"
+  ],
+  "文件路径必须位于工作区内": [
+    "packages/ext/md/src/markdownContent.ts"
+  ],
+  "文件路径超出工作区": [
+    "packages/ext/md/src/markdownContent.ts"
+  ],
+  "当前宿主无法读取文档图片": [
+    "packages/ext/md/src/markdownContent.ts"
+  ],
+  "文档编辑": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "编辑模式": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "富文本": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "原文": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "正在导入图片…": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "粘贴截图或拖入图片": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "超过 50,000 字符或 1,000 行的文档默认使用原文；可手动开启富文本，加载和编辑可能较慢。": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "文档格式": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "段落样式": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "标题 {0}": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "列表": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "链接": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "插入内容": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "添加": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "图片链接": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "表格": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "分隔线": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "复制 Markdown": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "查找正文": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "查找正文内容": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "上一个匹配": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "下一个匹配": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "Markdown 原文": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "Markdown 文档": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "无法打开文档链接": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "文档链接无效": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "请拖入图片文件": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "文档正在加载或关闭，请稍后重试": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "暂不支持这种图片格式": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "文档正在加载或关闭，图片已保存至 {0}": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "文档当前不可见，图片已保存至 {0}": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "原文编辑器尚未就绪": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "图片已保存，无法插入当前文档：{0}": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "已导入 {0}/{1} 张图片：{2}": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "图片导入失败": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "加粗": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "斜体": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "删除线": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "行内代码": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "下划线": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "高亮": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "无序列表": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "有序列表": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "任务列表": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "引用": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "代码块": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "上标": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "下标": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "左对齐": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "居中对齐": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "右对齐": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "两端对齐": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "在下方插入行": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "在右侧插入列": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "删除当前行": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "删除当前列": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "删除表格": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "输入链接地址，留空可移除链接": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "请输入网址或工作区内的相对文件路径": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "输入图片地址": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "插入图片": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "请输入图片网址或工作区内的相对路径": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "插入": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "已复制 Markdown": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "复制失败，请检查剪贴板权限": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "编辑器已关闭": [
+    "packages/ext/md/src/index.vue"
+  ],
+  "未知模型": [
+    "packages/modelIcons/src/modelIcon.vue"
   ]
 }

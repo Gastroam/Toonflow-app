@@ -1,13 +1,13 @@
 <template>
   <section class="mediaDocument">
     <form v-if="isPcm" class="pcmToolbar" @submit.prevent>
-      <label>采样率（Hz）<el-input-number v-model="sampleRate" :min="1" :max="384000" :step="1000" size="small" /></label>
-      <label>声道<el-select v-model="channels" size="small"><el-option label="单声道" :value="1" /><el-option label="双声道" :value="2" /></el-select></label>
-      <label>采样格式<el-select v-model="format" size="small"><el-option v-for="option in pcmFormats" :key="option.value" :label="option.label" :value="option.value" /></el-select></label>
-      <p>PCM 不包含格式信息，请按文件实际参数设置。多声道数据按交错排列读取。</p>
+      <label>{{ translate('采样率（Hz）') }}<el-input-number v-model="sampleRate" :min="1" :max="384000" :step="1000" size="small" /></label>
+      <label>{{ translate('声道') }}<el-select v-model="channels" size="small"><el-option :label="translate('单声道')" :value="1" /><el-option :label="translate('双声道')" :value="2" /></el-select></label>
+      <label>{{ translate('采样格式') }}<el-select v-model="format" size="small"><el-option v-for="option in pcmFormats" :key="option.value" :label="option.label" :value="option.value" /></el-select></label>
+      <p>{{ translate('PCM 不包含格式信息，请按文件实际参数设置。多声道数据按交错排列读取。') }}</p>
     </form>
     <div class="mediaPreview" :aria-busy="loading || preparing">
-      <span v-if="loading || preparing" class="mediaStatus" role="status">{{ preparing ? '正在生成兼容预览…' : '正在读取…' }}</span>
+      <span v-if="loading || preparing" class="mediaStatus" role="status">{{ preparing ? translate('正在生成兼容预览…') : translate('正在读取…') }}</span>
       <div v-else-if="error" class="mediaError" role="alert">{{ error }}</div>
       <template v-else-if="mediaUrl">
         <p v-if="!isVideo" class="audioLabel">{{ context.resource.label }}</p>
@@ -19,6 +19,7 @@
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, shallowRef, watch } from "vue";
+import { translate } from "@toonflow/i18n/vue";
 import { ElInputNumber, ElOption, ElSelect } from "element-plus";
 import type { ExtContext } from "@toonflow/ext-scaffold/runtime";
 import { pcmFormats, pcmToWav, type PcmFormat } from "@toonflow/node-shared/pcmPreview";
@@ -72,7 +73,7 @@ watch(() => [props.context.resource.directory, props.context.resource.path], asy
       if (!cancelled) fileUrl.value = url;
     }
   } catch (reason) {
-    if (!cancelled) readError.value = reason instanceof Error ? reason.message : "媒体读取失败";
+    if (!cancelled) readError.value = reason instanceof Error ? reason.message : translate("媒体读取失败");
   } finally {
     if (!cancelled) loading.value = false;
   }
@@ -89,7 +90,7 @@ watch([pcmData, sampleRate, channels, format], ([data, rate, count, sampleFormat
     pcmUrl.value = url;
     onCleanup(() => { stopPlayback(); URL.revokeObjectURL(url); });
   } catch (reason) {
-    pcmError.value = reason instanceof Error ? reason.message : "PCM 预览失败";
+    pcmError.value = reason instanceof Error ? reason.message : translate("PCM 预览失败");
   }
 });
 </script>

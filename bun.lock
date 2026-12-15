@@ -196,6 +196,7 @@
         "@toonflow/ext-scaffold": "workspace:*",
       },
       "devDependencies": {
+        "@toonflow/i18n": "workspace:*",
         "typescript": "~6.0.3",
         "vite": "^8.2.2",
         "vue-tsc": "^3.3.11",
@@ -211,6 +212,7 @@
         "@toonflow/ext-scaffold": "workspace:*",
       },
       "devDependencies": {
+        "@toonflow/i18n": "workspace:*",
         "@toonflow/node-shared": "workspace:*",
         "typescript": "~6.0.3",
         "vite": "^8.2.2",
@@ -262,6 +264,7 @@
         "@toonflow/ext-scaffold": "workspace:*",
       },
       "devDependencies": {
+        "@toonflow/i18n": "workspace:*",
         "@toonflow/node-shared": "workspace:*",
         "typescript": "~6.0.3",
         "vite": "^8.2.2",
@@ -279,6 +282,7 @@
         "@toonflow/ext-scaffold": "workspace:*",
       },
       "devDependencies": {
+        "@toonflow/i18n": "workspace:*",
         "typescript": "~6.0.3",
         "vite": "^8.2.2",
         "vue-tsc": "^3.3.11",
@@ -372,6 +376,9 @@
       "version": "0.0.0",
       "dependencies": {
         "@lobehub/icons-static-svg": "^1.106.0",
+      },
+      "devDependencies": {
+        "@toonflow/i18n": "workspace:*",
       },
       "peerDependencies": {
         "vue": "^3.5.42",
@@ -877,6 +884,7 @@
         "zod": "^4.6.2",
       },
       "devDependencies": {
+        "@toonflow/i18n": "workspace:*",
         "@toonflow/tools-scaffold": "workspace:*",
         "typescript": "~6.0.3",
         "vue-tsc": "^3.3.11",
