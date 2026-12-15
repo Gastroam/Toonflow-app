@@ -114,7 +114,7 @@ references/
     storyDevelopment.md  scriptsAndNarration.md  assetDesign.md  lightingAndColor.md
     shotDesign.md    segmentationAndAssembly.md  actingAndMovement.md  sound.md
     promptWriting.md  generationAndRevision.md  canvasAndDelivery.md
-    formatRules/  script.md  assets.md  seedance.md  minimaxH3.md
+    formatRules/  script.md  assets.md  nanoBanana.md  geminiImage.md  veo.md  omni.md  xiaomiMimoTts.md  geminiTts.md  seedance.md  minimaxH3.md
 ```
 
 ## 7. Prohibiciones

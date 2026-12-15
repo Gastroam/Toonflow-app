@@ -106,7 +106,7 @@ Ninguna de las dos necesita una metodología propia; son consecuencia directa de
 
 Traducido «Disney», sale más o menos un párrafo así. Cada elemento cae en un valor, sin punteros ni frases negativas (tono, sensación de época, realismo y densidad de información no aparecen aquí; en la entrega real hay que añadirlos según la pieza):
 
-**Siempre en chino.** El texto final del estilo se escribe solo en chino: sin términos en inglés mezclados, sin prompts en inglés, sin nombres de modelo ni de plataforma. El nombre de la obra ya se borró en la traducción; los requisitos de imagen se dicen siempre en chino. (Las reglas de formato confirman el idioma del cuerpo de los prompts: ver `references/methods/formatRules/seedance.md`.)
+**En el idioma de trabajo confirmado del proyecto.** El texto final del estilo visual se escribe en el idioma acordado en `AGENTS.md` (por ejemplo, español o inglés), sin mezclar idiomas sin motivo ni nombres de modelo o plataforma; los diálogos de personajes y la narración conservan su idioma original al pie de la letra, sin traducción automática.
 
 Ejemplo — así se ve el párrafo final en chino (así es como se pega en los prompts):
 
@@ -179,5 +179,5 @@ Después de fijarlo, el texto del estilo visual se escribe fijo en el **AGENTS.m
 - No se ejecutan dos idiomas a la vez
 - No se confía en sacar más muestras a ver qué sale
 - No se dispersa el estilo visual por cada ficha de planos (en el lienzo se guarda una copia; al sacar imágenes de recursos se copia desde el nodo de estilo visual)
-- No se escriben palabras de estilo en inglés ni prompts en inglés (debe poder decirse en chino); la sintaxis fija que exige el modelo (como nombres de claves, etiquetas y vocabulario de MiniMax H3) no cuenta como palabra de estilo y se escribe según pide el modelo
+- No se mezclan varios idiomas en un mismo estilo visual ni se traducen automáticamente los diálogos confirmados de los personajes; la sintaxis fija que exija un modelo concreto se limita a sus propios campos técnicos.
 - No se promete un 100 % de consistencia

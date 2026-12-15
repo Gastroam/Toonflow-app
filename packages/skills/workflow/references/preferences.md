@@ -17,8 +17,10 @@ En el AGENTS.md hay siempre cuatro secciones: estilo visual, modelo, formato y p
 ## 模型 (Modelo)
 - Imágenes: (por confirmar)
 - Vídeo: (por confirmar)
+- Audio / TTS: (por confirmar: proveedor, modelo, voz, idioma y dirección por defecto)
 
 ## 画幅 (Formato)
+- Idioma de trabajo y diálogos: (por confirmar)
 - Formato principal: (por confirmar)
 - Relación: (por confirmar)
 - Variantes: (por confirmar)
@@ -28,21 +30,25 @@ En el AGENTS.md hay siempre cuatro secciones: estilo visual, modelo, formato y p
 - Biblioteca de recursos: (por confirmar)
 - Nombrado: (por confirmar)
 - Revisión: (por confirmar)
-- Audio del vídeo: generación de audio activada por defecto (cuando el modelo lo admite, se genera en la misma pasada)
+- Audio del vídeo: según capacidad real del modelo elegido (no activar en modelos que lo rechazan)
 ```
 
 Conserva el resto de contenido que el usuario ya hubiera escrito en el AGENTS.md; toca solo estas secciones. **Tú no añadas otras secciones**: la descripción del proyecto, la trama, la categoría y las decisiones puntuales (por ejemplo «esta vez no generes») van al documento de trabajo o al archivo de estado del directorio del proyecto, no al AGENTS.md.
 
 ## Reglas de modelos y prompts
 
-Modelos sugeridos (primero se pregunta al usuario y solo se escribe tras confirmarlo):
+Descubre siempre los proveedores y modelos reales del nodo mediante `node:getConfig` antes de proponer opciones (no asumas modelos comerciales ni de marketplace por defecto):
 
-| Elemento | Sugerencia |
+| Estado (`readiness`) | Cómo presentarlo al usuario |
 |---|---|
-| Modelo de imágenes | El «imagen todoterreno» más reciente del proveedor ToonFlow, con la resolución en el nivel más bajo |
-| Modelo de vídeo | El Seedance más reciente del proveedor ToonFlow, con la resolución en el nivel más bajo |
+| `ready` | **Disponible y autorizado**: preséntalo primero con sus modos, proporciones, resoluciones, duraciones y tope/coste aplicable. |
+| `locked` | **Configurado pero bloqueado** (ej. Google Flow mientras siga el bloqueo de autorización): muéstralo como bloqueado; no lo propongas como ejecutable ahora. |
+| `unconfigured` | **Sin credenciales o sin configurar** (ej. falta API Key): indica qué falta en Ajustes antes de poder generar. |
+| `unknown` | **Disponibilidad desconocida**: advierte que no está calificado ni confirmado antes de proponerlo. |
 
-El nivel más bajo es el punto de partida: se sube cuando la pieza final necesite más calidad; no se sube por defecto.
+Que un modelo aparezca en el catálogo **no** prueba habilitación de cuenta ni capacidad de ejecución. Si el usuario ya tiene preferencias confirmadas en `AGENTS.md`, respétalas sin sobrescribirlas.
+
+El nivel más bajo de resolución/duración es el punto de partida conservador: se sube cuando la pieza final necesite más calidad; no se sube por defecto.
 
 ## Formato y formato de salida
 
@@ -57,7 +63,7 @@ El formato es una preferencia de ingeniería del proyecto y no se escribe en el 
 
 Formas comunes (valores de partida, no una norma): vertical 9:16 y 6:7, horizontal 16:9, cuadrado 1:1. La elegida la decide la preferencia del proyecto.
 
-**El formato de los prompts sigue al modelo elegido.** Si el vídeo usa Seedance, lee `references/methods/formatRules/seedance.md`; si usa MiniMax H3, `references/methods/formatRules/minimaxH3.md`; para imágenes de recursos, `references/methods/formatRules/assets.md`. Una sola pieza usa un solo formato de vídeo; no ejecutes dos en paralelo. Si cambias a otro modelo y no hay archivo correspondiente, escribe tomando como referencia el más parecido y avísale al usuario de que ese modelo no tiene reglas de formato listas, probando antes 1 pieza.
+**El formato de los prompts sigue al modelo elegido.** Consulta en `references/methods/formatRules/` solo el archivo del modelo real seleccionado (`nanoBanana.md`, `geminiImage.md`, `veo.md`, `omni.md`, `xiaomiMimoTts.md`, `geminiTts.md`, `assets.md`, o `seedance.md` / `minimaxH3.md` por compatibilidad). Una sola pieza usa un solo formato de vídeo; no impongas reglas de Seedance o MiniMax a otros modelos. Si cambias a otro modelo sin archivo propio, toma el más parecido, avisa al usuario y prueba primero 1 pieza.
 
 ## Cómo se usa
 

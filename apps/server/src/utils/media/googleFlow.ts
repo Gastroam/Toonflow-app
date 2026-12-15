@@ -41,6 +41,7 @@ type GoogleFlowModel = {
   label: string;
   type: "image" | "video";
   mode: ("text" | "singleImage")[];
+  imageSizes?: string[];
   imageRatios?: string[];
   durationResolutionMap?: { duration: number[]; resolution: string[]; ratio?: string[] }[];
   rules?: (ProviderFormRule & Record<string, z.JSONType>)[];
@@ -52,6 +53,7 @@ const googleFlowModels: GoogleFlowModel[] = [
     label: "Nano Banana 2.1",
     type: "image" as const,
     mode: ["text" as const],
+    imageSizes: ["1K"],
     imageRatios: allowedImageRatios,
   },
   {
@@ -59,6 +61,7 @@ const googleFlowModels: GoogleFlowModel[] = [
     label: "Nano Banana 2 Lite",
     type: "image" as const,
     mode: ["text" as const],
+    imageSizes: ["1K"],
     imageRatios: allowedImageRatios,
   },
   {
@@ -66,6 +69,7 @@ const googleFlowModels: GoogleFlowModel[] = [
     label: "Nano Banana 3",
     type: "image" as const,
     mode: ["text" as const],
+    imageSizes: ["1K"],
     imageRatios: allowedImageRatios,
   },
   {

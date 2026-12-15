@@ -11,7 +11,7 @@ import { lockWorkspaceFiles, resolveWorkspacePath, writeWorkspaceFile } from "@/
 import { beginGeneration, getProviderPrice } from "@/utils/media/billing";
 import { detectMimeType, readPriceReference } from "@/utils/media/priceReference";
 import { modelGateway } from "@/utils/multiTenant/gateway";
-import { cleanupGoogleFlowStaging, createGoogleFlowRuntimeProvider, googleFlowProviderId, googleFlowProviderMetadata, isGoogleFlowEnabled } from "@/utils/media/googleFlow";
+import { cleanupGoogleFlowStaging, createGoogleFlowRuntimeProvider, googleFlowProviderId, googleFlowProviderMetadata, isGoogleFlowEnabled, isGoogleFlowGenerationAuthorized } from "@/utils/media/googleFlow";
 
 const maxMediaSize = 100 * 1024 * 1024;
 export type MediaGenerationCheckpoint = {
@@ -61,25 +61,41 @@ function imageOptions(value: unknown, pattern: RegExp) {
   return Array.isArray(value) ? [...new Set(value.filter((item): item is string => typeof item === "string" && item.length <= 64 && item === item.trim() && pattern.test(item)))] : undefined;
 }
 
+function providerReadiness(provider: Awaited<ReturnType<typeof listMediaProviders>>[number], configs: Record<string, unknown>): NonNullable<MediaModel["readiness"]> {
+  if (provider.id === googleFlowProviderId) return isGoogleFlowGenerationAuthorized() ? "ready" : "locked";
+  if (provider.id === "toonflow") return getAccountProvider() ? "ready" : "unconfigured";
+  const rules = Array.isArray(provider.rules) ? provider.rules : [];
+  if (rules.some(rule => rule && typeof rule === "object" && rule.field === "apiKey")) {
+    const key = record(configs[provider.id]).apiKey;
+    return typeof key === "string" && key.trim().length > 0 ? "ready" : "unconfigured";
+  }
+  return "unknown";
+}
+
 export async function listMediaModels(): Promise<MediaModel[]> {
   if (modelGateway.enabled()) return modelGateway.catalog(["image", "video", "audio"]);
   const installedProviders = await listMediaProviders();
+  const configurations = record(conf.get("settings", {}).mediaProviderConfigs);
   installedProviders.sort((left, right) => Number(right.id === "toonflow") - Number(left.id === "toonflow"));
   // ACT: 模型能力以已安装源码为准，读取目录不请求在线预设；旧源码需更新后才能获得新增能力。
-  return installedProviders.filter(provider => (provider.id !== "toonflow" || !!getAccountProvider()) && (provider.id !== googleFlowProviderId || isGoogleFlowEnabled())).flatMap(provider => provider.models.flatMap(model => {
-    if (model.type !== "image" && model.type !== "video" && model.type !== "audio") return [];
-    return [{
-      providerId: provider.id, providerLabel: provider.label, modelId: model.id, label: model.label, type: model.type,
-      supportsPrice: "supportsPrice" in provider && provider.supportsPrice === true,
-      rules: model.rules,
-      mode: model.mode, durationResolutionMap: model.durationResolutionMap, audio: model.audio,
-      ...(model.type === "audio" ? { voices: model.voices } : {}),
-      ...(model.type === "image" ? {
-        imageSizes: imageOptions(model.imageSizes, /^[^\u0000-\u001f\u007f]+$/),
-        imageRatios: imageOptions(model.imageRatios, aspectRatioPattern),
-      } : {}),
-    } as MediaModel];
-  }));
+  return installedProviders.filter(provider => (provider.id !== "toonflow" || !!getAccountProvider()) && (provider.id !== googleFlowProviderId || isGoogleFlowEnabled())).flatMap(provider => {
+    const readiness = providerReadiness(provider, configurations);
+    return provider.models.flatMap(model => {
+      if (model.type !== "image" && model.type !== "video" && model.type !== "audio") return [];
+      return [{
+        providerId: provider.id, providerLabel: provider.label, modelId: model.id, label: model.label, type: model.type,
+        supportsPrice: "supportsPrice" in provider && provider.supportsPrice === true,
+        readiness,
+        rules: model.rules,
+        mode: model.mode, durationResolutionMap: model.durationResolutionMap, audio: model.audio,
+        ...(model.type === "audio" ? { voices: model.voices } : {}),
+        ...(model.type === "image" ? {
+          imageSizes: imageOptions(model.imageSizes, /^[^\u0000-\u001f\u007f]+$/),
+          imageRatios: imageOptions(model.imageRatios, aspectRatioPattern),
+        } : {}),
+      } as MediaModel];
+    });
+  });
 }
 
 export async function readReference(cwd: string, reference: MediaReference, mediaType: string, signal?: AbortSignal): Promise<Extract<MediaInput, { type: "base64" }>> {
