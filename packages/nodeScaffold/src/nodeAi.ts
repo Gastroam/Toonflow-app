@@ -70,6 +70,7 @@ export type NodeImageRequest = {
   prompt: string;
   outputDirectory: string;
   images?: { path: string; mimeType: string }[];
+  referenceOrder?: MediaGenerationRequest["referenceOrder"];
   ratio?: string;
   size?: string;
   other?: Record<string, unknown>;

@@ -8,6 +8,10 @@ const relativePath = z.string().min(1).max(2048).refine(
 const imageReference = z.strictObject({ path: relativePath, mimeType: z.string().regex(/^image\/[a-z0-9.+-]+$/i) });
 const videoReference = z.strictObject({ path: relativePath, mimeType: z.string().regex(/^video\/[a-z0-9.+-]+$/i) });
 const audioReference = z.strictObject({ path: relativePath, mimeType: z.string().regex(/^audio\/[a-z0-9.+-]+$/i) });
+const referenceOrder = z.array(z.union([
+  z.strictObject({ type: z.enum(["image", "video", "audio"]), index: z.number().int().min(0).max(63) }),
+  z.strictObject({ type: z.enum(["firstFrame", "lastFrame", "text"]) }),
+])).max(256).optional().describe("referenceOrder[0] 对应 {{ref 1}}；媒体 index 是分类数组的零基下标；firstFrame/lastFrame 是首尾帧；text 是 prompt 中同号的参考 N 文本。");
 export const imageRatioSchema = z.string().regex(aspectRatioPattern);
 const sharedFields = {
   providerId: z.string().regex(/^[a-z][a-zA-Z0-9]{0,95}$/),
@@ -16,6 +20,7 @@ const sharedFields = {
   other: z.record(z.string(), z.json()).optional(),
   outputDirectory: relativePath.optional(),
   images: z.array(imageReference).max(64).optional(),
+  referenceOrder,
 };
 const referenceMode = z.templateLiteral([z.enum(["image", "video", "audio"]), "Reference:", z.number()])
   .refine(value => /Reference:(?:[1-9]\d?|1\d{2}|2[0-4]\d|25[0-6])$/.test(value), "参考数量必须在 1 到 256 之间");
@@ -28,10 +33,6 @@ export const imageGenerationSchema = z.strictObject({
 export const videoGenerationSchema = z.strictObject({
   ...sharedFields,
   ratio: z.string().optional(),
-  referenceOrder: z.array(z.union([
-    z.strictObject({ type: z.enum(["image", "video", "audio"]), index: z.number().int().min(0).max(63) }),
-    z.strictObject({ type: z.enum(["firstFrame", "lastFrame", "text"]) }),
-  ])).max(256).optional().describe("提示词引用标记与素材的对应关系，是否支持及具体转换方式由供应商适配器决定。referenceOrder[0] 对应 {{ref 1}}；image/video/audio 的 index:0 指对应媒体数组的第1项；firstFrame/lastFrame 指对应首尾帧；text 指 prompt 中已包含的同号参考 N 文本。"),
   videos: z.array(videoReference).max(64).optional(),
   audios: z.array(audioReference).max(64).optional(),
   firstFrame: imageReference.optional(),

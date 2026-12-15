@@ -5,6 +5,7 @@ import { access, constants, lstat, mkdir, readFile, realpath, rm, stat, writeAto
 import { connectMcpServer } from "@toonflow/mcp/client";
 import type { z } from "zod";
 import type { ProviderBalance, ProviderPrice, ProviderPriceRequest, ProviderTaskData, ProviderTools } from "@toonflow/providers";
+import type { MediaGenerationRequest } from "@toonflow/tools-scaffold/runtime";
 import conf from "@/utils/conf";
 import { getRuntimePlatform } from "@/lib/platform";
 import { createMediaTools } from "@/utils/media/provider";
@@ -16,6 +17,31 @@ import { isEnabled as isMultiTenantEnabled } from "@/utils/multiTenant/mode";
 export const googleFlowProviderId = "googleFlow";
 const googleFlowVersion = "1.0.0";
 const maxMediaSize = 100 * 1024 * 1024;
+
+export function resolveGoogleFlowPrompt(request: MediaGenerationRequest) {
+  const order = request.referenceOrder ?? [
+    ...(request.images ?? []).map((_, index) => ({ type: "image" as const, index })),
+    ...(request.firstFrame ? [{ type: "firstFrame" as const }] : []),
+    ...(request.lastFrame ? [{ type: "lastFrame" as const }] : []),
+  ];
+  return request.prompt.replace(/\{\{ref (\d+)\}\}/g, (marker, number: string) => {
+    const reference = order[Number(number) - 1];
+    if (reference?.type === "image" && request.images?.[reference.index]) {
+      if (["singleImage", "endFrameOptional", "startEndRequired"].includes(String(request.mode))) {
+        if (reference.index === 0) return "the initial frame";
+        if (reference.index === 1 && request.mode !== "singleImage") return "the final frame";
+        fail(`引用标记 ${marker} 超出当前首尾帧模式的输入范围`);
+      }
+      return `reference image ${reference.index + 1}`;
+    }
+    if (reference?.type === "firstFrame" && request.firstFrame) return "the initial frame";
+    if (reference?.type === "lastFrame" && request.lastFrame) return "the final frame";
+    if (reference?.type === "text" && new RegExp(`(?:^|\\n)参考 ${Number(number)}：\\n[^\\S\\n]*\\S`).test(request.prompt)) {
+      return `the text reference ${number} (参考 ${number}, provided below)`;
+    }
+    fail(`引用标记 ${marker} 没有可用的 Google Flow 参考素材`);
+  });
+}
 const allowedImageMimeTypes = new Set(["image/png", "image/jpeg", "image/webp"]);
 const allowedVideoMimeTypes = new Set(["video/mp4", "video/quicktime", "video/webm"]);
 const allowedImageRatios = ["1:1", "9:16", "16:9", "4:3", "3:4"];

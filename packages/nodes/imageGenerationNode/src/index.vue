@@ -149,6 +149,7 @@ import { buildInpaintRequest, useImageInpaint, type ImageInpaint } from "@toonfl
 import imageLighting from "@toonflow/node-image/imageLighting";
 import imagePanorama from "@toonflow/node-image/imagePanorama";
 import imageMultiAngle from "@toonflow/node-image/imageMultiAngle";
+import { getPromptText } from "@toonflow/node-shared/promptText";
 import imageGenerationSettings from "@toonflow/node-shared/imageGenerationSettings";
 
 defineOptions({
@@ -204,9 +205,19 @@ const selectedModel = useNodeModelSelection(models, computed({ get: () => data.v
 const modelMemory = useNodeModelMemory("image");
 const { sizeOptions, ratioOptions } = useImageModelForm(data, selectedModel);
 const modelGroups = computed(() => groupNodeModels(models.value));
+const resolvedPrompt = computed(() => {
+  if (!data.value.promptModel.length) return data.value.prompt;
+  let valid = true;
+  const prompt = getPromptText(data.value.promptModel, id => {
+    const reference = referenceMentions.value.find(item => item.id === id);
+    if (!reference) valid = false;
+    return reference?.value ?? "";
+  });
+  return valid ? prompt : undefined;
+});
 const generationPrompt = computed(() =>
   [
-    (editor.value?.mode === "inpaint" ? data.value.inpaintPrompt : data.value.prompt).trim(),
+    (editor.value?.mode === "inpaint" ? data.value.inpaintPrompt : resolvedPrompt.value ?? "").trim(),
     ...refList.value.flatMap((item, index) => (item.dataType === "STRING" && item.value?.trim() ? [`参考 ${index + 1}：\n${item.value.trim()}`] : [])),
   ]
     .filter(Boolean)
@@ -217,6 +228,7 @@ const generationInput = computed<Omit<NodeImageRequest, "directory"> | undefined
   if (!choice) return;
   const inpaint = data.value.inpaint;
   const references = refList.value.filter(item => !inpaint || item.dataType !== "IMAGE" || item.value?.url !== inpaint.source);
+  let imageIndex = inpaint ? 2 + (inpaint.images?.length ?? 0) : 0;
   const input = {
     ...getNodeModelIdentity(choice),
     prompt: generationPrompt.value,
@@ -225,6 +237,9 @@ const generationInput = computed<Omit<NodeImageRequest, "directory"> | undefined
     other: Object.keys(data.value.other).length ? { ...data.value.other } : undefined,
     outputDirectory: `assets/${id}`,
     images: references.flatMap(item => item.dataType === "IMAGE" && item.value ? [{ path: item.value.url, mimeType: item.value.mimeType }] : []),
+    referenceOrder: refList.value.map(item => item.dataType === "IMAGE"
+      ? { type: "image" as const, index: inpaint && item.value?.url === inpaint.source ? 0 : imageIndex++ }
+      : { type: "text" as const }),
   };
   if (inpaint) {
     let imageIndex = 3 + (inpaint.images?.length ?? 0);
@@ -339,6 +354,7 @@ async function confirmInpaint() {
   const inpaintEditor = editor.value;
   if (!inpaintEditor || inpaintEditor.mode !== "inpaint") throw new Error("请先进入局部重绘");
   if (inpaintEditor.busy || generating.value || deleting.value || uploading.value) return;
+  if (resolvedPrompt.value === undefined) throw new Error("提示词引用的素材已失效，请重新选择引用");
   if (!generationPrompt.value) throw new Error("请输入重绘提示词");
   if (refList.value.some(item => item.value === undefined)) throw new Error("引用节点暂无内容，请先补充引用内容");
   let prompt = generationPrompt.value.replace(/\{\{ref (\d+)\}\}/g, "重绘参考 $1").replace(/^参考 (\d+)：/gm, "重绘参考 $1：");
@@ -364,6 +380,7 @@ async function startGeneration() {
     return { status: "generating" };
   }
   const input = generationInput.value;
+  if (resolvedPrompt.value === undefined) throw new Error("提示词引用的素材已失效，请重新选择引用");
   if (!generationPrompt.value) throw new Error("请输入生成提示词");
   const references = refList.value.filter(item => !data.value.inpaint || item.dataType !== "IMAGE" || item.value?.url !== data.value.inpaint.source);
   if (references.some(item => item.value === undefined)) throw new Error("引用节点暂无内容，请先补充引用内容");

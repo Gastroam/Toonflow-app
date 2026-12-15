@@ -175,7 +175,7 @@ function normalizeModel(value: AnyTagProps[][]): AnyTagProps[][] {
       const id = template.content.querySelector<HTMLElement>(".imageReference[data-reference-id]")?.dataset.referenceId;
       if (!id) return [tag];
       const reference = props.references.find(item => item.id === id);
-      if (!reference) return [];
+      if (!reference) return [tag];
       return [{ type: "Custom", html: `<span style="display: inline-block;">${referenceHtml(reference)}</span>` }];
     });
     const next: AnyTagProps[] = [{ type: "Write", text: "" }];
