@@ -66,14 +66,14 @@ Tres disciplinas: **rellena solo el tramo que falló**, no reescribas el prompt 
 | No sale con remuestreo | Deriva de identidad, eje cruzado y teletransporte, flotar y atravesar, carácter de cámara equivocado, composición de la referencia heredada, texto o marca de agua que aparece, sincronía de grupos | Cambiar palabras / cambiar referencia |
 | Zona gris | Manos complejas, diálogo de varias personas, espejos y agua, multitudes apretadas | Primero divide el plano para bajar la dificultad; luego, presupuesto pequeño |
 
-Cuatro disciplinas:
+Cuatro disciplinas (siempre con autorización explícita antes de cualquier nueva generación que consuma cómputo o cuota):
 
-1. **En una ronda solo cambia una cosa**: semilla, una frase, una referencia, el modelo; una cada vez.
-2. **Las primeras 2–3 veces, remuestrea con las palabras originales**, primero descarta la aleatoriedad, luego habla de cambiar palabras.
-3. **Tres veces con las mismas palabras sin acertar, para**; cambia palabras, referencias o divide el plano, y vuelve a contar tres. No se llega a la novena muestra con las mismas palabras.
+1. **En una ronda solo cambia una cosa**: semilla, una frase, una referencia o el modelo; nunca reenvíes automáticamente ni cambies de proveedor de pago por tu cuenta.
+2. **Si el fallo es incierto o tras un envío potencialmente facturable**, detente y verifica primero si hay medio local o recuperable antes de proponer nada.
+3. **Solo tras rechazo confirmado y autorización del usuario** se realiza 1 nuevo intento con parámetros o texto ajustado; nunca lances 2–3 remuestreos automáticos seguidos.
 4. **Cuando acierte, archiva**, dejando claro qué ancló: la cara, la luz, la geometría o la composición.
 
-Que salga elegido en baja resolución no es igual que la pieza final: anota los parámetros → sube de nivel con las mismas palabras y vuelve a ejecutar → vuelve a puntuar la cara. Si al subir de nivel la cara se rompe o la piel queda encerada, esta muestra solo valía en baja resolución.
+Que salga elegido en baja resolución no equivale automáticamente a la pieza final: anota los parámetros → si el modelo admite un nivel superior y el usuario aprueba el nuevo coste o tope, vuelve a generar una sola pieza para verificar la calidad final.
 
 ## 4. Lo que no se puede corregir: a priori del modelo
 

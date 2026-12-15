@@ -80,22 +80,20 @@ Estas palabras tienen su propia inclinación en el modelo; cámbialas antes de e
 | 光束、耶稣光、丁达尔效应 (haz de luz, rayos de Dios, efecto Tyndall) | Pilares de luz volumétrica | luz lateral dura atravesando polvo en suspensión |
 | 眼泪、泪光、眼眶湿 (lágrimas, brillo de lágrimas, ojos húmedos) | Cara llena de lágrimas o ojos relucientes | superficie ocular seca, esclerótica mate (si de verdad llora, escribe posición y cantidad de lágrimas) |
 | 瞄准、准星、视线 (apuntar, punto de mira — en la misma frase que los ojos) | Le crece una lente óptica en los ojos | apuntando por el borde superior del cañón |
-| 剧烈摇晃、大角度倾斜、死死盯住 (sacudida violenta, inclinación a gran ángulo, mirada fija) | Temblor descontrolado o actuación exagerada | da valores: «la imagen queda inclinada 6° de forma permanente, hasta el último fotograma» |
+| Expresiones vagas o extremas | Temblor descontrolado o actuación exagerada | da valores: «la cámara queda inclinada 6° de forma permanente, hasta el último fotograma» |
 | 插画、动漫、游戏 CG、3D、厚涂 (ilustración, anime, CG de juego, 3D, pintura espesa — en una pieza realista) | Empuja hacia textura de ilustración | foto de rodaje real, materiales reales, desgaste real |
 | 影楼、柔光箱、轮廓光 (estudio fotográfico, softbox, luz de contorno — en una pieza realista) | Pinta equipo de estudio y luz de borde | fondo gris neutro, luz direccional suave |
 | 淡入淡出、叠化、渐隐、转场特效 (fundido, disolvencia, desvanecimiento, efecto de transición) | Añade transiciones | corte seco |
 | 颜色名 (nombres de color — en una película en blanco y negro) | Tiñe | negro neutro, altas luces descoloridas |
-| Una frase en chino con una frase entera en inglés | Lenguaje revuelto | conserva solo la sintaxis fija en inglés que exige el modelo; el resto, monolingüe |
+| Mezclar dos idiomas en el mismo prompt sin necesidad | Lenguaje revuelto | escribe en el idioma de trabajo confirmado del proyecto (por ejemplo, español o inglés), conservando solo la sintaxis técnica fija que exija el modelo |
 
 ## 7. Extensión
 
 La extensión se juzga por si alcanzan los elementos de información, no por si se rellena el número de caracteres:
 
-- Los prompts de imagen son cortos: un recurso, un objetivo, unos 150–300 caracteres chinos. Cuanto más largos, más se diluyen las instrucciones.
-- Los prompts de vídeo son largos: espacio, luz, actuación y sonido van dentro. Un prompt chino de varios planos de 30 segundos suele llevar 3000–5000 caracteres; uno de un solo plano, 2000–3000. Si va muy por debajo de esa cantidad, normalmente es que un bloque entero se haya escrito en una línea.
-- El método no pone tope, pero si la plataforma tiene límite de caracteres, manda la plataforma; compruébalo antes de empezar; si se pasa, primero borra los detalles opcionales, no borres el estado de apertura, las acciones ni la luz. No rellenes de agua: escribir chino al ritmo de la longitud de un prompt en inglés solo mete adjetivos; los elementos de información siguen faltando.
-- Si el modelo tiene un tope duro de caracteres (como MiniMax H3), manda el tope del modelo.
-- La línea de tiempo de acciones se escribe en un párrafo completo por plano (en chino, unos 200–400 caracteres): al inicio del párrafo se clava la cámara y el encuadre, dentro del párrafo 2–5 microeventos visibles, y el punto de corte en una línea aparte. No desgloses frase por frase por trozos de tiempo; saldrá una lista plana de «acción correcta, cámara volando, luz sin cambiar».
+- **Longitud y estructura según el modelo elegido** (consulta su `formatRules/*.md`): para imagen de recurso suele bastar una descripción concisa y concreta; para vídeo, sigue el formato y duración real del modelo elegido (sin imponer plantillas largas de Seedance a Veo u Omni).
+- El método no pone tope, pero si el modelo o proveedor tiene límite de caracteres, manda el límite del modelo; compruébalo antes de empezar y elimina detalles opcionales antes que el sujeto, la acción o la luz.
+- La línea de tiempo o acción por plano se escribe en el idioma de trabajo del proyecto en un párrafo claro: cámara y encuadre al inicio, microeventos visibles y cierre coherente con la duración real del plano. Los diálogos hablados conservan su idioma original al pie de la letra.
 
 El cierre de calidad se queda en una sola línea, y no sustituye la descripción de cámara, luz y física: 「画面清晰锐利，色彩自然，画面稳定。」(imagen nítida, colores naturales, imagen estable.)
 
