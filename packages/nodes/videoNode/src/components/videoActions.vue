@@ -77,6 +77,7 @@
 
 <script setup lang="ts">
 import { computed, inject, nextTick, onBeforeUnmount, ref, watch } from "vue";
+import { translate } from "@toonflow/i18n/vue";
 import videoFilmstrip from "./videoFilmstrip.vue";
 import { useNode, useVueFlow, type Node } from "@vue-flow/core";
 import { ElButton, ElDialog, ElMessage, ElProgress } from "element-plus";
@@ -159,7 +160,7 @@ function open(value: keyof typeof actionLabels) {
 async function createVideoChild(retake = false) {
   if (toolProcessing.value || creatingAnalysis.value || props.disabled || !props.file) return;
   const type = retake ? "remote-videoGenerationNode" : "remote-frameAnalysisNode";
-  const label = retake ? "重新生成片段" : "逐帧拉片";
+  const label = retake ? translate("重新生成片段") : translate("逐帧拉片");
   const canvasId = getCanvas?.()?.id;
   const source = props.file.url;
   const nodeId = crypto.randomUUID();
@@ -201,7 +202,7 @@ async function createVideoChild(retake = false) {
       await setCenter(x + width / 2, y + 160, { zoom: 1, duration: 200 });
     }
   } catch (error) {
-    showNodeError(error, `创建${label}节点失败`);
+    showNodeError(error, translate("创建{0}节点失败", { 0: label }));
   } finally {
     creatingAnalysis.value = false;
   }

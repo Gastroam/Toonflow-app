@@ -179,7 +179,7 @@ async function inspect() {
     const lines = await detectSubtitleLines(source.data, canvas.width, canvas.height, area, model.run, controller.signal, 4);
     controller.signal.throwIfAborted();
     boxes.value = lines.map(r => ({ x: r.x / scale, y: r.y / scale, w: r.w / scale, h: r.h / scale }));
-    detectionStatus.value = lines.length ? `检测到 ${lines.length} 处文字` : "这帧的选区中未检测到文字";
+    detectionStatus.value = lines.length ? translate("检测到 {0} 处文字", { 0: lines.length }) : translate("这帧的选区中未检测到文字");
   } catch (error) { if (!controller.signal.aborted) detectionStatus.value = error instanceof Error ? error.message : "检测失败"; }
   finally { if (inspecting.value === controller) inspecting.value = undefined; }
 }

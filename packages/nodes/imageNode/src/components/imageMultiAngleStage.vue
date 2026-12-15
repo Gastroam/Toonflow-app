@@ -34,6 +34,7 @@
 
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { translate } from "@toonflow/i18n/vue";
 import * as three from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { getMultiAngleCameraPosition, multiAngleFocalLengths } from "../imageMultiAngle";
@@ -154,10 +155,10 @@ function render() {
   grid.scale.set(distance + 0.6, 1, distance + 0.6);
   handleStyle.value = project(targetCamera.position);
   directionLabels.value = [
-    { text: "原始机位 · 0°", style: project(new three.Vector3(0, -0.3, 4.8)) },
-    { text: "后方 · 180°", style: project(new three.Vector3(0, -0.3, -distance - 0.25)) },
-    { text: "原图左 · −90°", style: project(new three.Vector3(-distance - 0.25, -0.3, 0)) },
-    { text: "原图右 · 90°", style: project(new three.Vector3(distance + 0.25, -0.3, 0)) },
+    { text: translate("原始机位 · 0°"), style: project(new three.Vector3(0, -0.3, 4.8)) },
+    { text: translate("后方 · 180°"), style: project(new three.Vector3(0, -0.3, -distance - 0.25)) },
+    { text: translate("原图左 · −90°"), style: project(new three.Vector3(-distance - 0.25, -0.3, 0)) },
+    { text: translate("原图右 · 90°"), style: project(new three.Vector3(distance + 0.25, -0.3, 0)) },
   ];
   // ACT: 单张图片只表示参考平面，背面用纯色避免镜像误导；主体的新视角仍由生成模型补全。
   renderer.render(scene, overview ? overviewCamera : targetCamera);

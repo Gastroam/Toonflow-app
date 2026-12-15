@@ -526,6 +526,15 @@
   "项目不是有效的 ZIP 压缩包": [
     "apps/web/src/pages/home/pages/explore/publishWorkDialog.vue"
   ],
+  "正在上传封面…": [
+    "apps/web/src/pages/home/pages/explore/publishWorkDialog.vue"
+  ],
+  "正在上传作品视频…": [
+    "apps/web/src/pages/home/pages/explore/publishWorkDialog.vue"
+  ],
+  "正在上传项目…": [
+    "apps/web/src/pages/home/pages/explore/publishWorkDialog.vue"
+  ],
   "请先在账号设置中登录": [
     "apps/web/src/pages/home/pages/explore/publishWorkDialog.vue"
   ],
@@ -533,6 +542,12 @@
     "apps/web/src/pages/home/pages/explore/publishWorkDialog.vue"
   ],
   "请选择作品视频和封面": [
+    "apps/web/src/pages/home/pages/explore/publishWorkDialog.vue"
+  ],
+  "正在打包项目…": [
+    "apps/web/src/pages/home/pages/explore/publishWorkDialog.vue"
+  ],
+  "正在准备上传…": [
     "apps/web/src/pages/home/pages/explore/publishWorkDialog.vue"
   ],
   "作品已提交，等待审核": [
@@ -4584,6 +4599,12 @@
   "首帧和尾帧各只能选择一张图片": [
     "apps/web/src/components/settings/panels/mediaModel/providerTestPanel.vue"
   ],
+  "更多请求参数必须是 JSON 对象，已省略原文": [
+    "apps/web/src/components/settings/panels/mediaModel/providerTestPanel.vue"
+  ],
+  "更多请求参数不是有效 JSON，已省略原文": [
+    "apps/web/src/components/settings/panels/mediaModel/providerTestPanel.vue"
+  ],
   "供应商没有可测试的媒体模型": [
     "apps/web/src/components/settings/panels/mediaModel/providerTestPanel.vue"
   ],
@@ -4602,6 +4623,15 @@
     "apps/web/src/components/settings/panels/mediaModel/providerTestPanel.vue"
   ],
   "运行连接已中断，请重试": [
+    "apps/web/src/components/settings/panels/mediaModel/providerTestPanel.vue"
+  ],
+  "[媒体数据已省略]": [
+    "apps/web/src/components/settings/panels/mediaModel/providerTestPanel.vue"
+  ],
+  "[嵌套内容已省略]": [
+    "apps/web/src/components/settings/panels/mediaModel/providerTestPanel.vue"
+  ],
+  "[参考素材已省略]": [
     "apps/web/src/components/settings/panels/mediaModel/providerTestPanel.vue"
   ],
   "AI 修改媒体供应商": [
@@ -5097,6 +5127,21 @@
   "缓存写入": [
     "apps/web/src/components/settings/panels/account/modelCatalog.vue",
     "packages/multiTenant/adminWeb/pages/prices.vue"
+  ],
+  "按 Token 计费": [
+    "apps/web/src/components/settings/panels/account/modelCatalog.vue"
+  ],
+  "按次计费": [
+    "apps/web/src/components/settings/panels/account/modelCatalog.vue"
+  ],
+  "阶梯计费": [
+    "apps/web/src/components/settings/panels/account/modelCatalog.vue"
+  ],
+  "规则计费": [
+    "apps/web/src/components/settings/panels/account/modelCatalog.vue"
+  ],
+  "分时计费": [
+    "apps/web/src/components/settings/panels/account/modelCatalog.vue"
   ],
   "周日": [
     "apps/web/src/components/settings/panels/account/modelCatalog.vue"
@@ -8447,6 +8492,12 @@
   "消息尚未保存，请稍后创建分支": [
     "apps/web/src/components/agent/index.vue"
   ],
+  "创建对话分支失败": [
+    "apps/web/src/components/agent/index.vue"
+  ],
+  "新建对话失败": [
+    "apps/web/src/components/agent/index.vue"
+  ],
   "读取对话失败": [
     "apps/web/src/components/agent/index.vue",
     "apps/web/src/components/agent/conversation.vue"
@@ -8516,6 +8567,12 @@
     "apps/web/src/components/agent/conversation.vue"
   ],
   "服务端未确认接收，请重试": [
+    "apps/web/src/components/agent/conversation.vue"
+  ],
+  "会话状态已更新，草稿已保留，请重新发送": [
+    "apps/web/src/components/agent/conversation.vue"
+  ],
+  "读取最新会话状态失败，请重新打开对话": [
     "apps/web/src/components/agent/conversation.vue"
   ],
   "复制失败，请重试": [

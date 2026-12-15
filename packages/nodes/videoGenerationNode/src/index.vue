@@ -138,6 +138,7 @@
 
 <script setup lang="ts">
 import mediaNodePreview from "@toonflow/node-shared/mediaNodePreview";
+import { translate } from "@toonflow/i18n/vue";
 import { computed, nextTick, onMounted, onScopeDispose, ref, shallowRef, watch } from "vue";
 import { ElButton, ElCard, ElOption, ElOptionGroup, ElDropdown, ElDropdownMenu, ElDropdownItem } from "element-plus";
 import { IconCameraAi, IconSparkles, IconArrowUp, IconPlayerStop, IconPlayerPlay, IconPlayerPause, IconTrash, IconTransfer, IconMusic, IconLayersSubtract, IconScissors, IconMovie, IconPhotoScan, IconPlayerSkipBack, IconPlayerSkipForward } from "@tabler/icons-vue";
@@ -386,7 +387,7 @@ function clipTime(seconds: number) {
   const minutes = Math.floor(seconds / 60);
   return `${String(minutes).padStart(2, "0")}:${(seconds % 60).toFixed(1).padStart(4, "0").replace(/\.0$/, "")}`;
 }
-const promptReferences = computed(() => data.value.retake ? referenceMentions.value.map(item => item.dataType === "VIDEO" ? { ...item, label: "视频1" } : item) : referenceMentions.value);
+const promptReferences = computed(() => data.value.retake ? referenceMentions.value.map(item => item.dataType === "VIDEO" ? { ...item, label: translate("视频1") } : item) : referenceMentions.value);
 watch([clipReady, trackClips], ([ready, clips]) => {
   if (!ready) return;
   for (const { saved, start, length } of clips) {
@@ -547,7 +548,7 @@ const { generating, running, costBlocked, pendingRecovery, cancelling } = genera
 const retakeStage = ref("");
 watch(generating, value => { if (!value) retakeStage.value = ""; });
 const nodeProcessing = computed(() => !data.value.retake || !generating.value ? running.value || uploading.value : {
-  text: retakeStage.value || "正在重拍片段…",
+  text: retakeStage.value || translate("正在重拍片段…"),
   cancelling: cancelling.value,
   cancel: () => void generationState.cancel().catch(error => showNodeError(error, "停止生成失败")),
 });
@@ -744,7 +745,7 @@ async function startGeneration() {
       return;
     }
     // 每个片段截取后单独提交；全部完成后再替换回原片对应区间。
-    retakeStage.value = `正在截取 ${retake.clips.length} 个片段…`;
+    retakeStage.value = translate("正在截取 {0} 个片段…", { 0: retake.clips.length });
     const workspace = files.getWorkspaceFiles();
     const engine = await ffmpeg(controller.signal);
     for (const path of ["assets", `assets/${id}`]) {
@@ -757,7 +758,7 @@ async function startGeneration() {
       await processVideo(engine, retake.source, { action: "trim", videoPath, ...clip, stretchTo: duration }, controller.signal);
       items.push({ input: { ...inputs[index]!, videos: [{ path: videoPath, mimeType: "video/mp4" }], directory }, recoveryData: { source: retake.source, ...clip, duration } });
     }
-    retakeStage.value = `正在生成 ${items.length} 个片段…`;
+    retakeStage.value = translate("正在生成 {0} 个片段…", { 0: items.length });
     const results = await generationState.generateBatch("video", items, controller.signal);
     const [result] = await applyRetake(results, items.map(item => item.recoveryData), controller.signal);
     controller.signal.throwIfAborted();
@@ -777,7 +778,7 @@ async function applyRetake(results: NodeMediaResult[][], clips: RetakeRecovery[]
     return { ...clips[index]!, path: result.path };
   });
   const videoPath = `assets/${id}/retake${crypto.randomUUID()}.mp4`;
-  retakeStage.value = "正在拼接视频…";
+  retakeStage.value = translate("正在拼接视频…");
   await spliceVideo(await ffmpeg(signal), clips[0]!.source, replacements, videoPath, signal);
   return [{ mediaType: "video", path: videoPath, mimeType: "video/mp4" }];
 }

@@ -6,7 +6,7 @@
           <img ref="source" :src="src" :alt="translate('原图')" @load="loaded" @error="emit('ready', false)" @click="pickPart" />
         </div>
         <img v-else ref="source" :src="src" :alt="translate('原图')" @load="loaded" @error="emit('ready', false)" />
-        <figcaption>{{ translate(tool.id === 'animeMask' ? '点击原图选择部位' : '原图') }}</figcaption>
+        <figcaption>{{ tool.id === 'animeMask' ? translate('点击原图选择部位') : translate('原图') }}</figcaption>
       </figure>
       <figure v-if="texture">
         <canvas ref="result" aria-label="处理效果预览" />

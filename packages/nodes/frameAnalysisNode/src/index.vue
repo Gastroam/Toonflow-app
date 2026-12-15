@@ -91,6 +91,7 @@
 
 <script setup lang="ts">
 import { computed, inject, nextTick, onScopeDispose, reactive, ref, shallowRef, watch } from "vue";
+import { translate } from "@toonflow/i18n/vue";
 import { IconMovie, IconPhoto, IconUpload, IconFolder, IconWaveSine, IconScissors, IconAdjustmentsHorizontal, IconSparkles, IconTransfer, IconMaximize, IconFileText, IconArrowUp, IconPlayerStop } from "@tabler/icons-vue";
 import { ElMessage, ElSelect, ElOption, ElOptionGroup, ElButton, ElCard, ElCheckbox, ElPopover, ElInputNumber, ElSwitch, ElProgress } from "element-plus";
 import {
@@ -241,7 +242,7 @@ async function loadModels() {
       if (!settings.aiModel && first) settings.aiModel = getNodeModelKey(first);
     }
   } catch (error) {
-    if (!disposed) modelError.value = readError(error, "模型列表加载失败");
+    if (!disposed) modelError.value = readError(error, translate("模型列表加载失败"));
   } finally {
     modelsLoading.value = false;
   }
@@ -301,10 +302,10 @@ async function importVideo(file: File) {
     uploadedSource.value = { url: path, mimeType: file.type || types[extension ?? ""] || "video/mp4" };
     committed = true;
   } catch (error) {
-    if (!disposed) errorMessage.value = readError(error, "视频导入失败");
+    if (!disposed) errorMessage.value = readError(error, translate("视频导入失败"));
   } finally {
     if (!committed && workspace && path) {
-      try { await workspace.remove(path); } catch (error) { ElMessage.error(readError(error, "未完成的视频导入清理失败")); }
+      try { await workspace.remove(path); } catch (error) { ElMessage.error(readError(error, translate("未完成的视频导入清理失败"))); }
     }
     uploading.value = false;
     uploadJob = undefined;
@@ -367,7 +368,7 @@ async function processAi() {
   processing.value = true;
   cancelling.value = false;
   progress.value = 0;
-  progressLabel.value = "准备 AI 辅助分析";
+  progressLabel.value = translate("准备 AI 辅助分析");
   errorMessage.value = "";
   try {
     const workspace = files.getWorkspaceFiles();
@@ -408,7 +409,7 @@ async function processVideo() {
   processing.value = true;
   cancelling.value = false;
   progress.value = 0;
-  progressLabel.value = "准备本地分析";
+  progressLabel.value = translate("准备本地分析");
   errorMessage.value = "";
   preview?.pause();
   const directory = `assets/${id}/analysis${crypto.randomUUID().replaceAll("-", "")}`;
@@ -459,7 +460,7 @@ async function processVideo() {
     metadata.height = result.height;
     if (options.aiEnabled && model) {
       progress.value = 0;
-      progressLabel.value = "本地分镜已保存，开始 AI 分析";
+      progressLabel.value = translate("本地分镜已保存，开始 AI 分析");
       await enhanceResult(result, workspace, ffmpeg, current.signal, model, options.focus);
     }
     progress.value = 100;

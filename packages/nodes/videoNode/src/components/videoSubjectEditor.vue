@@ -16,7 +16,7 @@
     <div class="sliderField">
       <label :for="sliderId">{{ reframe ? '跟随平稳程度' : '背景模糊程度' }}<output>{{ reframe ? values.smooth + '%' : values.radius + ' px' }}</output></label>
       <el-slider :id="sliderId" :modelValue="Number(reframe ? values.smooth : values.radius)" :min="reframe ? 0 : 2" :max="reframe ? 100 : 48"
-        :aria-label="reframe ? '跟随平稳程度' : '背景模糊程度'" @input="value => emit('updateValues', { [reframe ? 'smooth' : 'radius']: Number(value) })" />
+        :aria-label="reframe ? translate('跟随平稳程度') : translate('背景模糊程度')" @input="value => emit('updateValues', { [reframe ? 'smooth' : 'radius']: Number(value) })" />
       <div class="scaleLabels"><span>{{ reframe ? '快速跟随' : '轻微' }}</span><span>{{ reframe ? '平稳移动' : '明显' }}</span></div>
     </div>
   </div>
@@ -24,6 +24,7 @@
 
 <script setup lang="ts">
 import { computed, onScopeDispose, ref, shallowRef, useId, watch } from "vue";
+import { translate } from "@toonflow/i18n/vue";
 import { ElButton, ElRadioButton, ElRadioGroup, ElSlider } from "element-plus";
 import { useNodeModel } from "@toonflow/nodes-scaffold/nodeModel";
 import type { MediaTool } from "@toonflow/node-shared/mediaTools";
@@ -48,7 +49,7 @@ const outputSize = computed(() => {
   if (value.operation === "blurBackground") return { width: el.videoWidth, height: el.videoHeight };
   try { return getSubjectFrameSize(el.videoWidth, el.videoHeight, value.aspect); } catch { return; }
 });
-const sizeError = computed(() => ready.value && !outputSize.value ? "源画面太小，请更换成片比例" : "");
+const sizeError = computed(() => ready.value && !outputSize.value ? translate("源画面太小，请更换成片比例") : "");
 const outputLabel = computed(() => outputSize.value ? `输出 ${outputSize.value.width} × ${outputSize.value.height}` : "");
 watch([ready, sizeError], () => emit("ready", ready.value && !sizeError.value), { immediate: true });
 function clearPreview() {

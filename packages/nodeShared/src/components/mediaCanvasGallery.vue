@@ -18,7 +18,7 @@
             :aria-label="translate('预览') + ' ' + choice.name" :title="translate('预览')" :icon="IconPlayerPlay" @click="audition = choice" />
         </li>
       </ul>
-      <div v-else class="emptyGallery" role="status">{{ translate(query ? '没有匹配的素材' : '画布中没有可选素材') }}</div>
+      <div v-else class="emptyGallery" role="status">{{ query ? translate('没有匹配的素材') : translate('画布中没有可选素材') }}</div>
       <div v-if="pageCount > 1" class="galleryPages">
         <el-button text size="small" :icon="IconChevronLeft" :disabled="currentPage === 1" :aria-label="translate('上一页')" @click="page = currentPage - 1" />
         <span>{{ currentPage }} / {{ pageCount }}</span>

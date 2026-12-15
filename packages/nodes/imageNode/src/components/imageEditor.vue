@@ -68,7 +68,7 @@ import { buildInpaintPrompt, type InpaintDraftInput } from "../imageInpaint";
 const props = defineProps<{ src: string; alt: string; toolbarTarget?: HTMLElement; disabled?: boolean; imageFormat?: string }>();
 const emit = defineEmits<{ load: [event: Event]; error: [error: Error] }>();
 const { src: previewSrc, preparing: preparingPreview, error: previewError, handleError, handleLoaded } = useMediaPreview(() => props.src, "image");
-const previewFailure = computed(() => props.imageFormat && previewError.value ? `无法处理这张 ${props.imageFormat} 图片：${previewError.value}。可先转为 PNG 或 JPEG 再导入。` : previewError.value);
+const previewFailure = computed(() => props.imageFormat && previewError.value ? translate("无法处理这张 {0} 图片：{1}。可先转为 PNG 或 JPEG 再导入。", { 0: props.imageFormat, 1: previewError.value }) : previewError.value);
 watch(previewError, message => { if (message) emit("error", new Error(previewFailure.value)); });
 const { node } = useNode();
 const { addNodes, addEdges, findNode, getNodes, nodeTypes } = useVueFlow();

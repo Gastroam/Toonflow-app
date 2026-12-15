@@ -59,7 +59,7 @@
         :prompt="buildMultiAnglePrompt(settings)"
         :disabled="props.disabled"
         label="更换视角"
-        buttonLabel="生成新视角"
+        :buttonLabel="translate('生成新视角')"
         @generated="emit('close')" />
     </section>
   </teleport>
@@ -67,6 +67,7 @@
 
 <script setup lang="ts">
 import { computed, ref } from "vue";
+import { translate } from "@toonflow/i18n/vue";
 import { useNode } from "@vue-flow/core";
 import { ElButton } from "element-plus";
 import { IconCameraRotate, IconRestore, IconX } from "@tabler/icons-vue";

@@ -23,6 +23,7 @@
   "生成": "Generar",
   "生成模型": "Modelo de generación",
   "文本保存失败": "No se pudo guardar el texto",
+  "文本加载失败": "No se pudo cargar el texto",
   "文本内容": "Contenido del texto",
   "文本内容无效": "Contenido de texto no válido",
   "文本尚未加载": "El texto aún no se ha cargado",

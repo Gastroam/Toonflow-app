@@ -29,6 +29,7 @@
   "删除片段": "Eliminar segmento",
   "生成模式": "Modo de generación",
   "生成模型": "Modelo de generación",
+  "生成视频": "Generar video",
   "生成音频": "Generar audio",
   "时长": "Duración",
   "视频比例": "Proporción de video",
@@ -59,6 +60,10 @@
   "原视频读取失败": "No se pudo leer el video original",
   "暂停片段": "Pausar segmento",
   "暂无生成视频": "Aún no hay videos generados",
+  "正在截取 {0} 个片段…": "Extrayendo {0} segmentos…",
+  "正在拼接视频…": "Uniendo el video…",
+  "正在生成 {0} 个片段…": "Generando {0} segmentos…",
+  "正在重拍片段…": "Rehaciendo segmentos…",
   "重拍轨道，拖动空白处添加片段，或按回车添加": "Pista de rehacer; arrastra el espacio vacío para añadir segmentos o pulsa Intro",
   "重拍所选片段": "Rehacer los segmentos seleccionados",
   "重拍选区预览": "Vista previa de la selección a rehacer"

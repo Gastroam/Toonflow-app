@@ -17,6 +17,7 @@
 
 <script setup lang="ts">
 import { computed, ref, shallowRef, watch } from "vue";
+import { translate } from "@toonflow/i18n/vue";
 import { ElButton, ElButtonGroup } from "element-plus";
 import { useNodeFfmpeg, useNodeFiles } from "@toonflow/nodes-scaffold/runtime";
 import { runCommand } from "@toonflow/node-shared/mediaCommands";
@@ -84,7 +85,7 @@ watch(attachment, async (item, _, cleanup) => {
     url = URL.createObjectURL(new Blob([previewText ?? bytes], { type: "text/vtt" }));
     subtitle.value = url;
   } catch (error) {
-    if (!controller.signal.aborted) failure.value = error instanceof Error ? error.message : "无法读取字幕";
+    if (!controller.signal.aborted) failure.value = error instanceof Error ? error.message : translate("无法读取字幕");
   } finally {
     if (created) await workspace.remove(folder, true).catch(error => showNodeError(error, "临时字幕清理失败"));
     if (!controller.signal.aborted) loading.value = false;
@@ -102,7 +103,7 @@ watch([video, subtitle], ([el, url], _, cleanup) => {
   track.onload = () => {
     cues.value = Array.from(track.track.cues ?? []).filter((cue): cue is VTTCue => cue instanceof VTTCue && cue.startTime < el.duration && cue.endTime > 0)
       .map(cue => ({ start: cue.startTime, end: cue.endTime, text: cue.getCueAsHTML().textContent || cue.text }));
-    if (!cues.value.length) failure.value = "原片时长内没有可显示的字幕，请检查字幕时间。";
+    if (!cues.value.length) failure.value = translate("原片时长内没有可显示的字幕，请检查字幕时间。");
     else if (el.paused && !el.seeking && el.currentTime === 0 && cues.value[0]!.start > 0) seek(cues.value[0]!.start);
   };
   track.onerror = () => { failure.value = "无法加载字幕，请检查字幕文件。"; };

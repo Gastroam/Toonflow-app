@@ -28,7 +28,7 @@
         <div v-if="loopCount <= 10" class="loopLabels" aria-hidden="true"><span v-for="pass in loopCount" :key="pass">{{ pass }}</span></div>
         <span class="loopCursor" aria-hidden="true" />
         <input type="range" min="0" :max="duration * loopCount || 1" step="0.01" :value="loopTime" :disabled="!ready" aria-label="循环成片时间轴"
-          :aria-valuetext="`第 ${loopPass} 遍，成片位置 ${formatTime(loopTime)}`" @input="seekLoop" />
+          :aria-valuetext="translate('第 {0} 遍，成片位置 {1}', { 0: loopPass, 1: formatTime(loopTime) })" @input="seekLoop" />
       </div>
       <div class="ruler"><span>第 {{ loopPass }} / {{ loopCount }} 遍</span><span>{{ formatTime(loopTime) }} / {{ formatTime(duration * loopCount) }}</span></div>
     </div>
@@ -133,14 +133,14 @@ const equalParts = computed(() => isSplit.value && props.values.splitMode === "c
 const splitLength = computed(() => equalParts.value ? duration.value / (Number(props.values.parts) || 2) : seconds.value);
 const segmentCount = computed(() => equalParts.value ? Number(props.values.parts) || 0 : seconds.value ? Math.max(1, Math.ceil((duration.value - 0.001) / seconds.value)) : 0);
 const parameterLabel = computed(() => isSplit.value ? "分段预览" : isFreeze.value ? "定格位置" : "过渡时长");
-const parameterText = computed(() => isSplit.value ? `每段 ${Number(splitLength.value.toFixed(2))} 秒 · 共 ${segmentCount.value} 段`
-  : isFreeze.value ? formatTime(start.value) : `${Number(fadeLength.value.toFixed(3))} 秒`);
+const parameterText = computed(() => isSplit.value ? translate("每段 {0} 秒 · 共 {1} 段", { 0: Number(splitLength.value.toFixed(2)), 1: segmentCount.value })
+  : isFreeze.value ? formatTime(start.value) : translate("{0} 秒", { 0: Number(fadeLength.value.toFixed(3)) }));
 const markers = computed<{ side: Side; time: number; label: string }[]>(() => {
   if (equalParts.value) return [];
   if (!isFade.value) return [{ side: "start", time: isFreeze.value ? start.value : Math.min(seconds.value, duration.value), label: parameterLabel.value }];
   const ends: { side: Side; time: number; label: string }[] = [];
-  if (fadeIn.value) ends.push({ side: "start", time: fadeLength.value, label: "淡入结束位置" });
-  if (fadeOut.value) ends.push({ side: "end", time: duration.value - fadeLength.value, label: "淡出开始位置" });
+  if (fadeIn.value) ends.push({ side: "start", time: fadeLength.value, label: translate("淡入结束位置") });
+  if (fadeOut.value) ends.push({ side: "end", time: duration.value - fadeLength.value, label: translate("淡出开始位置") });
   return ends;
 });
 let drag: { id: number; side: Side } | undefined;
