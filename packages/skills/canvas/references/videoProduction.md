@@ -6,7 +6,7 @@ Convierte el contenido creativo ya decidido en un lienzo que el usuario puede ed
 
 La ruta de referencias y fotogramas clave depende siempre de las capacidades reales del modelo de vídeo elegido en `node:getConfig` (`mode`, `durationResolutionMap`, `rules`, `readiness`): primero se completa y confirma el guion de este alcance y se preparan los activos necesarios; si el modelo seleccionado admite multiparámetro (`imageReference:*` / `multiReference`, como Seedance), los activos confirmados pueden entrar directamente como referencias; si el modelo solo admite `singleImage` o `text` (como Veo o Omni), genera primero 1 fotograma inicial aprobado (cuando se use `singleImage`) y no impongas flujos multiparámetro. Un fragmento corresponde a un nodo de vídeo acorde al límite de duración real del modelo elegido.
 
-Antes de escribir prompts de activos es obligatorio leer [Norma de imágenes de activo](../../script/references/assetGuide.md); antes de partir fragmentos y escribir prompts de video, [Guía de producción de fragmentos](../../script/references/productionGuide.md). Este archivo se ocupa del mapeo al lienzo; las instrucciones de operación no sustituyen esas plantillas concretas.
+Antes de escribir prompts de activos es obligatorio leer [Activos y referencias](../../workflow/references/methods/formatRules/assets.md); antes de partir fragmentos y escribir prompts de video, lee [Redacción de prompts](../../workflow/references/methods/promptWriting.md) y la ficha del modelo elegido en `../../workflow/references/methods/formatRules/`. Este archivo se ocupa del mapeo al lienzo; las instrucciones de operación no sustituyen esas plantillas concretas.
 
 | Fase | Resultado para el usuario | Solo se avanza si se confirma |
 | --- | --- | --- |
@@ -66,7 +66,7 @@ Primero lee los puertos reales de ambos extremos y después conecta salidas con 
 
 Los nodos integrados actuales recogen las aristas de entrada válidas por el puerto de destino (normalmente `in`). Si existe `data.referenceOrder[puertoId]`, se ordena por sus claves, que son `encodeURIComponent(JSON.stringify([source, sourceHandle]))`; los no incluidos quedan después en orden de arista; sin configuración de orden, se mantiene el orden de aristas. El elemento N de la lista es el `{{ref N}}`. Esto son bases de cotejo, no una interfaz para que el asistente modifique datos del nodo.
 
-El prompt empieza definiendo con `{{ref N}}` reales al sujeto, escenario, utilería y rasgos estables; después, toma por toma con los números originales, acciones y espacio, un solo movimiento principal, diálogo completo y sonido; al final, estilo confirmado y restricciones necesarias. La escritura y el ejemplo completo de varias tomas están en [Guía de producción](../../script/references/productionGuide.md). No sustituyas toda la trama y las tomas con una frase como "referenciar al renacuajo y el estanque, nadando hacia la rana"; tampoco asumas precisión solo por tener la marca.
+El prompt empieza definiendo con `{{ref N}}` reales al sujeto, escenario, utilería y rasgos estables (cuando el modelo elegido soporte referencias múltiples; en `singleImage`, describe la acción sobre el fotograma inicial conectado); después, toma por toma con los números originales, acciones y espacio, un solo movimiento principal, diálogo completo y sonido; al final, estilo confirmado y restricciones necesarias. La escritura detallada por modelo está en [Redacción de prompts](../../workflow/references/methods/promptWriting.md) y `../../workflow/references/methods/formatRules/`. No sustituyas toda la trama y las tomas con una frase como "referenciar al renacuajo y el estanque, nadando hacia la rana"; tampoco asumas precisión solo por tener la marca.
 
 El contenido upstream que usa la generación debe estar preparado. Puedes montar primero las dependencias y rellenar el prompt downstream, pero las salidas vacías o las imágenes aún no generadas no sirven como referencia lista para arrancar el downstream.
 
@@ -113,4 +113,4 @@ Reporta por separado lo ya escrito, las referencias ya establecidas, las generac
 
 ## Referencias de origen
 
-Las fuentes públicas del método creativo están en [Nota de fuentes de producción](../../script/references/sources.md). Para operar, usa este manual, la guía de producción local instalada y los valores reales devueltos por las herramientas; no necesitas acceder a recursos externos.
+Las fuentes públicas del método creativo están en [Habilidad de flujo de trabajo](../../workflow/SKILL.md). Para operar, usa este manual, la guía de producción local instalada y los valores reales devueltos por las herramientas; no necesitas acceder a recursos externos.

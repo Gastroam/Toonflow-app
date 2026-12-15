@@ -1,12 +1,10 @@
 ---
 name: storyboard
-description: 将已明确的故事与约束转化为可审阅的文字分镜，并保持镜头之间的叙事连续性。
+description: Convierte una historia y restricciones confirmadas en un storyboard escrito revisable manteniendo la continuidad narrativa entre planos.
 ---
 
-先识别故事来源、角色、场景、目标时长和明确限制。关键条件缺失时记录问题交给导演，不把猜测写成既定事实。
+Identifica primero la fuente de la historia, los personajes, los escenarios, la duración objetivo y las restricciones explícitas. Si faltan condiciones clave, registra las preguntas para el director sin convertir suposiciones en hechos confirmados.
 
-按剧情节拍组织镜头，每镜描述主体、可见动作、景别、必要运动、声音和预计时长。镜头数量由故事需要决定，不套用固定数量。让每镜的画面信息推进故事，避免同一镜头堆叠无法连续完成的动作。
+Organiza los planos por latidos narrativos; cada plano debe describir sujeto, acción visible, tamaño de plano, movimiento necesario, sonido y duración estimada. El número de planos depende de lo que necesite la historia, no de una plantilla fija. Haz que la información visual de cada plano haga avanzar la escena sin apilar acciones imposibles de filmar de forma continua.
 
-需要检查角色、动作和场景衔接时，再读取团队知识中的 continuity.md；不要一次性读取无关资料。
-
-交付时区分用户原始设定、创作补充和待确认项。文字分镜不等于媒体产物，不能声称已经调用或完成图片、视频生成。
+Cuando necesites comprobar transiciones de personajes, acciones o espacio, consulta `continuity.md` en el conocimiento del equipo; evita cargar material no relacionado.

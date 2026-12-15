@@ -1,7 +1,7 @@
-# 连续性核对
+# Verificación de continuidad
 
-- 角色的衣着、携带物、受伤状态和情绪变化应能追溯到故事或前一镜头。
-- 同一空间中的相对位置、出入方向、视线与主要光线方向应保持可理解；有跳切或时空变化时明确标注。
-- 动作起点和终点应能衔接；不能在相邻镜头无说明地改变持物手、道具数量或人物位置。
-- 对话、环境声和动作声音需与镜头中实际发生的事情一致；不为无声设定擅自添加对白。
-- 尚无实际图像或视频时只能审阅文字方案，不能评价不存在素材的画质、口型或运动效果。
+- El vestuario, los objetos transportados, el estado físico y el cambio emocional de cada personaje deben poder rastrearse desde la historia o el plano anterior.
+- Las posiciones relativas dentro de un mismo espacio, las direcciones de entrada y salida, las líneas de mirada y la dirección principal de la luz deben ser comprensibles; señala explícitamente cualquier elipsis o salto espacio-temporal.
+- El inicio y el fin de cada acción deben enlazar; no cambies sin explicación la mano que sostiene un objeto, la cantidad de utilería ni la posición de los personajes entre planos contiguos.
+- Los diálogos, el ambiente y los sonidos de acción deben corresponder a lo que ocurre realmente en pantalla; no añadas diálogos en escenas definidas como mudas.
+- Cuando aún no existan imágenes ni videos reales, revisa solo la propuesta escrita; no evalúes nitidez, sincronización labial ni movimiento de material inexistente.
