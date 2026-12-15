@@ -473,13 +473,16 @@ function validateVideoRequest(request: VideoRequest, requireCreditCap: boolean) 
     }
     gflowMode = "t2v";
   } else if (request.mode === "singleImage") {
-    if (request.lastFrame || images.length > 1) {
-      fail("单图生视频模式仅支持 1 张首帧图片，不支持尾帧或多图参考");
+    if ((request.firstFrame && images.length) || request.lastFrame || images.length > 1) {
+      fail("单图生视频模式仅支持 1 张首帧图片，不能同时传入 firstFrame 与 images，也不支持尾帧或多图参考");
     }
     initialImage = request.firstFrame ?? images[0];
     if (!initialImage) fail("单图生视频模式需要提供一张首帧图片");
     gflowMode = "i2v";
   } else if (request.mode === "endFrameOptional" || request.mode === "startEndRequired") {
+    if ((request.firstFrame || request.lastFrame) && images.length) {
+      fail("首尾帧生视频模式不能同时传入 firstFrame/lastFrame 与 images，请仅保留一种输入方式");
+    }
     if (images.length > 2) fail("首尾帧生视频模式最多支持首帧与尾帧共 2 张图片");
     initialImage = request.firstFrame ?? images[0];
     endImage = request.lastFrame ?? images[1];
@@ -489,8 +492,11 @@ function validateVideoRequest(request: VideoRequest, requireCreditCap: boolean) 
   } else if (request.mode !== undefined) {
     fail(`Google Flow 不支持视频生成模式 ${String(request.mode)}`);
   } else if (request.firstFrame || request.lastFrame) {
-    initialImage = request.firstFrame ?? images[0];
-    endImage = request.lastFrame ?? images[1];
+    if (images.length) {
+      fail("不能同时传入 firstFrame/lastFrame 与 images，请明确指定生成模式或仅保留一种输入方式");
+    }
+    initialImage = request.firstFrame;
+    endImage = request.lastFrame;
     if (!initialImage) fail("Google Flow 不支持仅提供尾帧，必须同时提供首帧图片");
     gflowMode = "i2v";
   } else if (images.length === 1) {
