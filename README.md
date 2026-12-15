@@ -15,7 +15,8 @@
 </p>
 
 <p align="center">
-  <strong>简体中文</strong> |
+  <strong>Español</strong> |
+  <a href="https://github.com/Gastroam/Toonflow-app/blob/1ddbc3a9ff1fd2a39735c2e09d3bbec711529c35/README.md">简体中文</a> |
   <a href="./docs/readme/readmeZhTw.md">繁體中文</a> |
   <a href="./docs/readme/readmeEn.md">English</a> |
   <a href="./docs/readme/readmeJa.md">日本語</a> |
@@ -40,37 +41,37 @@
   <a href="./docs/readme/readmeTr.md">Türkçe</a>
 </p>
 
-> 🌐 **支持 22 种界面语言** · [查看支持的语言](#languages)
+> 🌐 **Compatible con 22 idiomas de interfaz** · [Consultar los idiomas disponibles](#languages)
 
 <div align="center">
 
 <p align="center">
-  <img src="./docs/images/logo.png" alt="Toonflow Logo" width="120" height="120" />
+  <img src="./docs/images/logo.png" alt="Logotipo de Toonflow" width="120" height="120" />
 </p>
 
-<h1 align="center">Toonflow｜开源 AI 短剧、漫剧与视频创作平台</h1>
+<h1 align="center">Toonflow | Plataforma de código abierto para la creación de series cortas, cómics animados y vídeos con IA</h1>
 
 <a href="https://git.io/typing-svg">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&size=40&duration=3000&pause=1000&color=FFFFFF&center=true&vCenter=true&width=600&lines=Toonflow;AI%E7%9F%AD%E5%89%A7%E5%B7%A5%E5%8E%82;%E8%AE%A9%E7%81%B5%E6%84%9F%E6%88%90%E4%B8%BA%E7%9C%8B%E5%BE%97%E8%A7%81%E7%9A%84%E6%95%85%E4%BA%8B" />
-    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=40&duration=3000&pause=1000&color=000000&center=true&vCenter=true&width=600&lines=Toonflow;AI%E7%9F%AD%E5%89%A7%E5%B7%A5%E5%8E%82;%E8%AE%A9%E7%81%B5%E6%84%9F%E6%88%90%E4%B8%BA%E7%9C%8B%E5%BE%97%E8%A7%81%E7%9A%84%E6%95%85%E4%BA%8B" alt="Toonflow · AI 短剧工厂 · 让灵感成为看得见的故事" width="600" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&size=40&duration=3000&pause=1000&color=FFFFFF&center=true&vCenter=true&width=600&lines=Toonflow;Estudio+de+series+con+IA;Convierte+ideas+en+historias" />
+    <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=40&duration=3000&pause=1000&color=000000&center=true&vCenter=true&width=600&lines=Toonflow;Estudio+de+series+con+IA;Convierte+ideas+en+historias" alt="Toonflow · Estudio de series con IA · Convierte la inspiración en historias visibles" width="600" />
   </picture>
 </a>
 
 <p align="center">
   <a href="https://github.com/HBAI-Ltd/Toonflow-app/stargazers">
-    <img src="https://img.shields.io/github/stars/HBAI-Ltd/Toonflow-app?style=for-the-badge&logo=github" alt="Stars Badge" />
+    <img src="https://img.shields.io/github/stars/HBAI-Ltd/Toonflow-app?style=for-the-badge&logo=github" alt="Estrellas" />
   </a>
   <a href="./LICENSE">
-    <img src="https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge" alt="MIT License Badge" />
+    <img src="https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge" alt="Licencia MIT" />
   </a>
   <a href="https://github.com/HBAI-Ltd/Toonflow-app/releases">
-    <img src="https://img.shields.io/github/v/release/HBAI-Ltd/Toonflow-app?style=for-the-badge" alt="Release" />
+    <img src="https://img.shields.io/github/v/release/HBAI-Ltd/Toonflow-app?style=for-the-badge" alt="Versión publicada" />
   </a>
 </p>
 <p align="center">
   <a href="https://github.com/HBAI-Ltd/Toonflow-app/network/members">
-    <img src="https://img.shields.io/github/forks/HBAI-Ltd/Toonflow-app?style=for-the-badge&logo=github&color=orange" alt="Forks Badge" />
+    <img src="https://img.shields.io/github/forks/HBAI-Ltd/Toonflow-app?style=for-the-badge&logo=github&color=orange" alt="Forks" />
   </a>
   <a href="https://atomgit.com/HBAI-Ltd/Toonflow-app">
     <img src="https://img.shields.io/badge/AtomGit-G--Star%20No.540-FF6B35?style=for-the-badge&logo=git&logoColor=white" alt="AtomGit G-Star No.540" />
@@ -81,13 +82,13 @@
 </p>
 <p align="center">
   <a href="https://github.com/HBAI-Ltd/Toonflow-app/issues">
-    <img src="https://img.shields.io/github/issues/HBAI-Ltd/Toonflow-app?style=for-the-badge&color=F48D73" alt="Issues" />
+    <img src="https://img.shields.io/github/issues/HBAI-Ltd/Toonflow-app?style=for-the-badge&color=F48D73" alt="Incidencias" />
   </a>
   <a href="https://github.com/HBAI-Ltd/Toonflow-app/graphs/contributors">
-    <img src="https://img.shields.io/github/contributors/HBAI-Ltd/Toonflow-app?style=for-the-badge&color=2088FF" alt="Contributors" />
+    <img src="https://img.shields.io/github/contributors/HBAI-Ltd/Toonflow-app?style=for-the-badge&color=2088FF" alt="Colaboradores" />
   </a>
   <a href="https://github.com/HBAI-Ltd/Toonflow-app/commits">
-    <img src="https://img.shields.io/github/last-commit/HBAI-Ltd/Toonflow-app?style=for-the-badge&color=blueviolet" alt="Last Commit" />
+    <img src="https://img.shields.io/github/last-commit/HBAI-Ltd/Toonflow-app?style=for-the-badge&color=blueviolet" alt="Último commit" />
   </a>
 </p>
 <p align="center">
@@ -96,37 +97,36 @@
   <img src="https://img.shields.io/badge/Vue-3-42B883?style=for-the-badge&logo=vuedotjs&logoColor=white" alt="Vue 3" />&nbsp;
   <img src="https://img.shields.io/badge/Desktop-Electrobun-8257E5?style=for-the-badge" alt="Electrobun" />
 </p>
+<p align="center">
+  <a href="https://trendshift.io/repositories/24197?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-24197#achievements" target="_blank" rel="noopener noreferrer">
+    <img src="https://trendshift.io/api/badge/trendshift/repositories/24197/daily?language=HTML" alt="HBAI-Ltd/Toonflow-app | Repositorio HTML del día en Trendshift" width="250" height="55" />
+  </a>
+  <a href="https://trendshift.io/repositories/24197?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-24197#achievements" target="_blank" rel="noopener noreferrer">
+    <img src="https://trendshift.io/api/badge/trendshift/repositories/24197/daily?language=Vue" alt="HBAI-Ltd/Toonflow-app | Repositorio Vue del día en Trendshift" width="250" height="55" />
+  </a>
+  <a href="https://trendshift.io/repositories/24197?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-24197#achievements" target="_blank" rel="noopener noreferrer">
+    <img src="https://trendshift.io/api/badge/trendshift/repositories/24197/daily?language=TypeScript" alt="HBAI-Ltd/Toonflow-app | Repositorio TypeScript del día en Trendshift" width="250" height="55" />
+  </a>
+</p>
+<p align="center">
+  <a href="https://trendshift.io/repositories/24197?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-24197#achievements" target="_blank" rel="noopener noreferrer">
+    <img src="https://trendshift.io/api/badge/trendshift/repositories/24197/weekly?language=Vue" alt="HBAI-Ltd/Toonflow-app | Repositorio Vue de la semana en Trendshift" width="250" height="55" />
+  </a>
+  <a href="https://trendshift.io/repositories/24197?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-24197#achievements" target="_blank" rel="noopener noreferrer">
+    <img src="https://trendshift.io/api/badge/trendshift/repositories/24197/weekly?language=HTML" alt="HBAI-Ltd/Toonflow-app | Repositorio HTML de la semana en Trendshift" width="250" height="55" />
+  </a>
+  <a href="https://trendshift.io/repositories/24197?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-24197#achievements" target="_blank" rel="noopener noreferrer">
+    <img src="https://trendshift.io/api/badge/trendshift/repositories/24197/weekly?language=TypeScript" alt="HBAI-Ltd/Toonflow-app | Repositorio TypeScript de la semana en Trendshift" width="250" height="55" />
+  </a>
+</p>
+<p align="center">
+  <a href="https://trendshift.io/repositories/24197?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-24197#achievements" target="_blank" rel="noopener noreferrer">
+    <img src="https://trendshift.io/api/badge/trendshift/repositories/24197/monthly?language=HTML" alt="HBAI-Ltd/Toonflow-app | Repositorio HTML del mes en Trendshift" width="250" height="55" />
+  </a>
+</p>
 
-<p align="center">
-  <a href="https://trendshift.io/repositories/24197?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-24197#achievements" target="_blank" rel="noopener noreferrer">
-    <img src="https://trendshift.io/api/badge/trendshift/repositories/24197/daily?language=HTML" alt="HBAI-Ltd/Toonflow-app | Trendshift HTML Repository Of The Day" width="250" height="55" />
-  </a>
-  <a href="https://trendshift.io/repositories/24197?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-24197#achievements" target="_blank" rel="noopener noreferrer">
-    <img src="https://trendshift.io/api/badge/trendshift/repositories/24197/daily?language=Vue" alt="HBAI-Ltd/Toonflow-app | Trendshift Vue Repository Of The Day" width="250" height="55" />
-  </a>
-  <a href="https://trendshift.io/repositories/24197?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-24197#achievements" target="_blank" rel="noopener noreferrer">
-    <img src="https://trendshift.io/api/badge/trendshift/repositories/24197/daily?language=TypeScript" alt="HBAI-Ltd/Toonflow-app | Trendshift TypeScript Repository Of The Day" width="250" height="55" />
-  </a>
-</p>
-<p align="center">
-  <a href="https://trendshift.io/repositories/24197?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-24197#achievements" target="_blank" rel="noopener noreferrer">
-    <img src="https://trendshift.io/api/badge/trendshift/repositories/24197/weekly?language=Vue" alt="HBAI-Ltd/Toonflow-app | Trendshift Vue Repository Of The Week" width="250" height="55" />
-  </a>
-  <a href="https://trendshift.io/repositories/24197?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-24197#achievements" target="_blank" rel="noopener noreferrer">
-    <img src="https://trendshift.io/api/badge/trendshift/repositories/24197/weekly?language=HTML" alt="HBAI-Ltd/Toonflow-app | Trendshift HTML Repository Of The Week" width="250" height="55" />
-  </a>
-  <a href="https://trendshift.io/repositories/24197?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-24197#achievements" target="_blank" rel="noopener noreferrer">
-    <img src="https://trendshift.io/api/badge/trendshift/repositories/24197/weekly?language=TypeScript" alt="HBAI-Ltd/Toonflow-app | Trendshift TypeScript Repository Of The Week" width="250" height="55" />
-  </a>
-</p>
-<p align="center">
-  <a href="https://trendshift.io/repositories/24197?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-24197#achievements" target="_blank" rel="noopener noreferrer">
-    <img src="https://trendshift.io/api/badge/trendshift/repositories/24197/monthly?language=HTML" alt="HBAI-Ltd/Toonflow-app | Trendshift HTML Repository Of The Month" width="250" height="55" />
-  </a>
-</p>
-
-Toonflow 是免费开源的 AI 短剧、AI 漫剧与 AI 视频创作工具：无限画布写剧本分镜，3D 白模预演搭景排机位，按镜头生成视频，可本地部署。<br />
-<sub>Open-source AI short drama &amp; comic video studio · infinite canvas · 3D previs · AI video generation</sub>
+Toonflow es una herramienta gratuita y de código abierto para crear series cortas, cómics animados y vídeos con IA: escribe guiones y storyboards en un lienzo infinito, prepara escenarios y posiciones de cámara mediante previsualización 3D con modelos básicos, genera vídeo plano a plano y despliega la aplicación localmente.<br />
+<sub>Estudio de código abierto para series cortas y cómics animados con IA · lienzo infinito · previsualización 3D · generación de vídeo con IA</sub>
 
 </div>
 
@@ -135,12 +135,12 @@ Toonflow 是免费开源的 AI 短剧、AI 漫剧与 AI 视频创作工具：无
     <tr>
       <td width="50%" align="center">
         <a href="./docs/images/gStar.png">
-          <img src="./docs/images/gStar.png" alt="Toonflow AtomGit G-Star 认证证书 No.540" width="100%" />
+          <img src="./docs/images/gStar.png" alt="Certificado Toonflow AtomGit G-Star No.540" width="100%" />
         </a>
       </td>
       <td width="50%" align="center">
         <a href="./docs/images/gvp.jpg">
-          <img src="./docs/images/gvp.jpg" alt="Toonflow Gitee GVP 认证证书" width="100%" />
+          <img src="./docs/images/gvp.jpg" alt="Certificado Toonflow Gitee GVP" width="100%" />
         </a>
       </td>
     </tr>
@@ -148,267 +148,267 @@ Toonflow 是免费开源的 AI 短剧、AI 漫剧与 AI 视频创作工具：无
 </div>
 
 <p align="center">
-  <a href="https://github.com/HBAI-Ltd/Toonflow-app/releases">下载客户端</a> ·
-  <a href="https://qcn7xdsqgc4z.feishu.cn/docx/RXFqdgR2Xo0dXZxGfd0cZCGgnwf">使用教程</a> ·
-  <a href="https://api.toonflow.net/console/plugIn">插件市场</a> ·
-  <a href="https://qcn7xdsqgc4z.feishu.cn/docx/KNBNd9naqolsy6xjAOCcEAkqnRd">开发者文档</a> ·
-  <a href="https://api.toonflow.net/">官方模型平台</a>
+  <a href="https://github.com/HBAI-Ltd/Toonflow-app/releases">Descargar el cliente</a> ·
+  <a href="https://qcn7xdsqgc4z.feishu.cn/docx/RXFqdgR2Xo0dXZxGfd0cZCGgnwf">Tutorial de uso</a> ·
+  <a href="https://api.toonflow.net/console/plugIn">Mercado de plugins</a> ·
+  <a href="https://qcn7xdsqgc4z.feishu.cn/docx/KNBNd9naqolsy6xjAOCcEAkqnRd">Documentación para desarrolladores</a> ·
+  <a href="https://api.toonflow.net/">Plataforma oficial de modelos</a>
 </p>
 
 <p align="center">
-  📺 <a href="https://www.bilibili.com/video/BV1hbpb6xETF">产品介绍视频</a> ·
-  <a href="https://www.bilibili.com/video/BV1z4sS6NEA3">白模预演演示视频</a>
+  📺 <a href="https://www.bilibili.com/video/BV1hbpb6xETF">Vídeo de presentación del producto</a> ·
+  <a href="https://www.bilibili.com/video/BV1z4sS6NEA3">Demostración de previsualización 3D</a>
 </p>
 
-<p align="center">🔥 基于 Toonflow 打造的短剧已在红果收获百万、千万到过亿播放。<a href="#works">看作品</a></p>
+<p align="center">🔥 Las series cortas creadas con Toonflow han alcanzado desde millones y decenas de millones hasta más de cien millones de reproducciones en Hongguo. <a href="#works">Ver obras</a></p>
 
 https://github.com/user-attachments/assets/56d81114-7521-454c-9ec9-972567eddda9
 
 ---
 
-## 1. 💛 赞助与支持
+## 1. 💛 Patrocinio y apoyo
 
-感谢以下合作伙伴对 Toonflow 开源项目的支持。
+Agradecemos a los siguientes socios su apoyo al proyecto de código abierto Toonflow.
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://metaso.cn/minimax-h3/?s=toon"><img src="./docs/images/sponsors/metaso.svg" alt="秘塔" height="28" valign="middle" /> <strong>秘塔</strong></a>
+      <a href="https://metaso.cn/minimax-h3/?s=toon"><img src="./docs/images/sponsors/metaso.svg" alt="Metaso" height="28" valign="middle" /> <strong>Metaso (秘塔)</strong></a>
       <br />
-      <sub>秘塔科技提供高性价比的 MiniMax H3 视频生成服务：768P 仅 0.09 元/秒，2K 仅 0.15 元/秒。支持原生 2K、音画同步，API 兼容 OpenAI 协议，同时支持 ComfyUI、无限画布，无需自行部署 GPU。</sub>
+      <sub>Metaso Technology ofrece generación de vídeo MiniMax H3 con una buena relación calidad-precio: 768p por solo 0,09 yuanes por segundo y 2K por 0,15 yuanes por segundo. Admite 2K nativo y sincronización de imagen y sonido. Su API es compatible con el protocolo de OpenAI y también admite ComfyUI y lienzos infinitos, sin necesidad de desplegar GPU propias.</sub>
       <br /><br />
-      <sub>🎁 通过 <a href="https://metaso.cn/minimax-h3/?s=toon">专属链接注册</a>，即可领取赠送额度及专属优惠。商务对接可加微信：metasota12</sub>
+      <sub>🎁 Regístrate mediante el <a href="https://metaso.cn/minimax-h3/?s=toon">enlace exclusivo</a> para recibir créditos de regalo y descuentos especiales. Contacto comercial por WeChat: metasota12.</sub>
     </td>
     <td width="50%" valign="top">
       <a href="https://go.apimart.ai/gh-toonflow-app"><img src="./docs/images/sponsors/apiMart.jpg" alt="APIMart" height="28" valign="middle" /> <strong>APIMart</strong></a>
       <br />
-      <sub>感谢 APIMart 赞助了本项目！APIMart 是专注 AI 图片/视频生成的低价 API 平台，GPT-Image-2 低至 $0.006/张，1 美元可出图 160+ 张。图片、视频一套异步 API 通吃，提交任务拿 ID、回调取结果，跑批万张不超时、换模型不改代码。按量付费、无月费，通过此<a href="https://go.apimart.ai/gh-toonflow-app">注册链接</a>注册即可开用。</sub>
+      <sub>¡Gracias a APIMart por patrocinar este proyecto! APIMart es una plataforma de API económica centrada en la generación de imágenes y vídeos con IA: GPT-Image-2 desde 0,006 USD por imagen, más de 160 imágenes por un dólar. Una misma API asíncrona sirve para imágenes y vídeos: al enviar una tarea se obtiene un ID y se recupera el resultado mediante callback; permite procesar lotes de decenas de miles de imágenes sin agotamiento de tiempo y cambiar de modelo sin modificar el código. Pago por uso, sin cuota mensual. Regístrate mediante este <a href="https://go.apimart.ai/gh-toonflow-app">enlace</a> para comenzar.</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://www.compshare.cn/video-studio?ytag=GPU_YY_YX_git_toonflow"><img src="./docs/images/sponsors/compShare.png" alt="优云智算" height="28" valign="middle" /> <strong>优云智算</strong></a>
+      <a href="https://www.compshare.cn/video-studio?ytag=GPU_YY_YX_git_toonflow"><img src="./docs/images/sponsors/compShare.png" alt="CompShare" height="28" valign="middle" /> <strong>CompShare (优云智算)</strong></a>
       <br />
-      <sub>优云智算提供高性价比 H3 视频生成服务，涵盖文生视频、首尾帧及全能参考。支持最长 30s 视频、原生 2K 画质，768P 仅 0.08 元/秒。支持 API 调用、企业高并发、自助开票。</sub>
+      <sub>CompShare ofrece generación de vídeo H3 con una buena relación calidad-precio, con texto a vídeo, fotogramas inicial y final y referencias multimodales. Admite vídeos de hasta 30 s, calidad 2K nativa y 768p por solo 0,08 yuanes por segundo. Ofrece acceso por API, alta concurrencia para empresas y facturación de autoservicio.</sub>
       <br /><br />
-      <sub>🎁 通过 <a href="https://www.compshare.cn/video-studio?ytag=GPU_YY_YX_git_toonflow">专属链接注册</a>，可得免费 5 元平台体验金！</sub>
+      <sub>🎁 Regístrate mediante el <a href="https://www.compshare.cn/video-studio?ytag=GPU_YY_YX_git_toonflow">enlace exclusivo</a> para obtener 5 yuanes de saldo de prueba gratuito.</sub>
     </td>
     <td width="50%" valign="top">
-      <a href="https://weimeta.cn/console/invite/accept?aff=INV202611191734123p9JeY"><img src="./docs/images/sponsors/weimeta.svg" alt="唯元智创 WEIMETA AI" height="28" valign="middle" /> <strong>唯元智创（WEIMETA AI）</strong></a>
+      <a href="https://weimeta.cn/console/invite/accept?aff=INV202611191734123p9JeY"><img src="./docs/images/sponsors/weimeta.svg" alt="WEIMETA AI" height="28" valign="middle" /> <strong>WEIMETA AI (唯元智创)</strong></a>
       <br />
-      <sub>唯元智创提供高性价比 AI 文本、图像与视频生成服务，聚合 DeepSeek、GLM、Kimi、Seedream、Seedance、Wan、MiniMax H3 等主流模型，支持文生图、图生图、文生视频、图生视频。提供统一 API 接入，支持多模型灵活调用，满足企业级 AI 内容创作需求。平台采用企业级数据加密传输与多租户隔离技术，通过等保三级安全测评，保障企业数据安全与隐私。</sub>
+      <sub>WEIMETA AI ofrece generación de texto, imágenes y vídeos con IA a precios competitivos. Integra modelos como DeepSeek, GLM, Kimi, Seedream, Seedance, Wan y MiniMax H3. Admite texto a imagen, imagen a imagen, texto a vídeo e imagen a vídeo. Ofrece acceso mediante una API unificada y uso flexible de varios modelos para satisfacer necesidades de creación de contenido con IA a escala empresarial. La plataforma utiliza cifrado de transmisión de datos y aislamiento multiinquilino de nivel empresarial, y ha superado la evaluación de seguridad de nivel 3 del sistema chino de protección por niveles, para proteger los datos y la privacidad de las empresas.</sub>
       <br /><br />
-      <sub>🎁 通过 <a href="https://weimeta.cn/console/invite/accept?aff=INV202611191734123p9JeY">专属链接注册</a>，即可体验 WEIMETA AI 多模态模型服务，限时充值100送15。商务对接加微信：WeiMeta_AI666</sub>
+      <sub>🎁 Regístrate mediante el <a href="https://weimeta.cn/console/invite/accept?aff=INV202611191734123p9JeY">enlace exclusivo</a> para probar los modelos multimodales de WEIMETA AI. Promoción por tiempo limitado: recarga 100 y recibe 15 adicionales. Contacto comercial por WeChat: WeiMeta_AI666.</sub>
     </td>
   </tr>
 </table>
 
 <details>
-<summary><strong>👉成为赞助商👈</strong></summary>
+<summary><strong>👉 Conviértete en patrocinador 👈</strong></summary>
 
 <p align="center">
-  <img src="./docs/images/businessQr.png" alt="商务合作微信二维码" width="200" />
+  <img src="./docs/images/businessQr.png" alt="Código QR de WeChat para colaboraciones comerciales" width="200" />
 </p>
 
-<p align="center"><sub>此联系方式仅用于商务合作接洽，不提供问题答疑。使用问题欢迎在交流群交流，需求与 BUG 可通过反馈表提交。感谢理解。</sub></p>
+<p align="center"><sub>Este contacto se utiliza exclusivamente para colaboraciones comerciales, no para resolver dudas. Las consultas de uso pueden tratarse en los grupos de la comunidad; las solicitudes de funcionalidades y los BUG pueden enviarse mediante el formulario de comentarios. Gracias por tu comprensión.</sub></p>
 
 </details>
 
 ---
 
-## 2. 🌟 亮点
+## 2. 🌟 Características destacadas
 
-| 能力 | 说明 |
+| Capacidad | Descripción |
 | --- | --- |
-| 🎬 **白模预演** | 粘贴剧本，一键 3D 搭景、分镜、排走位。 |
-| 🖼️ **无限画布** | 剧本、角色、场景、视频片段连线复用。 |
-| 🎥 **AI 视频生成** | @ 引用资产，按镜头出片。 |
-| 🤖 **AI 助手** | 直接读写画布，支持 MCP 与 A2A。 |
-| 🔧 **自由接入模型** | 在线供应商、第三方 API、本地大模型、ComfyUI。 |
-| 🧩 **插件市场** | 节点、工具、技能一键安装。 |
-| 🏠 **本地部署** | Windows、macOS、Linux、Android、Docker。 |
-| 🌐 **多语言** | 22 种界面语言。 |
+| 🎬 **Previsualización 3D con modelos básicos** | Pega un guion y prepara escenarios 3D, storyboards y posiciones de personajes con un clic. |
+| 🖼️ **Lienzo infinito** | Conecta y reutiliza guiones, personajes, escenarios y fragmentos de vídeo. |
+| 🎥 **Generación de vídeo con IA** | Utiliza `@` para referenciar activos y generar vídeo plano a plano. |
+| 🤖 **Asistente de IA** | Lee y escribe directamente en el lienzo; compatible con MCP y A2A. |
+| 🔧 **Integración libre de modelos** | Proveedores en línea, API de terceros, modelos locales y ComfyUI. |
+| 🧩 **Mercado de plugins** | Instala nodos, herramientas y habilidades con un clic. |
+| 🏠 **Despliegue local** | Windows, macOS, Linux, Android y Docker. |
+| 🌐 **Multilingüe** | 22 idiomas de interfaz. |
 
-**创作流程**：剧本分镜 → 角色与场景 → 白模预演 → 按镜头生成视频 → 剪辑下载。
+**Flujo creativo**: guion y storyboard → personajes y escenarios → previsualización 3D → generación de vídeo plano a plano → edición y descarga.
 
-### 常见问题
+### Preguntas frecuentes
 
-**Toonflow 是什么？** 开源的 AI 短剧、AI 漫剧与 AI 视频创作平台。
+**¿Qué es Toonflow?** Una plataforma de código abierto para crear series cortas, cómics animados y vídeos con IA.
 
-**免费吗？** MIT 开源，可免费自部署；第三方模型 API 可能收费。
+**¿Es gratuito?** Es software de código abierto bajo licencia MIT y puede desplegarse gratuitamente por cuenta propia; las API de modelos de terceros pueden tener costes.
 
-**支持哪些模型？** 内置 Seedance、Seedream、MiniMax、Wan 等，也能接第三方 API、本地大模型和 ComfyUI，详见[使用教程](https://qcn7xdsqgc4z.feishu.cn/docx/RXFqdgR2Xo0dXZxGfd0cZCGgnwf)。
+**¿Qué modelos admite?** Integra Seedance, Seedream, MiniMax y Wan, entre otros. También permite conectar API de terceros, modelos locales y ComfyUI. Consulta el [tutorial de uso](https://qcn7xdsqgc4z.feishu.cn/docx/RXFqdgR2Xo0dXZxGfd0cZCGgnwf).
 
-**支持哪些系统？** Windows、macOS、Linux、Android，以及 Docker 和服务器部署。
+**¿Qué sistemas admite?** Windows, macOS, Linux y Android, además de despliegue en Docker y servidores.
 
 <a id="languages"></a>
 
-<sub>🌐 支持的语言：简体中文、繁體中文、English、日本語、Русский、Tiếng Việt、ไทย、한국어、हिन्दी、Bahasa Indonesia、Bahasa Melayu、Filipino、বাংলা、اردو、தமிழ்、తెలుగు、मराठी、ਪੰਜਾਬੀ、العربية、فارسی、Türkçe、Português (Brasil)。</sub>
+<sub>🌐 Idiomas de interfaz admitidos según el README original: 简体中文、繁體中文、English、日本語、Русский、Tiếng Việt、ไทย、한국어、हिन्दी、Bahasa Indonesia、Bahasa Melayu、Filipino、বাংলা、اردو、தமிழ்、తెలుగు、मराठी、ਪੰਜਾਬੀ、العربية、فارسی、Türkçe、Português (Brasil).</sub>
 
 ---
 
-## 3. 📸 十大看点
+## 3. 📸 Diez aspectos destacados
 
 <a id="trumanmap"></a>
 
-### 看点 1｜粘贴剧本，一键 3D 预演
+### Aspecto 1 | Pega un guion y previsualízalo en 3D con un clic
 
-按台词自动分镜、排走位，监看窗实时出画面和字幕。📺 [看演示视频](https://www.bilibili.com/video/BV1z4sS6NEA3)
+Crea automáticamente el storyboard y las posiciones de los personajes según sus diálogos. El monitor muestra la imagen y los subtítulos en tiempo real. 📺 [Ver el vídeo de demostración](https://www.bilibili.com/video/BV1z4sS6NEA3).
 
 https://github.com/user-attachments/assets/bb2f7bfe-46de-44ff-b3b3-95379f9d4b20
 
 <p align="center">
-  <a href="./docs/images/screenshots/trumanMapTimeline.webp"><img src="./docs/images/screenshots/trumanMapTimeline.webp" alt="Toonflow 白模预演：粘贴剧本一键预演，人物走位路线、分镜监看窗与按台词切分的时间轴" width="100%" /></a>
+  <a href="./docs/images/screenshots/trumanMapTimeline.webp"><img src="./docs/images/screenshots/trumanMapTimeline.webp" alt="Previsualización 3D de Toonflow: pega un guion y previsualízalo con un clic, con trayectorias de personajes, monitor de storyboard y línea de tiempo dividida según los diálogos" width="100%" /></a>
 </p>
 
 <table>
   <tr>
-    <td width="50%"><a href="./docs/images/screenshots/trumanMapShot.webp"><img src="./docs/images/screenshots/trumanMapShot.webp" alt="Toonflow 白模预演：古街机位下的过肩镜头监看与台词字幕" width="100%" /></a></td>
-    <td width="50%"><a href="./docs/images/screenshots/trumanMapStreet.webp"><img src="./docs/images/screenshots/trumanMapStreet.webp" alt="Toonflow 白模预演：古街近景，挑檐铺楼、灯笼、摊位与群演" width="100%" /></a></td>
+    <td width="50%"><a href="./docs/images/screenshots/trumanMapShot.webp"><img src="./docs/images/screenshots/trumanMapShot.webp" alt="Previsualización 3D de Toonflow: monitor de plano sobre el hombro y subtítulos de diálogo en una calle antigua" width="100%" /></a></td>
+    <td width="50%"><a href="./docs/images/screenshots/trumanMapStreet.webp"><img src="./docs/images/screenshots/trumanMapStreet.webp" alt="Previsualización 3D de Toonflow: vista cercana de una calle antigua con comercios, aleros, faroles, puestos y figurantes" width="100%" /></a></td>
   </tr>
 </table>
 
-### 看点 2｜一座看不到边的江南古镇
+### Aspecto 2 | Una ciudad antigua de Jiangnan que parece no tener fin
 
-城墙、街巷、水乡、寺庙、远山，1500 多件物体。
+Murallas, calles y callejones, canales, templos y montañas lejanas: más de 1.500 objetos.
 
 <p align="center">
-  <a href="./docs/images/screenshots/trumanMapTown.webp"><img src="./docs/images/screenshots/trumanMapTown.webp" alt="Toonflow 白模预演：江南古镇全景，城门、主街、水乡、寺庙与远山" width="100%" /></a>
+  <a href="./docs/images/screenshots/trumanMapTown.webp"><img src="./docs/images/screenshots/trumanMapTown.webp" alt="Previsualización 3D de Toonflow: vista panorámica de una antigua ciudad de Jiangnan con puerta, calle principal, canales, templos y montañas lejanas" width="100%" /></a>
 </p>
 
 <table>
   <tr>
-    <td width="50%"><a href="./docs/images/screenshots/trumanMapAerial.webp"><img src="./docs/images/screenshots/trumanMapAerial.webp" alt="Toonflow 白模预演：古镇俯瞰，主街、横街、水乡河道、寺庙与文庙" width="100%" /></a></td>
-    <td width="50%"><a href="./docs/images/screenshots/trumanMapTemple.webp"><img src="./docs/images/screenshots/trumanMapTemple.webp" alt="Toonflow 白模预演：三进寺庙近景与远山林海" width="100%" /></a></td>
+    <td width="50%"><a href="./docs/images/screenshots/trumanMapAerial.webp"><img src="./docs/images/screenshots/trumanMapAerial.webp" alt="Previsualización 3D de Toonflow: vista aérea con calle principal, calles transversales, canales y templos, incluido un templo confuciano" width="100%" /></a></td>
+    <td width="50%"><a href="./docs/images/screenshots/trumanMapTemple.webp"><img src="./docs/images/screenshots/trumanMapTemple.webp" alt="Previsualización 3D de Toonflow: primer plano de un templo de tres patios y montañas boscosas lejanas" width="100%" /></a></td>
   </tr>
 </table>
 
-### 看点 3｜64 套整套景 + 8 万多件素材
+### Aspecto 3 | 64 conjuntos completos de escenarios y más de 80.000 recursos
 
 <table>
   <tr>
-    <td width="50%"><a href="./docs/images/screenshots/trumanMapSets.webp"><img src="./docs/images/screenshots/trumanMapSets.webp" alt="Toonflow 白模预演：64 套整套景一键布景" width="100%" /></a></td>
-    <td width="50%"><a href="./docs/images/screenshots/trumanMapAssets.webp"><img src="./docs/images/screenshots/trumanMapAssets.webp" alt="Toonflow 白模预演：搜索古建素材，牌楼、戏台、城墙、城门、亭子" width="100%" /></a></td>
+    <td width="50%"><a href="./docs/images/screenshots/trumanMapSets.webp"><img src="./docs/images/screenshots/trumanMapSets.webp" alt="Previsualización 3D de Toonflow: 64 conjuntos completos de escenarios disponibles con un clic" width="100%" /></a></td>
+    <td width="50%"><a href="./docs/images/screenshots/trumanMapAssets.webp"><img src="./docs/images/screenshots/trumanMapAssets.webp" alt="Previsualización 3D de Toonflow: búsqueda de recursos de arquitectura antigua, arcos monumentales, escenarios, murallas, puertas y pabellones" width="100%" /></a></td>
   </tr>
 </table>
 
-### 看点 4｜天气、时间、地形随手改
+### Aspecto 4 | Modifica el clima, la hora y el terreno con facilidad
 
 <table>
   <tr>
-    <td width="50%"><a href="./docs/images/screenshots/trumanMapRain.webp"><img src="./docs/images/screenshots/trumanMapRain.webp" alt="Toonflow 白模预演：天气面板与降雨效果" width="100%" /></a></td>
-    <td width="50%"><a href="./docs/images/screenshots/trumanMapBrush.webp"><img src="./docs/images/screenshots/trumanMapBrush.webp" alt="Toonflow 白模预演：物件画笔涂放树木、围墙与铺装" width="100%" /></a></td>
+    <td width="50%"><a href="./docs/images/screenshots/trumanMapRain.webp"><img src="./docs/images/screenshots/trumanMapRain.webp" alt="Previsualización 3D de Toonflow: panel meteorológico y efectos de lluvia" width="100%" /></a></td>
+    <td width="50%"><a href="./docs/images/screenshots/trumanMapBrush.webp"><img src="./docs/images/screenshots/trumanMapBrush.webp" alt="Previsualización 3D de Toonflow: pincel de objetos para colocar árboles, muros y pavimentos" width="100%" /></a></td>
   </tr>
   <tr>
-    <td width="50%"><a href="./docs/images/screenshots/trumanMapWorld.webp"><img src="./docs/images/screenshots/trumanMapWorld.webp" alt="Toonflow 白模预演：世界面板按片区分组管理资产" width="100%" /></a></td>
-    <td width="50%"><a href="./docs/images/screenshots/trumanMapHome.webp"><img src="./docs/images/screenshots/trumanMapHome.webp" alt="Toonflow 白模预演入口：一句话描述场景" width="100%" /></a></td>
+    <td width="50%"><a href="./docs/images/screenshots/trumanMapWorld.webp"><img src="./docs/images/screenshots/trumanMapWorld.webp" alt="Previsualización 3D de Toonflow: panel del mundo para gestionar activos agrupados por zonas" width="100%" /></a></td>
+    <td width="50%"><a href="./docs/images/screenshots/trumanMapHome.webp"><img src="./docs/images/screenshots/trumanMapHome.webp" alt="Entrada a la previsualización 3D de Toonflow: describe una escena con una frase" width="100%" /></a></td>
   </tr>
 </table>
 
-### 看点 5｜预演直接导出给视频生成
+### Aspecto 5 | Exporta directamente la previsualización para generar vídeo
 
-分镜图、四视图、白模视频、预演小样、镜头表，一键导回画布。
+Devuelve al lienzo con un clic las imágenes del storyboard, las cuatro vistas, los vídeos de modelos básicos, las muestras de previsualización y las listas de planos.
 
-### 看点 6｜无限画布 + AI 助手
+### Aspecto 6 | Lienzo infinito y asistente de IA
 
 <table>
   <tr>
-    <td width="50%"><a href="./docs/images/screenshots/canvasNodeMenu.webp"><img src="./docs/images/screenshots/canvasNodeMenu.webp" alt="Toonflow 无限画布：角色三视图资产、添加节点菜单与 AI 助手" width="100%" /></a></td>
-    <td width="50%"><a href="./docs/images/screenshots/canvasAgent.webp"><img src="./docs/images/screenshots/canvasAgent.webp" alt="Toonflow 无限画布：角色三视图资产与 AI 创作助手对话" width="100%" /></a></td>
+    <td width="50%"><a href="./docs/images/screenshots/canvasNodeMenu.webp"><img src="./docs/images/screenshots/canvasNodeMenu.webp" alt="Lienzo infinito de Toonflow: activos de personaje en tres vistas, menú para añadir nodos y asistente de IA" width="100%" /></a></td>
+    <td width="50%"><a href="./docs/images/screenshots/canvasAgent.webp"><img src="./docs/images/screenshots/canvasAgent.webp" alt="Lienzo infinito de Toonflow: activos de personaje en tres vistas y conversación con el asistente creativo de IA" width="100%" /></a></td>
   </tr>
 </table>
 
-### 看点 7｜多参考视频生成
+### Aspecto 7 | Generación de vídeo con múltiples referencias
 
 <p align="center">
-  <a href="./docs/images/screenshots/videoGenerationNode.webp"><img src="./docs/images/screenshots/videoGenerationNode.webp" alt="Toonflow 多参考素材视频生成节点：@ 引用角色与场景资产，提取音轨、逐帧拉片" width="100%" /></a>
+  <a href="./docs/images/screenshots/videoGenerationNode.webp"><img src="./docs/images/screenshots/videoGenerationNode.webp" alt="Nodo de generación de vídeo con múltiples referencias: usa @ para referenciar personajes y escenarios, extraer pistas de audio y revisar fotogramas" width="100%" /></a>
 </p>
 
-### 看点 8｜剧本文档与工作区
+### Aspecto 8 | Documentos de guion y workspace
 
 <p align="center">
-  <a href="./docs/images/screenshots/canvasDocument.webp"><img src="./docs/images/screenshots/canvasDocument.webp" alt="Toonflow 文档视图：工作区文件树、分集剧本富文本编辑与 AI 助手" width="100%" /></a>
+  <a href="./docs/images/screenshots/canvasDocument.webp"><img src="./docs/images/screenshots/canvasDocument.webp" alt="Vista de documentos de Toonflow: árbol de archivos del workspace, edición de texto enriquecido de guiones por episodios y asistente de IA" width="100%" /></a>
 </p>
 
-### 看点 9｜首页与素材库
+### Aspecto 9 | Página de inicio y biblioteca de activos
 
 <table>
   <tr>
-    <td width="50%"><a href="./docs/images/screenshots/home.webp"><img src="./docs/images/screenshots/home.webp" alt="Toonflow 首页：一句话开始创作与项目列表" width="100%" /></a></td>
-    <td width="50%"><a href="./docs/images/screenshots/assetLibrary.webp"><img src="./docs/images/screenshots/assetLibrary.webp" alt="Toonflow 素材库：角色三视图、场景、道具和视频片段统一管理" width="100%" /></a></td>
+    <td width="50%"><a href="./docs/images/screenshots/home.webp"><img src="./docs/images/screenshots/home.webp" alt="Página de inicio de Toonflow: empieza a crear con una frase y consulta la lista de proyectos" width="100%" /></a></td>
+    <td width="50%"><a href="./docs/images/screenshots/assetLibrary.webp"><img src="./docs/images/screenshots/assetLibrary.webp" alt="Biblioteca de activos de Toonflow: gestión unificada de personajes en tres vistas, escenarios, utilería y fragmentos de vídeo" width="100%" /></a></td>
   </tr>
 </table>
 
-### 看点 10｜插件市场
+### Aspecto 10 | Mercado de plugins
 
-更多插件见[网页版插件市场](https://api.toonflow.net/console/plugIn)。
+Consulta más plugins en el [mercado de plugins web](https://api.toonflow.net/console/plugIn).
 
 <p align="center">
-  <a href="./docs/images/screenshots/pluginMarket.webp"><img src="./docs/images/screenshots/pluginMarket.webp" alt="Toonflow 插件市场：白模预演、图片生成、视频生成、逐帧拉片、音频生成、3D 导演台等节点插件" width="100%" /></a>
+  <a href="./docs/images/screenshots/pluginMarket.webp"><img src="./docs/images/screenshots/pluginMarket.webp" alt="Mercado de plugins de Toonflow: nodos de previsualización 3D, generación de imágenes y vídeo, revisión de fotogramas, generación de audio y mesa de dirección 3D" width="100%" /></a>
 </p>
 
 ---
 
-## 4. 🚀 下载并安装
+## 4. 🚀 Descarga e instalación
 
-### 4.1 客户端安装
+### 4.1 Instalación del cliente
 
-| 操作系统 | GitHub                                                       |
-| -------- | ------------------------------------------------------------ |
-| Windows x64 | [EXE 安装包](https://github.com/HBAI-Ltd/Toonflow-app/releases) |
-| Windows ARM64 | [EXE 安装包](https://github.com/HBAI-Ltd/Toonflow-app/releases) |
-| macOS Apple Silicon（ARM64，macOS 14 及以上） | [PKG 安装包](https://github.com/HBAI-Ltd/Toonflow-app/releases) |
-| macOS Intel（x64，macOS 14 及以上） | [PKG 安装包](https://github.com/HBAI-Ltd/Toonflow-app/releases) |
-| Linux x64（Debian / Ubuntu） | [DEB 安装包](https://github.com/HBAI-Ltd/Toonflow-app/releases) |
-| Linux ARM64（Debian / Ubuntu） | [DEB 安装包](https://github.com/HBAI-Ltd/Toonflow-app/releases) |
-| Android ARM64 | [APK 下载](https://github.com/HBAI-Ltd/Toonflow-app/releases/latest) |
+| Sistema operativo | GitHub |
+| --- | --- |
+| Windows x64 | [Instalador EXE](https://github.com/HBAI-Ltd/Toonflow-app/releases) |
+| Windows ARM64 | [Instalador EXE](https://github.com/HBAI-Ltd/Toonflow-app/releases) |
+| macOS Apple Silicon (ARM64, macOS 14 o posterior) | [Instalador PKG](https://github.com/HBAI-Ltd/Toonflow-app/releases) |
+| macOS Intel (x64, macOS 14 o posterior) | [Instalador PKG](https://github.com/HBAI-Ltd/Toonflow-app/releases) |
+| Linux x64 (Debian / Ubuntu) | [Paquete DEB](https://github.com/HBAI-Ltd/Toonflow-app/releases) |
+| Linux ARM64 (Debian / Ubuntu) | [Paquete DEB](https://github.com/HBAI-Ltd/Toonflow-app/releases) |
+| Android ARM64 | [Descarga APK](https://github.com/HBAI-Ltd/Toonflow-app/releases/latest) |
 
-- **Windows**：Intel / AMD 选 `toonflow-版本号-Setup.exe`，ARM64 选 `toonflow-版本号-win-arm64-Setup.exe`。打开闪退请手动安装 [WebView2](https://developer.microsoft.com/microsoft-edge/webview2/)。
-- **macOS**：按架构选 `toonflow-版本号-macos-arm64.pkg` 或 `-macos-x64.pkg`，双击安装，安装时需联网准备运行时。旧版 Intel Mac 客户端须下载完整 PKG 覆盖安装，安装前先退出应用并备份数据目录。
-- **Linux**：按架构下载 `.deb`，执行 `sudo apt install ./安装包文件名.deb`，安装需联网。
-- **Android**：仅支持 ARM64，内置本地后端可独立运行，也可在首页「设备互联」连接电脑或远程后端。
+- **Windows**: para Intel / AMD, elige `toonflow-版本号-Setup.exe`; para ARM64, `toonflow-版本号-win-arm64-Setup.exe` (`版本号` representa el número de versión). Si la aplicación se cierra al abrirse, instala manualmente [WebView2](https://developer.microsoft.com/microsoft-edge/webview2/).
+- **macOS**: elige `toonflow-版本号-macos-arm64.pkg` o `-macos-x64.pkg` según la arquitectura y haz doble clic para instalar. La instalación requiere conexión a Internet para preparar el runtime. Los clientes antiguos de Mac Intel deben descargar e instalar el PKG completo encima de la versión existente. Antes de instalar, cierra la aplicación y realiza una copia de seguridad del directorio de datos.
+- **Linux**: descarga el `.deb` de la arquitectura correspondiente y ejecuta `sudo apt install ./安装包文件名.deb` (sustituye `安装包文件名` por el nombre real del archivo). La instalación requiere conexión a Internet.
+- **Android**: solo es compatible con ARM64. El backend local integrado puede funcionar de forma independiente; también puede conectarse a un ordenador o a un backend remoto desde la opción de interconexión de dispositivos de la página de inicio.
 
 <details>
-<summary><strong>macOS 无法安装或打开时的处理方法</strong></summary>
+<summary><strong>Solución de problemas cuando macOS no permite instalar o abrir la aplicación</strong></summary>
 
-**1. 在“隐私与安全性”中允许 Toonflow**
+**1. Permitir Toonflow en «Privacidad y seguridad»**
 
-如果提示“无法验证开发者”或“Apple 无法检查 App 是否包含恶意软件”，先尝试打开 Toonflow，再前往“系统设置 → 隐私与安全性”，找到 Toonflow 被阻止的提示，点击“仍要打开”，并按提示确认。详见 [Apple 官方说明](https://support.apple.com/zh-cn/102445)。
+Si aparece un aviso de que no se puede verificar al desarrollador o de que Apple no puede comprobar si la app contiene software malicioso, intenta abrir Toonflow primero. Después, ve a «Ajustes del Sistema → Privacidad y seguridad», localiza el aviso de que Toonflow se ha bloqueado, pulsa «Abrir igualmente» y confirma según las indicaciones. Consulta la [documentación oficial de Apple](https://support.apple.com/zh-cn/102445).
 
-**2. 仍因系统隔离限制无法打开时，再尝试移除隔离属性**
+**2. Si sigue sin abrirse debido a la cuarentena del sistema, intentar retirar el atributo de cuarentena**
 
-确认应用来自官方发布页，并已放入“应用程序”后，在终端执行以下命令，再重新打开。应用名称或安装位置不同时，请调整路径。
+Confirma que la aplicación procede de la página oficial de publicaciones y que se encuentra en «Aplicaciones». Ejecuta el siguiente comando en Terminal y vuelve a abrirla. Si el nombre o la ubicación de instalación son diferentes, ajusta la ruta.
 
 ```bash
 sudo xattr -rd com.apple.quarantine /Applications/toonflow.app
 ```
 
-**3. 最后手段：临时允许任何来源的 App**
+**3. Último recurso: permitir temporalmente aplicaciones de cualquier origen**
 
-前两种方法均无效且确认应用来源可信时，可尝试在终端执行：
+Si los dos métodos anteriores no funcionan y se ha confirmado que el origen de la aplicación es fiable, el README original contempla intentar el siguiente comando en Terminal:
 
 ```bash
 sudo spctl --master-disable
 ```
 
-随后打开“系统设置 → 隐私与安全性”，在“安全性”中的“允许从以下位置下载的 App”选择“任何来源”（如果系统提供该选项），并按提示确认。不同 macOS 版本的选项与命令支持可能不同。
+Después, abre «Ajustes del Sistema → Privacidad y seguridad» y, en «Seguridad», selecciona «Cualquier sitio» como origen permitido de descarga de apps, si el sistema ofrece esta opción. Confirma según las indicaciones. Las opciones y los comandos disponibles pueden variar según la versión de macOS.
 
-此操作会放宽所有 App 的安全限制。完成后建议将允许来源恢复为“App Store 和被认可的开发者”。
+Esta operación reduce las restricciones de seguridad de todas las aplicaciones. Al terminar, el README original recomienda restablecer los orígenes permitidos a «App Store y desarrolladores identificados». Es preferible mantener las protecciones del sistema y utilizar una autorización específica de la aplicación siempre que sea posible.
 
 </details>
 
-更多操作说明请查看 [使用教程](https://qcn7xdsqgc4z.feishu.cn/docx/RXFqdgR2Xo0dXZxGfd0cZCGgnwf)。
+Para obtener más instrucciones, consulta el [tutorial de uso](https://qcn7xdsqgc4z.feishu.cn/docx/RXFqdgR2Xo0dXZxGfd0cZCGgnwf).
 
 ---
 
-### 4.2 Docker 安装
+### 4.2 Instalación con Docker
 
-先安装 Git、[Docker Engine](https://docs.docker.com/engine/install/) 和 Docker Compose；Windows / macOS 可使用 Docker Desktop 的 Linux 容器模式。仓库提供 [Dockerfile](./Dockerfile)、[Compose 配置](./compose.yaml) 和 [构建排除规则](./.dockerignore)，基于 Bun 1.4.5 构建，镜像内包含 FFmpeg。
+Instala primero Git, [Docker Engine](https://docs.docker.com/engine/install/) y Docker Compose. En Windows y macOS se puede utilizar Docker Desktop en modo de contenedores Linux. El repositorio incluye un [Dockerfile](./Dockerfile), una [configuración de Compose](./compose.yaml) y [reglas de exclusión de compilación](./.dockerignore). La compilación se basa en Bun 1.4.5 y la imagen incluye FFmpeg.
 
 <details>
-<summary><strong>展开 Docker 安装步骤</strong></summary>
+<summary><strong>Mostrar los pasos de instalación con Docker</strong></summary>
 
-克隆源码后，在仓库根目录执行：
+Después de clonar el código fuente, ejecuta desde la raíz del repositorio:
 
 ```sh
 git clone https://github.com/HBAI-Ltd/Toonflow-app.git
@@ -416,24 +416,24 @@ cd Toonflow-app
 docker compose up -d --build
 ```
 
-首次构建会安装依赖并编译内置节点、工具、Web 与 Server。启动后访问 `http://127.0.0.1:3000`；远程主机可按下方“访问与数据说明”通过 SSH 隧道访问。首次启动会初始化内置插件，并提供 `myProject` 工作目录。
+La primera compilación instala las dependencias y compila los nodos y herramientas integrados, Web y Server. Tras el inicio, accede a `http://127.0.0.1:3000`. Para un host remoto, puedes utilizar un túnel SSH como se explica más adelante en «Acceso y datos». El primer inicio inicializa los plugins integrados y ofrece el directorio de trabajo `myProject`.
 
-配置、插件和项目文件保存在 Docker 命名卷 `toonflowData` 中，挂载至容器的 `/app/data/`。卷的实际名称带有 Compose 项目前缀；停止或重建容器会保留数据，**请勿使用 `docker compose down -v`，该命令会删除数据卷**。
+La configuración, los plugins y los archivos de proyectos se guardan en el volumen con nombre `toonflowData`, montado en `/app/data/` dentro del contenedor. El nombre real del volumen incluye el prefijo del proyecto de Compose. Detener o reconstruir el contenedor conserva los datos. **No uses `docker compose down -v`, ya que elimina el volumen de datos.**
 
 ```sh
-docker compose logs -f toonflow  # 查看日志
-docker compose stop             # 停止服务
-docker compose start            # 再次启动
-docker compose down             # 删除容器，保留数据卷
+docker compose logs -f toonflow  # Consultar los registros
+docker compose stop             # Detener el servicio
+docker compose start            # Iniciar de nuevo
+docker compose down             # Eliminar el contenedor, conservar el volumen de datos
 ```
 
-需要增加项目目录时，可在页面的“选择服务器工作目录”弹窗中点击“新建文件夹”。弹窗也支持文件和文件夹的重命名、删除。也可在服务运行期间通过命令行创建：
+Si necesitas añadir un directorio de proyecto, pulsa «Nueva carpeta» en el diálogo «Seleccionar directorio de trabajo del servidor» de la página. El diálogo también permite renombrar y eliminar archivos y carpetas. También puedes crear un directorio desde la línea de comandos mientras el servicio está en ejecución:
 
 ```sh
 docker compose exec toonflow mkdir -p /app/data/workspaces/newProject
 ```
 
-备份时先停止服务，复制完成后再启动：
+Para realizar una copia de seguridad, detén primero el servicio y vuelve a iniciarlo después de completar la copia:
 
 ```sh
 docker compose stop
@@ -445,14 +445,14 @@ docker compose start
 
 ---
 
-### 4.3 服务器安装
+### 4.3 Instalación en un servidor
 
-适用于直接在 Linux 服务器上运行 Web 与 Server。以下以 Ubuntu / Debian 为例，使用项目指定的 [Bun 1.4.5](https://bun.sh/docs/installation)。
+Para ejecutar Web y Server directamente en un servidor Linux. Los siguientes ejemplos utilizan Ubuntu / Debian y la versión de [Bun 1.4.5](https://bun.sh/docs/installation) especificada por el proyecto.
 
 <details>
-<summary><strong>展开服务器安装步骤</strong></summary>
+<summary><strong>Mostrar los pasos de instalación en un servidor</strong></summary>
 
-安装运行环境：
+Instala el entorno de ejecución:
 
 ```sh
 sudo apt-get update
@@ -462,57 +462,57 @@ export PATH="$HOME/.bun/bin:$PATH"
 bun --version
 ```
 
-克隆源码并启动：
+Clona el código fuente e inicia la aplicación:
 
 ```sh
 git clone https://github.com/HBAI-Ltd/Toonflow-app.git
 cd Toonflow-app
 bun install --frozen-lockfile
 
-# 构建内置节点、工具、Web 与 Server
+# Compilar los nodos y herramientas integrados, Web y Server
 bun run build:server
 mkdir -p data/workspaces/myProject
 bun run start:server
 ```
 
-看到“服务启动成功”后，可在服务器本机访问 `http://127.0.0.1:3000`。上述命令以前台方式运行，按 `Ctrl+C` 停止；需要开机自启和进程托管时，可参考 [Bun 的 systemd 部署指南](https://bun.sh/guides/ecosystem/systemd)，将工作目录设为仓库目录，启动命令设为 Bun 的绝对路径加 `run start:server`，使用有权读写该目录的用户运行。
+Cuando aparezca el mensaje de inicio correcto del servicio, podrás acceder desde el propio servidor a `http://127.0.0.1:3000`. Los comandos anteriores se ejecutan en primer plano; pulsa `Ctrl+C` para detenerlos. Si necesitas inicio automático con el sistema y supervisión del proceso, consulta la [guía de despliegue de Bun con systemd](https://bun.sh/guides/ecosystem/systemd). Establece como directorio de trabajo el del repositorio y como comando de inicio la ruta absoluta de Bun seguida de `run start:server`, utilizando un usuario con permisos de lectura y escritura sobre ese directorio.
 
 </details>
 
 ---
 
-### 4.4 访问与数据说明
+### 4.4 Acceso y datos
 
-- 当前服务使用固定端口 `3000`，业务页面与 API 没有独立登录鉴权。服务器安装时，请通过防火墙或安全组限制 `3000` 端口的访问来源；公网访问需配置带认证的反向代理。
-- 个人远程使用可在自己的电脑上执行 `ssh -N -L 3000:127.0.0.1:3000 用户名@服务器地址`，保持连接后打开 `http://127.0.0.1:3000`，无需将服务器的 `3000` 端口向公网开放。
-- 直接安装时，配置、插件与工作区默认保存在仓库的 `data/`；Docker 安装则保存在数据卷内的 `/app/data/`。迁移或备份时请完整保留。进入页面后选择服务器工作区内的 `myProject`，更多项目可在对应的 `workspaces/` 下创建子目录。
-- 两种安装方式均包含系统 FFmpeg。模型服务的 API Key 仍需在页面内配置。
-
----
-
-### 4.5 云平台部署
-
-合作平台 [智星云](https://www.ai-galaxy.com/) 提供官方授权的 Toonflow 商用镜像，可直接使用预装环境。具体步骤见 [镜像部署图文教程](https://mp.weixin.qq.com/s/lq9X1ovQ1_TKeXMOLgicKg?scene=1)。
+- El servicio descrito utiliza el puerto fijo `3000`; las páginas de negocio y la API no tienen autenticación de inicio de sesión independiente. En una instalación de servidor, restringe los orígenes que pueden acceder al puerto `3000` mediante un firewall o grupo de seguridad. Para el acceso público a Internet, configura un proxy inverso con autenticación.
+- Para uso remoto personal, puedes ejecutar `ssh -N -L 3000:127.0.0.1:3000 用户名@服务器地址` en tu ordenador (sustituye `用户名@服务器地址` por el usuario y la dirección del servidor). Mantén abierta la conexión y accede a `http://127.0.0.1:3000`. No necesitas exponer el puerto `3000` del servidor a Internet.
+- En la instalación directa, la configuración, los plugins y los workspaces se guardan por defecto en `data/` del repositorio. En Docker se guardan en `/app/data/` dentro del volumen. Conserva estos datos por completo al migrar o realizar una copia de seguridad. Al entrar en la página, selecciona `myProject` en el workspace del servidor. Puedes crear más proyectos como subdirectorios dentro de `workspaces/`.
+- Ambos métodos de instalación incluyen FFmpeg del sistema. Las API Key de los servicios de modelos deben configurarse en la interfaz de la aplicación.
 
 ---
 
-## 5. 🎬 作品示例
+### 4.5 Despliegue en una plataforma en la nube
+
+La plataforma asociada [AI Galaxy (智星云)](https://www.ai-galaxy.com/) ofrece una imagen comercial de Toonflow con autorización oficial, que permite utilizar un entorno preinstalado. Consulta el [tutorial ilustrado de despliegue de la imagen](https://mp.weixin.qq.com/s/lq9X1ovQ1_TKeXMOLgicKg?scene=1).
+
+---
+
+## 5. 🎬 Ejemplos de obras
 
 <a id="works"></a>
 
-### 红果热播作品
+### Producciones populares en Hongguo
 
-🔥 基于 Toonflow 打造的短剧已在红果收获百万、千万到过亿播放。
+🔥 Las series cortas creadas con Toonflow han alcanzado desde millones y decenas de millones hasta más de cien millones de reproducciones en Hongguo.
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/71164bdf-6abe-42d1-b38f-efd270056033" alt="基于 Toonflow 打造的短剧《悍妻进门，扶起一屋软骨头》：红果播放 35 亿，全网播放 50 亿" width="100%" />
+  <img src="https://github.com/user-attachments/assets/71164bdf-6abe-42d1-b38f-efd270056033" alt="Serie corta creada con Toonflow, 悍妻进门，扶起一屋软骨头: 3.500 millones de reproducciones en Hongguo y 5.000 millones en todas las plataformas" width="100%" />
 </p>
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/2f94bc21-c261-4933-903f-7c7150defb6f" alt="基于 Toonflow 打造、在红果获得百万到过亿播放的短剧作品海报墙" width="100%" />
+  <img src="https://github.com/user-attachments/assets/2f94bc21-c261-4933-903f-7c7150defb6f" alt="Mosaico de carteles de series cortas creadas con Toonflow que han alcanzado desde millones hasta más de cien millones de reproducciones en Hongguo" width="100%" />
 </p>
 
-### 广告片
+### Vídeos publicitarios
 
 <table>
   <tr>
@@ -525,54 +525,54 @@ bun run start:server
   </tr>
 </table>
 
-### 短剧案例
+### Ejemplo de una serie corta
 
 https://github.com/user-attachments/assets/2d9fddac-dfdf-4640-b030-b09d7f7287e9
 
-演示视频为压缩后的 480p 版本。
+El vídeo de demostración es una versión comprimida a 480p.
 
 ---
 
-## 6. 👨‍👩‍👧‍👦 微信交流群
+## 6. 👨‍👩‍👧‍👦 Grupo de la comunidad en WeChat
 
-拉群小助手:
+Asistente para unirse al grupo:
 
-<img src="./docs/images/qr.png" alt="Toonflow QR" height="400"/>
+<img src="./docs/images/qr.png" alt="Código QR de Toonflow" height="400"/>
 
-也可以点击图标加入 Discord：
+También puedes hacer clic en el icono para unirte a Discord:
 
-[![Join our Discord](https://cdn.prod.website-files.com/6257adef93867e50d84d30e2/67d00cf7266d2c75571aebde_Example.svg)](https://discord.gg/HEjKmpNpAZ)
+[![Únete a nuestro Discord](https://cdn.prod.website-files.com/6257adef93867e50d84d30e2/67d00cf7266d2c75571aebde_Example.svg)](https://discord.gg/HEjKmpNpAZ)
 
-或点击邀请链接：[https://discord.gg/HEjKmpNpAZ](https://discord.gg/HEjKmpNpAZ)
-
----
-
-## 7. 💌 联系我们
-
-📧 邮箱：[ltlctools@outlook.com](mailto:ltlctools@outlook.com?subject=Toonflow咨询)
+O utilizar el enlace de invitación: [https://discord.gg/HEjKmpNpAZ](https://discord.gg/HEjKmpNpAZ).
 
 ---
 
-## 8. 📜 开源许可
+## 7. 💌 Contacto
 
-Toonflow 采用 [MIT 许可证](./LICENSE)。第三方依赖和素材遵循各自的许可与版权声明。
-
-[![Toonflow Star History](https://api.star-history.com/svg?repos=HBAI-Ltd/Toonflow-app&type=Date)](https://www.star-history.com/#HBAI-Ltd/Toonflow-app&Date)
-
-> **不追溯条款**：v1.0.8 发布前基于 AGPL-3.0 使用的用户，继续按 AGPL-3.0 执行，v1.0.8 ~ v1.1.8 继续按 Apache-2.0 与附加协议执行，不受本协议变更约束。
+📧 Correo electrónico: [ltlctools@outlook.com](mailto:ltlctools@outlook.com?subject=Toonflow咨询)
 
 ---
 
-## 9. 🙏 致谢
+## 8. 📜 Licencia de código abierto
 
-- **合作伙伴**：算能云、腾讯混元 3D、智星云。
-- **项目贡献者**：感谢参与代码开发、文档完善、插件分享和问题排查的所有贡献者。
-- **社区用户**：感谢持续提供反馈、分享创作成果并支持项目发展的所有用户。
+Toonflow utiliza la [licencia MIT](./LICENSE). Las dependencias y los recursos de terceros se rigen por sus propias licencias y avisos de derechos de autor.
 
-仰起脸笑的像满月：贡献 Codex 20x 开发算力。
-西安中星数字智能科技有限公司：贡献苹果证书签名。
+[![Historial de estrellas de Toonflow](https://api.star-history.com/svg?repos=HBAI-Ltd/Toonflow-app&type=Date)](https://www.star-history.com/#HBAI-Ltd/Toonflow-app&Date)
 
-<p><sub>Free code signing provided by <a href="https://signpath.io/">SignPath.io</a>, certificate by <a href="https://signpath.org/">SignPath Foundation</a>.</sub></p>
+> **Cláusula de no retroactividad**: los usuarios que utilizaban el proyecto bajo AGPL-3.0 antes de la publicación de v1.0.8 continúan rigiéndose por AGPL-3.0. Las versiones v1.0.8 a v1.1.8 continúan rigiéndose por Apache-2.0 y el acuerdo adicional. No quedan sujetas a este cambio de licencia.
+
+---
+
+## 9. 🙏 Agradecimientos
+
+- **Socios**: Suanneng Cloud (算能云), Tencent Hunyuan 3D (腾讯混元 3D) y AI Galaxy (智星云).
+- **Colaboradores del proyecto**: gracias a todas las personas que han participado en el desarrollo del código, la mejora de la documentación, el intercambio de plugins y la resolución de problemas.
+- **Usuarios de la comunidad**: gracias a todas las personas que aportan comentarios continuamente, comparten sus creaciones y apoyan el desarrollo del proyecto.
+
+仰起脸笑的像满月: contribución de capacidad de cómputo de desarrollo Codex 20x.
+西安中星数字智能科技有限公司: contribución de la firma mediante certificado de Apple.
+
+<p><sub>Firma de código gratuita proporcionada por <a href="https://signpath.io/">SignPath.io</a>, con certificado de <a href="https://signpath.org/">SignPath Foundation</a>.</sub></p>
 
 <div align="center">
 
@@ -580,4 +580,4 @@ Copyright © 2026 北京爱阿科技有限公司
 
 </div>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=90&section=footer" alt="Toonflow 页脚" width="100%" />
+<img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=90&section=footer" alt="Pie de página de Toonflow" width="100%" />

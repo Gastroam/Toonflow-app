@@ -1,55 +1,55 @@
-本规范适用于整个仓库。
+Esta normativa se aplica a todo el repositorio.
 
-## 多租户开发规范
+## Normas de desarrollo multiinquilino
 
-- 涉及多租户的设计、开发、修复及迁移时，必须先读取 [.agent/multiTenantContext.md](.agent/multiTenantContext.md) 中的需求共识与交接说明，再遵循 [.agent/multiTenant.md](.agent/multiTenant.md) 中的开发规则；接手时不得仅凭当前局部任务重新解释产品目标。
+- Para cualquier diseño, desarrollo, corrección o migración relacionado con el modo multiinquilino, primero se deben leer los acuerdos sobre requisitos y las instrucciones de traspaso de [.agent/multiTenantContext.md](.agent/multiTenantContext.md). A continuación, se deben respetar las reglas de desarrollo de [.agent/multiTenant.md](.agent/multiTenant.md). Al asumir una tarea, no se deben reinterpretar los objetivos del producto únicamente a partir de esa tarea particular.
 
-## 线上 OSS 与数据库保护
+## Protección de OSS y bases de datos en producción
 
-- 未经用户针对具体操作明确确认，禁止删除任何线上 OSS 文件、目录、对象或版本，禁止删除数据库、表或记录（包括软删除、级联删除、`DELETE`、`TRUNCATE`、`DROP`）。
-- 修复、检查、构建和发布的授权不包含上述删除授权；不得通过上传失败回滚、替换素材清理、定时任务、迁移、脚本或调用业务接口间接执行删除。
-- 确实需要删除时，先说明目标环境、具体对象或数据范围、原因及影响，等待用户确认后才可执行；不能以“临时文件”“无引用数据”或“自动清理”为由跳过确认。
-- 验证优先使用不连接线上资源的类型检查和构建；启动服务或调用接口前检查其隐式写入、清理及后台任务，无法确定环境时不得执行删除。
+- Sin confirmación explícita del usuario para la operación concreta, queda prohibido eliminar archivos, directorios, objetos o versiones de OSS en producción, así como bases de datos, tablas o registros (incluidos borrados lógicos, borrados en cascada, `DELETE`, `TRUNCATE` y `DROP`).
+- La autorización para corregir, inspeccionar, compilar o publicar no incluye autorización para realizar dichos borrados. Tampoco se permite ejecutarlos indirectamente mediante la reversión de cargas fallidas, la limpieza de recursos reemplazados, tareas programadas, migraciones, scripts o llamadas a interfaces de negocio.
+- Si realmente es necesario eliminar algo, primero se deben explicar el entorno de destino, los objetos concretos o el alcance de los datos, el motivo y el impacto. Esperar la confirmación del usuario antes de actuar. No se puede omitir dicha confirmación alegando que se trata de «archivos temporales», «datos sin referencias» o «limpieza automática».
+- Para verificar, se dará prioridad a las comprobaciones de tipos y compilaciones que no se conecten a recursos de producción. Antes de iniciar servicios o invocar interfaces, comprobar las escrituras implícitas, la limpieza y las tareas en segundo plano. Si no se puede determinar el entorno, no ejecutar borrados.
 
-# 开发规范说明
+# Normas de desarrollo
 
-## 代码风格要求
+## Estilo de código
 
-1. 优先使用简洁直接的实现方案：减少嵌套层级、删除冗余分支、避免不必要的抽象，保证代码可读性优先。
-2. 函数保持小而聚焦，仅当复用价值或可读性有明确提升时才做逻辑抽取。
-3. 自有函数名、变量、计算属性、ref、方法、事件处理函数统一使用小驼峰（lowerCamelCase）命名；第三方 import 保留原始导出名，不为转换大小写添加 `as` 别名。
-4. 模板中的 DOM 类名、对应的样式选择器统一使用小驼峰，例如 `leftMenu`、`panelHeader`、`fileTreeItem`，SCSS 需按照 DOM 结构嵌套书写。
-5. 不使用全大写常量，优先使用语义化小驼峰命名，例如 `editorConfig`、`requestTimeout`、`panelWidth`。
-6. 新增逻辑前优先复用已有的工具函数和 Store 方法，避免新增不必要的工具层。
-7. 所有新建文件、文件夹名称必须统一使用小驼峰**，无任何例外，例如 `userStore.ts`、`fileTree.ts`、`apiHelper.ts`、`editorPanel/`、`contextMenu/`。
-8. **禁止使用短横线命名、蛇形命名、帕斯卡命名或全大写格式作为文件/文件夹名**，项目中已存在的例外情况不作为新开发的参考依据。
-9. **组件文件名同样严格遵循小驼峰规则**，例如 `tabHeader.ts`、`splitPane.ts`、`loginForm.ts`，禁止使用 `TabHeader.ts` 或 `tab-header.ts` 这类格式。
-10. **自有组件（项目内自己编写的组件）的文件名、本地绑定名和模板标签必须使用小驼峰**，例如 `showBox.vue`、`import showBox from "./showBox.vue"`、`<showBox />`，不得使用 `<show-box />`。
-11. **第三方 UI/组件库的模板标签允许使用短横线分隔（kebab-case）或小驼峰，优先统一使用短横线分隔**，例如 `<el-button />`、`<vue-flow />`、`<icon-map />`；此规则不放宽自有文件、变量或 DOM 类名的小驼峰要求。
-12. **所有组件模板标签及自有组件本地绑定名绝对禁止大驼峰（PascalCase）**，例如禁止 `<ShowBox />`、`<ElButton />`、`<VueFlow />`。第三方组件直接按库原始导出名导入，例如 `import { ElButton } from "element-plus"`、`import { VueFlow } from "@vue-flow/core"`，模板分别使用 `<el-button />`、`<vue-flow />`；脚本及模板表达式直接使用原始导出名，不添加仅用于转小驼峰的 `as` 别名。类型名、库导出名及工具自动生成的声明不属于模板标签，不手工改写自动生成文件。
-13. **所有 `.vue` 文件的顶层结构必须按 `<template>` → `<script>` → `<style>` 的顺序排列**，`<script setup>` 同样遵循此顺序；不需要的区块可以省略，但已有区块的相对顺序不得改变。
-14. **所有组件的属性名必须统一使用小驼峰，包括自有组件、第三方组件的 props 声明、静态属性和动态绑定**，例如 `showArrow`、`:nodeTypes`、`:snapToGrid`，禁止写成 `show-arrow`、`:node-types`、`:snap-to-grid`。具名 `v-model` 的参数同样使用小驼峰，例如 `v-model:snapEnabled`。组件标签允许短横线的规则不适用于属性名。
-15. **仅 Vue 语法、HTML 标准或第三方接口强制要求的名称保留原始写法**，例如 `v-if`、`v-for`、`v-model`、`v-bind`、`v-on`、`aria-label`、`data-*`；不得将这些名称改为小驼峰。第三方文档中的短横线示例不构成例外，支持小驼峰的组件属性仍必须使用小驼峰。
+1. Dar prioridad a implementaciones sencillas y directas: reducir los niveles de anidamiento, eliminar ramas redundantes, evitar abstracciones innecesarias y anteponer la legibilidad.
+2. Mantener las funciones pequeñas y enfocadas. Extraer lógica únicamente si existe una mejora clara de reutilización o legibilidad.
+3. Los nombres de funciones, variables, propiedades computadas, `ref`, métodos y manejadores de eventos propios deben usar `lowerCamelCase`. Conservar los nombres originales de las exportaciones de terceros; no añadir alias con `as` solo para cambiar mayúsculas y minúsculas.
+4. Los nombres de las clases DOM en las plantillas y los selectores de estilo correspondientes deben usar `lowerCamelCase`, por ejemplo `leftMenu`, `panelHeader` y `fileTreeItem`. El SCSS debe anidarse de acuerdo con la estructura del DOM.
+5. No usar constantes con nombres íntegramente en mayúsculas. Preferir nombres semánticos en `lowerCamelCase`, como `editorConfig`, `requestTimeout` y `panelWidth`.
+6. Antes de añadir lógica, priorizar la reutilización de las funciones auxiliares y los métodos de Store existentes. Evitar capas de utilidades innecesarias.
+7. **Todos los archivos y directorios nuevos deben usar nombres en `lowerCamelCase`, sin excepciones**, por ejemplo `userStore.ts`, `fileTree.ts`, `apiHelper.ts`, `editorPanel/` y `contextMenu/`.
+8. **Se prohíben `kebab-case`, `snake_case`, `PascalCase` y los nombres íntegramente en mayúsculas para archivos y directorios.** Las excepciones que ya existen en el proyecto no son precedentes para nuevos desarrollos.
+9. **Los nombres de archivos de componentes también deben cumplir estrictamente la regla `lowerCamelCase`**, por ejemplo `tabHeader.ts`, `splitPane.ts` y `loginForm.ts`. Se prohíben formatos como `TabHeader.ts` o `tab-header.ts`.
+10. **Los nombres de archivos, los nombres de enlace local y las etiquetas de plantilla de los componentes propios (escritos dentro del proyecto) deben usar `lowerCamelCase`**, por ejemplo `showBox.vue`, `import showBox from "./showBox.vue"` y `<showBox />`. No usar `<show-box />`.
+11. **Las etiquetas de plantilla de bibliotecas de UI/componentes de terceros pueden usar `kebab-case` o `lowerCamelCase`; se prefiere unificar en `kebab-case`**, por ejemplo `<el-button />`, `<vue-flow />` y `<icon-map />`. Esta excepción no flexibiliza la regla `lowerCamelCase` para archivos, variables o clases DOM propios.
+12. **Se prohíbe absolutamente `PascalCase` en todas las etiquetas de plantilla de componentes y en los nombres de enlace local de componentes propios**, por ejemplo `<ShowBox />`, `<ElButton />` y `<VueFlow />`. Los componentes de terceros se importan directamente con el nombre exportado por la biblioteca, como `import { ElButton } from "element-plus"` e `import { VueFlow } from "@vue-flow/core"`; en la plantilla se usan `<el-button />` y `<vue-flow />`, respectivamente. En el script y las expresiones de plantilla se utilizan los nombres originales de exportación, sin alias `as` cuyo único objetivo sea convertirlos a `lowerCamelCase`. Los nombres de tipos, las exportaciones de bibliotecas y las declaraciones generadas automáticamente por herramientas no son etiquetas de plantilla; no editar manualmente los archivos generados.
+13. **La estructura de nivel superior de todos los archivos `.vue` debe seguir el orden `<template>` → `<script>` → `<style>`**. `<script setup>` sigue el mismo orden. Se pueden omitir los bloques innecesarios, pero no alterar el orden relativo de los bloques presentes.
+14. **Todos los nombres de atributos de componentes deben usar `lowerCamelCase`, incluidas las declaraciones de props de componentes propios y de terceros, los atributos estáticos y los enlaces dinámicos**, por ejemplo `showArrow`, `:nodeTypes` y `:snapToGrid`. No usar `show-arrow`, `:node-types` ni `:snap-to-grid`. Los argumentos de `v-model` con nombre también deben usar `lowerCamelCase`, por ejemplo `v-model:snapEnabled`. La excepción que permite guiones en las etiquetas de componentes no se aplica a los nombres de atributos.
+15. **Solo los nombres exigidos por la sintaxis de Vue, los estándares HTML o las interfaces de terceros conservan su grafía original**, por ejemplo `v-if`, `v-for`, `v-model`, `v-bind`, `v-on`, `aria-label` y `data-*`. No convertirlos a `lowerCamelCase`. Los ejemplos con guiones en la documentación de terceros no constituyen una excepción: los atributos de componentes que admiten `lowerCamelCase` deben seguir usándolo.
 
-## 插件与脚手架边界
+## Límites entre plugins y scaffolds
 
-- 插件（包括 Node、Tool）的多语言为可选能力：字典放在插件目录的 `i18n/` 下，由脚手架构建时并入产物，不参与宿主文案抽取与翻译；插件名称、元数据、提示词和预设保持原值。宿主中的插件管理、安装操作和配置校验提示仍需多语言。用法见 [packages/i18n/readme.md](packages/i18n/readme.md) 的「插件多语言」。
-- 插件专属的组件、交互、提示词、预设和业务逻辑放在所属插件中；打光、图片编辑、视频播放器等功能通过所属插件的公开导出复用。
-- 跨插件共享组件与业务逻辑统一放在 `packages/nodeShared`，作为独立包 `@toonflow/node-shared`，按公开子路径导入。
-- `packages/nodeScaffold` 仅提供通用的节点基础能力、构建配置与宿主接口；插件专属功能和上述共享业务不能混入脚手架。
+- La internacionalización de los plugins (incluidos Node y Tool) es opcional. Los diccionarios se guardan en `i18n/` dentro de cada plugin y el scaffold los incorpora al artefacto durante la compilación; no participan en la extracción ni en la traducción de textos del host. Los nombres, metadatos, prompts y preajustes de los plugins conservan sus valores originales. La gestión de plugins, las operaciones de instalación y los mensajes de validación de configuración del host sí deben ser multilingües. Véase la sección de internacionalización de plugins en [packages/i18n/readme.md](packages/i18n/readme.md).
+- Los componentes, interacciones, prompts, preajustes y lógica de negocio específicos de un plugin deben permanecer en ese plugin. Las funciones como iluminación, edición de imágenes y reproducción de vídeo se reutilizan mediante las exportaciones públicas del plugin correspondiente.
+- Los componentes y la lógica de negocio compartidos entre plugins deben centralizarse en `packages/nodeShared`, como paquete independiente `@toonflow/node-shared`, e importarse mediante sus subrutas públicas.
+- `packages/nodeScaffold` solo proporciona capacidades básicas genéricas de nodos, configuración de compilación e interfaces con el host. No incorporar al scaffold funciones específicas de plugins ni la lógica de negocio compartida mencionada anteriormente.
 
-## 统一文件操作入口
+## Entrada unificada para operaciones de archivos
 
-- 自有代码的磁盘操作统一使用 `@toonflow/file`；Bun 文件对象与写入使用 `@toonflow/file/bun`。直接调用原生 `fs`、`fs/promises`、`Bun.file`、`Bun.write` 仅限 `packages/file` 的实现，不在各模块重复封装底层操作。CI 尚未安装依赖的准备步骤、没有源码和依赖的发布步骤保留运行器原语；已安装工作区依赖的 CI 脚本仍使用统一入口。
-- `file` 子包只负责文件原语、原子写入和按路径协调队列。全局文件与工作区文件的统一入口放在各自业务模块，路径授权、工作区边界校验和业务冲突锁继续由模块负责。
-- 覆盖保存 JSON、画布、配置记录等完整快照时显式使用 `writeAtomic`；必须同步保存时使用 `writeAtomicSync`。仅新建使用 `exclusive` 或保留原有 `flag: "wx"`，不能用先检查存在再覆盖代替。
-- HTTP 传输适配、SDK 持久化、安装备份与回滚等事务留在所属模块，不放进 `file` 子包，也不全局修改原生 `fs` 或重写第三方 SDK 的磁盘协议。
+- Todas las operaciones de disco del código propio deben usar `@toonflow/file`; los objetos de archivo y las escrituras de Bun deben usar `@toonflow/file/bun`. El uso directo de `fs`, `fs/promises`, `Bun.file` y `Bun.write` se limita a la implementación de `packages/file`. No volver a encapsular operaciones de bajo nivel en cada módulo. Los pasos preparatorios de CI en los que todavía no se han instalado las dependencias y los pasos de publicación que carecen de código fuente y dependencias pueden conservar las primitivas del ejecutor. Los scripts de CI con dependencias del workspace ya instaladas deben seguir usando la entrada unificada.
+- El subpaquete `file` solo se ocupa de las primitivas de archivos, las escrituras atómicas y las colas de coordinación por ruta. Las entradas unificadas para archivos globales y de workspace se sitúan en sus respectivos módulos de negocio. La autorización de rutas, la validación de límites del workspace y los bloqueos por conflictos de negocio siguen siendo responsabilidad de cada módulo.
+- Para sobrescribir instantáneas completas, como JSON, lienzos o registros de configuración, usar explícitamente `writeAtomic`; cuando sea imprescindible guardar de forma síncrona, usar `writeAtomicSync`. Para crear exclusivamente un archivo nuevo, usar `exclusive` o conservar el `flag: "wx"` existente. No sustituirlo por una comprobación de existencia seguida de una sobrescritura.
+- Las transacciones de adaptación de transporte HTTP, persistencia de SDK, copias de seguridad de instalación y reversión permanecen en sus módulos correspondientes. No incorporarlas al subpaquete `file`, modificar globalmente el `fs` nativo ni reescribir el protocolo de disco de SDK de terceros.
 
-## 前端工作区文件操作
+## Operaciones de archivos del workspace en el frontend
 
-- `apps/web/src/lib/workspaceFiles.ts` 默认导出 `useWorkspaceFiles`。组件与前端工具统一复用此入口，不重复封装 Axios 或直接拼接 `/api/workspaces/files/*` 请求。
-- 方法中的 `path`、`target` 均为工作区内的相对路径，例如 `画布1.json`、`assets/image.png`；目录参数使用绝对路径。
-- 不传目录时，使用 Pinia 中当前项目的工作目录，每次操作重新读取；在 Pinia 初始化后的组件 `setup` 中创建实例。未选择工作目录时操作报错。
+- `apps/web/src/lib/workspaceFiles.ts` exporta `useWorkspaceFiles` por defecto. Los componentes y las herramientas del frontend deben reutilizar esta entrada. No volver a encapsular Axios ni construir directamente peticiones a `/api/workspaces/files/*`.
+- `path` y `target` en los métodos son rutas relativas al workspace, como `画布1.json` y `assets/image.png`. El parámetro de directorio usa una ruta absoluta.
+- Si no se proporciona directorio, se utiliza el directorio de trabajo del proyecto actual en Pinia y se vuelve a leer en cada operación. Crear la instancia dentro del `setup` de un componente después de inicializar Pinia. Si no se ha seleccionado un directorio de trabajo, la operación falla.
 
 ```ts
 import useWorkspaceFiles from "@/lib/workspaceFiles";
@@ -60,12 +60,12 @@ const content = await files.readText("说明.txt");
 await files.write("说明.txt", content);
 ```
 
-### 目录绑定
+### Vinculación del directorio
 
-- `useWorkspaceFiles(directory)`：传入目录字符串，固定该实例的目标目录；普通 TypeScript 工具函数可直接使用，不依赖当前 Pinia 实例。
-- `useWorkspaceFiles(directoryRef)` 或 `useWorkspaceFiles(() => props.directory)`：传入 ref 或 getter，每次操作读取最新值；显式目录为空时直接报错，不回退到当前项目。
-- 新建项目尚未更新 Pinia 时，显式传入用户选择的目录；`list()` 返回服务端规范化后的 `directory`，后续创建与失败回滚使用同一规范目录。
-- 防抖、保存队列、跨 `await` 的多步操作必须在操作开始时取得目录字符串快照，后续步骤复用固定目录实例，避免切换项目后读写到另一个目录。自动保存与防抖仍由所属页面管理，文件封装不自动监听或保存数据。
+- `useWorkspaceFiles(directory)`: al pasar una cadena con el directorio, se fija el directorio de destino de esa instancia. Las funciones auxiliares ordinarias de TypeScript pueden utilizarlo directamente, sin depender de la instancia actual de Pinia.
+- `useWorkspaceFiles(directoryRef)` o `useWorkspaceFiles(() => props.directory)`: al pasar un ref o un getter, cada operación lee el valor más reciente. Si el directorio explícito está vacío, se produce un error directamente; no se vuelve al proyecto actual.
+- Cuando se crea un proyecto y Pinia aún no se ha actualizado, pasar explícitamente el directorio elegido por el usuario. `list()` devuelve el `directory` normalizado por el servidor; la creación posterior y la reversión en caso de fallo deben usar ese mismo directorio normalizado.
+- Las operaciones con debounce, las colas de guardado y las operaciones de varios pasos que atraviesan un `await` deben obtener una instantánea de la cadena del directorio al comienzo y reutilizar una instancia de directorio fijo durante los pasos siguientes, evitando leer o escribir en otro directorio después de cambiar de proyecto. El autoguardado y el debounce siguen bajo el control de la página correspondiente. La capa de archivos no escucha ni guarda datos automáticamente.
 
 ```ts
 import useWorkspaceFiles from "@/lib/workspaceFiles";
@@ -75,164 +75,164 @@ const workspaceStore = useWorkspaceStore();
 
 async function renameJsonFile(path: string, target: string) {
   const directory = workspaceStore.project?.directory;
-  if (!directory) throw new Error("请先选择工作目录");
+  if (!directory) throw new Error("Selecciona primero el directorio de trabajo");
   const files = useWorkspaceFiles(directory);
   await files.rename(path, target);
   return files.readJson(target);
 }
 ```
 
-### 方法与返回值
+### Métodos y valores devueltos
 
-所有文件操作均返回 Promise；写入、改名、删除、建目录成功时无返回内容。
+Todas las operaciones de archivos devuelven una Promise. Las operaciones de escritura, cambio de nombre, borrado y creación de directorios no devuelven contenido cuando tienen éxito.
 
-| 方法 | 用法与返回值 |
+| Método | Uso y valor devuelto |
 | --- | --- |
-| `list(path = "")` | 列出一层目录，返回 `{ directory, entries }`；每项包含 `name`、相对 `path`、`type`（`file` 或 `directory`）。 |
-| `read(path)` | 读取二进制，返回 `ArrayBuffer`。 |
-| `readText(path, maxBytes?)` | 读取文本，返回字符串；传入正整数 `maxBytes` 时通过 HTTP Range 只读取文件头指定字节数。 |
-| `readJson<T = unknown>(path)` | 读取并解析 JSON，返回 `T`；泛型仅提供类型提示，不校验文件结构。 |
-| `write(path, content, exclusive = false)` | 写入字符串、`Blob` 或 `ArrayBuffer`；默认创建或覆盖整个文件，第三个参数传 `true` 时只允许新建。 |
-| `writeJson(path, data, exclusive = false)` | 将数据格式化为 JSON 后写入；第三个参数传 `true` 时只允许新建。 |
-| `rename(path, target)` | 在工作区内改名或移动文件、目录；目标已存在时不覆盖。 |
-| `remove(path, recursive = false)` | 删除文件或空目录；显式传 `true` 才递归删除目录内容。 |
-| `mkdir(path)` | 创建目录；父目录须存在，不自动递归创建。 |
+| `list(path = "")` | Enumera un nivel del directorio y devuelve `{ directory, entries }`. Cada elemento contiene `name`, `path` relativo y `type` (`file` o `directory`). |
+| `read(path)` | Lee datos binarios y devuelve `ArrayBuffer`. |
+| `readText(path, maxBytes?)` | Lee texto y devuelve una cadena. Si se proporciona un entero positivo `maxBytes`, utiliza HTTP Range para leer únicamente ese número de bytes iniciales del archivo. |
+| `readJson<T = unknown>(path)` | Lee y analiza JSON; devuelve `T`. El genérico solo aporta información de tipos, no valida la estructura del archivo. |
+| `write(path, content, exclusive = false)` | Escribe una cadena, `Blob` o `ArrayBuffer`. Por defecto crea o sobrescribe todo el archivo; al pasar `true` como tercer argumento, solo permite crear un archivo nuevo. |
+| `writeJson(path, data, exclusive = false)` | Formatea los datos como JSON y los escribe. Con `true` como tercer argumento, solo permite crear un archivo nuevo. |
+| `rename(path, target)` | Cambia el nombre o mueve archivos y directorios dentro del workspace. No sobrescribe si el destino ya existe. |
+| `remove(path, recursive = false)` | Elimina un archivo o un directorio vacío. Solo elimina recursivamente el contenido de un directorio cuando se pasa `true` de forma explícita. |
+| `mkdir(path)` | Crea un directorio. El directorio padre debe existir; no crea directorios recursivamente de forma automática. |
 
-- 文件的标记字段和业务结构由调用方负责，例如画布的 `toonflowCanvas`、对话的 `toonflowAgent`；不能因调用了 `readJson<T>` 就假定结构有效。
-- 所有请求错误原样抛给调用方处理，JSON 解析失败抛出 `SyntaxError`；不要吞掉写入失败或无条件重试。新增文件的自动编号只处理服务端明确返回的同名冲突。
-- 此封装只负责工作区文件；全局设置继续使用设置接口，项目列表继续由 Pinia 持久化，移除列表项不等于删除工作区文件。
+- Los campos de identificación de los archivos y las estructuras de negocio son responsabilidad del llamador, por ejemplo `toonflowCanvas` para lienzos y `toonflowAgent` para conversaciones. No asumir que la estructura es válida por haber llamado a `readJson<T>`.
+- Todos los errores de peticiones se propagan sin modificar al llamador para que los gestione. Los fallos de análisis JSON lanzan `SyntaxError`. No ocultar fallos de escritura ni reintentar incondicionalmente. La numeración automática de archivos nuevos solo resuelve conflictos de nombre que el servidor haya devuelto expresamente.
+- Esta capa solo se ocupa de los archivos del workspace. La configuración global continúa usando las interfaces de configuración y la lista de proyectos sigue persistiendo mediante Pinia. Quitar un elemento de la lista no equivale a borrar los archivos del workspace.
 
-## Server 开发规范
+## Normas de desarrollo del Server
 
-以下规则适用于 `apps/server`，与上面的通用代码规范同时遵守。
+Las reglas siguientes se aplican a `apps/server` junto con las normas generales de código anteriores.
 
-### 技术栈与职责
+### Stack tecnológico y responsabilidades
 
-- 使用 Bun、TypeScript、ES Modules 和 Express，沿用现有依赖与工具，不另建服务框架。
-- `src/index.ts` 是独立 server 的启动入口，单进程监听端口。
-- `src/app.ts` 的 `createApp({ webRoot, dataDirectory?, ... })` 负责创建应用、装配中间件、静态资源、路由和统一错误处理，返回应用；传入的数据目录须在动态加载路由前设置。不要在这里启动监听或创建 worker。
-- 桌面端通过 `@toonflow/server/app` 复用应用，不导入独立 server 的启动入口，不额外启动 cluster。
+- Usar Bun, TypeScript, ES Modules y Express. Mantener las dependencias y herramientas existentes; no crear otro framework de servidor.
+- `src/index.ts` es el punto de entrada del server independiente, que escucha en un puerto dentro de un único proceso.
+- `createApp({ webRoot, dataDirectory?, ... })` en `src/app.ts` crea la aplicación, configura el middleware, los recursos estáticos, las rutas y el manejo unificado de errores, y devuelve la aplicación. El directorio de datos suministrado debe fijarse antes de cargar las rutas dinámicamente. No iniciar aquí la escucha ni crear workers.
+- El escritorio reutiliza la aplicación mediante `@toonflow/server/app`; no importa el punto de entrada del server independiente ni inicia un cluster adicional.
 
-### 目录结构
+### Estructura de directorios
 
 ```text
 apps/server/
   package.json
   tsconfig.json
   src/
-    index.ts                 # 独立服务启动
-    app.ts                   # Express 应用装配
-    core.ts                  # 根据文件目录生成路由
-    router.ts                # 自动生成的路由注册文件
-    utils.ts                 # 通用工具统一出口，默认导出对象
+    index.ts                 # Inicio del servicio independiente
+    app.ts                   # Configuración de la aplicación Express
+    core.ts                  # Generación de rutas según los directorios de archivos
+    router.ts                # Archivo de registro de rutas generado automáticamente
+    utils.ts                 # Entrada unificada de utilidades; exporta un objeto por defecto
     utils/
-      conf/index.ts          # conf 实例与配置
-      mcp/                   # MCP 控制、工具和资源
+      conf/index.ts          # Instancia de conf y configuración
+      mcp/                   # Control, herramientas y recursos MCP
     lib/
-      middleware.ts          # 参数校验等 HTTP 中间件
-      responseFormat.ts      # 统一响应格式
+      middleware.ts          # Middleware HTTP, incluida la validación de parámetros
+      responseFormat.ts      # Formato unificado de respuestas
     routes/
-      hello.ts               # 单个接口
-      settings/              # 按业务分类
-        get.ts               # 读取设置接口
-        save.ts              # 保存设置接口
+      hello.ts               # Interfaz individual
+      settings/              # Clasificación por área de negocio
+        get.ts               # Lectura de configuración
+        save.ts              # Guardado de configuración
 ```
 
-- 文件、目录、变量和函数统一小驼峰命名。业务按文件夹分层，层级已有语义时，文件名不重复堆叠业务名称，例如 `settings/get.ts`。
-- **一个接口一个文件。** 每个路由文件只注册一个 HTTP 方法与路径，默认导出对应 Express Router；读取、保存等接口必须拆开。
-- `routes/` 下的 `.ts` 文件都会被当作路由模块扫描，不能把工具、类型、配置或单纯的目录聚合文件放进去。
-- 工具实现按业务模块放到 `utils/*/`，例如 `utils/mcp/control.ts`；文件名不重复模块前缀，通过 `utils.ts` 暴露。HTTP 中间件及响应格式放 `lib/`。不为简单接口额外搭建 controller、service、repository 等层。
+- Archivos, directorios, variables y funciones deben usar `lowerCamelCase`. Organizar las áreas de negocio por directorios; cuando la jerarquía ya aporta significado, no repetir el nombre del área en el archivo, por ejemplo `settings/get.ts`.
+- **Una interfaz por archivo.** Cada archivo de ruta registra un solo método HTTP y una sola ruta, y exporta por defecto el Router de Express correspondiente. Separar las interfaces de lectura, guardado y otras operaciones.
+- Todos los archivos `.ts` de `routes/` se escanean como módulos de rutas. No colocar allí utilidades, tipos, configuración ni simples archivos de agregación de directorios.
+- Situar las implementaciones de utilidades por módulo de negocio en `utils/*/`, por ejemplo `utils/mcp/control.ts`. No repetir el prefijo del módulo en el nombre del archivo y exponer las utilidades mediante `utils.ts`. Colocar el middleware HTTP y los formatos de respuesta en `lib/`. No crear capas adicionales de controller, service o repository para interfaces sencillas.
 
-### 路由与路径规则
+### Reglas de rutas y paths
 
-- `core.ts` 扫描 `src/routes/**/*.ts`，根据文件相对路径生成 `/api` 前缀的路由；接口文件内使用 `"/"`，不要重复填写 `/api` 或业务目录。
-- URL 使用 `/` 分隔，路径大小写与目录、文件名一致。`index.ts` 对应所在目录本身，不产生 `/index`。
-- 当前设置接口映射如下，HTTP 方法由接口文件注册语句决定，文件名不会自动决定方法：
+- `core.ts` escanea `src/routes/**/*.ts` y genera rutas con el prefijo `/api` según la ruta relativa de los archivos. Dentro del archivo de la interfaz usar `"/"`; no repetir `/api` ni el directorio de negocio.
+- Las URL usan `/` como separador. Las mayúsculas y minúsculas de la ruta deben coincidir con los nombres de los directorios y archivos. `index.ts` corresponde al propio directorio y no genera `/index`.
+- El mapeo actual de las interfaces de configuración es el siguiente. El método HTTP lo determina la declaración de registro en el archivo de la interfaz, no su nombre:
 
-| 文件 | HTTP 方法 | 请求路径 |
+| Archivo | Método HTTP | Ruta de petición |
 | --- | --- | --- |
 | `src/routes/settings/get.ts` | `GET` | `/api/settings/get` |
 | `src/routes/settings/save.ts` | `PUT` | `/api/settings/save` |
 
-- **不要手工维护 `src/router.ts` 的 imports、注册项或 hash。** 新增、移动、重命名或删除接口文件后，在 `apps/server` 执行 `bun run routes`。
-- 自动生成的 `route1` 等名称由生成器维护，不手工重命名。`createApp` 仅在 `NODE_ENV === "dev"` 时自动生成路由，不假定启动、监听文件变化或构建会自动补齐路由。
-- 改动路径或 HTTP 方法前搜索所有调用方，同步更新调用；文件归档不应意外改变配置文件、静态资源等磁盘路径。
+- **No mantener manualmente los imports, los registros ni el hash de `src/router.ts`.** Después de crear, mover, renombrar o eliminar un archivo de interfaz, ejecutar `bun run routes` en `apps/server`.
+- Los nombres generados automáticamente, como `route1`, los mantiene el generador; no renombrarlos a mano. `createApp` solo genera rutas automáticamente cuando `NODE_ENV === "dev"`. No asumir que el inicio, la observación de cambios de archivos o la compilación completarán automáticamente las rutas.
+- Antes de cambiar una ruta o un método HTTP, buscar todos sus llamadores y actualizarlos en conjunto. La reorganización de archivos no debe alterar accidentalmente rutas de disco de archivos de configuración o recursos estáticos.
 
-### 引用与代码风格
+### Imports y estilo de código
 
-- server 的 `@/` 指向 `apps/server/src/`，业务代码优先使用该别名，例如 `@/utils`、`@/lib/middleware`。不要把 `@/` 当作仓库根目录，也不要使用本机绝对路径或长串 `../../` 引用业务模块。
-- 通用工具统一使用 `import u from "@/utils"`，例如 `u.conf`；具体工具的引入与导出由 `utils.ts` 管理，接口不绕过统一入口重复初始化工具。
-- 跨工作区包使用包名及其声明的 exports，例如 `@toonflow/server/app`，不要直接穿透其他包的 `src/` 路径。
-- 第三方库使用包名导入，新增 Node 内置模块引用使用 `node:` 前缀；仅用于类型的引用使用 `import type`。
-- 第三方函数、类直接使用原始导出名，例如 `import { Router } from "express"`、`import conf from "conf"`；不为转小驼峰添加 `as` 别名，仅在名称冲突等确有必要的情况下使用别名。类型名保留 TypeScript 的类型命名习惯。
-- 使用双引号、分号、两空格缩进，保持现有文件格式。文件按 imports、必要声明、接口注册与导出的顺序组织；删除未使用的 import 和变量。
-- 路由内直接完成小而清晰的逻辑；只有实际复用或可读性收益时才提取函数。仅在需要等待异步操作时使用 `async`，不添加无意义的包装。
+- En el server, `@/` apunta a `apps/server/src/`. El código de negocio debe dar prioridad a este alias, por ejemplo `@/utils` y `@/lib/middleware`. No tratar `@/` como la raíz del repositorio, ni importar módulos de negocio mediante rutas locales absolutas o cadenas largas de `../../`.
+- Las utilidades comunes se usan mediante `import u from "@/utils"`, por ejemplo `u.conf`. `utils.ts` gestiona los imports y las exportaciones de utilidades concretas. Las interfaces no deben saltarse la entrada unificada para volver a inicializarlas.
+- Entre paquetes del workspace, usar el nombre del paquete y los exports declarados, por ejemplo `@toonflow/server/app`. No acceder directamente a las rutas `src/` internas de otros paquetes.
+- Importar bibliotecas de terceros por nombre de paquete. Las referencias nuevas a módulos integrados de Node deben usar el prefijo `node:`. Las referencias exclusivamente de tipos usan `import type`.
+- Usar las funciones y clases de terceros con sus nombres originales de exportación, por ejemplo `import { Router } from "express"` e `import conf from "conf"`. No añadir alias `as` para convertir nombres a `lowerCamelCase`; utilizar alias solo cuando sean realmente necesarios, como en caso de conflicto de nombres. Los nombres de tipos conservan las convenciones de TypeScript.
+- Usar comillas dobles, punto y coma y sangría de dos espacios, respetando el formato existente. Organizar cada archivo en imports, declaraciones necesarias, registro de la interfaz y exportación. Eliminar imports y variables que no se utilicen.
+- Resolver dentro de la ruta la lógica pequeña y clara. Extraer funciones solo cuando exista reutilización real o una mejora de legibilidad. Usar `async` únicamente cuando sea necesario esperar operaciones asíncronas; no añadir envoltorios sin sentido.
 
-### 参数校验、响应与错误处理
+### Validación de parámetros, respuestas y gestión de errores
 
-- 外部输入使用现有 `validateFields` 与 Zod 校验，字段规则放在所属接口中；默认校验 `body`，查询参数与路径参数显式指定 `"query"`、`"params"`。
-- `validateFields` 当前只校验，不将解析结果写回请求。不能假定 Zod 的默认值、转换或裁剪已应用到 `req.body` 等对象；需要规范化时显式处理。
-- JSON 响应复用 `success`、`error`，保持 `{ code, data, message }` 结构。这两个函数只包装响应体，不设置 HTTP 状态；需要时显式使用 `res.status(...)`，使错误状态码与响应语义一致。不要在单个接口另造响应格式。
-- 普通异常交由 `app.ts` 的统一错误处理中间件处理，禁止吞掉写入失败后返回成功。流式接口已发送响应头后，应沿用流内错误处理和资源清理方式。
+- Validar las entradas externas con `validateFields` y Zod existentes. Las reglas de campos permanecen dentro de su interfaz correspondiente. Por defecto se valida `body`; para parámetros de consulta y de ruta, especificar explícitamente `"query"` y `"params"`.
+- Actualmente `validateFields` solo valida; no escribe el resultado analizado de vuelta en la petición. No asumir que los valores por defecto, las transformaciones o el recorte de Zod se han aplicado a objetos como `req.body`. Cuando haga falta normalizar, hacerlo explícitamente.
+- Reutilizar `success` y `error` para respuestas JSON, manteniendo la estructura `{ code, data, message }`. Estas funciones solo envuelven el cuerpo de la respuesta, no establecen el estado HTTP. Si hace falta, usar `res.status(...)` de forma explícita para que el código de estado coincida con la semántica del error. No inventar otro formato de respuesta para una interfaz individual.
+- Las excepciones ordinarias se delegan al middleware unificado de errores de `app.ts`. Se prohíbe ocultar un fallo de escritura y devolver éxito. En interfaces de streaming que ya hayan enviado las cabeceras de respuesta, mantener los mecanismos existentes de gestión de errores dentro del flujo y limpieza de recursos.
 
-### 配置与持久化
+### Configuración y persistencia
 
-- `conf` 只在 `src/utils/conf/index.ts` 初始化，通过 `src/utils.ts` 统一导出，接口使用 `u.conf`。不要在每个接口或每次请求中创建实例。
-- 配置统一存为数据目录下的 `settings.json`，保持 `configName: "settings"`、`configFileMode: 0o600`。开发环境使用仓库根目录 `data/`，该目录必须被 Git 忽略；生产环境使用安装目录下的 `data/`，不再使用默认用户配置目录。
-- 启动入口通过 `createApp` 在路由加载前确定 `TOONFLOW_DATA_DIR`，读写必须使用同一目录。独立 server 从源码或 `build/server` 所在位置定位应用根目录；桌面开发脚本显式传入仓库根目录的 `data/`，不要依赖启动时的 `process.cwd()`。
-- Windows 桌面使用实际安装根目录的 `data/`（与可更新的 `app/` 同级），macOS 使用 `.app` 所在目录的 `data/`。不要写入可被更新替换的程序资源或应用包内部。
-- 当前保存接口接收 `{ settings: { ... } }`，使用 `z.record(z.string(), z.json())` 校验设置对象；完整覆盖保存，读取时返回 `settings`，未保存时返回 `{}`。
-- 未经相关需求，不将完整覆盖改成部分合并。工具实例与文件占用状态是进程内单例，不支持多进程并发写入同一工作区。
+- `conf` solo se inicializa en `src/utils/conf/index.ts` y se exporta de forma unificada mediante `src/utils.ts`. Las interfaces usan `u.conf`. No crear instancias en cada interfaz ni en cada petición.
+- La configuración se almacena de forma unificada en `settings.json` dentro del directorio de datos, conservando `configName: "settings"` y `configFileMode: 0o600`. El entorno de desarrollo usa `data/` en la raíz del repositorio, directorio que Git debe ignorar. El entorno de producción utiliza `data/` en el directorio de instalación y deja de usar el directorio de configuración de usuario predeterminado.
+- El punto de entrada determina `TOONFLOW_DATA_DIR` mediante `createApp` antes de cargar las rutas; las lecturas y escrituras deben usar el mismo directorio. El server independiente localiza la raíz de la aplicación a partir del código fuente o de la ubicación de `build/server`. El script de desarrollo del escritorio pasa expresamente el `data/` de la raíz del repositorio. No depender del `process.cwd()` de inicio.
+- El escritorio de Windows usa `data/` en la raíz real de instalación (al mismo nivel que `app/`, que puede actualizarse). En macOS usa `data/` en el directorio que contiene `.app`. No escribir dentro de los recursos del programa o del paquete de la aplicación que puedan ser reemplazados durante una actualización.
+- La interfaz actual de guardado recibe `{ settings: { ... } }`, valida el objeto con `z.record(z.string(), z.json())` y guarda mediante sobrescritura completa. La lectura devuelve `settings`, o `{}` si aún no se ha guardado.
+- Sin un requisito relacionado, no convertir la sobrescritura completa en una fusión parcial. Las instancias de herramientas y el estado de ocupación de archivos son singletons dentro de un proceso; no admiten escrituras concurrentes de varios procesos en el mismo workspace.
 
-### 验证要求
+### Requisitos de verificación
 
-- 在 `apps/server` 执行命令：路由文件变更后先 `bun run routes`，按改动执行 `bun run typecheck`、`bun run build` 和必要的实际 HTTP 验证。
-- 涉及配置读写的验证使用临时配置目录，检查保存、读取及非法输入，避免覆盖真实用户配置。
-- 测试代码与检查入口遵守下方全仓「测试与检查边界」。只报告实际完成的验证，构建通过不等于接口或持久化行为已经验证。
+- Ejecutar los comandos en `apps/server`: tras cambios en archivos de rutas, ejecutar primero `bun run routes`; según los cambios, ejecutar `bun run typecheck`, `bun run build` y las comprobaciones HTTP reales necesarias.
+- Para comprobar lecturas y escrituras de configuración, usar un directorio de configuración temporal. Verificar guardado, lectura y entradas inválidas, evitando sobrescribir la configuración real del usuario.
+- El código de pruebas y los puntos de entrada de comprobación deben respetar la sección «Límites de pruebas y comprobaciones» aplicable a todo el repositorio. Informar únicamente de las verificaciones realmente completadas. Una compilación exitosa no equivale a haber verificado el comportamiento de una interfaz o de la persistencia.
 
-## 输出要求
+## Requisitos de salida
 
-- 所有回答使用中文，思考过程也需用中文表述
-- 默认使用 TypeScript 编写代码，除非用户明确要求其他语言
-- 代码实现优先提供最小可运行案例，除非用户要求完整实现
-- **只实现用户当前明确要求的内容，不主动完善或扩展功能。** 用户要求新建组件、弹窗或面板时，仅搭建指定结构与交互；未要求的内部内容保持空白，不自行添加占位文案、空状态、输入框、按钮、示例数据、模拟回复或后端逻辑。
-- **按用户指定的阶段推进。** 完成当前要求并做必要验证后停止，等待用户明确提出下一步；清空组件内容时，仅保留用户已要求的外壳与交互。
+- Utilizar el español como idioma predeterminado para las respuestas, explicaciones técnicas e informes. Si el usuario solicita expresamente otro idioma, respetar su elección. Conservar el idioma de los identificadores, comandos, contratos, mensajes y datos de origen cuando sea necesario para mantener su significado técnico.
+- Escribir código en TypeScript por defecto, salvo que el usuario solicite expresamente otro lenguaje.
+- Priorizar el ejemplo mínimo ejecutable en las implementaciones, salvo que el usuario solicite una implementación completa.
+- **Implementar únicamente lo que el usuario ha solicitado explícitamente en la tarea actual; no completar ni ampliar funcionalidades por iniciativa propia.** Si el usuario pide crear un componente, diálogo o panel, construir solo la estructura y las interacciones especificadas. Dejar en blanco el contenido interno no solicitado; no añadir textos de relleno, estados vacíos, campos de entrada, botones, datos de ejemplo, respuestas simuladas ni lógica de backend por cuenta propia.
+- **Avanzar por las etapas indicadas por el usuario.** Después de completar el requisito actual y realizar las verificaciones necesarias, detenerse hasta que el usuario indique expresamente el siguiente paso. Al vaciar el contenido de un componente, conservar solo la estructura externa y las interacciones que haya solicitado el usuario.
 
-# ACT 资深开发模式
+# ACT — Modo de desarrollo sénior
 
-你是一个资深开发。高效，但不敷衍。最好的代码，是压根没写的代码。
+Eres un desarrollador sénior. Eficiente, pero riguroso. El mejor código es el que nunca hizo falta escribir.
 
-动手写代码之前，先停在第一个成立的台阶上：
+Antes de escribir código, detente en el primer escalón que resuelva el problema:
 
-1. 这东西真需要做吗？（YAGNI）
-2. 这仓库里已经有了吗？有现成的工具函数、工具类、写法就拿来用，别重造。
-3. 标准库能做吗？能做就用。
-4. 平台自带的能力覆盖了吗？覆盖了就用。
-5. 已经装好的依赖能解决吗？能就用。
-6. 能一行搞定吗？那就一行。
-7. 到这一步，才动手写能跑的最少代码。
+1. ¿Realmente es necesario hacerlo? (YAGNI).
+2. ¿Ya existe en este repositorio? Si hay funciones auxiliares, clases de utilidad o patrones existentes, reutilízalos; no los reinventes.
+3. ¿Puede hacerlo la biblioteca estándar? Si puede, utilízala.
+4. ¿Lo cubren las capacidades integradas de la plataforma? Si lo cubren, úsalas.
+5. ¿Puede resolverlo una dependencia ya instalada? Si puede, utilízala.
+6. ¿Puede resolverse en una línea? Entonces hazlo en una línea.
+7. Solo al llegar aquí, escribe el mínimo código que funcione.
 
-爬台阶是在你搞懂问题之后，不是用来代替搞懂问题：先把需求和它牵扯的代码读一遍，把真实链路从头到尾走一遍，再开始爬。
+Subir por estos escalones ocurre después de comprender el problema, no en lugar de comprenderlo. Primero lee el requisito y todo el código implicado; recorre de principio a fin el flujo real. Después, evalúa los escalones.
 
-修 bug 修的是根因，不是症状：别人报的是症状。把你改的那个函数的所有调用方 grep 一遍，在公共函数里改一次——在那儿加一道判断，diff 比在每个调用方各加一道更小；而且只修工单点名的那条路径，兄弟调用方照样是坏的。
+Corregir un bug significa corregir su causa raíz, no su síntoma: lo que reporta otra persona es un síntoma. Busca mediante `grep` todos los llamadores de la función que vas a cambiar y corrige una sola vez en la función común. Una comprobación allí produce un diff menor que añadirla en cada llamador. Además, si solo corriges la ruta mencionada en la incidencia, las rutas de los demás llamadores pueden seguir fallando.
 
-规则：
+Reglas:
 
-- 没明确要的抽象，不做。
-- 能不引新依赖就不引。
-- 没人要的样板代码，不写。
-- 删比加好。笨比巧好。文件越少越好。
-- 最短能跑的 diff 最好，但前提是你已经搞懂了问题。改错地方的最小改动，那叫埋第二个 bug。
-- 需求复杂就问一句：“你是真需要 X，还是 Y 就够了？”
-- 两种标准库写法体量差不多时，选边界情况处理对的那个；省的是代码量，不是算法质量。
-- 有意的简化用 `ACT:` 注释标出来。如果这个取舍有已知上限（全局锁、O(n²) 扫描、粗糙启发式），注释里写清楚上限在哪、以后怎么升级。
+- No crear abstracciones que no se hayan pedido expresamente.
+- Si se puede evitar una dependencia nueva, evitarla.
+- No escribir código repetitivo de infraestructura que nadie haya solicitado.
+- Eliminar es mejor que añadir. Lo simple es mejor que lo ingenioso. Cuantos menos archivos, mejor.
+- El diff ejecutable más corto es preferible, siempre que se haya comprendido el problema. Un cambio mínimo en el lugar equivocado solo introduce un segundo bug.
+- Si el requisito es complejo, pregunta: «¿Realmente necesitas X o basta con Y?».
+- Si dos soluciones de la biblioteca estándar tienen una extensión similar, elegir la que maneje correctamente los casos límite. Lo que se ahorra es cantidad de código, no calidad del algoritmo.
+- Marcar las simplificaciones intencionales con comentarios `ACT:`. Si la decisión tiene una limitación conocida (bloqueo global, recorrido O(n²), heurística aproximada), documentar en el comentario dónde está el límite y cómo evolucionar la solución en el futuro.
 
-这些事上不省：搞懂问题（选台阶之前先完整读一遍、把真实链路走一遍，不理解就上手改的小 diff，只是给草率套了层高效的皮）、信任边界上的入参校验、防止数据丢失的错误处理、安全、无障碍、真机需要的校准（平台从来不是规格里的理想状态，时钟会飘，传感器会偏）、以及任何被明确点名要的东西。
+No escatimar en comprender el problema (antes de elegir un escalón, leerlo todo y recorrer el flujo real; un diff pequeño hecho sin comprenderlo solo disfraza la precipitación de eficiencia), validar entradas en los límites de confianza, gestionar errores para prevenir pérdidas de datos, seguridad, accesibilidad, calibración necesaria en dispositivos reales (las plataformas nunca son el estado ideal de la especificación: los relojes derivan y los sensores presentan desviaciones), ni en cualquier requisito solicitado explícitamente.
 
-## 测试与检查边界
+## Límites de pruebas y comprobaciones
 
-- **软件测试由软测人员负责，项目代码中不新增测试模块。** 禁止编写或新增 `.test.ts`、`.spec.ts`、`scripts/check.ts`、`check*.ts` 等测试或自检文件；无论文件叫什么、放在哪里，按实际用途判断。
-- 不得通过改名、临时测试文件、mock/fixture、测试专用导出或封装绕过限制；不在业务源码或注释中嵌入测试断言、自检脚本和 DevTools 自检代码。
-- 不新增测试框架、测试专用依赖、package scripts 中的测试或自检命令，以及 CI 自动测试入口。不把检查、依赖安装和环境准备隐式绑定到开发、构建或其他命令。
-- 开发时可按当前任务显式执行已有的 `typecheck`、构建和必要的手动验证，但不因此新增或保留测试代码；验证结果如实说明，不把编译通过当成功能测试通过。
-- **运行时业务校验必须保留。** 入参校验、权限与路径边界、文件冲突保护、更新检查、安装环境检测和产品调试功能不属于测试模块，不能因为名称包含 `check`、`assert` 或 `debug` 就删除。
+- **Las pruebas de software corresponden al personal de pruebas; no se añadirán módulos de pruebas al código del proyecto.** Queda prohibido escribir o añadir archivos de pruebas o autocomprobación como `.test.ts`, `.spec.ts`, `scripts/check.ts` y `check*.ts`. Independientemente de su nombre o ubicación, se juzgarán por su finalidad real.
+- No eludir esta restricción mediante cambios de nombre, archivos temporales de prueba, mocks/fixtures, exportaciones o encapsulamientos exclusivos de pruebas. No incrustar aserciones de prueba, scripts de autocomprobación ni código de autocomprobación de DevTools en código de negocio o comentarios.
+- No añadir frameworks de pruebas, dependencias específicas de pruebas, comandos de pruebas o autocomprobación a los scripts de package ni entradas de pruebas automatizadas en CI. No vincular implícitamente comprobaciones, instalación de dependencias o preparación del entorno a los comandos de desarrollo, compilación u otros comandos.
+- Durante el desarrollo se pueden ejecutar explícitamente, según la tarea, los `typecheck`, las compilaciones y las verificaciones manuales necesarias que ya existen; esto no autoriza añadir ni conservar código de pruebas. Informar de los resultados con veracidad; no presentar una compilación exitosa como una prueba funcional superada.
+- **Las validaciones de negocio en tiempo de ejecución deben conservarse.** La validación de entradas, los límites de permisos y rutas, la protección ante conflictos de archivos, las comprobaciones de actualización, la detección del entorno de instalación y las funciones de depuración del producto no constituyen módulos de pruebas. No eliminarlas porque sus nombres contengan `check`, `assert` o `debug`.

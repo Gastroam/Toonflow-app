@@ -2,7 +2,7 @@
 name: workflow
 description: Convierte ideas, novelas, guiones o tareas encomendadas por un superior en videos. Sirve para empezar de cero o continuar un proyecto existente; vale cuando el usuario solo tiene una idea, solo el texto de una historia, solo un guion o solo una instrucción de tarea. Primero se define el tipo de encargo (tarea/idea/novela/guion), luego se alinea el tipo en la conversación; el estilo se fija con un texto fijo y puede confirmarse con una imagen de prueba. Lleva al usuario de forma guiada, usando opciones, ejemplos y paráfrasis para que él mismo lo diga, sin interrogar con preguntas abiertas. No se inicia la producción cuando es una conversación pura o solo se habla de la habilidad en sí.
 metadata:
-  version: "4.3.0"
+  version: "4.4.0"
   displayName: Flujo de trabajo de producción de vídeo
   author: Toonflow
   github: https://github.com/HBAI-Ltd/Toonflow-app
@@ -130,6 +130,20 @@ El resto del tiempo no consultes.
 ## Pregunta antes de generar
 
 La generación consume cómputo o cuota; **antes de cada imagen, vídeo o audio hay que confirmar con el usuario**: proveedor, modelo, cantidad, coste o tope de créditos (`maxCredits`) y autorización explícita (incluida la imagen de confirmación de estilo visual, las imágenes de recursos, las del storyboard, el muestrario, la pieza final y cualquier reintento tras rechazo confirmado). Si el proveedor figura como `locked` o `unconfigured`, infórmalo y no intentes ejecutarlo.
+
+### Qué significa cada estado del catálogo
+
+| Estado | Qué establece |
+|---|---|
+| Ausente del catálogo | El proveedor no está disponible en esta instalación ahora mismo; no lo presentes como opción ejecutable. |
+| `locked` | Existe pero no está autorizado para ejecutar; no envíes generación por esta vía. |
+| `unconfigured` | Falta configuración (por ejemplo credencial); indica qué falta antes de proponerlo. |
+| `unknown` | Sin calificar; la ausencia de bloqueo no prueba autorización. |
+| `ready` | Elegibilidad de configuración local; no garantiza habilitación real en el proveedor upstream ni permiso de consumo. La autorización de cada lote la da el usuario. |
+
+Cuando la generación no pueda ejecutarse, continúa con el guion, el storyboard, el plan de recursos y la preparación del lienzo que sí estén autorizados. No cambies de proveedor por tu cuenta ni busques otro mecanismo de ejecución (por ejemplo, llamar directamente a un MCP externo, una API local o una CLI) para rodear el bloqueo.
+
+Un lote concreto se confirma una vez. Si la operación sigue dentro del alcance ya aprobado (misma cantidad, modelo, especificación y prompt), no pidas una segunda aprobación; si cambia la cantidad, el modelo, la especificación o el prompt, o se reintenta tras un rechazo confirmado, explica el cambio y confírmalo de nuevo.
 
 Pregunta tres cosas: qué se genera, más o menos cuántas imágenes o piezas, y para qué sirven. Con consentimiento claro, llama a la herramienta.
 

@@ -2,7 +2,7 @@
 name: canvas
 description: Manual de operación del lienzo de Toonflow. Usa las herramientas de lienzo para crear, cambiar y renombrar lienzos; añadir, mover, renombrar, conectar y borrar nodos; ordenar automáticamente todo el lienzo, ajustar el viewport y llamar funciones registradas por los nodos. Úsalo cuando el usuario pida operar el lienzo actual o montar un flujo de nodos.
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   displayName: Manual de operación del lienzo
   author: Toonflow
   github: https://github.com/HBAI-Ltd/Toonflow-app
@@ -111,9 +111,28 @@ Usa `nodeTools({ nodeId, name, args })`:
 - Construye `args` según el JSON Schema de ese `parameters`; respeta campos obligatorios, enumeraciones y estructuras; las funciones sin parámetros también llevan `{}`.
 - No asumas que todos los nodos tienen el mismo conjunto de funciones; capacidades como fijar prompt, importar material o generar medios dependen de lo que ese nodo tenga registrado de verdad.
 - Para cotejar o modificar la configuración de generación, usa `node:getConfig` para leer la configuración actual, las capacidades reales del modelo (`mode`, `imageSizes`, `imageRatios`, `durationResolutionMap`, `rules`, `voices`, `audio`) y su estado `readiness` (`ready` | `locked` | `unconfigured` | `unknown`). Que un modelo aparezca en el catálogo no garantiza que esté autorizado ni configurado. Para cambios, usa `node:setConfig` según la descripción real y coteja el resultado; modificar la configuración no dispara generación; las opciones válidas ya confirmadas por el usuario se siguen usando.
-- Antes de generar imagen, video o audio, verifica que el modelo elegido tenga `readiness: "ready"` (si es `locked` o `unconfigured`, informa claramente y no intentes generar), muestra el proveedor, modelo, cantidad, especificación, prompt, referencias y coste o tope de créditos (`maxCredits`), y espera la aprobación explícita del usuario. Si la tarifa se desconoce, dilo (nunca la presentes como cero). Usa `askUser` si está disponible; sin ella, pregunta por texto y espera. No impongas un proveedor comercial ni cambies automáticamente a otro proveedor de pago; si ningún proveedor está listo, continúa con el trabajo estructural de guion, storyboard, prompts y lienzo. No reintentes automáticamente operaciones inciertas o potencialmente facturables.
+- Antes de generar imagen, video o audio, verifica que el modelo elegido tenga `readiness: "ready"` (si es `locked` o `unconfigured`, informa claramente y no intentes generar), muestra el proveedor, modelo, cantidad, especificación, prompt, referencias y coste o tope de créditos (`maxCredits`), y espera la aprobación explícita del usuario. Si la tarifa se desconoce, dilo (nunca la presentes como cero). Usa `askUser` si está disponible; sin ella, pregunta por texto y espera. No impongas un proveedor comercial ni cambies automáticamente a otro proveedor de pago; si ningún proveedor está listo, continúa con el trabajo estructural de guion, storyboard, prompts y lienzo. No reintentes automáticamente operaciones inciertas o potencialmente facturables. La ruta admitida está en «Ruta de generación soportada», más abajo.
 - El valor de retorno lo decide la función de nodo; sin retorno es `null`. El límite de 64 KiB de las cinco herramientas de lectura de lienzo no aplica a los resultados de negocio de `nodeTools`. Que la ejecución tenga éxito no significa que el medio se haya generado; revisa el contenido devuelto y el estado más reciente del nodo.
 - Tras crear un nodo puedes consultar `getNodeTools` con su ID y llamar funciones sin cerrar la ronda actual.
+
+## Ruta de generación soportada
+
+La generación de imagen, video o audio se ejecuta **solo** con las funciones registradas del nodo de generación, a través de `nodeTools`:
+
+1. Descubre el nodo real con `findCanvasNodes` / `getCanvas` y sus funciones con `getNodeTools`; los nombres y `parameters` que uses deben salir de ese retorno.
+2. Lee `node:getConfig` del nodo elegido.
+3. Resuelve el proveedor y el modelo confirmados dentro del catálogo devuelto.
+4. Configura solo parámetros soportados con `node:setConfig`.
+5. Prepara el prompt y conecta referencias de medios reales.
+6. Coteja autorización, `readiness` y el alcance de generación ya aprobado.
+7. Invoca la función de generación registrada con `nodeTools` (por ejemplo `node:generateImage` o `node:generateVideo` si la lista las declara).
+8. Verifica el estado de la tarea y el medio persistido; «iniciado» no equivale a generado.
+
+Un MCP externo en modo sin consumo sirve para consultar capacidades, disponibilidad y saldo; no sustituye la ruta anterior. Si el proveedor nativo no está disponible o está `locked`, informa del impedimento y detén la generación: no busques otra vía que eluda la autorización, el límite de consumo o el registro de tareas.
+
+- **Google Flow en video**: `maxCredits` es obligatorio dentro de `other` del modelo y debe ser un entero no negativo; sin él el proveedor rechaza el envío. Es un tope de consumo, no una cotización exacta de precio.
+- **Imágenes frente a video**: en Google Flow la imagen consume cuota diaria por modelo, no créditos de video. No presentes una generación con cuota como ilimitada ni gratuita.
+- No inventes parámetros ni nombres de función que el esquema vivo del nodo no devuelva.
 
 ## Tareas comunes
 

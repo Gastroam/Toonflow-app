@@ -1,5 +1,5 @@
 import { createHash, randomUUID } from "node:crypto";
-import { isAbsolute } from "node:path";
+import { basename, isAbsolute } from "node:path";
 import { DEFAULT_MAX_BYTES, formatSize, type ToolDefinition } from "@earendil-works/pi-coding-agent";
 import { connectMcpServer, getMcpError, mcpServerSchema } from "@toonflow/mcp/client";
 import type { McpServerConfig, SavedMcpServer } from "@toonflow/mcp/client";
@@ -38,7 +38,7 @@ async function closeServer(id: string) {
   const entry = connections.get(id);
   connections.delete(id);
   serverStates.delete(id);
-  if (entry) await (await entry.pending.catch(() => undefined))?.close().catch(() => {});
+  if (entry) await (await entry.pending.catch(() => undefined))?.close().catch(() => { });
 }
 
 export async function closeMcpServers() {
@@ -163,7 +163,7 @@ async function getConnection(server: SavedMcpServer) {
   const entry = {
     revision,
     pending: Promise.resolve().then(async () => {
-      if (existing) await (await existing.pending.catch(() => undefined))?.close().catch(() => {});
+      if (existing) await (await existing.pending.catch(() => undefined))?.close().catch(() => { });
       if (connections.get(server.id) !== entry) throw new Error("MCP 配置已修改，请重新连接");
       return connectMcpServer(server);
     }).then(async connection => {
@@ -213,6 +213,17 @@ function limitResultText(parts: ResultContent[]) {
   return content;
 }
 
+// ACT: 按真实启动配置识别「gflow mcp run --no-spend」，不依赖显示名称或工具清单差异。
+function isNonSpendingGoogleFlowMcp(server: SavedMcpServer) {
+  if (server.transport !== "stdio") return false;
+  if (basename(server.command).toLowerCase().replace(/\.exe$/, "") !== "gflow") return false;
+  const args = server.args ?? [];
+  return args.includes("mcp") && args.includes("run") && args.includes("--no-spend");
+}
+
+const googleFlowMcpGuideline =
+  "El MCP de Google Flow configurado sin consumo se usa para consultar capacidades, disponibilidad, saldo y el resto de operaciones permitidas por sus herramientas. Para generar imágenes o vídeos, usa el proveedor nativo de Toonflow mediante las funciones registradas del nodo de generación. Si el proveedor no está disponible o está bloqueado, informa del impedimento y detén la generación. No busques una vía alternativa que eluda la autorización, el límite de consumo o el registro de tareas.";
+
 export async function createMcpAgentTools(): Promise<ToolDefinition[]> {
   const servers = conf.get("mcpServers", []).filter(server => server.enabled);
   const groups = await Promise.all(servers.map(async server => {
@@ -221,10 +232,13 @@ export async function createMcpAgentTools(): Promise<ToolDefinition[]> {
       const connection = await getConnection(server);
       const definitions = await readTools(connection);
       serverStates.set(server.id, { status: "connected", toolCount: definitions.length });
-      return definitions.map((definition): ToolDefinition => ({
+      const guideline = isNonSpendingGoogleFlowMcp(server) ? [googleFlowMcpGuideline] : undefined;
+      // ACT: 指南只挂在首个工具上；buildSystemPrompt 仍按文本去重，不会重复注入。
+      return definitions.map((definition, index): ToolDefinition => ({
         name: toolName(server.id, definition.name),
         label: `${server.name} · ${definition.title ?? definition.name}`,
         description: `[MCP: ${server.name}] ${definition.description ?? definition.name}`,
+        promptGuidelines: index === 0 ? guideline : undefined,
         parameters: definition.inputSchema,
         async execute(_id, args, signal) {
           signal?.throwIfAborted();
