@@ -334,8 +334,10 @@ function buildMcpEnv(config: GoogleFlowConfig, stagingDir?: string) {
   return env;
 }
 
+const gflowGenerationTimeoutMs = 300_000;
+
 async function withGflowMcp<T>(
-  options: { spend: boolean; stagingDir?: string; signal?: AbortSignal },
+  options: { spend: boolean; stagingDir?: string; signal?: AbortSignal; timeoutMs?: number },
   run: (callTool: (name: string, args: Record<string, unknown>) => Promise<Record<string, unknown>>) => Promise<T>,
 ): Promise<T> {
   const config = getGoogleFlowConfig();
@@ -351,10 +353,14 @@ async function withGflowMcp<T>(
   });
   const onAbort = () => { void close().catch(() => {}); };
   options.signal?.addEventListener("abort", onAbort, { once: true });
+  const timeout = options.timeoutMs ?? (options.spend ? gflowGenerationTimeoutMs : undefined);
   try {
     return await run(async (name, toolArgs) => {
       options.signal?.throwIfAborted();
-      const result = await client.callTool({ name, arguments: toolArgs }, { signal: options.signal });
+      const result = await client.callTool(
+        { name, arguments: toolArgs },
+        { signal: options.signal, ...(timeout ? { timeout } : {}) },
+      );
       const structured = record(result.structuredContent);
       const text = Array.isArray(result.content)
         ? result.content.filter((item): item is { type: "text"; text: string } => item?.type === "text" && typeof item.text === "string").map(item => item.text).join("\n")
