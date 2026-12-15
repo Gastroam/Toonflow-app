@@ -4,13 +4,19 @@ export default {
   id: "xiaomiMimo",
   label: "Xiaomi MiMo",
   version: "1.1.0",
-  readme: "Xiaomi MiMo TTS native audio provider (https://api.xiaomimimo.com/v1/chat/completions). Preserves exact narration text via assistant role and performance style via user role. Voice design and voice clone remain disabled until independently qualified.",
+  readme: "Xiaomi MiMo TTS native audio provider (default https://api.xiaomimimo.com/v1; configurable for dedicated endpoints such as https://token-plan-sgp.xiaomimimo.com/v1). Preserves exact narration text via assistant role and performance style via user role. Voice design and voice clone remain disabled until independently qualified.",
   rules: [{
     type: "input",
     field: "apiKey",
     title: "MiMo API Key",
     value: "",
     props: { type: "password", showPassword: true, autocomplete: "off" },
+  }, {
+    type: "input",
+    field: "baseUrl",
+    title: "API Base URL",
+    value: "https://api.xiaomimimo.com/v1",
+    props: { placeholder: "https://api.xiaomimimo.com/v1" },
   }],
   models: [
     {
@@ -56,16 +62,29 @@ export default {
       ],
     },
   ],
-  async getPrice(this: ProviderContext<{ apiKey?: string }>) {
+  async getPrice(this: ProviderContext<{ apiKey?: string; baseUrl?: string }>) {
     return {
       price: "按 Xiaomi MiMo API 实际用量计费（未知精确单价）",
       tips: "请勿假定促销免费额度永久有效，生成前请确认账户计费与配额状态。",
     };
   },
-  async generateAudio(this: ProviderContext<{ apiKey?: string }>, request: AudioRequest): Promise<MediaAsset[]> {
+  async generateAudio(this: ProviderContext<{ apiKey?: string; baseUrl?: string }>, request: AudioRequest): Promise<MediaAsset[]> {
     this.signal?.throwIfAborted();
     const apiKey = typeof this.config.apiKey === "string" ? this.config.apiKey.trim() : "";
     if (!apiKey) throw new Error("请先配置 Xiaomi MiMo API Key");
+    const rawBaseUrl = typeof this.config.baseUrl === "string" && this.config.baseUrl.trim()
+      ? this.config.baseUrl.trim()
+      : "https://api.xiaomimimo.com/v1";
+    let parsedBaseUrl: URL;
+    try {
+      parsedBaseUrl = new URL(rawBaseUrl);
+    } catch {
+      throw new Error("Xiaomi MiMo Base URL 格式无效");
+    }
+    if (parsedBaseUrl.protocol !== "https:" || parsedBaseUrl.username || parsedBaseUrl.password) {
+      throw new Error("Xiaomi MiMo Base URL 仅支持不含凭据的 HTTPS 地址");
+    }
+    const baseUrl = parsedBaseUrl.toString().replace(/\/+$/, "").replace(/\/chat\/completions$/i, "");
     if (request.model !== "mimo-v2.5-tts") {
       throw new Error(`当前仅启用 mimo-v2.5-tts，模型 ${request.model} 尚未通过生产准入验证`);
     }
@@ -100,7 +119,7 @@ export default {
     messages.push({ role: "assistant", content: narrationText });
 
     const voice = (request.voice ?? (typeof request.other?.voice === "string" ? request.other.voice : "")).trim() || "mimo_default";
-    const response = await this.tool.fetch("https://api.xiaomimimo.com/v1/chat/completions", {
+    const response = await this.tool.fetch(`${baseUrl}/chat/completions`, {
       method: "POST",
       signal: this.signal,
       headers: {
