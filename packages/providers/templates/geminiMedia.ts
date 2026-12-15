@@ -3,7 +3,7 @@
 export default {
   id: "geminiMedia",
   label: "Gemini",
-  version: "1.0.0",
+  version: "1.1.0",
   readme: "Google Gemini Developer API native image and speech provider (`x-goog-api-key`). Supports text-to-image, single/multi-reference image editing, and single-speaker Gemini TTS.",
   rules: [{
     type: "input",
@@ -68,6 +68,32 @@ export default {
         { title: "Zephyr", voice: "Zephyr" },
         { title: "Enceladus", voice: "Enceladus" },
       ],
+      rules: [
+        {
+          type: "select",
+          field: "voice",
+          title: "音色",
+          value: "Kore",
+          options: [
+            { label: "Kore", value: "Kore" },
+            { label: "Puck", value: "Puck" },
+            { label: "Charon", value: "Charon" },
+            { label: "Fenrir", value: "Fenrir" },
+            { label: "Leda", value: "Leda" },
+            { label: "Orus", value: "Orus" },
+            { label: "Aoede", value: "Aoede" },
+            { label: "Zephyr", value: "Zephyr" },
+            { label: "Enceladus", value: "Enceladus" },
+          ],
+        },
+        {
+          type: "input",
+          field: "style",
+          title: "表演风格",
+          value: "",
+          props: { type: "textarea", rows: 2, placeholder: "如：克制、沉稳的电影旁白，自然发音，慢节奏" },
+        },
+      ],
     },
     {
       id: "gemini-3.8-flash-lite-tts",
@@ -84,6 +110,32 @@ export default {
         { title: "Zephyr", voice: "Zephyr" },
         { title: "Enceladus", voice: "Enceladus" },
       ],
+      rules: [
+        {
+          type: "select",
+          field: "voice",
+          title: "音色",
+          value: "Kore",
+          options: [
+            { label: "Kore", value: "Kore" },
+            { label: "Puck", value: "Puck" },
+            { label: "Charon", value: "Charon" },
+            { label: "Fenrir", value: "Fenrir" },
+            { label: "Leda", value: "Leda" },
+            { label: "Orus", value: "Orus" },
+            { label: "Aoede", value: "Aoede" },
+            { label: "Zephyr", value: "Zephyr" },
+            { label: "Enceladus", value: "Enceladus" },
+          ],
+        },
+        {
+          type: "input",
+          field: "style",
+          title: "表演风格",
+          value: "",
+          props: { type: "textarea", rows: 2, placeholder: "如：克制、沉稳的电影旁白，自然发音，慢节奏" },
+        },
+      ],
     },
   ],
   async getPrice(this: ProviderContext<{ apiKey?: string }>) {
@@ -98,33 +150,24 @@ export default {
     if (!apiKey) throw new Error("请先配置 Gemini API Key");
     const prompt = request.prompt?.trim();
     if (!prompt) throw new Error("请输入图片生成提示词");
+    if (request.mask) throw new Error("当前 Gemini 图片接口不支持遮罩（mask）编辑");
+    if (request.n !== undefined && request.n !== 1) throw new Error("当前 Gemini 图片接口每次请求仅支持生成 1 张图片");
 
-    const imageCaps: Record<string, { sizes: string[]; ratios: string[] }> = {
-      "gemini-3.1-flash-image": {
-        sizes: ["1K", "2K", "4K"],
-        ratios: ["1:1", "16:9", "9:16", "4:3", "3:4", "3:2", "2:3", "21:9", "5:4", "4:5", "4:1", "1:4", "8:1", "1:8"],
-      },
-      "gemini-3.1-flash-lite-image": {
-        sizes: ["1K"],
-        ratios: ["1:1", "16:9", "9:16", "4:3", "3:4", "3:2", "2:3", "21:9", "5:4", "4:5", "4:1", "1:4", "8:1", "1:8"],
-      },
-      "gemini-3-pro-image": {
-        sizes: ["1K", "2K", "4K"],
-        ratios: ["1:1", "16:9", "9:16", "4:3", "3:4", "3:2", "2:3", "21:9", "5:4", "4:5"],
-      },
-      "gemini-nano-banana-2.1": {
-        sizes: ["1K", "2K", "4K"],
-        ratios: ["1:1", "16:9", "9:16", "4:3", "3:4", "3:2", "2:3", "21:9", "5:4", "4:5", "4:1", "1:4", "8:1", "1:8"],
-      },
-      "gemini-nano-banana-3": {
-        sizes: ["1K", "2K", "4K"],
-        ratios: ["1:1", "16:9", "9:16", "4:3", "3:4", "3:2", "2:3", "21:9", "5:4", "4:5", "4:1", "1:4", "8:1", "1:8"],
-      },
+    const baseRatios = ["1:1", "16:9", "9:16", "4:3", "3:4", "3:2", "2:3", "21:9", "5:4", "4:5"];
+    const extendedRatios = [...baseRatios, "4:1", "1:4", "8:1", "1:8"];
+    const standardSizes = ["1K", "2K", "4K"];
+    const imageCaps: Record<string, { sizes: string[]; ratios: string[]; maxRefs: number }> = {
+      "gemini-3.1-flash-image": { sizes: standardSizes, ratios: extendedRatios, maxRefs: 14 },
+      "gemini-3.1-flash-lite-image": { sizes: ["1K"], ratios: extendedRatios, maxRefs: 14 },
+      "gemini-3-pro-image": { sizes: standardSizes, ratios: baseRatios, maxRefs: 14 },
+      "gemini-nano-banana-2.1": { sizes: standardSizes, ratios: extendedRatios, maxRefs: 14 },
+      "gemini-nano-banana-3": { sizes: standardSizes, ratios: extendedRatios, maxRefs: 14 },
     };
     const cap = imageCaps[request.model];
     if (!cap) throw new Error(`不支持的 Gemini 图片模型：${request.model}`);
     if (request.ratio && !cap.ratios.includes(request.ratio)) throw new Error(`模型 ${request.model} 不支持比例 ${request.ratio}`);
     if (request.size && !cap.sizes.includes(request.size)) throw new Error(`模型 ${request.model} 不支持分辨率 ${request.size}`);
+    if ((request.images?.length ?? 0) > cap.maxRefs) throw new Error(`模型 ${request.model} 最多支持 ${cap.maxRefs} 张参考图`);
 
     const toInlinePart = async (input: MediaInput) => {
       if (input.type === "base64") {
@@ -142,7 +185,6 @@ export default {
 
     const parts: Record<string, unknown>[] = [];
     for (const image of request.images ?? []) parts.push(await toInlinePart(image));
-    if (request.mask) parts.push(await toInlinePart(request.mask));
     parts.push({ text: prompt });
 
     const imageConfig: Record<string, string> = {};
@@ -167,14 +209,19 @@ export default {
     });
 
     const payload = await response.json().catch(() => null) as {
-      candidates?: Array<{ content?: { parts?: Array<{ inlineData?: { mimeType?: string; data?: string } }> } }>;
+      candidates?: Array<{ finishReason?: string; content?: { parts?: Array<{ inlineData?: { mimeType?: string; data?: string } }> } }>;
       error?: unknown;
     } | null;
     if (!response.ok) {
       throw new Error(this.tool.errorMessage(payload ?? `Gemini 图片生成失败（HTTP ${response.status}）`) || `Gemini 图片生成失败（HTTP ${response.status}）`);
     }
 
-    const outputParts = payload?.candidates?.[0]?.content?.parts ?? [];
+    const candidate = payload?.candidates?.[0];
+    if (candidate?.finishReason && candidate.finishReason !== "STOP") {
+      throw new Error(`Gemini 图片生成未正常完成（finishReason: ${candidate.finishReason}）`);
+    }
+
+    const outputParts = candidate?.content?.parts ?? [];
     const assets: MediaAsset[] = [];
     for (const part of outputParts) {
       const data = part.inlineData?.data;
@@ -193,17 +240,33 @@ export default {
     if (!["gemini-3.8-flash-tts", "gemini-3.8-flash-lite-tts"].includes(request.model)) {
       throw new Error(`不支持的 Gemini 语音模型：${request.model}`);
     }
+    if (request.audios?.length || request.images?.length) {
+      throw new Error("当前 Gemini 语音模型不支持参考音频或参考图片");
+    }
+    if (request.format && !["wav", "mp3", "pcm"].includes(request.format)) {
+      throw new Error(`Gemini 语音暂不支持输出格式：${request.format}`);
+    }
+    if (request.speed !== undefined && request.speed !== 1) {
+      throw new Error("当前 Gemini 语音接口不支持语速倍率参数，请在表演风格中描述节奏");
+    }
+    if (request.volume !== undefined || request.pitch !== undefined) {
+      throw new Error("当前 Gemini 语音接口不支持音量或音调数值参数");
+    }
 
     const spokenText = (request.text ?? request.prompt ?? "").trim();
     if (!spokenText) throw new Error("请输入待合成的文本");
-    const styleParts = [
+
+    const rawStyle = typeof request.other?.style === "string" ? request.other.style.trim() : "";
+    const extraStyle = [
+      rawStyle,
       request.text && request.prompt?.trim() ? request.prompt.trim() : "",
       request.emotion?.trim() ? `Emotion: ${request.emotion.trim()}` : "",
-      request.language?.trim() ? `Language: ${request.language.trim()}` : "",
-    ].filter(Boolean);
-    const fullText = styleParts.length ? `[${styleParts.join("; ")}]\n${spokenText}` : spokenText;
+    ].filter(Boolean).join("; ");
 
-    const voiceName = request.voice?.trim() || "Kore";
+    const part: Record<string, unknown> = { text: spokenText };
+    if (extraStyle) part.speechMetadata = { style: extraStyle };
+
+    const voiceName = (request.voice ?? (typeof request.other?.voice === "string" ? request.other.voice : "")).trim() || "Kore";
     const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(request.model)}:generateContent`;
     const response = await this.tool.fetch(endpoint, {
       method: "POST",
@@ -213,7 +276,7 @@ export default {
         "x-goog-api-key": apiKey,
       },
       body: JSON.stringify({
-        contents: [{ role: "user", parts: [{ text: fullText }] }],
+        contents: [{ role: "user", parts: [part] }],
         generationConfig: {
           responseModalities: ["AUDIO"],
           speechConfig: {
@@ -226,14 +289,19 @@ export default {
     });
 
     const payload = await response.json().catch(() => null) as {
-      candidates?: Array<{ content?: { parts?: Array<{ inlineData?: { mimeType?: string; data?: string } }> } }>;
+      candidates?: Array<{ finishReason?: string; content?: { parts?: Array<{ inlineData?: { mimeType?: string; data?: string } }> } }>;
       error?: unknown;
     } | null;
     if (!response.ok) {
       throw new Error(this.tool.errorMessage(payload ?? `Gemini 语音生成失败（HTTP ${response.status}）`) || `Gemini 语音生成失败（HTTP ${response.status}）`);
     }
 
-    const audioPart = payload?.candidates?.[0]?.content?.parts?.find(part => part.inlineData?.data && part.inlineData?.mimeType?.startsWith("audio/"));
+    const candidate = payload?.candidates?.[0];
+    if (candidate?.finishReason && candidate.finishReason !== "STOP") {
+      throw new Error(`Gemini 语音生成未正常完成（finishReason: ${candidate.finishReason}）`);
+    }
+
+    const audioPart = candidate?.content?.parts?.find(item => item.inlineData?.data && item.inlineData?.mimeType?.startsWith("audio/"));
     if (!audioPart?.inlineData?.data) throw new Error("Gemini 未返回音频数据");
 
     const rawBytes = Buffer.from(audioPart.inlineData.data, "base64");
@@ -241,9 +309,15 @@ export default {
 
     const mime = (audioPart.inlineData.mimeType ?? "").toLowerCase();
     let wavBytes: Uint8Array;
-    if (mime.includes("wav") && rawBytes.byteLength >= 44 && rawBytes.subarray(0, 4).toString("ascii") === "RIFF") {
+    if (mime.includes("wav")) {
+      if (rawBytes.byteLength < 44 || rawBytes.subarray(0, 4).toString("ascii") !== "RIFF" || rawBytes.subarray(8, 12).toString("ascii") !== "WAVE") {
+        throw new Error("Gemini 返回的 WAV 音频头无效");
+      }
       wavBytes = rawBytes;
     } else if (mime.includes("l16") || mime.includes("pcm")) {
+      if (request.format === "pcm" && !request.sampleRate) {
+        return [{ type: "binary", mediaType: "audio", data: rawBytes, mimeType: "audio/pcm" }];
+      }
       const rateMatch = /rate=(\d+)/i.exec(mime);
       const sampleRate = rateMatch ? Number(rateMatch[1]) : 24000;
       const header = Buffer.alloc(44);
@@ -262,11 +336,11 @@ export default {
       header.writeUInt32LE(rawBytes.byteLength, 40);
       wavBytes = Buffer.concat([header, rawBytes]);
     } else {
-      return [{ type: "binary", mediaType: "audio", data: rawBytes, mimeType: mime.split(";")[0] || "audio/wav" }];
+      throw new Error(`Gemini 返回了不支持的音频格式：${mime || "unknown"}`);
     }
 
-    const targetFormat = request.format === "mp3" ? "mp3" : request.format === "wav" || !request.format ? "wav" : undefined;
-    if (targetFormat && (targetFormat === "mp3" || request.sampleRate)) {
+    const targetFormat = request.format === "mp3" ? "mp3" : "wav";
+    if (targetFormat === "mp3" || request.sampleRate) {
       const converted = await this.tool.audio.convert(wavBytes, {
         format: targetFormat,
         ...(request.sampleRate ? { sampleRate: request.sampleRate } : {}),

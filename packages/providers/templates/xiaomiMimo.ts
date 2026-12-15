@@ -3,8 +3,8 @@
 export default {
   id: "xiaomiMimo",
   label: "Xiaomi MiMo",
-  version: "1.0.0",
-  readme: "Xiaomi MiMo TTS native audio provider (https://api.xiaomimimo.com/v1/chat/completions). Preserves exact narration text and supports standard TTS, voice design, and explicitly consented voice cloning.",
+  version: "1.1.0",
+  readme: "Xiaomi MiMo TTS native audio provider (https://api.xiaomimimo.com/v1/chat/completions). Preserves exact narration text via assistant role and performance style via user role. Voice design and voice clone remain disabled until independently qualified.",
   rules: [{
     type: "input",
     field: "apiKey",
@@ -28,22 +28,32 @@ export default {
         { title: "苏打", voice: "苏打" },
         { title: "白桦", voice: "白桦" },
       ],
-    },
-    {
-      id: "mimo-v2.5-tts-voicedesign",
-      label: "MiMo V2.5 TTS Voice Design",
-      type: "audio",
-    },
-    {
-      id: "mimo-v2.5-tts-voiceclone",
-      label: "MiMo V2.5 TTS Voice Clone",
-      type: "audio",
-      rules: [{
-        type: "switch",
-        field: "voiceCloneConsent",
-        title: "已取得说话人明确授权并同意复刻该音色",
-        value: false,
-      }],
+      rules: [
+        {
+          type: "select",
+          field: "voice",
+          title: "音色",
+          value: "mimo_default",
+          options: [
+            { label: "MiMo Default", value: "mimo_default" },
+            { label: "Chloe", value: "Chloe" },
+            { label: "Mia", value: "Mia" },
+            { label: "Milo", value: "Milo" },
+            { label: "Dean", value: "Dean" },
+            { label: "冰糖", value: "冰糖" },
+            { label: "茉莉", value: "茉莉" },
+            { label: "苏打", value: "苏打" },
+            { label: "白桦", value: "白桦" },
+          ],
+        },
+        {
+          type: "input",
+          field: "style",
+          title: "表演风格",
+          value: "",
+          props: { type: "textarea", rows: 2, placeholder: "如：克制、沉稳的电影旁白，自然发音，慢节奏" },
+        },
+      ],
     },
   ],
   async getPrice(this: ProviderContext<{ apiKey?: string }>) {
@@ -56,49 +66,40 @@ export default {
     this.signal?.throwIfAborted();
     const apiKey = typeof this.config.apiKey === "string" ? this.config.apiKey.trim() : "";
     if (!apiKey) throw new Error("请先配置 Xiaomi MiMo API Key");
-
-    if (!["mimo-v2.5-tts", "mimo-v2.5-tts-voicedesign", "mimo-v2.5-tts-voiceclone"].includes(request.model)) {
-      throw new Error(`不支持的 MiMo 语音模型：${request.model}`);
+    if (request.model !== "mimo-v2.5-tts") {
+      throw new Error(`当前仅启用 mimo-v2.5-tts，模型 ${request.model} 尚未通过生产准入验证`);
+    }
+    if (request.images?.length || request.audios?.length) {
+      throw new Error("mimo-v2.5-tts 不支持参考图片或参考音频");
+    }
+    if (request.format && !["wav", "mp3"].includes(request.format)) {
+      throw new Error(`MiMo 语音暂不支持输出格式：${request.format}`);
+    }
+    if (request.speed !== undefined && request.speed !== 1) {
+      throw new Error("当前 MiMo 语音接口不支持语速倍率参数，请在表演风格中描述节奏");
+    }
+    if (request.volume !== undefined || request.pitch !== undefined) {
+      throw new Error("当前 MiMo 语音接口不支持音量或音调数值参数");
     }
 
-    // Preserve exact narration text without automatic rewriting.
+    // Preserve exact narration text without automatic optimization.
     const narrationText = request.text ?? request.prompt;
     if (!narrationText || !narrationText.trim()) throw new Error("请输入待合成的文本");
 
+    const style = typeof request.other?.style === "string" ? request.other.style.trim() : "";
     const instructionParts = [
+      style,
       request.text && request.prompt?.trim() ? request.prompt.trim() : "",
-      typeof request.other?.style === "string" ? request.other.style.trim() : "",
       request.emotion?.trim() ? `Emotion: ${request.emotion.trim()}` : "",
-      request.language?.trim() ? `Language: ${request.language.trim()}` : "",
     ].filter(Boolean);
 
     const messages: Array<{ role: "user" | "assistant"; content: string }> = [];
     if (instructionParts.length) {
       messages.push({ role: "user", content: instructionParts.join("\n") });
-    } else if (request.model === "mimo-v2.5-tts-voicedesign") {
-      throw new Error("Voice Design 模型请在风格/表演提示词中描述目标音色特征");
     }
     messages.push({ role: "assistant", content: narrationText });
 
-    const audioConfig: Record<string, string> = { format: "wav" };
-    if (request.model === "mimo-v2.5-tts") {
-      audioConfig.voice = request.voice?.trim() || "mimo_default";
-    } else if (request.model === "mimo-v2.5-tts-voiceclone") {
-      if (request.other?.voiceCloneConsent !== true) {
-        throw new Error("使用音色复刻前必须明确确认已取得说话人授权");
-      }
-      const reference = request.audios?.[0];
-      if (!reference) throw new Error("Voice Clone 模型需要提供一段参考音频");
-      if (reference.type === "base64") {
-        const data = reference.data.startsWith("data:") ? reference.data : `data:${reference.mimeType};base64,${reference.data}`;
-        audioConfig.voice = data;
-      } else if (reference.type === "binary") {
-        audioConfig.voice = `data:${reference.mimeType};base64,${Buffer.from(reference.data).toString("base64")}`;
-      } else {
-        throw new Error("Voice Clone 参考音频仅支持本地已读取的 WAV/MP3 数据");
-      }
-    }
-
+    const voice = (request.voice ?? (typeof request.other?.voice === "string" ? request.other.voice : "")).trim() || "mimo_default";
     const response = await this.tool.fetch("https://api.xiaomimimo.com/v1/chat/completions", {
       method: "POST",
       signal: this.signal,
@@ -109,20 +110,25 @@ export default {
       body: JSON.stringify({
         model: request.model,
         messages,
-        audio: audioConfig,
+        audio: { format: "wav", voice },
         stream: false,
       }),
     });
 
     const payload = await response.json().catch(() => null) as {
-      choices?: Array<{ message?: { audio?: { data?: string } } }>;
+      choices?: Array<{ finish_reason?: string; message?: { audio?: { data?: string } } }>;
       error?: unknown;
     } | null;
     if (!response.ok) {
       throw new Error(this.tool.errorMessage(payload ?? `MiMo 语音生成失败（HTTP ${response.status}）`) || `MiMo 语音生成失败（HTTP ${response.status}）`);
     }
 
-    const audioBase64 = payload?.choices?.[0]?.message?.audio?.data;
+    const choice = payload?.choices?.[0];
+    if (choice?.finish_reason && !["stop", "completed"].includes(choice.finish_reason)) {
+      throw new Error(`MiMo 语音生成未正常完成（finish_reason: ${choice.finish_reason}）`);
+    }
+
+    const audioBase64 = choice?.message?.audio?.data;
     if (typeof audioBase64 !== "string" || !audioBase64.trim()) {
       throw new Error("MiMo 未返回有效的音频数据");
     }
