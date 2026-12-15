@@ -3,10 +3,12 @@ import { homedir } from "node:os";
 import { basename, dirname, join, relative, resolve } from "node:path";
 import { access, constants, lstat, mkdir, readFile, realpath, rm, stat, writeAtomic } from "@toonflow/file";
 import { connectMcpServer } from "@toonflow/mcp/client";
+import type { z } from "zod";
 import type { ProviderBalance, ProviderPrice, ProviderPriceRequest, ProviderTaskData, ProviderTools } from "@toonflow/providers";
 import conf from "@/utils/conf";
 import { getRuntimePlatform } from "@/lib/platform";
 import { createMediaTools } from "@/utils/media/provider";
+import { getStatus as getFfmpegStatus } from "@/utils/ffmpeg";
 import { detectMimeType } from "@/utils/media/priceReference";
 import { isWithin } from "@/utils/workspace/files";
 import { isEnabled as isMultiTenantEnabled } from "@/utils/multiTenant/mode";
@@ -15,14 +17,36 @@ export const googleFlowProviderId = "googleFlow";
 const googleFlowVersion = "1.0.0";
 const maxMediaSize = 100 * 1024 * 1024;
 const allowedImageMimeTypes = new Set(["image/png", "image/jpeg", "image/webp"]);
+const allowedVideoMimeTypes = new Set(["video/mp4", "video/quicktime", "video/webm"]);
 const allowedImageRatios = ["1:1", "9:16", "16:9", "4:3", "3:4"];
+const allowedVideoRatios = ["9:16", "16:9"];
+const veoLiteDurations = [4, 6, 8];
+const omniFlashDurations = [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15];
+const flowDefaultResolution = "Flow default";
+const maxCreditsRule = {
+  type: "inputNumber",
+  field: "maxCredits",
+  title: "最大积分上限 (max_credits)",
+  value: null,
+  props: { min: 0, step: 1, precision: 0, placeholder: "必填，例如 20" },
+};
 const defaultGflowPaths = [
   join(homedir(), ".local", "bin", "gflow"),
   "/usr/local/bin/gflow",
   "/usr/bin/gflow",
 ];
 
-const googleFlowModels = [
+type GoogleFlowModel = {
+  id: string;
+  label: string;
+  type: "image" | "video";
+  mode: ("text" | "singleImage")[];
+  imageRatios?: string[];
+  durationResolutionMap?: { duration: number[]; resolution: string[]; ratio?: string[] }[];
+  rules?: (ProviderFormRule & Record<string, z.JSONType>)[];
+};
+
+const googleFlowModels: GoogleFlowModel[] = [
   {
     id: "nano2",
     label: "Nano Banana 2.1",
@@ -43,6 +67,30 @@ const googleFlowModels = [
     type: "image" as const,
     mode: ["text" as const],
     imageRatios: allowedImageRatios,
+  },
+  {
+    id: "veo_3_1_lite",
+    label: "Veo 3.1 Lite",
+    type: "video" as const,
+    mode: ["text" as const, "singleImage" as const],
+    durationResolutionMap: [{ duration: veoLiteDurations, resolution: [flowDefaultResolution], ratio: allowedVideoRatios }],
+    rules: [maxCreditsRule],
+  },
+  {
+    id: "veo_3_1_lite_lower_priority",
+    label: "Veo 3.1 Lite (Low Priority)",
+    type: "video" as const,
+    mode: ["text" as const, "singleImage" as const],
+    durationResolutionMap: [{ duration: veoLiteDurations, resolution: [flowDefaultResolution], ratio: allowedVideoRatios }],
+    rules: [maxCreditsRule],
+  },
+  {
+    id: "omni_1_2_flash",
+    label: "Omni 1.2 Flash",
+    type: "video" as const,
+    mode: ["text" as const, "singleImage" as const],
+    durationResolutionMap: [{ duration: omniFlashDurations, resolution: ["360p", "720p"], ratio: allowedVideoRatios }],
+    rules: [maxCreditsRule],
   },
 ];
 
@@ -191,6 +239,68 @@ export async function cleanupGoogleFlowStaging(stagingId: string) {
   await rm(dir, { recursive: true, force: true });
 }
 
+async function probeVideoPlayable(path: string, signal?: AbortSignal) {
+  const status = await getFfmpegStatus().catch(() => null);
+  const ffprobePath = status && !status.tools.ffprobe.error ? status.tools.ffprobe.path : null;
+  if (!ffprobePath) return;
+  const proc = Bun.spawn([ffprobePath, "-v", "error", "-show_entries", "format=duration", "-show_entries", "stream=codec_type,width,height", "-of", "json", path], {
+    stdout: "pipe",
+    stderr: "pipe",
+    windowsHide: true,
+  });
+  const onAbort = () => { proc.kill("SIGKILL"); };
+  signal?.addEventListener("abort", onAbort, { once: true });
+  try {
+    const [stdout, exitCode] = await Promise.all([new Response(proc.stdout).text(), proc.exited]);
+    if (exitCode !== 0) fail("Google Flow 输出视频无法通过 FFprobe 解码校验", 502);
+    const parsed = JSON.parse(stdout) as { format?: { duration?: string }; streams?: { codec_type?: string; width?: number; height?: number }[] };
+    const videoStream = parsed.streams?.find(s => s.codec_type === "video");
+    const duration = Number(parsed.format?.duration ?? 0);
+    if (!videoStream || !(videoStream.width && videoStream.width > 0 && videoStream.height && videoStream.height > 0) || !(duration > 0)) {
+      fail("Google Flow 输出视频缺少有效的视频流或时长元数据", 502);
+    }
+  } finally {
+    signal?.removeEventListener("abort", onAbort);
+  }
+}
+
+async function readStagedVideo(stagingDir: string, filePath: string, signal?: AbortSignal): Promise<Extract<MediaAsset, { type: "binary" }> | null> {
+  const resolved = resolve(stagingDir, filePath);
+  if (!isWithin(stagingDir, resolved)) fail("Google Flow 输出路径越界", 403);
+  const info = await lstat(resolved).catch((err: NodeJS.ErrnoException) => {
+    if (err.code === "ENOENT") return null;
+    throw err;
+  });
+  if (!info) return null;
+  if (info.isSymbolicLink() || !info.isFile()) fail("Google Flow 输出文件不能是符号链接", 403);
+  if (!info.size || info.size > maxMediaSize) fail("Google Flow 输出视频为空或超过 100 MB");
+  const actual = await realpath(resolved);
+  if (!isWithin(stagingDir, actual)) fail("Google Flow 输出路径越界", 403);
+  const bytes = await readFile(actual);
+  const mimeType = detectMimeType(bytes, "");
+  if (!allowedVideoMimeTypes.has(mimeType)) fail(`Google Flow 输出视频格式不受支持：${mimeType}`);
+  if (mimeType === "video/mp4" && (!bytes.includes(Buffer.from("ftyp")) || !bytes.includes(Buffer.from("moov")))) {
+    fail("Google Flow 输出 MP4 容器结构不完整（缺少 ftyp/moov）", 502);
+  }
+  await probeVideoPlayable(actual, signal);
+  return { type: "binary", mediaType: "video", data: bytes, mimeType };
+}
+
+async function stageInitialImage(stagingDir: string, image: MediaInput): Promise<string> {
+  const bytes = image.type === "base64"
+    ? Buffer.from(image.data.replace(/^data:[^;]+;base64,/, ""), "base64")
+    : image.type === "binary" ? Buffer.from(image.data) : null;
+  if (!bytes || !bytes.byteLength || bytes.byteLength > maxMediaSize) fail("首帧参考图无效或超过 100 MB");
+  const mimeType = detectMimeType(bytes, image.mimeType ?? "");
+  if (!allowedImageMimeTypes.has(mimeType)) fail(`首帧参考图格式不受支持：${mimeType}`);
+  const meta = await createMediaTools().inspectImage({ type: "binary", data: bytes, mimeType }).catch(() => null);
+  if (!meta || meta.width <= 0 || meta.height <= 0) fail("首帧参考图解码或尺寸校验失败");
+  const ext = mimeType === "image/png" ? "png" : mimeType === "image/webp" ? "webp" : "jpg";
+  const target = join(stagingDir, `initial_frame.${ext}`);
+  await writeAtomic(target, bytes, { exclusive: true });
+  return target;
+}
+
 function buildMcpEnv(config: GoogleFlowConfig, stagingDir?: string) {
   const env: Record<string, string> = {};
   if (process.env.PATH) env.PATH = process.env.PATH;
@@ -252,7 +362,8 @@ export async function inspectGoogleFlowReadOnly(signal?: AbortSignal) {
 }
 
 function validateImageRequest(request: ImageRequest) {
-  if (!googleFlowModels.some(model => model.id === request.model)) fail(`Google Flow 不支持模型 ${request.model}`);
+  const model = googleFlowModels.find(item => item.id === request.model && item.type === "image");
+  if (!model) fail(`Google Flow 不支持图片模型 ${request.model}`);
   if (request.mask) fail("Google Flow 不支持局部重绘遮罩（mask）");
   if (request.images?.length) fail("Google Flow GF-1 仅支持文生图；参考图生图将在 GF-2 后开放");
   if (request.n !== undefined && request.n !== 1) fail("Google Flow GF-1 每次仅支持生成 1 张图片");
@@ -260,6 +371,49 @@ function validateImageRequest(request: ImageRequest) {
   const ratio = request.ratio || "1:1";
   if (!allowedImageRatios.includes(ratio)) fail(`Google Flow 不支持画幅比例 ${ratio}`);
   return { model: request.model, aspect: ratio };
+}
+
+function parseMaxCredits(value: unknown) {
+  if (typeof value === "number" && Number.isInteger(value) && value >= 0) return value;
+  if (typeof value === "string" && /^\d+$/.test(value.trim())) return Number(value.trim());
+  return null;
+}
+
+function validateVideoRequest(request: VideoRequest, requireCreditCap: boolean) {
+  const model = googleFlowModels.find(item => item.id === request.model && item.type === "video");
+  if (!model) fail(`Google Flow 不支持视频模型 ${request.model}`);
+  if (request.videos?.length || request.audios?.length || request.lastFrame) {
+    fail("Google Flow GF-3 仅支持文生视频与单图生视频，不支持参考视频、参考音频或尾帧");
+  }
+  if (request.images && request.images.length > 1) {
+    fail("Google Flow GF-3 仅支持单张首帧图片，不支持多图参考");
+  }
+  if (request.generateAudio !== undefined) {
+    fail("Google Flow 视频模型不支持自定义音频生成开关（generateAudio）");
+  }
+  const initialImage = request.firstFrame ?? request.images?.[0];
+  if (request.mode === "singleImage" && !initialImage) fail("单图生视频模式需要提供一张首帧图片");
+  if (request.mode === "text" && initialImage) fail("文生视频模式不能附带参考图片");
+  const aspect = request.ratio || "9:16";
+  if (!allowedVideoRatios.includes(aspect)) fail(`Google Flow 视频不支持画幅比例 ${aspect}`);
+  const allowedDurations = model.id === "omni_1_2_flash" ? omniFlashDurations : veoLiteDurations;
+  if (request.duration !== undefined && !allowedDurations.includes(request.duration)) {
+    fail(`模型 ${model.label} 不支持 ${request.duration} 秒时长`);
+  }
+  let resolution: string | undefined;
+  if (model.id === "omni_1_2_flash") {
+    if (request.resolution && !["360p", "720p"].includes(request.resolution)) {
+      fail(`Omni 1.2 Flash 仅支持 360p 或 720p 分辨率，不支持 ${request.resolution}`);
+    }
+    resolution = request.resolution || undefined;
+  } else if (request.resolution && request.resolution !== flowDefaultResolution) {
+    fail(`${model.label} 由 Flow 自动控制分辨率，不支持手动指定 ${request.resolution}`);
+  }
+  const maxCredits = parseMaxCredits(request.other?.maxCredits);
+  if (requireCreditCap && maxCredits === null) {
+    fail("请先在模型设置中填写「最大积分上限 (max_credits)」（非负整数）以防止超额扣费");
+  }
+  return { model: model.id, aspect, duration: request.duration, resolution, initialImage, maxCredits };
 }
 
 export function createGoogleFlowRuntimeProvider(
@@ -314,12 +468,21 @@ export function createGoogleFlowRuntimeProvider(
     },
     getPrice: async (request: ProviderPriceRequest): Promise<ProviderPrice | null> => {
       assertLocalReadOnlyAccess();
-      if (request.type !== "image") return null;
-      validateImageRequest(request as ImageRequest);
-      return {
-        price: "0 Flow credits (daily image quota)",
-        tips: "0 Flow credits under current image policy; daily image quota applies (remaining quota unknown).",
-      };
+      if (request.type === "image") {
+        validateImageRequest(request as ImageRequest);
+        return {
+          price: "0 Flow credits (daily image quota)",
+          tips: "0 Flow credits under current image policy; daily image quota applies (remaining quota unknown).",
+        };
+      }
+      if (request.type === "video") {
+        validateVideoRequest(request as VideoRequest, false);
+        return {
+          price: "按 Flow 实时报价扣费",
+          tips: "提交前由 gflow 按 maxCredits 硬上限校验；未知费用不视作 0，受账号 Veo 积分余额限制。",
+        };
+      }
+      return null;
     },
     generateImage: async (request: ImageRequest): Promise<MediaAsset[]> => {
       if (!isGoogleFlowEnabled()) fail("Google Flow (Local) 尚未启用或当前环境不支持", 403);
@@ -370,20 +533,91 @@ export function createGoogleFlowRuntimeProvider(
         throw error;
       }
     },
-    generateVideo: undefined as ((request: VideoRequest) => Promise<MediaAsset[]>) | undefined,
+    generateVideo: async (request: VideoRequest): Promise<MediaAsset[]> => {
+      if (!isGoogleFlowEnabled()) fail("Google Flow (Local) 尚未启用或当前环境不支持", 403);
+      if (!isGoogleFlowGenerationAuthorized()) {
+        fail("Google Flow 自动生成当前已锁定，需先完成上游访问许可确认与 GF-2/GF-3 授权", 403);
+      }
+      const { model, aspect, duration, resolution, initialImage, maxCredits } = validateVideoRequest(request, true);
+      const stagingId = randomUUID();
+      const stagingDir = await ensureStagingDir(stagingId);
+      onStaging?.(stagingId);
+      const outFile = "output.mp4";
+      await saveTaskData?.({ stage: "submitting", mediaType: "video", stagingId, outFile, model, aspect });
+      let generated = false;
+      try {
+        const initialFramePath = initialImage ? await stageInitialImage(stagingDir, initialImage) : undefined;
+        await withGflowMcp({ spend: true, stagingDir, signal }, async callTool => {
+          const reply = await callTool("gflow_generate_video", {
+            prompt: request.prompt,
+            mode: initialFramePath ? "i2v" : "t2v",
+            model,
+            aspect,
+            count: 1,
+            max_credits: maxCredits,
+            out_file: outFile,
+            wait: true,
+            ...(duration !== undefined ? { duration } : {}),
+            ...(resolution !== undefined ? { resolution } : {}),
+            ...(initialFramePath ? { initial_frame: initialFramePath } : {}),
+          });
+          const mediaId = typeof reply.media_id === "string" ? reply.media_id : undefined;
+          if (mediaId) await saveTaskData?.({ stage: "generated", mediaType: "video", stagingId, outFile, model, aspect, mediaId });
+          const files = Array.isArray(reply.files) ? reply.files.filter((item): item is string => typeof item === "string") : [];
+          const candidatePath = files[0] ? (relative(stagingDir, resolve(stagingDir, files[0])).startsWith("..") ? outFile : files[0]) : outFile;
+          if (candidatePath !== outFile) {
+            const asset = await readStagedVideo(stagingDir, candidatePath, signal);
+            if (asset) {
+              await writeAtomic(join(stagingDir, outFile), asset.data);
+              generated = true;
+              return;
+            }
+          }
+          const direct = await readStagedVideo(stagingDir, outFile, signal);
+          if (!direct) fail("Google Flow 未生成有效的本地视频文件", 502);
+          generated = true;
+        });
+        const asset = await readStagedVideo(stagingDir, outFile, signal);
+        if (!asset) fail("Google Flow 暂存视频校验失败", 502);
+        await saveTaskData?.({ stage: "staged", mediaType: "video", stagingId, outFile, model, aspect });
+        if (!saveTaskData) await rm(stagingDir, { recursive: true, force: true }).catch(() => {});
+        return [asset];
+      } catch (error) {
+        if (!generated) {
+          const existing = await readStagedVideo(stagingDir, outFile, signal).catch(() => null);
+          if (!existing) await rm(stagingDir, { recursive: true, force: true }).catch(() => {});
+        }
+        throw error;
+      }
+    },
     generateAudio: undefined as ((request: AudioRequest) => Promise<MediaAsset[]>) | undefined,
     resumeTask: async (data: ProviderTaskData): Promise<MediaAsset[]> => {
       assertLocalReadOnlyAccess();
       const stagingId = typeof data.stagingId === "string" ? data.stagingId : "";
-      const outFile = typeof data.outFile === "string" ? data.outFile : "output.png";
+      const mediaType = data.mediaType === "video" ? "video" : "image";
+      const outFile = typeof data.outFile === "string" ? data.outFile : mediaType === "video" ? "output.mp4" : "output.png";
       if (!stagingId) fail("Google Flow 任务缺少暂存记录，无法确认上游状态；已禁止自动重提", 400, "MEDIA_TASK_FAILED");
       onStaging?.(stagingId);
       const stagingDir = await ensureStagingDir(stagingId);
-      const staged = await readStagedImage(stagingDir, outFile);
-      if (!staged) {
-        fail("Google Flow 本地暂存结果缺失，无法确认上游是否已完成或消耗配额；为避免重复生成，已禁止自动重提", 409, "MEDIA_TASK_FAILED");
+      const staged = mediaType === "video"
+        ? await readStagedVideo(stagingDir, outFile, signal)
+        : await readStagedImage(stagingDir, outFile);
+      if (staged) return [staged];
+      const mediaId = typeof data.mediaId === "string" ? data.mediaId : "";
+      if (mediaType === "video" && mediaId) {
+        await withGflowMcp({ spend: false, stagingDir, signal }, async callTool => {
+          const reply = await callTool("gflow_download_media", { media_id: mediaId, out_dir: stagingDir });
+          const files = Array.isArray(reply.files) ? reply.files.filter((item): item is string => typeof item === "string") : [];
+          const downloadedPath = files[0] ?? reply.file;
+          if (typeof downloadedPath === "string") {
+            const downloaded = await readStagedVideo(stagingDir, downloadedPath, signal);
+            if (downloaded) await writeAtomic(join(stagingDir, outFile), downloaded.data);
+          }
+        });
+        const recovered = await readStagedVideo(stagingDir, outFile, signal);
+        if (recovered) return [recovered];
       }
-      return [staged];
+      fail("Google Flow 本地暂存结果缺失，无法确认上游是否已完成或消耗配额；为避免重复生成，已禁止自动重提", 409, "MEDIA_TASK_FAILED");
     },
   };
 }
