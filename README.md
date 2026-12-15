@@ -1,5 +1,9 @@
 <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&customColorList=6,11,20&height=200&section=header&text=Toonflow&fontSize=90&fontColor=ffffff&animation=fadeIn&fontAlignY=50" alt="Toonflow" width="100%" />
 
+## Particularidades de este fork LATAM
+
+Este fork mantiene instrucciones de colaboración y producción en español, reutiliza las decisiones confirmadas del proyecto y usa el lienzo nativo como ruta de producción predeterminada. Las herramientas nativas directas requieren elección explícita; toda generación exige autorización de la solicitud completa y sus topes de consumo. Google Flow MCP en modo `--no-spend` se limita a sus operaciones permitidas y no sustituye la generación nativa. Los acuerdos y normas de `.agent/` delimitan el trabajo multiinquilino; no implican que toda la planificación esté implementada.
+
 <p>
   <a href="https://github.com/HBAI-Ltd/Toonflow-app">
     <img src="https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub" />

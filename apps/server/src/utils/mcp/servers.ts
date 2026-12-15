@@ -222,7 +222,7 @@ function isNonSpendingGoogleFlowMcp(server: SavedMcpServer) {
 }
 
 const googleFlowMcpGuideline =
-  "El MCP de Google Flow configurado sin consumo se usa para consultar capacidades, disponibilidad, saldo y el resto de operaciones permitidas por sus herramientas. Para generar imágenes o vídeos, usa el proveedor nativo de Toonflow mediante las funciones registradas del nodo de generación. Si el proveedor no está disponible o está bloqueado, informa del impedimento y detén la generación. No busques una vía alternativa que eluda la autorización, el límite de consumo o el registro de tareas.";
+  "El MCP de Google Flow configurado sin consumo se usa para consultar capacidades, disponibilidad, saldo y el resto de operaciones permitidas por sus herramientas. Para generar imágenes o vídeos, usa el proveedor nativo de Toonflow por defecto mediante las funciones registradas del nodo de generación; también se admiten herramientas nativas directas cuando el usuario las autorice explícitamente, con la misma solicitud completa y topes. Si el proveedor no está disponible o está bloqueado, informa del impedimento y detén la generación. No busques una vía alternativa que eluda la autorización, el límite de consumo o el registro de tareas.";
 
 export async function createMcpAgentTools(): Promise<ToolDefinition[]> {
   const servers = conf.get("mcpServers", []).filter(server => server.enabled);
@@ -233,12 +233,12 @@ export async function createMcpAgentTools(): Promise<ToolDefinition[]> {
       const definitions = await readTools(connection);
       serverStates.set(server.id, { status: "connected", toolCount: definitions.length });
       const guideline = isNonSpendingGoogleFlowMcp(server) ? [googleFlowMcpGuideline] : undefined;
-      // ACT: 指南只挂在首个工具上；buildSystemPrompt 仍按文本去重，不会重复注入。
-      return definitions.map((definition, index): ToolDefinition => ({
+      // ACT: Cada herramienta conserva la guía tras el filtrado de equipos; buildSystemPrompt ya deduplica el texto.
+      return definitions.map((definition): ToolDefinition => ({
         name: toolName(server.id, definition.name),
         label: `${server.name} · ${definition.title ?? definition.name}`,
         description: `[MCP: ${server.name}] ${definition.description ?? definition.name}`,
-        promptGuidelines: index === 0 ? guideline : undefined,
+        promptGuidelines: guideline,
         parameters: definition.inputSchema,
         async execute(_id, args, signal) {
           signal?.throwIfAborted();

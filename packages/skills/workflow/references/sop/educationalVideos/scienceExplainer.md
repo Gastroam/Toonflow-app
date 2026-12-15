@@ -11,7 +11,7 @@ Se entrega **una cadena de explicación que se puede repetir**: fenómeno → po
 
 ## 2. Preguntas de arranque
 
-Una a la vez; a cada una, dos opciones concretas.
+Pregunta solo lo pendiente y agrupa lo relacionado; reutiliza decisiones del proyecto y delegaciones explícitas.
 
 1. **¿Qué malentendido concreto se corrige?** "«El caldo de huesos aporta calcio» o «el agua del día siguiente causa cáncer»" — un malentendido, un video.
 2. **¿Para quién?** "¿Alguien sin bases o alguien con algo de conocimiento pero que lo recuerda mal?" — Decide si la primera frase entra por el sentido común o por el contraejemplo.
@@ -86,7 +86,7 @@ De esta categoría no se usan: historia y dramaturgia, y los grupos de actuació
 | S3 | Primero los activos gráficos (esquemas ≥2, gráficas, plantillas de tarjetas) | Activos adoptados |
 | S4 | Un plano, una información; planos de esquema y de rodaje alternados; una imagen no pasa de10 s | Prompts de storyboard |
 | S5 | Planos de demostración → planos de explicación → ensamblaje | Montaje inicial |
-| S6 | Locución, subtítulos, tarjeta de conclusión | Versión mezclada |
+| S6 | Mezcla de locución, subtítulos, tarjeta de conclusión; la voz autorizada puede prepararse antes de S4–S5 como reloj maestro | Versión mezclada |
 | S7 | Lista del punto8 + prueba de transmisión (que alguien la vea y la cuente con sus palabras; anotar qué eslabón faltó) | Pieza final |
 
 ## 8. Lista de verificación

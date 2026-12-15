@@ -1,12 +1,12 @@
 # Preferencias
 
-Este archivo ofrece **valores sugeridos y descripciones de campos**, no preferencias ya en vigor; las costumbres de un proyecto concreto se confirman elemento por elemento con el usuario y solo entonces se escriben en el `AGENTS.md` del directorio del proyecto. Las reglas generales están en `SKILL.md` y en `references/sop/`.
+Este archivo ofrece **valores sugeridos y descripciones de campos**, no preferencias ya en vigor; las decisiones explícitas existentes se reutilizan sin reconfirmación; solo las pendientes se consultan y después se escriben en el `AGENTS.md` del directorio del proyecto. Las reglas generales están en `SKILL.md` y en `references/sop/`.
 
 ## Dónde se guarda
 
 Este archivo contiene **valores sugeridos y descripciones de campos**. Las preferencias del proyecto concreto se escriben en el **`AGENTS.md` del directorio del proyecto** (al mismo nivel que el lienzo); no se escriben de vuelta en este archivo.
 
-En el AGENTS.md hay siempre cuatro secciones: estilo visual, modelo, formato y preferencias de producción.
+La plantilla ofrece cuatro secciones: estilo visual, modelo, formato y preferencias de producción. Conserva los identificadores existentes (`画风`, `模型`, `画幅`, `生产偏好`) y sus títulos traducidos; reutiliza también las preferencias confirmadas en secciones personalizadas. No renombres ni dupliques secciones para adaptar un proyecto a esta plantilla.
 
 ```markdown
 # AGENTS
@@ -37,7 +37,7 @@ Conserva el resto de contenido que el usuario ya hubiera escrito en el AGENTS.md
 
 ## Reglas de modelos y prompts
 
-Descubre siempre los proveedores y modelos reales del nodo mediante `node:getConfig` antes de proponer opciones (no asumas modelos comerciales ni de marketplace por defecto):
+Reutiliza el catálogo vigente ya consultado; si falta o cambió, descubre los proveedores y modelos reales del nodo mediante `node:getConfig` antes de proponer opciones (no asumas modelos comerciales ni de marketplace por defecto):
 
 | Estado (`readiness`) | Cómo presentarlo al usuario |
 |---|---|
@@ -68,8 +68,8 @@ Formas comunes (valores de partida, no una norma): vertical 9:16 y 6:7, horizont
 ## Cómo se usa
 
 - Antes de empezar, lee el AGENTS.md del proyecto; si no existe, crea una plantilla **por confirmar** sin rellenar valores por defecto.
-- **No se permiten valores por defecto silenciosos.** Las tres cosas (modelo, formato, organización de recursos y lienzo) se preguntan una a una; lo que el usuario ya haya aclarado se repite para confirmarlo y con eso vale como pregunta; se confirma y anota de una en una, y lo no confirmado se escribe «por confirmar». Solo si dice «hazlo como tú veas» se anota el valor sugerido, explicando qué se eligió y que se puede descartar; esa frase solo afecta a la pregunta en curso, la siguiente se pregunta con normalidad.
-- Lo que falte o no te cuadre, pregúntalo de uno en uno; no lances cinco de una vez.
+- Reutiliza las decisiones explícitas de la conversación y del proyecto. Pregunta solo las pendientes necesarias, agrupando las relacionadas. Registra las elecciones delegadas dentro de su alcance y deja el resto «por confirmar»; la delegación creativa no autoriza consumo.
+- No bloquees guion, storyboard ni planificación autorizados por preferencias que solo afecten a generación posterior.
 - Prioridad: lo que el usuario diga explícitamente en el momento > estas preferencias > los valores por defecto de la metodología.
 - Si el usuario cambia de método: primero trabaja con el nuevo, cuando termines cambia esta línea y anota la fecha.
 - No escribas aquí contenido del proyecto, tramas ni decisiones puntuales. Aquí solo se anotan costumbres que se repetirán.
@@ -121,7 +121,7 @@ Biblioteca de recursos: los recursos entran primero a la biblioteca y se guarda 
 
 ## 7. Preferencias sugeridas: cortometraje y drama animado (en vigor tras confirmarlas)
 
-Lo siguiente es solo una sugerencia, no está en vigor; pregúntalo punto por punto y, cuando el usuario asienta, escríbelo en el AGENTS.md:
+Lo siguiente es solo una sugerencia, no está en vigor; consulta solo lo pendiente y, cuando el usuario lo apruebe, escríbelo en el AGENTS.md:
 
 1. Todo en un lienzo: el nodo de estilo visual arriba, la zona de recursos dividida en personajes, escenarios y utilería, y un bloque por episodio.
 2. Cuando un recurso esté terminado entra primero a la biblioteca; en el lienzo queda la referencia.
@@ -144,8 +144,8 @@ En el AGENTS.md se lista con frases cortas, sin tablas largas. Al cambiar algo, 
 
 ```markdown
 ## 模型 (Modelo)
-- Imágenes: ToonFlow imagen todoterreno más reciente, resolución mínima
-- Vídeo: ToonFlow Seedance más reciente, resolución mínima
+- Imágenes: (proveedor, modelo y parámetros explícitamente confirmados; pendiente si no los hay)
+- Vídeo: (proveedor, modelo y parámetros explícitamente confirmados; pendiente si no los hay)
 
 ## 画幅 (Formato)
 - Formato principal: vertical / horizontal
