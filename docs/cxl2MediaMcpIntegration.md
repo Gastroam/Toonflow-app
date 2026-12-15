@@ -113,3 +113,23 @@
 - **Google Flow MCP:** Connected and disconnected cleanly via `connectMcpServer()` using `gflow mcp run --no-spend` (`0.116.0`), discovering 28 tools and executing `gflow_auth_status`, `gflow_list_models`, and `gflow_list_projects` without spending credits.
 - **Google Stitch / ComfyUI / Audio APIs:** Endpoint reachability verified (`stitch_mcp=400`, `elevenlabs_mcp=401`, `comfyui_8188=UNREACHABLE`); API keys (`STITCH_API_KEY`, `GEMINI_API_KEY`, `MIMO_API_KEY`, `ELEVENLABS_API_KEY`) are currently unset in the environment.
 - **No runtime source files modified; zero generation credits spent.**
+
+---
+
+## 7. CXL-2.B.2 (Gate F0 / F1.0) — Google Flow Native Image Provider Disposition
+
+### 7.1 Technical Feasibility (Accepted at Gate F0)
+- **Evaluated interfaces in `gflow-cli` `0.116.0`:**
+  1. `gflow serve` local OpenAI-compatible HTTP API (`POST /v1/images/generations`, `POST /v1/images/edits`, `GET /v1/models`, `b64_json` responses, loopback `127.0.0.1` default, optional `GFLOW_DAEMON_TOKEN` Bearer auth).
+  2. `gflow mcp run` (kept in `--no-spend` mode for agent safety).
+  3. `gflow image gen` CLI (`this.tool.terminal`, desktop-only).
+- **Flow image model matrix (`gflow models --json`):**
+  - `NARWHAL` (`nano2`, Nano Banana 2.1, `ref_cap: 10`), `BELUGA_THINKING_MED` (`nano3`, Nano Banana 3, `ref_cap: 14`), `HARBOR_SEAL` (`nano2-lite`, Nano Banana 2 Lite, `ref_cap: 3`), `GEM_PIX_2` (`nano-pro`, Nano Banana Pro, `ref_cap: 10`), `IMAGEN_3_5` (`image4`, `ref_cap: 3`, exit `36` on `flow.google.com`).
+  - Native resolution `1K`, 5 aspect ratios (`9:16`, `16:9`, `1:1`, `4:3`, `3:4`); `2k`/`4k` upscaling is separate (`gflow image upscale` via `batchexecute` `SPrCad`, 4K Ultra-tier-gated).
+- **Known operational limitations:** `cancel.server: "no"`, `idempotent_submit: "no"`, no mask editing, no streaming, and per-model daily image quotas are not readable (`credits.balance` `992` applies to Veo video credits only).
+
+### 7.2 F1.0 Permitted-Use Assessment & Block Decision
+- **Distinction between technical feasibility and permitted access:** Google Flow does **not** provide an official public generation API. `gflow-cli` (`0.116.0`) documents (`gflow docs account-safety`, `image-upscale-recon`) that it automates `flow.google.com` using reverse-engineered `batchexecute` RPCs, headless Chrome reCAPTCHA token minting, and randomized interaction timing, carrying explicit WAF/reCAPTCHA (`WafRejectionError`, `PUBLIC_ERROR_UNUSUAL_ACTIVITY`, exit `10`) and account-terms risk.
+- **Decision (F1.0):** Permitted upstream access without circumventing protective measures **cannot be established** from community-tool documentation alone. Therefore, **automated Google Flow image generation (`googleFlow.ts`) remains BLOCKED** in Toonflow.
+- **Approved workflow:** Keep `googleFlow` MCP strictly in read-only `--no-spend` mode, use **manual Google Flow asset import** (download from Flow's official web UI -> import via Toonflow workspace/asset management), and use the official **`geminiMedia`** (`x-goog-api-key`) and **`xiaomiMimo`** providers for automated native generation.
+
