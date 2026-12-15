@@ -16,6 +16,7 @@ import type { ProviderSources } from "@/utils/channel/types";
 import { convertAudio } from "@/utils/media/audioProcessor";
 import { createWorkspaceFfmpeg } from "@/utils/ffmpeg";
 import { lockWorkspaceFiles, writeWorkspaceFile } from "@/utils/workspace/files";
+import { googleFlowProviderId, googleFlowProviderMetadata } from "@/utils/media/googleFlow";
 
 type Expression = Extract<ReturnType<typeof parseExpression>, { type: "ParenthesizedExpression" }>["expression"];
 type ObjectExpression = Extract<Expression, { type: "ObjectExpression" }>;
@@ -144,7 +145,7 @@ function parseTaskData(value: unknown, config: Record<string, unknown>): Provide
   return data;
 }
 
-function createMediaTools(fetcher: typeof fetch = fetch): ProviderTools["media"] {
+export function createMediaTools(fetcher: typeof fetch = fetch): ProviderTools["media"] {
   async function bytes(input: MediaInput) {
     if (input.type === "base64") return Buffer.from(input.data.replace(/^data:[^;]+;base64,/, ""), "base64");
     if (input.type === "binary") return Buffer.from(input.data);
@@ -434,6 +435,10 @@ async function readProvider(path: string, fileName: string) {
 
 export async function getMediaProvider(id: string) {
   if (!providerIdSchema.safeParse(id).success) invalid("供应商 ID 无效");
+  if (id.toLowerCase() === "googleflow") {
+    if (isEnabled() || !getRuntimePlatform().local) invalid("googleFlow 仅支持本机桌面端使用", 403);
+    return { ...googleFlowProviderMetadata(), source: "" };
+  }
   const path = await directory();
   if (!path) invalid("请先在媒体模型设置中添加供应商", 404);
   const current = await readProvider(path, `${id}.ts`).catch((error: NodeJS.ErrnoException) => {
@@ -446,6 +451,7 @@ export async function getMediaProvider(id: string) {
 export async function getMediaProviderSource(fileName: string) {
   if (!mediaProviderFileSchema.safeParse(fileName).success) invalid("供应商文件名无效");
   if (fileName.toLowerCase() === "toonflow.ts") invalid("Toonflow 供应商由账号与余额管理，请在账号页刷新");
+  if (fileName.toLowerCase() === "googleflow.ts") invalid("googleFlow 为本机受信任内置供应商，不支持查看或编辑代码", 403);
   const path = await directory();
   if (!path) invalid("供应商文件不存在", 404);
   return readProvider(path, fileName).catch((error: NodeJS.ErrnoException) => {
@@ -456,9 +462,7 @@ export async function getMediaProviderSource(fileName: string) {
 
 export async function listMediaProviders() {
   const path = await directory();
-  if (!path) return [];
-  const files = await readdir(path, { withFileTypes: true });
-  return Promise.all(files.filter(file => file.isFile() && mediaProviderFileSchema.safeParse(file.name).success)
+  const list = !path ? [] : await Promise.all((await readdir(path, { withFileTypes: true })).filter(file => file.isFile() && mediaProviderFileSchema.safeParse(file.name).success)
     .sort((left, right) => left.name.localeCompare(right.name)).map(async file => {
       let current = { fileName: file.name, id: file.name.slice(0, -3), source: "", revision: "" };
       try {
@@ -470,12 +474,17 @@ export async function listMediaProviders() {
         return { ...file, label: current.id, version: "", readme: "", rules: [], models: [], loadError: translateMessage(error instanceof Error ? error.message : "供应商文件无法读取") };
       }
     }));
+  if (!isEnabled() && getRuntimePlatform().local && !list.some(item => item.id === googleFlowProviderId)) {
+    list.push(googleFlowProviderMetadata());
+  }
+  return list;
 }
 
 export async function addMediaProvider(source: string, signal?: AbortSignal, allowTerminal = false) {
   signal?.throwIfAborted();
   const result = validateMediaProviderSource(source);
   if (result.id.toLowerCase() === "toonflow") invalid("Toonflow 供应商由账号与余额管理，请登录后刷新");
+  if (result.id.toLowerCase() === "googleflow") invalid("googleFlow 为保留的本机内置供应商 ID，不能覆盖", 403);
   if (result.terminal && !allowTerminal) requireTerminalConfirmation(result.label);
   const { fileName } = result;
   const path = join((await directory(true))!, fileName);
@@ -542,6 +551,7 @@ export async function installAccountProvider(sources: ProviderSources, token: st
 export async function saveMediaProvider(fileName: string, content: string | z.infer<typeof mediaModelsSchema>, revision: string, expectedApiKey?: string, allowTerminal = false) {
   if (!mediaProviderFileSchema.safeParse(fileName).success) invalid("供应商文件名无效");
   if (fileName.toLowerCase() === "toonflow.ts") invalid("Toonflow 供应商由账号与余额管理，请在账号页刷新");
+  if (fileName.toLowerCase() === "googleflow.ts") invalid("googleFlow 为保留的本机内置供应商，不能编辑", 403);
   const path = await directory();
   if (!path) invalid("供应商文件不存在", 404);
   const release = lockWorkspaceFiles([join(path, fileName)]);
@@ -567,6 +577,7 @@ function getMediaProviderApiKey(id: string) {
 export async function refreshMediaProviderModels(fileName: string, revision: string) {
   if (!mediaProviderFileSchema.safeParse(fileName).success) invalid("供应商文件名无效");
   if (fileName.toLowerCase() === "toonflow.ts") invalid("Toonflow 供应商由账号与余额管理，请在账号页刷新");
+  if (fileName.toLowerCase() === "googleflow.ts") invalid("googleFlow 使用内置受信任模型目录", 400);
   const provider = await getMediaProvider(fileName.slice(0, -3));
   if (revision !== provider.revision) invalid("供应商文件已被修改，请刷新页面后再获取", 409);
   if (!provider.modelsUrl) invalid("供应商未配置 modelsUrl");
@@ -611,6 +622,7 @@ export async function refreshMediaProviderModels(fileName: string, revision: str
 export async function deleteMediaProvider(fileName: string, revision: string) {
   if (!mediaProviderFileSchema.safeParse(fileName).success) invalid("供应商文件名无效");
   if (fileName.toLowerCase() === "toonflow.ts") invalid("Toonflow 供应商由账号与余额管理");
+  if (fileName.toLowerCase() === "googleflow.ts") invalid("googleFlow 为保留的本机内置供应商，不能删除", 403);
   const path = await directory();
   if (!path) invalid("供应商文件不存在", 404);
   const file = join(path, fileName);

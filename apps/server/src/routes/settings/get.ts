@@ -6,6 +6,7 @@ const router = Router();
 
 export default router.get("/", async (req, res) => {
   u.mcpControl.assertAppRequest(req);
+  u.workspace.assertLocalWorkstation(req);
   res.set("Cache-Control", "no-store");
   const user = u.multiTenant.requestIdentity(req);
   if (user?.role === "user") {

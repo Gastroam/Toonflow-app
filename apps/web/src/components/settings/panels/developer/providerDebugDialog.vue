@@ -125,7 +125,7 @@ async function install() {
   const owner = new AbortController();
   controller = owner;
   try {
-    const response = await withTerminalConfirm(allowTerminal => axios.post("/api/providers/media/add", { source: source.value, allowTerminal }, { signal: owner.signal }));
+    const response = await withTerminalConfirm(allowTerminal => axios.post("/api/providers/media/add", { source: source.value, allowTerminal }, { signal: owner.signal, headers: { "x-toonflow-workspace": "1" } }));
     owner.signal.throwIfAborted();
     if (!response) return;
     invalidateNodeModels("media");

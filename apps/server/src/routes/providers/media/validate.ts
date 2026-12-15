@@ -8,6 +8,7 @@ const inputSchema = z.strictObject({ source: z.string().min(1).max(2 * 1024 * 10
 
 export default Router().post("/", validateFields(inputSchema.shape), (req, res) => {
   u.mcpControl.assertAppRequest(req);
+  u.workspace.assertLocalWorkstation(req);
   const { source } = inputSchema.parse(req.body);
   res.set("Cache-Control", "no-store").json(success(u.mediaProvider.validateMediaProviderSource(source)));
 });

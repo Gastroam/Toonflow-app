@@ -4,7 +4,7 @@ Convierte el contenido creativo ya decidido en un lienzo que el usuario puede ed
 
 ## 0. Colaboración por fases
 
-Por defecto se usa la producción multiparámetro de Seedance 2.0/2.5: primero se completa y confirma el guion completo de este alcance; a partir de él se generan los activos de personaje, escenario y utilería; del guion completo se parten varios fragmentos; todas las tomas de cada fragmento se convierten en un prompt de video; los activos entran directamente como entrada de video. Un fragmento puede tener varias tomas y acciones y corresponde a un solo nodo de video; por defecto no se generan fotogramas clave. Solo cuando el usuario lo pida explícitamente (primer fotograma, primer y último fotograma, bloqueo de composición…) se añaden las fases correspondientes.
+La ruta de referencias y fotogramas clave depende siempre de las capacidades reales del modelo de vídeo elegido en `node:getConfig` (`mode`, `durationResolutionMap`, `rules`, `readiness`): primero se completa y confirma el guion de este alcance y se preparan los activos necesarios; si el modelo seleccionado admite multiparámetro (`imageReference:*` / `multiReference`, como Seedance), los activos confirmados pueden entrar directamente como referencias; si el modelo solo admite `singleImage` o `text` (como Veo o Omni), genera primero 1 fotograma inicial aprobado (cuando se use `singleImage`) y no impongas flujos multiparámetro. Un fragmento corresponde a un nodo de vídeo acorde al límite de duración real del modelo elegido.
 
 Antes de escribir prompts de activos es obligatorio leer [Norma de imágenes de activo](../../script/references/assetGuide.md); antes de partir fragmentos y escribir prompts de video, [Guía de producción de fragmentos](../../script/references/productionGuide.md). Este archivo se ocupa del mapeo al lienzo; las instrucciones de operación no sustituyen esas plantillas concretas.
 
@@ -13,7 +13,7 @@ Antes de escribir prompts de activos es obligatorio leer [Norma de imágenes de 
 | Necesidades y briefing | Necesidades conocidas; faltan público/formato/estilo/sonido/usos de referencia | Historia y guion; por ronda solo unas pocas preguntas imprescindibles |
 | Guion completo | Texto por escenas de este alcance, acciones completas, diálogos/OS/VO, apertura y cierre; el resumen no sustituye el texto | Extraer personajes, escenarios y utilería del guion; no se salta el guion por conocer el tema |
 | Diseño y preparación de activos | Lista de activos del guion, prompts por tipo, primer plano facial y tres vistas del personaje y demás resultados reales | Generar y verificar el material según el alcance confirmado; reutilizar activos válidos existentes; tras pasar, se usan en video |
-| Fragmentación y prompts de video | Rango de guion de cada fragmento, tomas internas, duración esperada, estado de continuidad y un prompt multiparámetro completo | Un mini-fragmento de alcance explícito; sin crear una tarea de generación por toma interna |
+| Fragmentación y prompts de video | Rango de guion de cada fragmento, tomas internas, duración esperada dentro del rango real del modelo, estado de continuidad y prompt adaptado al modelo elegido | Un mini-fragmento de alcance explícito; sin crear una tarea de generación por toma interna |
 | Mini-fragmento de video | El video real, el contenido revisado y qué ajustar | Tras confirmar el efecto, ampliar el rango de tomas autorizado |
 | Producción en lote y entrega | Material de los fragmentos, especificación real, problemas pendientes | Montaje/composición o el siguiente lote; sin capacidad de composición, se entregan fragmentos; no se afirma pieza final |
 
@@ -38,9 +38,9 @@ Con `getCanvas` confirma el resumen del lienzo objetivo y pasa `include: ["nodeT
 | --- | --- | --- |
 | Briefing creativo, guion completo, fragmentos y tabla de tomas | Nodo de texto | Guarda el texto y la planificación editables; no se conecta directo a nodos de generación de imagen o video. |
 | Diseño de personajes, escenarios y utilería | Nodo de generación de imagen del activo correspondiente | Se rellena según la norma de imágenes de activo: primer plano facial con tres vistas completas del personaje; escenario/utilería según su tipo y estilo; no tomes acción, diálogo ni movimiento de cámara como prompt de imagen. |
-| Imágenes ya confirmadas de personaje, escenario y utilería | Salida de medio existente o nodo de material | Se reutilizan y conectan al nodo de video multiparámetro; los archivos existentes se cargan con la función real de importación de material. |
+| Imágenes ya confirmadas de personaje, escenario y utilería | Salida de medio existente o nodo de material | Se reutilizan y conectan al nodo de vídeo solo según el modo y límite real de referencias del modelo (`singleImage` admite 1 imagen inicial; no conectes múltiples referencias si el modelo no las soporta). |
 | Todas las tomas de un fragmento | El prompt de un nodo de video | Se transcribe un prompt en tres partes desde el guion y el plan de tomas de este fragmento, con definición de material real, tomas en orden y restricciones de estilo; no se parte cada toma interna en varios nodos. |
-| Fotograma clave o primer y último fotograma por requisito especial | Nodo de imagen correspondiente | Solo si esa ruta ya se confirmó explícitamente; no es un paso intermedio fijo de la producción multiparámetro. |
+| Fotograma inicial o primer/último fotograma | Nodo de imagen correspondiente | Obligatorio si el modelo elegido usa `singleImage` (I2V) o `startEndRequired`; opcional o bajo pedido si el modelo admite multiparámetro. |
 
 El orden de operación: `addNode` → anota el `node.id` devuelto → consulta funciones con `getNodeTools` → `renameNodes` (si hace falta, con el arreglo `renames`) → rellena con `nodeTools`. Al crear también puedes fijar el nombre directamente; en nodos existentes, empieza por modificar el contenido. Crear solo nodos vacíos o dejar los prompts en el chat no completa el montaje del lienzo.
 

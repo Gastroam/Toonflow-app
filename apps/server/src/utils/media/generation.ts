@@ -11,6 +11,7 @@ import { lockWorkspaceFiles, resolveWorkspacePath, writeWorkspaceFile } from "@/
 import { beginGeneration, getProviderPrice } from "@/utils/media/billing";
 import { detectMimeType, readPriceReference } from "@/utils/media/priceReference";
 import { modelGateway } from "@/utils/multiTenant/gateway";
+import { cleanupGoogleFlowStaging, createGoogleFlowRuntimeProvider, googleFlowProviderId, googleFlowProviderMetadata, isGoogleFlowEnabled, isGoogleFlowGenerationAuthorized } from "@/utils/media/googleFlow";
 
 const maxMediaSize = 100 * 1024 * 1024;
 export type MediaGenerationCheckpoint = {
@@ -60,25 +61,41 @@ function imageOptions(value: unknown, pattern: RegExp) {
   return Array.isArray(value) ? [...new Set(value.filter((item): item is string => typeof item === "string" && item.length <= 64 && item === item.trim() && pattern.test(item)))] : undefined;
 }
 
+function providerReadiness(provider: Awaited<ReturnType<typeof listMediaProviders>>[number], configs: Record<string, unknown>): NonNullable<MediaModel["readiness"]> {
+  if (provider.id === googleFlowProviderId) return isGoogleFlowGenerationAuthorized() ? "ready" : "locked";
+  if (provider.id === "toonflow") return getAccountProvider() ? "ready" : "unconfigured";
+  const rules = Array.isArray(provider.rules) ? provider.rules : [];
+  if (rules.some(rule => rule && typeof rule === "object" && rule.field === "apiKey")) {
+    const key = record(configs[provider.id]).apiKey;
+    return typeof key === "string" && key.trim().length > 0 ? "ready" : "unconfigured";
+  }
+  return "unknown";
+}
+
 export async function listMediaModels(): Promise<MediaModel[]> {
   if (modelGateway.enabled()) return modelGateway.catalog(["image", "video", "audio"]);
   const installedProviders = await listMediaProviders();
+  const configurations = record(conf.get("settings", {}).mediaProviderConfigs);
   installedProviders.sort((left, right) => Number(right.id === "toonflow") - Number(left.id === "toonflow"));
   // ACT: 模型能力以已安装源码为准，读取目录不请求在线预设；旧源码需更新后才能获得新增能力。
-  return installedProviders.filter(provider => provider.id !== "toonflow" || !!getAccountProvider()).flatMap(provider => provider.models.flatMap(model => {
-    if (model.type !== "image" && model.type !== "video" && model.type !== "audio") return [];
-    return [{
-      providerId: provider.id, providerLabel: provider.label, modelId: model.id, label: model.label, type: model.type,
-      supportsPrice: "supportsPrice" in provider && provider.supportsPrice === true,
-      rules: model.rules,
-      mode: model.mode, durationResolutionMap: model.durationResolutionMap, audio: model.audio,
-      ...(model.type === "audio" ? { voices: model.voices } : {}),
-      ...(model.type === "image" ? {
-        imageSizes: imageOptions(model.imageSizes, /^[^\u0000-\u001f\u007f]+$/),
-        imageRatios: imageOptions(model.imageRatios, aspectRatioPattern),
-      } : {}),
-    } as MediaModel];
-  }));
+  return installedProviders.filter(provider => (provider.id !== "toonflow" || !!getAccountProvider()) && (provider.id !== googleFlowProviderId || isGoogleFlowEnabled())).flatMap(provider => {
+    const readiness = providerReadiness(provider, configurations);
+    return provider.models.flatMap(model => {
+      if (model.type !== "image" && model.type !== "video" && model.type !== "audio") return [];
+      return [{
+        providerId: provider.id, providerLabel: provider.label, modelId: model.id, label: model.label, type: model.type,
+        supportsPrice: "supportsPrice" in provider && provider.supportsPrice === true,
+        readiness,
+        rules: model.rules,
+        mode: model.mode, durationResolutionMap: model.durationResolutionMap, audio: model.audio,
+        ...(model.type === "audio" ? { voices: model.voices } : {}),
+        ...(model.type === "image" ? {
+          imageSizes: imageOptions(model.imageSizes, /^[^\u0000-\u001f\u007f]+$/),
+          imageRatios: imageOptions(model.imageRatios, aspectRatioPattern),
+        } : {}),
+      } as MediaModel];
+    });
+  });
 }
 
 export async function readReference(cwd: string, reference: MediaReference, mediaType: string, signal?: AbortSignal): Promise<Extract<MediaInput, { type: "base64" }>> {
@@ -199,11 +216,19 @@ async function prepareRequest<T>(directory: string | undefined, mediaType: "imag
 }
 
 async function configuredProvider(request: MediaGenerationRequest, mediaType: "image" | "video" | "audio", signal?: AbortSignal, directory?: string,
-  saveTaskData?: (data: ProviderTaskData) => Promise<void>, resume = false, modelRouteCipher?: string) {
+  saveTaskData?: (data: ProviderTaskData) => Promise<void>, resume = false, modelRouteCipher?: string, onStaging?: (stagingId: string) => void) {
   if (modelGateway.enabled() || modelRouteCipher) {
     const { upstream } = await modelGateway.resolve(mediaType, request.providerId, request.modelId, modelRouteCipher, request);
     const provider = await loadMediaProviderSource(upstream.source, upstream.config, signal, undefined, directory, saveTaskData, upstream.cloud);
     return { provider, request: { ...request, providerId: provider.id, modelId: upstream.upstreamModelId } };
+  }
+  if (request.providerId === googleFlowProviderId) {
+    if (modelGateway.enabled()) throw Object.assign(new Error("多租户模式不支持本机 Google Flow 供应商"), { status: 403 });
+    if (!isGoogleFlowEnabled()) invalid("请先在「设置 → 媒体模型」中启用 Google Flow (Local)");
+    const info = googleFlowProviderMetadata();
+    if (!resume && !info.models.some(model => model.id === request.modelId && model.type === mediaType)) invalid("所选媒体模型不存在或类型不匹配，请重新选择");
+    const provider = createGoogleFlowRuntimeProvider(signal, saveTaskData, onStaging);
+    return { provider, request };
   }
   const info = await getMediaProvider(request.providerId);
   if (!resume && !info.models.some(model => model.id === request.modelId && model.type === mediaType)) invalid("所选媒体模型不存在或类型不匹配，请重新选择");
@@ -296,8 +321,9 @@ async function executeMedia(
     return Array.from({ length: checkpoint.assetCount }, (_, index) => saved.get(index)!);
   }
   let finish = () => {};
+  let googleFlowStagingId: string | undefined;
   const resumeAssets = async () => {
-    const { provider } = await configuredProvider(request, mediaType, signal, directory, data => task!.save({ providerData: data }), true, modelRouteCipher);
+    const { provider } = await configuredProvider(request, mediaType, signal, directory, data => task!.save({ providerData: data }), true, modelRouteCipher, id => { googleFlowStagingId = id; });
     if (!checkpoint?.providerData || !provider.resumeTask) invalid("该任务没有可恢复的供应商凭据，不能重新提交生成");
     requireGenerationMode(task);
     finish();
@@ -314,7 +340,7 @@ async function executeMedia(
       assets = checkpoint?.assets ?? await resumeAssets();
     } else {
       const { provider, request: upstreamRequest } = await configuredProvider(request, mediaType, signal, directory,
-        task ? data => task.save({ providerData: data }) : undefined, false, modelRouteCipher);
+        task ? data => task.save({ providerData: data }) : undefined, false, modelRouteCipher, id => { googleFlowStagingId = id; });
       const generate = mediaType === "image" ? provider.generateImage : mediaType === "video" ? provider.generateVideo : provider.generateAudio;
       if (typeof generate !== "function") invalid(t`此供应商不支持${translateMessage({ image: "图片", video: "视频", audio: "音频" }[mediaType])}生成`);
       const rules = Array.isArray(provider.rules) ? provider.rules : [];
@@ -369,6 +395,7 @@ async function executeMedia(
       } finally { release(); }
     }
     signal?.throwIfAborted();
+    if (googleFlowStagingId) await cleanupGoogleFlowStaging(googleFlowStagingId).catch(() => {});
     return result;
   } catch (err) {
     // ACT: 只回滚本次创建的文件，保留目录中已有的节点资源。

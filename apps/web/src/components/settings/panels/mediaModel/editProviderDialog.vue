@@ -193,12 +193,14 @@ async function saveModels() {
       ids.add(id);
       return { ...item, id, label };
     });
-    const { data } = await axios.put<{ code: number; data: MediaProvider; message?: string }>("/api/providers/media/save", {
-      fileName, revision: revision.value, models: values,
-    });
-    if (data.code !== 200 || !data.data) throw new Error(data.message || "保存模型失败");
-    revision.value = data.data.revision;
-    modelsSaved = true;
+    if (revision.value) {
+      const { data } = await axios.put<{ code: number; data: MediaProvider; message?: string }>("/api/providers/media/save", {
+        fileName, revision: revision.value, models: values,
+      }, { headers: { "x-toonflow-workspace": "1" } });
+      if (data.code !== 200 || !data.data) throw new Error(data.message || "保存模型失败");
+      revision.value = data.data.revision;
+      modelsSaved = true;
+    }
     invalidateNodeModels("media");
     await saveSettings(settings => {
       const configs = settings.mediaProviderConfigs as Record<string, Record<string, unknown>> | undefined;

@@ -9,6 +9,7 @@ export default Router().post("/", validateFields({
   url: z.string().trim().min(1).max(16384).optional(),
   allowTerminal: z.boolean().optional(),
 }), async (req, res) => {
+  u.workspace.assertLocalWorkstation(req);
   if ((req.body.source === undefined) === (req.body.url === undefined)) {
     return res.status(400).json(error("请提供供应商代码或文件链接，不能同时提供"));
   }
