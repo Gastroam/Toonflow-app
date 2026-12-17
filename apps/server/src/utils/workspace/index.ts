@@ -1,3 +1,4 @@
+import { AsyncLocalStorage } from "node:async_hooks";
 import type { Request } from "express";
 import { lstat, mkdir, realpath, stat } from "@toonflow/file";
 import { dirname, isAbsolute, relative, resolve, sep } from "node:path";
@@ -35,6 +36,27 @@ export async function getWorkspaceRoot(req: Request) {
     root = actual;
   }
   return root;
+}
+
+// ACT (NEX-1b): contexto de sesión local por petición, reutilizando la
+// identificación existente (isLocalHostRequest ya excluye Mobile Link,
+// multi-tenancy rol usuario y proxies reenviados). El host desktop por sí solo
+// NO prueba que la petición sea local: un teléfono con Mobile Link también
+// llega a un host desktop. Los consumidores exigen getStore() === true.
+const localSessionContext = new AsyncLocalStorage<boolean>();
+
+export function runWithLocalSessionValue<T>(local: boolean, operation: () => T): T {
+  return localSessionContext.run(local, operation);
+}
+
+export function runWithLocalSession<T>(req: Request, operation: () => T): T {
+  const local = isLocalHostRequest(req) && !getRuntimePlatform().mobile
+    && !Object.keys(req.headers).some(key => key === "forwarded" || key === "x-real-ip" || key.startsWith("x-forwarded-"));
+  return localSessionContext.run(local, operation);
+}
+
+export function isInLocalSession(): boolean | undefined {
+  return localSessionContext.getStore();
 }
 
 export function isLocalWorkspaceRequest(req: Request) {

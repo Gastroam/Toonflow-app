@@ -27,6 +27,7 @@ import { createPluginMarketTools } from "./pluginMarket";
 import { currentIdentity } from "@/utils/multiTenant/context";
 import { modelGateway, requireDirectModelAccess } from "@/utils/multiTenant/gateway";
 import * as mediaTasks from "@/utils/media/tasks";
+import { createNativeExecContext, hasPositiveLocalOwnerAuthorization } from "@/utils/nativeExecution/manager";
 
 export function createAgentToolContext(cwd: string, config: Record<string, unknown> = {}, canvas?: CanvasContext, question?: QuestionContext, workspaceAvailable = true): ToolContext {
   const actor = currentIdentity();
@@ -130,6 +131,15 @@ export function createAgentToolContext(cwd: string, config: Record<string, unkno
     browser: createBrowserContext(cwd),
     // ACT: OHOS 使用禁用 WASM 的嵌入式 Node，无法启动当前沙盒子进程。
     sandbox: workspaceAvailable && getRuntimePlatform().os !== "ohos" ? createSandboxContext({ files, resolvePath }) : undefined,
+    // ACT (NEX-1b): 注册原生工具必须有正面的本地所有者授权（桌面宿主注册本身，
+    // 或所有者启动服务器时设置的 TOONFLOW_NATIVE_EXECUTION_OWNER=1），并辅以
+    // 非多租户、非 root、非 ohos 的硬边界；无 gateway/无多租户单独不构成授权。
+    // 精确策略在每次执行前由宿主再次复核（含正面授权复查）。
+    nativeExec: workspaceAvailable && hasPositiveLocalOwnerAuthorization()
+      && !modelGateway.enabled()
+      && (typeof process.geteuid !== "function" || process.geteuid() !== 0)
+      && getRuntimePlatform().os !== "ohos"
+      ? createNativeExecContext(cwd, true) : undefined,
     asr: {
       async transcribe(path, options = {}) {
         requireWorkspace();
