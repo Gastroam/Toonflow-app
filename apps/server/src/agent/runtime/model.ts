@@ -57,6 +57,8 @@ export async function createAgentModel(providerId: string, modelId: string, thin
   } else await runtime.setRuntimeApiKey(providerId, provider.apiKey);
   const runtimeModel = runtime.getModel(providerId, model.id);
   if (!runtimeModel) throw Object.assign(new Error("模型运行时初始化失败"), { status: 503 });
+  // ACT: CTX-1.3 — el límite de bytes personalizado del proveedor viaja en el modelo registrado para que la planificación acotada de Pi lo respete.
+  if (provider.maxRequestBytes) Object.assign(runtimeModel, { maxRequestBytes: provider.maxRequestBytes });
   // ACT: 只关联本次运行的凭据快照；持久配置与版本仍由 SQL 管理，子 Agent 共用 runtime 时沿用同一快照。
   runtimeConfigurations.set(runtime, configured);
   return { ...configured, runtime, runtimeModel };
