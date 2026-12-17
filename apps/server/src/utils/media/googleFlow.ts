@@ -501,6 +501,17 @@ type MusicProvenance = {
   sha256: string | null;
 };
 
+/** Cross-check MCP-reported spend against the manifest: any disagreement
+ * (amount, lower-bound flag, or non-credit unit) is a discrepancy, never
+ * silently resolved either way. Shared by the success and status=error
+ * accounting paths so a charged composition can never be recovered as valid
+ * while its reported consumption disagrees with the manifest. */
+export function musicCostDiscrepancy(provenance: Pick<MusicProvenance, "costKnown" | "spent" | "costUnit">, replySpent: number | null, lowerBound: boolean) {
+  return (provenance.costKnown && replySpent !== null && replySpent !== provenance.spent)
+    || (lowerBound && provenance.costKnown)
+    || (provenance.costKnown && provenance.costUnit !== "credits");
+}
+
 /** Validate the real upstream manifest shape: `sounds` is an ID-indexed object
  * in manifest.json (the MCP report uses an array). No public_url is kept. */
 function validateMusicManifest(manifest: Record<string, unknown> | null, fileBytes: Uint8Array, expectedSeconds: number): MusicProvenance {
@@ -1023,9 +1034,13 @@ export function createGoogleFlowRuntimeProvider(
             }
             if (chargedProvenance) {
               const replySpent = typeof reply.spent === "number" ? reply.spent : null;
-              const known = chargedProvenance.costKnown && replySpent !== null && reply.spent_is_lower_bound !== true && chargedProvenance.costUnit === "credits";
+              // GF-MUS-2 (C): the same MCP-vs-manifest equality check as the
+              // success path — a discrepancy stays pending-reconciliation with
+              // its evidence conserved, never recoverable as a valid result.
+              const discrepancy = musicCostDiscrepancy(chargedProvenance, replySpent, reply.spent_is_lower_bound === true);
+              const known = chargedProvenance.costKnown && replySpent !== null && !discrepancy;
               const accounting: MusicProvenance = { ...chargedProvenance, costKnown: known, spent: known ? chargedProvenance.spent : null };
-              await saveTaskData?.({ stage: "charged-error", mediaType: "audio", stagingId, outFile, model, seconds, musicMaxCredits, musicProvenance: accounting }).catch(() => {});
+              await saveTaskData?.({ stage: discrepancy ? "pending-reconciliation" : "charged-error", mediaType: "audio", stagingId, outFile, model, seconds, musicMaxCredits, musicProvenance: accounting }).catch(() => {});
               fail(`Flow Music 报告错误但本地存在可能已扣费的构图，证据已保留待对账：${errMessage}`, 409);
             }
           }
@@ -1042,9 +1057,7 @@ export function createGoogleFlowRuntimeProvider(
         const effectiveSpent = provenance.spent ?? replySpent;
         // Cross-check MCP report vs manifest (amount, unit, lower-bound condition):
         // any disagreement is a discrepancy, never silently resolved either way.
-        const discrepancy = (provenance.costKnown && replySpent !== null && replySpent !== provenance.spent)
-          || (lowerBound && provenance.costKnown)
-          || (provenance.costKnown && provenance.costUnit !== "credits");
+        const discrepancy = musicCostDiscrepancy(provenance, replySpent, lowerBound);
         const costKnown = provenance.costKnown && !lowerBound && !discrepancy && effectiveSpent !== null;
         const accounting: MusicProvenance = { ...provenance, costKnown, spent: costKnown ? effectiveSpent : null };
         if (discrepancy) {
