@@ -5,7 +5,7 @@ import { getNativeExecutionManager } from "@/utils/nativeExecution/manager";
 
 const router = Router();
 
-export default router.get("/environment", async (req, res) => {
+export default router.get("/", async (req, res) => {
   u.mcpControl.assertAppRequest(req);
   u.workspace.assertLocalWorkstation(req);
   if (u.multiTenant.isEnabled()) throw Object.assign(new Error("多租户模式不提供原生环境发现"), { status: 403 });

@@ -7,7 +7,7 @@ import { z } from "zod";
 
 const router = Router();
 
-export default router.get("/jobLogs", validateFields({
+export default router.get("/", validateFields({
   jobId: z.string().min(1).max(128),
   tailBytes: z.coerce.number().int().positive().max(262144).optional(),
 }, "query"), async (req, res) => {

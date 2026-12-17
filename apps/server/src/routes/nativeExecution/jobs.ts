@@ -7,7 +7,7 @@ import { z } from "zod";
 
 const router = Router();
 
-export default router.get("/jobs", validateFields({
+export default router.get("/", validateFields({
   workspace: z.string().min(1).max(4096).optional(),
   status: z.enum(["queued", "running", "succeeded", "failed", "cancelled", "interrupted"]).optional(),
   limit: z.coerce.number().int().positive().max(200).optional(),
