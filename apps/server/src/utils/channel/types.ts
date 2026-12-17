@@ -229,24 +229,6 @@ export type ModelData = {
 };
 
 export type Sponsor = { id: number; name: string; logoUrl: string; readme: string };
-export type HomeAdvertisement = {
-  title: string;
-  content: string;
-  imageUrl: string;
-  buttonText: string;
-  actionType: "web" | "path" | "settings";
-  actionTarget: string;
-  endsAt: number | null;
-  updatedAt: number;
-  appearance?: {
-    mode: "text" | "image";
-    backgroundColor: string;
-    backgroundEndColor?: string;
-    textColor: string;
-    buttonColor: string;
-    buttonTextColor: string;
-  };
-};
 
 export type ExploreCategory = { id: string; name: string };
 export type ExploreProject = {

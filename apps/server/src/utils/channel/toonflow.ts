@@ -2,7 +2,7 @@ import { z } from "zod";
 import { t, translateMessage } from "@/lib/i18n";
 import type {
   AuthenticatedOptions, Captcha, Channel, CreateSubAccountParams, ExploreDetail, ExplorePage, ExploreParams, ExploreProcess, ExploreProject,
-  ExploreSubmission, ExploreUploadSignature, ExploreUploadSignatureParams, ForgotPasswordParams, HomeAdvertisement, Login, LoginParams, ModelData, ModelDataParams, Plugin, PluginExistence, PluginIdentity, PluginsParams, PluginType, PluginUploadSignature, PluginUploadSignatureParams, PointsConsumption,
+  ExploreSubmission, ExploreUploadSignature, ExploreUploadSignatureParams, ForgotPasswordParams, Login, LoginParams, ModelData, ModelDataParams, Plugin, PluginExistence, PluginIdentity, PluginsParams, PluginType, PluginUploadSignature, PluginUploadSignatureParams, PointsConsumption,
   PointsConsumptionParams, PreviewData, ProviderSources, RegisterParams, RequestOptions, SmsParams, Sponsor, SubAccountsPage, SubAccountsParams, TaskRecordsPage, TaskRecordsParams,
   UpdatePluginParams, UploadExploreProjectParams, UploadPluginParams, UsageStatistics, UsageStatisticsParams, Vendor, VendorKind, VendorSource, WalletActivity, WalletBonusBatchesPage, WalletBonusBatchesParams, WalletOrdersPage, WalletOrdersParams, WalletPayment, WalletPaymentParams, WalletPaymentStatus, WalletPlan, WalletPresentation,
 } from "./types";
@@ -178,20 +178,7 @@ function validateExploreProject(project: ExploreProject) {
     || (project.author.avatarUrl !== undefined && !isExploreUrl(project.author.avatarUrl, true))) fail("探索项目响应格式不正确", 502);
 }
 
-const advertisementSettingsPanels = ["account", "general", "languageModel", "mediaModel", "pluginMarket", "mcp", "deviceLink", "personalization", "developer", "multiTenant", "about"];
 const advertisementColor = z.string().regex(/^(?:|#[\da-f]{3}|#[\da-f]{6}|#[\da-f]{8})$/i);
-const homeAdvertisement = z.object({
-  title: z.string().trim().min(1).max(120), content: z.string().max(500), imageUrl: z.string().refine(value => isExploreUrl(value, true)), buttonText: z.string().max(40),
-  actionType: z.enum(["web", "path", "settings"]), actionTarget: z.string().min(1).max(2048), endsAt: taskTimestamp.refine(value => value > 0).nullable(), updatedAt: taskTimestamp,
-  appearance: z.object({
-    mode: z.enum(["text", "image"]), backgroundColor: advertisementColor, backgroundEndColor: advertisementColor.optional(), textColor: advertisementColor,
-    buttonColor: advertisementColor, buttonTextColor: advertisementColor,
-  }).strict().optional(),
-}).refine(advertisement => {
-  if (advertisement.actionType === "web") return isExploreUrl(advertisement.actionTarget);
-  if (advertisement.actionType === "path") return /^\/(?!\/)[^\\\x00-\x1f\x7f]*$/.test(advertisement.actionTarget);
-  return advertisementSettingsPanels.includes(advertisement.actionTarget);
-});
 
 export class Toonflow implements Channel {
   private async request<T>(params: {
