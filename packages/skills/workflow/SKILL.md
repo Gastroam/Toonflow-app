@@ -98,12 +98,12 @@ Todo el repositorio comparte un mismo nombre de fases; las secciones 6 y 7 de ca
 | Fase | Qué se hace |
 |---|---|
 | S0 | Proyecto y especificaciones: duración, número de episodios o piezas, público, versiones |
-| S1 | Contenido: selección, esquema de episodios, guion o script; el estilo puede seguir pendiente |
-| S2 | Inventario de recursos: personajes, escenarios, utilería; qué se reutiliza, qué se añade y qué solo puede ser material real |
-| S3 | Imágenes de recursos: crear láminas, ajustarlas, probarlas, adoptarlas |
-| S4 | Storyboard y prompts por plano: calcular el número de barras y escribir según las reglas de estructura del modelo elegido |
-| S5 | Generación y montaje: generación por barras, continuidad entre barras |
-| S6 | Sonido y subtítulos: mezcla, efectos, música y subtítulos; la locución autorizada puede adelantarse para sincronizar S4–S5 |
+| S1 | Contenido: selección, esquema de episodios, guion o script; el estilo puede seguir pendiente; esbozo de identidad musical de la producción (Musical Bible) |
+| S2 | Inventario de recursos: personajes, escenarios, utilería, temas y activos musicales; qué se reutiliza, qué se añade y qué solo puede ser material real |
+| S3 | Imágenes de recursos: crear láminas, ajustarlas, probarlas, adoptarlas; en música, generar o adoptar las composiciones que la Cue Sheet autorice |
+| S4 | Storyboard y prompts por plano: calcular el número de barras y escribir según las reglas de estructura del modelo elegido; en música, prompts por cue según la ficha del modelo |
+| S5 | Generación y montaje: generación por barras, continuidad entre barras, con la reutilización musical registrada sin regenerar lo adoptado |
+| S6 | Sonido y subtítulos: Music Cue Sheet ejecutada (tiempos, capas, reutilización, silencios), mezcla y efectos, música y subtítulos; la locución autorizada puede adelantarse para sincronizar S4–S5 |
 | S7 | Aceptación y entrega: pasar la lista del SOP punto por punto, entrega de varias versiones |
 
 ## No hagas sondeos
@@ -139,6 +139,8 @@ La generación consume cómputo o cuota. La autorización cubre la solicitud com
 | `locked` | Existe pero no está autorizado para ejecutar; no envíes generación por esta vía. |
 | `unconfigured` | Falta configuración (por ejemplo credencial); indica qué falta antes de proponerlo. |
 | `unknown` | Sin calificar; la ausencia de bloqueo no prueba autorización. |
+| `authUnknown` | Elegibilidad local confirmada sin sondear el servicio (p. ej. música de Google Flow Local: configuración e identidad del ejecutable verificadas localmente). No es un bloqueo definitivo ni una autorización de gasto: la autorización de cada generación o lote la da el usuario. |
+| `incompatible` | La configuración presente no satisface la identidad o versión exigida por esa capacidad; indica qué falta antes de proponerlo. |
 | `ready` | Elegibilidad de configuración local; no garantiza habilitación real en el proveedor upstream ni permiso de consumo. La autorización de cada lote la da el usuario. |
 
 Cuando la generación no pueda ejecutarse, continúa con el guion, el storyboard, el plan de recursos y la preparación del lienzo que sí estén autorizados. No cambies de proveedor por tu cuenta ni busques otro mecanismo de ejecución (por ejemplo, llamar directamente a un MCP externo, una API local o una CLI) para rodear el bloqueo.
