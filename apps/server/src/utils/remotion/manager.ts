@@ -2,7 +2,7 @@ import { constants } from "node:fs";
 import { createHash, randomUUID } from "node:crypto";
 import { dirname, join, relative, resolve } from "node:path";
 import { z } from "zod";
-import { access, mkdir, readdir, readFile, realpath, stat, writeAtomic, writeFile } from "@toonflow/file";
+import { access, mkdir, readdir, readFile, realpath, rm, stat, writeAtomic, writeFile } from "@toonflow/file";
 import { createNativeExecContext, getNativeExecutionManager } from "@/utils/nativeExecution/manager";
 import { isWithin } from "@/utils/workspace/files";
 import type {
@@ -418,6 +418,31 @@ class RemotionManager {
     return { jobId: job.id, port, url: `http://localhost:${port}` };
   }
 
+  // ACT (Carta §8): eliminación con confirmación explícita. Detiene Studio y
+  // cancela trabajos del proyecto antes de borrar; la ruta real debe seguir
+  // contenida en remotion/ y nunca toca nada fuera del directorio del proyecto.
+  async removeProject(projectId: string, options: { confirm?: boolean } = {}): Promise<{ removed: string }> {
+    if (options.confirm !== true) throw new Error(`Eliminar el proyecto Remotion ${projectId} requiere confirmación explícita (confirm: true)`);
+    const manifest = await this.readManifest(projectId).catch(() => null);
+    if (!manifest) throw new Error(`Proyecto Remotion no encontrado: ${projectId}`);
+    await this.studioStop(projectId).catch(() => undefined);
+    const dir = await this.projectDir(projectId);
+    const dirReal = await realpath(dir);
+    const ctx = createNativeExecContext(this.workspace, true);
+    const jobs = await ctx.list({ limit: 200 }).catch(() => []);
+    for (const job of jobs) {
+      if ((job.status === "running" || job.status === "queued") && isWithin(dirReal, job.cwd)) {
+        await ctx.cancel(job.id).catch(() => undefined);
+      }
+    }
+    await new Promise(resolvePromise => setTimeout(resolvePromise, 400));
+    await rm(dirReal, { recursive: true, force: true });
+    try { await stat(dirReal); throw new Error(`La eliminación no se completó: ${dirReal}`); } catch (error) {
+      if (error instanceof Error && error.message.startsWith("La eliminación")) throw error;
+    }
+    return { removed: projectId };
+  }
+
   async studioStatus(projectId: string): Promise<{ running: boolean; jobId?: string; port?: number; url?: string }> {
     const manifest = await this.readManifest(projectId);
     if (!manifest.studio) return { running: false };
@@ -530,6 +555,7 @@ class RemotionManager {
         return { ...manifest, revision, studioRunning: studio.running };
       },
       syncRoot: projectId => this.syncRoot(projectId),
+      removeProject: (projectId, options) => this.removeProject(projectId, options),
       render: (projectId, clipId, options = {}) => this.render(projectId, clipId, options),
       jobStatus: async (jobId, projectId) => {
         if (projectId) return this.jobStatus(jobId, projectId);

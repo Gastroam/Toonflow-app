@@ -343,6 +343,7 @@ export interface RemotionContext {
   render(projectId: string, clipId: string, options?: { kind?: "media" | "still"; frame?: number; frameRange?: [number, number]; inputProps?: Record<string, unknown>; outputPath?: string; mode?: NativeExecMode; concurrency?: number; scale?: number; quality?: number }): Promise<NativeExecJobView>;
   jobStatus(jobId: string, projectId?: string): Promise<{ job: NativeExecJobView; stdoutTail: string; stderrTail: string }>;
   cancel(jobId: string, projectId?: string): Promise<NativeExecJobView>;
+  removeProject(projectId: string, options?: { confirm?: boolean }): Promise<{ removed: string }>;
   studioStart(projectId: string, options?: { port?: number; mode?: NativeExecMode }): Promise<{ jobId: string; port: number; url: string }>;
   studioStop(projectId: string): Promise<void>;
   studioStatus(projectId: string): Promise<{ running: boolean; jobId?: string; port?: number; url?: string }>;

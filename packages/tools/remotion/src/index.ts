@@ -3,7 +3,7 @@ import type { ToolPlugin } from "@toonflow/tools-scaffold/runtime";
 import {
   assembleSequenceSchema, remotionCreateProjectSchema, remotionDiscoverSchema,
   remotionGetProjectSchema, remotionJobStatusSchema, remotionListProjectsSchema,
-  remotionRenderSchema, remotionStudioProjectSchema, remotionStudioStartSchema, remotionSyncRootSchema,
+  remotionRemoveProjectSchema, remotionRenderSchema, remotionStudioProjectSchema, remotionStudioStartSchema, remotionSyncRootSchema,
 } from "./schema";
 
 const configSchema = z.strictObject({});
@@ -71,6 +71,16 @@ const plugin: ToolPlugin = {
       promptGuidelines: guidelines,
       execute(_id, params) {
         return remotion.syncRoot(remotionSyncRootSchema.parse(params).project).then(textResult);
+      },
+    }, {
+      name: "remotionRemoveProject",
+      label: "删除 Remotion 项目",
+      description: "删除整个共享 Remotion 项目（confirm:true 必需）：先停 Studio 并取消其 trabajos; 不可恢复。无 confirm 直接拒绝。",
+      parameters: z.toJSONSchema(remotionRemoveProjectSchema, { io: "input", target: "draft-07" }),
+      promptGuidelines: guidelines,
+      execute(_id, params) {
+        const request = remotionRemoveProjectSchema.parse(params);
+        return remotion.removeProject(request.project, { confirm: true }).then(textResult);
       },
     }, {
       name: "remotionRenderClip",

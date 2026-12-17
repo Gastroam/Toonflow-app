@@ -17,6 +17,11 @@ export const remotionGetProjectSchema = z.strictObject({ project: projectId });
 
 export const remotionSyncRootSchema = z.strictObject({ project: projectId });
 
+export const remotionRemoveProjectSchema = z.strictObject({
+  project: projectId,
+  confirm: z.literal(true).describe("必须为 true：明确确认删除该 proyecto（先停 Studio/cancela trabajos; 不可恢复）"),
+});
+
 export const remotionRenderSchema = z.strictObject({
   project: projectId,
   clip: z.string().min(1).max(128).describe("Composición/clip ID registrado en production.json"),

@@ -3,6 +3,7 @@
     <template #topActions>
       <el-button :icon="IconPlayerPlay" text :title="t`渲染片段`" :aria-label="t`渲染片段`" :disabled="busy || !data.clipId" @click.stop="startRender('media')">{{ t`渲染` }}</el-button>
       <el-button v-if="busy && activeJobId" :icon="IconPlayerStop" text :title="t`取消渲染`" :aria-label="t`取消渲染`" @click.stop="cancelActive">{{ t`取消` }}</el-button>
+      <el-button :icon="IconTrash" text :title="t`删除项目`" :aria-label="t`删除项目`" :disabled="busy" @click.stop="removeProject">{{ t`删除` }}</el-button>
     </template>
     <div class="remotionContent nopan" :inert="busy">
       <div class="clipRow">
@@ -39,8 +40,8 @@
 
 <script setup lang="ts">
 import { computed, onScopeDispose, ref, watch } from "vue";
-import { ElButton, ElInput, ElMessage, ElOption, ElProgress, ElSelect } from "element-plus";
-import { IconDeviceDesktop, IconLayoutGrid, IconPlayerPlay, IconPlayerStop, IconRefresh } from "@tabler/icons-vue";
+import { ElButton, ElInput, ElMessage, ElMessageBox, ElOption, ElProgress, ElSelect } from "element-plus";
+import { IconDeviceDesktop, IconLayoutGrid, IconPlayerPlay, IconPlayerStop, IconRefresh, IconTrash } from "@tabler/icons-vue";
 import { t } from "@toonflow/i18n/vue";
 import { nodeSkeleton, nodeTools, useNode, useNodeInputs, z } from "@toonflow/nodes-scaffold/runtime";
 import { showNodeError } from "@toonflow/node-shared/showNodeError";
@@ -235,6 +236,20 @@ async function toggleStudio() {
     }
   } catch (error) { showError(error); }
   finally { studioBusy.value = false; }
+}
+
+async function removeProject() {
+  try {
+    await ElMessageBox.confirm(t`删除 Remotion 项目`, { type: "warning" });
+  } catch { return; }
+  try {
+    const directory = await workspaceDirectory();
+    await api("/api/remotion/removeProject", { method: "POST", body: JSON.stringify({ directory, project: data.value.projectId, confirm: true }) });
+    clips.value = [];
+    data.value.clipId = "";
+    projectInfo.value = undefined;
+    statusText.value = t`项目已删除`;
+  } catch (error) { showError(error); }
 }
 
 watch(() => data.value.lastJobId, jobId => {

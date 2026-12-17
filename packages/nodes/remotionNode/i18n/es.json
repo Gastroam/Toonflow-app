@@ -32,5 +32,7 @@
   "输入 Props (JSON)": "Props de entrada (JSON)",
   "输出路径": "Ruta de salida",
   "选择片段": "Seleccionar clip",
-  "高度": "Alto"
+  "高度": "Alto",
+  "删除项目": "Eliminar proyecto",
+  "删除": "Eliminar"
 }
