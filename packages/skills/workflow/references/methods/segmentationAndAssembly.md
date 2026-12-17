@@ -43,7 +43,7 @@ La escena sostiene la acción continua; el clip es una generación; el plano es 
 
 > Ejemplo: A deja la carta sobre la mesa, B la lee y levanta la mirada — el primer clip termina después de que B termine de leer y levante la mirada; el segundo empieza desde ese estado ya alcanzado. Cortar en «la mano acaba de tocar la carta» y que el siguiente clip aparezca de la nada ya leído es el ejemplo contrario.
 
-**El storyboard solo baja a texto y número de plano.** La entrada de la generación directa con varias referencias son imágenes de recursos más texto; en medio no hace falta imagen de fotograma inicial; no produzcas una imagen de fotograma inicial por cada clip.
+**El storyboard textual baja a texto y número de plano; el storyboard visual es un entregable distinto** (definición canónica en `visualStoryboard.md`): viñetas/fotogramas clave de planificación que se presentan antes de la realización definitiva del alcance y se materializan en el canvas. No confundir ambos planos: la entrada de la generación directa con varias referencias son imágenes de recursos más texto, y producir una imagen de **fotograma inicial** por clip como entrada de generación solo procede cuando el modo del modelo lo requiere (`singleImage`, inicial/final) — eso es una entrada técnica, no la previsualización. Que el modelo no necesite fotograma inicial no elimina el storyboard visual de planificación, ni una viñeta de planificación se convierte en fotograma inicial si el destino no la consume como tal.
 
 ## 4. Ficha de plano: qué debe poder responder cada plano
 

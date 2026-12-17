@@ -53,7 +53,7 @@ Detalle operativo de cada técnica (cuándo usarla, cómo construirla con Remoti
 - **S1**: cadena causal escrita primero como texto (sin imágenes); modelo visual único elegido de la tabla de técnicas con su justificación.
 - **S2**: inventario: elementos del sistema, activo visual recurrente (el héroe), fuentes del rigor (qué se afirma y con qué respaldo).
 - **S3**: se adoptan los componentes visuales reutilizables (héroe, estaciones, gráficos) antes de animarlos.
-- **S4**: storyboard por revelación: cada clip = un paso causal (o una transformación), con su ventana de narración y su disparo por palabra.
+- **S4**: storyboard por revelación: cada clip = un paso causal (o una transformación), con su ventana de narración y su disparo por palabra. Antes de implementar definitivamente los clips del alcance, su intención visual se presenta como **storyboard visual** (style frames, diagramas/esquemas SVG, composiciones estáticas de calibración o referencias aprobadas reutilizadas; definición canónica en `workflow/references/methods/visualStoryboard.md`): en divulgación, cada viñeta debe poder leerse como el paso causal que enseña, con la evidencia/esquema honesto ya visible. Los stills de revisión posteriores se comparan contra esa intención, no la sustituyen.
 - **S5**: producción por clips independientes (programáticos, generativos o híbridos según el fenómeno); reutilizar lo adoptado sin regenerar.
 - **S6**: narración continua cuando corresponda (no una voz por clip visual); sincronizar por timing verificado; subtítulos desde el documento canónico. Detalle: `references/sincronizacionYVoz.md`.
 - **S7**: revisión triple y entrega por versiones; el montaje y la mezcla no regeneran clips aprobados. Detalle: `references/montajeYEntrega.md`.

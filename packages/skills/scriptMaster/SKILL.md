@@ -24,7 +24,7 @@ La dramaturgia detallada por género sigue viviendo en `workflow` (`storyDevelop
 4. **Estructura y arco.** Se elige el esqueleto adecuado al género (problema→solución, viaje del personaje, cadena causal, revelación progresiva, montaje por bloques…) y se dibuja el arco emocional: dónde sube la tensión, dónde respira, dónde está el momento quieto antes del pico. En divulgación, la estructura es la cadena causal: cada eslabón causa el siguiente y la imagen lo demuestra.
 5. **Escena a escena.** Cada escena declara su intención creativa (ver contrato en `references/sceneContract.md`): propósito, información nueva, emoción, acción visible, narración/diálogo, metáfora visual y motor justificado. **Toda escena se gana su lugar**: si no se puede decir qué cambia al terminarla, se corta o se funde con la anterior.
 6. **Guiones diferenciados** (sección siguiente), escritos en la ronda de su aprobación y guardados completos.
-7. **Entrega**: el plan narrativo pasa a `shot-director`/storyboard para dirección de planos y a `workflow` para coordinación de ejecución. Este skill no escribe prompts de generación ni asigna motores por su cuenta: justifica la ruta por escena y la ejecución decide contra capacidades reales.
+7. **Entrega**: el plan narrativo pasa a `shot-director`/storyboard para dirección de planos y a `workflow` para coordinación de ejecución. Este skill no escribe prompts de generación ni asigna motores por su cuenta: justifica la ruta por escena y la ejecución decide contra capacidades reales. La intención visual por escena (metáfora, imagen memorable, continuidad) se entrega también como insumo del **storyboard visual** previo a la realización definitiva (`workflow/references/methods/visualStoryboard.md`): script-master decide qué debe verse y por qué; la viñeta que lo muestra se produce y materializa en la capa de dirección/ejecución correspondiente.
 
 ## Los cuatro guiones no son el mismo documento
 
@@ -33,7 +33,8 @@ La dramaturgia detallada por género sigue viviendo en `workflow` (`storyDevelop
 | **Literario** | La historia en texto: escenas, acciones, diálogos/locución literales, ritmo de lectura | Tiempos de rodaje, prompts, decisiones de cámara |
 | **De locución** | Solo lo que se dice, en orden, con indicaciones de interpretación separadas del texto exacto; es la entrada del audio | Descripciones visuales; nunca se inventan tiempos por palabra sin evidencia (ver modos de sincronización en `voiceAndDialogueProduction.md`) |
 | **Audiovisual** | La partitura completa por escena: imagen (acción visible) + sonido (locución/diálogo/música/efectos/silencios) + intención y transición motivada | El detalle de cámara por plano (eso es el storyboard) ni parámetros de generación (eso es ejecución) |
-| **Storyboard** | Planos realizables con el contrato de dirección (encuadre, movimiento, motor, criterio de aceptación) | La historia completa: la presupone |
+| **Storyboard (textual)** | Planos realizables con el contrato de dirección (encuadre, movimiento, motor, criterio de aceptación) | La historia completa: la presupone; ninguna decisión visual presentada como imagen |
+| **Storyboard visual** | Viñetas/fotogramas clave revisables de la intención de imagen por escena/secuencia (definición canónica en `workflow/references/methods/visualStoryboard.md`) | La realización: la precede; tampoco es un guion ni una entrada de generación por sí mismo |
 
 Un guion audiovisual **no** es un texto narrado con imágenes decorativas pegadas: cada afirmación de la locución debe tener en pantalla su evidencia, su metáfora honesta o su consecuencia visible; y cada imagen debe ganarse la frase que la acompaña.
 

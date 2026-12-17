@@ -6,6 +6,14 @@
 
 La definición de plano se complementa con la intención narrativa de la escena (desarrollo completo en la skill `script-master`, `references/sceneContract.md`). Campos que aportan decisión y no burocracia: **propósito narrativo** de la escena; **información nueva** que entra; **emoción buscada**; **acción visible**; **narración o diálogo** que la sostiene; **metáfora visual** cuando enseña (declarada como tal); **imagen memorable** cuando la escena la tiene; **continuidad** entrante/saliente; **justificación de la ruta** elegida para ese plano (una línea: qué gana este motor aquí); **dependencias reales** previas; **motivación de la transición** hacia el siguiente plano; **riesgos creativos y técnicos** y cómo se verifican. En encargos sencillos bastan propósito, información nueva y acción visible; el resto se rellena cuando cambia una decisión. Estos campos viven en el guion audiovisual/storyboard existentes — no se crea un segundo formato canónico.
 
+## Storyboard visual (del texto a la imagen revisable)
+
+El contrato anterior se escribe en texto (storyboard textual/shot list). Antes de la realización definitiva del alcance, esa intención se hace **visible**: el storyboard visual presenta viñetas o fotogramas clave que permiten juzgar encuadre, composición, sujeto, acción, escala, dirección artística, iluminación, profundidad, continuidad espacial, tipografía, información narrativa y transiciones. Definición canónica única, técnicas por ruta y aceptación proporcional: `visualStoryboard.md` (este método no la redefine).
+
+- Cada viñeta se identifica con su plano/escena/composición y reutiliza las referencias aprobadas; una secuencia continua puede necesitar varias viñetas que muestren su evolución, sin imponer una imagen por plano.
+- La traducción por motor (abajo) consume esas referencias: en Remotion se programa contra la viñeta/style frame aprobado; en Google Flow se distingue referencia creativa de entrada efectiva según el modo real; TrumanMap aporta sus capturas como storyboard.
+- Un fotograma de revisión de la composición ya implementada se compara contra la viñeta aprobada; no la sustituye retroactivamente.
+
 ## Escena de calibración
 
 Cuando el coste de equivocarse es alto o la complejidad creativa lo justifica (identidad visual nueva, continuidad de personaje exigente, motor sin cualificar en este tipo de plano), se produce primero **una escena de calibración**: la muestra representativa que concentra identidad, continuidad, movimiento, tipografía, luz/color y viabilidad técnica, con el mismo criterio de aceptación que el resto. Su resultado aprobado se convierte en **referencia vinculante** para las demás escenas (paleta, ritmo, nivel de detalle, límites del motor). No es una puerta obligatoria: en encargos sencillos o con técnica ya cualificada se omite declarándolo. Producir primero la escena más representativa —no necesariamente la primera— es la forma habitual de absorber el riesgo.

@@ -63,7 +63,7 @@ El acercamiento y el zoom dentro del plano tienen distinta capacidad según el m
 
 ## 5. El mapa espacial va antes que el storyboard
 
-**El orden no se puede invertir: primero el plano, luego el movimiento de actores; primero el movimiento, luego el storyboard.** El mapa es el contrato entre planos: se escribe una vez por escena y se pega literal en cada plano de esa escena; reescribirlo una vez es cambiarle el mapa al modelo.
+**El orden no se puede invertir: primero el plano, luego el movimiento de actores; primero el movimiento, luego el storyboard.** El mapa es el contrato entre planos: se escribe una vez por escena y se pega literal en cada plano de esa escena; reescribirlo una vez es cambiarle el mapa al modelo. El storyboard que sigue al mapa es primero textual (esta tabla de planos); antes de la realización definitiva del alcance se vuelve además **visual** —viñetas/fotogramas clave según la definición canónica en `visualStoryboard.md`— reutilizando el mapa como geografía de las viñetas.
 
 **Los nueve elementos del mapa**: posición de cámara, orientación, primer plano, medio, fondo, posición de puntos de referencia, posición de personas, rutas de movimiento, dirección de la luz. Falta un elemento y no está escrito. La extensión del mapa se acumula nombrando, no con adjetivos — cada mueble, cada tramo de distancia y cada dirección de sombra son hechos comprobables.
 
