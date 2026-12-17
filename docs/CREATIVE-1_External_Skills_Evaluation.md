@@ -87,3 +87,35 @@ Nuestras referencias (`workflow/references/remotion/`, originales, acopladas a C
 - **`still-to-film` (MIT)**: adapt-transform selectivo (cámara virtual sobre still+depth, pipeline animatic→look-test→finish, QA); rechazar su runtime (HyperFrames/CDN, PyTorch + descarga HF, Blender).
 - **Remotion upstream 4.0.550**: sigue **sin licencia** para sus textos. Valor como checklist de gaps frente a nuestras referencias; sus skills ejecutables contradicen las tres restricciones duras (gasto, host, auto-install). Nada verbatim: se reescribe.
 - Las tres fuentes quedan como **conocimiento**, nunca como autoridad de ejecución: ninguna puede autorizar gasto, acceso al host, red, instalaciones ni cambios de seguridad.
+
+---
+
+## 4. Ampliación CREATIVE-1 (segunda tanda evaluada)
+
+### 4.1 `kmilo93sd/agent-video-editor` — skill `editing-videos`
+
+| Campo | Valor |
+|---|---|
+| URL / HEAD evaluado | `github.com/kmilo93sd/agent-video-editor` · `main` @ `8e32c0aff64c445ef1e2b87bc04408a34d68c973` |
+| Licencia | **MIT** (código y textos); biblioteca de audio y gráficos declarada **CC0 1.0** con evidencia por fichero (`library/LICENSES.md`, revisión 2026-10-04: Kenney, OpenGameArt, generados dedicados) |
+| Qué contiene | Skill `editing-videos` (182 líneas) + 8 referencias (pacing/cortes, hook/retención, gráficos/texto, audio/SFX, color, licencias, herramientas, miniatura/título) + biblioteca CC0 (113 SFX WAV medidos a −22 LUFS, 15 músicas MP3) + 26 gráficos CC0 para HyperFrames + catálogo de memes sin media (59) + recipes por tipo de vídeo y plantilla de tutorial narrado (Playwright/ElevenLabs/HyperFrames) |
+
+Conocimiento extraído y destino en ToonFlow:
+
+- **Dirección editorial** (cortes con motivo, J/L cuts, B-roll con función, transiciones justificadas; ritmo variable con cifras etiquetadas por tipo de fuente; tipografía con tiempos de lectura y zonas seguras; niveles de audio con targets por destino y fórmula de ganancia desde niveles medidos; orden de color exposición→WB→matching→look; entrega separando exportación local de publicación) → incorporado reescrito en `workflow/references/methods/editorialDirection.md`, adaptado a géneros/formatos propios y sin imponer recetas de redes a todas las producciones. No se importa la skill como ejecutable ni su plantilla de tutorial (HyperFrames/Playwright quedan fuera).
+- **Biblioteca** → inventario propuesto en `docs/CREATIVE-1_Asset_Library_Inventory.md` (~25 SFX iniciales; músicas solo catalogadas; gráficos como patrones a reimplementar). Ningún fichero copiado aún; nada de su runtime (HyperFrames) como requisito.
+- **Memes**: solo referencia; prohibido incorporar media de terceros desde el catálogo.
+
+### 4.2 `lostsock1/opencode-filmmaker`
+
+| Campo | Valor |
+|---|---|
+| URL / HEAD evaluado | `github.com/lostsock1/opencode-filmmaker` · `main` @ `4b4a67c434976e0f34f254fd8a939269e0b2168e` |
+| Licencia | **Ninguna declarada** (sin `LICENSE`; el README no otorga derechos). Solo se han estudiado conceptos; **no se ha copiado ningún fichero, prompt ni script** |
+| Qué contiene | Suite de agentes OpenCode (researcher, creative-director, script-director, storyboard-artist, visual-designer, prompt-architect, remotion/manim engineers, assembly-editor) + skills (filmmaker, remotion-best-practices, storyboard-creation, video-color-grading, motion-designer…) + scripts de shell/Python (incl. PPQ, Manim) |
+
+Conceptos estudiados y destino (reescritos en términos propios):
+
+- **Tabla de escenas canónica** con justificación obligatoria de motor por escena («rendererRationale»: una línea de por qué este motor gana aquí), dependencias entre escenas (`dependsOn`), transición de ensamblado declarada y **escena ancla** (la que valida continuidad y se produce primero). Destino: contrato narrativo por escena (`scriptMaster/references/sceneContract.md`) traducido a nuestras rutas R1–R5, sin su formato JSON paralelo ni sus tres renderers PPQ/Remotion/Manim.
+- **Rutas creativas** (segura/audaz/experimental con hook, metáfora, promesa emocional, primer fotograma y riesgo; motivos recurrentes; lista de clichés a evitar) → incorporadas como herramienta opcional de concepto en `scriptMaster` (sin obligar tres opciones por decisión).
+- **Rechazado expresamente**: proveedores PPQ y su orquestación de gasto (sin PPQ en ToonFlow), Manim como requisito, scripts de ensamblado/bootstrap/preflight, configuración de permisos de OpenCode de los agentes, y cualquier importación de sus prompts o textos (sin licencia que lo ampare).
