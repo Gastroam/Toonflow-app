@@ -3,7 +3,7 @@ import { constants } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { z } from "zod";
-import { access, createReadStream, createWriteStream, lstat, mkdir, readFile, readdir, realpath, stat, writeAtomic } from "@toonflow/file";
+import { access, createReadStream, createWriteStream, lstat, mkdir, readFile, readdir, realpath, realpathSync, stat, writeAtomic } from "@toonflow/file";
 import conf from "@/utils/conf";
 import { getRuntimePlatform } from "@/lib/platform";
 import { currentIdentity } from "@/utils/multiTenant/context";
@@ -38,6 +38,7 @@ export const nativeExecutionPolicySchema = z.strictObject({
 });
 
 export type NativeExecutionPolicy = z.infer<typeof nativeExecutionPolicySchema>;
+export type NativeProjectGrant = NonNullable<NativeExecutionPolicy["projectGrants"][string]>;
 
 const secretKeyPattern = /key|token|secret|password|passwd|credential|cookie|authorization|session/i;
 // ACT: variables que controlan loader/resolución/lanzador; nunca aceptadas desde el agente.
@@ -50,10 +51,47 @@ const maxJobsKept = 200;
 const tailLimit = 32 * 1024;
 const systemToolDirs = ["/usr/bin", "/usr/local/bin", "/bin", "/usr/sbin", "/usr/local/sbin", "/sbin"];
 
+// CREATIVE-1c §B: an invalid stored policy fails CLOSED (empty policy) but
+// is never silent: the error is recorded here and surfaced by the get route
+// so the owner sees why their authorizations stopped applying instead of
+// silently losing them.
+let lastNativeExecutionPolicyError: string | undefined;
+export function nativeExecutionPolicyError(): string | undefined {
+  return lastNativeExecutionPolicyError;
+}
+
 export function readNativeExecutionPolicy(): NativeExecutionPolicy {
   const raw = (conf.get("settings", {}) as Record<string, unknown>).nativeExecution;
   const parsed = nativeExecutionPolicySchema.safeParse(raw ?? {});
-  return parsed.success ? parsed.data : nativeExecutionPolicySchema.parse({});
+  if (parsed.success) {
+    lastNativeExecutionPolicyError = undefined;
+    return parsed.data;
+  }
+  lastNativeExecutionPolicyError = parsed.error.issues.map(issue => `${issue.path.join(".")}: ${issue.message}`).join("; ");
+  console.error(`[nativeExecution] stored policy is invalid and was NOT applied (fail-closed empty policy): ${lastNativeExecutionPolicyError}`);
+  return nativeExecutionPolicySchema.parse({});
+}
+
+/** CREATIVE-1c §B: project grants are keyed by workspace path; match by
+ * exact key first, then by canonical (realpath) equality so a grant saved
+ * under a symlinked/non-canonical spelling still applies — and surface the
+ * canonical key when saving (see the save route). */
+export function grantForWorkspace(policy: NativeExecutionPolicy, workspace: string): NativeProjectGrant | undefined {
+  if (!workspace) return undefined;
+  const direct = policy.projectGrants[workspace];
+  if (direct !== undefined) return direct;
+  let canonical: string;
+  try { canonical = realpathSync(workspace); } catch { canonical = resolve(workspace); }
+  for (const [key, grant] of Object.entries(policy.projectGrants)) {
+    let keyCanonical: string;
+    try { keyCanonical = realpathSync(key); } catch { keyCanonical = resolve(key); }
+    if (keyCanonical === canonical) return grant;
+  }
+  return undefined;
+}
+
+export function canonicalWorkspaceKey(workspace: string): string {
+  try { return realpathSync(workspace); } catch { return resolve(workspace); }
 }
 
 function canonicalPolicy(policy: NativeExecutionPolicy): string {
@@ -314,7 +352,7 @@ class NativeExecutionManager {
   // (c) ruta del proyecto resuelta contra el workspace real del grant,
   // (d) allowAllExecutables explícito del propietario para ese proyecto.
   private async executableAuthorized(policy: NativeExecutionPolicy, workspace: string, resolved: ResolvedExecutable): Promise<boolean> {
-    const grant = policy.projectGrants[workspace];
+    const grant = grantForWorkspace(policy, workspace);
     const absoluteHit = async (entries: string[] | undefined) => {
       for (const entry of entries ?? []) {
         if (!isAbsolute(entry)) continue;
@@ -395,7 +433,7 @@ class NativeExecutionManager {
     let args: string[];
     let resolved: ResolvedExecutable | undefined;
     if (request.shellScript !== undefined) {
-      const shellAllowed = policy.allowShell || policy.projectGrants[workspace]?.allowShell === true;
+      const shellAllowed = policy.allowShell || grantForWorkspace(policy, workspace)?.allowShell === true;
       if (!shellAllowed) throw new Error("Shell 脚本执行未授权：请在设置 > 原生执行中由所有者开启，或为当前项目授予 allowShell");
       file = "/bin/bash";
       args = ["-lc", request.shellScript];
@@ -745,7 +783,7 @@ class NativeExecutionManager {
     // propietario, modo efectivo y restricción de modo por proyecto, aislamiento
     // real). Es advisory: la autorización en tiempo de invocación no cambia.
     const ownerAuthorized = hasPositiveLocalOwnerAuthorization();
-    const grant = workspace ? policy.projectGrants[workspace] : undefined;
+    const grant = workspace ? grantForWorkspace(policy, workspace) : undefined;
     const executionBlockers: string[] = [];
     if (!policy.enabled) executionBlockers.push("原生执行未启用");
     if (!ownerAuthorized) executionBlockers.push("缺少本地所有者授权（仅限桌面端或设置 TOONFLOW_NATIVE_EXECUTION_OWNER=1 的本机启动）");
@@ -846,7 +884,7 @@ class NativeExecutionManager {
     if (request.shellScript === undefined && !request.command) throw new Error("缺少 command（结构化执行）或 shellScript（显式 shell 执行）");
     const mode = request.mode ?? policy.defaultMode;
     if (mode === "trustedHost" && !policy.trustedHostEnabled) throw new Error("Trusted Host 未由所有者启用：该模式以真实用户权限运行（含网络与用户文件系统全部访问），请在设置 > 原生执行中显式开启");
-    const grant = policy.projectGrants[workspace];
+    const grant = grantForWorkspace(policy, workspace);
     if (grant?.mode && grant.mode !== mode) throw new Error(`项目 ${workspace} 已被所有者限定为 ${grant.mode} 模式`);
     const workspaceReal = await realpath(workspace).catch(() => { throw new Error(`工作区不存在：${workspace}`); });
     const cwdAbsolute = resolve(workspace, request.cwd ?? ".");
@@ -871,7 +909,7 @@ class NativeExecutionManager {
       const homeReal = await realpath(appEnv.HOME);
       if (!isWithin(workspaceReal, homeReal)) throw new Error(`项目 HOME 逃逸出工作区：${appEnv.HOME}`);
     }
-    const networkAllowed = mode === "nativeWorkspace" && request.allowNetwork === true && (policy.allowNetwork || policy.projectGrants[workspace]?.allowNetwork === true);
+    const networkAllowed = mode === "nativeWorkspace" && request.allowNetwork === true && (policy.allowNetwork || grantForWorkspace(policy, workspace)?.allowNetwork === true);
     const command = await this.buildCommand(policy, workspace, workspaceReal, mode, cwdReal, request, appEnv, networkAllowed);
     signal?.throwIfAborted();
     // ACT (NEX-1b): revalidación completa inmediatamente antes del lanzamiento.
@@ -889,7 +927,7 @@ class NativeExecutionManager {
     if (command.resolved && !(await this.executableAuthorized(policy, workspace, command.resolved))) {
       throw new Error(`可执行文件 ${command.resolved.path} 的授权已变更，取消本次执行`);
     }
-    if (request.shellScript !== undefined && !(policy.allowShell || policy.projectGrants[workspace]?.allowShell === true)) {
+    if (request.shellScript !== undefined && !(policy.allowShell || grantForWorkspace(policy, workspace)?.allowShell === true)) {
       throw new Error("Shell 授权已变更，取消本次执行");
     }
     signal?.throwIfAborted();

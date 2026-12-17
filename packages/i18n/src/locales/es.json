@@ -4723,5 +4723,21 @@
   "原始计费配置文件无法验证：不自动对账": "No se puede verificar la identidad del perfil de facturación original: sin reconciliación automática",
   "无法排除其他操作干扰：不自动对账": "No se puede descartar la interferencia de otras operaciones: sin reconciliación automática",
   "选择声音": "Seleccionar voz",
-  "此路线不提供时间对齐": "Esta ruta no proporciona alineación temporal"
+  "此路线不提供时间对齐": "Esta ruta no proporciona alineación temporal",
+  "原生执行环境配置": "Configuración del entorno de ejecución nativa",
+  "此操作需要尚未授权的本机执行环境。下方仅列出缺失的授权；批准后将合并保存到现有原生执行策略，不会覆盖已有授权。": "Esta operación necesita autorizaciones del entorno de ejecución local aún no concedidas. Abajo solo se listan los permisos que faltan; al aprobarlos se fusionan en la política de ejecución nativa existente sin sobrescribir las autorizaciones actuales.",
+  "已保存的策略无效（已按空策略安全关闭）：": "La política guardada no es válida (aplicada como política vacía, cerrado por seguridad): ",
+  "需要启用": "Debe habilitarse",
+  "当前未启用": "actualmente desactivado",
+  "需要只读绑定目录（全局）": "Se requieren directorios de binding de solo lectura (globales)",
+  "当前运行时中，这些绑定作用于整个应用而非单个项目；绑定为只读，仅限下列目录，不会开放整个主目录。": "En el runtime actual estos bindings se aplican a toda la aplicación, no a un solo proyecto; son de solo lectura y se limitan a los directorios siguientes: no se abre todo tu directorio personal.",
+  "需要授权可执行文件（本项目）": "Se requiere autorizar ejecutables (este proyecto)",
+  "未指定工作区，将保存到受信任可执行文件（全局）": "Sin workspace indicado; se guardarán como ejecutables confiables globales",
+  "工作区：": "Workspace: ",
+  "未检测到": "No detectados",
+  "未在主机上找到，需要先安装": "no encontrados en este host; instálalos primero",
+  "仍需处理（无法自动配置）": "Aún requiere atención (no se puede configurar automáticamente)",
+  "原生执行环境已就绪，没有缺失的授权。": "El entorno de ejecución nativa está listo; no falta ninguna autorización.",
+  "配置并记住": "Configurar y recordar",
+  "运行环境配置向导": "Ejecutar el asistente de configuración del entorno"
 }

@@ -4760,5 +4760,21 @@
   "原始计费配置文件无法验证：不自动对账": "Original billing profile identity cannot be verified: not auto-reconciled",
   "无法排除其他操作干扰：不自动对账": "Interference from other operations cannot be ruled out: not auto-reconciled",
   "选择声音": "Select voice",
-  "此路线不提供时间对齐": "This route provides no timing alignment"
+  "此路线不提供时间对齐": "This route provides no timing alignment",
+  "原生执行环境配置": "Native execution environment setup",
+  "此操作需要尚未授权的本机执行环境。下方仅列出缺失的授权；批准后将合并保存到现有原生执行策略，不会覆盖已有授权。": "This operation needs local execution environment authorizations that are not granted yet. Only the missing permissions are listed below; when approved they are merged into the existing native execution policy without overwriting existing authorizations.",
+  "已保存的策略无效（已按空策略安全关闭）：": "Saved policy is invalid (applied as an empty policy, fail-closed): ",
+  "需要启用": "Must be enabled",
+  "当前未启用": "currently disabled",
+  "需要只读绑定目录（全局）": "Read-only bind directories required (global)",
+  "当前运行时中，这些绑定作用于整个应用而非单个项目；绑定为只读，仅限下列目录，不会开放整个主目录。": "In the current runtime these binds apply to the whole application, not to a single project; binds are read-only and limited to the directories below — your whole home directory is not opened.",
+  "需要授权可执行文件（本项目）": "Executable authorization required (this project)",
+  "未指定工作区，将保存到受信任可执行文件（全局）": "No workspace specified; these will be saved as globally trusted executables",
+  "工作区：": "Workspace: ",
+  "未检测到": "Not detected",
+  "未在主机上找到，需要先安装": "not found on this host; install it first",
+  "仍需处理（无法自动配置）": "Still needs attention (cannot be configured automatically)",
+  "原生执行环境已就绪，没有缺失的授权。": "The native execution environment is ready; no authorizations are missing.",
+  "配置并记住": "Configure and remember",
+  "运行环境配置向导": "Run environment setup wizard"
 }

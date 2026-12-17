@@ -54,6 +54,7 @@ import { IconArrowDown, IconArrowUp, IconLayoutGrid, IconPlayerPlay, IconPlayerS
 import { t } from "@toonflow/i18n/vue";
 import { nodeSkeleton, nodeTools, useNode, useNodeInputs, z, type NodeInputValue } from "@toonflow/nodes-scaffold/runtime";
 import { showNodeError } from "@toonflow/node-shared/showNodeError";
+import { requestNativeExecutionSetup } from "@toonflow/node-shared/mediaCommands";
 
 defineOptions({
   inheritAttrs: false,
@@ -164,8 +165,19 @@ async function startAssemble() {
   } catch (error) {
     busy.value = false;
     showError(error);
+    if (requestNativeExecutionSetup(error, directoryCache)) pendingRetryAssemble.value = true;
   }
 }
+
+const pendingRetryAssemble = ref(false);
+function onNativeSetupConfigured() {
+  if (pendingRetryAssemble.value && !busy.value) {
+    pendingRetryAssemble.value = false;
+    void startAssemble();
+  }
+}
+window.addEventListener("toonflow:native-setup-configured", onNativeSetupConfigured);
+onScopeDispose(() => window.removeEventListener("toonflow:native-setup-configured", onNativeSetupConfigured));
 
 function startPolling() {
   stopPolling();
