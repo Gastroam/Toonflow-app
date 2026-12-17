@@ -9,14 +9,17 @@ import { isMemoryEnabled, readDocument } from "@/utils/personalization";
 import conf from "@/utils/conf";
 import { getRuntimePlatform } from "@/lib/platform";
 
-// ACT: CTX-1.2 — presupuestos adaptativos desde las capacidades efectivas resueltas; summaryMaxTokens acota la salida del resumidor además de la reserva de Pi (0.8·reserve).
+// ACT: CTX-2 — adaptive budgets from resolved effective capacities, tiered for
+// 256K–2M production windows: recent context and summary budget grow with the
+// window instead of saturating at 32K/8K, while small windows keep CTX-1 floors.
+// summaryMaxTokens also bounds the summarizer output besides Pi's 0.8·reserve.
 export function agentCompactionSettings(contextWindow: number, maxTokens: number) {
   if (!Number.isSafeInteger(contextWindow) || contextWindow <= 0 || !Number.isSafeInteger(maxTokens) || maxTokens <= 0) {
     throw Object.assign(new Error("模型配置无效：上下文窗口和最大输出必须是正整数"), { status: 400 });
   }
-  const reserveTokens = Math.min(Math.floor(contextWindow / 4), 65536, Math.max(8192, Math.floor(contextWindow / 8)));
-  const keepRecentTokens = Math.min(Math.floor(contextWindow / 4), 32768, Math.max(8192, Math.floor(contextWindow / 8)));
-  const summaryMaxTokens = Math.min(maxTokens, 8192, Math.floor(reserveTokens * 0.8), Math.floor(contextWindow / 8));
+  const reserveTokens = Math.min(Math.floor(contextWindow / 4), 131072, Math.max(16384, Math.floor(contextWindow / 8)));
+  const keepRecentTokens = Math.min(Math.floor(contextWindow / 4), 262144, Math.max(32768, Math.floor(contextWindow / 8)));
+  const summaryMaxTokens = Math.min(maxTokens, 32768, Math.floor(reserveTokens * 0.8), Math.floor(contextWindow / 8));
   // 16 是当前协议中最高的最小输出要求（Responses）；低于它不存在可执行的摘要生成。
   if (reserveTokens < 1 || keepRecentTokens < 1 || summaryMaxTokens < 16) {
     throw Object.assign(new Error("模型配置无效：上下文窗口过小，无法计算有效的压缩预算"), { status: 400 });

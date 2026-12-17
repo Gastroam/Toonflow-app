@@ -129,6 +129,10 @@ const modelContextLimits: { id: string | RegExp; contextWindow: number; maxToken
   { id: "deepseek-v4-pro-260425", contextWindow: 1048576, maxTokens: 393216 },
   { id: "deepseek-v4-flash-260425", contextWindow: 1048576, maxTokens: 393216 },
 
+  // Meta Muse Ember (Pi models catalog, meta/opencode providers): 1M total window, 512K max output.
+  { id: "muse-ember-1.1", contextWindow: 1048576, maxTokens: 524288 },
+  { id: "muse-ember-1.0", contextWindow: 1048576, maxTokens: 524288 },
+
   // Agnes：当前正式版 API；512K / 1M 分别按 512 / 1024 个 1024 token 换算。
   // https://www.agnes-ai.com/zh-Hans/docs/agnes-30-flash
   // https://www.agnes-ai.com/zh-Hans/docs/agnes-25-flash

@@ -23,6 +23,9 @@
         <div v-if="thresholdState" class="contextTokens"><span>压缩状态</span><span v-if="thresholdState === 'ok'">未接近阈值</span><span v-else-if="thresholdState === 'approaching'">接近自动压缩阈值</span><span v-else-if="thresholdState === 'reached'">已达到自动压缩阈值</span><span v-else>超出模型窗口</span></div>
         <div v-if="usage.remainingTokens !== undefined" class="contextTokens"><span>{{ usage.estimated ? "剩余容量（估算）" : "剩余容量" }}</span><span>{{ usage.remainingTokens.toLocaleString() }} tok</span></div>
         <div v-if="usage.compactionThresholdTokens !== undefined" class="contextTokens"><span>自动压缩阈值（估算）</span><span>{{ usage.compactionThresholdTokens.toLocaleString() }} tok</span></div>
+        <div v-if="usage.limits" class="contextTokens"><span>最大输出</span><span>{{ usage.limits.maxOutputTokens.toLocaleString() }} tok</span></div>
+        <div v-if="usage.limits?.maxInputTokens !== undefined" class="contextTokens"><span>最大输入</span><span>{{ usage.limits.maxInputTokens.toLocaleString() }} tok</span></div>
+        <div v-if="usage.limits" class="contextTokens"><span>窗口/来源</span><span>{{ usage.limits.windowKind === "independent" ? "独立输入输出" : "共享窗口" }} · 窗口 {{ limitSourceLabel(usage.limits.contextWindowSource) }} · 输出 {{ limitSourceLabel(usage.limits.maxTokensSource) }}<template v-if="usage.limits.profile"> · 配置 {{ usage.limits.profile }}</template></span></div>
         <div v-if="nextModelDiffers" class="contextTokens"><span>下一操作模型</span><span>{{ selectedModelId }}</span></div>
         <p v-if="capacityWarning" class="contextWarning">所选模型窗口小于当前占用，请切换更大窗口的模型或先压缩</p>
         <p v-else-if="usage.ready === false" class="contextWarning">当前占用已超过自动压缩阈值</p>
@@ -48,6 +51,10 @@ import { touchScreen } from "@/lib/platform";
 const props = defineProps<{ usage?: AgentContext; stats?: AgentStats; contextWindow: number; disabled: boolean; selectedModelId?: string; selectedProviderId?: string; selectedContextWindow?: number; compactionReduction?: { before: number; after: number } }>();
 const visible = defineModel<boolean>("visible", { default: false });
 const contextPercent = computed(() => props.contextWindow > 0 ? (props.usage?.tokens ?? 0) / props.contextWindow * 100 : 0);
+const limitSourceLabels: Record<string, string> = { explicit: "手动覆盖", advertised: "供应商公布", tableExact: "官方目录", piExact: "Pi 目录", piConsensus: "Pi 一致值", profile: "Studio 配置(临时)", tableFuzzy: "模糊匹配", fallback: "兜底值" };
+function limitSourceLabel(source?: string) {
+  return source ? limitSourceLabels[source] ?? source : "—";
+}
 // ACT: CTX-1.6 — aviso solo informativo: nunca inicia operaciones; las cifras mostradas vienen del backend.
 const nextModelDiffers = computed(() => {
   const usage = props.usage;

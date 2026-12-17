@@ -4,7 +4,7 @@ import { readFile, readdir, stat } from "@toonflow/file";
 import { calculateContextTokens, estimateTokens, getLastAssistantUsage, parseSessionEntries, SessionManager } from "@earendil-works/pi-coding-agent";
 import type { AgentSession, FileEntry, SessionEntry } from "@earendil-works/pi-coding-agent";
 import type { UserMessage } from "@earendil-works/pi-ai";
-import type { AgentAutomationSource, AgentCommand, AgentEvent, AgentMention, AgentMessageDelivery, AgentPeerMessage, AgentQueue, AgentQueuedMessage, AgentSubAgent, AgentToolCall } from "@/agent/runtime/types";
+import type { AgentAutomationSource, AgentCommand, AgentContextLimits, AgentEvent, AgentMention, AgentMessageDelivery, AgentPeerMessage, AgentQueue, AgentQueuedMessage, AgentSubAgent, AgentToolCall } from "@/agent/runtime/types";
 import { readAgentPlan, setAgentPlan } from "@/agent/runtime/plan";
 import { applyGoalCommand, readAgentGoal } from "@/agent/runtime/goal";
 import { agentMentionsSchema } from "@/agent/runtime/mentions";
@@ -641,19 +641,35 @@ export async function getAgentSession(cwd: string, path: string) {
     ? { providerId: activeModel.provider, modelId: activeModel.id }
     : model ? { providerId: model.provider, modelId: model.modelId } : undefined;
   let contextWindow = activeModel?.contextWindow ?? 0;
+  let contextLimits: AgentContextLimits | undefined;
+  const toContextLimits = (limits: ReturnType<typeof getModelLimits>): AgentContextLimits => ({
+    contextWindow: limits.contextWindow,
+    maxOutputTokens: limits.maxTokens,
+    ...("maxInputTokens" in limits && limits.maxInputTokens !== undefined ? { maxInputTokens: limits.maxInputTokens } : {}),
+    windowKind: limits.windowKind,
+    contextWindowSource: limits.contextWindowSource,
+    maxTokensSource: limits.maxTokensSource,
+    ...("profile" in limits && limits.profile ? { profile: limits.profile } : {}),
+  });
   if (!contextWindow && model && isMultiTenantEnabled() && model.provider === "multiTenant") {
     try {
       const execution = await modelGateway.resolve("text", model.provider, model.modelId);
-      contextWindow = getModelLimits(execution.route.providerId, execution.upstream.model).contextWindow;
+      const limits = getModelLimits(execution.route.providerId, execution.upstream.model);
+      contextWindow = limits.contextWindow;
+      contextLimits = toContextLimits(limits);
     } catch {
       contextWindow = 0;
     }
   } else if (!contextWindow && configuredModel && model) {
-    contextWindow = getModelLimits(model.provider, configuredModel).contextWindow;
+    const limits = getModelLimits(model.provider, configuredModel);
+    contextWindow = limits.contextWindow;
+    contextLimits = toContextLimits(limits);
     if (!contextWindow && isMultiTenantEnabled()) {
       try {
         const execution = await modelGateway.resolve("text", model.provider, model.modelId);
-        contextWindow = getModelLimits(execution.route.providerId, execution.upstream.model).contextWindow;
+        const gatewayLimits = getModelLimits(execution.route.providerId, execution.upstream.model);
+        contextWindow = gatewayLimits.contextWindow;
+        contextLimits = toContextLimits(gatewayLimits);
       } catch {
         contextWindow = 0;
       }
@@ -674,7 +690,7 @@ export async function getAgentSession(cwd: string, path: string) {
     goal: readAgentGoal(history, active),
     messages,
     stats: getAgentStats(history),
-    contextUsage: getAgentContext(history, contextWindow, usageIdentity),
+    contextUsage: getAgentContext(history, contextWindow, usageIdentity, contextLimits),
     providerId: model?.provider,
     modelId: model?.modelId,
     thinkingLevel: reasoningSelection.success ? reasoningSelection.data.thinkingLevel ?? undefined : context.thinkingLevel,
@@ -727,7 +743,7 @@ export function getAgentStats(history: SessionManager, timing?: { outputTokens: 
   return { tokens, tokensPerSecond: decodeMs > 0 ? (outputTokens * 1000) / decodeMs : undefined };
 }
 
-export function getAgentContext(history: SessionManager, contextWindow = 0, identity?: { providerId?: string; modelId?: string }) {
+export function getAgentContext(history: SessionManager, contextWindow = 0, identity?: { providerId?: string; modelId?: string }, limits?: AgentContextLimits) {
   if (contextWindow <= 0) return undefined;
   const branch = history.getBranch();
   const compactionIndex = branch.findLastIndex((entry) => entry.type === "compaction");
@@ -770,6 +786,7 @@ export function getAgentContext(history: SessionManager, contextWindow = 0, iden
     estimated: !usageAnchored || tailMessages.length > 0,
     remainingTokens: Math.max(0, contextWindow - tokens),
     ...(compactionThresholdTokens !== undefined ? { compactionThresholdTokens, ready: tokens <= compactionThresholdTokens } : {}),
+    ...(limits ? { limits } : {}),
   };
 }
 

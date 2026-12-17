@@ -433,7 +433,7 @@ index e936db7dc2617b5c0ff43ea11942c5a79b672dc6..3dd73d2ef193d7c12538b356078560e6
 +const MAX_BLOCK_REDUCTIONS = 2;
 +function summarizationOutputBudget(model, reserveTokens, factor) {
 +    const base = Math.min(Math.floor(factor * reserveTokens), model.maxTokens > 0 ? model.maxTokens : Number.POSITIVE_INFINITY);
-+    return model.contextWindow > 0 ? Math.min(base, 8192, Math.floor(model.contextWindow / 8)) : base;
++    return model.contextWindow > 0 ? Math.min(base, 32768, Math.floor(model.contextWindow / 8)) : base; // CTX-2 cap
 +}
 +const promptTokenEstimate = (text) => estimateTokens({ role: "user", content: [{ type: "text", text }], timestamp: 0 });
 +const isSummarizationSizeError = (message) => /context_length_exceeded|maximum context length|context window.*(exceed|too large)|exceeds? the (maximum )?(context|input)|input.*exceed|prompt.*too long|payload too large|status code 413|\b413\b|本地字节限制|字节预算/i.test(message ?? "");

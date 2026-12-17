@@ -24,7 +24,7 @@ export function effectiveRequestMaxTokens(optionsMaxTokens: number | undefined, 
   let value = optionsMaxTokens;
   if (routeMaxTokens !== undefined) value = Math.min(value ?? routeMaxTokens, routeMaxTokens);
   if (compacting && contextWindow > 0) {
-    const cap = Math.min(8192, Math.floor(contextWindow / 8));
+    const cap = Math.min(32768, Math.floor(contextWindow / 8));
     if (cap >= 1) value = Math.min(value ?? Number.POSITIVE_INFINITY, cap);
   }
   return value;
