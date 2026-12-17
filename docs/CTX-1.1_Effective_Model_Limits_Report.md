@@ -120,3 +120,16 @@ Configuración simulada: proveedor `relay-sim` con `gpt-5.5` explícito `128000/
 | `docs/CTX-1.1_Effective_Model_Limits_Report.md` | Este informe |
 
 Diff total: 2 archivos de código (+45/−14) y este documento. Sin dependencias, sin SDK, sin esquema MT, sin sesiones, sin canal del propietario.
+
+## 8. Adenda de cierre (Gate B, Part A)
+
+- **A.1/A.2 — Prioridad aceptada:** explícito → tabla exacta → Pi exacto → Pi consenso por ID → fuzzy → fallback `32768/8192`. En la implementación inicial el fuzzy precedía al consenso; se alineó el orden de candidatos al aceptado (sin cambios de valores en la matriz A: los casos fuzzy seguían sin consenso aplicable y viceversa).
+- **A.3 — Consenso Pi por campo solo sobre IDs exactos:** `matches` filtra `item.id === model.id` y el consenso se evalúa por campo (`every` sobre ese campo). Verificado con casos reales del catálogo Pi 0.85.1 (961 ids):
+  - `gpt-5.3-codex-spark` (proveedor no coincidente): contexto con consenso → `128000` (`piConsensus`); salida sin consenso → `8192` (`fallback`). Independencia por campo demostrada.
+  - `deepseek-ai/DeepSeek-V4-Flash-0731`: contexto sin consenso → `32768` (`fallback`); salida con consenso `384000` (`piConsensus`) topada a `32768` — ver A.4.
+  - `claude-fable-5` / `claude-opus-4-5` (sin tabla): `piConsensus/piConsensus` puros.
+- **A.4 — Ajuste por incoherencia numérica conservando procedencia:** cuando `maxTokens > contextWindow` resuelto, el valor se topa a la ventana, pero `maxTokensSource` conserva la fuente original del campo (evidencia: caso `deepseek-ai/...` anterior, `maxTokensSource:"piConsensus"` con valor topado `32768`).
+- **A.5 — Error preexistente reproducido sobre el baseline actualizado:** con los dos archivos de CTX-1.1 revertidos temporalmente a `c7e3d6d3` (sin el diff del milestone), `bun run typecheck` en `apps/server` reproduce exactamente el mismo único error: `src/routes/channel/community/getAdvertisements.ts(5,31): TS2339 Property 'getAdvertisements' does not exist on type 'Channel'`. Árbol restaurado tras la comprobación. No se modificó la integración de canal ni sus rutas (A.6).
+- **A.7 — Plan actualizado:** `docs/CTX-1_Implementation_Plan.md` incorpora las decisiones de Gates A y B (prioridad aceptada, fallback `32768/8192`, fórmula CTX-1.2 de D3, D4 no destructiva para CTX-1.3, requisitos B.4) y elimina las instrucciones obsoletas (fallback `262144`, truncado de mensajes, fórmula anterior de Task 2).
+- **A.8 — Sin cambios ajenos:** el diff del milestone contiene solo `provider.ts`, `modelContextLimits.ts` y documentación; los archivos de canal del propietario no se incluyeron.
+- **A.9 — Commit de cierre:** ver SHA registrado en el informe de CTX-1.2; ese SHA es el baseline de CTX-1.2.

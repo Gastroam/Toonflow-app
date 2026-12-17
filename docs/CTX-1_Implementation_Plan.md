@@ -2,11 +2,19 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 >
-> **Estado: PROPUESTA para Gate A. No implementar hasta autorización explícita del propietario.** Este plan se detiene en Gate A; CTX-1.1 no comienza sin ella.
+> **Estado: Gate A aprobado (con condiciones) · CTX-1.1 cerrado en Gate B · CTX-1.2 autorizado tras el cierre de CTX-1.1.** No iniciar CTX-1.3 sin autorización explícita del propietario.
+
+## Registro de gates
+
+| Gate | Decisión | Efecto |
+|---|---|---|
+| Gate A | D1 aprobada; D2 con limitación de alcance (sin campos por ruta MT); D3 condicional (política adaptativa, fórmula a cualificar); D4 modificada (segmentación no destructiva); D5 aprobada (TrumanMap fuera); D6 condicional (proteger `generateBranchSummary` si es posible sin cambiar semántica de ramas) | Autorizó CTX-1.1 |
+| Gate B | Prioridad aceptada: explícito → tabla exacta → Pi exacto → Pi consenso por ID → fuzzy → fallback `32768/8192`; CTX-1.1 aprobado funcionalmente con cierre (Part A) | Autorizó CTX-1.2 tras cerrar CTX-1.1 |
+| CTX-1.2 | Política adaptativa con fórmula del propietario (Task 2), presupuesto de resumen independiente y integridad de transporte (Task 3) | En curso; la segmentación por bloques queda para CTX-1.3 |
 
 **Goal:** Corregir la resolución de capacidades efectivas del modelo, los presupuestos de generación, la compactación automática y manual acotada por bloques, la recuperación de historiales sobredimensionados y la consistencia de las estadísticas de contexto del agente.
 
-**Architecture:** Cuatro cambios acotados y complementarios, sin tocar el formato de persistencia ni el protocolo de eventos: (1) prioridad por campo de los límites explícitos sobre la tabla fuzzy en `getModelLimits()`; (2) `SettingsManager` con presupuestos de compaction escalados a la ventana real en cada creación de sesión; (3) parche local de Pi (vía `patchedDependencies`, fijado en 0.85.1) que trocea el resumen en bloques que quepan en la ventana, compartido por compactación manual, por umbral y por overflow; (4) dejar de pisar el `maxTokens` del resumidor en el transporte multiinquilino.
+**Architecture:** CTX-1.1 (cerrado): prioridad por campo de los límites explícitos en `getModelLimits()` con procedencia y fallback conservador. CTX-1.2 (autorizado): (2) `SettingsManager` con presupuestos de compaction adaptativos derivados de las capacidades efectivas, con presupuesto de salida del resumidor independiente; (4) integridad de transporte: el presupuesto pedido por la operación nunca se sobrescribe al alza en MT. CTX-1.3 (futuro, no autorizado): segmentación no destructiva por bloques sobre la petición completa. Nada de esto toca el formato de persistencia ni el protocolo de eventos.
 
 **Tech Stack:** TypeScript (ESM), Bun 1.4.5, Express, `@earendil-works/pi-coding-agent@0.85.1` + `@earendil-works/pi-ai@0.85.1` parcheados, gateway multiinquilino propio.
 
@@ -43,7 +51,7 @@
 
 **Interfaces:**
 - Consumes: firma actual `getModelLimits(providerId: string, model: { id; contextWindow?; maxOutputTokens? }) → { contextWindow: number; maxTokens: number }` (sin cambios para los consumidores).
-- Produces: resolución **por campo** con esta prioridad: (1) valor explícito del modelo (`model.contextWindow` / `model.maxOutputTokens` de la config del proveedor o upstream MT); (2) match **exacto** en tabla por `id` completo; (3) catálogo Pi exacto por proveedor+`id`; (4) match fuzzy de tabla (incluidos alias con fecha de las familias ya permitidas); (5) consenso del catálogo Pi por `id`; (6) fallback `262144/32768`. `findModelContextLimits` se separa en `findExactModelContextLimits(modelId)` y `findFuzzyModelContextLimits(modelId)`; la exportación actual puede mantenerse como envoltura `exact ?? fuzzy` si algún consumidor externo la usa (hoy solo la usa `provider.ts`).
+- Produces (implementado en CTX-1.1, aceptado en Gate B): resolución **por campo** con esta prioridad: (1) valor explícito del modelo (`model.contextWindow` / `model.maxOutputTokens` de la config del proveedor o upstream MT); (2) match **exacto** en tabla por `id` completo; (3) catálogo Pi exacto por proveedor+`id`; (4) consenso del catálogo Pi **por campo y solo sobre IDs exactos** (todos los candidatos con ese `id` deben coincidir en ese campo); (5) match fuzzy de tabla (incluidos alias con fecha de las familias ya permitidas); (6) fallback conservador `32768/8192`, identificable por procedencia. El retorno incluye `contextWindowSource`/`maxTokensSource`. Valores explícitos inválidos (no enteros seguros o ≤0) se rechazan con error controlado `400`; si el par resuelto tiene `maxTokens > contextWindow`, la salida se topa a la ventana conservando la procedencia original del campo. `findModelContextLimits` se separó en `findExactModelContextLimits(modelId)` y `findFuzzyModelContextLimits(modelId)`, conservando la envoltura `exact ?? fuzzy`.
 
 - [ ] **Step 1: Registrar la matriz de reproducción actual (simulada)**
   Ejecutar inline la matriz A1–A10 de la auditoría contra la función real y guardar la salida como línea base (no commitear el script).
@@ -68,12 +76,31 @@
 
 **Interfaces:**
 - Consumes: `contextWindow` y `maxTokens` ya resueltos por `getConfiguredModel` (Task 1), disponibles antes de crear recursos en ambos sitios.
-- Produces: helper `agentCompactionSettings(contextWindow: number, maxTokens: number) → { enabled: boolean; reserveTokens: number; keepRecentTokens: number }` en `resources.ts` (o módulo hermano si conviene), con la fórmula aprobada en **D3 (Gate A)**. Recomendación de la auditoría, con invariantes obligatorias (`reserveTokens ≤ window/4`, `keepRecentTokens ≤ window/2`, salida de resumen `0.8·reserveTokens ≥ 4096` cuando la ventana lo permite):
-  `reserveTokens = clamp(floor(window/16), 4096, 65536)` (ventana <16384 → `floor(window/4)`); `keepRecentTokens = clamp(floor(window/8), 8192, 131072)` (ventana <32768 → `floor(window/2)`).
-  Ej.: 128k → reserve 8192 / keep 16384 · 262144 → 16384 / 32768 · 1048576 → 65536 / 131072.
+- Produces (CTX-1.2, fórmula del propietario): helper pequeño `agentCompactionSettings(contextWindow: number, maxTokens: number)` en `resources.ts` que devuelve `{ reserveTokens, keepRecentTokens, summaryMaxTokens }` con exactamente:
 
-- [ ] **Step 1: Añadir `agentCompactionSettings` y conectarlo en `createAgentResources`**
-  El parámetro `settings` actual de `createAgentResources` se sustituye por los límites resueltos; el default sin límites conserva el comportamiento actual (defaults Pi) para no romper otros llamadores.
+```typescript
+const reserveTokens = Math.min(
+  Math.floor(contextWindow / 4),
+  65536,
+  Math.max(8192, Math.floor(contextWindow / 8))
+);
+const keepRecentTokens = Math.min(
+  Math.floor(contextWindow / 4),
+  32768,
+  Math.max(8192, Math.floor(contextWindow / 8))
+);
+const summaryMaxTokens = Math.min(
+  maxTokens,
+  8192,
+  Math.floor(reserveTokens * 0.8),
+  Math.floor(contextWindow / 8)
+);
+```
+
+  El helper verifica los mínimos de cada protocolo y **rechaza explícitamente** (error controlado) configuraciones que no permitan una operación válida (p. ej. `summaryMaxTokens < 16`, el mínimo más estricto entre los protocolos soportados, o capacidades no enteras/≤0). `enabled` lo sigue fijando cada llamador (chat principal: `true`; SingleAgent: solo si `options.compaction`; subagentes: `false`, sin cambios). Sin dependencias ni sistemas de configuración nuevos; se reutiliza `SettingsManager.inMemory()`.
+
+- [ ] **Step 1: Añadir `agentCompactionSettings` en `resources.ts`**
+  Helper puro y pequeño; `createAgentResources` conserva su parámetro `settings` (default `SettingsManager.inMemory()` vacío) para no romper otros llamadores: quienes construyen el manager pasan ya el `SettingsManager.inMemory({ compaction: { enabled, ...agentCompactionSettings(...) } })`.
 - [ ] **Step 2: Conectar chat principal y singleAgent**
   Pasar `configured.model.contextWindow/maxOutputTokens` desde `createAgentModel` en `runtime/index.ts:177→246` y `singleAgent/index.ts:226→229`. En singleAgent, mantener `enabled` bajo `options.compaction === true`.
 - [ ] **Step 3: Verificar valores efectivos (simulado)**
@@ -89,18 +116,20 @@
 - Review: `apps/server/src/utils/ai/index.ts:217` (`streamAi`): sin cambios (no hay `maxTokens` de compaction en ese camino); dejar constancia en el informe del gate.
 
 **Interfaces:**
-- Consumes: `options.maxTokens` que Pi fija en `createSummarizationOptions` (`min(0.8·reserveTokens, model.maxTokens)`), y `configured.model.maxOutputTokens` como default de ruta cuando el llamador no fija ninguno.
-- Produces: precedencia `options.maxTokens ?? configured.model.maxOutputTokens` para rutas MT; `maxRetries: 0` en MT se mantiene (no reintentos del proveedor: regla de facturación vigente).
+- Consumes: `options.maxTokens` que Pi fija en `createSummarizationOptions` (`min(0.8·reserveTokens, model.maxTokens)`), y `configured.model.maxOutputTokens` como máximo de la ruta MT.
+- Produces (CTX-1.2, fórmula del propietario): en rutas MT, `Math.min(options?.maxTokens ?? configured.model.maxOutputTokens, configured.model.maxOutputTokens)` — el presupuesto pedido por la operación manda, acotado por el máximo de la ruta; nunca se eleva. `maxRetries: 0` en MT se mantiene. En local no se impone ningún límite global sobre las respuestas normales del chat. Si el presupuesto de resumen independiente de Task 2 debe aplicarse también en local/branch, se decide el mecanismo (parche mínimo o clamp en el wrapper al detectar compactación) con la evidencia de la matriz P — sin tocar reservas, liquidación ni retenciones.
 
 - [ ] **Step 1: Ajustar la precedencia en la llamada al stream**
-  Cambiar el spread condicional por la precedencia de Interfaces; no tocar el resto de `onPayload`, imágenes ni billing.
-- [ ] **Step 2: Verificación con proveedor simulado (MT activado, sin cargos)**
-  Contra un upstream simulado local, ejecutar un turno que fuerce compactación y capturar el `max_tokens`/`max_output_tokens` de la petición de resumen.
-  Expected: el valor es el calculado por Pi (`0.8·reserveTokens` acotado por el máximo del modelo), no el máximo de salida completo; un turno normal sigue usando el default de ruta.
+  Aplicar la fórmula de Interfaces en el spread condicional; no tocar el resto de `onPayload`, imágenes ni billing.
+- [ ] **Step 2: Verificación con proveedor simulado (local y MT, sin cargos)**
+  Capturar el `max_tokens`/`max_output_tokens` efectivo enviado en turno normal y en petición de resumen.
+  Expected: en MT el valor enviado es `min(pedido, máximo de ruta)`; en local, el pedido por la operación sin límites globales nuevos.
 - [ ] **Step 3: Typecheck + build del server.** Expected: sin errores nuevos.
 - [ ] **Step 4: Commit local** `fix(agent): preserve summarization token budget on MT routes`.
 
-### Task 4: Compactación acotada por bloques en el parche local de Pi
+### Task 4 (CTX-1.3, futuro — no autorizado): Compactación por bloques con segmentación no destructiva
+
+> Requisitos registrados en Gate B (B.4), sin implementar en CTX-1.2: segmentación no destructiva de mensajes sobredimensionados (prohibido truncar silenciosamente); presupuesto sobre la petición completa (resumen acumulado + instrucciones + bloque nuevo + salida); prohibido imponer un tamaño mínimo de bloque que exceda el presupuesto disponible; respeto simultáneo de límites de tokens y bytes; reintentos de reducción acotados; máximo global de solicitudes por compactación; agregación de `usage`; persistencia de una única compactación definitiva; conservación del historial previo ante cualquier fallo. En CTX-1.2 solo se confirma cómo calcula Pi el presupuesto en manual/umbral/overflow/split-turn y, como máximo, un parche mínimo para limitar la salida del resumidor.
 
 **Files:**
 - Modify: `patches/piCodingAgent.patch` (sección sobre `dist/core/compaction/compaction.js`, función `generateSummaryWithUsage` y, si hace falta, su reutilización en `generateBranchSummary`)
@@ -108,7 +137,7 @@
 
 **Interfaces:**
 - Consumes: `currentMessages`, `model` (con `contextWindow`/`maxTokens` ya corregidos por Task 1), `reserveTokens`, `previousSummary`, `customInstructions`, `streamFn`, `signal`, `retry`, `callbacks` — firma actual sin cambios.
-- Produces: mismo contrato `{ text, usage }`. Algoritmo: serializar por mensaje con `serializeConversation` (truncado de tool results intacto), acumular mensajes en bloques cuyo coste estimado ≤ `blockBudget`, donde `blockBudget = max(4096, floor((model.contextWindow − reserveTokens − summaryMaxTokens) · 0.8))` con `summaryMaxTokens = min(floor(0.8·reserveTokens), model.maxTokens)`; resumir cada bloque con el prompt inicial para el primero y el prompt *update* encadenando el resumen acumulado para el resto; `usage` total = suma tipo `combineUsage`; abortos y errores (`stopReason:"error"`/`"length"`, tool calls en la respuesta) propagan igual que hoy y no se persiste nada. Un mensaje individual mayor que `blockBudget` se serializa truncando por la cola (**decisión D4** cierra el detalle: truncar manteniendo principio con marcador, patrón ya usado en `truncateForSummary`).
+- Produces: mismo contrato `{ text, usage }`. Algoritmo (CTX-1.3): segmentar sin destruir mensajes (un mensaje mayor que el presupuesto se parte en segmentos resumibles o se rechaza de forma explícita y controlada, nunca se trunca en silencio — D4 modificada); presupuesto por petición sobre la petición completa (resumen acumulado + instrucciones + bloque nuevo + `summaryMaxTokens` de Task 2), sin mínimo de bloque que exceda lo disponible; respetar a la vez tokens y el presupuesto de bytes vigente; reintentos de reducción acotados y máximo global de solicitudes por compactación; `usage` agregado tipo `combineUsage`; abortos/errores propagan igual que hoy, se persiste una única entrada de compaction definitiva y ante cualquier fallo se conserva el historial previo intacto.
 
 - [ ] **Step 1: Reproducir hoy el fallo B1/B2 con el proveedor falso**
   Mismo escenario de la auditoría (ventana simulada 32000, historial ~100k).
@@ -126,11 +155,11 @@
 
 **Files:**
 - Modify: `apps/server/src/agent/runtime/sessions.ts:645` (fallback al recargar: resolver límites contra el catálogo MT cuando el proveedor local no existe)
-- Review (solo si el paso 1 lo justifica): `apps/web/src/components/agent/conversation.vue:157` (fallback `262144` del frontend)
+- Review (solo si el paso 1 lo justifica): `apps/web/src/components/agent/conversation.vue:157` (fallback del frontend cuando el catálogo no trae el modelo; el catálogo del server ya devuelve el valor resuelto por CTX-1.1, incluido el fallback `32768`)
 
 **Interfaces:**
 - Consumes: identidad pública (`providerId`/`modelId`) de la sesión persistida y, en MT, la ejecución resuelta por el gateway (`modelGateway.resolve("text", …)` → límites upstream ya corregidos por Task 1).
-- Produces: `getAgentContext` recibe siempre la ventana resuelta por la misma fuente que usa el run en vivo; sin ventana resoluble se devuelve `undefined` (la UI ya oculta el indicador) en lugar de un `262144` inventado.
+- Produces: `getAgentContext` recibe siempre la ventana resuelta por la misma fuente que usa el run en vivo; sin ventana resoluble se devuelve `undefined` (la UI ya oculta el indicador) en lugar de una ventana inventada.
 
 - [ ] **Step 1: Confirmar el caso roto**
   Con MT activado y una sesión reabierta tras login, registrar `contextUsage` (hoy: `undefined` o ventana local incorrecta si el alias MT no está en `customProviders`).
@@ -147,8 +176,8 @@
 - Create (solo informe, no código): `docs/CTX-1_Verification_Report.md` al finalizar CTX-1.1/1.2
 
 **Interfaces:**
-- Consumes: Tasks 1–5 completadas en la rama.
-- Produces: evidencia ejecutada (no solo compilación) de: resolución de límites (matriz A), settings escalados (matriz C), presupuesto de resumen en MT, compactación bloqueada de un historial > ventana, compactación manual `/compact`, cancelación a mitad, sesión con mensajes borrados compactada sin resucitarlos, sesión ramificada con entrada de compaction, historial con imágenes (sin referencias inventadas) y reservas MT con la ventana corregida.
+- Consumes: Tasks 1–3 completadas en la rama (Task 5 queda para una fase posterior autorizada; Task 4 es CTX-1.3).
+- Produces: evidencia ejecutada (no solo compilación) de: resolución de límites (matriz A, CTX-1.1), valores efectivos de `SettingsManager` y umbrales (matriz P de CTX-1.2), presupuesto de salida pedido y realmente enviado en local y MT, comportamiento de subagentes y compatibilidad de SingleAgent/TrumanMap. La recuperación de historiales sobredimensionados por bloques se verifica en CTX-1.3.
 
 - [ ] **Step 1: Ejecutar la batería simulada completa** (upstream HTTP falso local, MT on/off).
 - [ ] **Step 2: Registrar resultados en `docs/CTX-1_Verification_Report.md`** con la matriz caso → esperado → obtenido.
@@ -157,16 +186,16 @@
 
 ---
 
-## Decisiones para Gate A (arquitectura y autorización)
+## Decisiones del propietario (Gates A y B)
 
-| ID | Decisión | Recomendación de la auditoría |
+| ID | Decisión | Estado |
 |---|---|---|
-| D1 | Orden de prioridad de límites | Por campo: explícito → exacto tabla → Pi exacto → fuzzy tabla → Pi consenso → fallback (Task 1) |
-| D2 | ¿Límite de contexto por ruta MT en schema? | **No en CTX-1**: la fuente explícita es la config del modelo upstream; añadir campo a la ruta es un cambio de schema de gateway mayor, se evalúa aparte |
-| D3 | Fórmula de `reserveTokens`/`keepRecentTokens` | La de Task 2 (con sus invariantes y ejemplos numéricos) |
-| D4 | Mensaje individual > `blockBudget` | Truncar serialización manteniendo el principio con marcador `[… N more characters truncated]`, patrón ya existente en `truncateForSummary`; nunca descartar el mensaje en silencio |
-| D5 | ¿Incluir el chat de trumanMap (presupuesto fijo 16000) en CTX-1? | **No**: subsistema separado (§10 auditoría); CTX-1 cubre el agente principal, `singleAgent` y MT |
-| D6 | ¿Trocear también `generateBranchSummary`? | Revisar en Task 4: ya acota por `tokenBudget` al preparar; solo trocear si la verificación muestra un caso que lo supere |
+| D1 | Orden de prioridad de límites | **Aprobada**: por campo — explícito → tabla exacta → Pi exacto → Pi consenso por ID → fuzzy → fallback `32768/8192` (CTX-1.1, cerrado en Gate B) |
+| D2 | ¿Límite de contexto por ruta MT en schema? | **Aprobada con limitación**: no en CTX-1; la fuente explícita es la config del modelo upstream |
+| D3 | Fórmula de presupuestos de compaction | **Condicionalmente aprobada**: política adaptativa del propietario en Task 2 (CTX-1.2); cualificación pendiente en Gate C |
+| D4 | Mensaje sobredimensionado (CTX-1.3) | **Modificada**: segmentación no destructiva; prohibido truncar silenciosamente |
+| D5 | ¿Incluir el chat de trumanMap (presupuesto fijo 16000) en CTX-1? | **Aprobada**: fuera de alcance; CTX-1 cubre el agente principal, `singleAgent` y MT |
+| D6 | ¿Proteger también `generateBranchSummary`? | **Condicionalmente aprobada**: compartir la protección acotada si es posible sin modificar la semántica de ramas (se evalúa en CTX-1.2) |
 
 ## Archivos afectados (propuesta completa)
 

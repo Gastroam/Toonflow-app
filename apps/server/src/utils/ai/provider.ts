@@ -128,8 +128,8 @@ export function getModelLimits(providerId: string, model: z.infer<typeof provide
       ["explicit", explicit],
       ["tableExact", tableExact],
       ["piExact", piExact?.[field]],
-      ["tableFuzzy", tableFuzzy],
       ["piConsensus", piConsensus(field)],
+      ["tableFuzzy", tableFuzzy],
     ];
     for (const [source, value] of candidates) {
       if (validModelLimit(value)) return { value, source };
