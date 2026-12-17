@@ -87,6 +87,7 @@ export interface MediaModel {
   rules?: Rule[];
   supportsPrice?: boolean;
   readiness?: "ready" | "locked" | "unconfigured" | "unknown" | "incompatible" | "authUnknown";
+  readinessReason?: string;
   providerId: string;
   providerLabel: string;
   modelId: string;

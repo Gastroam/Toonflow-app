@@ -13,6 +13,7 @@ import { detectMimeType, readPriceReference } from "@/utils/media/priceReference
 import { modelGateway } from "@/utils/multiTenant/gateway";
 import { cleanupGoogleFlowStaging, createGoogleFlowRuntimeProvider, getGoogleFlowConfig, googleFlowProviderId, googleFlowProviderMetadata, isGoogleFlowEnabled, isGoogleFlowGenerationAuthorized, isGoogleFlowMusicAuthorized, resolveGflowCommand, resolveGoogleFlowPrompt } from "@/utils/media/googleFlow";
 import { createElevenLabsRuntimeProvider, discoverProviderVoices, elevenLabsModels, elevenLabsProviderId, getElevenLabsConfig, isElevenLabsEnabled, probeElevenLabsAccount } from "@/utils/media/elevenLabs";
+import { createElevenLabsMcpRuntimeProvider, elevenLabsMcpModels, elevenLabsMcpProviderId, listElevenLabsMcpMediaModels } from "@/utils/media/elevenLabsMcp";
 
 const maxMediaSize = 100 * 1024 * 1024;
 export type MediaGenerationCheckpoint = {
@@ -156,7 +157,11 @@ export async function listMediaModels(): Promise<MediaModel[]> {
     ? await probeElevenLabsAccount().catch(() => false)
     : undefined;
   // ACT: 模型能力以已安装源码为准，读取目录不请求在线预设；旧源码需更新后才能获得新增能力。
-  return installedProviders.filter(provider => (provider.id !== "toonflow" || !!getAccountProvider()) && (provider.id !== googleFlowProviderId || isGoogleFlowEnabled())).flatMap(provider => {
+  // ACT (MCP-MEDIA-2): la ruta ElevenLabs MCP OAuth se añade como modelos
+  // diferenciados SOLO si existe un conector MCP de ElevenLabs configurado;
+  // su readiness jamás altera el estado del proveedor nativo elevenLabs.
+  const mcpMediaModels = await listElevenLabsMcpMediaModels().catch(() => [] as MediaModel[]);
+  const nativeMediaModels = installedProviders.filter(provider => (provider.id !== "toonflow" || !!getAccountProvider()) && (provider.id !== googleFlowProviderId || isGoogleFlowEnabled())).flatMap(provider => {
     const readiness = providerReadiness(provider, configurations);
     return provider.models.flatMap(model => {
       if (model.type !== "image" && model.type !== "video" && model.type !== "audio") return [];
@@ -179,6 +184,7 @@ export async function listMediaModels(): Promise<MediaModel[]> {
       } as MediaModel];
     });
   });
+  return [...nativeMediaModels, ...mcpMediaModels];
 }
 
 export async function readReference(cwd: string, reference: MediaReference, mediaType: string, signal?: AbortSignal): Promise<Extract<MediaInput, { type: "base64" }>> {
@@ -320,6 +326,12 @@ async function configuredProvider(request: MediaGenerationRequest, mediaType: "i
     if (!isElevenLabsEnabled()) invalid("请先在「设置 → 媒体模型」中启用 ElevenLabs");
     if (!resume && !elevenLabsModels.some(model => model.id === request.modelId && model.type === mediaType)) invalid("所选媒体模型不存在或类型不匹配，请重新选择");
     const provider = createElevenLabsRuntimeProvider(signal, saveTaskData, directory);
+    return { provider, request };
+  }
+  if (request.providerId === elevenLabsMcpProviderId) {
+    if (modelGateway.enabled()) throw Object.assign(new Error("多租户模式不支持 ElevenLabs MCP 供应商"), { status: 403 });
+    if (!resume && !elevenLabsMcpModels.some(model => model.id === request.modelId && model.type === mediaType)) invalid("所选媒体模型不存在或类型不匹配，请重新选择");
+    const provider = createElevenLabsMcpRuntimeProvider(signal, saveTaskData, directory);
     return { provider, request };
   }
   const info = await getMediaProvider(request.providerId);

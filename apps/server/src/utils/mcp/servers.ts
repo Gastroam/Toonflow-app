@@ -421,6 +421,26 @@ function isNonSpendingGoogleFlowMcp(server: SavedMcpServer) {
 const googleFlowMcpGuideline =
   "El MCP de Google Flow configurado sin consumo se usa para consultar capacidades, disponibilidad, saldo y el resto de operaciones permitidas por sus herramientas. Para generar imágenes o vídeos, usa el proveedor nativo de Toonflow por defecto mediante las funciones registradas del nodo de generación; también se admiten herramientas nativas directas cuando el usuario las autorice explícitamente, con la misma solicitud completa y topes. Si el proveedor no está disponible o está bloqueado, informa del impedimento y detén la generación. No busques una vía alternativa que eluda la autorización, el límite de consumo o el registro de tareas.";
 
+// ACT (MCP-MEDIA-2 §E): la generación creativa de ElevenLabs por MCP NO se
+// expone como herramienta genérica del agente: invocarla directamente eludiría
+// la estimación y el presupuesto por operación de la ruta multimedia
+// elevenLabsMcp. El descubrimiento de voces (solo lectura) sí puede exponerse
+// si el propietario lo autoriza en la allowlist.
+export function isElevenLabsMcpServer(server: McpServerConfig): boolean {
+  if (server.transport === "stdio" || !server.auth) return false;
+  try { return new URL(server.url).hostname.endsWith("elevenlabs.io"); } catch { return false; }
+}
+
+const ELEVENLABS_MCP_MEDIA_GENERATION_TOOLS = new Set([
+  "creative_generate_speech",
+  "creative_generate_in_flow",
+  "creative_design_voice",
+  "creative_save_designed_voice",
+]);
+
+const elevenLabsMcpGuideline =
+  "El conector ElevenLabs por MCP OAuth se usa para descubrir voces (creative_list_voices) si está autorizado. La generación de voz va por el proveedor multimedia «ElevenLabs (MCP OAuth)» (elevenLabsMcp) del nodo de audio, con estimación y presupuesto por operación; no invoques las herramientas creativas de generación de este servidor directamente, ni las presentes como disponibles si el catálogo multimedia las marca locked: reporta la razón indicada (readinessReason) y detente.";
+
 export async function createMcpAgentTools(): Promise<ToolDefinition[]> {
   const servers = conf.get("mcpServers", []).filter(server => server.enabled);
   const groups = await Promise.all(servers.map(async server => {
@@ -438,12 +458,18 @@ export async function createMcpAgentTools(): Promise<ToolDefinition[]> {
         status: "connected", toolCount: definitions.length,
         ...(isOAuthServer(server) ? { authStatus: "connected" as const, grantedScopes: peekMcpOAuthEntry(server.id)?.grantedScopes } : {}),
       });
-      const guideline = isNonSpendingGoogleFlowMcp(server) ? [googleFlowMcpGuideline] : undefined;
+      const guideline = isNonSpendingGoogleFlowMcp(server) ? [googleFlowMcpGuideline]
+        : isElevenLabsMcpServer(server) ? [elevenLabsMcpGuideline] : undefined;
       // ACT: Cada herramienta conserva la guía tras el filtrado de equipos; buildSystemPrompt ya deduplica el texto.
       // Las anotaciones readOnlyHint son declaraciones no confiables del servidor:
       // filtran la exposición inicial, pero la autorización por herramienta se
       // re-verifica en cada invocación contra la configuración vigente.
-      return definitions.filter(definition => toolAllowed(server, definition.name, definition.annotations?.readOnlyHint) && operationAllowed(server, definition.name, definition.annotations)).map((definition): ToolDefinition => ({
+      return definitions.filter(definition => toolAllowed(server, definition.name, definition.annotations?.readOnlyHint)
+        && operationAllowed(server, definition.name, definition.annotations)
+        // ACT (MCP-MEDIA-2 §E): el espacio creative_* de generación de
+        // ElevenLabs nunca va por la ruta genérica del agente en remotos
+        // OAuth, sea cual sea el hostname del conector.
+        && !(server.transport !== "stdio" && server.auth && ELEVENLABS_MCP_MEDIA_GENERATION_TOOLS.has(definition.name))).map((definition): ToolDefinition => ({
         name: toolName(server.id, definition.name),
         label: `${server.name} · ${definition.title ?? definition.name}`,
         description: `[MCP: ${server.name}] ${definition.description ?? definition.name}`,
@@ -499,4 +525,54 @@ export async function createMcpAgentTools(): Promise<ToolDefinition[]> {
     }
   }));
   return groups.flat();
+}
+
+// ACT (MCP-MEDIA-2 §D): invocación host-side para puentes multimedia
+// (p. ej. la ruta ElevenLabs MCP del catálogo). Reutiliza la ÚNICA conexión
+// del gestor y re-verifica los tiers de acceso y de operación contra la
+// configuración vigente — antes de invocar y otra vez tras conectar, igual
+// que el ejecutor del agente — pero devuelve el structuredContent completo
+// que el adaptador necesita (estimaciones, estados, enlaces). Los tokens
+// nunca salen de este módulo: viajan solo dentro del cliente MCP hacia el
+// recurso autorizado.
+export async function callMcpTool(serverId: string, name: string, args: Record<string, unknown>, signal?: AbortSignal) {
+  const server = findSavedServer(serverId);
+  if (!server.enabled) throw new Error(`MCP ${server.name} 已停用或删除`);
+  const assertUsable = (current: SavedMcpServer | undefined) => {
+    if (!current?.enabled) throw new Error(`MCP ${server.name} 已停用或删除`);
+    if (!toolAllowed(current, name, undefined)) {
+      // Sin definiciones aún no hay anotaciones: para remotos OAuth la
+      // allowlist es obligatoria igualmente; el filtro por anotaciones se
+      // aplica con la definición real justo debajo.
+      if (!(current.transport !== "stdio" && current.auth && current.authorizedTools?.includes(name) && effectiveExposure(current) !== "off")) {
+        throw new Error(`MCP ${server.name} 工具 ${name} 未获所有者授权（exposure=${effectiveExposure(current)}）：请在设置中显式启用并授权该工具`);
+      }
+    }
+    return current;
+  };
+  assertUsable(conf.get("mcpServers", []).find(item => item.id === serverId));
+  const connection = await getConnection(server);
+  const definitions = await readTools(connection);
+  const definition = definitions.find(item => item.name === name);
+  if (!definition) throw new Error(`MCP ${server.name} no anuncia la herramienta ${name}; no se inventa ninguna capacidad`);
+  const assertUsableWithDefinition = (current: SavedMcpServer | undefined) => {
+    if (!current?.enabled) throw new Error(`MCP ${server.name} 已停用或删除`);
+    if (!toolAllowed(current, name, definition.annotations?.readOnlyHint)) {
+      throw new Error(`MCP ${server.name} 工具 ${name} 未获所有者授权（exposure=${effectiveExposure(current)}）：请在设置中显式启用并授权该工具`);
+    }
+    if (!operationAllowed(current, name, definition.annotations)) {
+      throw new Error(`MCP ${server.name} 工具 ${name} 未获操作授权：该工具属于后果性/不可分类操作，需要所有者在设置中单独显式授权（operationAuthorizedTools）`);
+    }
+    return current;
+  };
+  assertUsableWithDefinition(conf.get("mcpServers", []).find(item => item.id === serverId));
+  signal?.throwIfAborted();
+  const result = await connection.client.callTool({ name, arguments: args }, { signal, timeout: 30 * 60_000 });
+  const after = conf.get("mcpServers", []).find(item => item.id === serverId);
+  assertUsableWithDefinition(after);
+  if (result.isError) {
+    const text = result.content.filter(part => part.type === "text").map(part => part.text).join("\n").trim();
+    throw new Error(text || `MCP ${server.name} 工具 ${name} 执行失败`);
+  }
+  return { structuredContent: result.structuredContent, content: result.content };
 }
