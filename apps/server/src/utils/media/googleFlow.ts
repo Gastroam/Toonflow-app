@@ -44,6 +44,7 @@ export function resolveGoogleFlowPrompt(request: MediaGenerationRequest) {
 }
 const allowedImageMimeTypes = new Set(["image/png", "image/jpeg", "image/webp"]);
 const allowedVideoMimeTypes = new Set(["video/mp4", "video/quicktime", "video/webm"]);
+const allowedAudioMimeTypes = new Set(["audio/mpeg", "audio/mp3", "audio/wav", "audio/x-wav", "audio/ogg", "audio/webm"]);
 const allowedImageRatios = ["1:1", "9:16", "16:9", "4:3", "3:4"];
 const allowedVideoRatios = ["9:16", "16:9"];
 const veoLiteDurations = [4, 6, 8];
@@ -56,6 +57,23 @@ const maxCreditsRule = {
   value: null,
   props: { min: 0, step: 1, precision: 0, placeholder: "必填，例如 20" },
 };
+const musicSecondsRule = {
+  type: "inputNumber",
+  field: "seconds",
+  title: "音乐时长秒数 (seconds, 0.5-600)",
+  value: 30,
+  props: { min: 0.5, step: 1, precision: 1, placeholder: "必填，例如 30" },
+};
+const musicMaxCreditsRule = {
+  type: "inputNumber",
+  field: "musicMaxCredits",
+  title: "Flow Music 积分上限 (每首 5)",
+  value: null,
+  props: { min: 0, step: 1, precision: 0, placeholder: "必填，例如 5" },
+};
+// Owner consent for public Flow Music URLs lives in the provider config
+// (googleFlowRules.musicAllowPublicClips), never in per-request data an agent
+// could set through node config tools.
 const defaultGflowPaths = [
   join(homedir(), ".local", "bin", "gflow"),
   "/usr/local/bin/gflow",
@@ -78,7 +96,7 @@ const veoR2vDuration = 8;
 type GoogleFlowModel = {
   id: string;
   label: string;
-  type: "image" | "video";
+  type: "image" | "video" | "audio";
   mode: (ImageMode | VideoMode)[];
   imageSizes?: string[];
   imageRatios?: string[];
@@ -135,18 +153,33 @@ const googleFlowModels: GoogleFlowModel[] = [
     durationResolutionMap: [{ duration: omniFlashDurations, resolution: ["360p", "720p"], ratio: allowedVideoRatios }],
     rules: [maxCreditsRule],
   },
+  {
+    id: "flow-music",
+    label: "Flow Music",
+    type: "audio" as const,
+    mode: ["text"],
+    rules: [musicSecondsRule, musicMaxCreditsRule],
+  },
 ];
 
 const googleFlowRules = [
   { type: "switch", field: "enabled", title: "启用本地 Google Flow", value: false },
   { type: "input", field: "profile", title: "gflow 账号配置（可选）", value: "" },
   { type: "input", field: "command", title: "gflow 可执行文件路径（可选）", value: "" },
+  { type: "input", field: "musicProfile", title: "Flow Music 配置文件（可选，独立）", value: "" },
+  { type: "input", field: "musicCommand", title: "Flow Music 可执行文件路径（可选，独立）", value: "" },
+  { type: "input", field: "musicHome", title: "Flow Music 主目录 GFLOW_CLI_HOME（可选，独立）", value: "" },
+  { type: "switch", field: "musicAllowPublicClips", title: "允许 Flow Music 公开 URL 访问（仅所有者设置）", value: false },
 ];
 
 type GoogleFlowConfig = {
   enabled?: boolean;
   profile?: string;
   command?: string;
+  musicProfile?: string;
+  musicCommand?: string;
+  musicHome?: string;
+  musicAllowPublicClips?: boolean;
 };
 
 function fail(message: string, status = 400, code?: string): never {
@@ -164,6 +197,10 @@ export function getGoogleFlowConfig(): GoogleFlowConfig {
     enabled: raw.enabled === true,
     profile: typeof raw.profile === "string" ? raw.profile.trim() : "",
     command: typeof raw.command === "string" ? raw.command.trim() : "",
+    musicProfile: typeof raw.musicProfile === "string" ? raw.musicProfile.trim() : "",
+    musicCommand: typeof raw.musicCommand === "string" ? raw.musicCommand.trim() : "",
+    musicHome: typeof raw.musicHome === "string" ? raw.musicHome.trim() : "",
+    musicAllowPublicClips: raw.musicAllowPublicClips === true,
   };
 }
 
@@ -173,6 +210,11 @@ export function isGoogleFlowEnabled() {
 
 export function isGoogleFlowGenerationAuthorized() {
   return isGoogleFlowEnabled() && process.env.TOONFLOW_GFLOW_GENERATION_AUTHORIZED === "1";
+}
+
+/** Music generation has its own owner authorization, independent of the image/video gate. */
+export function isGoogleFlowMusicAuthorized() {
+  return isGoogleFlowEnabled() && process.env.TOONFLOW_GFLOW_MUSIC_AUTHORIZED === "1";
 }
 
 function assertLocalReadOnlyAccess() {
@@ -196,6 +238,7 @@ export function googleFlowProviderMetadata() {
       "- Image generation uses separate per-model daily quotas (`0 Flow credits under current image policy; daily image quota applies; remaining quota unknown`).",
       "- Video credit balance is read-only via `gflow_get_credits` (`--no-spend`).",
       "- Agent-facing MCP connections remain in `--no-spend` mode.",
+      "- Flow Music (`flow-music`) uses its own authorization (`TOONFLOW_GFLOW_MUSIC_AUTHORIZED=1`), its own credit budget (5 credits/song), and requires explicit `allow_public_clips` approval because clips are reachable by public URL. Disabled by default.",
     ].join("\n"),
     modelsUrl: undefined as string | undefined,
     rules: googleFlowRules as { type: string; field: string; title: string; value: boolean | string }[],
@@ -345,6 +388,153 @@ async function readStagedVideo(stagingDir: string, filePath: string, signal?: Ab
   return { type: "binary", mediaType: "video", data: bytes, mimeType };
 }
 
+const flowMusicCreditsPerSong = 5;
+const flowMusicMinSeconds = 0.5;
+const flowMusicMaxSeconds = 600;
+const flowMusicOutFile = "sounds/music.mp3";
+
+async function probeAudioPlayable(path: string, signal?: AbortSignal) {
+  const ffprobePath = await requireFfprobePath();
+  const boundedSignal = signal ? AbortSignal.any([signal, AbortSignal.timeout(15_000)]) : AbortSignal.timeout(15_000);
+  const proc = Bun.spawn([ffprobePath, "-v", "error", "-show_entries", "format=duration", "-show_entries", "stream=codec_type", "-of", "json", path], {
+    stdout: "pipe",
+    stderr: "pipe",
+    windowsHide: true,
+  });
+  const onAbort = () => { proc.kill("SIGKILL"); };
+  boundedSignal.addEventListener("abort", onAbort, { once: true });
+  try {
+    const [stdout, exitCode] = await Promise.all([new Response(proc.stdout).text(), proc.exited]);
+    if (boundedSignal.aborted) {
+      signal?.throwIfAborted();
+      fail("Google Flow Music 输出音频 FFprobe 校验超时", 504);
+    }
+    if (exitCode !== 0) fail("Google Flow Music 输出音频无法通过 FFprobe 解码校验", 502);
+    const parsed = JSON.parse(stdout) as { format?: { duration?: string }; streams?: { codec_type?: string }[] };
+    const audioStream = parsed.streams?.find(s => s.codec_type === "audio");
+    const duration = Number(parsed.format?.duration ?? 0);
+    if (!audioStream || !(duration > 0)) {
+      fail("Google Flow Music 输出缺少有效的音频流或时长元数据", 502);
+    }
+    return duration;
+  } finally {
+    boundedSignal.removeEventListener("abort", onAbort);
+  }
+}
+
+async function readStagedAudio(stagingDir: string, filePath: string, signal?: AbortSignal, expectedSeconds?: number): Promise<Extract<MediaAsset, { type: "binary" }> | null> {
+  const resolved = resolve(stagingDir, filePath);
+  if (!isWithin(stagingDir, resolved)) fail("Google Flow Music 输出路径越界", 403);
+  const info = await lstat(resolved).catch((err: NodeJS.ErrnoException) => {
+    if (err.code === "ENOENT") return null;
+    throw err;
+  });
+  if (!info) return null;
+  if (info.isSymbolicLink() || !info.isFile()) fail("Google Flow Music 输出文件不能是符号链接", 403);
+  if (!info.size || info.size > maxMediaSize) fail("Google Flow Music 输出音频为空或超过 100 MB");
+  const actual = await realpath(resolved);
+  if (!isWithin(stagingDir, actual)) fail("Google Flow Music 输出路径越界", 403);
+  const bytes = await readFile(actual);
+  const mimeType = detectMimeType(bytes, "");
+  if (!allowedAudioMimeTypes.has(mimeType)) fail(`Google Flow Music 输出格式不受支持：${mimeType}`);
+  const duration = await probeAudioPlayable(actual, signal);
+  if (expectedSeconds !== undefined) {
+    const tolerance = Math.max(2, expectedSeconds * 0.1);
+    if (Math.abs(duration - expectedSeconds) > tolerance) {
+      fail(`Google Flow Music 输出时长 ${duration.toFixed(1)}s 与请求的 ${expectedSeconds}s 不符`, 502);
+    }
+  }
+  return { type: "binary", mediaType: "audio", data: bytes, mimeType: mimeType === "audio/mp3" ? "audio/mpeg" : mimeType };
+}
+
+function tomlBasicString(value: string) {
+  return `"${value.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/[\u0000-\u001f\u007f]/g, c => `\\u${c.codePointAt(0)!.toString(16).padStart(4, "0")}`)}"`;
+}
+
+function validateMusicRequest(request: AudioRequest) {
+  const model = googleFlowModels.find(item => item.id === request.model && item.type === "audio");
+  if (!model) fail(`Google Flow 不支持音频模型 ${request.model}`);
+  if (request.images?.length || request.audios?.length) fail("Flow Music 仅支持文本提示词，不支持参考图片或音频");
+  // prepareRequest maps the audio prompt to `text` (AudioRequest contract);
+  // `prompt` only exists on directly-constructed requests.
+  const prompt = (request.text ?? request.prompt ?? "").trim();
+  if (!prompt) fail("Flow Music 提示词不能为空");
+  const rawSeconds = (request as AudioRequest & { seconds?: unknown }).seconds ?? request.other?.seconds;
+  const seconds = typeof rawSeconds === "number" ? rawSeconds : typeof rawSeconds === "string" ? Number(rawSeconds) : NaN;
+  if (!Number.isFinite(seconds) || seconds < flowMusicMinSeconds || seconds > flowMusicMaxSeconds) {
+    fail(`Flow Music 时长必须在 ${flowMusicMinSeconds}-${flowMusicMaxSeconds} 秒之间`);
+  }
+  const musicMaxCredits = parseMaxCredits(request.other?.musicMaxCredits);
+  if (musicMaxCredits === null) {
+    fail("请先在模型设置中填写「Flow Music 积分上限」（非负整数）以防止超额扣费");
+  }
+  const allowPublicClips = getGoogleFlowConfig().musicAllowPublicClips === true;
+  if (!allowPublicClips) {
+    fail("Flow Music 生成的片段可通过公开 URL 访问；须由所有者在供应商设置中显式允许公开 URL 后才能生成");
+  }
+  if (musicMaxCredits < flowMusicCreditsPerSong) {
+    fail(`Flow Music 每首固定 ${flowMusicCreditsPerSong} 积分，当前上限不足`, 400);
+  }
+  return { model: model.id, prompt, seconds, musicMaxCredits, allowPublicClips };
+}
+
+async function readMusicManifest(stagingDir: string) {
+  const manifestPath = join(stagingDir, "sounds", "manifest.json");
+  const info = await lstat(manifestPath).catch(() => null);
+  if (!info || info.isSymbolicLink() || !info.isFile() || !info.size || info.size > 1024 * 1024) return null;
+  const actual = await realpath(manifestPath).catch(() => null);
+  if (!actual || !isWithin(stagingDir, actual)) return null;
+  try {
+    return record(JSON.parse(await readFile(actual, "utf8")) as unknown);
+  } catch {
+    return null;
+  }
+}
+
+type MusicProvenance = {
+  source: "flow-music";
+  costKnown: boolean;
+  spent: number | null;
+  costUnit: string | null;
+  estimatedCost: number | null;
+  deliveredSeconds: number | null;
+  sha256: string | null;
+};
+
+/** Validate the real upstream manifest shape: `sounds` is an ID-indexed object
+ * in manifest.json (the MCP report uses an array). No public_url is kept. */
+function validateMusicManifest(manifest: Record<string, unknown> | null, fileBytes: Uint8Array, expectedSeconds: number): MusicProvenance {
+  if (!manifest) fail("Flow Music 未返回 manifest.json", 502);
+  const sounds = manifest.sounds;
+  if (!sounds || typeof sounds !== "object" || Array.isArray(sounds)) fail("Flow Music manifest 结构不符合上游格式", 502);
+  const entry = record((sounds as Record<string, unknown>).music);
+  if (!Object.keys(entry).length) fail("Flow Music manifest 缺少 music 记录", 502);
+  if (entry.id !== "music" || entry.file !== "music.mp3" || entry.status !== "made" || entry.source !== "flow-music") {
+    fail("Flow Music manifest 记录身份或溯源不一致", 502);
+  }
+  const requested = typeof entry.requested_seconds === "number" ? entry.requested_seconds : NaN;
+  const delivered = typeof entry.delivered_seconds === "number" ? entry.delivered_seconds : NaN;
+  if (!Number.isFinite(requested) || Math.abs(requested - expectedSeconds) > 0.001 || !(delivered > 0)) {
+    fail("Flow Music manifest 时长与请求不一致", 502);
+  }
+  const sha256 = typeof entry.sha256 === "string" ? entry.sha256 : null;
+  if (sha256) {
+    const actual = new Bun.CryptoHasher("sha256").update(fileBytes).digest("hex");
+    if (actual !== sha256) fail("Flow Music 输出文件与其 manifest 哈希不一致", 502);
+  }
+  const cost = entry.cost && typeof entry.cost === "object" && !Array.isArray(entry.cost) ? record(entry.cost) : null;
+  const costAmount = cost && typeof cost.amount === "number" ? cost.amount : null;
+  return {
+    source: "flow-music",
+    costKnown: costAmount !== null,
+    spent: costAmount,
+    costUnit: cost && typeof cost.unit === "string" ? cost.unit : null,
+    estimatedCost: typeof entry.estimated_cost === "number" ? entry.estimated_cost : null,
+    deliveredSeconds: delivered,
+    sha256,
+  };
+}
+
 async function stageInputImage(stagingDir: string, image: MediaInput, fileStem: string): Promise<string> {
   const bytes = image.type === "base64"
     ? Buffer.from(image.data.replace(/^data:[^;]+;base64,/, ""), "base64")
@@ -360,7 +550,7 @@ async function stageInputImage(stagingDir: string, image: MediaInput, fileStem: 
   return target;
 }
 
-function buildMcpEnv(config: GoogleFlowConfig, stagingDir?: string) {
+function buildMcpEnv(config: GoogleFlowConfig, stagingDir?: string, profile?: string, home?: string) {
   const env: Record<string, string> = {};
   if (process.env.PATH) env.PATH = process.env.PATH;
   if (process.env.HOME) env.HOME = process.env.HOME;
@@ -368,7 +558,9 @@ function buildMcpEnv(config: GoogleFlowConfig, stagingDir?: string) {
   if (process.env.WAYLAND_DISPLAY) env.WAYLAND_DISPLAY = process.env.WAYLAND_DISPLAY;
   if (process.env.XAUTHORITY) env.XAUTHORITY = process.env.XAUTHORITY;
   if (process.env.DBUS_SESSION_BUS_ADDRESS) env.DBUS_SESSION_BUS_ADDRESS = process.env.DBUS_SESSION_BUS_ADDRESS;
-  if (config.profile) env.GFLOW_CLI_PROFILE = config.profile;
+  const effectiveProfile = profile ?? config.profile;
+  if (effectiveProfile) env.GFLOW_CLI_PROFILE = effectiveProfile;
+  if (home) env.GFLOW_CLI_HOME = home;
   if (stagingDir) env.GFLOW_CLI_OUTPUT_DIR = stagingDir;
   return env;
 }
@@ -376,11 +568,11 @@ function buildMcpEnv(config: GoogleFlowConfig, stagingDir?: string) {
 const gflowGenerationTimeoutMs = 300_000;
 
 async function withGflowMcp<T>(
-  options: { spend: boolean; stagingDir?: string; signal?: AbortSignal; timeoutMs?: number },
+  options: { spend: boolean; stagingDir?: string; signal?: AbortSignal; timeoutMs?: number; command?: string; profile?: string; home?: string },
   run: (callTool: (name: string, args: Record<string, unknown>) => Promise<Record<string, unknown>>) => Promise<T>,
 ): Promise<T> {
   const config = getGoogleFlowConfig();
-  const command = await resolveGflowCommand(config);
+  const command = await resolveGflowCommand(options.command ? { ...config, command: options.command } : config);
   const args = ["mcp", "run", ...(options.spend ? [] : ["--no-spend"])];
   const { client, close } = await connectMcpServer({
     name: "Toonflow Google Flow",
@@ -388,7 +580,7 @@ async function withGflowMcp<T>(
     transport: "stdio",
     command,
     args,
-    env: buildMcpEnv(config, options.stagingDir),
+    env: buildMcpEnv(config, options.stagingDir, options.profile, options.home),
   });
   const onAbort = () => { void close().catch(() => {}); };
   options.signal?.addEventListener("abort", onAbort, { once: true });
@@ -630,6 +822,14 @@ export function createGoogleFlowRuntimeProvider(
           tips: "提交前由 gflow 按 maxCredits 硬上限校验；未知费用不视作 0，受账号 Veo 积分余额限制。",
         };
       }
+      if (request.type === "audio") {
+        const model = googleFlowModels.find(item => item.id === (request as AudioRequest).model && item.type === "audio");
+        if (!model) fail(`Google Flow 不支持音频模型 ${(request as AudioRequest).model}`);
+        return {
+          price: `${flowMusicCreditsPerSong} Flow Music credits/song`,
+          tips: "Flow Music 使用独立积分预算（与视频积分分离），固定每首 5 积分；未知费用不视作 0。片段可通过公开 URL 访问，须显式同意 allow_public_clips。",
+        };
+      }
       return null;
     },
     generateImage: async (request: ImageRequest): Promise<MediaAsset[]> => {
@@ -759,18 +959,153 @@ export function createGoogleFlowRuntimeProvider(
         throw error;
       }
     },
-    generateAudio: undefined as ((request: AudioRequest) => Promise<MediaAsset[]>) | undefined,
+    generateAudio: async (request: AudioRequest): Promise<MediaAsset[]> => {
+      if (!isGoogleFlowEnabled()) fail("Google Flow (Local) 尚未启用或当前环境不支持", 403);
+      if (!isGoogleFlowMusicAuthorized()) {
+        fail("Flow Music 自动生成当前已锁定，需先完成独立的音乐授权 (TOONFLOW_GFLOW_MUSIC_AUTHORIZED=1)", 403);
+      }
+      const { model, prompt, seconds, musicMaxCredits, allowPublicClips } = validateMusicRequest(request);
+      await requireFfprobePath();
+      const config = getGoogleFlowConfig();
+      const stagingId = randomUUID();
+      const stagingDir = await ensureStagingDir(stagingId);
+      onStaging?.(stagingId);
+      const outFile = flowMusicOutFile;
+      // Persist the authorized budget and requested duration BEFORE any send,
+      // so recovery validates against the originals, never the manifest itself.
+      await saveTaskData?.({ stage: "submitting", mediaType: "audio", stagingId, outFile, model, seconds, musicMaxCredits });
+      let generated = false;
+      let submitted = false;
+      try {
+        const planText = [
+          `out = "sounds"`,
+          ``,
+          `[[sounds]]`,
+          `id = "music"`,
+          `prompt = ${tomlBasicString(prompt)}`,
+          `seconds = ${seconds}`,
+          `source = "flow-music"`,
+          ``,
+        ].join("\n");
+        const planPath = join(stagingDir, "plan.toml");
+        await writeAtomic(planPath, planText, { exclusive: true });
+        const musicCall = async (callTool: (name: string, args: Record<string, unknown>) => Promise<Record<string, unknown>>, dryRun: boolean) =>
+          callTool("gflow_generate_audio", {
+            plan: planPath,
+            force: false,
+            dry_run: dryRun,
+            max_credits: musicMaxCredits,
+            ...(config.musicProfile ? { profile: config.musicProfile } : {}),
+            allow_public_clips: allowPublicClips,
+          });
+        const mcpOptions = { spend: true, stagingDir, signal, ...(config.musicCommand ? { command: config.musicCommand } : {}), ...(config.musicProfile ? { profile: config.musicProfile } : {}), ...(config.musicHome ? { home: config.musicHome } : {}) };
+        // Dry run first: no session, no spend; the estimate must fit the music-only cap.
+        const dryReply = await withGflowMcp(mcpOptions, callTool => musicCall(callTool, true));
+        const expectedCost = typeof dryReply.expected_cost === "number" ? dryReply.expected_cost : null;
+        if (expectedCost === null || expectedCost !== flowMusicCreditsPerSong || expectedCost > musicMaxCredits) {
+          fail("Flow Music 预估费用不符合固定单价或超出音乐积分上限，已拒绝生成", 502);
+        }
+        submitted = true;
+        const reply = await withGflowMcp(mcpOptions, callTool => musicCall(callTool, false));
+        if (reply.status === "error") {
+          const errInfo = record(reply.error);
+          const errMessage = typeof errInfo.detail === "string" ? errInfo.detail : typeof errInfo.title === "string" ? errInfo.title : "上游返回错误";
+          // A halted reply may still carry a charged, saved composition:
+          // preserve its evidence instead of discarding it as a plain failure.
+          const chargedAsset = await readStagedAudio(stagingDir, outFile, signal, seconds).catch(() => null);
+          if (chargedAsset) {
+            const chargedManifest = await readMusicManifest(stagingDir);
+            let chargedProvenance: MusicProvenance | null = null;
+            try {
+              chargedProvenance = validateMusicManifest(chargedManifest, chargedAsset.data, seconds);
+            } catch {
+              chargedProvenance = null;
+            }
+            if (chargedProvenance) {
+              const replySpent = typeof reply.spent === "number" ? reply.spent : null;
+              const known = chargedProvenance.costKnown && replySpent !== null && reply.spent_is_lower_bound !== true && chargedProvenance.costUnit === "credits";
+              const accounting: MusicProvenance = { ...chargedProvenance, costKnown: known, spent: known ? chargedProvenance.spent : null };
+              await saveTaskData?.({ stage: "charged-error", mediaType: "audio", stagingId, outFile, model, seconds, musicMaxCredits, musicProvenance: accounting }).catch(() => {});
+              fail(`Flow Music 报告错误但本地存在可能已扣费的构图，证据已保留待对账：${errMessage}`, 409);
+            }
+          }
+          fail(`Flow Music 生成失败：${errMessage}`, 502);
+        }
+        const asset = await readStagedAudio(stagingDir, outFile, signal, seconds);
+        if (!asset) fail("Google Flow Music 未生成有效的本地音频文件", 502);
+        const manifest = await readMusicManifest(stagingDir);
+        const provenance = validateMusicManifest(manifest, asset.data, seconds);
+        // Accounting: unknown spend is never 0; a charge above the estimate/cap
+        // is not an ordinary success. Evidence stays in staging + task checkpoint.
+        const replySpent = typeof reply.spent === "number" ? reply.spent : null;
+        const lowerBound = reply.spent_is_lower_bound === true;
+        const effectiveSpent = provenance.spent ?? replySpent;
+        // Cross-check MCP report vs manifest (amount, unit, lower-bound condition):
+        // any disagreement is a discrepancy, never silently resolved either way.
+        const discrepancy = (provenance.costKnown && replySpent !== null && replySpent !== provenance.spent)
+          || (lowerBound && provenance.costKnown)
+          || (provenance.costKnown && provenance.costUnit !== "credits");
+        const costKnown = provenance.costKnown && !lowerBound && !discrepancy && effectiveSpent !== null;
+        const accounting: MusicProvenance = { ...provenance, costKnown, spent: costKnown ? effectiveSpent : null };
+        if (discrepancy) {
+          await saveTaskData?.({ stage: "pending-reconciliation", mediaType: "audio", stagingId, outFile, model, seconds, musicMaxCredits, musicProvenance: accounting }).catch(() => {});
+          fail("Flow Music 报告扣费与 manifest 不一致，结果已保留在本地暂存等待对账；未自动恢复为成功", 409);
+        }
+        if (!costKnown) {
+          await saveTaskData?.({ stage: "unknown-cost", mediaType: "audio", stagingId, outFile, model, seconds, musicMaxCredits, musicProvenance: accounting }).catch(() => {});
+          fail("Flow Music 实际扣费未知，结果已保留在本地暂存等待对账恢复；未将其计为零成本成功", 409);
+        }
+        if (effectiveSpent! > musicMaxCredits) {
+          await saveTaskData?.({ stage: "over-cap", mediaType: "audio", stagingId, outFile, model, seconds, musicMaxCredits, musicProvenance: accounting }).catch(() => {});
+          fail(`Flow Music 实际扣费 ${effectiveSpent} 超出 ${musicMaxCredits} 积分上限，结果已保留在本地暂存等待对账`, 409);
+        }
+        generated = true;
+        await saveTaskData?.({ stage: "staged", mediaType: "audio", stagingId, outFile, model, seconds, musicMaxCredits, musicProvenance: accounting });
+        return [asset];
+      } catch (error) {
+        // Once the spend call was submitted, the charge/outcome may be unknown:
+        // conserve staging (plan, manifest, .part evidence) for resume/reconciliation
+        // instead of deleting it. Only pre-submit failures clean up.
+        if (!generated && !submitted) {
+          const existing = await readStagedAudio(stagingDir, outFile, signal).catch(() => null);
+          if (!existing) await rm(stagingDir, { recursive: true, force: true }).catch(() => {});
+        }
+        throw error;
+      }
+    },
     resumeTask: async (data: ProviderTaskData): Promise<MediaAsset[]> => {
       assertLocalReadOnlyAccess();
       const stagingId = typeof data.stagingId === "string" ? data.stagingId : "";
-      const mediaType = data.mediaType === "video" ? "video" : "image";
-      const outFile = typeof data.outFile === "string" ? data.outFile : mediaType === "video" ? "output.mp4" : "output.png";
+      const mediaType = data.mediaType === "video" ? "video" : data.mediaType === "audio" ? "audio" : "image";
+      const outFile = typeof data.outFile === "string" ? data.outFile : mediaType === "video" ? "output.mp4" : mediaType === "audio" ? flowMusicOutFile : "output.png";
       if (!stagingId) fail("Google Flow 任务缺少暂存记录，无法确认上游状态；已禁止自动重提", 400, "MEDIA_TASK_FAILED");
       onStaging?.(stagingId);
       const stagingDir = await ensureStagingDir(stagingId);
       const staged = mediaType === "video"
         ? await readStagedVideo(stagingDir, outFile, signal)
-        : await readStagedImage(stagingDir, outFile);
+        : mediaType === "audio"
+          ? await readStagedAudio(stagingDir, outFile, signal, typeof data.seconds === "number" ? data.seconds : undefined)
+          : await readStagedImage(stagingDir, outFile);
+      if (staged && mediaType === "audio") {
+        // Recovery applies the same manifest/file checks as generation and
+        // never submits a new generation. The expected duration and budget come
+        // from the persisted checkpoint, never from the manifest itself.
+        const persistedSeconds = typeof data.seconds === "number" ? data.seconds : undefined;
+        if (persistedSeconds === undefined) fail("Flow Music 任务缺少已持久化的请求时长，无法安全恢复；已禁止自动重提", 409, "MEDIA_TASK_FAILED");
+        const manifest = await readMusicManifest(stagingDir);
+        const recovered = validateMusicManifest(manifest, staged.data, persistedSeconds!);
+        const stage = typeof data.stage === "string" ? data.stage : "";
+        const savedProvenance = record(data.musicProvenance);
+        const cap = typeof data.musicMaxCredits === "number" ? data.musicMaxCredits : undefined;
+        const pending = stage === "unknown-cost" || stage === "over-cap" || stage === "pending-reconciliation"
+          || savedProvenance.costKnown !== true
+          || recovered.costKnown !== true
+          || recovered.costUnit !== "credits"
+          || (cap !== undefined && (recovered.spent === null || recovered.spent > cap));
+        if (pending) {
+          fail("Flow Music 结果处于待对账状态（消费未知、超预算或报告不一致），已保留本地证据且不自动恢复为成功；请先核对用量后处置", 409, "MEDIA_TASK_FAILED");
+        }
+      }
       if (staged) return [staged];
       const mediaId = typeof data.mediaId === "string" ? data.mediaId : "";
       if (mediaType === "video" && mediaId) {

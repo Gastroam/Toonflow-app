@@ -1014,7 +1014,7 @@
   },
   "patchedDependencies": {
     "@vue-flow/core@1.48.2": "patches/vueFlowCore.patch",
-    "@earendil-works/pi-coding-agent@0.85.1": "patches/piCodingAgent.patch",
+    "@earendil-works/pi-coding-agent@0.85.1": "patches/@earendil-works%2Fpi-coding-agent@0.85.1.patch",
     "@vue-flow/minimap@1.5.4": "patches/vueFlowMinimap.patch",
     "@earendil-works/pi-agent-core@0.85.1": "patches/piAgentCore.patch",
   },

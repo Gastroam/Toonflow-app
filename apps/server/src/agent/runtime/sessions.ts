@@ -4,7 +4,7 @@ import { readFile, readdir, stat } from "@toonflow/file";
 import { calculateContextTokens, estimateTokens, getLastAssistantUsage, parseSessionEntries, SessionManager } from "@earendil-works/pi-coding-agent";
 import type { AgentSession, FileEntry, SessionEntry } from "@earendil-works/pi-coding-agent";
 import type { UserMessage } from "@earendil-works/pi-ai";
-import type { AgentAutomationSource, AgentCommand, AgentEvent, AgentMention, AgentMessageDelivery, AgentPeerMessage, AgentQueue, AgentQueuedMessage, AgentSubAgent, AgentToolCall } from "@/agent/runtime/types";
+import type { AgentAutomationSource, AgentCommand, AgentContextLimits, AgentEvent, AgentMention, AgentMessageDelivery, AgentPeerMessage, AgentQueue, AgentQueuedMessage, AgentSubAgent, AgentToolCall } from "@/agent/runtime/types";
 import { readAgentPlan, setAgentPlan } from "@/agent/runtime/plan";
 import { applyGoalCommand, readAgentGoal } from "@/agent/runtime/goal";
 import { agentMentionsSchema } from "@/agent/runtime/mentions";
@@ -14,6 +14,14 @@ import { lockWorkspaceFiles, resolveWorkspacePath, writeWorkspaceFile } from "@/
 import { getReadableFileMimeType } from "@/lib/documentFormats";
 import { thinkingLevels } from "@/lib/modelReasoning";
 import { translateMessage } from "@/lib/i18n";
+import { modelGateway } from "@/utils/multiTenant/gateway";
+import { isEnabled as isMultiTenantEnabled } from "@/utils/multiTenant/mode";
+import { agentCompactionSettings, type CompactionPolicy } from "@/agent/runtime/resources";
+import { buildSystemPrompt } from "@/agent/runtime/prompt";
+import { loadAgentSkills } from "@/agent/skills";
+import { isMemoryEnabled, readDocument } from "@/utils/personalization";
+import { portableTools } from "@/utils/ai";
+import { getRuntimePlatform } from "@/lib/platform";
 
 export const agentAttachmentsSchema = z
   .array(
@@ -627,6 +635,52 @@ export async function getAgentSession(cwd: string, path: string) {
       : context.model;
   const provider = providerSchema.safeParse(getConfiguredProviders().find((item) => item?.id === model?.provider));
   const configuredModel = provider.success ? provider.data.models.find((item) => item.id === model?.modelId) : undefined;
+  // ACT: CTX-1.5 Gate F — ventana e identidad de contextUsage pertenecen siempre al mismo modelo: el de la
+  // sesion activa si la hay (operacion en curso, p. ej. compactacion con modelo alternativo; su identidad
+  // NO se persiste como modelo establecido) o el persistido en reposo. En MT las sesiones del proveedor
+  // virtual multiTenant se resuelven primero por el gateway autorizado (solo lectura de configuracion,
+  // sin inferencia ni reservas; la identidad upstream solo aporta la ventana y nunca se expone) y un
+  // fallo degrada a sin datos, sin recurrir a configuraciones locales.
+  const activeModel = active?.session?.model;
+  const usageIdentity = activeModel
+    ? { providerId: activeModel.provider, modelId: activeModel.id }
+    : model ? { providerId: model.provider, modelId: model.modelId } : undefined;
+  let contextWindow = activeModel?.contextWindow ?? 0;
+  let contextLimits: AgentContextLimits | undefined;
+  const toContextLimits = (limits: ReturnType<typeof getModelLimits>): AgentContextLimits => ({
+    contextWindow: limits.contextWindow,
+    maxOutputTokens: limits.maxTokens,
+    ...("maxInputTokens" in limits && limits.maxInputTokens !== undefined ? { maxInputTokens: limits.maxInputTokens } : {}),
+    windowKind: limits.windowKind,
+    contextWindowSource: limits.contextWindowSource,
+    maxTokensSource: limits.maxTokensSource,
+    ...("profile" in limits && limits.profile ? { profile: limits.profile } : {}),
+  });
+  if (!contextWindow && model && isMultiTenantEnabled() && model.provider === "multiTenant") {
+    try {
+      const execution = await modelGateway.resolve("text", model.provider, model.modelId);
+      const limits = getModelLimits(execution.route.providerId, execution.upstream.model);
+      contextWindow = limits.contextWindow;
+      contextLimits = toContextLimits(limits);
+    } catch {
+      contextWindow = 0;
+    }
+  } else if (!contextWindow && configuredModel && model) {
+    const limits = getModelLimits(model.provider, configuredModel);
+    contextWindow = limits.contextWindow;
+    contextLimits = toContextLimits(limits);
+    if (!contextWindow && isMultiTenantEnabled()) {
+      try {
+        const execution = await modelGateway.resolve("text", model.provider, model.modelId);
+        const gatewayLimits = getModelLimits(execution.route.providerId, execution.upstream.model);
+        contextWindow = gatewayLimits.contextWindow;
+        contextLimits = toContextLimits(gatewayLimits);
+      } catch {
+        contextWindow = 0;
+      }
+    }
+  }
+  const initialContextTokens = contextWindow > 0 ? await estimateInitialContextTokens(cwd).catch(() => undefined) : undefined;
   const subAgents = new Map<string, AgentSubAgent>();
   for (const entry of history.getEntries()) {
     if (entry.type !== "custom" || entry.customType !== "toonflowSubAgent") continue;
@@ -642,7 +696,7 @@ export async function getAgentSession(cwd: string, path: string) {
     goal: readAgentGoal(history, active),
     messages,
     stats: getAgentStats(history),
-    contextUsage: getAgentContext(history, active?.session?.model?.contextWindow ?? (configuredModel && model ? getModelLimits(model.provider, configuredModel).contextWindow : 0)),
+    contextUsage: getAgentContext(history, contextWindow, usageIdentity, contextLimits, initialContextTokens, provider.success ? provider.data.compactionPolicy : undefined),
     providerId: model?.provider,
     modelId: model?.modelId,
     thinkingLevel: reasoningSelection.success ? reasoningSelection.data.thinkingLevel ?? undefined : context.thinkingLevel,
@@ -695,7 +749,32 @@ export function getAgentStats(history: SessionManager, timing?: { outputTokens: 
   return { tokens, tokensPerSecond: decodeMs > 0 ? (outputTokens * 1000) / decodeMs : undefined };
 }
 
-export function getAgentContext(history: SessionManager, contextWindow = 0) {
+let initialContextCache: { cwd: string; at: number; tokens: number } | undefined;
+
+/** Estimated initial occupancy (system prompt, instructions, memory, skills
+ * catalog and tools) before the first provider-reported usage anchors it. */
+async function estimateInitialContextTokens(cwd: string): Promise<number> {
+  if (initialContextCache && initialContextCache.cwd === cwd && Date.now() - initialContextCache.at < 30_000) {
+    return initialContextCache.tokens;
+  }
+  const savedPrompt = conf.get("settings", {}).agentSystemPrompt;
+  const tools = portableTools() ?? [];
+  const skills = loadAgentSkills(cwd).skills;
+  const agentsContent = await readFile((await resolveWorkspacePath(cwd, "AGENTS.md")).path, "utf8").catch((error: NodeJS.ErrnoException) => error.code === "ENOENT" ? "" : "");
+  const [globalAgents, memory] = await Promise.all([readDocument("agents"), isMemoryEnabled() ? readDocument("memory") : { content: "" }]);
+  const systemPrompt = [
+    buildSystemPrompt({ systemPrompt: typeof savedPrompt === "string" ? savedPrompt : undefined, tools, skills, platform: getRuntimePlatform().os }),
+    agentsContent.trim() ? agentsContent.replace(/^\uFEFF/, "") : "",
+    globalAgents.content.trim() ? `## Normas globales de colaboración (AGENTS.md)\n${globalAgents.content}` : "",
+    memory.content.trim() ? `## Memoria global a largo plazo\n<global_memory>\n${memory.content}\n</global_memory>` : "",
+  ].filter(Boolean).join("\n\n");
+  const toolText = tools.map(tool => `${tool.name} ${tool.description} ${JSON.stringify(tool.parameters ?? {})}`).join("\n");
+  const tokens = estimateTokens({ role: "user", content: [{ type: "text", text: `${systemPrompt}\n${toolText}` }], timestamp: 0 } as never);
+  initialContextCache = { cwd, at: Date.now(), tokens };
+  return tokens;
+}
+
+export function getAgentContext(history: SessionManager, contextWindow = 0, identity?: { providerId?: string; modelId?: string }, limits?: AgentContextLimits, initialContextTokens?: number, compactionPolicy?: CompactionPolicy) {
   if (contextWindow <= 0) return undefined;
   const branch = history.getBranch();
   const compactionIndex = branch.findLastIndex((entry) => entry.type === "compaction");
@@ -710,9 +789,43 @@ export function getAgentContext(history: SessionManager, contextWindow = 0) {
       Date.parse(entry.timestamp) >= (messages[usageIndex]?.timestamp ?? 0)
   );
   // ACT: 压缩后先按摘要与保留消息估算，首条新回复后再使用模型 usage。
+  // ACT: CTX-1.5 Gate F — el ancla de usage solo es exacta para el modelo que la genero: si la identidad
+  // objetivo es otro modelo (p. ej. compactar con modelo alternativo), o hay mensajes posteriores al ancla
+  // estimados por caracteres, el valor combinado se declara estimado.
+  const anchor = usageIndex >= 0 ? messages[usageIndex] : undefined;
+  const anchorCompatible = !anchor || anchor.role !== "assistant" || !identity
+    || ((!identity.providerId || !anchor.provider || anchor.provider === identity.providerId)
+      && (!identity.modelId || !anchor.model || anchor.model === identity.modelId));
+  const usageAnchored = Boolean(usage && usageIndex >= 0 && !deletedAfterReply && anchorCompatible);
+  const tailMessages = usageAnchored ? messages.slice(usageIndex + 1) : [];
   const tokens =
-    usage && usageIndex >= 0 && !deletedAfterReply
-      ? calculateContextTokens(usage) + messages.slice(usageIndex + 1).reduce((total, message) => total + estimateTokens(message), 0)
-      : messages.reduce((total, message) => total + estimateTokens(message), 0);
-  return { tokens, contextWindow, percent: (tokens / contextWindow) * 100 };
+    usageAnchored
+      ? calculateContextTokens(usage!) + tailMessages.reduce((total, message) => total + estimateTokens(message), 0)
+      : (initialContextTokens ?? 0) + messages.reduce((total, message) => total + estimateTokens(message), 0);
+  // ACT: CTX-1.6 — el backend es la fuente de presupuestos: restante y umbral de compactacion automatica
+  // (ventana menos la reserva adaptativa de CTX-1.2) se calculan aqui; el frontend no introduce constantes.
+  let compactionThresholdTokens: number | undefined;
+  try {
+    compactionThresholdTokens = contextWindow - agentCompactionSettings(contextWindow, contextWindow, compactionPolicy).reserveTokens;
+  } catch {
+    compactionThresholdTokens = undefined;
+  }
+  return {
+    tokens, contextWindow, percent: (tokens / contextWindow) * 100,
+    ...(identity?.providerId ? { providerId: identity.providerId } : {}),
+    ...(identity?.modelId ? { modelId: identity.modelId } : {}),
+    estimated: !usageAnchored || tailMessages.length > 0,
+    remainingTokens: Math.max(0, contextWindow - tokens),
+    ...(compactionThresholdTokens !== undefined ? { compactionThresholdTokens, ready: tokens <= compactionThresholdTokens } : {}),
+    ...(limits ? { limits } : {}),
+    ...(initialContextTokens !== undefined ? { initialContextTokens } : {}),
+    ...(anchor?.role === "assistant" && typeof anchor.stopReason === "string" ? { lastStopReason: anchor.stopReason } : {}),
+  };
+}
+
+// ACT: CTX-1.3a — una compactacion completada no siempre deja una conversacion lista para continuar con el modelo objetivo (p. ej. un mensaje reciente retenido que excede la ventana); el llamador debe distinguir ambos estados.
+export function isAgentContextReady(history: SessionManager, contextWindow: number, reserveTokens: number) {
+  const usage = getAgentContext(history, contextWindow);
+  if (!usage) return { ready: true, tokens: 0 };
+  return { ready: usage.tokens <= Math.max(0, contextWindow - reserveTokens), tokens: usage.tokens };
 }

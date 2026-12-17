@@ -4,6 +4,7 @@ import { readFile, stat, unlink } from "@toonflow/file";
 import {
   createAgentSession,
   SessionManager,
+  SettingsManager,
 } from "@earendil-works/pi-coding-agent";
 import type { SessionEntry } from "@earendil-works/pi-coding-agent";
 import type { CanvasContext, QuestionContext } from "@toonflow/tools-scaffold/runtime";
@@ -11,7 +12,7 @@ import type { AgentAutomationSource, AgentEvent, AgentMention, AgentPeerMessage,
 import { agentMentionsSchema, mentionPrompt, snapshotMentions, validateMentionTokens } from "@/agent/runtime/mentions";
 import { readAiReferences, referenceContent } from "@/utils/ai";
 import { createAgentTools } from "@/agent/tools";
-import { createAgentResources } from "@/agent/runtime/resources";
+import { agentCompactionSettings, createAgentResources } from "@/agent/runtime/resources";
 import { replyLanguageInstruction } from "@/agent/runtime/prompt";
 import { createPlanTool, planInstructions, readAgentPlan } from "@/agent/runtime/plan";
 import { beginGoalRound, createGoalTools, finishGoalRun, readAgentGoal } from "@/agent/runtime/goal";
@@ -27,7 +28,7 @@ import { createReportTool } from "@/agent/tools/report";
 import { agentMessageContent, createAgentTeamTools } from "@/agent/tools/agentTeam";
 import { runDelegatedAgent } from "@/agent/runtime/delegation";
 import {
-  agentAttachmentsSchema, getActiveAgentSession, getAgentContext, getAgentQueue, getAgentStats, getAgentUserMessage, getParentSessionFile, getSubAgentInfo,
+  agentAttachmentsSchema, getActiveAgentSession, getAgentContext, getAgentQueue, getAgentStats, getAgentUserMessage, getParentSessionFile, getSubAgentInfo, isAgentContextReady,
   getQueuedMessageId, getToolResultText, hasPendingAgentQuestion, registerAgentRun, registerAgentSession, updateSubAgent,
   type ActiveAgentSession,
 } from "@/agent/runtime/sessions";
@@ -174,7 +175,7 @@ export async function run(
     if (operation && !history.getBranch().some(entry => entry.type === "message")) {
       throw Object.assign(new Error("暂无可压缩的上下文"), { status: 400 });
     }
-    const { provider, runtime, runtimeModel, effectiveThinkingLevel } = await createAgentModel(providerId, modelId, thinkingLevel);
+    const { provider, runtime, runtimeModel, effectiveThinkingLevel, model: configuredModel } = await createAgentModel(providerId, modelId, thinkingLevel);
     if (goalStart && parentFile) throw Object.assign(new Error("请在主对话中启动目标"), { status: 400 });
     const child = getSubAgentInfo(history)?.data;
     const liveTools = new Map<string, AgentToolCall>();
@@ -243,7 +244,10 @@ export async function run(
     const instructions = child
       ? `## 子 Agent 职责\n你正在执行委派任务：${JSON.stringify({ file, name: child.name, task: child.task })}。遵守当前工作区规则与授权，用户可以进入此子会话补充要求。需要其他 Agent 配合时使用 listAgents 与 sendAgentMessage 直接沟通。重要进展与最终结论使用 report 上报父 Agent。`
       : "";
-    const resources = await createAgentResources(cwd, tools, undefined, [instructions, scheduled
+    const compactionBudgets = agentCompactionSettings(configuredModel.contextWindow, configuredModel.maxOutputTokens, "compactionPolicy" in configuredModel ? configuredModel.compactionPolicy : undefined);
+    const resources = await createAgentResources(cwd, tools, SettingsManager.inMemory({
+      compaction: { enabled: true, reserveTokens: compactionBudgets.reserveTokens, keepRecentTokens: compactionBudgets.keepRecentTokens },
+    }), [instructions, scheduled
       ? "本轮由定时任务在后台触发。按任务原有范围执行；需要用户确认、缺少前台画布或其他条件时，在结果中说明具体待办，供用户回到对话处理。"
       : ""].filter(Boolean).join("\n\n"));
     const resendEntry = resendFrom ? history.getBranch().find((item) => item.id === resendFrom) : undefined;
@@ -285,6 +289,8 @@ export async function run(
     }, peerMessage?.id);
     active.forgetQueuedMessage = delivery.forgetQueuedMessage;
     active.session = session;
+    // ACT: CTX-1.5 — las estadisticas emitidas durante la operacion pertenecen al modelo de esta sesion (el seleccionado para esta operacion), no al persistido historico.
+    const contextUsageNow = () => getAgentContext(history, session.model?.contextWindow, { providerId: session.model?.provider, modelId: session.model?.id });
 
     const streamFunction = session.agent.streamFunction;
     session.agent.streamFunction = async (model, context, options) => {
@@ -501,7 +507,7 @@ export async function run(
       }
       if (event.type === "message_end" || event.type === "compaction_end") {
         // ACT: SDK 先通知监听器再保存消息，等本次同步落盘后按消息边界更新，避免逐 token 扫描历史。
-        queueMicrotask(() => send({ type: "stats", stats: getAgentStats(history, timing), contextUsage: getAgentContext(history, session.model?.contextWindow) }));
+        queueMicrotask(() => send({ type: "stats", stats: getAgentStats(history, timing), contextUsage: contextUsageNow() }));
       }
     });
     const abort = () => {
@@ -531,7 +537,7 @@ export async function run(
         send({ type: "plan", plan: readAgentPlan(history) });
         send({ type: "goal", goal: readAgentGoal(history, active) });
       }
-      send({ type: "stats", stats: getAgentStats(history), contextUsage: getAgentContext(history, session.model?.contextWindow) });
+      send({ type: "stats", stats: getAgentStats(history), contextUsage: contextUsageNow() });
       if (operation === "compact") {
         try {
           await session.compact(prompt.trim() || undefined);
@@ -541,6 +547,11 @@ export async function run(
           const reason = error instanceof Error ? error.message : String(error);
           if (reason === "Already compacted" || reason === "Nothing to compact (session too small)") throw new Error("暂无可压缩的上下文");
           throw new Error(t`上下文压缩失败：${reason}`, { cause: error });
+        }
+        // ACT: CTX-1.3a — la compactacion ya persistida puede no dejar la conversacion lista para el modelo objetivo; en ese caso se informa del limite restante en lugar de anunciar recuperacion completa.
+        const readiness = isAgentContextReady(history, session.model?.contextWindow ?? configuredModel.contextWindow, compactionBudgets.reserveTokens);
+        if (!readiness.ready) {
+          throw Object.assign(new Error(t`上下文已压缩，但恢复后的上下文仍超过模型窗口（约 ${readiness.tokens} / ${configuredModel.contextWindow} tokens）；请缩短最近的消息或切换到更大窗口的模型`), { status: 409 });
         }
         return;
       }
@@ -599,7 +610,7 @@ export async function run(
         }
         // ACT: 只记录有首个内容增量的生成耗时，旧历史和未计时输出不参与速度统计。
         if (timing.decodeMs > 0) history.appendCustomEntry("toonflowTiming", timing);
-        send({ type: "stats", stats: getAgentStats(history), contextUsage: getAgentContext(history, session.model?.contextWindow) });
+        send({ type: "stats", stats: getAgentStats(history), contextUsage: contextUsageNow() });
         if (parentFile && child) {
           const entry = history.getBranch().findLast(entry => entry.type === "message" && entry.message.role === "assistant");
           const last = entry?.type === "message" ? entry.message : undefined;

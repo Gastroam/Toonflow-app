@@ -11,7 +11,7 @@ import { lockWorkspaceFiles, resolveWorkspacePath, writeWorkspaceFile } from "@/
 import { beginGeneration, getProviderPrice } from "@/utils/media/billing";
 import { detectMimeType, readPriceReference } from "@/utils/media/priceReference";
 import { modelGateway } from "@/utils/multiTenant/gateway";
-import { cleanupGoogleFlowStaging, createGoogleFlowRuntimeProvider, googleFlowProviderId, googleFlowProviderMetadata, isGoogleFlowEnabled, isGoogleFlowGenerationAuthorized, resolveGoogleFlowPrompt } from "@/utils/media/googleFlow";
+import { cleanupGoogleFlowStaging, createGoogleFlowRuntimeProvider, getGoogleFlowConfig, googleFlowProviderId, googleFlowProviderMetadata, isGoogleFlowEnabled, isGoogleFlowGenerationAuthorized, isGoogleFlowMusicAuthorized, resolveGflowCommand, resolveGoogleFlowPrompt } from "@/utils/media/googleFlow";
 
 const maxMediaSize = 100 * 1024 * 1024;
 export type MediaGenerationCheckpoint = {
@@ -72,11 +72,74 @@ function providerReadiness(provider: Awaited<ReturnType<typeof listMediaProvider
   return "unknown";
 }
 
+type MusicReadiness = NonNullable<MediaModel["readiness"]>;
+let musicReadinessCache: { key: string; at: number; value: MusicReadiness } | undefined;
+
+/** Flow Music readiness is more than the env gate: independent executable +
+ * home + profile must be configured, the executable must resolve and report a
+ * compatible version offline, and only then is auth state "unknown" (never
+ * probed against the real service here). */
+const flowMusicPilotCandidateSha = "7c9e04f2554b2ad03bd6a7931e91dc788aee5bb0";
+
+/** Pilot identity: when the resolved executable lives inside a git checkout,
+ * that checkout must be exactly the frozen reconciled candidate (clean tree).
+ * Executables outside any checkout (simulated/fake) fall back to the version
+ * check only — this is a preparation check, not general fingerprinting. */
+async function matchesFrozenPilotCandidate(command: string): Promise<boolean> {
+  const { existsSync } = await import("@toonflow/file");
+  let dir = command;
+  for (let depth = 0; depth < 8; depth++) {
+    const parent = dir.slice(0, dir.lastIndexOf("/"));
+    if (!parent || parent === dir) return true;
+    dir = parent;
+    if (existsSync(`${dir}/.git/HEAD`)) {
+      const head = Bun.spawnSync(["git", "-C", dir, "rev-parse", "HEAD"], { timeout: 5_000, stdout: "pipe", stderr: "pipe" });
+      const sha = new TextDecoder().decode(head.stdout).trim();
+      if (head.exitCode !== 0 || sha !== flowMusicPilotCandidateSha) return false;
+      const status = Bun.spawnSync(["git", "-C", dir, "status", "--porcelain"], { timeout: 5_000, stdout: "pipe", stderr: "pipe" });
+      return status.exitCode === 0 && new TextDecoder().decode(status.stdout).trim() === "";
+    }
+  }
+  return true;
+}
+
+async function googleFlowMusicReadiness(): Promise<MusicReadiness> {
+  const config = getGoogleFlowConfig();
+  if (!config.musicCommand || !config.musicHome || !config.musicProfile) return "unconfigured";
+  if (!isGoogleFlowMusicAuthorized()) return "locked";
+  const cacheKey = `${config.musicCommand}\0${config.musicHome}`;
+  if (musicReadinessCache && musicReadinessCache.key === cacheKey && Date.now() - musicReadinessCache.at < 5 * 60_000) {
+    return musicReadinessCache.value;
+  }
+  let value: MusicReadiness = "incompatible";
+  try {
+    const command = await resolveGflowCommand({ ...config, command: config.musicCommand });
+    if (!await matchesFrozenPilotCandidate(command)) throw new Error("pilot identity mismatch");
+    const proc = Bun.spawnSync([command, "--version"], {
+      env: { PATH: process.env.PATH ?? "", HOME: process.env.HOME ?? "", GFLOW_CLI_HOME: config.musicHome },
+      timeout: 10_000,
+      stdout: "pipe",
+      stderr: "pipe",
+    });
+    const output = new TextDecoder().decode(proc.stdout);
+    const match = output.match(/(\d+)\.(\d+)\.(\d+)/);
+    const compatible = proc.exitCode === 0 && match && (Number(match[1]) > 0 || Number(match[2]) >= 119);
+    value = compatible ? "authUnknown" : "incompatible";
+  } catch {
+    value = "incompatible";
+  }
+  musicReadinessCache = { key: cacheKey, at: Date.now(), value };
+  return value;
+}
+
 export async function listMediaModels(): Promise<MediaModel[]> {
   if (modelGateway.enabled()) return modelGateway.catalog(["image", "video", "audio"]);
   const installedProviders = await listMediaProviders();
   const configurations = record(conf.get("settings", {}).mediaProviderConfigs);
   installedProviders.sort((left, right) => Number(right.id === "toonflow") - Number(left.id === "toonflow"));
+  const musicReadiness: MusicReadiness | undefined = installedProviders.some(provider => provider.id === googleFlowProviderId && isGoogleFlowEnabled())
+    ? await googleFlowMusicReadiness()
+    : undefined;
   // ACT: 模型能力以已安装源码为准，读取目录不请求在线预设；旧源码需更新后才能获得新增能力。
   return installedProviders.filter(provider => (provider.id !== "toonflow" || !!getAccountProvider()) && (provider.id !== googleFlowProviderId || isGoogleFlowEnabled())).flatMap(provider => {
     const readiness = providerReadiness(provider, configurations);
@@ -85,7 +148,8 @@ export async function listMediaModels(): Promise<MediaModel[]> {
       return [{
         providerId: provider.id, providerLabel: provider.label, modelId: model.id, label: model.label, type: model.type,
         supportsPrice: "supportsPrice" in provider && provider.supportsPrice === true,
-        readiness,
+        // Flow Music has an independent authorization gate, separate from image/video.
+        readiness: provider.id === googleFlowProviderId && model.type === "audio" ? (musicReadiness ?? "unconfigured") : readiness,
         rules: model.rules,
         mode: model.mode, durationResolutionMap: model.durationResolutionMap, audio: model.audio,
         ...(model.type === "audio" ? { voices: model.voices } : {}),
@@ -204,6 +268,7 @@ async function prepareRequest<T>(directory: string | undefined, mediaType: "imag
   if (mediaType === "audio") return {
     type: "audio" as const, model: request.modelId, text: request.prompt, images, audios: await references(request.audios, "audio"), other: request.other,
     voice: request.voice, speed: request.speed, volume: request.volume, pitch: request.pitch, language: request.language, format: request.format, sampleRate: request.sampleRate,
+    ...("seconds" in request && request.seconds !== undefined ? { seconds: request.seconds } : {}),
   };
   if (mediaType === "image") return { type: "image" as const, model: request.modelId, prompt, images, ratio: request.ratio, size: request.size, other: request.other };
   return {

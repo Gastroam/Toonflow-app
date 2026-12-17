@@ -129,6 +129,13 @@ const modelContextLimits: { id: string | RegExp; contextWindow: number; maxToken
   { id: "deepseek-v4-pro-260425", contextWindow: 1048576, maxTokens: 393216 },
   { id: "deepseek-v4-flash-260425", contextWindow: 1048576, maxTokens: 393216 },
 
+  // Meta Muse Ember (Pi models catalog, meta/opencode providers): 1M total window, 512K max output.
+  { id: "muse-ember-1.1", contextWindow: 1048576, maxTokens: 524288 },
+  { id: "muse-ember-1.0", contextWindow: 1048576, maxTokens: 524288 },
+  // Bare alias found in the owner's OpenCode config ("Muse Ember" id): Pi catalog
+  // 1.0 and 1.1 coincide at 1048576/524288, so the unversioned name resolves the same.
+  { id: "muse-ember", contextWindow: 1048576, maxTokens: 524288 },
+
   // Agnes：当前正式版 API；512K / 1M 分别按 512 / 1024 个 1024 token 换算。
   // https://www.agnes-ai.com/zh-Hans/docs/agnes-30-flash
   // https://www.agnes-ai.com/zh-Hans/docs/agnes-25-flash
@@ -156,10 +163,11 @@ const normalizedLimits = modelContextLimits.flatMap(item => {
   return [{ name, pattern, limits: item }];
 }).sort((left, right) => right.name.length - left.name.length);
 
-export function findModelContextLimits(modelId: string) {
-  const exact = modelContextLimits.find(item => item.id === modelId);
-  if (exact) return exact;
+export function findExactModelContextLimits(modelId: string) {
+  return modelContextLimits.find(item => item.id === modelId);
+}
 
+export function findFuzzyModelContextLimits(modelId: string) {
   let name = normalizeModelId(modelId);
   // 蒸馏和微调模型中的基础型号名不能作为额度依据。
   if (/(?:^|-)(?:distill(?:ed)?|fine-?tuned?)(?:-|$)/.test(name)) return;
@@ -183,6 +191,10 @@ export function findModelContextLimits(modelId: string) {
   }
   // 正则针对规范化后的名称，显式日期条目已在上方优先匹配。
   return modelContextLimits.find(item => item.id instanceof RegExp && name.search(item.id) !== -1);
+}
+
+export function findModelContextLimits(modelId: string) {
+  return findExactModelContextLimits(modelId) ?? findFuzzyModelContextLimits(modelId);
 }
 
 export default modelContextLimits;

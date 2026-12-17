@@ -60,6 +60,16 @@
                   <el-option v-for="protocol in protocols" :key="protocol" :label="protocol" :value="protocol" />
                 </el-select>
               </el-form-item>
+              <el-form-item label="容量配置文件 (Studio)">
+                <el-select v-model="form.capacityProfile" aria-label="容量配置文件" clearable placeholder="未设置（按已验证能力解析）">
+                  <el-option v-for="profile in capacityProfileOptions" :key="profile.value" :label="profile.label" :value="profile.value" />
+                </el-select>
+              </el-form-item>
+              <template v-if="form.capacityProfile === 'custom'">
+                <el-form-item label="自定义上下文窗口"><el-input-number v-model="form.capacityContextWindow" :min="1" controlsPosition="right" placeholder="例如 1048576" /></el-form-item>
+                <el-form-item label="自定义最大输出"><el-input-number v-model="form.capacityMaxOutputTokens" :min="1" controlsPosition="right" placeholder="可选" /></el-form-item>
+                <el-form-item label="自定义最大输入"><el-input-number v-model="form.capacityMaxInputTokens" :min="1" controlsPosition="right" placeholder="可选（独立输入上限）" /></el-form-item>
+              </template>
             </div>
             <el-form-item label="API 密钥" prop="apiKey">
               <el-input v-model="form.apiKey" type="password" dir="ltr" showPassword autocomplete="off" placeholder="本地无鉴权服务可留空" />
@@ -117,6 +127,22 @@
                         controlsPosition="right"
                         placeholder="未设置"
                         aria-label="最大输出 token" />
+                    </el-form-item>
+                    <el-form-item label="最大输入 token">
+                      <el-input-number
+                        v-model="item.maxInputTokens"
+                        :min="1"
+                        :max="Number.MAX_SAFE_INTEGER"
+                        :precision="0"
+                        controlsPosition="right"
+                        placeholder="未设置"
+                        aria-label="最大输入 token" />
+                    </el-form-item>
+                    <el-form-item label="窗口语义">
+                      <el-select v-model="item.windowSemantics" clearable placeholder="共享窗口（默认）" aria-label="窗口语义">
+                        <el-option label="共享窗口" value="shared" />
+                        <el-option label="独立输入/输出" value="independent" />
+                      </el-select>
                     </el-form-item>
                   </div>
                   <el-form-item class="reasoningMode" label="思考强度档位">
@@ -224,7 +250,14 @@ const builtinSaving = ref(false);
 const builtinFetching = ref(false);
 const busy = computed(() => saving.value || fetching.value || builtinSaving.value || builtinFetching.value);
 const providerForm = ref<FormInstance>();
-const form = reactive({ id: "", label: "", apiUrl: "", protocol: "openai-completions", apiKey: "", headers: [] as { key: string; name: string; value: string }[] });
+const form = reactive({ id: "", label: "", apiUrl: "", protocol: "openai-completions", apiKey: "", capacityProfile: "" as string, capacityContextWindow: undefined as number | undefined, capacityMaxOutputTokens: undefined as number | undefined, capacityMaxInputTokens: undefined as number | undefined, headers: [] as { key: string; name: string; value: string }[] });
+const capacityProfileOptions = [
+  { label: "Studio 256K", value: "256k" },
+  { label: "Studio 512K", value: "512k" },
+  { label: "Studio 1M", value: "1m" },
+  { label: "Studio 2M", value: "2m" },
+  { label: "自定义 (Custom)", value: "custom" },
+];
 const models = ref<(CustomProviderModel & { key: string })[]>([]);
 const expandedModels = ref(new Set<string>());
 const fetchedModels = shallowRef<CustomProviderModel[]>([]);
@@ -294,8 +327,8 @@ watch(visible, (value) => {
     addMode.value = props.provider ? "custom" : "builtin";
     resetForm();
     if (props.provider) {
-      const { models: providerModels, id, label, apiUrl, protocol, apiKey, headers } = props.provider;
-      Object.assign(form, { id, label, apiUrl, protocol, apiKey });
+      const { models: providerModels, id, label, apiUrl, protocol, apiKey, headers, capacityProfile, capacityContextWindow, capacityMaxOutputTokens, capacityMaxInputTokens } = props.provider;
+      Object.assign(form, { id, label, apiUrl, protocol, apiKey, capacityProfile: capacityProfile ?? "", capacityContextWindow, capacityMaxOutputTokens, capacityMaxInputTokens });
       form.headers = Object.entries(headers ?? {}).map(([name, value]) => ({ key: crypto.randomUUID(), name, value }));
       models.value = providerModels.map((item) => ({ ...item, key: crypto.randomUUID() }));
     }
@@ -315,7 +348,7 @@ watch([() => form.id, () => form.apiUrl, () => form.protocol, () => form.apiKey]
 watch(() => form.headers, () => request?.abort(), { deep: true });
 
 function resetForm() {
-  Object.assign(form, { id: "", label: "", apiUrl: "", protocol: "openai-completions", apiKey: "" });
+  Object.assign(form, { id: "", label: "", apiUrl: "", protocol: "openai-completions", apiKey: "", capacityProfile: "", capacityContextWindow: undefined, capacityMaxOutputTokens: undefined, capacityMaxInputTokens: undefined });
   form.headers = [];
   models.value = [];
   expandedModels.value = new Set();
@@ -387,7 +420,17 @@ async function fetchModels() {
 function addSelectedModels() {
   const added = new Set(addedIds.value);
   for (const item of fetchedModels.value) {
-    if (selectedIds.value.has(item.id) && !added.has(item.id)) {
+    if (!selectedIds.value.has(item.id)) continue;
+    const existing = models.value.find(model => model.id.trim() === item.id);
+    if (existing) {
+      // Refresh fills provider-advertised capacities only; explicit owner
+      // overrides (contextWindow/maxOutputTokens/maxInputTokens) are never overwritten.
+      if (item.advertisedContextWindow !== undefined) existing.advertisedContextWindow = item.advertisedContextWindow;
+      if (item.advertisedMaxOutputTokens !== undefined) existing.advertisedMaxOutputTokens = item.advertisedMaxOutputTokens;
+      if (item.advertisedMaxInputTokens !== undefined) existing.advertisedMaxInputTokens = item.advertisedMaxInputTokens;
+      continue;
+    }
+    if (!added.has(item.id)) {
       models.value.push({ ...item, key: crypto.randomUUID() });
       added.add(item.id);
     }
@@ -466,6 +509,10 @@ async function addProvider() {
   try {
     const updatedProvider = {
       ...form,
+      capacityProfile: form.capacityProfile || undefined,
+      capacityContextWindow: form.capacityProfile === "custom" ? form.capacityContextWindow : undefined,
+      capacityMaxOutputTokens: form.capacityProfile === "custom" ? form.capacityMaxOutputTokens : undefined,
+      capacityMaxInputTokens: form.capacityProfile === "custom" ? form.capacityMaxInputTokens : undefined,
       label: form.label.trim(),
       apiUrl: form.apiUrl.trim(),
       apiKey: form.apiKey.trim(),

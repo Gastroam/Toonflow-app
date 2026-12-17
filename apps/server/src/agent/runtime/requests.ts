@@ -19,6 +19,35 @@ function contentHash(value: unknown) {
   return createHash("sha256").update(JSON.stringify(value)).digest("hex");
 }
 
+// ACT: CTX-1.2 — el presupuesto pedido por la operación manda acotado por el máximo de la ruta MT, nunca al alza; durante una compactación (manual, automática o branch-summary, todas cubiertas por session.isCompacting) se aplica además el tope independiente del resumidor.
+export function effectiveRequestMaxTokens(optionsMaxTokens: number | undefined, routeMaxTokens: number | undefined, compacting: boolean, contextWindow: number, windowKind: "shared" | "independent" = "shared") {
+  let value = optionsMaxTokens;
+  if (routeMaxTokens !== undefined) value = Math.min(value ?? routeMaxTokens, routeMaxTokens);
+  if (compacting && contextWindow > 0) {
+    // CTX-2: derived ceiling only (window/8) — no fixed summarizer cap; the
+    // precise summarizer budget comes from agentCompactionSettings' policy.
+    const cap = Math.floor(contextWindow / 8);
+    if (cap >= 1) value = Math.min(value ?? Number.POSITIVE_INFINITY, cap);
+  }
+  void windowKind;
+  return value;
+}
+
+/** CTX-2: restore the planner-resolved output budget into the HTTP payload
+ * fields after SDK transforms (compaction, or independent-window models whose
+ * shared-window clamp semantics do not correspond to the effective model). */
+export function restoreOutputBudgetFields(body: unknown, value: number): boolean {
+  if (!body || typeof body !== "object" || Array.isArray(body)) return false;
+  let restored = false;
+  for (const field of ["max_completion_tokens", "max_tokens", "max_output_tokens"]) {
+    if (field in body) {
+      (body as Record<string, unknown>)[field] = value;
+      restored = true;
+    }
+  }
+  return restored;
+}
+
 export function configureAgentRequests(session: AgentSession, limits?: { maxRequestImageBytes?: number; maxRequestBytes?: number }, runSignal?: AbortSignal, onRetry?: (replyTo?: string) => void) {
   const configured = getRuntimeModelConfiguration(session.modelRuntime);
   if (configured?.route) session.setAutoRetryEnabled(false);
@@ -242,15 +271,23 @@ export function configureAgentRequests(session: AgentSession, limits?: { maxRequ
           }
           const request = files.fetch;
           streamSignal.throwIfAborted();
+          const requestMaxTokens = effectiveRequestMaxTokens(options?.maxTokens, configured?.route ? configured.model.maxOutputTokens : undefined, session.isCompacting, model.contextWindow, configured && "windowKind" in configured.model && configured.model.windowKind === "independent" ? "independent" : "shared");
           const stream = await raceWithAbortSignal(Promise.resolve(streamFunction(model, requestContext, {
             ...options,
             apiKey,
-            ...(configured?.route ? { maxRetries: 0, maxTokens: configured.model.maxOutputTokens } : {}),
+            // ACT: CTX-1.3a — al compactar se desactivan los reintentos HTTP del proveedor para que cada solicitud real pase por el presupuesto global contado en Pi; el chat normal no cambia.
+            ...(configured?.route || session.isCompacting ? { maxRetries: 0 } : {}),
+            ...(requestMaxTokens !== undefined ? { maxTokens: requestMaxTokens } : {}),
             onPayload: async (payload, requestModel) => {
               try {
                 streamSignal.throwIfAborted();
                 const body = await options?.onPayload?.(payload, requestModel) ?? payload;
                 streamSignal.throwIfAborted();
+                // ACT: CTX-1.7a (D-CTX17-1) — pi-ai vuelve a acotar maxTokens al espacio restante menos su seguridad fija (4096), lo que en ventanas pequenas colapsa la salida del resumidor a 1 token pese al presupuesto ya acotado por el planificador (fits incluye outputBudget+margin). Solo durante la compactacion se restaura en el payload el presupuesto efectivo ya calculado; la generacion normal no cambia.
+                // CTX-2: en ventanas independientes la semantica compartida del clamp de Pi no corresponde al modelo efectivo, asi que el presupuesto ya resuelto (acotado por ruta) se restaura tambien en generacion normal.
+                if ((session.isCompacting || (configured && "windowKind" in configured.model && configured.model.windowKind === "independent")) && requestMaxTokens !== undefined) {
+                  restoreOutputBudgetFields(body, requestMaxTokens);
+                }
                 const images = getRequestFiles(body).filter(file => file.mimeType.toLowerCase().startsWith("image/"));
                 const imageCursors = new Map<string, number>();
                 activeImages = [];

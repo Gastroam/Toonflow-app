@@ -3,7 +3,8 @@
     <template #reference>
       <el-button class="settingsButton" text size="small" :disabled="disabled" :aria-expanded="settingsVisible" aria-label="音频生成设置">
         <icon-adjustments-horizontal :size="15" aria-hidden="true" />
-        <span>{{ languageLabel }} · {{ sampleRate / 1000 }}k · {{ format }}</span>
+        <span v-if="hideTtsControls">MP3</span>
+        <span v-else>{{ languageLabel }} · {{ sampleRate / 1000 }}k · {{ format }}</span>
         <component :is="settingsVisible ? IconChevronDown : IconChevronUp" :size="14" aria-hidden="true" />
       </el-button>
     </template>
@@ -12,7 +13,7 @@
         <icon-adjustments-horizontal :size="17" aria-hidden="true" />
         <span>音频参数</span>
       </div>
-      <div class="settingsFields">
+      <div v-if="!hideTtsControls" class="settingsFields">
         <div class="settingField">
           <span class="fieldLabel">语种</span>
           <el-segmented v-model="language" :options="languageOptions" :disabled="disabled" block aria-label="音频语种" />
@@ -26,7 +27,8 @@
           <el-segmented v-model="format" :options="formats" :disabled="disabled" block aria-label="音频输出格式" />
         </div>
       </div>
-      <div class="settingsSummary">{{ languageLabel }} · {{ sampleRate / 1000 }} kHz · {{ formatLabels[format] ?? format }}</div>
+      <div v-if="hideTtsControls" class="settingsSummary">MP3 · 目标时长与音乐预算见上方设置</div>
+      <div v-else class="settingsSummary">{{ languageLabel }} · {{ sampleRate / 1000 }} kHz · {{ formatLabels[format] ?? format }}</div>
       <modelForm v-model="other" :rules="model?.rules" :disabled="disabled" />
     </div>
   </el-popover>
@@ -40,7 +42,7 @@ import type { NodeMediaModel } from "@toonflow/nodes-scaffold/runtime";
 import modelForm from "@toonflow/node-shared/modelForm";
 import { languageOptions, sampleRateOptions, formatOptions } from "../audioSettings";
 
-defineProps<{ model?: NodeMediaModel; disabled?: boolean }>();
+defineProps<{ model?: NodeMediaModel; disabled?: boolean; hideTtsControls?: boolean }>();
 const settingsVisible = ref(false);
 const language = defineModel<string>("language", { required: true });
 const sampleRate = defineModel<number>("sampleRate", { required: true });
