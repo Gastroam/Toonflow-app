@@ -244,7 +244,7 @@ export async function run(
     const instructions = child
       ? `## 子 Agent 职责\n你正在执行委派任务：${JSON.stringify({ file, name: child.name, task: child.task })}。遵守当前工作区规则与授权，用户可以进入此子会话补充要求。需要其他 Agent 配合时使用 listAgents 与 sendAgentMessage 直接沟通。重要进展与最终结论使用 report 上报父 Agent。`
       : "";
-    const compactionBudgets = agentCompactionSettings(configuredModel.contextWindow, configuredModel.maxOutputTokens);
+    const compactionBudgets = agentCompactionSettings(configuredModel.contextWindow, configuredModel.maxOutputTokens, "compactionPolicy" in configuredModel ? configuredModel.compactionPolicy : undefined);
     const resources = await createAgentResources(cwd, tools, SettingsManager.inMemory({
       compaction: { enabled: true, reserveTokens: compactionBudgets.reserveTokens, keepRecentTokens: compactionBudgets.keepRecentTokens },
     }), [instructions, scheduled

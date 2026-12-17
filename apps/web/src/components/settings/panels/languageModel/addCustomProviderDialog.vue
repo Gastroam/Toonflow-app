@@ -128,6 +128,22 @@
                         placeholder="未设置"
                         aria-label="最大输出 token" />
                     </el-form-item>
+                    <el-form-item label="最大输入 token">
+                      <el-input-number
+                        v-model="item.maxInputTokens"
+                        :min="1"
+                        :max="Number.MAX_SAFE_INTEGER"
+                        :precision="0"
+                        controlsPosition="right"
+                        placeholder="未设置"
+                        aria-label="最大输入 token" />
+                    </el-form-item>
+                    <el-form-item label="窗口语义">
+                      <el-select v-model="item.windowSemantics" clearable placeholder="共享窗口（默认）" aria-label="窗口语义">
+                        <el-option label="共享窗口" value="shared" />
+                        <el-option label="独立输入/输出" value="independent" />
+                      </el-select>
+                    </el-form-item>
                   </div>
                   <el-form-item class="reasoningMode" label="思考强度档位">
                     <el-select :modelValue="getReasoningMode(item)" aria-label="思考强度配置方式" @update:modelValue="setReasoningMode(item, $event)">

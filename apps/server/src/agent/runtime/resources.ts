@@ -13,13 +13,23 @@ import { getRuntimePlatform } from "@/lib/platform";
 // 256K–2M production windows: recent context and summary budget grow with the
 // window instead of saturating at 32K/8K, while small windows keep CTX-1 floors.
 // summaryMaxTokens also bounds the summarizer output besides Pi's 0.8·reserve.
-export function agentCompactionSettings(contextWindow: number, maxTokens: number) {
+export type CompactionPolicy = { reserveTokens?: number; keepRecentTokens?: number; summaryMaxTokens?: number };
+
+export function agentCompactionSettings(contextWindow: number, maxTokens: number, policy?: CompactionPolicy) {
   if (!Number.isSafeInteger(contextWindow) || contextWindow <= 0 || !Number.isSafeInteger(maxTokens) || maxTokens <= 0) {
     throw Object.assign(new Error("模型配置无效：上下文窗口和最大输出必须是正整数"), { status: 400 });
   }
-  const reserveTokens = Math.min(Math.floor(contextWindow / 4), 131072, Math.max(16384, Math.floor(contextWindow / 8)));
-  const keepRecentTokens = Math.min(Math.floor(contextWindow / 4), 262144, Math.max(32768, Math.floor(contextWindow / 8)));
-  const summaryMaxTokens = Math.min(maxTokens, 32768, Math.floor(reserveTokens * 0.8), Math.floor(contextWindow / 8));
+  for (const value of Object.values(policy ?? {})) {
+    if (value !== undefined && (!Number.isSafeInteger(value) || value <= 0)) {
+      throw Object.assign(new Error("模型配置无效：压缩策略必须是正整数"), { status: 400 });
+    }
+  }
+  // CTX-2 completion: no fixed summarizer ceiling — budgets derive from the
+  // effective capacity and the configured policy (owner overrides win, still
+  // bounded by the model's own output maximum and the reserve geometry).
+  const reserveTokens = policy?.reserveTokens ?? Math.min(Math.floor(contextWindow / 4), 131072, Math.max(16384, Math.floor(contextWindow / 8)));
+  const keepRecentTokens = policy?.keepRecentTokens ?? Math.min(Math.floor(contextWindow / 4), 262144, Math.max(32768, Math.floor(contextWindow / 8)));
+  const summaryMaxTokens = Math.min(maxTokens, policy?.summaryMaxTokens ?? Math.min(Math.floor(reserveTokens * 0.8), Math.floor(contextWindow / 8)));
   // 16 是当前协议中最高的最小输出要求（Responses）；低于它不存在可执行的摘要生成。
   if (reserveTokens < 1 || keepRecentTokens < 1 || summaryMaxTokens < 16) {
     throw Object.assign(new Error("模型配置无效：上下文窗口过小，无法计算有效的压缩预算"), { status: 400 });

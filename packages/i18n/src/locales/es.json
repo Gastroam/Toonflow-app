@@ -4596,5 +4596,7 @@
   "未接近阈值": "Lejos del umbral",
   "接近自动压缩阈值": "Cerca del umbral de compactación automática",
   "已达到自动压缩阈值": "Umbral de compactación automática alcanzado",
-  "超出模型窗口": "Supera la ventana del modelo"
+  "超出模型窗口": "Supera la ventana del modelo",
+  "初始上下文（估算）": "Contexto inicial (estimado)",
+  "上次停止原因": "Último motivo de parada"
 }

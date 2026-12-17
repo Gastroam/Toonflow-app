@@ -4633,5 +4633,7 @@
   "未接近阈值": "Well below threshold",
   "接近自动压缩阈值": "Approaching the auto-compaction threshold",
   "已达到自动压缩阈值": "Auto-compaction threshold reached",
-  "超出模型窗口": "Exceeds the model window"
+  "超出模型窗口": "Exceeds the model window",
+  "初始上下文（估算）": "Initial context (estimated)",
+  "上次停止原因": "Last stop reason"
 }

@@ -26,6 +26,8 @@
         <div v-if="usage.limits" class="contextTokens"><span>最大输出</span><span>{{ usage.limits.maxOutputTokens.toLocaleString() }} tok</span></div>
         <div v-if="usage.limits?.maxInputTokens !== undefined" class="contextTokens"><span>最大输入</span><span>{{ usage.limits.maxInputTokens.toLocaleString() }} tok</span></div>
         <div v-if="usage.limits" class="contextTokens"><span>窗口/来源</span><span>{{ usage.limits.windowKind === "independent" ? "独立输入输出" : "共享窗口" }} · 窗口 {{ limitSourceLabel(usage.limits.contextWindowSource) }} · 输出 {{ limitSourceLabel(usage.limits.maxTokensSource) }}<template v-if="usage.limits.profile"> · 配置 {{ usage.limits.profile }}</template></span></div>
+        <div v-if="usage.initialContextTokens !== undefined" class="contextTokens"><span>初始上下文（估算）</span><span>{{ usage.initialContextTokens.toLocaleString() }} tok</span></div>
+        <div v-if="usage.lastStopReason" class="contextTokens"><span>上次停止原因</span><span>{{ usage.lastStopReason }}</span></div>
         <div v-if="nextModelDiffers" class="contextTokens"><span>下一操作模型</span><span>{{ selectedModelId }}</span></div>
         <p v-if="capacityWarning" class="contextWarning">所选模型窗口小于当前占用，请切换更大窗口的模型或先压缩</p>
         <p v-else-if="usage.ready === false" class="contextWarning">当前占用已超过自动压缩阈值</p>

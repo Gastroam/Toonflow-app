@@ -52,7 +52,7 @@ export type AgentStats = {
 };
 
 export type AgentContextLimits = { contextWindow: number; maxOutputTokens: number; maxInputTokens?: number; windowKind?: "shared" | "independent"; contextWindowSource?: string; maxTokensSource?: string; profile?: string };
-export type AgentContext = { tokens: number | null; contextWindow: number; percent: number | null; providerId?: string; modelId?: string; estimated?: boolean; remainingTokens?: number; compactionThresholdTokens?: number; ready?: boolean; limits?: AgentContextLimits };
+export type AgentContext = { tokens: number | null; contextWindow: number; percent: number | null; providerId?: string; modelId?: string; estimated?: boolean; remainingTokens?: number; compactionThresholdTokens?: number; ready?: boolean; limits?: AgentContextLimits; initialContextTokens?: number; lastStopReason?: string };
 
 export type AgentQueuedMessage = { id: string; content: string };
 export type AgentMessageDelivery = { mode: "steer" | "followUp"; taskMessageId: string };

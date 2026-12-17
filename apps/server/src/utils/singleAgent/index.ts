@@ -228,7 +228,7 @@ export async function run(options: {
     if (options.images?.length && !runtimeModel.input.includes("image")) throw new Error(t`所选模型不支持图片输入，请选择支持视觉的模型`);
     active.controller.signal.throwIfAborted();
     // ACT: CTX-1.2 cierre — sin compactación habilitada no se exigen presupuestos válidos: una configuración diminuta no debe impedir ejecutar SingleAgent.
-    const compactionBudgets = options.compaction === true ? agentCompactionSettings(configuredModel.contextWindow, configuredModel.maxOutputTokens) : undefined;
+    const compactionBudgets = options.compaction === true ? agentCompactionSettings(configuredModel.contextWindow, configuredModel.maxOutputTokens, "compactionPolicy" in configuredModel ? configuredModel.compactionPolicy : undefined) : undefined;
     const settingsManager = SettingsManager.inMemory({
       compaction: compactionBudgets
         ? { enabled: true, reserveTokens: compactionBudgets.reserveTokens, keepRecentTokens: compactionBudgets.keepRecentTokens }

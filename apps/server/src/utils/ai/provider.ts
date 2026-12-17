@@ -52,11 +52,17 @@ export const providerSchema = z.object({
   capacityContextWindow: z.number().int().positive().optional(),
   capacityMaxOutputTokens: z.number().int().positive().optional(),
   capacityMaxInputTokens: z.number().int().positive().optional(),
+  compactionPolicy: z.object({
+    reserveTokens: z.number().int().positive().optional(),
+    keepRecentTokens: z.number().int().positive().optional(),
+    summaryMaxTokens: z.number().int().positive().optional(),
+  }).optional(),
   models: z.array(z.object({
     id: z.string(), label: z.string(),
     contextWindow: z.number().int().positive().optional(),
     maxOutputTokens: z.number().int().positive().optional(),
     maxInputTokens: z.number().int().positive().optional(),
+    windowSemantics: z.enum(["shared", "independent"]).optional(),
     advertisedContextWindow: z.number().int().positive().optional(),
     advertisedMaxOutputTokens: z.number().int().positive().optional(),
     advertisedMaxInputTokens: z.number().int().positive().optional(),
@@ -175,15 +181,19 @@ export function getModelLimits(providerId: string, model: z.infer<typeof provide
   const context = resolveField(model.contextWindow, model.advertisedContextWindow, exactTable?.contextWindow, fuzzyTable?.contextWindow, profileContext, "contextWindow", 32768);
   const output = resolveField(model.maxOutputTokens, model.advertisedMaxOutputTokens, exactTable?.maxTokens, fuzzyTable?.maxTokens, profileOutput, "maxTokens", 8192);
   const inputLimit = [model.maxInputTokens, model.advertisedMaxInputTokens, profileInput].find(validModelLimit);
-  const independentOutput = inputLimit !== undefined || output.source === "explicit" || output.source === "advertised" || output.source === "profile";
-  // ACT: shared-window catalogs cap output by the window; explicitly/advertisedly
-  // independent output capacities are never clamped by contextWindow.
+  // CTX-2 completion: independence is an explicit per-model semantic setting,
+  // never inferred merely from the presence of input/output limit fields.
+  const windowKind = model.windowSemantics ?? "shared";
+  const independentOutput = windowKind === "independent";
+  // ACT: shared-window catalogs cap output by the window; models explicitly
+  // declared independent are never clamped by contextWindow at resolution.
   const maxTokens = independentOutput ? output.value : Math.min(output.value, context.value);
   return {
     contextWindow: context.value, maxTokens,
     ...(inputLimit !== undefined ? { maxInputTokens: inputLimit } : {}),
-    windowKind: inputLimit !== undefined ? "independent" as const : "shared" as const,
+    windowKind,
     ...(profileName ? { profile: profileName } : {}),
+    ...(parsedProvider.success && parsedProvider.data.compactionPolicy ? { compactionPolicy: parsedProvider.data.compactionPolicy } : {}),
     contextWindowSource: context.source, maxTokensSource: output.source,
   };
 }
