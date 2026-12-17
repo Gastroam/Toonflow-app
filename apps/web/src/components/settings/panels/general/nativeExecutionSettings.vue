@@ -9,9 +9,14 @@
           <template v-if="isolation">隔离状态：{{ isolation }}。</template>
         </p>
       </div>
-      <el-switch v-model="policy.enabled" aria-label="启用原生执行" @change="save" />
+      <div class="setupWizardRow">
+        <el-button size="small" @click="openSetupWizard">{{ t`运行环境配置向导` }}</el-button>
+        <el-switch v-model="policy.enabled" aria-label="启用原生执行" @change="save" />
+      </div>
     </div>
 
+    <el-alert v-if="policyError" type="error" :closable="false" show-icon :title="`${t`已保存的策略无效：`}${policyError}`" />
+    <p v-if="policyError" class="description">{{ t`恢复方式：无效的已保存配置不会被静默保留或修复。确认保存后，将以本次新配置完整替换该无效配置（此前无效条目不会恢复）；在你确认之前，系统按空策略安全关闭原生执行。` }}</p>
     <div class="nativeRows" v-if="policy.enabled">
       <div class="nativeRow">
         <span>默认模式</span>
@@ -102,7 +107,8 @@
 
 <script setup lang="ts">
 import { onMounted, reactive, ref } from "vue";
-import { ElMessage } from "element-plus";
+import { ElAlert, ElButton, ElMessage } from "element-plus";
+import { t } from "@toonflow/i18n/vue";
 import http from "@/lib/http";
 
 type NativeMode = "nativeWorkspace" | "trustedHost";
@@ -123,6 +129,12 @@ const defaultPolicy = (): NativePolicy => ({
 });
 
 const policy = reactive<NativePolicy>(defaultPolicy());
+const policyError = ref<string | undefined>();
+
+function openSetupWizard() {
+  // Manual wizard = basic toolchain only (adjustment 2), never every discovered tool.
+  window.dispatchEvent(new CustomEvent("toonflow:native-setup-needed", { detail: { operation: "manualWizard", requiredTools: ["node", "ffmpeg", "ffprobe"] } }));
+}
 const saving = ref(false);
 const isolation = ref("");
 const environmentTools = ref<DiscoveredTool[]>([]);
@@ -167,7 +179,8 @@ async function syncListFields() {
 
 async function loadPolicy() {
   try {
-    const result = await http<{ policy: NativePolicy }>({ method: "GET", url: "/api/nativeExecution/get" });
+    const result = await http<{ policy: NativePolicy; policyError?: string }>({ method: "GET", url: "/api/nativeExecution/get" });
+    policyError.value = result.policyError;
     applyPolicy(result.policy);
   } catch { /* 远程/多租户模式下原生执行不可用，面板保持默认关闭状态 */ }
 }
@@ -286,6 +299,7 @@ onMounted(async () => {
     border-radius: 8px;
   }
 
+  .setupWizardRow { display: flex; align-items: center; gap: 12px; }
   .toolGrid { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; }
   .jobLogs { max-height: 240px; overflow: auto; white-space: pre-wrap; word-break: break-all; font-size: 12px; background: var(--el-fill-color-light); padding: 10px; border-radius: 6px; }
 }

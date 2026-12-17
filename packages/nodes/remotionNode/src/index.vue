@@ -23,7 +23,7 @@
       <div v-for="binding in bindings" :key="binding.key" class="bindingRow">
         <el-tag size="small">{{ binding.dataType }}</el-tag>
         <span class="bindingPath">{{ binding.display }}</span>
-        <el-input v-model="binding.propName" size="small" :aria-label="t`参数名`" style="width: 110px" />
+        <el-input :modelValue="binding.propName" size="small" :aria-label="t`参数名`" style="width: 110px" @update:modelValue="value => setBindingName(binding.key, String(value))" />
       </div>
       <div class="clipRow">
         <el-select v-model="data.mode" size="small" :aria-label="t`执行模式`" style="flex: 1">
@@ -50,6 +50,7 @@ import { IconDeviceDesktop, IconLayoutGrid, IconPlayerPlay, IconPlayerStop, Icon
 import { t } from "@toonflow/i18n/vue";
 import { nodeSkeleton, nodeTools, useNode, useNodeInputs, z, type NodeInputValue } from "@toonflow/nodes-scaffold/runtime";
 import { showNodeError } from "@toonflow/node-shared/showNodeError";
+import { computeNativeSetupMissing, nativeSetupSatisfied, requestNativeExecutionSetup } from "@toonflow/node-shared/mediaCommands";
 
 defineOptions({
   inheritAttrs: false,
@@ -79,7 +80,7 @@ type RemotionNodeData = {
 interface ClipInfo { id: string; width: number; height: number; fps: number; durationInFrames: number }
 interface ProjectInfo { id: string; name: string; clips: ClipInfo[]; revision?: string; renders?: { clipId: string; revision: string; outputPath: string; status: string; kind?: string }[] }
 
-const { node, nodeProps, outputs, nodeEvent, files } = useNode({ label: "Remotion Clip" });
+const { id, node, nodeProps, outputs, nodeEvent, files } = useNode({ label: "Remotion Clip" });
 const data = computed(() => node.data as unknown as RemotionNodeData);
 data.value.projectId ??= "main";
 data.value.clipId ??= "";
@@ -122,23 +123,61 @@ const defaultPropName = (dataType: string, index: number) => dataType === "STRIN
   : dataType === "AUDIO" ? (index === 0 ? "audioRef" : `audioRef${index + 1}`)
   : dataType === "VIDEO" ? (index === 0 ? "videoRef" : `videoRef${index + 1}`)
   : (index === 0 ? "fileRef" : `fileRef${index + 1}`);
+// CREATIVE-1c: binding names live in a LOCAL ref. The previous shape was a
+// reactive cycle: the computed read data.bindingNames and a deep watcher on
+// the computed wrote a fresh bindingNames object into node data, dirtying
+// the computed again (with the host re-emitting inputs after each persist,
+// this saturated the UI thread on mount — "Maximum recursive updates
+// exceeded"). Now: the computed reads only local state; synchronization
+// runs on input changes (never on the computed itself) and persists to
+// node data only when the serialized names actually change.
+const bindingNamesState = ref<Record<string, string>>({ ...(data.value.bindingNames ?? {}) });
+function persistBindingNames() {
+  const next = { ...bindingNamesState.value };
+  if (JSON.stringify(next) !== JSON.stringify(data.value.bindingNames ?? {})) data.value.bindingNames = next;
+}
+function bindingDescriptor(input: NodeInputValue, i: number, counts: Record<string, number>): InputBinding {
+  const dataType = Array.isArray(input.dataType) ? (input.dataType[0] ?? "FILE") : input.dataType;
+  const value = input.value as { url?: unknown } | string | undefined;
+  const display = typeof value === "string" ? value : typeof value?.url === "string" ? value.url : String(dataType);
+  const index = counts[dataType] ?? 0;
+  counts[dataType] = index + 1;
+  const key = `${input.source}:${input.sourceHandle}:${i}`;
+  const isTiming = dataType === "FILE" && display.endsWith(".timing.json");
+  const fallback = isTiming ? "timingRef" : defaultPropName(dataType, index);
+  return { key, dataType, display, value, propName: bindingNamesState.value[key] ?? fallback };
+}
 const bindings = computed<InputBinding[]>(() => {
-  const custom = data.value.bindingNames ?? {};
   const counts: Record<string, number> = {};
-  return connectedInputs.value.map((input, i) => {
-    const dataType = Array.isArray(input.dataType) ? (input.dataType[0] ?? "FILE") : input.dataType;
-    const value = input.value as { url?: unknown } | string | undefined;
-    const display = typeof value === "string" ? value : typeof value?.url === "string" ? value.url : String(dataType);
-    const index = counts[dataType] ?? 0;
-    counts[dataType] = index + 1;
-    const key = `${input.source}:${input.sourceHandle}:${i}`;
-    const isTiming = dataType === "FILE" && display.endsWith(".timing.json");
-    return { key, dataType, display, value, propName: custom[key] ?? (isTiming ? "timingRef" : defaultPropName(dataType, index)) };
-  });
+  return connectedInputs.value.map((input, i) => bindingDescriptor(input, i, counts));
 });
-watch(bindings, next => {
-  data.value.bindingNames = Object.fromEntries(next.map(binding => [binding.key, binding.propName]));
-}, { deep: true });
+watch(connectedInputs, inputs => {
+  const counts: Record<string, number> = {};
+  const keys = new Set<string>();
+  let changed = false;
+  for (const [i, input] of inputs.entries()) {
+    const descriptor = bindingDescriptor(input, i, counts);
+    keys.add(descriptor.key);
+    if (bindingNamesState.value[descriptor.key] === undefined) {
+      bindingNamesState.value = { ...bindingNamesState.value, [descriptor.key]: descriptor.propName };
+      changed = true;
+    }
+  }
+  for (const key of Object.keys(bindingNamesState.value)) {
+    if (!keys.has(key)) {
+      const next = { ...bindingNamesState.value };
+      delete next[key];
+      bindingNamesState.value = next;
+      changed = true;
+    }
+  }
+  if (changed) persistBindingNames();
+});
+function setBindingName(key: string, value: string) {
+  if (bindingNamesState.value[key] === value) return;
+  bindingNamesState.value = { ...bindingNamesState.value, [key]: value };
+  persistBindingNames();
+}
 function bindingProps(): { props: Record<string, unknown>; assetRefs: string[]; timingPath?: string } {
   const props: Record<string, unknown> = {};
   const assetRefs: string[] = [];
@@ -175,7 +214,15 @@ function showError(error: unknown) {
   showNodeError(error, t`Remotion 操作失败`);
 }
 
-async function loadProject(): Promise<ProjectInfo> {
+let loadProjectPromise: Promise<ProjectInfo> | undefined;
+function loadProject(): Promise<ProjectInfo> {
+  // One in-flight load at a time: mount, clip changes and tool calls often
+  // coincide; duplicate concurrent loads only churn outputs/state.
+  loadProjectPromise ??= loadProjectInner().finally(() => { loadProjectPromise = undefined; });
+  return loadProjectPromise;
+}
+
+async function loadProjectInner(): Promise<ProjectInfo> {
   loading.value = true;
   try {
     const directory = await workspaceDirectory();
@@ -191,8 +238,13 @@ async function loadProject(): Promise<ProjectInfo> {
     if (!data.value.adoptedPath) {
       const latest = [...(project.renders ?? [])].reverse().find(record => record.clipId === data.value.clipId && record.status === "succeeded");
       if (latest) {
-        if (latest.kind === "still") outputs.value.still = { dataType: "IMAGE", value: { url: latest.outputPath, mimeType: "image/png" } };
-        else outputs.value.video = { dataType: "VIDEO", value: { url: latest.outputPath, mimeType: "video/mp4" } };
+        // Assign outputs only when the restored path actually differs:
+        // rewriting identical outputs on every load churns host sync.
+        if (latest.kind === "still") {
+          if ((outputs.value.still?.value as { url?: string } | undefined)?.url !== latest.outputPath) outputs.value.still = { dataType: "IMAGE", value: { url: latest.outputPath, mimeType: "image/png" } };
+        } else if ((outputs.value.video?.value as { url?: string } | undefined)?.url !== latest.outputPath) {
+          outputs.value.video = { dataType: "VIDEO", value: { url: latest.outputPath, mimeType: "video/mp4" } };
+        }
       }
     }
     return project;
@@ -230,8 +282,48 @@ async function startRender(kind: "media" | "still", frame?: number) {
   } catch (error) {
     busy.value = false;
     showError(error);
+    // CREATIVE-1c §F: an unauthorized/missing environment never freezes or
+    // blocks node creation; offer assisted setup and retry this render once
+    // after configuration (the attempt never started a job).
+    // Adjustment 3/4: bind the setup request to this node/operation and
+    // remember it ONLY when no job ever started (activeJobId unset).
+    if (!activeJobId.value) {
+      const requestId = requestNativeExecutionSetup(error, { workspace: directoryCache, nodeId: id, operation: "remotionRender", requiredTools: ["node"] });
+      if (requestId) pendingRetryRender.value = { kind, frame, requestId };
+    }
   }
 }
+
+const pendingRetryRender = ref<{ kind: "media" | "still"; frame?: number; requestId: string } | undefined>(undefined);
+async function nativeRenderReady(): Promise<boolean> {
+  // Adjustment 4: resume only after revalidating THIS operation's required
+  // tools against fresh discovery — not merely because some other
+  // permission list happens to be empty.
+  try {
+    const directory = directoryCache ?? await workspaceDirectory();
+    const { environment } = await api<{ environment: Parameters<typeof computeNativeSetupMissing>[0] }>(
+      "/api/nativeExecution/environment?" + new URLSearchParams({ workspace: directory, recheck: "1" }));
+    return nativeSetupSatisfied(computeNativeSetupMissing(environment, ["node"]));
+  } catch { return false; }
+}
+function onNativeSetupConfigured(event: Event) {
+  const detail = (event as CustomEvent<{ requestId?: string }>).detail;
+  const retry = pendingRetryRender.value;
+  if (!retry || detail?.requestId !== retry.requestId) return;
+  pendingRetryRender.value = undefined;
+  if (busy.value) return;
+  void nativeRenderReady().then(ready => { if (ready && !busy.value) void startRender(retry.kind, retry.frame); });
+}
+function onNativeSetupCancelled(event: Event) {
+  const detail = (event as CustomEvent<{ requestId?: string }>).detail;
+  if (pendingRetryRender.value && detail?.requestId === pendingRetryRender.value.requestId) pendingRetryRender.value = undefined;
+}
+window.addEventListener("toonflow:native-setup-configured", onNativeSetupConfigured);
+window.addEventListener("toonflow:native-setup-cancelled", onNativeSetupCancelled);
+onScopeDispose(() => {
+  window.removeEventListener("toonflow:native-setup-configured", onNativeSetupConfigured);
+  window.removeEventListener("toonflow:native-setup-cancelled", onNativeSetupCancelled);
+});
 
 function startPolling() {
   stopPolling();

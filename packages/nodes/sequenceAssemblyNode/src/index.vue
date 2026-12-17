@@ -54,6 +54,7 @@ import { IconArrowDown, IconArrowUp, IconLayoutGrid, IconPlayerPlay, IconPlayerS
 import { t } from "@toonflow/i18n/vue";
 import { nodeSkeleton, nodeTools, useNode, useNodeInputs, z, type NodeInputValue } from "@toonflow/nodes-scaffold/runtime";
 import { showNodeError } from "@toonflow/node-shared/showNodeError";
+import { computeNativeSetupMissing, nativeSetupSatisfied, requestNativeExecutionSetup } from "@toonflow/node-shared/mediaCommands";
 
 defineOptions({
   inheritAttrs: false,
@@ -80,7 +81,7 @@ type SequenceNodeData = {
   lastJobId?: string;
 };
 
-const { node, nodeProps, outputs, nodeEvent, files } = useNode({ label: "Sequence Assembly" });
+const { id, node, nodeProps, outputs, nodeEvent, files } = useNode({ label: "Sequence Assembly" });
 const data = computed(() => node.data as unknown as SequenceNodeData);
 data.value.clips ??= [];
 data.value.outputPath ??= "exports/sequence.mp4";
@@ -164,8 +165,40 @@ async function startAssemble() {
   } catch (error) {
     busy.value = false;
     showError(error);
+    if (!activeJobId.value) {
+      const requestId = requestNativeExecutionSetup(error, { workspace: directoryCache, nodeId: id, operation: "sequenceAssemble", requiredTools: ["node", "ffmpeg", "ffprobe"] });
+      if (requestId) pendingRetryAssemble.value = { requestId };
+    }
   }
 }
+
+const pendingRetryAssemble = ref<{ requestId: string } | undefined>(undefined);
+async function nativeAssembleReady(): Promise<boolean> {
+  try {
+    const directory = directoryCache ?? await workspaceDirectory();
+    const { environment } = await api<{ environment: Parameters<typeof computeNativeSetupMissing>[0] }>(
+      "/api/nativeExecution/environment?" + new URLSearchParams({ workspace: directory, recheck: "1" }));
+    return nativeSetupSatisfied(computeNativeSetupMissing(environment, ["node", "ffmpeg", "ffprobe"]));
+  } catch { return false; }
+}
+function onNativeSetupConfigured(event: Event) {
+  const detail = (event as CustomEvent<{ requestId?: string }>).detail;
+  const retry = pendingRetryAssemble.value;
+  if (!retry || detail?.requestId !== retry.requestId) return;
+  pendingRetryAssemble.value = undefined;
+  if (busy.value) return;
+  void nativeAssembleReady().then(ready => { if (ready && !busy.value) void startAssemble(); });
+}
+function onNativeSetupCancelled(event: Event) {
+  const detail = (event as CustomEvent<{ requestId?: string }>).detail;
+  if (pendingRetryAssemble.value && detail?.requestId === pendingRetryAssemble.value.requestId) pendingRetryAssemble.value = undefined;
+}
+window.addEventListener("toonflow:native-setup-configured", onNativeSetupConfigured);
+window.addEventListener("toonflow:native-setup-cancelled", onNativeSetupCancelled);
+onScopeDispose(() => {
+  window.removeEventListener("toonflow:native-setup-configured", onNativeSetupConfigured);
+  window.removeEventListener("toonflow:native-setup-cancelled", onNativeSetupCancelled);
+});
 
 function startPolling() {
   stopPolling();
