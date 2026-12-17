@@ -134,6 +134,14 @@ const selectedModel = useNodeModelSelection(models, computed({ get: () => data.v
 const isFlowMusicModel = computed(() => selectedModel.value?.providerId === "googleFlow" && selectedModel.value?.modelId === "flow-music");
 const musicTargetSeconds = computed(() => typeof data.value.other?.seconds === "number" ? data.value.other.seconds : 30);
 const musicBudgetCredits = computed(() => typeof data.value.other?.musicMaxCredits === "number" ? data.value.other.musicMaxCredits : "—");
+// ACT: Flow Music tiene precio fijo por canción; al seleccionar el modelo se
+// prefiere el tope mínimo (5) y la duración de referencia (30s) como valores
+// visibles y editables, en vez de exigir teclearlos para un primer uso.
+watch(isFlowMusicModel, value => {
+  if (!value) return;
+  if (typeof data.value.other.musicMaxCredits !== "number") data.value.other.musicMaxCredits = 5;
+  if (typeof data.value.other.seconds !== "number") data.value.other.seconds = 30;
+}, { immediate: true });
 const modelMemory = useNodeModelMemory("audio");
 useModelForm(data, selectedModel);
 const modelGroups = computed(() => groupNodeModels(models.value));

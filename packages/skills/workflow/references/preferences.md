@@ -18,6 +18,7 @@ La plantilla ofrece cuatro secciones: estilo visual, modelo, formato y preferenc
 - Imágenes: (por confirmar)
 - Vídeo: (por confirmar)
 - Audio / TTS: (por confirmar: proveedor, modelo, voz, idioma y dirección por defecto)
+- Música: (por confirmar: proveedor, modelo `flow-music` si aplica, formato instrumental o con voz, y tope por canción; separado del TTS)
 
 ## 画幅 (Formato)
 - Idioma de trabajo y diálogos: (por confirmar)
@@ -31,6 +32,7 @@ La plantilla ofrece cuatro secciones: estilo visual, modelo, formato y preferenc
 - Nombrado: (por confirmar)
 - Revisión: (por confirmar)
 - Audio del vídeo: según capacidad real del modelo elegido (no activar en modelos que lo rechazan)
+- Música: (por confirmar: origen de la banda sonora —generada, biblioteca o ninguna—, reutilización de temas adoptados y objetivo de loudness por formato de entrega)
 ```
 
 Conserva el resto de contenido que el usuario ya hubiera escrito en el AGENTS.md; toca solo estas secciones. **Tú no añadas otras secciones**: la descripción del proyecto, la trama, la categoría y las decisiones puntuales (por ejemplo «esta vez no generes») van al documento de trabajo o al archivo de estado del directorio del proyecto, no al AGENTS.md.
@@ -45,6 +47,8 @@ Reutiliza el catálogo vigente ya consultado; si falta o cambió, descubre los p
 | `locked` | **Configurado pero bloqueado** (cuando un proveedor tenga bloqueo de autorización en tiempo de ejecución): muéstralo como bloqueado; no lo propongas como ejecutable ahora. |
 | `unconfigured` | **Sin credenciales o sin configurar** (ej. falta API Key): indica qué falta en Ajustes antes de poder generar. |
 | `unknown` | **Disponibilidad desconocida**: advierte que no está calificado ni confirmado antes de proponerlo. |
+| `authUnknown` | **Elegibilidad local sin sondeo** (música de Google Flow Local): configuración e identidad verificadas en local; no es bloqueo definitivo ni permiso de gasto. Presenta el plan completo y espera autorización explícita por generación o lote. |
+| `incompatible` | **Configuración incompatible**: lo presente no satisface identidad/versión exigidas; indica qué falta antes de proponerlo. |
 
 Que un modelo aparezca en el catálogo **no** prueba habilitación de cuenta ni capacidad de ejecución. Si el usuario ya tiene preferencias confirmadas en `AGENTS.md`, respétalas sin sobrescribirlas.
 
@@ -63,7 +67,7 @@ El formato es una preferencia de ingeniería del proyecto y no se escribe en el 
 
 Formas comunes (valores de partida, no una norma): vertical 9:16 y 6:7, horizontal 16:9, cuadrado 1:1. La elegida la decide la preferencia del proyecto.
 
-**El formato de los prompts sigue al modelo elegido.** Consulta en `references/methods/formatRules/` solo el archivo del modelo real seleccionado (`nanoBanana.md`, `geminiImage.md`, `veo.md`, `omni.md`, `xiaomiMimoTts.md`, `geminiTts.md`, `assets.md`, o `seedance.md` / `minimaxH3.md` por compatibilidad). Una sola pieza usa un solo formato de vídeo; no impongas reglas de Seedance o MiniMax a otros modelos. Si cambias a otro modelo sin archivo propio, toma el más parecido, avisa al usuario y prueba primero 1 pieza.
+**El formato de los prompts sigue al modelo elegido.** Consulta en `references/methods/formatRules/` solo el archivo del modelo real seleccionado (`nanoBanana.md`, `geminiImage.md`, `veo.md`, `omni.md`, `xiaomiMimoTts.md`, `geminiTts.md`, `assets.md`, `flowMusic.md`, o `seedance.md` / `minimaxH3.md` por compatibilidad). Una sola pieza usa un solo formato de vídeo; no impongas reglas de Seedance o MiniMax a otros modelos. Si cambias a otro modelo sin archivo propio, toma el más parecido, avisa al usuario y prueba primero 1 pieza.
 
 ## Cómo se usa
 

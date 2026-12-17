@@ -97,7 +97,11 @@ La extensión se juzga por si alcanzan los elementos de información, no por si 
 
 El cierre de calidad se queda en una sola línea, y no sustituye la descripción de cámara, luz y física: 「画面清晰锐利，色彩自然，画面稳定。」(imagen nítida, colores naturales, imagen estable.)
 
-## 8. Barrido antes de entregar
+## 8. Prompts musicales (Flow Music)
+
+Cuando el modelo elegido sea `flow-music`, el prompt sigue su ficha en `formatRules/flowMusic.md` y la dirección de `musicalDirection.md`: función narrativa, instrumentación de la Bible con el leitmotivo pegado literal, carácter/dinámica, voz o instrumental, duración objetivo como parámetro del nodo. Un prompt por cue; la reutilización de una composición adoptada no escribe prompt nuevo: referencia el activo aprobado en la Cue Sheet. El prompt de música nunca sustituye al de TTS ni al sonido generado por el vídeo: son carriles distintos de la misma capa de sonido.
+
+## 9. Barrido antes de entregar
 
 - [ ] El texto de estilo visual del prompt de imágenes de recursos está copiado tal cual del `AGENTS.md`; el prompt de vídeo no lleva estilo visual (salvo que no tenga ninguna imagen de referencia)
 - [ ] Cada constante aparece una sola vez, idéntica al original

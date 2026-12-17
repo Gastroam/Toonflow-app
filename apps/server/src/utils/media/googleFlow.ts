@@ -535,18 +535,20 @@ async function readMusicBalanceTokens(signal?: AbortSignal): Promise<number | nu
 
 /** GF-MUS-3 (policy B): when the manifest carries no measured cost, confirm the
  * charge by balance delta instead of assuming the estimate. The upstream
- * after-read can race the debit posting, so re-read a bounded number of times;
- * a delta of at least one song's price is the measured cost (ceil to credits,
- * mirroring upstream _compute_cost). Anything else stays unknown. */
-async function measureMusicDeltaCredits(beforeTokens: number, signal?: AbortSignal): Promise<number | null> {
+ * after-read can race the debit posting, so re-read a bounded number of times.
+ * Confirmation requires the delta to equal exactly the expected price of this
+ * one generation: a larger delta may include another concurrent charge and is
+ * never attributed to this generation (it stays unknown for manual review). */
+async function measureMusicDeltaCredits(beforeTokens: number, expectedCredits: number, signal?: AbortSignal): Promise<number | null> {
+  const expectedTokens = expectedCredits * musicTokensPerCredit;
   for (const delayMs of [0, 5000, 10000, 15000]) {
     if (delayMs > 0) await new Promise(resolve => setTimeout(resolve, delayMs));
     signal?.throwIfAborted();
     const afterTokens = await readMusicBalanceTokens(signal);
     if (afterTokens === null) continue;
     const deltaTokens = beforeTokens - afterTokens;
-    if (deltaTokens >= flowMusicCreditsPerSong * musicTokensPerCredit) return Math.ceil(deltaTokens / musicTokensPerCredit);
-    if (deltaTokens < 0) return null;
+    if (deltaTokens === expectedTokens) return expectedCredits;
+    if (deltaTokens < 0 || deltaTokens > expectedTokens) return null;
   }
   return null;
 }
@@ -1099,7 +1101,7 @@ export function createGoogleFlowRuntimeProvider(
               let known = chargedProvenance.costKnown && replySpent !== null && !discrepancy;
               let measuredSpent: number | null = null;
               if (!known && !discrepancy && balanceBeforeTokens !== null) {
-                measuredSpent = await measureMusicDeltaCredits(balanceBeforeTokens, signal).catch(() => null);
+                measuredSpent = await measureMusicDeltaCredits(balanceBeforeTokens, chargedProvenance.estimatedCost ?? flowMusicCreditsPerSong, signal).catch(() => null);
                 known = measuredSpent !== null;
               }
               const accounting: MusicProvenance = { ...chargedProvenance, costKnown: known, spent: known ? chargedProvenance.spent ?? measuredSpent : null };
@@ -1127,7 +1129,7 @@ export function createGoogleFlowRuntimeProvider(
         // confirms. A measured delta replaces the unknown, then the same
         // discrepancy/cap branches below judge it.
         if (!costKnown && !discrepancy && !provenance.costKnown && balanceBeforeTokens !== null) {
-          const measuredSpent = await measureMusicDeltaCredits(balanceBeforeTokens, signal).catch(() => null);
+          const measuredSpent = await measureMusicDeltaCredits(balanceBeforeTokens, provenance.estimatedCost ?? flowMusicCreditsPerSong, signal).catch(() => null);
           if (measuredSpent !== null) {
             costKnown = true;
             effectiveSpent = measuredSpent;
