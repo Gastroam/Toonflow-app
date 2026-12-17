@@ -9,10 +9,10 @@
 
 **Cadena causal (S1)**:
 1. Lluvia y escorrentía llenan el embalse (gravedad almacena energía potencial).
-2. Una turbina convierte el descenso en electricidad y abre el paso controlado.
+2. Una turbina convierte el flujo en electricidad y la instalación controla el paso (varía por sistema: no toda red es así; el modelo de la pieza es un sistema bombeado representativo, declarado como tal).
 3. La red de tuberías transmite presión; cada tramo pierde energía por fricción.
 4. La torre/bomba **repone** la presión perdida — la red no «empuja» sola.
-5. Al abrir el grifo, la presión atmosférica y la de la red empujan el agua fuera.
+5. Al abrir el grifo, la diferencia entre la presión de la red y la atmosférica en la salida empuja el agua fuera; bombas o un depósito elevado mantienen esa presión de red.
 
 **Modelo visual único**: una gota-elemento héroe (azul, identidad constante) recorre estaciones: embalse → turbina → tubería → torre → casa → grifo. La cámara sigue a la gota; al final se aleja (pull-out) y se ve la red completa ya conocida por piezas. La presión se visualiza como densidad de partículas y como color del agua en la tubería (declara: ilustrativo).
 
@@ -74,3 +74,22 @@ Las referencias nuevas se alcanzan por `skillOperator`/loader sin dependencia de
 - Adopción intacta: regeneración≠adopción y versiones inmutables se reafirman donde aplican (sincronización, montaje).
 - Ejecución nativa: todo el conocimiento Remotion remite al manager y a NEX-1; prohibido CLI directo y servidores paralelos.
 - `git diff --check` en verde; estructura de skills validada (arriba); typecheck/build sin cambios de código (solo Markdown/JSON de skills).
+
+
+## Revisión factual REM-2b (§H) — KQ1/KQ2
+
+Cada afirmación material de los diseños KQ1/KQ2, con su tipo y fuente de conocimiento general (sin verificación de campo; si una afirmación concreta de una producción real no tuviera fuente, se marca **pendiente de verificación** y no se afirma):
+
+| Afirmación (diseño) | Tipo | Fuente / matiz |
+|---|---|---|
+| El agua embalsada almacena energía potencial gravitatoria | Hecho general | Física básica / divulgación hidrológica estándar (p. ej. materiales educativos tipo USGS) |
+| La turbina convierte el flujo en electricidad; hay compuertas de control | Hecho general, sistema-dependiente | Hidroelectricidad estándar; **no universal**: el modelo KQ1 es un sistema bombeado representativo y se declara como modelo, no como «la red» única |
+| Las tuberías pierden presión por fricción (pérdida de carga) | Hecho general | Mecánica de fluidos estándar (pérdida de carga); la atenuación de color en la animación es **ilustrativa**, no una escala |
+| Bombas/depósito elevado reponen la presión | Hecho general, sistema-dependiente | Redes reales combinan gravedad y bombeo en proporciones distintas; la pieza no afirma una proporción concreta |
+| Al abrir el grifo sale agua por la diferencia de presión red–atmósfera | Hecho general (corregido en REM-2b) | La versión anterior («la atmosférica y la de la red empujan») era imprecisa: se corrigió a diferencia de presiones |
+| La densidad de partículas visualiza la presión | Simulación ilustrativa | Declarada en el diseño; no se afirma proporcionalidad visual↔física |
+| El aire caliente ocupa más y presiona más en volumen sellado | Hecho general (aprox. gas ideal) | Termodinámica básica; en un globo la membrana elástica complica la relación volumen–presión: la comparativa sol/sombra es cualitativa |
+| La goma cede estirándose y al pasar su límite una fisura se propaga | Hecho general con simplificación | Mecánica de materiales divulgativa; la velocidad de propagación comparada con redistribución es simplificación declarada, no medición |
+| Grosor de membrana y densidades en la sección | Representación ilustrativa | No están a escala; se dice en pantalla si se produce («representación no a escala») |
+
+Reglas aplicadas en la revisión: ninguna magnitud física se dibuja con escala falsa; toda simulación lleva su declaración (ilustrativa/validada); las referencias creativas del usuario pueden fijar estética y alcance, pero **no verifican** hechos — si una referencia contradice evidencia, se señala la discrepancia sin sustituirla en silencio; lo no verificado queda marcado pendiente.
