@@ -52,7 +52,7 @@ const manifestSchema = z.strictObject({
 const renderScriptSource = `// Generado por ToonFlow (REM-1). No editar a mano: se regenera con cada proyecto.
 import { bundle } from "@remotion/bundler";
 import { ensureBrowser, getCompositions, renderMedia, renderStill, selectComposition } from "@remotion/renderer";
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 
 const args = process.argv.slice(2);
@@ -87,7 +87,28 @@ if (existsSync(marker)) {
   writeFileSync(marker, JSON.stringify({ revision, at: new Date().toISOString() }));
   console.log("BUNDLE-DONE " + revision);
 }
-await ensureBrowser();
+// ACT (NEX-REM-1a §C): un render normal NUNCA descarga el navegador. Solo un
+// job de aprovisionamiento explícito (TOONFLOW_PROVISION_BROWSER=1, con red
+// autorizada por política) puede llamar a ensureBrowser() sin ruta previa.
+function findLocalBrowser() {
+  const root = join(projectDir, "node_modules", ".remotion", "chrome-headless-shell");
+  if (!existsSync(root)) return undefined;
+  const stack = [root];
+  while (stack.length) {
+    const dir = stack.pop();
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const full = join(dir, entry.name);
+      if (entry.isFile() && entry.name === "chrome-headless-shell") return full;
+      if (entry.isDirectory()) stack.push(full);
+    }
+  }
+  return undefined;
+}
+const localBrowser = findLocalBrowser();
+if (!localBrowser && process.env.TOONFLOW_PROVISION_BROWSER !== "1") {
+  throw new Error("Chromium de Remotion no aprovisionado en este proyecto: ejecuta el aprovisionamiento explícito con red autorizada antes de renderizar (el render no descarga navegadores)");
+}
+await ensureBrowser(localBrowser ? { browserExecutable: localBrowser } : undefined);
 const compositions = await getCompositions(serveUrl, { inputProps });
 const composition = await selectComposition({ serveUrl, id: clipId, inputProps });
 console.log("COMPOSITION " + JSON.stringify({ id: composition.id, width: composition.width, height: composition.height, fps: composition.fps, durationInFrames: composition.durationInFrames }));
@@ -116,6 +137,15 @@ if (kind === "still") {
   });
 }
 console.log("RENDER-DONE " + output);
+`;
+
+// ACT (NEX-REM-1a §C): único punto que descarga el navegador, y solo cuando un
+// job de aprovisionamiento explícito lo pide con red autorizada por política.
+const provisionBrowserScriptSource = `// Generado por ToonFlow (REM-1). Aprovisionamiento explícito de Chromium.
+import { ensureBrowser } from "@remotion/renderer";
+const status = await ensureBrowser();
+console.log("BROWSER " + JSON.stringify(status));
+if (status.type === "no-browser" || status.type === "version-mismatch") process.exit(2);
 `;
 
 const exampleClipSource = `import React from "react";
@@ -320,6 +350,7 @@ class RemotionManager {
     await writeProjectFile(join(dir, "src", "index.ts"), `import { registerRoot } from "remotion";\nimport { Root } from "./Root";\n\nregisterRoot(Root);\n`);
     await writeProjectFile(join(dir, "src", "clips", "ExampleClip.tsx"), exampleClipSource);
     await writeProjectFile(join(dir, "scripts", "render.mjs"), renderScriptSource);
+    await writeProjectFile(join(dir, "scripts", "provision-browser.mjs"), provisionBrowserScriptSource);
     await this.writeManifest(manifest);
     await this.syncRoot(id);
     return manifest;
@@ -337,6 +368,76 @@ class RemotionManager {
       } catch { /* no es un proyecto REM-1 */ }
     }
     return projects.sort((a, b) => a.id.localeCompare(b.id));
+  }
+
+  private async findLocalChromium(dir: string): Promise<string | undefined> {
+    const root = join(dir, "node_modules", ".remotion", "chrome-headless-shell");
+    const stack = [root];
+    while (stack.length) {
+      const current = stack.pop()!;
+      let names: string[];
+      try { names = await readdir(current); } catch { continue; }
+      for (const name of names) {
+        const full = join(current, name);
+        try {
+          const info = await stat(full);
+          if (info.isFile() && name === "chrome-headless-shell") {
+            await access(full, constants.X_OK);
+            return full;
+          }
+          if (info.isDirectory()) stack.push(full);
+        } catch { /* entrada no inspeccionable */ }
+      }
+    }
+    return undefined;
+  }
+
+  private async chromiumLibrariesOk(executable: string): Promise<boolean> {
+    try { await access("/usr/bin/ldd", constants.X_OK); } catch { return false; }
+    const { spawn } = await import("node:child_process");
+    return new Promise(resolvePromise => {
+      const child = spawn("/usr/bin/ldd", [executable], { windowsHide: true, stdio: ["ignore", "pipe", "ignore"] });
+      let out = "";
+      const timer = setTimeout(() => { child.kill("SIGKILL"); resolvePromise(false); }, 8_000);
+      child.stdout?.on("data", chunk => { out += String(chunk); });
+      child.on("error", () => { clearTimeout(timer); resolvePromise(false); });
+      child.on("close", () => { clearTimeout(timer); resolvePromise(!out.includes("not found")); });
+    });
+  }
+
+  private async projectReadiness(projectId: string, workstationRenderReady: boolean) {
+    const dir = await this.projectDir(projectId);
+    let dependenciesInstalled = false;
+    try { await access(join(dir, "node_modules", ".bin", "remotion"), constants.X_OK); dependenciesInstalled = true; } catch { /* sin instalar */ }
+    const blockers: string[] = [];
+    let chromiumReady = false;
+    if (!dependenciesInstalled) {
+      blockers.push(`Dependencias no instaladas en el proyecto ${projectId}: instálalas con nativeRun y red autorizada por el propietario`);
+    } else {
+      const chromium = await this.findLocalChromium(dir);
+      if (!chromium) blockers.push(`Chromium no aprovisionado en el proyecto ${projectId}: ejecuta el aprovisionamiento explícito con red autorizada`);
+      else if (await this.chromiumLibrariesOk(chromium)) chromiumReady = true;
+      else blockers.push(`Librerías del Chromium (${chromium}) no disponibles en el host`);
+    }
+    return { id: projectId, dependenciesInstalled, chromiumReady, readyToRender: workstationRenderReady && dependenciesInstalled && chromiumReady, blockers };
+  }
+
+  async provisionBrowser(projectId: string) {
+    const dir = await this.projectDir(projectId);
+    try { await stat(join(dir, "scripts", "provision-browser.mjs")); }
+    catch { await writeProjectFile(join(dir, "scripts", "provision-browser.mjs"), provisionBrowserScriptSource); }
+    const nodePath = await this.findTool("node");
+    if (!nodePath) throw new Error("Node.js no encontrado en el host (nativeEnvironment); instálalo o autoriza su ruta");
+    const previous = await this.projectReadiness(projectId, false);
+    if (!previous.dependenciesInstalled) throw new Error(`Dependencias no instaladas en el proyecto ${projectId}: instálalas antes de aprovisionar el navegador`);
+    const ctx = createNativeExecContext(this.workspace, true);
+    return ctx.start({
+      cwd: join("remotion", projectId),
+      command: nodePath,
+      args: [join(dir, "scripts", "provision-browser.mjs")],
+      env: { TOONFLOW_PROVISION_BROWSER: "1" },
+      allowNetwork: true,
+    });
   }
 
   private async findTool(name: string): Promise<string | undefined> {
@@ -380,16 +481,17 @@ class RemotionManager {
     const readiness = await this.context().discover();
     if (!readiness.nodePath) throw new Error("Node.js no encontrado en el host (nativeEnvironment); instálalo o autoriza su ruta");
     const effectiveMode = options.mode ?? readNativeExecutionPolicy().defaultMode;
-    if (effectiveMode !== "trustedHost") {
-      const nodeBlocker = readiness.blockers.find(blocker => blocker.startsWith("Node.js"));
-      if (nodeBlocker) throw new Error(`Render no iniciado: ${nodeBlocker}`);
-      if (readiness.isolationUsable === false) {
-        throw new Error(`Render no iniciado: ${readiness.blockers.find(blocker => blocker.startsWith("El aislamiento")) ?? "aislamiento Native Workspace no disponible"}`);
-      }
+    if (effectiveMode !== "trustedHost" && readiness.blockers.length) {
+      throw new Error(`Render no iniciado: ${readiness.blockers.join(" · ")}`);
+    }
+    const projectState = readiness.projectReadiness?.find(project => project.id === projectId);
+    if (projectState && !projectState.dependenciesInstalled) {
+      throw new Error(`Dependencias de Remotion no instaladas en el proyecto ${projectId}: instálalas con nativeRun (autorización de red del propietario) antes de renderizar`);
+    }
+    if (projectState && !projectState.chromiumReady) {
+      throw new Error(`Chromium no aprovisionado o no utilizable en el proyecto ${projectId}: ejecuta el aprovisionamiento explícito con red autorizada antes de renderizar`);
     }
     const dir = await this.projectDir(projectId);
-    try { await access(join(dir, "node_modules", ".bin", "remotion"), constants.X_OK); }
-    catch { throw new Error(`Dependencias de Remotion no instaladas en el proyecto ${projectId}: instálalas con nativeRun (autorización de red del propietario) antes de renderizar`); }
     await this.syncRoot(projectId);
     const revision = await this.revision(projectId);
     const kind = options.kind ?? "media";
@@ -747,40 +849,47 @@ class RemotionManager {
       discover: async () => {
         const ctx = createNativeExecContext(this.workspace, true);
         const discovered = await ctx.discover();
+        const policy = readNativeExecutionPolicy();
+        const grant = policy.projectGrants[this.workspace];
         const node = discovered.tools.find(tool => tool.name === "node");
-        const blockers: string[] = [];
+        const nodeBlockers: string[] = [];
         if (!node?.path) {
-          blockers.push("Node.js no encontrado en el host: instálalo o revisa nativeEnvironment antes de construir la producción");
-        } else if (!node.visibleInNativeWorkspace && node.path) {
+          nodeBlockers.push("Node.js no encontrado en el host: instálalo o revisa nativeEnvironment antes de construir la producción");
+        } else if (!node.visibleInNativeWorkspace && node.path && policy.defaultMode !== "trustedHost") {
           const nodeReal = await realpath(node.path).catch(() => node.path as string);
-          blockers.push(`Node.js instalado (${nodeReal}) pero NO visible dentro del Native Workspace: el propietario debe añadir su directorio (${dirname(nodeReal)}) a additionalBinds y su ruta exacta a trustedExecutables en Ajustes > Ejecución nativa; no hace falta exponer todo HOME ni usar Trusted Host`);
+          nodeBlockers.push(`Node.js instalado (${nodeReal}) pero NO visible dentro del Native Workspace: el propietario debe añadir su directorio (${dirname(nodeReal)}) a additionalBinds y su ruta exacta a trustedExecutables en Ajustes > Ejecución nativa; no hace falta exponer todo HOME ni usar Trusted Host`);
         } else if (!node.authorized) {
-          blockers.push(`Node.js visible (${node.path}) pero sin autorización de ejecución: añade su ruta exacta a trustedExecutables en Ajustes > Ejecución nativa`);
+          nodeBlockers.push(`Node.js visible (${node.path}) pero sin autorización de ejecución: añade su ruta exacta a trustedExecutables en Ajustes > Ejecución nativa`);
         }
-        if (discovered.isolationUsable === false) {
-          blockers.push(`El aislamiento Native Workspace no está disponible en este host (${discovered.isolation ?? "bubblewrap no utilizable"}): sin aislamiento real no se renderiza; corrige bubblewrap/user namespaces en el sistema — Trusted Host no se activa automáticamente`);
-        }
-        const projectsWithoutDependencies: string[] = [];
-        for (const project of await this.listProjects()) {
-          try {
-            await access(join(await this.projectDir(project.id), "node_modules", ".bin", "remotion"), constants.X_OK);
-          } catch { projectsWithoutDependencies.push(project.id); }
-        }
-        if (projectsWithoutDependencies.length) {
-          blockers.push(`Dependencias de Remotion no instaladas en: ${projectsWithoutDependencies.join(", ")} (instálalas en el proyecto con nativeRun y autorización de red del propietario; el navegador de Chromium se obtiene con las dependencias)`);
-        }
+        // ACT (NEX-REM-1a §B/D): blockers de estación = puertas del manager
+        // (habilitado/autorización/modo/aislamiento) + Node. La red solo bloquea
+        // INSTALAR; un proyecto incompleto solo bloquea SU render.
+        const blockers = [...(discovered.executionBlockers ?? []).map(blocker => `Ejecución nativa: ${blocker}`), ...nodeBlockers];
+        const readyToCreateProject = discovered.enabled === true && discovered.ownerAuthorized === true;
+        const networkAllowed = policy.allowNetwork || grant?.allowNetwork === true;
+        const installBlockers = [...blockers, ...(networkAllowed ? [] : ["Red no autorizada para instalar dependencias en Native Workspace: actívala en la política global o en el grant del proyecto (solo para el paso de instalación)"])];
+        const readyToInstallDependencies = readyToCreateProject && blockers.length === 0 && networkAllowed;
+        const workstationRenderReady = blockers.length === 0;
+        const projectReadiness = [];
+        for (const project of await this.listProjects()) projectReadiness.push(await this.projectReadiness(project.id, workstationRenderReady));
+        const projectsWithoutDependencies = projectReadiness.filter(project => !project.dependenciesInstalled).map(project => project.id);
         return {
           nodePath: node?.path,
           nodeVersion: node?.version,
           remotionVersion: REMOTION_VERSION,
           isolation: discovered.isolation,
           isolationUsable: discovered.isolationUsable ?? false,
-          readyToRender: blockers.length === 0,
-          blockers,
+          readyToCreateProject,
+          readyToInstallDependencies,
+          readyToRender: workstationRenderReady && (projectReadiness.length === 0 || projectReadiness.some(project => project.readyToRender)),
+          blockers: workstationRenderReady ? [] : blockers,
+          installBlockers,
           projectsWithoutDependencies,
+          projectReadiness,
           tools: discovered.tools,
         };
       },
+      provisionBrowser: projectId => this.provisionBrowser(projectId),
       createProject: request => this.createProject(request),
       listProjects: () => this.listProjects(),
       getProject: async projectId => {

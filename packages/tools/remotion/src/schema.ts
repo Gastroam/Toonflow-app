@@ -53,6 +53,8 @@ export const remotionStudioStartSchema = z.strictObject({
 
 export const remotionStudioProjectSchema = z.strictObject({ project: projectId });
 
+export const remotionProvisionBrowserSchema = z.strictObject({ project: projectId });
+
 export const assembleSequenceSchema = z.strictObject({
   clips: z.array(z.strictObject({
     path: z.string().min(1).max(4096).describe("工作区相对视频路径"),
