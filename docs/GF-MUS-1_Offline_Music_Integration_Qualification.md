@@ -1,0 +1,84 @@
+# GF-MUS-1 — Offline Music Integration Qualification
+
+> Gate MUS-B. Integración offline únicamente: **sin llamadas reales de generación, sin login automatizado, sin consumo de créditos, sin sustituir la instalación activa**.
+> La generación musical queda **deshabilitada por defecto** y bloqueada hasta la autorización de acceso correspondiente.
+
+## 1. Baseline gflow autorizada (persistente)
+
+| Campo | Valor |
+|---|---|
+| Repositorio | `Gastroam/gflow-cli` |
+| Rama | `feature/gfix-3-upstream-flow-music` |
+| SHA exacto | `7c9e04f2554b2ad03bd6a7931e91dc788aee5bb0` |
+| Copia persistente | `~/Desktop/ToonFlow-LATAM/gflow-reconciled/` (fuera de `/tmp`; working tree limpio) |
+| Ancestros verificados | custom `6967165f…` ✅ · upstream `4bc97c4c…` ✅ |
+| Entorno | `uv sync --frozen --extra dev` reconstruido en la copia persistente |
+| Ejecutable absoluto | `/home/aleks/Desktop/ToonFlow-LATAM/gflow-reconciled/.venv/bin/gflow` (versión efectiva 0.119.0) |
+| Intactos | checkout original del propietario, instalación activa 0.118.0, perfiles personales |
+
+## 2. Integración en ToonFlow (commit `b5408a1a`)
+
+Reutiliza el adaptador existente `apps/server/src/utils/media/googleFlow.ts` (3 archivos: `googleFlow.ts`, `generation.ts`, `schemas.ts`). Sin activar `GFLOW_CLI_AGENT_CENTRIC_COMPOSER` ni tocar la selección de interfaz ni los controles de consumo.
+
+- **Modelo**: `flow-music` (`type:"audio"`, modo texto) con reglas `seconds` (0.5–600, defecto 30), `musicMaxCredits` (obligatorio) y `allowPublicClips` (switch, defecto apagado). Separado del TTS: el modelo de música no usa voz/velocidad/tono/idioma; esos campos de otros proveedores no se ven afectados.
+- **Autorización independiente**: `TOONFLOW_GFLOW_MUSIC_AUTHORIZED=1` (además del proveedor habilitado y local/no-MT). Sin ella, generación y catálogo quedan `locked` — verificado ejecutando la cualificación sin la variable.
+- **Presupuesto separado**: créditos de música (fijos 5/canción = 60 tokens) con cap propio `musicMaxCredits`; dry-run previo obligatorio que debe estimar exactamente 5 y caber en el cap antes de la llamada real. El saldo/precios de vídeo no se mezclan (`getPrice` de audio devuelve unidad propia).
+- **Consentimiento**: sin `allowPublicClips=true` explícito se rechaza siempre, también en dry-run.
+- **Transporte**: `withGflowMcp` existente (`gflow mcp run`, `--no-spend` en lecturas/agentes — la herramienta ni se registra ahí), con **ejecutable y perfil independientes opcionales** (`musicCommand`, `musicProfile` en la configuración del proveedor; MUS29).
+- **Plan seguro**: TOML construido en servidor en el staging de la tarea (prompt escapado, una pista `source="flow-music"`, confinamiento por `GFLOW_CLI_OUTPUT_DIR`).
+- **Validación**: MP3 confinado al staging (sin symlinks, ≤100 MB), mime audio, ffprobe (stream de audio + duración) y duración coherente con lo pedido (±10 %/2 s); `manifest.json` obligatorio con `source="flow-music"` — la URL pública del manifest no se descarga ni se registra.
+- **Recuperación**: `saveTaskData`/`resumeTask` extendidos a `mediaType:"audio"` vía staging+manifest; si el resultado no está staged se falla 409 **sin reenviar** (sin regeneración automática ni doble cargo). Coste desconocido: el cap se aplica sobre la estimación del dry-run y el resultado solo se acepta con manifiesto y archivo verificados.
+
+## 3. Cualificación offline ejecutada
+
+Sin red ni generación real: ejecutable `gflow` falso (servidor MCP stdio simulado en `/tmp`, fuera del repo) registrado como `musicCommand`, datos temporales fuera del repo, host desktop simulado. Resultados:
+
+- Happy path (dry-run + llamada al falso): `1 asset audio/mpeg (12.943 bytes)` ✅
+- Cap 4 < 5: rechazado ✅ · Sin consentimiento: rechazado ✅ · Sin cap de música: rechazado ✅ · Duración 601: rechazada ✅
+- Sin `TOONFLOW_GFLOW_MUSIC_AUTHORIZED`: bloqueado por defecto ✅
+- `getPrice` audio: `5 Flow Music credits/song` con unidad separada ✅
+- `bun run typecheck` (server) ✅ · `bun run build` (raíz) ✅ exit 0
+
+## 4. Matriz MUS01–MUS30
+
+Leyenda: **E** = ejecutado offline · **S** = inspección estática · **P** = pendiente de prueba real (no declarado compatible).
+
+| ID | Requisito | Estado | Evidencia |
+|---|---|---|---|
+| MUS01 | Inventario gflow activo | E+S | GF-MUS-0 §1 (0.118.0, ruta, uv tool) |
+| MUS02 | Baseline reconciliada persistente | E | §1 (SHA, ancestros, frozen sync) |
+| MUS03 | `auth login --music` disponible | E (help) | candidato reconciliado; login real **P** |
+| MUS04 | `source="flow-music"` | E | fake MCP + tests upstream 126 |
+| MUS05 | `gflow_generate_audio` MCP | E | contrato ejercido contra fake |
+| MUS06 | Dry-run sin sesión/consumo | E | dry-run del proveedor antes de la llamada real |
+| MUS07 | Validación de duración | E | 601 rechazado; rango 0.5–600 en código |
+| MUS08 | Límite de créditos estimado | E | cap 4 rechazado; estimación exacta 5 exigida |
+| MUS09 | Consentimiento URLs públicas | E | rechazo sin `allowPublicClips` |
+| MUS10 | `--no-spend` excluye la herramienta | E+S | tests upstream `test_no_spend`; `withGflowMcp` sin cambios |
+| MUS11 | Reutilización de `withGflowMcp` | E | fake MCP stdio real del adaptador |
+| MUS12 | Ejecutable/perfil/home independientes | E | `musicCommand`/`musicProfile` ejercidos |
+| MUS13 | Modelo lógico musical | S+E | modelo `flow-music` en catálogo |
+| MUS14 | Plan TOML seguro confinado | E+S | plan en staging; escape TOML |
+| MUS15 | Presupuesto musical separado | E | unidad y cap propios; precio separado |
+| MUS16 | Validación MP3/manifest/duración/rutas | E | ffprobe + manifest en happy path |
+| MUS17 | Recuperación de archivos | S | patrón staging/`resumeTask` espejo de vídeo; **P** en vivo |
+| MUS18 | Consumo desconocido | S | estimación acotada + manifiesto verificable; nunca 0 |
+| MUS19 | Cancelación | S | `AbortSignal` existente propagado al cliente MCP |
+| MUS20 | Compatibilidad con nodo de audio | S | schema aditivo (`seconds`); reglas vía `generationSettings`; TTS intacto |
+| MUS21 | Capacidades a workflows/skills | S | catálogo con readiness por modelo (música `locked` sin su gate) |
+| MUS22 | Bloqueos locales preservados | E+S | deshabilitado por defecto verificado; gates intactos |
+| MUS23 | Quick Flows → Projects preservado | E | suite GFIX-3.0: 3.387 passed en el mismo SHA |
+| MUS24 | Variantes de selectores preservadas | E | fallback GFIX-1.2 cualificado en GFIX-3.0 |
+| MUS25 | Interfaz/compositor sin regresiones | E | ídem (transports completos) |
+| MUS26 | T2V/I2V/R2V | E (offline) | ídem; compatibilidad real **P** |
+| MUS27 | Imágenes a resolución original | E (offline) | GFIX-2.1a + #2104 en la suite |
+| MUS28 | Protecciones del agent-centric | S+E | sin cambios en esa superficie; suite en verde |
+| MUS29 | Ejecutable experimental independiente | E | fake coexistente tipo `musicCommand`; persistente §1 |
+| MUS30 | Sin regresiones Google Flow previas | S+E | diff limitado a audio aditivo; build/typecheck en verde |
+
+Compatibilidad audiovisual **real**: no declarada — todo lo ejecutado es offline/simulado (MUS17, MUS26 reales pendientes de cuenta y autorización).
+
+## 5. Estado
+
+- Candidato ToonFlow: implementación `b5408a1a` + este informe. Candidato gflow: `7c9e04f2554b2ad03bd6a7931e91dc788aee5bb0` (persistente, §1).
+- **Detenido en Gate MUS-B.** Sin generación real, sin login, sin consumo, sin merge/publicación, sin tocar CTX-1 RC1 (tag intacto en `2cdbddb8`). La habilitación en vivo requiere resolver la autorización de acceso a Flow Music y una orden expresa de generación acotada.
