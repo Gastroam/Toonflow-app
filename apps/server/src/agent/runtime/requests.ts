@@ -265,6 +265,12 @@ export function configureAgentRequests(session: AgentSession, limits?: { maxRequ
                 streamSignal.throwIfAborted();
                 const body = await options?.onPayload?.(payload, requestModel) ?? payload;
                 streamSignal.throwIfAborted();
+                // ACT: CTX-1.7a (D-CTX17-1) — pi-ai vuelve a acotar maxTokens al espacio restante menos su seguridad fija (4096), lo que en ventanas pequenas colapsa la salida del resumidor a 1 token pese al presupuesto ya acotado por el planificador (fits incluye outputBudget+margin). Solo durante la compactacion se restaura en el payload el presupuesto efectivo ya calculado; la generacion normal no cambia.
+                if (session.isCompacting && requestMaxTokens !== undefined && body && typeof body === "object" && !Array.isArray(body)) {
+                  for (const field of ["max_completion_tokens", "max_tokens", "max_output_tokens"]) {
+                    if (field in body) (body as Record<string, unknown>)[field] = requestMaxTokens;
+                  }
+                }
                 const images = getRequestFiles(body).filter(file => file.mimeType.toLowerCase().startsWith("image/"));
                 const imageCursors = new Map<string, number>();
                 activeImages = [];
