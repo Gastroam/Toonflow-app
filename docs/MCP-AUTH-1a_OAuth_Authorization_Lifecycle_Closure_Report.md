@@ -34,7 +34,7 @@ El endpoint de revocación sale del discovery validado (PRM → metadata del AS)
 
 ## G. Publicación CIMD y callback
 
-Preparado el contenido mínimo publicable: directorio raíz `oauth/` con **solo** `client-metadata.json` (sin el resto de la documentación del repo), listo para ser raíz de la rama `gh-pages` o para servirse si Pages se activa sobre esa raíz. No se habilitó Pages ni se cambió visibilidad. El documento anuncia el puerto fijo **39217** para la cualificación CIMD controlada inicial; el código por defecto escucha en puerto efímero (el AS debe aceptar loopback efímero según RFC 8252; si no, basta fijar `TOONFLOW_MCP_OAUTH_CALLBACK_PORT=39217`). Endpoint correcto único en las instrucciones: `https://api.eelevenlabs.io/v1/mcp`.
+Preparado el contenido mínimo publicable: directorio raíz `oauth/` con **solo** `client-metadata.json` (sin el resto de la documentación del repo), listo para ser raíz de la rama `gh-pages` o para servirse si Pages se activa sobre esa raíz. No se habilitó Pages ni se cambió visibilidad. El documento anuncia el puerto fijo **39217** para la cualificación CIMD controlada inicial; el código por defecto escucha en puerto efímero (el AS debe aceptar loopback efímero según RFC 8252; si no, basta fijar `TOONFLOW_MCP_OAUTH_CALLBACK_PORT=39217`). Endpoint correcto único en las instrucciones: `https://api.elevenlabs.io/v1/mcp`.
 
 **Procedimiento de publicación propuesto (para el propietario, cuando autorice):**
 
@@ -59,7 +59,7 @@ Verificada por tipos y por la suite a nivel de manager/rutas (la GUI de Electrob
 **Instrucciones finales para el login real del propietario** (solo cuando autorice publicar el CIMD):
 
 1. Publicar según §G y verificar la URL del documento.
-2. Añadir conector: nombre «ElevenLabs», URL `https://api.eelevenlabs.io/v1/mcp`, método OAuth, scopes en blanco, exposición OFF.
+2. Añadir conector: nombre «ElevenLabs», URL `https://api.elevenlabs.io/v1/mcp`, método OAuth, scopes en blanco, exposición OFF.
 3. «浏览器登录» → completar el consentimiento en ElevenLabs (cuenta/workspace; revisar los permisos que liste la pantalla) → la tarjeta debe pasar a «已登录（OAuth）» mostrando el alcance concedido real.
 4. Si el AS rechaza el redirect efímero: relanzar la app con `TOONFLOW_MCP_OAUTH_CALLBACK_PORT=39217` y repetir (el documento ya anuncia ese puerto).
 5. «测试连接» para descubrir herramientas **sin exponerlas**; autorizar una a una solo las que decida, empezando por ninguna de generación.

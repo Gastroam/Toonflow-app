@@ -4689,5 +4689,8 @@
   "仅只读工具": "Solo herramientas de lectura",
   "全部（仍需逐个授权）": "Todas (aun así requiere autorización por herramienta)",
   "授权工具（逐个勾选）": "Herramientas autorizadas (marca una a una)",
-  "需要 OAuth 登录：请在设置中为该 MCP 点击登录（浏览器授权）": "Se requiere inicio de sesión OAuth: pulsa Iniciar sesión en este MCP en Ajustes (autorización en el navegador)"
+  "需要 OAuth 登录：请在设置中为该 MCP 点击登录（浏览器授权）": "Se requiere inicio de sesión OAuth: pulsa Iniciar sesión en este MCP en Ajustes (autorización en el navegador)",
+  "操作授权（后果性工具需单独勾选）": "Autorización de operación (las herramientas consecuentes requieren una marca separada)",
+  "登录与上述访问授权不等于操作授权：后果性工具还需在此单独勾选。": "Iniciar sesión y la autorización de acceso anterior no equivalen a autorización de operación: las herramientas consecuentes también deben marcarse aquí.",
+  "MCP {0} 工具 {1} 未获操作授权：该工具属于后果性/不可分类操作，需要所有者在设置中单独显式授权（operationAuthorizedTools）": "La herramienta {1} del MCP {0} no tiene autorización de operación: es una operación consecuente o no clasificable y necesita autorización explícita separada del propietario en Ajustes (operationAuthorizedTools)"
 }

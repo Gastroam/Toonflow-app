@@ -27,6 +27,22 @@ function effectiveExposure(server: McpServerConfig): "off" | "readOnly" | "all" 
   return server.exposure ?? (server.auth ? "off" : "all");
 }
 
+interface McpToolAnnotationsLike { readOnlyHint?: boolean; destructiveHint?: boolean; openWorldHint?: boolean }
+
+// ACT (MCP-AUTH-1b §A): clasificación de tier. Las anotaciones remotas NO son
+// prueba de inocuidad: solo separan «declarado solo lectura» de «consecuente o
+// no clasificable». Todo lo no clasificado como solo lectura exige la segunda
+// autorización explícita (operationAuthorizedTools) además del acceso.
+function isConsequentialTool(annotations?: McpToolAnnotationsLike): boolean {
+  return annotations?.readOnlyHint !== true || annotations?.destructiveHint === true || annotations?.openWorldHint === true;
+}
+
+function operationAllowed(server: McpServerConfig, name: string, annotations?: McpToolAnnotationsLike): boolean {
+  if (!isOAuthServer(server)) return true;
+  if (!isConsequentialTool(annotations)) return true;
+  return server.transport !== "stdio" && !!server.operationAuthorizedTools?.includes(name);
+}
+
 function toolAllowed(server: McpServerConfig, name: string, readOnlyHint?: boolean): boolean {
   const exposure = effectiveExposure(server);
   if (exposure === "off") return false;
@@ -89,6 +105,12 @@ function connectWithAuth(server: McpServerConfig) {
 const connections = new Map<string, { revision: string; pending: Promise<Connection> }>();
 const serverStates = new Map<string, ServerState>();
 
+/** ACT (MCP-AUTH-1b §C): tras un reinicio la caché del almacén está fría; el
+ * listado espera la carga para que el estado persistido sea exacto. */
+export async function primeMcpOAuthStore(): Promise<void> {
+  await Promise.all(conf.get("mcpServers", []).filter(isOAuthServer).map(server => getMcpOAuthEntry(server.id).catch(() => undefined)));
+}
+
 export function listMcpServers() {
   return conf.get("mcpServers", []).map(server => {
     const state = server.enabled ? serverStates.get(server.id) : undefined;
@@ -140,7 +162,14 @@ export async function saveMcpServer(input: McpServerConfig) {
   const bindingOf = (item: McpServerConfig) => item.transport === "stdio" ? item.transport : `${item.transport}\0${item.url}\0${item.auth?.clientMetadataUrl ?? ""}\0${item.auth ? "oauth" : "none"}`;
   if (previous && bindingOf(previous) !== bindingOf(server)) {
     cancelMcpOAuthSession(server.id);
-    await deleteMcpOAuthEntry(server.id).catch(() => undefined);
+    // ACT (MCP-AUTH-1b §B): el fallo de borrado tras un cambio de identidad NO
+    // se silencia: la configuración nueva quedó guardada pero las credenciales
+    // viejas siguen presentes y el llamador debe saberlo para reintentar.
+    try {
+      await deleteMcpOAuthEntry(server.id);
+    } catch (cause) {
+      throw Object.assign(new Error(t`凭据删除失败：${cause instanceof Error ? getMcpError(cause, server) : String(cause)}（新配置已保存，旧凭据仍在，请重试保存）`), { status: 500 });
+    }
   }
   return server;
 }
@@ -151,7 +180,7 @@ export function saveImportedMcpServers(inputs: McpServerConfig[], bundleId?: str
   const imported = inputs.map(input => {
     const validated = validateServer({ ...input, id: undefined });
     const normalized = validated.transport !== "stdio" && validated.auth
-      ? { ...validated, exposure: "off" as const, authorizedTools: [] as string[] }
+      ? { ...validated, exposure: "off" as const, authorizedTools: [] as string[], operationAuthorizedTools: [] as string[] }
       : validated;
     return { ...normalized, id: randomUUID() };
   });
@@ -183,7 +212,7 @@ export function importMcpServers(source: string) {
     entries = [[undefined, parsed]];
   } else return invalid("请提供 mcpServers 对象或带名称的 MCP 配置");
   if (!entries.length || entries.length > 128) return invalid("一次可导入 1 至 128 个 MCP 服务");
-  const fields = new Set(["id", "name", "type", "transport", "enabled", "disabled", "command", "args", "env", "cwd", "url", "headers", "auth", "exposure", "authorizedTools"]);
+  const fields = new Set(["id", "name", "type", "transport", "enabled", "disabled", "command", "args", "env", "cwd", "url", "headers", "auth", "exposure", "authorizedTools", "operationAuthorizedTools"]);
   const servers = entries.map(([key, value], index) => {
     const label = t`第 ${index + 1} 个 MCP 配置`;
     if (!isRecord(value)) return invalid(t`${label}必须是 JSON 对象`);
@@ -223,7 +252,11 @@ export async function removeMcpServer(id: string) {
   conf.set("mcpServers", servers.map(server => server.id === id ? { ...server, enabled: false } : server));
   await closeServer(id);
   cancelMcpOAuthSession(id);
-  await deleteMcpOAuthEntry(id).catch(() => undefined);
+  try {
+    await deleteMcpOAuthEntry(id);
+  } catch (cause) {
+    throw Object.assign(new Error(t`凭据删除失败：${cause instanceof Error ? cause.message : String(cause)}（MCP 配置仍在但已禁用，请重试删除）`), { status: 500 });
+  }
   await removeMcpBundle(id);
   conf.set("mcpServers", conf.get("mcpServers", []).filter(server => server.id !== id));
 }
@@ -410,7 +443,7 @@ export async function createMcpAgentTools(): Promise<ToolDefinition[]> {
       // Las anotaciones readOnlyHint son declaraciones no confiables del servidor:
       // filtran la exposición inicial, pero la autorización por herramienta se
       // re-verifica en cada invocación contra la configuración vigente.
-      return definitions.filter(definition => toolAllowed(server, definition.name, definition.annotations?.readOnlyHint)).map((definition): ToolDefinition => ({
+      return definitions.filter(definition => toolAllowed(server, definition.name, definition.annotations?.readOnlyHint) && operationAllowed(server, definition.name, definition.annotations)).map((definition): ToolDefinition => ({
         name: toolName(server.id, definition.name),
         label: `${server.name} · ${definition.title ?? definition.name}`,
         description: `[MCP: ${server.name}] ${definition.description ?? definition.name}`,
@@ -426,11 +459,17 @@ export async function createMcpAgentTools(): Promise<ToolDefinition[]> {
           if (!toolAllowed(current, definition.name, definition.annotations?.readOnlyHint)) {
             throw new Error(`MCP ${server.name} 工具 ${definition.name} 未获所有者授权（exposure=${effectiveExposure(current)}）：请在设置中显式启用并授权该工具`);
           }
+          if (!operationAllowed(current, definition.name, definition.annotations)) {
+            throw new Error(`MCP ${server.name} 工具 ${definition.name} 未获操作授权：该工具属于后果性/不可分类操作，需要所有者在设置中单独显式授权（operationAuthorizedTools）`);
+          }
           if (JSON.stringify(current) !== JSON.stringify(server)) throw new Error(`MCP ${server.name} 配置已修改，请重新发送消息以加载工具`);
           const active = await getConnection(current);
           const afterConnect = conf.get("mcpServers", []).find(item => item.id === server.id);
           if (!afterConnect?.enabled || !toolAllowed(afterConnect, definition.name, definition.annotations?.readOnlyHint)) {
             throw new Error(`MCP ${server.name} 工具 ${definition.name} 未获所有者授权（exposure=${afterConnect ? effectiveExposure(afterConnect) : "off"}）：请在设置中显式启用并授权该工具`);
+          }
+          if (!operationAllowed(afterConnect, definition.name, definition.annotations)) {
+            throw new Error(`MCP ${server.name} 工具 ${definition.name} 未获操作授权：该工具属于后果性/不可分类操作，需要所有者在设置中单独显式授权（operationAuthorizedTools）`);
           }
           const result = await active.client.callTool({ name: definition.name, arguments: args as Record<string, unknown> }, { signal, timeout: 30 * 60_000 });
           const content = limitResultText(result.content.map(part => {

@@ -112,8 +112,15 @@ class McpOAuthProvider implements OAuthClientProvider {
   }
 
   private entryMatchesResource(resource?: string): boolean {
+    // ACT (MCP-AUTH-1b §B): binding ausente o distinto ⇒ NO reutilizar jamás.
+    // Las entradas legítimas siempre llevan resource (lo fijan todos los saves).
     const current = this.canonicalResource();
-    return !current || !resource || normalizeUrlText(resource) === current;
+    return !!current && !!resource && normalizeUrlText(resource) === current;
+  }
+
+  private async savePatch(patch: Parameters<typeof saveMcpOAuthEntry>[1]): Promise<void> {
+    this.assertCanPersist();
+    await saveMcpOAuthEntry(this.server.id, patch, this.seqAtFirstRead);
   }
 
   private captureSeq() {
@@ -174,8 +181,7 @@ class McpOAuthProvider implements OAuthClientProvider {
   }
 
   async saveClientInformation(info: StoredOAuthClientInformation, ctx?: { issuer?: string }): Promise<void> {
-    this.assertCanPersist();
-    await saveMcpOAuthEntry(this.server.id, {
+    await this.savePatch({
       clientInformation: info as Record<string, unknown>,
       issuer: ctx?.issuer ?? info.issuer ?? (await getMcpOAuthEntry(this.server.id))?.issuer,
       resource: this.canonicalResource(),
@@ -191,9 +197,8 @@ class McpOAuthProvider implements OAuthClientProvider {
   }
 
   async saveTokens(tokens: StoredOAuthTokens, ctx?: { issuer?: string }): Promise<void> {
-    this.assertCanPersist();
     this.assertNotCancelled();
-    await saveMcpOAuthEntry(this.server.id, {
+    await this.savePatch({
       tokens: tokens as Record<string, unknown>,
       issuer: ctx?.issuer ?? tokens.issuer ?? (await getMcpOAuthEntry(this.server.id))?.issuer,
       resource: this.canonicalResource(),
@@ -221,9 +226,8 @@ class McpOAuthProvider implements OAuthClientProvider {
   }
 
   async saveDiscoveryState(state: OAuthDiscoveryState): Promise<void> {
-    this.assertCanPersist();
     if (this.session) this.session.discoveryState = state;
-    await saveMcpOAuthEntry(this.server.id, { discoveryState: state as unknown as Record<string, unknown>, issuer: state.authorizationServerMetadata?.issuer, resource: this.canonicalResource() });
+    await this.savePatch({ discoveryState: state as unknown as Record<string, unknown>, issuer: state.authorizationServerMetadata?.issuer, resource: this.canonicalResource() });
   }
 
   async discoveryState(): Promise<OAuthDiscoveryState | undefined> {
@@ -250,16 +254,18 @@ class McpOAuthProvider implements OAuthClientProvider {
       await deleteMcpOAuthEntry(this.server.id);
       return;
     }
-    if (scope === "discovery") {
-      if (this.session) this.session.discoveryState = undefined;
-      await saveMcpOAuthEntry(this.server.id, { discoveryState: undefined });
-      return;
-    }
-    if (scope === "client") {
-      await saveMcpOAuthEntry(this.server.id, { clientInformation: undefined, tokens: undefined, grantedScopes: undefined });
-      return;
-    }
-    await saveMcpOAuthEntry(this.server.id, { tokens: undefined, grantedScopes: undefined });
+    const existing = await getMcpOAuthEntry(this.server.id);
+    if (!existing) return;
+    try {
+      if (scope === "discovery") {
+        if (this.session) this.session.discoveryState = undefined;
+        await this.savePatch({ discoveryState: undefined });
+      } else if (scope === "client") {
+        await this.savePatch({ clientInformation: undefined, tokens: undefined, grantedScopes: undefined });
+      } else {
+        await this.savePatch({ tokens: undefined, grantedScopes: undefined });
+      }
+    } catch { /* la entrada ya fue eliminada por una desconexión concurrente: estado final ya correcto */ }
   }
 }
 
@@ -322,19 +328,17 @@ function startListener(session: OAuthSession): Promise<void> {
   });
 }
 
-async function discoverRevocationEndpoint(server: SavedMcpServer): Promise<string | undefined> {
+// ACT (MCP-AUTH-1b §C): el endpoint de revocación sale SOLO de metadata de
+// autorización validada por el SDK (issuer verificado en el discovery). Nunca
+// se redirige un token a un AS no verificado.
+async function validatedRevocationEndpoint(server: SavedMcpServer, expectedIssuer?: string): Promise<string | undefined> {
   if (server.transport === "stdio") return undefined;
-  const resource = new URL(server.url);
-  const prmUrl = new URL(`/.well-known/oauth-protected-resource${resource.pathname}`, resource.origin);
-  const prmResponse = await fetch(prmUrl, { signal: AbortSignal.timeout(10_000) });
-  if (!prmResponse.ok) return undefined;
-  const prm = await prmResponse.json() as { authorization_servers?: string[] };
-  const issuer = prm.authorization_servers?.[0];
-  if (!issuer) return undefined;
-  const metadataResponse = await fetch(new URL("/.well-known/oauth-authorization-server", issuer), { signal: AbortSignal.timeout(10_000) });
-  if (!metadataResponse.ok) return undefined;
-  const metadata = await metadataResponse.json() as { revocation_endpoint?: string };
-  return metadata.revocation_endpoint;
+  const info = await discoverOAuthServerInfo(server.url).catch(() => undefined);
+  const metadata = info?.authorizationServerMetadata;
+  const endpoint = (metadata as { revocation_endpoint?: string } | undefined)?.revocation_endpoint;
+  if (!endpoint) return undefined;
+  if (expectedIssuer && metadata!.issuer !== expectedIssuer) return undefined;
+  return endpoint;
 }
 
 export function beginMcpOAuthSession(server: SavedMcpServer): McpOAuthHandle {
@@ -417,9 +421,9 @@ export function beginMcpOAuthSession(server: SavedMcpServer): McpOAuthHandle {
         codeVerifier: started.codeVerifier, redirectUri: redirectUrl, resource,
       });
       await provider.saveTokens({ ...tokens, issuer }, { issuer });
-      if (!session.cancelled) {
-        const endpoint = await discoverRevocationEndpoint(server).catch(() => undefined);
-        if (endpoint && !session.cancelled) await saveMcpOAuthEntry(server.id, { revocationEndpoint: endpoint }).catch(() => undefined);
+      const loginRevocationEndpoint = (metadata as { revocation_endpoint?: string }).revocation_endpoint;
+      if (!session.cancelled && loginRevocationEndpoint) {
+        await saveMcpOAuthEntry(server.id, { revocationEndpoint: loginRevocationEndpoint }).catch(() => undefined);
       }
       const entry = await getMcpOAuthEntry(server.id);
       return { grantedScopes: typeof tokens.scope === "string" ? tokens.scope : entry?.grantedScopes };
@@ -439,7 +443,7 @@ export async function revokeMcpOAuthTokens(server: SavedMcpServer): Promise<bool
   const accessToken = typeof entry?.tokens?.access_token === "string" ? entry.tokens.access_token : undefined;
   const token = refreshToken ?? accessToken;
   if (!token) return false;
-  const endpoint = entry?.revocationEndpoint ?? await discoverRevocationEndpoint(server).catch(() => undefined);
+  const endpoint = entry?.revocationEndpoint ?? await validatedRevocationEndpoint(server, entry?.issuer);
   if (!endpoint) return false;
   const clientId = typeof entry?.clientInformation?.client_id === "string"
     ? entry.clientInformation.client_id

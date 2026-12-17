@@ -42,6 +42,10 @@ export const mcpServerSchema = z.discriminatedUnion("transport", [
     }).optional(),
     exposure: z.enum(["off", "readOnly", "all"]).optional(),
     authorizedTools: z.array(textSchema).max(512).optional(),
+    // ACT (MCP-AUTH-1b §A): segunda autorización explícita, separada del acceso.
+    // Solo las herramientas aquí listadas pueden ejecutar operaciones
+    // consecuentes (no clasificables como solo lectura) en remotos OAuth.
+    operationAuthorizedTools: z.array(textSchema).max(512).optional(),
   }).refine(value => !(value.auth && value.headers && Object.keys(value.headers).length),
     "OAuth 与静态请求头不能同时用于鉴权，请二选一")
     .refine(value => {

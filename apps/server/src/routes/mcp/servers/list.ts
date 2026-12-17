@@ -5,7 +5,8 @@ import { getRuntimePlatform } from "@/lib/platform";
 
 const router = Router();
 
-export default router.get("/", (req, res) => {
+export default router.get("/", async (req, res) => {
+  await u.mcpServers.primeMcpOAuthStore().catch(() => undefined);
   const canManage = u.workspace.isLocalWorkspaceRequest(req);
   const servers = u.mcpServers.listMcpServers();
   res.json(success({

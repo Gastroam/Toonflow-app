@@ -4726,5 +4726,8 @@
   "仅只读工具": "Read-only tools only",
   "全部（仍需逐个授权）": "All (still requires per-tool authorization)",
   "授权工具（逐个勾选）": "Authorized tools (check one by one)",
-  "需要 OAuth 登录：请在设置中为该 MCP 点击登录（浏览器授权）": "OAuth sign-in required: click Sign in for this MCP in Settings (browser authorization)"
+  "需要 OAuth 登录：请在设置中为该 MCP 点击登录（浏览器授权）": "OAuth sign-in required: click Sign in for this MCP in Settings (browser authorization)",
+  "操作授权（后果性工具需单独勾选）": "Operation authorization (consequential tools require a separate check)",
+  "登录与上述访问授权不等于操作授权：后果性工具还需在此单独勾选。": "Sign-in and the access authorization above are not operation authorization: consequential tools must also be checked here.",
+  "MCP {0} 工具 {1} 未获操作授权：该工具属于后果性/不可分类操作，需要所有者在设置中单独显式授权（operationAuthorizedTools）": "MCP {0} tool {1} is not operation-authorized: it is a consequential/unclassifiable operation and needs separate explicit owner authorization in Settings (operationAuthorizedTools)"
 }

@@ -135,6 +135,14 @@
                     </el-checkbox>
                   </div>
                 </el-form-item>
+                <el-form-item v-if="discoveredTools.length && form.authorizedToolNames.length" :label="translate('操作授权（后果性工具需单独勾选）')">
+                  <div class="toolCheckList">
+                    <el-checkbox v-for="tool in discoveredTools.filter(item => form.authorizedToolNames.includes(item.name))" :key="tool.name" :modelValue="form.operationToolNames.includes(tool.name)" @change="toggleOperationTool(tool.name, $event === true)">
+                      <span class="toolName">{{ tool.name }}</span>
+                    </el-checkbox>
+                  </div>
+                  <el-text size="small" type="info">{{ translate("登录与上述访问授权不等于操作授权：后果性工具还需在此单独勾选。") }}</el-text>
+                </el-form-item>
                 <el-text v-else size="small" type="info">{{ translate("先点“测试连接”发现工具，再逐个勾选授权；登录成功本身不会自动暴露任何工具。") }}</el-text>
               </template>
             </template>
@@ -239,6 +247,7 @@ type McpServerConfig = {
   auth?: { type: "oauth"; clientMetadataUrl?: string; scopes?: string[] };
   exposure?: "off" | "readOnly" | "all";
   authorizedTools?: string[];
+  operationAuthorizedTools?: string[];
   authStatus?: "required" | "pending" | "connected" | "expired" | "revoked" | "scopeRequired";
   grantedScopes?: string;
   loadError?: string;
@@ -272,7 +281,7 @@ const form = ref({
   id: undefined as string | undefined, name: "", transport: "stdio" as McpServerConfig["transport"],
   enabled: true, command: "", args: "", cwd: "", env: "", url: "", headers: "",
   authMethod: "none" as "none" | "headers" | "oauth", oauthScopes: "", clientMetadataUrl: "",
-  exposure: "all" as "off" | "readOnly" | "all", authorizedToolNames: [] as string[],
+  exposure: "all" as "off" | "readOnly" | "all", authorizedToolNames: [] as string[], operationToolNames: [] as string[],
 });
 const discoveredTools = ref<{ name: string; description?: string }[]>([]);
 const settingsSummary = computed(() => {
@@ -355,6 +364,7 @@ function openEditor(server?: McpServerConfig) {
     clientMetadataUrl: server?.auth?.clientMetadataUrl ?? "",
     exposure: server?.exposure ?? (server?.auth ? "off" : "all"),
     authorizedToolNames: [...(server?.authorizedTools ?? [])],
+    operationToolNames: [...(server?.operationAuthorizedTools ?? [])],
   };
   discoveredTools.value = [];
   exposureTouched.value = false;
@@ -407,12 +417,13 @@ function serverFromForm(): McpServerConfig {
       auth: { type: "oauth", ...(scopes.length ? { scopes } : {}), ...(clientMetadataUrl ? { clientMetadataUrl } : {}) },
       exposure: exposureTouched.value ? value.exposure : (server?.exposure ?? "off"),
       authorizedTools: [...value.authorizedToolNames],
+      operationAuthorizedTools: [...value.operationToolNames],
     };
   }
   return {
     ...server, url,
     ...(value.authMethod === "headers" ? { headers: parseRecord(value.headers, translate("请求头")) } : {}),
-    ...((server?.exposure !== undefined || server?.authorizedTools !== undefined) ? { exposure: value.exposure, authorizedTools: [...value.authorizedToolNames] } : {}),
+    ...((server?.exposure !== undefined || server?.authorizedTools !== undefined || server?.operationAuthorizedTools !== undefined) ? { exposure: value.exposure, authorizedTools: [...value.authorizedToolNames], operationAuthorizedTools: [...value.operationToolNames] } : {}),
   };
 }
 
@@ -476,6 +487,13 @@ function toggleAuthorizedTool(name: string, authorized: boolean) {
   form.value.authorizedToolNames = authorized
     ? [...new Set([...form.value.authorizedToolNames, name])]
     : form.value.authorizedToolNames.filter(item => item !== name);
+  if (!authorized) form.value.operationToolNames = form.value.operationToolNames.filter(item => item !== name);
+}
+
+function toggleOperationTool(name: string, authorized: boolean) {
+  form.value.operationToolNames = authorized
+    ? [...new Set([...form.value.operationToolNames, name])]
+    : form.value.operationToolNames.filter(item => item !== name);
 }
 
 let authPollTimer: ReturnType<typeof setInterval> | undefined;

@@ -154,8 +154,14 @@ export async function getMcpOAuthEntry(serverId: string): Promise<McpOAuthEntry 
   return (await loadStore()).get(serverId);
 }
 
-export async function saveMcpOAuthEntry(serverId: string, patch: Partial<Omit<McpOAuthEntry, "updatedAt">>): Promise<McpOAuthEntry> {
+export async function saveMcpOAuthEntry(serverId: string, patch: Partial<Omit<McpOAuthEntry, "updatedAt">>, expectedSeq?: number): Promise<McpOAuthEntry> {
   const run = async () => {
+    // ACT (MCP-AUTH-1b §B): la propiedad de la secuencia se verifica DENTRO de
+    // la operación serializada, no solo antes de encolar: una desconexión o
+    // reemplazo que entró en la cola antes invalida escrituras obsoletas.
+    if (expectedSeq !== undefined && credentialSeq(serverId) !== expectedSeq) {
+      throw new Error("credential store changed (disconnected or deleted): refusing stale save");
+    }
     const store = await loadStore();
     const entry: McpOAuthEntry = { ...store.get(serverId), ...patch, updatedAt: new Date().toISOString() };
     for (const key of Object.keys(patch) as (keyof typeof patch)[]) {
