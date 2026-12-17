@@ -17,6 +17,7 @@ import { convertAudio } from "@/utils/media/audioProcessor";
 import { createWorkspaceFfmpeg } from "@/utils/ffmpeg";
 import { lockWorkspaceFiles, writeWorkspaceFile } from "@/utils/workspace/files";
 import { googleFlowProviderId, googleFlowProviderMetadata } from "@/utils/media/googleFlow";
+import { elevenLabsProviderId, elevenLabsProviderMetadata } from "@/utils/media/elevenLabs";
 
 type Expression = Extract<ReturnType<typeof parseExpression>, { type: "ParenthesizedExpression" }>["expression"];
 type ObjectExpression = Extract<Expression, { type: "ObjectExpression" }>;
@@ -439,6 +440,10 @@ export async function getMediaProvider(id: string) {
     if (isEnabled() || !getRuntimePlatform().local) invalid("googleFlow 仅支持本机桌面端使用", 403);
     return { ...googleFlowProviderMetadata(), source: "" };
   }
+  if (id.toLowerCase() === "elevenlabs") {
+    if (isEnabled() || !getRuntimePlatform().local) invalid("ElevenLabs 仅支持本机桌面端使用", 403);
+    return { ...elevenLabsProviderMetadata(), source: "" };
+  }
   const path = await directory();
   if (!path) invalid("请先在媒体模型设置中添加供应商", 404);
   const current = await readProvider(path, `${id}.ts`).catch((error: NodeJS.ErrnoException) => {
@@ -452,6 +457,7 @@ export async function getMediaProviderSource(fileName: string) {
   if (!mediaProviderFileSchema.safeParse(fileName).success) invalid("供应商文件名无效");
   if (fileName.toLowerCase() === "toonflow.ts") invalid("Toonflow 供应商由账号与余额管理，请在账号页刷新");
   if (fileName.toLowerCase() === "googleflow.ts") invalid("googleFlow 为本机受信任内置供应商，不支持查看或编辑代码", 403);
+  if (fileName.toLowerCase() === "elevenlabs.ts") invalid("ElevenLabs 为本机受信任内置供应商，不支持查看或编辑代码", 403);
   const path = await directory();
   if (!path) invalid("供应商文件不存在", 404);
   return readProvider(path, fileName).catch((error: NodeJS.ErrnoException) => {
@@ -477,6 +483,9 @@ export async function listMediaProviders() {
   if (!isEnabled() && getRuntimePlatform().local && !list.some(item => item.id === googleFlowProviderId)) {
     list.push(googleFlowProviderMetadata());
   }
+  if (!isEnabled() && getRuntimePlatform().local && !list.some(item => item.id === elevenLabsProviderId)) {
+    list.push(elevenLabsProviderMetadata());
+  }
   return list;
 }
 
@@ -485,6 +494,7 @@ export async function addMediaProvider(source: string, signal?: AbortSignal, all
   const result = validateMediaProviderSource(source);
   if (result.id.toLowerCase() === "toonflow") invalid("Toonflow 供应商由账号与余额管理，请登录后刷新");
   if (result.id.toLowerCase() === "googleflow") invalid("googleFlow 为保留的本机内置供应商 ID，不能覆盖", 403);
+  if (result.id.toLowerCase() === "elevenlabs") invalid("ElevenLabs 为保留的本机内置供应商 ID，不能覆盖", 403);
   if (result.terminal && !allowTerminal) requireTerminalConfirmation(result.label);
   const { fileName } = result;
   const path = join((await directory(true))!, fileName);
@@ -552,6 +562,7 @@ export async function saveMediaProvider(fileName: string, content: string | z.in
   if (!mediaProviderFileSchema.safeParse(fileName).success) invalid("供应商文件名无效");
   if (fileName.toLowerCase() === "toonflow.ts") invalid("Toonflow 供应商由账号与余额管理，请在账号页刷新");
   if (fileName.toLowerCase() === "googleflow.ts") invalid("googleFlow 为保留的本机内置供应商，不能编辑", 403);
+  if (fileName.toLowerCase() === "elevenlabs.ts") invalid("ElevenLabs 为保留的本机内置供应商，不能编辑", 403);
   const path = await directory();
   if (!path) invalid("供应商文件不存在", 404);
   const release = lockWorkspaceFiles([join(path, fileName)]);
@@ -578,6 +589,7 @@ export async function refreshMediaProviderModels(fileName: string, revision: str
   if (!mediaProviderFileSchema.safeParse(fileName).success) invalid("供应商文件名无效");
   if (fileName.toLowerCase() === "toonflow.ts") invalid("Toonflow 供应商由账号与余额管理，请在账号页刷新");
   if (fileName.toLowerCase() === "googleflow.ts") invalid("googleFlow 使用内置受信任模型目录", 400);
+  if (fileName.toLowerCase() === "elevenlabs.ts") invalid("ElevenLabs 使用内置受信任模型目录", 400);
   const provider = await getMediaProvider(fileName.slice(0, -3));
   if (revision !== provider.revision) invalid("供应商文件已被修改，请刷新页面后再获取", 409);
   if (!provider.modelsUrl) invalid("供应商未配置 modelsUrl");
@@ -623,6 +635,7 @@ export async function deleteMediaProvider(fileName: string, revision: string) {
   if (!mediaProviderFileSchema.safeParse(fileName).success) invalid("供应商文件名无效");
   if (fileName.toLowerCase() === "toonflow.ts") invalid("Toonflow 供应商由账号与余额管理");
   if (fileName.toLowerCase() === "googleflow.ts") invalid("googleFlow 为保留的本机内置供应商，不能删除", 403);
+  if (fileName.toLowerCase() === "elevenlabs.ts") invalid("ElevenLabs 为保留的本机内置供应商，不能删除", 403);
   const path = await directory();
   if (!path) invalid("供应商文件不存在", 404);
   const file = join(path, fileName);

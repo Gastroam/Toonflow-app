@@ -12,6 +12,7 @@ import { beginGeneration, getProviderPrice } from "@/utils/media/billing";
 import { detectMimeType, readPriceReference } from "@/utils/media/priceReference";
 import { modelGateway } from "@/utils/multiTenant/gateway";
 import { cleanupGoogleFlowStaging, createGoogleFlowRuntimeProvider, getGoogleFlowConfig, googleFlowProviderId, googleFlowProviderMetadata, isGoogleFlowEnabled, isGoogleFlowGenerationAuthorized, isGoogleFlowMusicAuthorized, resolveGflowCommand, resolveGoogleFlowPrompt } from "@/utils/media/googleFlow";
+import { createElevenLabsRuntimeProvider, discoverProviderVoices, elevenLabsModels, elevenLabsProviderId, getElevenLabsConfig, isElevenLabsEnabled } from "@/utils/media/elevenLabs";
 
 const maxMediaSize = 100 * 1024 * 1024;
 export type MediaGenerationCheckpoint = {
@@ -63,6 +64,10 @@ function imageOptions(value: unknown, pattern: RegExp) {
 
 function providerReadiness(provider: Awaited<ReturnType<typeof listMediaProviders>>[number], configs: Record<string, unknown>): NonNullable<MediaModel["readiness"]> {
   if (provider.id === googleFlowProviderId) return isGoogleFlowGenerationAuthorized() ? "ready" : "locked";
+  if (provider.id === elevenLabsProviderId) {
+    if (!isElevenLabsEnabled()) return "locked";
+    return getElevenLabsConfig().apiKey ? "ready" : "unconfigured";
+  }
   if (provider.id === "toonflow") return getAccountProvider() ? "ready" : "unconfigured";
   const rules = Array.isArray(provider.rules) ? provider.rules : [];
   if (rules.some(rule => rule && typeof rule === "object" && rule.field === "apiKey")) {
@@ -140,6 +145,11 @@ export async function listMediaModels(): Promise<MediaModel[]> {
   const musicReadiness: MusicReadiness | undefined = installedProviders.some(provider => provider.id === googleFlowProviderId && isGoogleFlowEnabled())
     ? await googleFlowMusicReadiness()
     : undefined;
+  // ACT (ELV-1 §C): voces reales de la cuenta (cacheadas, con timeout); sin
+  // clave o sin red la lista queda vacía y readiness lo refleja, nunca se inventa.
+  const elevenVoices = installedProviders.some(provider => provider.id === elevenLabsProviderId)
+    ? await discoverProviderVoices().catch(() => [])
+    : undefined;
   // ACT: 模型能力以已安装源码为准，读取目录不请求在线预设；旧源码需更新后才能获得新增能力。
   return installedProviders.filter(provider => (provider.id !== "toonflow" || !!getAccountProvider()) && (provider.id !== googleFlowProviderId || isGoogleFlowEnabled())).flatMap(provider => {
     const readiness = providerReadiness(provider, configurations);
@@ -152,7 +162,7 @@ export async function listMediaModels(): Promise<MediaModel[]> {
         readiness: provider.id === googleFlowProviderId && model.type === "audio" ? (musicReadiness ?? "unconfigured") : readiness,
         rules: model.rules,
         mode: model.mode, durationResolutionMap: model.durationResolutionMap, audio: model.audio,
-        ...(model.type === "audio" ? { voices: model.voices } : {}),
+        ...(model.type === "audio" ? { voices: provider.id === elevenLabsProviderId ? (elevenVoices ?? []) : model.voices } : {}),
         ...(model.type === "image" ? {
           imageSizes: imageOptions(model.imageSizes, /^[^\u0000-\u001f\u007f]+$/),
           imageRatios: imageOptions(model.imageRatios, aspectRatioPattern),
@@ -294,6 +304,13 @@ async function configuredProvider(request: MediaGenerationRequest, mediaType: "i
     const info = googleFlowProviderMetadata();
     if (!resume && !info.models.some(model => model.id === request.modelId && model.type === mediaType)) invalid("所选媒体模型不存在或类型不匹配，请重新选择");
     const provider = createGoogleFlowRuntimeProvider(signal, saveTaskData, onStaging);
+    return { provider, request };
+  }
+  if (request.providerId === elevenLabsProviderId) {
+    if (modelGateway.enabled()) throw Object.assign(new Error("多租户模式不支持本机 ElevenLabs 供应商"), { status: 403 });
+    if (!isElevenLabsEnabled()) invalid("请先在「设置 → 媒体模型」中启用 ElevenLabs");
+    if (!resume && !elevenLabsModels.some(model => model.id === request.modelId && model.type === mediaType)) invalid("所选媒体模型不存在或类型不匹配，请重新选择");
+    const provider = createElevenLabsRuntimeProvider(signal, saveTaskData, directory);
     return { provider, request };
   }
   const info = await getMediaProvider(request.providerId);

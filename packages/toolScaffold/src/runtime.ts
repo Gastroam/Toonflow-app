@@ -226,6 +226,7 @@ export interface ToolContext {
   sandbox?: { execute: ToolDefinition["execute"] };
   nativeExec?: NativeExecContext;
   remotion?: RemotionContext;
+  elevenLabs?: ElevenLabsContext;
   browser?: {
     execute(sessionId: string, args: Record<string, unknown>, config: Record<string, unknown>, signal?: AbortSignal,
       onUpdate?: Parameters<ToolDefinition["execute"]>[3]): ReturnType<ToolDefinition["execute"]>;
@@ -350,6 +351,35 @@ export interface RemotionContext {
   studioStop(projectId: string): Promise<void>;
   studioStatus(projectId: string): Promise<{ running: boolean; jobId?: string; port?: number; url?: string }>;
   assembleSequence(request: { clips: { path: string; trimStartSeconds?: number; trimEndSeconds?: number }[]; outputPath: string; width?: number; height?: number; fps?: number; transition?: "cut" | "xfade"; transitionDurationSeconds?: number; mode?: NativeExecMode; audioPolicy?: "retain" | "mute" | "separate" }): Promise<NativeExecJobView>;
+}
+
+export interface VoiceProfileInfo {
+  id: string;
+  name: string;
+  character?: string;
+  providerId: string;
+  voiceId: string;
+  voiceName?: string;
+  language?: string;
+  accent?: string;
+  modelId: string;
+  settings?: { stability?: number; similarityBoost?: number; style?: number; useSpeakerBoost?: boolean; speed?: number };
+  performanceStyle?: string;
+  pronunciationDictionaries?: { dictionaryId: string; versionId: string }[];
+  revision: number;
+  approvalStatus: "draft" | "approved" | "rejected";
+  rightsNote?: string;
+}
+
+export interface ElevenLabsContext {
+  discover(): Promise<{ models: { id: string; name: string; canDoTextToSpeech: boolean; maxCharacterLimit?: number }[]; voices: { voiceId: string; name: string; category?: string; labels: Record<string, string>; previewUrl?: string }[]; balance?: { charactersUsed: number; charactersLimit: number | null }; enabled: boolean }>;
+  listVoiceProfiles(): Promise<{ profiles: VoiceProfileInfo[]; revision: string }>;
+  getVoiceProfile(profileId: string): Promise<VoiceProfileInfo>;
+  saveVoiceProfile(profile: Omit<VoiceProfileInfo, "revision"> & { revision?: number }, expectedRevision?: string): Promise<{ profiles: VoiceProfileInfo[]; revision: string }>;
+  deleteVoiceProfile(profileId: string, expectedRevision?: string): Promise<{ profiles: VoiceProfileInfo[]; revision: string }>;
+  transcribe(audioPath: string, options?: { language?: string; modelId?: string }): Promise<{ timingPath: string; document: unknown }>;
+  align(audioPath: string, transcript: string): Promise<{ timingPath: string; document: unknown }>;
+  exportSubtitles(timingPath: string, format: "srt" | "vtt", options?: { offsetSeconds?: number; clipStartSeconds?: number; clipEndSeconds?: number }): Promise<{ path: string; format: string }>;
 }
 
 export interface ToolPlugin {

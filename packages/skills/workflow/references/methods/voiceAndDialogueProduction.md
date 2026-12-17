@@ -1,0 +1,31 @@
+# Voz, diálogo y producción de audio profesional (ElevenLabs)
+
+> Complementa la ruta de música (`musicalDirection`) sin sustituirla: Flow Music para música; ElevenLabs para voz hablada, diálogo y efectos. Todo pasa por el Audio Generation Node y el Cue Sheet existentes.
+
+## Casting y archivos de voz reutilizables
+
+- Descubre modelos y voces reales de la cuenta (`elevenLabsDiscover`): no anuncies capacidades por nombre comercial de modelo; cada modelo expone sus límites reales (caracteres, parámetros soportados).
+- Cada personaje/narrador recurrente tiene **un** perfil en `audio/voiceProfiles.json` (identidad estable, provider+voiceId, idioma/acento, modelo, ajustes aprobados, estilo de actuación, referencias de diccionario de pronunciación, revisión, estado de aprobación, notas de derechos). El mismo perfil sirve en escenas, episodios y proyectos: no crees una voz nueva por nodo de diálogo.
+- Si el perfil o la voz seleccionada no está disponible, repórtalo: **nunca** sustituyas por otra voz parecida en silencio. Clonar o crear voces requiere autorización explícita separada del propietario y el consentimiento aplicable.
+- `text` es el texto que se habla, palabra por palabra; la dirección (estilo/ritmo) va en los parámetros del modelo o en `performanceStyle` del perfil, separada del texto exacto.
+
+## Narración y diálogo
+
+- Narración de un hablante: Audio Generation Node con modelo TTS y `voiceProfileId` (o voice). Prefiere respuestas con timestamps cuando el modelo las soporta: la alineación queda guardada junto al audio.
+- Diálogo multi-hablante: modo explícito `other.dialogueSegments` (lista ordenada de {voz o perfil, texto}). Escenas largas se segmentan por límites del proveedor (≤1800 caracteres por petición) encadenando los requestIds previos para continuidad prosódica; no dividas cada frase en una petición independiente sin necesidad.
+- Reemplazar una sección de diálogo regenera solo esa sección (con los requestIds vecinos como continuidad cuando aplique) y conserva las interpretaciones aprobadas del resto.
+
+## Efectos de sonido
+
+Modelo de efectos del Audio Generation Node (`eleven_text_to_sound_v2`): prompt descriptivo por familia (foley, ambiente, mecánico, impactos cinematográficos, transiciones, diegético), con duración, loop e influencia de prompt cuando el modelo los soporta. Los efectos generados son activos ordinarios para las capas del Cue Sheet (ambiente/foley/…); no sustituyen a Flow Music ni crean otro mezclador.
+
+## Transcripción, alineación y timing canónico
+
+- `elevenLabsTranscribe` (Scribe) para transcribir audio importado; `elevenLabsAlign` para alinear texto aprobado a una grabación real (sin separación de hablantes: no afirmes diarización desde alineación forzada).
+- Ambos producen el documento canónico `audio/timings/*.timing.json`: identidad y hash del audio, duración medida localmente, transcripción original/normalizada, tiempos por palabra (y por carácter en alineación), hablante/segmento cuando exista, fuente y modelo, confianza e intervalos inciertos, revisión y procedencia. Tiempos estimados y alineación verificada se distinguen por el campo `source.verified`.
+- `timingExportSubtitles` exporta SRT/VTT con recorte por ventana global de clip y offset (global → local). Trims, cambios de velocidad, reemplazo de diálogo o reordenamientos invalidan/transforman las referencias: un timing solo vale para la revisión de audio contra la que se creó.
+
+## Sincronización con Remotion y balance
+
+- Los clips Remotion consumen el timing por `timingPath` (prop `timing` si cabe, si no `timingRef`): palabras disparan animaciones, subtítulos animados, callouts y cambios de hablante sin generar narración por clip visual; la narración es continua entre fronteras.
+- El saldo de caracteres ElevenLabs es un eje independiente (`elevenLabsBalance`), jamás mezclado con créditos Flow Music ni puntos de la plataforma. Las peticiones conservan su request ID en el checkpoint; una respuesta perdida **no** prueba ausencia de cargo: no repitas automáticamente envíos ambiguos.

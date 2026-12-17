@@ -35,6 +35,7 @@ const balanceSchema = z.object({
   balance: z.number().finite(), unit: unitSchema,
   keyBalance: z.number().finite().nullable().optional(),
   musicBalance: z.number().finite().optional(),
+  elevenLabsBalance: z.strictObject({ charactersUsed: z.number().finite(), charactersLimit: z.number().finite().nullable() }).optional(),
   totalConsumption: z.number().finite().optional(), totalRecharge: z.number().finite().optional(),
 });
 // ACT: 单进程内存余额快照；生成结束后向供应商刷新，多进程部署时需共享刷新状态。

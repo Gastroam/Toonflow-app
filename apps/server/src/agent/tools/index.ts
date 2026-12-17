@@ -29,6 +29,7 @@ import { modelGateway, requireDirectModelAccess } from "@/utils/multiTenant/gate
 import * as mediaTasks from "@/utils/media/tasks";
 import { createNativeExecContext, hasPositiveLocalOwnerAuthorization } from "@/utils/nativeExecution/manager";
 import { createRemotionContext } from "@/utils/remotion/manager";
+import { createElevenLabsContext } from "@/utils/media/elevenLabs";
 
 export function createAgentToolContext(cwd: string, config: Record<string, unknown> = {}, canvas?: CanvasContext, question?: QuestionContext, workspaceAvailable = true): ToolContext {
   const actor = currentIdentity();
@@ -148,6 +149,11 @@ export function createAgentToolContext(cwd: string, config: Record<string, unkno
       && (typeof process.geteuid !== "function" || process.geteuid() !== 0)
       && getRuntimePlatform().os !== "ohos"
       ? createRemotionContext(cwd) : undefined,
+    elevenLabs: workspaceAvailable && hasPositiveLocalOwnerAuthorization()
+      && !modelGateway.enabled()
+      && (typeof process.geteuid !== "function" || process.geteuid() !== 0)
+      && getRuntimePlatform().os !== "ohos"
+      ? createElevenLabsContext(cwd) : undefined,
     asr: {
       async transcribe(path, options = {}) {
         requireWorkspace();

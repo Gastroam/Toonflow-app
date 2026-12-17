@@ -588,7 +588,7 @@ class RemotionManager {
     const filters: string[] = [];
     const videoLabels: string[] = [];
     const audioLabels: string[] = [];
-    let silentInputs = 0;
+    const silentFor: number[] = [];
     probed.forEach((clip, index) => {
       args.push("-i", clip.absolute);
       const parts: string[] = [];
@@ -604,12 +604,21 @@ class RemotionManager {
           apart.push("aresample=48000", "aformat=sample_fmts=fltp:channel_layouts=stereo");
           filters.push(`[${index}:a]${apart.join(",")}[a${index}]`);
         } else {
-          // Clip sin audio: silencio de su duración efectiva para conservar el mapa (la política retain no descarta el audio de los demás).
-          const silenceIndex = probed.length + silentInputs++;
-          args.push("-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=48000");
-          filters.push(`[${silenceIndex}:a]atrim=end=${clip.effective.toFixed(3)},asetpts=PTS-STARTPTS,aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo[a${index}]`);
+          // Clip sin audio: su silencio se añade tras todos los clips (índices correctos).
+          silentFor.push(index);
+          filters.push(`[silence:${index}]atrim=end=${clip.effective.toFixed(3)},asetpts=PTS-STARTPTS,aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo[a${index}]`);
         }
         audioLabels.push(`a${index}`);
+      }
+    });
+    // Inputs de silencio para clips sin audio, tras los inputs reales (índices secuenciales).
+    silentFor.forEach((clipIndex, order) => {
+      args.push("-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=48000");
+      const silenceIndex = probed.length + order;
+      const replacement = filters.find(f => f.startsWith(`[silence:${clipIndex}]`));
+      if (replacement) {
+        const at = filters.indexOf(replacement);
+        filters[at] = replacement.replace(`[silence:${clipIndex}]`, `[${silenceIndex}:a]`);
       }
     });
     let videoOut: string;
