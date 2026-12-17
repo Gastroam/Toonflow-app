@@ -1,0 +1,17 @@
+{
+  "client_id": "https://gastroam.github.io/Toonflow-app/oauth/client-metadata.json",
+  "client_name": "ToonFlow",
+  "client_uri": "https://github.com/Gastroam/Toonflow-app",
+  "redirect_uris": [
+    "http://127.0.0.1:39217/oauth/callback"
+  ],
+  "grant_types": [
+    "authorization_code",
+    "refresh_token"
+  ],
+  "response_types": [
+    "code"
+  ],
+  "token_endpoint_auth_method": "none",
+  "application_type": "native"
+}
