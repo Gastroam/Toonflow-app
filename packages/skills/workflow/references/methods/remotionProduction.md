@@ -16,7 +16,7 @@ Un proyecto Remotion compartido por producción (`remotion/<id>/`, en el workspa
 
 - **S0 Briefing**: formato de entrega, duración objetivo y si habrá ruta programática.
 - **S1 Dirección visual y de animación**: paleta, tipografía y sistemas de movimiento compartidos (en el proyecto Remotion, no por clip aislado).
-- **S2 Guion y narración**: timestamps globales de narración/subtítulos planificados antes de segmentar.
+- **S2 Guion y narración**: timestamps globales de narración/subtítulos planificados antes de segmentar. La locución autorizada puede adelantarse a S4–S5 (responsabilidad original de S6) cuando sincronizar contra ella sea necesario; el timing verificado resultante es la referencia de los disparos por palabra en los clips (ver `voiceAndDialogueProduction`).
 - **S3 Activos y componentes reutilizables**: importar al workspace (narración, música Flow Music, imágenes, clips) y crear componentes compartidos.
 - **S4 Storyboard y segmentación**: dividir en clips de ~5–6 s (valor creativo, no límite); registrar cada clip en `production.json` con su ID estable y su ventana temporal global.
 - **S5 Generación/render individual**: cada clip se renderiza y se adopta por separado (Remotion vía `remotionRenderClip`, generativo vía su nodo). Cambiar un clip no invalida los demás; cambiar un componente compartido identifica los clips afectados y marca sus salidas como de revisión anterior.
@@ -30,3 +30,21 @@ El tiempo global vive fuera del clip: cada clip conoce su offset global (props/f
 ## Errores y recuperación
 
 Un render interrumpido queda `interrupted` y no se relanza automáticamente: primero se comprueba si el artefacto existe y es válido. Logs paginados (`remotionJobStatus` + logs NEX-1); cancelar confirma el vaciado del grupo antes de declarar la cancelación efectiva.
+
+## Selección de ruta de producción (REM-2 §G)
+
+El agente elige la vía por necesidad creativa y capacidad real disponible — nunca por defecto único, y nunca Remotion para todo ni vídeo generativo para todo:
+
+| Producción | Ruta primaria | Cuándo cambiar |
+|---|---|---|
+| Explicador científico/técnico | Programática (diagramas, mecanismos, datos) | Piezas fotorrealistas concretas → generativo como clip más |
+| Cinematografía narrativa | Generativa por clips (Omni/Veo) | Interfaces, títulos, gráficos → Remotion en la misma secuencia |
+| Series animadas | Híbrida: personajes/componentes reutilizables + clips generativos | Escenas de diálogo con identidad recurrente: perfiles y referencias compartidos (S2/S3) |
+| Documental | Material real importado + gráficos programáticos | Reconstrucciones → generativo declarado como tal, nunca como material real |
+| Audiolibro ilustrado | Narración continua (S6 adelantada) + clips visuales | Ilustraciones adoptadas en S3 mandan sobre el render |
+| Motion graphics | Programática | — |
+| Visualización de datos | Programática (datos = props del clip) | — |
+| Previsualización cinematográfica | Programática ligera o generativa rápida | Es previz, no entrega: no se adopta como resultado final |
+| Híbridas | Mezcla explícita por clip en S4 | Cada clip declara su vía en el storyboard |
+
+Reglas: ningún clip tiene duración fija obligatoria (los ~5–6 s de S4 son un valor creativo de partida); toda producción puede ser completamente local, completamente generativa o híbrida; la selección se registra en S0/S4 y se respeta en S5 sin re-decidir por clip en silencio.
