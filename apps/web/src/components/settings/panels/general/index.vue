@@ -106,6 +106,7 @@
       </div>
     </section>
     <nodeMenuSettings />
+    <nativeExecutionSettings />
     <canvasShortcuts />
     <extensionAssociationsDialog v-if="!publicWeb" v-model="associationsVisible" />
   </div>
@@ -121,6 +122,7 @@ import { actualPlatform } from "@/lib/platform";
 import ui from "./ui.vue";
 import canvasShortcuts from "./canvasShortcuts.vue";
 import nodeMenuSettings from "./nodeMenuSettings.vue";
+import nativeExecutionSettings from "./nativeExecutionSettings.vue";
 import extensionAssociationsDialog from "./extensionAssociationsDialog.vue";
 
 const associationsVisible = ref(false);
