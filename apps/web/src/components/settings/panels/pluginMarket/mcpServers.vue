@@ -14,6 +14,11 @@
           <el-tag size="small" type="info">{{ transportLabels[server.transport] }}</el-tag>
         </div>
         <p v-if="canManage" class="serverAddress">{{ server.transport === "stdio" ? server.command : server.url }}</p>
+        <div v-if="server.auth" class="authRow">
+          <el-tag size="small" :type="authTagType(server.authStatus)">{{ authStatusLabel(server.authStatus) }}</el-tag>
+          <el-text v-if="server.grantedScopes" size="small" type="info">{{ server.grantedScopes }}</el-text>
+          <el-text v-else-if="server.exposure === 'off' || (!server.exposure && server.auth)" size="small" type="warning">{{ translate("工具默认不向 Agent 暴露") }}</el-text>
+        </div>
         <el-text v-if="server.transport === 'stdio' && !localSupported" type="warning" size="small">当前平台不支持本地 MCP。</el-text>
         <el-text v-else-if="server.loadError" type="danger" size="small">{{ server.loadError }}</el-text>
         <div class="serverFooter">
@@ -29,6 +34,11 @@
           </label>
           <el-text v-else size="small" type="info">{{ server.enabled ? "已启用" : "已禁用" }}</el-text>
           <div v-if="canManage" class="serverActions">
+            <template v-if="server.auth">
+              <el-button v-if="server.authStatus === 'pending'" size="small" type="warning" :disabled="pendingServers.has(server.id)" @click="cancelLogin(server)">{{ translate("取消登录") }}</el-button>
+              <el-button v-else-if="server.authStatus === 'connected'" size="small" :disabled="loading || pendingServers.has(server.id)" @click="disconnectLogin(server)">{{ translate("断开") }}</el-button>
+              <el-button v-else size="small" type="primary" :icon="IconLogin" :disabled="loading || pendingServers.has(server.id)" @click="signIn(server)">{{ translate("浏览器登录") }}</el-button>
+            </template>
             <el-button size="small" :disabled="loading || pendingServers.has(server.id)" @click="openEditor(server)">编辑</el-button>
             <el-popconfirm
               :title="`确定删除“${server.name}”吗？`"
@@ -96,6 +106,46 @@
             <el-form-item v-else label="服务地址" required>
               <el-input v-model="form.url" class="codeInput" autocomplete="off" dir="ltr" />
             </el-form-item>
+            <template v-if="form.transport !== 'stdio'">
+              <el-form-item :label="translate('鉴权方式')">
+                <el-select v-model="form.authMethod" aria-label="鉴权方式">
+                  <el-option :value="'none'" :label="translate('无鉴权')" />
+                  <el-option :value="'headers'" :label="translate('静态请求头')" />
+                  <el-option :value="'oauth'" :label="translate('OAuth（浏览器登录）')" />
+                </el-select>
+              </el-form-item>
+              <template v-if="form.authMethod === 'oauth'">
+                <el-form-item :label="translate('请求的权限范围（可留空，空格分隔）')">
+                  <el-input v-model="form.oauthScopes" class="codeInput" autocomplete="off" dir="ltr" :placeholder="translate('留空 = 不请求额外权限（最小权限）')" />
+                </el-form-item>
+                <el-form-item :label="translate('客户端元数据地址 CIMD（可留空用项目默认）')">
+                  <el-input v-model="form.clientMetadataUrl" class="codeInput" autocomplete="off" dir="ltr" placeholder="https://gastroam.github.io/Toonflow-app/oauth/client-metadata.json" />
+                </el-form-item>
+                <el-form-item :label="translate('工具暴露')">
+                  <el-select v-model="form.exposure" aria-label="工具暴露" @change="exposureTouched = true">
+                    <el-option value="off" :label="translate('关闭（默认，不向 Agent 暴露）')" />
+                    <el-option value="readOnly" :label="translate('仅只读工具')" />
+                    <el-option value="all" :label="translate('全部（仍需逐个授权）')" />
+                  </el-select>
+                </el-form-item>
+                <el-form-item v-if="discoveredTools.length" :label="translate('授权工具（逐个勾选）')">
+                  <div class="toolCheckList">
+                    <el-checkbox v-for="tool in discoveredTools" :key="tool.name" :modelValue="form.authorizedToolNames.includes(tool.name)" @change="toggleAuthorizedTool(tool.name, $event === true)">
+                      <span class="toolName">{{ tool.name }}</span>
+                    </el-checkbox>
+                  </div>
+                </el-form-item>
+                <el-form-item v-if="discoveredTools.length && form.authorizedToolNames.length" :label="translate('操作授权（后果性工具需单独勾选）')">
+                  <div class="toolCheckList">
+                    <el-checkbox v-for="tool in discoveredTools.filter(item => form.authorizedToolNames.includes(item.name))" :key="tool.name" :modelValue="form.operationToolNames.includes(tool.name)" @change="toggleOperationTool(tool.name, $event === true)">
+                      <span class="toolName">{{ tool.name }}</span>
+                    </el-checkbox>
+                  </div>
+                  <el-text size="small" type="info">{{ translate("登录与上述访问授权不等于操作授权：后果性工具还需在此单独勾选。") }}</el-text>
+                </el-form-item>
+                <el-text v-else size="small" type="info">{{ translate("先点“测试连接”发现工具，再逐个勾选授权；登录成功本身不会自动暴露任何工具。") }}</el-text>
+              </template>
+            </template>
             <el-collapse v-model="expandedSettings" class="moreSettings">
               <el-collapse-item name="advanced">
                 <template #title>
@@ -180,7 +230,7 @@ import axios from "axios";
 import { t, translate } from "@toonflow/i18n/vue";
 import { computed, onBeforeUnmount, ref, watch } from "vue";
 import { ElMessage } from "element-plus";
-import { IconPlus, IconFileCode, IconPackage, IconCircleCheck, IconAlertCircle, IconLoader2 } from "@tabler/icons-vue";
+import { IconPlus, IconFileCode, IconPackage, IconCircleCheck, IconAlertCircle, IconLoader2, IconLogin } from "@tabler/icons-vue";
 import mcpImportForm from "./mcpImportForm.vue";
 
 type McpServerConfig = {
@@ -194,6 +244,12 @@ type McpServerConfig = {
   cwd?: string;
   url?: string;
   headers?: Record<string, string>;
+  auth?: { type: "oauth"; clientMetadataUrl?: string; scopes?: string[] };
+  exposure?: "off" | "readOnly" | "all";
+  authorizedTools?: string[];
+  operationAuthorizedTools?: string[];
+  authStatus?: "required" | "pending" | "connected" | "expired" | "revoked" | "scopeRequired";
+  grantedScopes?: string;
   loadError?: string;
 };
 type TestResult = { tools: { name: string; description?: string }[]; serverName?: string };
@@ -224,7 +280,10 @@ const feedbackVisible = computed(() => creationMode.value === "quick" && (testin
 const form = ref({
   id: undefined as string | undefined, name: "", transport: "stdio" as McpServerConfig["transport"],
   enabled: true, command: "", args: "", cwd: "", env: "", url: "", headers: "",
+  authMethod: "none" as "none" | "headers" | "oauth", oauthScopes: "", clientMetadataUrl: "",
+  exposure: "all" as "off" | "readOnly" | "all", authorizedToolNames: [] as string[], operationToolNames: [] as string[],
 });
+const discoveredTools = ref<{ name: string; description?: string }[]>([]);
 const settingsSummary = computed(() => {
   const local = form.value.transport === "stdio";
   const parts = local && form.value.cwd.trim() ? [translate("已配置工作目录")] : [];
@@ -244,8 +303,10 @@ let originalArgs: string[] = [];
 onBeforeUnmount(() => {
   controller.abort();
   testController?.abort();
+  if (authPollTimer) clearInterval(authPollTimer);
 });
 watch(form, () => { testResult.value = undefined; }, { deep: true, flush: "sync" });
+const exposureTouched = ref(false);
 watch(creationMode, () => {
   testController?.abort();
   testResult.value = undefined;
@@ -298,7 +359,15 @@ function openEditor(server?: McpServerConfig) {
     enabled: server?.enabled ?? true, command: server?.command ?? "", args: originalArgs.join("\n"),
     cwd: server?.cwd ?? "", env: server?.env ? JSON.stringify(server.env, null, 2) : "",
     url: server?.url ?? "", headers: server?.headers ? JSON.stringify(server.headers, null, 2) : "",
+    authMethod: server?.auth ? "oauth" : server?.headers && Object.keys(server.headers).length ? "headers" : "none",
+    oauthScopes: server?.auth?.scopes?.join(" ") ?? "",
+    clientMetadataUrl: server?.auth?.clientMetadataUrl ?? "",
+    exposure: server?.exposure ?? (server?.auth ? "off" : "all"),
+    authorizedToolNames: [...(server?.authorizedTools ?? [])],
+    operationToolNames: [...(server?.operationAuthorizedTools ?? [])],
   };
+  discoveredTools.value = [];
+  exposureTouched.value = false;
   editorError.value = "";
   creationMode.value = "quick";
   expandedSettings.value = [];
@@ -339,7 +408,23 @@ function serverFromForm(): McpServerConfig {
   }
   const url = value.url.trim();
   if (!URL.canParse(url) || !["http:", "https:"].includes(new URL(url).protocol)) throw new Error("请输入有效的 HTTP 或 HTTPS 服务地址");
-  return { ...server, url, headers: parseRecord(value.headers, translate("请求头")) };
+  if (value.authMethod === "oauth") {
+    const scopes = value.oauthScopes.split(/\s+/).map(item => item.trim()).filter(Boolean);
+    const clientMetadataUrl = value.clientMetadataUrl.trim();
+    if (clientMetadataUrl && !URL.canParse(clientMetadataUrl)) throw new Error(translate("CIMD 客户端元数据地址无效"));
+    return {
+      ...server, url,
+      auth: { type: "oauth", ...(scopes.length ? { scopes } : {}), ...(clientMetadataUrl ? { clientMetadataUrl } : {}) },
+      exposure: exposureTouched.value ? value.exposure : (server?.exposure ?? "off"),
+      authorizedTools: [...value.authorizedToolNames],
+      operationAuthorizedTools: [...value.operationToolNames],
+    };
+  }
+  return {
+    ...server, url,
+    ...(value.authMethod === "headers" ? { headers: parseRecord(value.headers, translate("请求头")) } : {}),
+    ...((server?.exposure !== undefined || server?.authorizedTools !== undefined || server?.operationAuthorizedTools !== undefined) ? { exposure: value.exposure, authorizedTools: [...value.authorizedToolNames], operationAuthorizedTools: [...value.operationToolNames] } : {}),
+  };
 }
 
 async function saveServer() {
@@ -375,10 +460,102 @@ async function testConnection() {
     if (data.code !== 200) throw new Error(data.message || "MCP 连接失败");
     if (!Array.isArray(data.data?.tools)) throw new Error("MCP 工具列表格式错误");
     testResult.value = data.data;
+    discoveredTools.value = data.data.tools;
   } catch (cause) {
     if (!currentController.signal.aborted) editorError.value = errorMessage(cause);
   } finally {
     if (testController === currentController) testing.value = false;
+  }
+}
+
+async function authStatusLabel(status: McpServerConfig["authStatus"]) {
+  const labels: Record<string, string> = {
+    required: translate("需要登录"), pending: translate("登录中…"), connected: translate("已登录（OAuth）"),
+    expired: translate("登录已过期"), revoked: translate("登录已断开"), scopeRequired: translate("需要额外权限"),
+  };
+  return labels[status ?? "required"] ?? translate("需要登录");
+}
+
+function authTagType(status: McpServerConfig["authStatus"]) {
+  if (status === "connected") return "success";
+  if (status === "pending") return "warning";
+  if (status === "expired" || status === "revoked" || status === "scopeRequired") return "danger";
+  return "info";
+}
+
+function toggleAuthorizedTool(name: string, authorized: boolean) {
+  form.value.authorizedToolNames = authorized
+    ? [...new Set([...form.value.authorizedToolNames, name])]
+    : form.value.authorizedToolNames.filter(item => item !== name);
+  if (!authorized) form.value.operationToolNames = form.value.operationToolNames.filter(item => item !== name);
+}
+
+function toggleOperationTool(name: string, authorized: boolean) {
+  form.value.operationToolNames = authorized
+    ? [...new Set([...form.value.operationToolNames, name])]
+    : form.value.operationToolNames.filter(item => item !== name);
+}
+
+let authPollTimer: ReturnType<typeof setInterval> | undefined;
+function pollAuthStatus() {
+  if (authPollTimer) return;
+  authPollTimer = setInterval(() => {
+    if (!servers.value.some(server => server.authStatus === "pending")) {
+      clearInterval(authPollTimer);
+      authPollTimer = undefined;
+      return;
+    }
+    refreshKey.value++;
+  }, 3000);
+}
+
+async function signIn(server: McpServerConfig) {
+  if (!canManage.value || !server.id || pendingServers.value.has(server.id)) return;
+  pendingServers.value.add(server.id);
+  try {
+    const { data } = await axios.post<{ code: number; data: { authorizationUrl: string | null; expiresAt: string; scopesSupported?: string[]; requestedScopes?: string | null }; message?: string }>(
+      "/api/mcp/servers/oauthStart", { id: server.id }, { headers: requestHeaders, signal: controller.signal });
+    if (data.code !== 200) throw new Error(data.message || translate("发起 OAuth 登录失败"));
+    if (data.data?.authorizationUrl) window.open(data.data.authorizationUrl, "_blank");
+    ElMessage.info(data.data?.requestedScopes
+      ? `${translate("请求的权限")}: ${data.data.requestedScopes}`
+      : translate("未请求额外权限：最终权限以授权服务器同意页为准，登录后将显示实际授予范围"));
+    refreshKey.value++;
+    pollAuthStatus();
+  } catch (cause) {
+    if (!controller.signal.aborted) ElMessage.error(errorMessage(cause));
+  } finally {
+    pendingServers.value.delete(server.id);
+  }
+}
+
+async function cancelLogin(server: McpServerConfig) {
+  if (!canManage.value || !server.id || pendingServers.value.has(server.id)) return;
+  pendingServers.value.add(server.id);
+  try {
+    const { data } = await axios.post("/api/mcp/servers/oauthCancel", { id: server.id }, { headers: requestHeaders, signal: controller.signal });
+    if (data.code !== 200) throw new Error(data.data?.message || "取消登录失败");
+    refreshKey.value++;
+  } catch (cause) {
+    if (!controller.signal.aborted) ElMessage.error(errorMessage(cause));
+  } finally {
+    pendingServers.value.delete(server.id);
+  }
+}
+
+async function disconnectLogin(server: McpServerConfig) {
+  if (!canManage.value || !server.id || pendingServers.value.has(server.id)) return;
+  pendingServers.value.add(server.id);
+  try {
+    const { data } = await axios.post<{ code: number; data?: { revokedRemotely?: boolean }; message?: string }>("/api/mcp/servers/oauthDisconnect", { id: server.id }, { headers: requestHeaders, signal: controller.signal });
+    if (data.code !== 200) throw new Error(data.message || "断开登录失败");
+    if (data.data?.revokedRemotely) ElMessage.success(translate("已断开登录并在授权服务器撤销"));
+    else ElMessage.warning(translate("本地凭据已删除；远程撤销未确认"));
+    refreshKey.value++;
+  } catch (cause) {
+    if (!controller.signal.aborted) ElMessage.error(errorMessage(cause));
+  } finally {
+    pendingServers.value.delete(server.id);
   }
 }
 
@@ -441,6 +618,7 @@ async function removeServer(server: McpServerConfig) {
         .el-tag { flex-shrink: 0; }
       }
       .serverAddress { color: var(--el-text-color-secondary); font-size: 12px; overflow-wrap: anywhere; }
+      .authRow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
       .serverFooter {
         display: flex;
         align-items: center;
@@ -492,6 +670,7 @@ async function removeServer(server: McpServerConfig) {
       .settingsSummary { margin-left: 12px; font-weight: 400; }
       :deep(.el-collapse-item__content) { padding-bottom: 0; }
     }
+    .toolCheckList { display: flex; flex-direction: column; gap: 4px; .toolName { overflow-wrap: anywhere; } }
     .enabledRow {
       display: flex;
       align-items: center;

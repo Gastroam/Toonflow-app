@@ -1,4 +1,8 @@
-import { Client, SSEClientTransport, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
+import { Client, SSEClientTransport, StreamableHTTPClientTransport, UnauthorizedError, auth, discoverOAuthServerInfo, exchangeAuthorization, registerClient, startAuthorization, validateAuthorizationResponseIssuer, validateClientMetadataUrl } from "@modelcontextprotocol/client";
+import type { OAuthClientMetadata, OAuthClientProvider, OAuthDiscoveryState, OAuthServerInfo, StoredOAuthClientInformation, StoredOAuthTokens } from "@modelcontextprotocol/client";
+
+export { auth, discoverOAuthServerInfo, exchangeAuthorization, registerClient, startAuthorization, validateAuthorizationResponseIssuer, validateClientMetadataUrl };
+export type { OAuthClientMetadata, OAuthClientProvider, OAuthDiscoveryState, OAuthServerInfo, StoredOAuthClientInformation, StoredOAuthTokens };
 import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
 import { z } from "zod";
 
@@ -28,7 +32,29 @@ export const mcpServerSchema = z.discriminatedUnion("transport", [
     headers: valuesSchema.refine(values => {
       try { new Headers(values); return true; } catch { return false; }
     }, "请求头名称或内容无效").optional(),
-  }),
+    // ACT (MCP-AUTH-1): OAuth es aditivo y excluyente con headers estáticos de
+    // autoridad. Sin credenciales en este objeto: los tokens viven solo en el
+    // almacén sellado del host, nunca en la configuración exportable.
+    auth: z.strictObject({
+      type: z.literal("oauth"),
+      clientMetadataUrl: z.url().max(2048).refine(value => value.startsWith("https://") || /^http:\/\/(127\.0\.0\.1|localhost|\[::1\])(:\d+)?\//.test(value), "OAuth 客户端元数据地址必须是 HTTPS（本机回环测试环境除外）").optional(),
+      scopes: z.array(z.string().trim().min(1).max(128)).max(32).optional(),
+    }).optional(),
+    exposure: z.enum(["off", "readOnly", "all"]).optional(),
+    authorizedTools: z.array(textSchema).max(512).optional(),
+    // ACT (MCP-AUTH-1b §A): segunda autorización explícita, separada del acceso.
+    // Solo las herramientas aquí listadas pueden ejecutar operaciones
+    // consecuentes (no clasificables como solo lectura) en remotos OAuth.
+    operationAuthorizedTools: z.array(textSchema).max(512).optional(),
+  }).refine(value => !(value.auth && value.headers && Object.keys(value.headers).length),
+    "OAuth 与静态请求头不能同时用于鉴权，请二选一")
+    .refine(value => {
+      // ACT (MCP-AUTH-1a §E): OAuth remoto exige HTTPS; solo el loopback local
+      // (entornos de prueba explícitos) puede usar HTTP.
+      if (!value.auth) return true;
+      const url = new URL(value.url);
+      return url.protocol === "https:" || ["127.0.0.1", "localhost", "[::1]", "::1"].includes(url.hostname);
+    }, "OAuth 连接必须使用 HTTPS（仅本机回环测试环境例外）"),
 ]);
 
 export type McpServerConfig = z.infer<typeof mcpServerSchema>;
@@ -42,17 +68,32 @@ export function getMcpError(error: unknown, server: McpServerConfig) {
     const token = secret.match(/^(?:Bearer|Basic)\s+(.+)$/i)?.[1];
     if (token) message = message.replaceAll(token, "[REDACTED]");
   }
-  return message.replace(/https?:\/\/[^\s"'<>]+/g, value => {
-    try { const url = new URL(value); url.search = ""; url.hash = ""; return url.href; } catch { return value; }
-  }).slice(0, 2000);
+  return message
+    .replace(/\bBearer\s+[A-Za-z0-9\-._~+/=]{8,}/gi, "Bearer [REDACTED]")
+    .replace(/https?:\/\/[^\s"'<>]+/g, value => {
+      try { const url = new URL(value); url.search = ""; url.hash = ""; return url.href; } catch { return value; }
+    }).slice(0, 2000);
 }
 
-export async function connectMcpServer(server: McpServerConfig) {
+export function isMcpUnauthorized(error: unknown): boolean {
+  return error instanceof UnauthorizedError;
+}
+
+export async function connectMcpServer(server: McpServerConfig, authProvider?: OAuthClientProvider) {
+  // ACT (MCP-AUTH-1 §D): sin sesión interactiva no se inicia ningún flujo de
+  // autorización desde una conexión ordinaria (tampoco desde el agente).
+  // El login lo inicia el propietario desde la tarjeta del conector.
+  if (authProvider) {
+    const existing = await (async () => authProvider.tokens())().catch(() => undefined);
+    if (!existing?.access_token) throw new UnauthorizedError("OAuth bearer token required: inicia sesión con el navegador desde la tarjeta del conector");
+  }
   const transport = server.transport === "stdio"
     ? new StdioClientTransport({ command: server.command, args: server.args, env: server.env, cwd: server.cwd || undefined, stderr: "pipe" })
+    // ACT (MCP-AUTH-1a §C): sin step-up automático de scopes. Ante un 403
+    // insufficient_scope el transporte lanza en vez de re-autorizar solo.
     : server.transport === "sse"
-      ? new SSEClientTransport(new URL(server.url), { requestInit: { headers: server.headers } })
-      : new StreamableHTTPClientTransport(new URL(server.url), { requestInit: { headers: server.headers } });
+      ? new SSEClientTransport(new URL(server.url), { requestInit: { headers: server.headers }, authProvider, ...(authProvider ? { maxStepUpRetries: 0 } : {}) })
+      : new StreamableHTTPClientTransport(new URL(server.url), { requestInit: { headers: server.headers }, authProvider, ...(authProvider ? { onInsufficientScope: "throw" as const } : {}) });
   let stderr = "";
   if (transport instanceof StdioClientTransport) {
     transport.stderr?.on("data", chunk => { stderr = `${stderr}${String(chunk)}`.slice(-2000); });

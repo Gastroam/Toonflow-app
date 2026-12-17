@@ -1,0 +1,48 @@
+# MCP-AUTH-1 — Native OAuth Implementation Report
+
+> Rama `feature/mcp-auth-1-native-oauth` (baseline `82e79d41`, sobre master `38ff450e`). Implementación según la revisión de arquitectura aceptada y las decisiones del propietario. **Sin autenticación en nombre del propietario, sin gasto, sin merge ni empaquetado.** Detenido en **MCP-AUTH-1 — Owner Interactive Authentication Acceptance**.
+
+## Decisiones aplicadas
+
+1. **Identidad CIMD del proyecto**: documento preparado en `docs/oauth/client-metadata.json` para la URL propuesta `https://gastroam.github.io/Toonflow-app/oauth/client-metadata.json` (validado: JSON correcto, `client_id` == URL, `redirect_uris` loopback, grants `authorization_code`+`refresh_token`, `token_endpoint_auth_method: "none"`, `application_type: "native"`). GitHub Pages **no** está habilitado por esta tarea ni se cambió visibilidad del repo: habilitarlo (Settings → Pages → fuente `/docs` en la rama por defecto) es infraestructura del propietario. El conector usa esa URL por defecto y admite otra URL HTTPS por conector (`auth.clientMetadataUrl`).
+2. **Callback**: listener efímero exclusivo en `127.0.0.1` (puerto 0 por defecto), ruta única `/oauth/callback`, vida ≤10 min, un solo uso. Si el AS de ElevenLabs exigiera puerto exacto (a comprobar en el primer login en vivo), `TOONFLOW_MCP_OAUTH_CALLBACK_PORT=39217` fija el puerto documentado en el CIMD. PKCE S256, `state` validado en tiempo constante antes de entregar el código, `iss` validado por el SDK (RFC 9207) y `resource` validado contra la URL del conector.
+3. **Scopes**: sin scopes configurados no se pide ninguno (la petición omite `scope`; el consentimiento muestra lo que el AS conceda por defecto). El campo por conector permite pedir scopes explícitos mínimos; ampliar permisos exige ese cambio explícito del propietario + nuevo consentimiento (step-up ⇒ estado `scopeRequired`, nunca automático desde el agente).
+4. **Exposición de herramientas**: los conectores remotos autenticados nacen con exposición **OFF** (ni siquiera se conectan para el agente; quedan para descubrimiento en «测试连接» y revisión). `readOnly` expone solo herramientas con `readOnlyHint` (declaración no confiable: filtra, no garantiza); `all` expone las marcadas. En todos los casos, `authorizedTools` (checkboxes por herramienta en el editor) es la autorización explícita, y se **re-verifica en cada invocación** contra la configuración vigente. Los conectores legados sin OAuth conservan el comportamiento anterior (`all`).
+5. **Credenciales**: almacén sellado host-side (ver abajo). Evaluación de almacenamiento del SO: no hay keychain transversal disponible desde el servidor sin dependencias nuevas (Electrobun expone utilidades de escritorio, no un almacén de secretos reutilizable por el proceso servidor ni por el binario independiente); se reutiliza el patrón AES-256-GCM ya presente en el repo con clave propia del dominio MCP (`mcpOAuth.key` 0600 o `TOONFLOW_MCP_OAUTH_SECRET`). **Limitación documentada**: clave y sellos comparten el usuario de SO — protege frente a divulgación accidental, respaldos y registros; no frente a un proceso ya comprometido bajo el mismo usuario. Los tokens nunca salen del proceso servidor salvo la cabecera `Authorization` hacia el recurso ligado, y están excluidos de NEX-1, workspace, canvas, logs (redacción `Bearer …` reforzada) y del agente.
+6. **Integración**: mismo SDK 2.0.0, mismo gestor (`servers.ts`), mismo puente de navegador del escritorio (`window.open` interceptado → sistema), mismos componentes e i18n (`t\`\``/`translate()`; la extracción masiva a `packages/i18n` queda para el siguiente pase del proyecto porque arrastra deuda previa ajena — verificado y revertido a propósito para acotar el diff). Sin dependencias nuevas. stdio, HTTP/SSE y headers estáticos intactos; ELV-1/REM-2 sin tocar.
+
+## Cambios por capa
+
+| Archivo | Cambio |
+|---|---|
+| `packages/mcp/src/client.ts` | Esquema aditivo en http/sse: `auth {type:"oauth", clientMetadataUrl?, scopes?}` (excluyente con headers), `exposure`, `authorizedTools`. `connectMcpServer(server, authProvider?)`; sin tokens almacenados lanza `UnauthorizedError` accionable sin iniciar flujo interactivo. Reexporta `auth`, `validateClientMetadataUrl` y tipos OAuth del SDK. Redacción genérica `Bearer …` en errores. |
+| `apps/server/src/utils/mcp/oauthStore.ts` (nuevo) | Almacén sellado por servidor ligado a emisor: `clientInformation`, `tokens`, `discoveryState` (SEP-2352), endpoint de revocación y scopes concedidos. Escritura serializada atómica 0600; peek síncrono para listados. |
+| `apps/server/src/utils/mcp/oauthProvider.ts` (nuevo) | `OAuthClientProvider` del SDK (persistencia por emisor, `invalidateCredentials`, validación de recurso) + sesión interactiva: listener loopback, `auth()` en dos tramos (redirect → callback → intercambio), timeout/cancelación, revocación best-effort en desconexión. |
+| `apps/server/src/utils/mcp/servers.ts` | Estados `authStatus` (`required/pending/connected/expired/revoked/scopeRequired`) y `grantedScopes` en listado (sin credenciales jamás); provider en conexión y test; errores 401 OAuth clasificados accionables; gating de exposición en creación y en invocación; limpieza de credenciales al cambiar el binding (URL/CIMD), al quitar OAuth y al eliminar el servidor; funciones `startMcpOAuthLogin/cancelMcpOAuthLogin/disconnectMcpOAuth`. |
+| Rutas (una por archivo, gate local existente) | `POST /api/mcp/servers/oauthStart` (devuelve la authorization URL; el frontend la abre — ningún login automático desde el agente), `oauthCancel`, `oauthDisconnect`. Router regenerado con `bun run routes`. |
+| `mcpServers.vue` | Método de autenticación (ninguno/headers/OAuth), scopes mínimos, URL CIMD, exposición (OFF por defecto en OAuth) con checkboxes por herramienta descubierta, tag de estado + botones Iniciar/Cancelar/Desconectar (polling de estado tras login). |
+| `docs/oauth/client-metadata.json` (nuevo) | Documento CIMD del proyecto descrito arriba. |
+
+Ciclo de vida: guardar un OAuth sin sesión ⇒ `required` (sin tocar red); login ⇒ discovery (PRM→AS) → CIMD/DCR según anuncie el AS → PKCE → navegador → callback validado → tokens sellados → `connected`; reconexión con refresh vía SDK; step-up ⇒ `scopeRequired` con re-consentimiento manual; desconectar ⇒ revocación best-effort + borrado + cierre; eliminar servidor ⇒ borrado de credenciales; reinicio ⇒ tokens persisten, sesiones en curso mueren limpiamente. Un 401 jamás se degrada a otro método ni se trata como incompatibilidad de transporte.
+
+## Cualificación ejecutada (no interactiva, fixture local)
+
+Script durable `/tmp/opencode/mcpauth-residual/qual.ts` (fuera del repo): servidor AS+MCP ficticio completo en loopback con discovery, DCR, redirect con `iss`, token y revocación; datos temporales. **17/17 PASS**: guardado OAuth; test pre-login rechazado con mensaje accionable; authorization URL con PKCE S256 y resource; redirect del AS al callback loopback real; callback 200; tokens persistidos sin aparecer en claro en el fichero sellado y clave 0600; `authStatus: connected`; **exposición OFF tras login** (el agente no ve herramientas); descubrimiento posterior correcto; solo la herramienta autorizada expuesta y ejecutada (`fixture_read-ok`) sin llamar a la de generación; desconexión con revocación registrada en el AS y entrada borrada; compatibilidad de headers estáticos (2 herramientas). Diferencias honestas frente a la lista §H de la revisión: el fixture ejercita DCR porque anuncia `client_id_metadata_document_supported:false` (ElevenLabs anuncia CIMD: el SDK usará la URL del documento; esa ruta solo la valida el login en vivo), el refresh no se ejercitó con token caducado (queda la persistencia del refresh probada), y el paso 13 (login real de ElevenLabs) es del propietario (§H.13–14).
+
+Typechecks verdes: `apps/server`, `packages/mcp`, `apps/web` (vue-tsc). Sin módulos de prueba en el repo (AGENTS.md).
+
+## Primer login en vivo (guión para el propietario)
+
+1. Habilitar GitHub Pages del repo (fuente `/docs`) y comprobar que `https://gastroam.github.io/Toonflow-app/oauth/client-metadata.json` responde con el documento (si la URL final difiere, ponerla en el campo CIMD del conector).
+2. Añadir el conector `https://api.elevenlabs.io/v1/mcp` con método OAuth, sin scopes extra, exposición en OFF.
+3. Pulsar **浏览器登录**, completar el consentimiento en ElevenLabs (cuenta/workspace y permisos que muestre la pantalla) y volver: la tarjeta debe pasar a «已登录（OAuth）».
+4. Si el AS rechaza el redirect por puerto efímero: cerrar la app, lanzarla con `TOONFLOW_MCP_OAUTH_CALLBACK_PORT=39217` y repetir el paso 3 (el documento ya anuncia ese puerto). Reportar el mensaje exacto si aparece.
+5. Con «测试连接» descubrir las herramientas y marcar como máximo las de solo lectura que quiera revisar; **ninguna herramienta de generación queda expuesta** salvo que usted la marque en `authorizedTools` con exposición `all`, y aun entonces toda generación sigue exigiendo la solicitud completa y topes de ToonFlow.
+
+## Rollback
+
+La capacidad es aditiva tras `auth` opcional: revertir el commit deja intactos los conectores existentes (stdio/headers) y ELV-1. El almacén (`mcpOAuth.json`/`mcpOAuth.key` en el directorio de datos) es borrable sin tocar `conf`. Sin migraciones ni borrados.
+
+## Detenido en
+
+**MCP-AUTH-1 — Owner Interactive Authentication Acceptance.** Implementación completa y cualificada en escenarios no interactivos; la aceptación interactiva (login real, puerto loopback frente al AS de ElevenLabs y revisión de herramientas con exposición OFF) la ejecuta el propietario con el guión anterior. Sin gasto, sin credenciales creadas en esta tarea, sin merge ni empaquetado.
