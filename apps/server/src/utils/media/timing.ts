@@ -16,6 +16,8 @@ export const timingWordSchema = z.strictObject({
   endSeconds: z.number().finite().nonnegative(),
   speakerId: z.string().max(256).optional(),
   confidence: z.number().min(0).max(1).optional(),
+  /** Pérdida reportada por el proveedor (forced alignment); no es una confianza inventada. */
+  loss: z.number().finite().nonnegative().optional(),
 });
 
 export const timingDocumentSchema = z.strictObject({
@@ -32,6 +34,7 @@ export const timingDocumentSchema = z.strictObject({
     normalized: z.string().max(2_000_000),
   }),
   words: z.array(timingWordSchema).max(200_000),
+  normalizedWords: z.array(timingWordSchema).max(200_000).optional(),
   characters: z.array(z.strictObject({
     text: z.string().min(1).max(8),
     startSeconds: z.number().finite().nonnegative(),
@@ -105,7 +108,7 @@ export function findFfprobe(): string {
   return "/usr/bin/ffprobe";
 }
 
-export interface TimingWordInput { text: string; start: number; end: number; speakerId?: string; confidence?: number }
+export interface TimingWordInput { text: string; start: number; end: number; speakerId?: string; confidence?: number; loss?: number }
 
 export async function buildTimingDocument(workspace: string, input: {
   audioPath: string;
@@ -114,6 +117,7 @@ export async function buildTimingDocument(workspace: string, input: {
   transcriptNormalized?: string;
   words: TimingWordInput[];
   characters?: { text: string; start: number; end: number; confidence?: number }[];
+  normalizedWords?: TimingWordInput[];
   segments?: { speakerId: string; text: string; start: number; end: number }[];
   source: TimingDocument["source"];
   generator: string;
@@ -131,6 +135,7 @@ export async function buildTimingDocument(workspace: string, input: {
       endSeconds: Math.round(word.end * 1000) / 1000,
       ...(word.speakerId ? { speakerId: word.speakerId } : {}),
       ...(word.confidence !== undefined ? { confidence: Math.min(1, Math.max(0, word.confidence)) } : {}),
+      ...(word.loss !== undefined ? { loss: word.loss } : {}),
     }));
   // Intervalos inciertos: huecos > 1s entre palabras consecutivas (posible silencio no transcrito).
   const uncertainIntervals: { startSeconds: number; endSeconds: number; reason: string }[] = [];
@@ -148,6 +153,13 @@ export async function buildTimingDocument(workspace: string, input: {
     language: input.language,
     transcript: { original: input.transcriptOriginal, normalized: input.transcriptNormalized ?? input.transcriptOriginal },
     words,
+    normalizedWords: input.normalizedWords?.filter(w => w.text.trim().length > 0).map(w => ({
+      text: w.text,
+      startSeconds: Math.round(w.start * 1000) / 1000,
+      endSeconds: Math.round(w.end * 1000) / 1000,
+      ...(w.speakerId ? { speakerId: w.speakerId } : {}),
+      ...(w.loss !== undefined ? { loss: w.loss } : {}),
+    })),
     characters: input.characters?.map(c => ({ text: c.text, startSeconds: c.start, endSeconds: c.end, confidence: c.confidence })),
     segments: input.segments?.map(s => ({ speakerId: s.speakerId, text: s.text, startSeconds: s.start, endSeconds: s.end })),
     uncertainIntervals: uncertainIntervals.length ? uncertainIntervals : undefined,

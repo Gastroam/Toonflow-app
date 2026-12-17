@@ -12,11 +12,12 @@ export default router.post("/", validateFields({
   directory: z.string().min(1).max(4096),
   project: z.string().min(1).max(128),
   confirm: z.literal(true),
+  force: z.boolean().optional(),
 }), async (req, res) => {
   u.mcpControl.assertAppRequest(req);
   u.workspace.assertLocalWorkstation(req);
   if (u.multiTenant.isEnabled()) throw Object.assign(new Error("多租户模式不提供 Remotion"), { status: 403 });
   const { directory } = await u.workspaceFile.resolveWorkspaceFile(req, req.body.directory, "");
-  const removed = await runWithLocalSessionValue(true, () => createRemotionContext(directory).removeProject(req.body.project, { confirm: true }));
+  const removed = await runWithLocalSessionValue(true, () => createRemotionContext(directory).removeProject(req.body.project, { confirm: true, force: req.body.force }));
   res.json(success({ removed }, "Remotion 项目已删除"));
 });

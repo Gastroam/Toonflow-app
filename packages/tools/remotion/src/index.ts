@@ -80,7 +80,7 @@ const plugin: ToolPlugin = {
       promptGuidelines: guidelines,
       execute(_id, params) {
         const request = remotionRemoveProjectSchema.parse(params);
-        return remotion.removeProject(request.project, { confirm: true }).then(textResult);
+        return remotion.removeProject(request.project, { confirm: true, force: request.force }).then(textResult);
       },
     }, {
       name: "remotionRenderClip",

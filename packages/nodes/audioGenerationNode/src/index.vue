@@ -48,7 +48,7 @@
               </el-option>
             </el-option-group>
           </modelSelect>
-          <generationSettings v-model:language="data.language" v-model:sampleRate="data.sampleRate" v-model:format="data.format" v-model:other="data.other" :model="selectedModel" :disabled="busy || !selectedModel" :hideTtsControls="isFlowMusicModel" />
+          <generationSettings v-model:language="data.language" v-model:sampleRate="data.sampleRate" v-model:format="data.format" v-model:other="data.other" :model="selectedModel" :disabled="busy || !selectedModel" :hideTtsControls="isFlowMusicModel" :voiceProfiles="voiceProfiles" />
           <div class="generationActions">
             <mediaPrice v-if="generationInput" :quote="mediaQuote" />
             <el-button
@@ -132,6 +132,18 @@ let modelsRequest: Promise<void> | undefined;
 let modelsRefreshPending = false;
 const selectedModel = useNodeModelSelection(models, computed({ get: () => data.value.model, set: value => { data.value.model = value; } }));
 const isFlowMusicModel = computed(() => selectedModel.value?.providerId === "googleFlow" && selectedModel.value?.modelId === "flow-music");
+// ACT (ELV-1 §F): perfiles de voz del proyecto para el selector del nodo (sin
+// nodo nuevo); la lista llega de la ruta del servicio de perfiles compartido.
+const voiceProfiles = ref<{ id: string; name: string; character?: string }[]>([]);
+watch(() => selectedModel.value?.providerId, async providerId => {
+  if (providerId !== "elevenLabs") { voiceProfiles.value = []; return; }
+  try {
+    const directory = (await files.getWorkspaceFiles().list("")).directory;
+    const response = await fetch(`/api/elevenLabs/voiceProfiles?directory=${encodeURIComponent(directory)}`, { headers: { "x-toonflow-workspace": "1" } });
+    const body = await response.json().catch(() => null) as { data?: { profiles?: { id: string; name: string; character?: string }[] } } | null;
+    voiceProfiles.value = body?.data?.profiles ?? [];
+  } catch { voiceProfiles.value = []; }
+});
 const musicTargetSeconds = computed(() => typeof data.value.other?.seconds === "number" ? data.value.other.seconds : 30);
 const musicBudgetCredits = computed(() => typeof data.value.other?.musicMaxCredits === "number" ? data.value.other.musicMaxCredits : "—");
 // ACT: Flow Music tiene precio fijo por canción; al seleccionar el modelo se

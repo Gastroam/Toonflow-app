@@ -343,10 +343,10 @@ export interface RemotionContext {
   listProjects(): Promise<{ id: string; name: string; clips: number }[]>;
   getProject(projectId: string): Promise<RemotionProjectManifest & { revision: string; studioRunning?: boolean }>;
   syncRoot(projectId: string): Promise<RemotionProjectManifest>;
-  render(projectId: string, clipId: string, options?: { kind?: "media" | "still"; frame?: number; frameRange?: [number, number]; inputProps?: Record<string, unknown>; outputPath?: string; mode?: NativeExecMode; concurrency?: number; scale?: number; quality?: number; assetRefs?: string[]; timingPath?: string }): Promise<NativeExecJobView>;
+  render(projectId: string, clipId: string, options?: { kind?: "media" | "still"; frame?: number; frameRange?: [number, number]; inputProps?: Record<string, unknown>; outputPath?: string; mode?: NativeExecMode; concurrency?: number; scale?: number; quality?: number; assetRefs?: string[]; timingPath?: string; overwrite?: boolean }): Promise<NativeExecJobView>;
   jobStatus(jobId: string, projectId?: string): Promise<{ job: NativeExecJobView; stdoutTail: string; stderrTail: string }>;
   cancel(jobId: string, projectId?: string): Promise<NativeExecJobView>;
-  removeProject(projectId: string, options?: { confirm?: boolean }): Promise<{ removed: string }>;
+  removeProject(projectId: string, options?: { confirm?: boolean; force?: boolean }): Promise<{ removed: string }>;
   studioStart(projectId: string, options?: { port?: number; mode?: NativeExecMode }): Promise<{ jobId: string; port: number; url: string }>;
   studioStop(projectId: string): Promise<void>;
   studioStatus(projectId: string): Promise<{ running: boolean; jobId?: string; port?: number; url?: string }>;
@@ -377,8 +377,10 @@ export interface ElevenLabsContext {
   getVoiceProfile(profileId: string): Promise<VoiceProfileInfo>;
   saveVoiceProfile(profile: Omit<VoiceProfileInfo, "revision"> & { revision?: number }, expectedRevision?: string): Promise<{ profiles: VoiceProfileInfo[]; revision: string }>;
   deleteVoiceProfile(profileId: string, expectedRevision?: string): Promise<{ profiles: VoiceProfileInfo[]; revision: string }>;
-  transcribe(audioPath: string, options?: { language?: string; modelId?: string }): Promise<{ timingPath: string; document: unknown }>;
+  transcribe(audioPath: string, options?: { language?: string; modelId?: string; diarize?: boolean; numSpeakers?: number }): Promise<{ timingPath: string; document: unknown }>;
   align(audioPath: string, transcript: string): Promise<{ timingPath: string; document: unknown }>;
+  timingFromTtsAlignment(audioPath: string): Promise<{ timingPath: string; document: unknown }>;
+  recoverAudio(requestId: string, outputPath: string): Promise<{ path: string; bytes: number; requestId: string }>;
   exportSubtitles(timingPath: string, format: "srt" | "vtt", options?: { offsetSeconds?: number; clipStartSeconds?: number; clipEndSeconds?: number }): Promise<{ path: string; format: string }>;
 }
 

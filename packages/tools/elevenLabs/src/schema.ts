@@ -45,6 +45,17 @@ export const elevenLabsTranscribeSchema = z.strictObject({
   audioPath: z.string().min(1).max(4096).describe("工作区相对音频/视频路径"),
   language: z.string().max(64).optional(),
   modelId: z.string().max(200).optional().default("scribe_v2"),
+  diarize: z.boolean().optional().describe("true 显式请求说话人分离（Scribe）; 缺省不请求"),
+  numSpeakers: z.number().int().positive().max(32).optional(),
+});
+
+export const elevenLabsTimingFromTtsSchema = z.strictObject({
+  audioPath: z.string().min(1).max(4096).describe("已采用的 TTS/对白块音频路径（按哈希查找既有对齐证据，无新计费调用）"),
+});
+
+export const elevenLabsRecoverAudioSchema = z.strictObject({
+  requestId: z.string().min(1).max(256).describe("生成时保存的 ElevenLabs request_id"),
+  outputPath: z.string().min(1).max(4096).describe("工作区相对恢复输出路径"),
 });
 
 export const elevenLabsAlignSchema = z.strictObject({

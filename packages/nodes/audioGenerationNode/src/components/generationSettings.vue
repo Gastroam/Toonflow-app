@@ -29,20 +29,31 @@
       </div>
       <div v-if="hideTtsControls" class="settingsSummary">MP3 · 目标时长与音乐预算见上方设置</div>
       <div v-else class="settingsSummary">{{ languageLabel }} · {{ sampleRate / 1000 }} kHz · {{ formatLabels[format] ?? format }}</div>
-      <modelForm v-model="other" :rules="model?.rules" :disabled="disabled" />
+      <div v-if="model?.providerId === 'elevenLabs'" class="settingField">
+        <span class="fieldLabel">语音档案</span>
+        <el-select
+          :modelValue="(other.voiceProfileId as string) ?? ''"
+          size="small" clearable filterable :disabled="disabled" :placeholder="t`选择档案（可选）`" aria-label="语音档案"
+          @update:modelValue="(value: string) => { other.voiceProfileId = value || undefined; }">
+          <el-option v-for="profile in voiceProfiles" :key="profile.id" :label="profile.character ? `${profile.name} · ${profile.character}` : profile.name" :value="profile.id" />
+        </el-select>
+      </div>
+      <modelForm v-model="other" :rules="visibleRules" :disabled="disabled" />
     </div>
   </el-popover>
 </template>
 
 <script setup lang="ts">
 import { computed, ref } from "vue";
-import { ElButton, ElPopover, ElSegmented } from "element-plus";
+import { ElButton, ElOption, ElPopover, ElSegmented, ElSelect } from "element-plus";
 import { IconAdjustmentsHorizontal, IconChevronDown, IconChevronUp } from "@tabler/icons-vue";
+import { t } from "@toonflow/i18n/vue";
 import type { NodeMediaModel } from "@toonflow/nodes-scaffold/runtime";
 import modelForm from "@toonflow/node-shared/modelForm";
 import { languageOptions, sampleRateOptions, formatOptions } from "../audioSettings";
 
-defineProps<{ model?: NodeMediaModel; disabled?: boolean; hideTtsControls?: boolean }>();
+const props = defineProps<{ model?: NodeMediaModel; disabled?: boolean; hideTtsControls?: boolean; voiceProfiles?: { id: string; name: string; character?: string }[] }>();
+const visibleRules = computed(() => (props.model?.rules ?? []).filter(rule => rule.field !== "voiceProfileId"));
 const settingsVisible = ref(false);
 const language = defineModel<string>("language", { required: true });
 const sampleRate = defineModel<number>("sampleRate", { required: true });

@@ -1,8 +1,9 @@
 import { spawn } from "node:child_process";
 import { createHash, randomUUID } from "node:crypto";
-import { join } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { z } from "zod";
-import { mkdir, readFile, rm, writeFile } from "@toonflow/file";
+import { mkdir, readdir, readFile, realpath, rm, stat, writeFile } from "@toonflow/file";
+import { isWithin } from "@/utils/workspace/files";
 import conf from "@/utils/conf";
 import { getRuntimePlatform } from "@/lib/platform";
 import { isEnabled as isMultiTenantEnabled } from "@/utils/multiTenant/mode";
@@ -28,6 +29,7 @@ const elevenLabsRules = [
 type ElevenLabsRule = Record<string, string | number | boolean | null | Record<string, string | number | boolean>> & { field: string; value: unknown; type: string };
 
 const voiceSettingsRules: ElevenLabsRule[] = [
+  { type: "select", field: "voice", title: "音色 (账户发现)", value: "" },
   { type: "input", field: "voiceProfileId", title: "语音档案 ID (voiceProfileId)", value: "", props: { placeholder: "audio/voiceProfiles.json 中的档案 ID（可选）" } },
   { type: "inputNumber", field: "stability", title: "稳定性 stability (0-1)", value: null, props: { min: 0, max: 1, step: 0.05, precision: 2 } },
   { type: "inputNumber", field: "similarityBoost", title: "相似度 similarity_boost (0-1)", value: null, props: { min: 0, max: 1, step: 0.05, precision: 2 } },
@@ -63,8 +65,18 @@ export const elevenLabsModels: { id: string; label: string; type: "audio"; rules
     rules: voiceSettingsRules,
   },
   {
+    id: "eleven_text_to_sound_v3",
+    label: "Eleven Text to Sound v3 (音效)",
+    type: "audio" as const,
+    rules: [
+      { type: "inputNumber", field: "durationSeconds", title: "时长秒数 duration_seconds (0.5-30)", value: null, props: { min: 0.5, max: 30, step: 0.5, precision: 1 } },
+      { type: "inputNumber", field: "promptInfluence", title: "提示影响 prompt_influence (0-1)", value: null, props: { min: 0, max: 1, step: 0.05, precision: 2 } },
+      { type: "switch", field: "loop", title: "循环 loop", value: false },
+    ],
+  },
+  {
     id: "eleven_text_to_sound_v2",
-    label: "Eleven Text to Sound v2 (音效)",
+    label: "Eleven Text to Sound v2 (已弃用 → v3)",
     type: "audio" as const,
     rules: [
       { type: "inputNumber", field: "durationSeconds", title: "时长秒数 duration_seconds (0.5-30)", value: null, props: { min: 0.5, max: 30, step: 0.5, precision: 1 } },
@@ -73,6 +85,12 @@ export const elevenLabsModels: { id: string; label: string; type: "audio"; rules
     ],
   },
 ];
+
+/** Modelos deprecados y su reemplazo cualificado (ELV-1 §B): se siguen aceptando
+ * en peticiones guardadas, pero el upstream siempre usa el modelo vigente. */
+export const DEPRECATED_ELEVENLABS_MODELS: Record<string, string> = {
+  eleven_text_to_sound_v2: "eleven_text_to_sound_v3",
+};
 
 const TIMING_TTS_MODELS = new Set(["eleven_multilingual_v2", "eleven_flash_v2_5", "eleven_turbo_v2_5", "eleven_v3"]);
 
@@ -160,6 +178,68 @@ interface ElevenLabsClientOptions {
   fetcher?: typeof fetch;
 }
 
+export interface ParsedAlignment {
+  characters: { text: string; start: number; end: number }[];
+  normalizedText?: string;
+  normalizedCharacters?: { text: string; start: number; end: number }[];
+}
+
+function parseCharacterAlignment(raw: unknown, label: string): { text: string; start: number; end: number }[] {
+  const alignment = raw && typeof raw === "object" ? raw as Record<string, unknown> : null;
+  const chars = alignment?.characters;
+  const starts = alignment?.character_start_times_seconds;
+  const ends = alignment?.character_end_times_seconds;
+  if (!Array.isArray(chars) || !Array.isArray(starts) || !Array.isArray(ends) || chars.length !== starts.length || chars.length !== ends.length) {
+    fail(`ElevenLabs ${label} 对齐数组不一致，拒绝采用（不以 0 填充）`, 502);
+  }
+  const parsed = chars.map((ch, i) => ({ text: String(ch), start: Number(starts[i]), end: Number(ends[i]) }));
+  let previous = 0;
+  for (const [i, c] of parsed.entries()) {
+    if (!Number.isFinite(c.start) || !Number.isFinite(c.end) || c.end < c.start || c.start < previous - 0.05) {
+      fail(`ElevenLabs ${label} 对齐时间无效（第 ${i} 个字符），拒绝采用`, 502);
+    }
+    previous = Math.max(previous, c.end);
+  }
+  return parsed;
+}
+
+function wrapPcm16ToWav(pcm: Buffer, sampleRate: number): Buffer {
+  const header = Buffer.alloc(44);
+  header.write("RIFF", 0, "ascii");
+  header.writeUInt32LE(36 + pcm.length, 4);
+  header.write("WAVE", 8, "ascii");
+  header.write("fmt ", 12, "ascii");
+  header.writeUInt32LE(16, 16);
+  header.writeUInt16LE(1, 20); // PCM
+  header.writeUInt16LE(1, 22); // mono (ElevenLabs pcm_* es mono 16-bit)
+  header.writeUInt32LE(sampleRate, 24);
+  header.writeUInt32LE(sampleRate * 2, 28);
+  header.writeUInt16LE(2, 32);
+  header.writeUInt16LE(16, 34);
+  header.write("data", 36, "ascii");
+  header.writeUInt32LE(pcm.length, 40);
+  return Buffer.concat([header, pcm]);
+}
+
+const audioFileExtensions = new Set(["mp3", "wav", "ogg", "opus", "flac", "pcm", "aac", "m4a", "wma", "aiff", "aif", "mp4", "mov", "webm", "mkv"]);
+
+/** ACT (ELV-1 §C): validación de frontera ANTES de leer/transmitir: ruta real
+ * contenida en el workspace, fichero regular, tamaño dentro del límite oficial
+ * aplicado y extensión de medio reconocible. Fuera de esto no hay red. */
+export async function readWorkspaceAudioFile(workspace: string, audioPath: string, maxBytes: number): Promise<Buffer> {
+  const extension = audioPath.split(".").pop()?.toLowerCase() ?? "";
+  if (!audioFileExtensions.has(extension)) fail(`Extensión de audio no admitida: .${extension} (${audioPath})`);
+  const workspaceReal = await realpath(workspace).catch(() => { throw Object.assign(new Error(`Workspace no existe: ${workspace}`), { status: 400 }); });
+  const absolute = join(workspace, audioPath);
+  const real = await realpath(absolute).catch(() => { throw Object.assign(new Error(`Archivo de audio no encontrado: ${audioPath}`), { status: 404 }); });
+  if (!isWithin(workspaceReal, real)) fail(`La ruta de audio escapa del workspace: ${audioPath}`, 403);
+  const { stat } = await import("@toonflow/file");
+  const info = await stat(real);
+  if (!info.isFile()) fail(`No es un fichero regular: ${audioPath}`);
+  if (info.size > maxBytes) fail(`Audio demasiado grande (${info.size} bytes > ${maxBytes}): ${audioPath}`);
+  return readFile(real);
+}
+
 export class ElevenLabsClient {
   private readonly apiKey: string;
   private readonly baseUrl: string;
@@ -169,9 +249,24 @@ export class ElevenLabsClient {
   constructor(options: ElevenLabsClientOptions = {}) {
     const config = getElevenLabsConfig();
     this.apiKey = options.apiKey ?? config.apiKey;
-    this.baseUrl = (options.baseUrl ?? config.baseUrl).replace(/\/+$/, "");
+    const baseUrl = (options.baseUrl ?? config.baseUrl).replace(/\/+$/, "");
+    // ACT (ELV-1 §C): credential-bearing requests go only to authorized HTTPS
+    // destinations (localhost http allowed for local fixtures/dev only).
+    let parsed: URL;
+    try { parsed = new URL(baseUrl); } catch { fail(`ElevenLabs baseUrl 无效: ${baseUrl}`); }
+    const localHttp = parsed!.protocol === "http:" && ["localhost", "127.0.0.1", "::1"].includes(parsed!.hostname);
+    if (parsed!.protocol !== "https:" && !localHttp) fail(`ElevenLabs baseUrl 必须是 HTTPS（当前: ${parsed!.protocol}）`);
+    this.baseUrl = baseUrl;
     this.signal = options.signal;
     this.fetcher = options.fetcher ?? globalThis.fetch;
+  }
+
+  assertBillableAuthorized() {
+    // ACT (ELV-1 §C): una clave configurada no autoriza por sí sola operaciones
+    // facturables; se exige la autorización de gasto del propietario al lanzar.
+    if (process.env.TOONFLOW_ELEVENLABS_AUTHORIZED !== "1") {
+      fail("ElevenLabs 计费操作未授权：请以 TOONFLOW_ELEVENLABS_AUTHORIZED=1 启动服务器（发现/余额只读不受此限制）", 403);
+    }
   }
 
   private headers(extra: Record<string, string> = {}): Record<string, string> {
@@ -192,11 +287,19 @@ export class ElevenLabsClient {
 
   async request(path: string, init: RequestInit = {}): Promise<Response> {
     this.signal?.throwIfAborted();
-    const response = await this.fetcher(`${this.baseUrl}${path}`, {
-      ...init,
-      signal: this.signal,
-      headers: this.headers(init.headers as Record<string, string> | undefined),
-    });
+    let response: Response;
+    try {
+      response = await this.fetcher(`${this.baseUrl}${path}`, {
+        ...init,
+        // ACT: nunca seguir redirects con la credencial hacia hosts no aprobados.
+        redirect: "error",
+        signal: this.signal,
+        headers: this.headers(init.headers as Record<string, string> | undefined),
+      });
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      fail(`ElevenLabs 请求网络错误（未确认是否已扣费，不自动重试）: ${this.apiKey ? message.replaceAll(this.apiKey, "••••••") : message}`, 502);
+    }
     if (!response.ok) {
       const message = await this.errorMessage(response);
       fail(`ElevenLabs 请求失败 (${response.status})：${message}`, response.status === 401 || response.status === 403 ? 401 : 502);
@@ -258,10 +361,12 @@ export class ElevenLabsClient {
     };
   }
 
-  async textToSpeech(request: { voiceId: string; text: string; modelId: string; voiceSettings?: z.infer<typeof voiceSettingsSchema>; languageCode?: string; outputFormat: string; withTimestamps: boolean; pronunciationDictionaryLocators?: { dictionaryId: string; versionId: string }[] }): Promise<{ audio: Buffer; requestId?: string; alignment?: { characters: { text: string; start: number; end: number; confidence?: number }[]; normalizedText?: string } }> {
+  async textToSpeech(request: { voiceId: string; text: string; modelId: string; voiceSettings?: z.infer<typeof voiceSettingsSchema>; languageCode?: string; outputFormat: string; withTimestamps: boolean; pronunciationDictionaryLocators?: { dictionaryId: string; versionId: string }[] }): Promise<{ audio: Buffer; requestId?: string; alignment?: ParsedAlignment }> {
+    this.assertBillableAuthorized();
     const body: Record<string, unknown> = { text: request.text, model_id: request.modelId };
     if (request.voiceSettings) body.voice_settings = toApiVoiceSettings(request.voiceSettings);
-    if (request.languageCode) body.language_code = request.languageCode;
+    // ACT: eleven_multilingual_v2 no acepta language_code (doc oficial); se omite en silencio documentado.
+    if (request.languageCode && request.modelId !== "eleven_multilingual_v2") body.language_code = request.languageCode;
     if (request.pronunciationDictionaryLocators?.length) body.pronunciation_dictionary_locators = request.pronunciationDictionaryLocators;
     const suffix = request.withTimestamps ? "/with-timestamps" : "";
     const response = await this.request(`/v1/text-to-speech/${encodeURIComponent(request.voiceId)}${suffix}?output_format=${encodeURIComponent(request.outputFormat)}`, {
@@ -271,49 +376,100 @@ export class ElevenLabsClient {
     });
     const requestId = response.headers.get("x-request-id") ?? undefined;
     if (request.withTimestamps) {
-      const parsed = await response.json() as { audio_base64?: string; alignment?: { characters?: { text: string; start_time_seconds?: number; end_time_seconds?: number; confidence?: number }[] }; normalized_alignment?: { normalized_trancript?: string } };
-      if (!parsed.audio_base64) fail("ElevenLabs with-timestamps 响应缺少 audio_base64", 502);
+      const parsed = await response.json() as { audio_base64?: string; alignment?: unknown; normalized_alignment?: unknown };
+      if (!parsed.audio_base64 || typeof parsed.audio_base64 !== "string") fail("ElevenLabs with-timestamps 响应缺少 audio_base64", 502);
+      const audio = Buffer.from(parsed.audio_base64, "base64");
+      const characters = parseCharacterAlignment(parsed.alignment, "TTS");
+      const normalized = parsed.normalized_alignment ? parseCharacterAlignment(parsed.normalized_alignment, "TTS normalized") : undefined;
       return {
-        audio: Buffer.from(parsed.audio_base64, "base64"),
+        audio: wrapIfPcm(audio, request.outputFormat),
         requestId,
         alignment: {
-          characters: (parsed.alignment?.characters ?? []).map(c => ({ text: c.text, start: c.start_time_seconds ?? 0, end: c.end_time_seconds ?? 0, confidence: c.confidence })),
-          normalizedText: parsed.normalized_alignment?.normalized_trancript,
+          characters,
+          normalizedCharacters: normalized,
+          normalizedText: normalized?.map(c => c.text).join(""),
         },
       };
     }
-    return { audio: Buffer.from(await response.arrayBuffer()), requestId };
+    const raw = Buffer.from(await response.arrayBuffer());
+    return { audio: wrapIfPcm(raw, request.outputFormat), requestId };
   }
 
   async textToDialogue(request: { inputs: { text: string; voiceId: string }[]; modelId?: string; languageCode?: string; outputFormat: string; previousRequestIds?: string[]; settings?: z.infer<typeof voiceSettingsSchema> }): Promise<{ audio: Buffer; requestId?: string }> {
-    const body: Record<string, unknown> = { inputs: request.inputs.map(input => ({ text: input.text, voice_id: input.voiceId })), output_format: request.outputFormat };
+    this.assertBillableAuthorized();
+    const body: Record<string, unknown> = { inputs: request.inputs.map(input => ({ text: input.text, voice_id: input.voiceId })) };
     if (request.modelId) body.model_id = request.modelId;
-    if (request.languageCode) body.language_code = request.languageCode;
+    if (request.languageCode && request.modelId !== "eleven_multilingual_v2") body.language_code = request.languageCode;
     if (request.previousRequestIds?.length) body.previous_request_ids = request.previousRequestIds;
     if (request.settings) body.settings = toApiVoiceSettings(request.settings);
-    const response = await this.request("/v1/text-to-dialogue", {
+    const response = await this.request(`/v1/text-to-dialogue?output_format=${encodeURIComponent(request.outputFormat)}`, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "audio/mpeg" },
       body: JSON.stringify(body),
     });
-    return { audio: Buffer.from(await response.arrayBuffer()), requestId: response.headers.get("x-request-id") ?? undefined };
+    return { audio: wrapIfPcm(Buffer.from(await response.arrayBuffer()), request.outputFormat), requestId: response.headers.get("x-request-id") ?? undefined };
   }
 
-  async soundGeneration(request: { text: string; durationSeconds?: number; promptInfluence?: number; loop?: boolean; outputFormat: string }): Promise<{ audio: Buffer; requestId?: string }> {
-    const body: Record<string, unknown> = { text: request.text, model_id: "eleven_text_to_sound_v2", output_format: request.outputFormat };
+  async textToDialogueWithTimestamps(request: { inputs: { text: string; voiceId: string }[]; modelId?: string; languageCode?: string; outputFormat: string; previousRequestIds?: string[]; settings?: z.infer<typeof voiceSettingsSchema> }): Promise<{ audio: Buffer; requestId?: string; alignment: ParsedAlignment; voiceSegments: { voiceId: string; start: number; end: number; characterStartIndex: number; characterEndIndex: number; dialogueInputIndex: number }[] }> {
+    this.assertBillableAuthorized();
+    const body: Record<string, unknown> = { inputs: request.inputs.map(input => ({ text: input.text, voice_id: input.voiceId })) };
+    if (request.modelId) body.model_id = request.modelId;
+    if (request.languageCode && request.modelId !== "eleven_multilingual_v2") body.language_code = request.languageCode;
+    if (request.previousRequestIds?.length) body.previous_request_ids = request.previousRequestIds;
+    if (request.settings) body.settings = toApiVoiceSettings(request.settings);
+    const response = await this.request(`/v1/text-to-dialogue/with-timestamps?output_format=${encodeURIComponent(request.outputFormat)}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(body),
+    });
+    const parsed = await response.json() as { audio_base64?: string; alignment?: unknown; normalized_alignment?: unknown; voice_segments?: Record<string, unknown>[] };
+    if (!parsed.audio_base64 || typeof parsed.audio_base64 !== "string") fail("ElevenLabs dialogue with-timestamps 响应缺少 audio_base64", 502);
+    const characters = parseCharacterAlignment(parsed.alignment, "dialogue");
+    const normalized = parsed.normalized_alignment ? parseCharacterAlignment(parsed.normalized_alignment, "dialogue normalized") : undefined;
+    return {
+      audio: wrapIfPcm(Buffer.from(parsed.audio_base64, "base64"), request.outputFormat),
+      requestId: response.headers.get("x-request-id") ?? undefined,
+      alignment: { characters, normalizedCharacters: normalized, normalizedText: normalized?.map(c => c.text).join("") },
+      voiceSegments: (parsed.voice_segments ?? []).map(segment => ({
+        voiceId: String(segment.voice_id ?? ""),
+        start: Number(segment.start_time_seconds),
+        end: Number(segment.end_time_seconds),
+        characterStartIndex: Number(segment.character_start_index),
+        characterEndIndex: Number(segment.character_end_index),
+        dialogueInputIndex: Number(segment.dialogue_input_index),
+      })),
+    };
+  }
+
+  async soundGeneration(request: { text: string; durationSeconds?: number; promptInfluence?: number; loop?: boolean; outputFormat: string; modelId?: string }): Promise<{ audio: Buffer; requestId?: string }> {
+    this.assertBillableAuthorized();
+    const body: Record<string, unknown> = { text: request.text, model_id: request.modelId ?? "eleven_text_to_sound_v3" };
     if (request.durationSeconds !== undefined) body.duration_seconds = request.durationSeconds;
     if (request.promptInfluence !== undefined) body.prompt_influence = request.promptInfluence;
     if (request.loop !== undefined) body.loop = request.loop;
-    const response = await this.request("/v1/sound-generation", {
+    const response = await this.request(`/v1/sound-generation?output_format=${encodeURIComponent(request.outputFormat)}`, {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "audio/mpeg" },
       body: JSON.stringify(body),
     });
-    return { audio: Buffer.from(await response.arrayBuffer()), requestId: response.headers.get("x-request-id") ?? undefined };
+    return { audio: wrapIfPcm(Buffer.from(await response.arrayBuffer()), request.outputFormat), requestId: response.headers.get("x-request-id") ?? undefined };
   }
 
-  async speechToText(fileBytes: Buffer, fileName: string, options: { modelId?: string; languageCode?: string } = {}): Promise<{ text: string; languageCode?: string; words: { text: string; start: number; end: number; speakerId?: string }[]; requestId?: string }> {
+  /** Recuperación documentada: localiza el ítem de historial por requestId y descarga su audio (solo con autorización expresa del llamante). */
+  async downloadHistoryAudioByRequestId(requestId: string): Promise<Buffer> {
+    const listResponse = await this.request("/v1/history?page_size=100");
+    const body = await listResponse.json() as { history?: { history_item_id?: string; request_id?: string }[] };
+    const item = (body.history ?? []).find(entry => entry.request_id === requestId);
+    if (!item?.history_item_id) fail(`Historial ElevenLabs sin resultados para requestId ${requestId}`, 404);
+    const audioResponse = await this.request(`/v1/history/${encodeURIComponent(item.history_item_id)}/audio`);
+    return Buffer.from(await audioResponse.arrayBuffer());
+  }
+
+  async speechToText(fileBytes: Buffer, fileName: string, options: { modelId?: string; languageCode?: string; diarize?: boolean; numSpeakers?: number } = {}): Promise<{ text: string; languageCode?: string; words: { text: string; start: number; end: number; speakerId?: string }[]; requestId?: string }> {
+    this.assertBillableAuthorized();
     const form = new FormData();
+    if (options.diarize !== undefined) form.append("diarize", String(options.diarize));
+    if (options.numSpeakers !== undefined) form.append("num_speakers", String(options.numSpeakers));
     form.append("file", new Blob([new Uint8Array(fileBytes)]), fileName);
     form.append("model_id", options.modelId ?? "scribe_v2");
     if (options.languageCode) form.append("language_code", options.languageCode);
@@ -328,17 +484,31 @@ export class ElevenLabsClient {
     };
   }
 
-  async forcedAlignment(fileBytes: Buffer, fileName: string, text: string): Promise<{ characters: { text: string; start: number; end: number; confidence?: number }[]; requestId?: string }> {
+  async forcedAlignment(fileBytes: Buffer, fileName: string, text: string): Promise<{ characters: { text: string; start: number; end: number }[]; words: { text: string; start: number; end: number; loss: number }[]; loss: number; requestId?: string }> {
+    this.assertBillableAuthorized();
     const form = new FormData();
     form.append("file", new Blob([new Uint8Array(fileBytes)]), fileName);
     form.append("text", text);
     const response = await this.request("/v1/forced-alignment", { method: "POST", body: form });
-    const parsed = await response.json() as { characters?: { text: string; start?: number; end?: number; loss?: number }[] };
+    const parsed = await response.json() as { characters?: { text: string; start?: number; end?: number }[]; words?: { text: string; start?: number; end?: number; loss?: number }[]; loss?: number };
+    const finite = (value: unknown) => {
+      const n = Number(value);
+      if (!Number.isFinite(n)) fail("ElevenLabs forced-alignment: tiempo no finito en la respuesta; se rechaza", 502);
+      return n;
+    };
     return {
-      characters: (parsed.characters ?? []).map(c => ({ text: c.text, start: c.start ?? 0, end: c.end ?? 0, confidence: c.loss !== undefined ? Math.max(0, 1 - c.loss) : undefined })),
+      characters: (parsed.characters ?? []).map(c => ({ text: String(c.text), start: finite(c.start), end: finite(c.end) })),
+      words: (parsed.words ?? []).map(w => ({ text: String(w.text), start: finite(w.start), end: finite(w.end), loss: finite(w.loss) })),
+      loss: finite(parsed.loss),
       requestId: response.headers.get("x-request-id") ?? undefined,
     };
   }
+}
+
+function wrapIfPcm(audio: Buffer, outputFormat: string): Buffer {
+  if (!outputFormat.startsWith("pcm_")) return audio;
+  const rate = Number(outputFormat.replace("pcm_", ""));
+  return wrapPcm16ToWav(audio, Number.isFinite(rate) && rate > 0 ? rate : 44100);
 }
 
 export function toApiVoiceSettings(settings: z.infer<typeof voiceSettingsSchema>): Record<string, unknown> {
@@ -470,7 +640,9 @@ export function createElevenLabsRuntimeProvider(signal?: AbortSignal, saveTaskDa
     getBalance: async (): Promise<ProviderBalance> => {
       const client = new ElevenLabsClient({ signal });
       const sub = await client.getSubscription();
-      const balance = sub.charactersLimit === null ? sub.charactersUsed : Math.max(0, sub.charactersLimit - sub.charactersUsed);
+      // ACT (ELV-1 §G): límite desconocido/ilimitado jamás se presenta como
+      // consumido ni como cero: -1 documentado = sin límite reportado.
+      const balance = sub.charactersLimit === null ? -1 : Math.max(0, sub.charactersLimit - sub.charactersUsed);
       return {
         balance,
         unit: "ElevenLabs characters",
@@ -489,11 +661,12 @@ export function createElevenLabsRuntimeProvider(signal?: AbortSignal, saveTaskDa
       if (profile && profile.providerId !== elevenLabsProviderId) fail(`语音档案 ${profileId} 属于其他供应商 (${profile.providerId})，拒绝跨供应商替换`);
       const remember = async (data: Record<string, unknown>) => { await saveTaskData?.(data as ProviderTaskData).catch(() => undefined); };
 
-      // Sound effects model.
-      if (request.model === "eleven_text_to_sound_v2") {
+      // Sound effects model (v2 guardado se mapea al v3 vigente; ver DEPRECATED).
+      if (request.model === "eleven_text_to_sound_v2" || request.model === "eleven_text_to_sound_v3") {
         const text = request.text ?? request.prompt;
         if (!text?.trim()) fail("音效提示词不能为空");
         const result = await client.soundGeneration({
+          modelId: "eleven_text_to_sound_v3",
           text,
           durationSeconds: typeof other.durationSeconds === "number" ? other.durationSeconds : (request as { seconds?: number }).seconds,
           promptInfluence: typeof other.promptInfluence === "number" ? other.promptInfluence : undefined,
@@ -512,41 +685,147 @@ export function createElevenLabsRuntimeProvider(signal?: AbortSignal, saveTaskDa
       }
       const dialogueRaw = Array.isArray(dialogueInput) ? dialogueInput as Record<string, unknown>[] : undefined;
       if (dialogueRaw?.length) {
-        const segments: { text: string; voiceId: string }[] = [];
+        if (!directory) fail("Diálogo multi-hablante requiere directorio de trabajo (sesión por bloques en audio/dialogue/)");
+        interface DialogueSegmentInput { text: string; voiceId: string; profileId?: string }
+        const segments: DialogueSegmentInput[] = [];
         for (const segment of dialogueRaw) {
           const segmentProfileId = typeof segment.voiceProfileId === "string" ? segment.voiceProfileId : undefined;
-          const segmentProfile = segmentProfileId ? await resolveVoiceProfile(directory ?? "", segmentProfileId) : undefined;
+          const segmentProfile = segmentProfileId ? await resolveVoiceProfile(directory, segmentProfileId) : undefined;
           const voiceId = segmentProfile?.voiceId ?? (typeof segment.voiceId === "string" ? segment.voiceId : undefined) ?? (typeof segment.voice === "string" ? segment.voice : undefined);
           const text = typeof segment.text === "string" ? segment.text : "";
           if (!voiceId || !text.trim()) fail("dialogueSegments 每项必须包含 text 与 voiceId/voiceProfileId");
-          segments.push({ text, voiceId });
+          segments.push({ text, voiceId, profileId: segmentProfileId });
         }
-        const chunks: { text: string; voiceId: string }[] = [];
-        for (const segment of segments) for (const part of splitIntoChunks(segment.text, 1800)) chunks.push({ text: part, voiceId: segment.voiceId });
-        const audios: Buffer[] = [];
-        const requestIds: string[] = [];
-        for (const chunk of chunks) {
+        // ACT (ELV-1 §E): bloques narrativos (entradas ordenadas, ≤1800 caracteres
+        // por petición) con sesión persistida: checkpoint tras cada bloque
+        // facturado, evidencia parcial preservada, desconocido jamás reenviado.
+        const sessionIdRaw = typeof other.dialogueSessionId === "string" && other.dialogueSessionId ? other.dialogueSessionId : createHash("sha256").update(JSON.stringify(segments)).digest("hex").slice(0, 12);
+        if (!/^[A-Za-z0-9][A-Za-z0-9_-]*$/.test(sessionIdRaw)) fail(`dialogueSessionId inválido: ${sessionIdRaw}`);
+        const sessionId = sessionIdRaw;
+        const sessionDir = join(directory, "audio", "dialogue", sessionId);
+        const sessionPath = join(directory, "audio", "dialogue", `${sessionId}.json`);
+        interface DialogueBlockRecord { index: number; inputs: { text: string; voiceId: string; profileId?: string }[]; status: "pending" | "completed" | "failed" | "unknown"; requestId?: string; audioPath?: string; alignmentPath?: string; error?: string }
+        interface DialogueSession { version: 1; sessionId: string; modelId: string; inputsHash: string; blocks: DialogueBlockRecord[]; updatedAt: string }
+        const inputsHash = createHash("sha256").update(JSON.stringify(segments)).digest("hex");
+        const packBlocks = (): DialogueSegmentInput[][] => {
+          const blocks: DialogueSegmentInput[][] = [];
+          let current: DialogueSegmentInput[] = [];
+          let currentChars = 0;
+          for (const segment of segments) {
+            const parts = splitIntoChunks(segment.text, 1800).map(text => ({ text, voiceId: segment.voiceId, profileId: segment.profileId }));
+            for (const part of parts) {
+              if (current.length && currentChars + part.text.length > 1800) { blocks.push(current); current = []; currentChars = 0; }
+              current.push(part);
+              currentChars += part.text.length;
+            }
+          }
+          if (current.length) blocks.push(current);
+          return blocks;
+        };
+        const loadSession = async (): Promise<DialogueSession> => {
+          try {
+            const parsed = JSON.parse(await readFile(sessionPath, "utf8")) as DialogueSession;
+            if (parsed.inputsHash !== inputsHash && typeof other.regenerateBlockIndex !== "number") {
+              fail(`La sesión de diálogo ${sessionId} ya existe con otros inputs; usa un dialogueSessionId nuevo`);
+            }
+            return parsed;
+          } catch (error) {
+            if (error instanceof Error && error.message.includes("ya existe")) throw error;
+            const blocks = packBlocks().map((inputs, index) => ({ index, inputs, status: "pending" as const }));
+            return { version: 1, sessionId, modelId: request.model, inputsHash, blocks, updatedAt: new Date().toISOString() };
+          }
+        };
+        const saveSession = async (session: DialogueSession) => {
+          session.updatedAt = new Date().toISOString();
+          await mkdir(join(directory, "audio", "dialogue"), { recursive: true });
+          const { writeAtomic } = await import("@toonflow/file");
+          await writeAtomic(sessionPath, JSON.stringify(session, null, 2) + "\n");
+        };
+        const session = await loadSession();
+        const regenerateIndex = typeof other.regenerateBlockIndex === "number" ? other.regenerateBlockIndex : undefined;
+        const retryUnknown = other.retryUnknownBlocks === true;
+        const dialogueTimestampsModels = new Set(["eleven_multilingual_v2", "eleven_v3"]);
+        const useTimestamps = dialogueTimestampsModels.has(request.model) && other.withTimestamps !== false;
+        await mkdir(sessionDir, { recursive: true });
+        const previousRequestIds: string[] = session.blocks.filter(b => b.status === "completed" && b.requestId).map(b => b.requestId!);
+        for (const block of session.blocks) {
+          const isRegenerate = regenerateIndex === block.index;
+          if (block.status === "unknown" && !retryUnknown && !isRegenerate) {
+            fail(`Bloque de diálogo ${block.index} en estado unknown (posible cargo sin resultado conocido): no se reenvía automáticamente; revisa la sesión ${sessionId} o usa retryUnknownBlocks explícito`);
+          }
+          if (block.status === "completed" && !isRegenerate) continue;
+          if (regenerateIndex !== undefined && !isRegenerate) continue;
           signal?.throwIfAborted();
-          const result = await client.textToDialogue({
-            inputs: [chunk],
-            modelId: request.model,
-            languageCode: languageCodeFor(request.language ?? profile?.language),
-            outputFormat: outputFormatFor(request),
-            previousRequestIds: requestIds.slice(-3),
-            settings: profile?.settings,
-          });
-          audios.push(result.audio);
-          if (result.requestId) requestIds.push(result.requestId);
+          block.status = "pending";
+          block.error = undefined;
+          try {
+            const { writeAtomic } = await import("@toonflow/file");
+            if (useTimestamps) {
+              const result = await client.textToDialogueWithTimestamps({
+                inputs: block.inputs,
+                modelId: request.model,
+                languageCode: languageCodeFor(request.language ?? profile?.language),
+                outputFormat: outputFormatFor(request),
+                previousRequestIds: previousRequestIds.slice(-3),
+                settings: profile?.settings,
+              });
+              const isWav = result.audio.subarray(0, 4).toString("ascii") === "RIFF";
+              const audioRelative = join("audio", "dialogue", sessionId, `block-${block.index}.${isWav ? "wav" : "mp3"}`);
+              await writeAtomic(join(directory, audioRelative), result.audio);
+              const alignmentRelative = join("audio", "dialogue", sessionId, `block-${block.index}.alignment.json`);
+              await writeAtomic(join(directory, alignmentRelative), JSON.stringify({
+                audioSha256: createHash("sha256").update(result.audio).digest("hex"),
+                kind: "dialogue-block", sessionId, blockIndex: block.index,
+                inputs: block.inputs, modelId: request.model, requestId: result.requestId ?? null,
+                characters: result.alignment.characters, normalizedCharacters: result.alignment.normalizedCharacters ?? null,
+                normalizedText: result.alignment.normalizedText ?? null, voiceSegments: result.voiceSegments,
+              }, null, 2) + "\n");
+              block.audioPath = audioRelative;
+              block.alignmentPath = alignmentRelative;
+              block.requestId = result.requestId;
+            } else {
+              const result = await client.textToDialogue({
+                inputs: block.inputs,
+                modelId: request.model,
+                languageCode: languageCodeFor(request.language ?? profile?.language),
+                outputFormat: outputFormatFor(request),
+                previousRequestIds: previousRequestIds.slice(-3),
+                settings: profile?.settings,
+              });
+              const isWav = result.audio.subarray(0, 4).toString("ascii") === "RIFF";
+              const audioRelative = join("audio", "dialogue", sessionId, `block-${block.index}.${isWav ? "wav" : "mp3"}`);
+              await writeAtomic(join(directory, audioRelative), result.audio);
+              block.audioPath = audioRelative;
+              block.requestId = result.requestId;
+            }
+            block.status = "completed";
+            if (block.requestId) previousRequestIds.push(block.requestId);
+            await saveSession(session);
+            // Checkpoint ANTES de enviar el siguiente bloque facturable.
+            await remember({ elevenLabsDialogueSessionId: sessionId, elevenLabsBlockIndex: block.index, elevenLabsRequestId: block.requestId ?? null, elevenLabsKind: "dialogue" });
+          } catch (error) {
+            const failure = error as { status?: number; message?: string };
+            const isDefinite = typeof failure?.status === "number" && failure.status >= 400 && failure.status < 500;
+            block.status = isDefinite ? "failed" : "unknown";
+            block.error = failure?.message ?? String(error);
+            await saveSession(session).catch(() => undefined);
+            const completed = session.blocks.filter(b => b.status === "completed").map(b => b.index);
+            fail(`Diálogo bloque ${block.index} ${block.status} (${failure?.message ?? String(error)}). Bloques completados preservados: [${completed.join(", ")}] en ${sessionDir}; no se reenvía nada automáticamente`);
+          }
         }
-        await remember({ elevenLabsRequestIds: requestIds, elevenLabsKind: "dialogue" });
-        const joined = directory ? await concatMp3Chunks(directory, audios) : audios[0];
+        const incomplete = session.blocks.filter(b => b.status !== "completed");
+        if (incomplete.length) fail(`Diálogo incompleto: bloques pendientes ${incomplete.map(b => b.index).join(", ")} (sesión ${sessionId})`);
+        const blockAudios: Buffer[] = [];
+        for (const block of session.blocks) blockAudios.push(await readFile(join(directory, block.audioPath!)));
+        await remember({ elevenLabsDialogueSessionId: sessionId, elevenLabsRequestIds: session.blocks.map(b => b.requestId).filter(Boolean), elevenLabsKind: "dialogue" });
+        const joined = await concatMp3Chunks(directory, blockAudios);
         return [{ type: "binary", data: new Uint8Array(joined), mimeType: "audio/mpeg", mediaType: "audio" }];
       }
 
       // Single-speaker TTS.
       const text = request.text;
       if (!text?.trim()) fail("TTS 文本不能为空（text 为实际朗读内容）");
-      const voiceId = profile?.voiceId ?? request.voice;
+      const voiceId = profile?.voiceId ?? request.voice ?? (typeof other.voice === "string" && other.voice ? other.voice : undefined);
       if (!voiceId) fail("TTS 缺少 voice：请在节点中选择音色或通过 voiceProfileId 指定已批准档案");
       const mergedSettings = voiceSettingsSchema.parse({
         ...(profile?.settings ?? {}),
@@ -570,18 +849,106 @@ export function createElevenLabsRuntimeProvider(signal?: AbortSignal, saveTaskDa
       });
       if (result.requestId) await remember({ elevenLabsRequestId: result.requestId, elevenLabsKind: "tts", elevenLabsVoiceId: voiceId, elevenLabsModel: request.model });
       if (result.alignment && directory) {
-        // ACT (§E): 对齐侧车与音频字节绑定保存；采用后可用 elevenLabsAlign 生成标准 timing 文档。
+        // ACT (§D): la alineación oficial (original + normalizada) queda ligada
+        // por hash de audio; tras adoptar el fichero se convierte en timing
+        // canónico sin ninguna llamada pagada adicional.
         const audioHash = createHash("sha256").update(result.audio).digest("hex");
         const sidecarDir = join(directory, "audio", "timings");
         await mkdir(sidecarDir, { recursive: true }).catch(() => undefined);
         await writeFile(join(sidecarDir, `${audioHash.slice(0, 8)}.alignment.json`), JSON.stringify({
-          audioSha256: audioHash, text, modelId: request.model, voiceId, requestId: result.requestId ?? null,
-          characters: result.alignment.characters, normalizedText: result.alignment.normalizedText ?? null,
+          audioSha256: audioHash, kind: "tts", text, normalizedText: result.alignment.normalizedText ?? null,
+          modelId: request.model, voiceId, requestId: result.requestId ?? null,
+          characters: result.alignment.characters,
+          normalizedCharacters: result.alignment.normalizedCharacters ?? null,
         }, null, 2)).catch(() => undefined);
       }
       return [{ type: "binary", data: new Uint8Array(result.audio), mimeType: outputFormatFor(request).startsWith("pcm") ? "audio/wav" : "audio/mpeg", mediaType: "audio" }];
     },
   };
+}
+
+function groupCharactersToWords(characters: { text: string; start: number; end: number }[]): { text: string; start: number; end: number }[] {
+  const words: { text: string; start: number; end: number }[] = [];
+  let current: { text: string; start: number; end: number } | undefined;
+  const flush = () => { if (current) { words.push(current); current = undefined; } };
+  for (const character of characters) {
+    if (/\s/.test(character.text)) { flush(); continue; }
+    if (!current) current = { text: character.text, start: character.start, end: character.end };
+    else { current.text += character.text; current.end = character.end; }
+  }
+  flush();
+  return words;
+}
+
+/** ACT (ELV-1 §D): convierte la alineación ya pagada (sidecar por hash) en el
+ * documento canónico contra el audio adoptado, sin ninguna llamada nueva. */
+export async function timingFromTtsAlignment(workspace: string, audioPath: string): Promise<{ timingPath: string; document: TimingDocument }> {
+  const bytes = await readWorkspaceAudioFile(workspace, audioPath, 1024 * 1024 * 1024);
+  const audioHash = createHash("sha256").update(bytes).digest("hex");
+  const short = audioHash.slice(0, 8);
+  const candidates = [
+    join(workspace, "audio", "timings", `${short}.alignment.json`),
+  ];
+  let sidecar: Record<string, unknown> | undefined;
+  for (const candidate of candidates) {
+    try { sidecar = JSON.parse(await readFile(candidate, "utf8")) as Record<string, unknown>; break; } catch { /* siguiente */ }
+  }
+  if (!sidecar) {
+    const dialogueRoot = join(workspace, "audio", "dialogue");
+    const sessions = await readdir(dialogueRoot).catch(() => [] as string[]);
+    for (const session of sessions) {
+      if (!session.endsWith(".json")) continue;
+      try {
+        const manifest = JSON.parse(await readFile(join(dialogueRoot, session), "utf8")) as { blocks?: { alignmentPath?: string }[] };
+        for (const block of manifest.blocks ?? []) {
+          if (!block.alignmentPath) continue;
+          const parsed = JSON.parse(await readFile(join(workspace, block.alignmentPath), "utf8")) as Record<string, unknown>;
+          if (parsed.audioSha256 === audioHash) { sidecar = parsed; break; }
+        }
+      } catch { /* siguiente sesión */ }
+      if (sidecar) break;
+    }
+  }
+  if (!sidecar) fail(`Sin evidencia de alineación para ${audioPath} (hash ${short}): usa elevenLabsAlign sobre el audio adoptado`, 404);
+  const characters = (sidecar!.characters as { text: string; start: number; end: number }[] | undefined) ?? [];
+  const normalizedCharacters = sidecar!.normalizedCharacters as { text: string; start: number; end: number }[] | null | undefined;
+  const voiceSegments = sidecar!.voiceSegments as { voiceId: string; start: number; end: number; characterStartIndex: number; characterEndIndex: number; dialogueInputIndex: number }[] | undefined;
+  const inputs = sidecar!.inputs as { text: string; voiceId: string }[] | undefined;
+  const document = await buildTimingDocument(workspace, {
+    audioPath,
+    language: undefined,
+    transcriptOriginal: typeof sidecar!.text === "string" ? sidecar!.text : (inputs ?? []).map(i => i.text).join(" "),
+    transcriptNormalized: typeof sidecar!.normalizedText === "string" && sidecar!.normalizedText ? sidecar!.normalizedText : normalizedCharacters?.map(c => c.text).join(""),
+    words: groupCharactersToWords(characters),
+    normalizedWords: normalizedCharacters ? groupCharactersToWords(normalizedCharacters) : undefined,
+    characters: characters.map(c => ({ text: c.text, start: c.start, end: c.end })),
+    segments: voiceSegments?.map(segment => ({
+      speakerId: segment.voiceId,
+      text: inputs?.[segment.dialogueInputIndex]?.text ?? characters.slice(segment.characterStartIndex, segment.characterEndIndex).map(c => c.text).join(""),
+      start: segment.start,
+      end: segment.end,
+    })),
+    source: { type: "elevenlabs-tts-timestamps", modelId: typeof sidecar!.modelId === "string" ? sidecar!.modelId : undefined, providerRequestId: typeof sidecar!.requestId === "string" ? sidecar!.requestId : undefined, verified: true },
+    generator: "toonflow-elevenlabs",
+  });
+  return { timingPath: await writeTimingDocument(workspace, document), document };
+}
+
+let accountProbeCache: { at: number; ok: boolean } | undefined;
+
+/** Sonda de acceso real a cuenta (cacheada): distingue autenticado de no verificado. */
+export async function probeElevenLabsAccount(signal?: AbortSignal): Promise<boolean> {
+  if (accountProbeCache && Date.now() - accountProbeCache.at < 5 * 60_000) return accountProbeCache.ok;
+  if (!isElevenLabsEnabled() || !getElevenLabsConfig().apiKey) return false;
+  try {
+    const client = new ElevenLabsClient({ signal: AbortSignal.any([signal ?? new AbortController().signal, AbortSignal.timeout(8000)]) });
+    await client.getSubscription();
+    accountProbeCache = { at: Date.now(), ok: true };
+    return true;
+  } catch {
+    accountProbeCache = { at: Date.now(), ok: false };
+    return false;
+  }
 }
 
 export function createElevenLabsContext(workspace: string, signal?: AbortSignal): ElevenLabsContext {
@@ -619,6 +986,21 @@ export function createElevenLabsContext(workspace: string, signal?: AbortSignal)
       const result = await transcribeWithElevenLabs(workspace, audioPath, { ...options, signal });
       return { timingPath: result.timingPath, document: result.document };
     },
+    async timingFromTtsAlignment(audioPath) {
+      const result = await timingFromTtsAlignment(workspace, audioPath);
+      return { timingPath: result.timingPath, document: result.document };
+    },
+    async recoverAudio(requestId, outputPath) {
+      const client = new ElevenLabsClient({ signal });
+      const audio = await client.downloadHistoryAudioByRequestId(requestId);
+      const absolute = join(workspace, outputPath);
+      const workspaceReal = await realpath(workspace).catch(() => resolve(workspace));
+      if (!isWithin(workspaceReal, absolute)) fail(`outputPath fuera del workspace: ${outputPath}`, 403);
+      await mkdir(join(workspace, dirname(outputPath)), { recursive: true });
+      const { writeAtomic } = await import("@toonflow/file");
+      await writeAtomic(absolute, audio);
+      return { path: outputPath, bytes: audio.length, requestId };
+    },
     async align(audioPath, transcript) {
       const result = await alignWithElevenLabs(workspace, audioPath, transcript, { signal });
       return { timingPath: result.timingPath, document: result.document };
@@ -633,11 +1015,10 @@ export function createElevenLabsContext(workspace: string, signal?: AbortSignal)
   };
 }
 
-export async function transcribeWithElevenLabs(workspace: string, audioPath: string, options: { modelId?: string; language?: string; signal?: AbortSignal } = {}): Promise<{ timingPath: string; document: TimingDocument }> {
+export async function transcribeWithElevenLabs(workspace: string, audioPath: string, options: { modelId?: string; language?: string; diarize?: boolean; numSpeakers?: number; signal?: AbortSignal } = {}): Promise<{ timingPath: string; document: TimingDocument }> {
   const client = new ElevenLabsClient({ signal: options.signal });
-  const absolute = join(workspace, audioPath);
-  const bytes = await readFile(absolute);
-  const result = await client.speechToText(bytes, audioPath.split("/").pop() ?? "audio.wav", { modelId: options.modelId, languageCode: languageCodeFor(options.language) });
+  const bytes = await readWorkspaceAudioFile(workspace, audioPath, 1024 * 1024 * 1024);
+  const result = await client.speechToText(bytes, audioPath.split("/").pop() ?? "audio.wav", { modelId: options.modelId, languageCode: languageCodeFor(options.language), diarize: options.diarize, numSpeakers: options.numSpeakers });
   const document = await buildTimingDocument(workspace, {
     audioPath,
     language: result.languageCode ?? options.language,
@@ -652,24 +1033,16 @@ export async function transcribeWithElevenLabs(workspace: string, audioPath: str
 export async function alignWithElevenLabs(workspace: string, audioPath: string, transcript: string, options: { signal?: AbortSignal } = {}): Promise<{ timingPath: string; document: TimingDocument }> {
   const client = new ElevenLabsClient({ signal: options.signal });
   const absolute = join(workspace, audioPath);
-  const bytes = await readFile(absolute);
+  const bytes = await readWorkspaceAudioFile(workspace, audioPath, 1024 * 1024 * 1024);
   const result = await client.forcedAlignment(bytes, audioPath.split("/").pop() ?? "audio.wav", transcript);
-  // Agrupar caracteres en palabras por espacios y saltos.
-  const words: { text: string; start: number; end: number; confidence?: number }[] = [];
-  let current: { text: string; start: number; end: number; confidences: number[] } | undefined;
-  const flush = () => { if (current) { words.push({ text: current.text, start: current.start, end: current.end, confidence: current.confidences.length ? current.confidences.reduce((a, b) => a + b, 0) / current.confidences.length : undefined }); current = undefined; } };
-  for (const character of result.characters) {
-    if (/\s/.test(character.text)) { flush(); continue; }
-    if (!current) current = { text: character.text, start: character.start, end: character.end, confidences: [] };
-    else { current.text += character.text; current.end = character.end; }
-    if (character.confidence !== undefined) current.confidences.push(character.confidence);
-  }
-  flush();
+  void absolute;
+  // ACT (ELV-1 §D): se usan las palabras y loss REALES del proveedor, sin
+  // agrupar caracteres ni derivar confianza desde transformaciones no documentadas.
   const document = await buildTimingDocument(workspace, {
     audioPath,
     transcriptOriginal: transcript,
-    words,
-    characters: result.characters.map(c => ({ text: c.text, start: c.start, end: c.end, confidence: c.confidence })),
+    words: result.words.map(w => ({ text: w.text, start: w.start, end: w.end, loss: w.loss })),
+    characters: result.characters.map(c => ({ text: c.text, start: c.start, end: c.end })),
     source: { type: "elevenlabs-forced-alignment", providerRequestId: result.requestId, verified: true },
     generator: "toonflow-elevenlabs",
   });

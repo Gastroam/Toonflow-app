@@ -18,6 +18,7 @@ export const remotionGetProjectSchema = z.strictObject({ project: projectId });
 export const remotionSyncRootSchema = z.strictObject({ project: projectId });
 
 export const remotionRemoveProjectSchema = z.strictObject({
+  force: z.boolean().optional().describe("true elimina aun con referencias externas (canvases/Soundtrack/secuencias)"),
   project: projectId,
   confirm: z.literal(true).describe("必须为 true：明确确认删除该 proyecto（先停 Studio/cancela trabajos; 不可恢复）"),
 });
@@ -36,6 +37,7 @@ export const remotionRenderSchema = z.strictObject({
   quality: z.number().int().min(1).max(100).optional(),
   assetRefs: z.array(z.string().min(1).max(4096)).max(256).optional().describe("Entrada de activos del workspace vinculados a este render (forman parte de su identidad)"),
   timingPath: z.string().min(1).max(4096).optional().describe("Documento de timing canónico a inyectar como prop (sincronización palabra–animación)"),
+  overwrite: z.boolean().optional().describe("true permite sobrescribir un output explícito ya existente (por defecto se protege)"),
 });
 
 export const remotionJobStatusSchema = z.strictObject({

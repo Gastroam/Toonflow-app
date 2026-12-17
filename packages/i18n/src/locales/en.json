@@ -4679,5 +4679,7 @@
   "无日志输出）": "(no log output)",
   "日志读取失败": "Failed to read logs",
   "取消失败": "Cancel failed",
-  "Trusted Host 以当前系统用户的真实权限运行（不会以 root 或自动提权运行），网络与用户文件系统不受限制、环境脱敏不保护凭据文件；仅在确有需要时开启。授权解释器（node/bun/python/bash）等于授权其在该模式边界内执行任意代码。": "Trusted Host runs with the current OS user's real permissions (never as root, never auto-elevated); its network and filesystem are unrestricted and env scrubbing does not protect credential files. Enable only when needed. Authorizing an interpreter (node/bun/python/bash) equals authorizing arbitrary code within that mode's boundary."
+  "Trusted Host 以当前系统用户的真实权限运行（不会以 root 或自动提权运行），网络与用户文件系统不受限制、环境脱敏不保护凭据文件；仅在确有需要时开启。授权解释器（node/bun/python/bash）等于授权其在该模式边界内执行任意代码。": "Trusted Host runs with the current OS user's real permissions (never as root, never auto-elevated); its network and filesystem are unrestricted and env scrubbing does not protect credential files. Enable only when needed. Authorizing an interpreter (node/bun/python/bash) equals authorizing arbitrary code within that mode's boundary.",
+  "语音档案": "Voice profile",
+  "选择档案（可选）": "Select profile (optional)"
 }

@@ -12,8 +12,8 @@
 ## Narración y diálogo
 
 - Narración de un hablante: Audio Generation Node con modelo TTS y `voiceProfileId` (o voice). Prefiere respuestas con timestamps cuando el modelo las soporta: la alineación queda guardada junto al audio.
-- Diálogo multi-hablante: modo explícito `other.dialogueSegments` (lista ordenada de {voz o perfil, texto}). Escenas largas se segmentan por límites del proveedor (≤1800 caracteres por petición) encadenando los requestIds previos para continuidad prosódica; no dividas cada frase en una petición independiente sin necesidad.
-- Reemplazar una sección de diálogo regenera solo esa sección (con los requestIds vecinos como continuidad cuando aplique) y conserva las interpretaciones aprobadas del resto.
+- Diálogo multi-hablante: modo explícito `other.dialogueSegments` (lista ordenada de {voz o perfil, texto}). Las intervenciones se agrupan en **bloques narrativos** de ≤1800 caracteres por petición (endpoint oficial with-timestamps cuando el modelo lo soporta), con sesión persistida en `audio/dialogue/<sessionId>.json`: cada bloque completado guarda audio, alineación, requestId e identidad de hablantes **antes** de enviar el siguiente; un fallo parcial conserva lo completado, un bloque `unknown` (respuesta perdida) jamás se reenvía automáticamente (requiere `retryUnknownBlocks` explícito), y regenerar un bloque (`regenerateBlockIndex` + sesión) no toca los demás.
+- Toda operación facturable (TTS, diálogo, efectos, transcripción, alineación) exige además la autorización de gasto del propietario al lanzar el servidor (`TOONFLOW_ELEVENLABS_AUTHORIZED=1`); la clave configurada por sí sola no autoriza ningún cargo. La alineación de una síntesis ya pagada se convierte a timing canónico sin nueva llamada (`elevenLabsTimingFromTts`, por hash de audio); si no hay evidencia, se falla explícitamente.
 
 ## Efectos de sonido
 

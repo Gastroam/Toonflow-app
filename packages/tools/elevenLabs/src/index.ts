@@ -1,7 +1,7 @@
 import { z } from "zod";
 import type { ToolPlugin } from "@toonflow/tools-scaffold/runtime";
 import {
-  elevenLabsAlignSchema, elevenLabsDiscoverSchema, elevenLabsTranscribeSchema,
+  elevenLabsAlignSchema, elevenLabsDiscoverSchema, elevenLabsRecoverAudioSchema, elevenLabsTimingFromTtsSchema, elevenLabsTranscribeSchema,
   timingExportSchema, voiceProfileIdSchema, voiceProfileSaveSchema,
 } from "./schema";
 
@@ -92,6 +92,26 @@ const plugin: ToolPlugin = {
       execute(_id, params) {
         const request = elevenLabsAlignSchema.parse(params);
         return elevenLabs.align(request.audioPath, request.transcript).then(textResult);
+      },
+    }, {
+      name: "elevenLabsTimingFromTts",
+      label: "TTS 对齐转 timing 文档",
+      description: "把生成时已保存的 TTS/对白块对齐证据（original+normalized）按音频哈希转换为 canonical timing 文档；不需要再次付费对齐调用，找不到证据时明确报错。",
+      parameters: z.toJSONSchema(elevenLabsTimingFromTtsSchema, { io: "input", target: "draft-07" }),
+      promptGuidelines: guidelines,
+      execute(_id, params) {
+        const request = elevenLabsTimingFromTtsSchema.parse(params);
+        return elevenLabs.timingFromTtsAlignment(request.audioPath).then(textResult);
+      },
+    }, {
+      name: "elevenLabsRecoverAudio",
+      label: "按 requestId 恢复音频",
+      description: "仅在已有 requestId（checkpoint 保存）时，通过官方 history 查找并下载已生成音频到指定工作区路径；找不到则明确报错，不重新生成、不重复计费。",
+      parameters: z.toJSONSchema(elevenLabsRecoverAudioSchema, { io: "input", target: "draft-07" }),
+      promptGuidelines: guidelines,
+      execute(_id, params) {
+        const request = elevenLabsRecoverAudioSchema.parse(params);
+        return elevenLabs.recoverAudio(request.requestId, request.outputPath).then(textResult);
       },
     }, {
       name: "timingExportSubtitles",

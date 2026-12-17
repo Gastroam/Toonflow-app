@@ -4642,5 +4642,7 @@
   "无日志输出）": "(sin salida de registro)",
   "日志读取失败": "No se pudieron leer los registros",
   "取消失败": "Cancelación fallida",
-  "Trusted Host 以当前系统用户的真实权限运行（不会以 root 或自动提权运行），网络与用户文件系统不受限制、环境脱敏不保护凭据文件；仅在确有需要时开启。授权解释器（node/bun/python/bash）等于授权其在该模式边界内执行任意代码。": "Trusted Host se ejecuta con los permisos reales del usuario del SO (nunca como root ni con elevación automática); su red y sistema de archivos no están restringidos y la depuración de entorno no protege los archivos de credenciales. Actívalo solo cuando sea necesario. Autorizar un intérprete (node/bun/python/bash) equivale a autorizar código arbitrario dentro de esa frontera."
+  "Trusted Host 以当前系统用户的真实权限运行（不会以 root 或自动提权运行），网络与用户文件系统不受限制、环境脱敏不保护凭据文件；仅在确有需要时开启。授权解释器（node/bun/python/bash）等于授权其在该模式边界内执行任意代码。": "Trusted Host se ejecuta con los permisos reales del usuario del SO (nunca como root ni con elevación automática); su red y sistema de archivos no están restringidos y la depuración de entorno no protege los archivos de credenciales. Actívalo solo cuando sea necesario. Autorizar un intérprete (node/bun/python/bash) equivale a autorizar código arbitrario dentro de esa frontera.",
+  "语音档案": "Perfil de voz",
+  "选择档案（可选）": "Seleccionar perfil (opcional)"
 }

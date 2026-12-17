@@ -66,6 +66,12 @@ const output = opt("--output");
 const kind = opt("--kind", "media");
 const revision = opt("--revision", "dev");
 const inputProps = JSON.parse(opt("--props", "{}"));
+// ACT (ELV-1 §H): un output ya adoptado nunca se sobrescribe en silencio;
+// sin --force el render se declara reutilizado y no se toca el fichero.
+if (existsSync(output) && opt("--force", "false") !== "true") {
+  console.log("OUTPUT-EXISTS " + output);
+  process.exit(0);
+}
 const entryPoint = join(projectDir, "src", "index.ts");
 const bundleDir = join(projectDir, ".remotion-bundle", revision);
 const marker = join(bundleDir, ".toonflow-bundle-marker.json");
@@ -364,7 +370,7 @@ class RemotionManager {
   async render(projectId: string, clipId: string, options: {
     kind?: "media" | "still"; frame?: number; frameRange?: [number, number];
     inputProps?: Record<string, unknown>; outputPath?: string; mode?: NativeExecMode;
-    concurrency?: number; scale?: number; quality?: number; assetRefs?: string[]; timingPath?: string }): Promise<NativeExecJobView> {
+    concurrency?: number; scale?: number; quality?: number; assetRefs?: string[]; timingPath?: string; overwrite?: boolean }): Promise<NativeExecJobView> {
     const manifest = await this.readManifest(projectId);
     const clip = manifest.clips.find(entry => entry.id === clipId);
     if (!clip) throw new Error(`Composición no encontrada en ${projectId}: ${clipId}`);
@@ -402,6 +408,7 @@ class RemotionManager {
     if (options.concurrency) scriptArgs.push("--concurrency", String(options.concurrency));
     if (options.scale) scriptArgs.push("--scale", String(options.scale));
     if (options.quality) scriptArgs.push("--quality", String(options.quality));
+    if (options.overwrite) scriptArgs.push("--force", "true");
     const ctx = createNativeExecContext(this.workspace, true);
     const job = await ctx.start({
       mode: options.mode,
@@ -474,7 +481,7 @@ class RemotionManager {
   // ACT (Carta §8): eliminación con confirmación explícita. Detiene Studio y
   // cancela trabajos del proyecto antes de borrar; la ruta real debe seguir
   // contenida en remotion/ y nunca toca nada fuera del directorio del proyecto.
-  async removeProject(projectId: string, options: { confirm?: boolean } = {}): Promise<{ removed: string }> {
+  async removeProject(projectId: string, options: { confirm?: boolean; force?: boolean } = {}): Promise<{ removed: string }> {
     if (options.confirm !== true) throw new Error(`Eliminar el proyecto Remotion ${projectId} requiere confirmación explícita (confirm: true)`);
     const manifest = await this.readManifest(projectId).catch(() => null);
     if (!manifest) throw new Error(`Proyecto Remotion no encontrado: ${projectId}`);
@@ -489,6 +496,32 @@ class RemotionManager {
       }
     }
     await new Promise(resolvePromise => setTimeout(resolvePromise, 400));
+    // ACT (ELV-1 §H): referencias externas (canvases, cue sheets, secuencias)
+    // al proyecto se reportan antes de cualquier borrado destructivo.
+    if (!options.force) {
+      const needle = `remotion/${projectId}/`;
+      const references: string[] = [];
+      const scan = async (current: string, depth: number): Promise<void> => {
+        if (depth > 6) return;
+        const entries = await readdir(current).catch(() => [] as string[]);
+        for (const entry of entries) {
+          if (entry === "node_modules" || entry === ".toonflow" || entry === ".git") continue;
+          const full = join(current, entry);
+          if (full === dirReal || isWithin(dirReal, full)) continue;
+          const info = await stat(full).catch(() => null);
+          if (!info) continue;
+          if (info.isDirectory()) await scan(full, depth + 1);
+          else if (info.isFile() && info.size <= 2 * 1024 * 1024 && /\.(json|md|ts|tsx)$/.test(entry)) {
+            const content = await readFile(full, "utf8").catch(() => "");
+            if (content.includes(needle)) references.push(relative(this.workspace, full));
+          }
+        }
+      };
+      await scan(resolve(this.workspace), 0);
+      if (references.length) {
+        throw new Error(`El proyecto ${projectId} aún está referenciado por: ${references.join(", ")}. Actualiza esas referencias o usa force:true para eliminarlo igualmente`);
+      }
+    }
     await this.withManifestLock(projectId, async () => {
       await rm(dirReal, { recursive: true, force: true });
       try { await stat(dirReal); throw new Error(`La eliminación no se completó: ${dirReal}`); } catch (error) {

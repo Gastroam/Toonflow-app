@@ -22,6 +22,7 @@ export default router.post("/", validateFields({
   scale: z.number().positive().max(8).optional(),
   quality: z.number().int().min(1).max(100).optional(),
   assetRefs: z.array(z.string().min(1).max(4096)).max(256).optional(),
+  overwrite: z.boolean().optional(),
   timingPath: z.string().min(1).max(4096).optional(),
 }), async (req, res) => {
   u.mcpControl.assertAppRequest(req);
@@ -32,7 +33,7 @@ export default router.post("/", validateFields({
     kind: req.body.kind, frame: req.body.frame, frameRange: req.body.frameRange,
     inputProps: req.body.inputProps, outputPath: req.body.outputPath, mode: req.body.mode,
     concurrency: req.body.concurrency, scale: req.body.scale, quality: req.body.quality,
-    assetRefs: req.body.assetRefs, timingPath: req.body.timingPath,
+    assetRefs: req.body.assetRefs, timingPath: req.body.timingPath, overwrite: req.body.overwrite,
   }));
   res.json(success({ job }, "Remotion 渲染已启动"));
 });

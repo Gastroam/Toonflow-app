@@ -12,7 +12,7 @@ import { beginGeneration, getProviderPrice } from "@/utils/media/billing";
 import { detectMimeType, readPriceReference } from "@/utils/media/priceReference";
 import { modelGateway } from "@/utils/multiTenant/gateway";
 import { cleanupGoogleFlowStaging, createGoogleFlowRuntimeProvider, getGoogleFlowConfig, googleFlowProviderId, googleFlowProviderMetadata, isGoogleFlowEnabled, isGoogleFlowGenerationAuthorized, isGoogleFlowMusicAuthorized, resolveGflowCommand, resolveGoogleFlowPrompt } from "@/utils/media/googleFlow";
-import { createElevenLabsRuntimeProvider, discoverProviderVoices, elevenLabsModels, elevenLabsProviderId, getElevenLabsConfig, isElevenLabsEnabled } from "@/utils/media/elevenLabs";
+import { createElevenLabsRuntimeProvider, discoverProviderVoices, elevenLabsModels, elevenLabsProviderId, getElevenLabsConfig, isElevenLabsEnabled, probeElevenLabsAccount } from "@/utils/media/elevenLabs";
 
 const maxMediaSize = 100 * 1024 * 1024;
 export type MediaGenerationCheckpoint = {
@@ -66,7 +66,9 @@ function providerReadiness(provider: Awaited<ReturnType<typeof listMediaProvider
   if (provider.id === googleFlowProviderId) return isGoogleFlowGenerationAuthorized() ? "ready" : "locked";
   if (provider.id === elevenLabsProviderId) {
     if (!isElevenLabsEnabled()) return "locked";
-    return getElevenLabsConfig().apiKey ? "ready" : "unconfigured";
+    // ACT (ELV-1 §G): clave presente no prueba acceso verificado; la sonda de
+    // suscripción (cacheada) eleva a ready solo tras éxito real.
+    return getElevenLabsConfig().apiKey ? "authUnknown" : "unconfigured";
   }
   if (provider.id === "toonflow") return getAccountProvider() ? "ready" : "unconfigured";
   const rules = Array.isArray(provider.rules) ? provider.rules : [];
@@ -150,6 +152,9 @@ export async function listMediaModels(): Promise<MediaModel[]> {
   const elevenVoices = installedProviders.some(provider => provider.id === elevenLabsProviderId)
     ? await discoverProviderVoices().catch(() => [])
     : undefined;
+  const elevenProbe = elevenVoices !== undefined && isElevenLabsEnabled() && getElevenLabsConfig().apiKey
+    ? await probeElevenLabsAccount().catch(() => false)
+    : undefined;
   // ACT: 模型能力以已安装源码为准，读取目录不请求在线预设；旧源码需更新后才能获得新增能力。
   return installedProviders.filter(provider => (provider.id !== "toonflow" || !!getAccountProvider()) && (provider.id !== googleFlowProviderId || isGoogleFlowEnabled())).flatMap(provider => {
     const readiness = providerReadiness(provider, configurations);
@@ -159,8 +164,12 @@ export async function listMediaModels(): Promise<MediaModel[]> {
         providerId: provider.id, providerLabel: provider.label, modelId: model.id, label: model.label, type: model.type,
         supportsPrice: "supportsPrice" in provider && provider.supportsPrice === true,
         // Flow Music has an independent authorization gate, separate from image/video.
-        readiness: provider.id === googleFlowProviderId && model.type === "audio" ? (musicReadiness ?? "unconfigured") : readiness,
-        rules: model.rules,
+        readiness: provider.id === googleFlowProviderId && model.type === "audio" ? (musicReadiness ?? "unconfigured")
+          : provider.id === elevenLabsProviderId ? (elevenProbe === undefined ? readiness : elevenProbe ? "ready" : "authUnknown")
+          : readiness,
+        rules: provider.id === elevenLabsProviderId && elevenVoices
+          ? (model.rules ?? []).map(rule => rule.field === "voice" ? { ...rule, options: elevenVoices.map(v => ({ label: v.title, value: v.voice })) } : rule)
+          : model.rules,
         mode: model.mode, durationResolutionMap: model.durationResolutionMap, audio: model.audio,
         ...(model.type === "audio" ? { voices: provider.id === elevenLabsProviderId ? (elevenVoices ?? []) : model.voices } : {}),
         ...(model.type === "image" ? {
