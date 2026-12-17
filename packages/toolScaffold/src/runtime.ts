@@ -292,7 +292,7 @@ export interface NativeExecJobView {
 }
 
 export interface NativeExecContext {
-  discover(): Promise<{ enabled: boolean; mode: string; tools: { name: string; path?: string; version?: string; usableInNativeWorkspace?: boolean }[]; isolation?: string }>;
+  discover(opts?: { recheck?: boolean; mode?: NativeExecMode }): Promise<{ enabled: boolean; mode: string; ownerAuthorized?: boolean; executionReady?: boolean; executionBlockers?: string[]; tools: { name: string; path?: string; version?: string; usableInNativeWorkspace?: boolean; visibleInNativeWorkspace?: boolean; authorized?: boolean }[]; isolation?: string; isolationUsable?: boolean }>;
   run(request: NativeExecRequest, signal?: AbortSignal): Promise<{ job: NativeExecJobView; stdoutTail: string; stderrTail: string }>;
   start(request: NativeExecRequest): Promise<NativeExecJobView>;
   status(jobId: string): Promise<{ job: NativeExecJobView; stdoutTail: string; stderrTail: string }>;
@@ -335,10 +335,31 @@ export interface RemotionProjectManifest {
   clips: RemotionClipEntry[];
   renders: RemotionRenderRecord[];
   studio?: { jobId: string; port: number; startedAt: string };
+  managedScripts?: Record<string, string>;
 }
 
 export interface RemotionContext {
-  discover(): Promise<{ nodePath?: string; nodeVersion?: string; remotionVersion: string; isolation?: string; tools: { name: string; path?: string; version?: string; usableInNativeWorkspace?: boolean }[] }>;
+  discover(opts?: { recheck?: boolean; mode?: NativeExecMode }): Promise<{
+    nodePath?: string; nodeVersion?: string; remotionVersion: string; isolation?: string; isolationUsable?: boolean;
+    /** La estación puede crear proyectos (andamiaje) con el agente. */
+    readyToCreateProject: boolean;
+    /** La estación puede instalar dependencias vía ejecución autorizada (Node visible/autorizado + red permitida por política). */
+    readyToInstallDependencies: boolean;
+    /** Existe al menos un proyecto listo para renderizar (o no hay proyectos y la estación está lista). */
+    readyToRender: boolean;
+    /** Bloqueos de estación para renderizar (no incluyen estado por proyecto). */
+    blockers: string[];
+    installBlockers?: string[];
+    projectsWithoutDependencies?: string[];
+    projectReadiness?: { id: string; dependenciesInstalled: boolean; chromiumReady: boolean; managedReady?: boolean; managedScripts?: { file: string; status: string }[]; readyToRender: boolean; blockers: string[] }[];
+    tools: { name: string; path?: string; version?: string; usableInNativeWorkspace?: boolean; visibleInNativeWorkspace?: boolean; authorized?: boolean }[];
+  }>;
+  /** Aprovisiona el Chromium de Remotion del proyecto (única operación que descarga el navegador; requiere red autorizada por política). */
+  provisionBrowser(projectId: string): Promise<NativeExecJobView>;
+  /** Actualiza (con respaldo) los scripts gestionados desactualizados de un proyecto existente; nunca sobrescribe modificaciones del usuario. */
+  updateManagedScripts(projectId: string): Promise<{ projectId: string; updated: string[]; backedUp: string[]; skippedModified: string[]; alreadyCurrent: string[] }>;
+  /** Restaura la última copia de seguridad de los scripts gestionados. */
+  rollbackManagedScripts(projectId: string): Promise<{ projectId: string; restored: string[] }>;
   createProject(request: { id?: string; name?: string }): Promise<RemotionProjectManifest>;
   listProjects(): Promise<{ id: string; name: string; clips: number }[]>;
   getProject(projectId: string): Promise<RemotionProjectManifest & { revision: string; studioRunning?: boolean }>;

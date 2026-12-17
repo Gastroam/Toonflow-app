@@ -31,9 +31,9 @@ const plugin: ToolPlugin = {
       parameters: z.toJSONSchema(nativeEnvironmentSchema, { io: "input", target: "draft-07" }),
       promptGuidelines: guidelines,
       execute(_id, params, signal) {
-        nativeEnvironmentSchema.parse(params);
+        const request = nativeEnvironmentSchema.parse(params);
         signal?.throwIfAborted();
-        return exec.discover().then(textResult);
+        return exec.discover({ recheck: request.recheck === true }).then(textResult);
       },
     }, {
       name: "nativeRun",

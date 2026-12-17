@@ -3,7 +3,7 @@ import type { ToolPlugin } from "@toonflow/tools-scaffold/runtime";
 import {
   assembleSequenceSchema, remotionCreateProjectSchema, remotionDiscoverSchema,
   remotionGetProjectSchema, remotionJobStatusSchema, remotionListProjectsSchema,
-  remotionRemoveProjectSchema, remotionRenderSchema, remotionStudioProjectSchema, remotionStudioStartSchema, remotionSyncRootSchema,
+  remotionManageScriptsSchema, remotionProvisionBrowserSchema, remotionRemoveProjectSchema, remotionRenderSchema, remotionStudioProjectSchema, remotionStudioStartSchema, remotionSyncRootSchema,
 } from "./schema";
 
 const configSchema = z.strictObject({});
@@ -23,6 +23,7 @@ const plugin: ToolPlugin = {
       "组合边界：Remotion clip、Omni/Veo clip 与导入视频是可互换的生产单元；组装只切拼接不重生成。音频后期归 Soundtrack，避免 Remotion 内嵌音频与后期音轨重复。",
       "修订：改一个 clip 只重渲染该 clip；改共享组件后用 remotionGetProject 的 revision 变化识别受影响 clip 并标记旧输出过期，不要静默认删已采用输出。全局时间轴映射到 clip 本地时用全局帧偏移/props，不要假设本地边界即叙事边界。",
       "不要在 ToonFlow 界面上下文执行组合代码；所有执行都在 NEX-1 授权的本地运行时内。缺依赖时用 nativeRun 安装（需所有者授权网络），不要改用全局安装。",
+      "Readiness primero: remotionDiscover separa readyToCreateProject / readyToInstallDependencies / readyToRender (y projectReadiness por proyecto). Si readyToCreateProject=false, detente y reporta los blockers ANTES de crear el proyecto; si readyToInstallDependencies=false, no instales; un proyecto sin dependencias o sin Chromium solo bloquea SU render, no el de un proyecto ya cualificado. No reintentes renders denegados: el preflight falla sin efectos antes de tocar el manifiesto.",
     ];
     return [{
       name: "remotionDiscover",
@@ -31,9 +32,9 @@ const plugin: ToolPlugin = {
       parameters: z.toJSONSchema(remotionDiscoverSchema, { io: "input", target: "draft-07" }),
       promptGuidelines: guidelines,
       execute(_id, params, signal) {
-        remotionDiscoverSchema.parse(params);
+        const request = remotionDiscoverSchema.parse(params);
         signal?.throwIfAborted();
-        return remotion.discover().then(textResult);
+        return remotion.discover({ recheck: request.recheck === true }).then(textResult);
       },
     }, {
       name: "remotionCreateProject",
@@ -112,6 +113,26 @@ const plugin: ToolPlugin = {
       execute(_id, params) {
         const request = remotionJobStatusSchema.parse(params);
         return remotion.cancel(request.jobId, request.project).then(textResult);
+      },
+    }, {
+      name: "remotionProvisionBrowser",
+      label: "配置 Remotion 浏览器",
+      description: "Aprovisionamiento explícito del Chromium del proyecto (única operación que lo descarga; requiere red autorizada por la política del propietario). Los renders normales nunca descargan navegadores.",
+      parameters: z.toJSONSchema(remotionProvisionBrowserSchema, { io: "input", target: "draft-07" }),
+      promptGuidelines: guidelines,
+      execute(_id, params) {
+        const request = remotionProvisionBrowserSchema.parse(params);
+        return remotion.provisionBrowser(request.project).then(textResult);
+      },
+    }, {
+      name: "remotionManageScripts",
+      label: "更新管理脚本",
+      description: "Actualiza o revierte los scripts gestionados por ToonFlow (render.mjs/provision-browser.mjs) de un proyecto existente: con respaldo previo, idempotente, y nunca sobrescribe archivos modificados por el usuario (los reporta como skippedModified).",
+      parameters: z.toJSONSchema(remotionManageScriptsSchema, { io: "input", target: "draft-07" }),
+      promptGuidelines: guidelines,
+      execute(_id, params) {
+        const request = remotionManageScriptsSchema.parse(params);
+        return (request.action === "rollback" ? remotion.rollbackManagedScripts(request.project) : remotion.updateManagedScripts(request.project)).then(textResult);
       },
     }, {
       name: "remotionStudioStart",

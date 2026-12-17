@@ -846,6 +846,35 @@ function scheduleCanvasChange() {
   canvasHistory.record();
 }
 
+// ACT (NEX-REM-1a §G): diagnóstico acotado del freeze — cada 5 s mide la deriva
+// del event-loop (hilo principal saturado), cuenta long-tasks y guardados, y lo
+// envía a /api/diagnostics/heartbeat. Solo números; sin contenido del canvas.
+let diagLongTasks = 0;
+try {
+  const diagObserver = new PerformanceObserver(list => { diagLongTasks += list.getEntries().length; });
+  diagObserver.observe({ entryTypes: ["longtask"] });
+  onScopeDispose(() => diagObserver.disconnect());
+} catch { /* longtask no disponible en este WebView */ }
+let diagLastSaves = saveRevision;
+let diagTimer: ReturnType<typeof setTimeout> | undefined;
+function scheduleDiagnostics() {
+  const startedAt = performance.now();
+  diagTimer = setTimeout(() => {
+    const drift = performance.now() - startedAt - 5000;
+    const saves = saveRevision - diagLastSaves;
+    diagLastSaves = saveRevision;
+    void axios.post("/api/diagnostics/heartbeat", {
+      lagMs: Math.min(Math.max(Math.round(drift), 0), 60_000),
+      longTasks: Math.min(diagLongTasks, 1_000_000),
+      saves: Math.min(Math.max(saves, 0), 1_000_000),
+    }, { headers: { "x-toonflow-workspace": "1" } }).catch(() => undefined);
+    diagLongTasks = 0;
+    scheduleDiagnostics();
+  }, 5000);
+}
+scheduleDiagnostics();
+onScopeDispose(() => { if (diagTimer) clearTimeout(diagTimer); });
+
 const elementSaveWatchers = new Map<Node | Edge, () => void>();
 const nodeRuntimeFields = new Set([
   "data",

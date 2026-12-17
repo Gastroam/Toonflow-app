@@ -122,7 +122,7 @@ class NativeExecutionManager {
   private jobs = new Map<string, NativeExecJobView>();
   private running = new Map<string, RunningJob>();
   private loaded = false;
-  private discoveryCache: { at: number; tools: { name: string; path?: string; version?: string; usableInNativeWorkspace?: boolean }[] } | undefined;
+  private discoveryCache: { at: number; policyHash: string; tools: { name: string; path?: string; version?: string; usableInNativeWorkspace?: boolean; visibleInNativeWorkspace?: boolean; authorized?: boolean }[] } | undefined;
   private bwrapProbe = new Map<string, { path: string; usable: boolean; error?: string }>();
   private persistQueue: Promise<void> = Promise.resolve();
   private shutdownHooked = false;
@@ -230,9 +230,13 @@ class NativeExecutionManager {
 
   // ACT: la sonda ejecuta el perfil completo de aislamiento (binds, unshare*
   // incluida red, /proc, /dev) sobre un `true` real, no una comprobación trivial.
-  private async probeBwrap(workspace: string, policy: NativeExecutionPolicy): Promise<{ path: string; usable: boolean; error?: string } | null> {
-    const cacheKey = workspace;
-    const cached = this.bwrapProbe.get(cacheKey);
+  private async probeBwrap(workspace: string, policy: NativeExecutionPolicy, force = false): Promise<{ path: string; usable: boolean; error?: string } | null> {
+    // ACT (NEX-REM-1a §E): la sonda se cachea por workspace Y hash canónico de
+    // la política; cualquier cambio de política (binds, red, modo) re-sondea.
+    // ACT (NEX-REM-1b §D): force (recheck explícito) ignora la caché incluso
+    // con la política intacta — p. ej. tras reparar AppArmor fuera de la app.
+    const cacheKey = `${workspace}\0${canonicalPolicy(policy)}`;
+    const cached = force ? undefined : this.bwrapProbe.get(cacheKey);
     if (cached) return cached;
     const path = await this.findBwrap();
     if (!path) return null;
@@ -246,6 +250,9 @@ class NativeExecutionManager {
       child.on("close", code => { clearTimeout(timer); resolvePromise(code === 0 ? { usable: true } : { usable: false, error: stderr.trim().split("\n")[0] || `exit ${code}` }); });
     });
     const probe = { path, ...result };
+    // ACT: caché acotada — si crece más allá de 32 entradas se purga entera
+    // (las sondas son baratas frente a una fuga de memoria sin límite).
+    if (this.bwrapProbe.size >= 32) this.bwrapProbe.clear();
     this.bwrapProbe.set(cacheKey, probe);
     return probe;
   }
@@ -710,22 +717,44 @@ class NativeExecutionManager {
     return { stdoutTail: text, stderrTail: "" };
   }
 
+  private classifyForDiscovery(workspaceReal: string | undefined, realPath: string): ExecutableKind {
+    return workspaceReal ? this.classifyExecutable(workspaceReal, realPath) : (systemToolDirs.some(dir => dirname(realPath) === dir) ? "system" : "external");
+  }
+
   private usableInNative(policy: NativeExecutionPolicy, workspaceReal: string | undefined, realPath: string | undefined): boolean {
     if (!realPath) return false;
-    const kind = workspaceReal ? this.classifyExecutable(workspaceReal, realPath) : (systemToolDirs.some(dir => dirname(realPath) === dir) ? "system" : "external");
+    const kind = this.classifyForDiscovery(workspaceReal, realPath);
     if (kind === "system" || kind === "project") return true;
     return policy.additionalBinds.some(bind => isWithin(bind, realPath) || realPath === bind);
   }
 
-  async discover(workspace?: string): Promise<{ enabled: boolean; mode: string; tools: { name: string; path?: string; version?: string; usableInNativeWorkspace?: boolean }[]; isolation: string }> {
+  async discover(workspace?: string, opts?: { recheck?: boolean; mode?: NativeExecMode }): Promise<{ enabled: boolean; mode: string; ownerAuthorized: boolean; executionReady: boolean; executionBlockers: string[]; tools: { name: string; path?: string; version?: string; usableInNativeWorkspace?: boolean; visibleInNativeWorkspace?: boolean; authorized?: boolean }[]; isolation: string; isolationUsable: boolean }> {
     await this.ensureLoaded();
     const policy = readNativeExecutionPolicy();
+    const policyHash = canonicalPolicy(policy);
+    // ACT (NEX-REM-1b §D): el modo evaluado es el SOLICITADO (p. ej. el del
+    // render), no solo el predeterminado; recheck fuerza re-sondeo de bwrap.
+    const effectiveMode = opts?.mode ?? policy.defaultMode;
     let workspaceReal: string | undefined;
     if (workspace) { try { workspaceReal = await realpath(workspace); } catch { workspaceReal = undefined; } }
-    const probe = await this.probeBwrap(workspaceReal ?? this.dataDirectory, policy);
+    const probe = await this.probeBwrap(workspaceReal ?? this.dataDirectory, policy, opts?.recheck === true);
     const isolation = !probe ? "bubblewrap 未安装" : probe.usable ? `bubblewrap 可用 (${probe.path})` : `bubblewrap 不可用: ${probe.error ?? "探活失败"}`;
-    if (this.discoveryCache && Date.now() - this.discoveryCache.at < 60_000 && !workspace) {
-      return { enabled: policy.enabled, mode: policy.defaultMode, tools: this.discoveryCache.tools, isolation };
+    const isolationUsable = probe?.usable ?? false;
+    // ACT (NEX-REM-1a §B): el discovery refleja EXACTAMENTE las mismas puertas
+    // que prepare() aplica al ejecutar (habilitado, autorización positiva del
+    // propietario, modo efectivo y restricción de modo por proyecto, aislamiento
+    // real). Es advisory: la autorización en tiempo de invocación no cambia.
+    const ownerAuthorized = hasPositiveLocalOwnerAuthorization();
+    const grant = workspace ? policy.projectGrants[workspace] : undefined;
+    const executionBlockers: string[] = [];
+    if (!policy.enabled) executionBlockers.push("原生执行未启用");
+    if (!ownerAuthorized) executionBlockers.push("缺少本地所有者授权（仅限桌面端或设置 TOONFLOW_NATIVE_EXECUTION_OWNER=1 的本机启动）");
+    if (effectiveMode === "trustedHost" && !policy.trustedHostEnabled) executionBlockers.push("Trusted Host 未由所有者启用");
+    if (grant?.mode && grant.mode !== effectiveMode) executionBlockers.push("项目已被所有者限定为其他执行模式");
+    if (effectiveMode === "nativeWorkspace" && !isolationUsable) executionBlockers.push(`隔离不可用：${isolation}`);
+    const executionReady = executionBlockers.length === 0;
+    if (!opts?.recheck && this.discoveryCache && Date.now() - this.discoveryCache.at < 60_000 && !workspace && this.discoveryCache.policyHash === policyHash) {
+      return { enabled: policy.enabled, mode: effectiveMode, ownerAuthorized, executionReady, executionBlockers, tools: this.discoveryCache.tools, isolation, isolationUsable };
     }
     const home = homedir();
     const candidates: Record<string, string[]> = {
@@ -741,18 +770,47 @@ class NativeExecutionManager {
       git: ["/usr/bin/git", "/usr/local/bin/git"],
     };
     const pathDirs = (process.env.PATH || "").split(":").filter(Boolean);
-    const tools: { name: string; path?: string; version?: string; usableInNativeWorkspace?: boolean }[] = [];
+    // ACT: Node instalado vía nvm vive bajo HOME (fuera del boundary por defecto);
+    // el discovery debe encontrarlo para poder reportarlo como instalado-pero-no-visible
+    // en vez de «no encontrado». Las versiones nvm se prueban tras PATH.
+    let nvmNodeGuesses: string[] = [];
+    try {
+      const entries = await readdir(join(home, ".nvm", "versions", "node"));
+      // ACT: «default» (alias nvm) primero; el resto por semver descendente real.
+      const semverOf = (name: string) => {
+        if (name === "default") return [Number.MAX_SAFE_INTEGER, 0, 0];
+        const match = name.match(/^v?(\d+)\.(\d+)\.(\d+)/);
+        return match ? [Number(match[1]), Number(match[2]), Number(match[3])] : [0, 0, 0];
+      };
+      const versions = entries.sort((a, b) => {
+        const left = semverOf(a); const right = semverOf(b);
+        for (let index = 0; index < 3; index++) { if (left[index] !== right[index]) return right[index]! - left[index]!; }
+        return b.localeCompare(a);
+      });
+      nvmNodeGuesses = versions.map(version => join(home, ".nvm", "versions", "node", version, "bin", "node"));
+    } catch { /* nvm no presente */ }
+    const tools: { name: string; path?: string; version?: string; usableInNativeWorkspace?: boolean; visibleInNativeWorkspace?: boolean; authorized?: boolean }[] = [];
     for (const [name, guesses] of Object.entries(candidates)) {
       let found: string | undefined;
-      for (const candidate of [...guesses, ...pathDirs.map(dir => join(dir, name))]) {
+      const allGuesses = [...guesses, ...pathDirs.map(dir => join(dir, name)), ...(name === "node" ? nvmNodeGuesses : [])];
+      for (const candidate of allGuesses) {
         try { await access(candidate, constants.X_OK); found = candidate; break; } catch { /* siguiente */ }
       }
-      if (!found) { tools.push({ name, usableInNativeWorkspace: false }); continue; }
+      if (!found) { tools.push({ name, usableInNativeWorkspace: false, visibleInNativeWorkspace: false, authorized: false }); continue; }
       let realFound = found;
       try { realFound = await realpath(found); } catch { /* usa la ruta tal cual */ }
-      const version = await new Promise<string | undefined>(resolvePromise => {
+      const kind = this.classifyForDiscovery(workspaceReal, realFound);
+      const visible = this.usableInNative(policy, workspaceReal, realFound);
+      const authorized = await this.executableAuthorized(policy, workspace ?? "", { path: realFound, kind });
+      // ACT (NEX-REM-1b §C): la sonda ejecuta el binario EN EL HOST; solo los
+      // binarios de sistema (toolchain confiable del SO) se ejecutan aquí.
+      // Proyecto/bind/autorización NO implican confianza para ejecutar sin
+      // restricciones: esos se reportan sin versión verificada (undefined) y
+      // su verificación real ocurre dentro del sandbox al ejecutar.
+      const trustedToProbe = kind === "system";
+      const version = trustedToProbe ? await new Promise<string | undefined>(resolvePromise => {
         const versionArgs = name === "ffmpeg" || name === "ffprobe" ? ["-hide_banner", "-version"] : ["--version"];
-        const child = spawn(found!, versionArgs, { env: { PATH: process.env.PATH || "/usr/bin:/bin" }, windowsHide: true, stdio: ["ignore", "pipe", "pipe"] });
+        const child = spawn(realFound, versionArgs, { env: { PATH: "/usr/bin:/bin" }, windowsHide: true, stdio: ["ignore", "pipe", "pipe"] });
         let out = "";
         let errOut = "";
         const pick = () => out.split("\n").map(l => l.trim()).find(Boolean) ?? errOut.split("\n").map(l => l.trim()).find(Boolean);
@@ -761,11 +819,14 @@ class NativeExecutionManager {
         child.stderr?.on("data", chunk => { errOut += String(chunk); });
         child.on("error", () => { clearTimeout(timer); resolvePromise(undefined); });
         child.on("close", () => { clearTimeout(timer); resolvePromise(pick()); });
+      }) : undefined;
+      tools.push({
+        name, path: found, version, usableInNativeWorkspace: visible, visibleInNativeWorkspace: visible,
+        authorized,
       });
-      tools.push({ name, path: found, version, usableInNativeWorkspace: this.usableInNative(policy, workspaceReal, realFound) });
     }
-    if (!workspace) this.discoveryCache = { at: Date.now(), tools };
-    return { enabled: policy.enabled, mode: policy.defaultMode, tools, isolation };
+    if (!workspace) this.discoveryCache = { at: Date.now(), policyHash, tools };
+    return { enabled: policy.enabled, mode: effectiveMode, ownerAuthorized, executionReady, executionBlockers, tools, isolation, isolationUsable };
   }
 
   private async prepare(workspace: string, request: NativeExecRequest, signal?: AbortSignal): Promise<{ policy: NativeExecutionPolicy; job: NativeExecJobView }> {
@@ -950,7 +1011,7 @@ class NativeExecutionManager {
 
   context(workspace: string): NativeExecContext {
     return {
-      discover: () => this.discover(workspace),
+      discover: opts => this.discover(workspace, opts),
       run: (request, signal) => this.run(workspace, request, signal),
       start: request => this.start(workspace, request),
       status: jobId => this.status(jobId, workspace),

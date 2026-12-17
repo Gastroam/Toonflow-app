@@ -36,6 +36,8 @@ export const nativeJobListSchema = z.strictObject({
   limit: z.number().int().positive().max(200).optional().default(50),
 });
 
-export const nativeEnvironmentSchema = z.strictObject({}).describe("发现本机工具链与版本（只读，不执行项目代码）");
+export const nativeEnvironmentSchema = z.strictObject({
+  recheck: z.boolean().optional().describe("强制重新探活隔离与工具链（忽略缓存；例如修复 AppArmor 后）"),
+}).describe("发现本机工具链与版本（只读，不执行项目代码）");
 
 export type NativeRunRequest = z.infer<typeof nativeRunSchema>;
