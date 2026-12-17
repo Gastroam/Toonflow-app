@@ -512,6 +512,45 @@ export function musicCostDiscrepancy(provenance: Pick<MusicProvenance, "costKnow
     || (provenance.costKnown && provenance.costUnit !== "credits");
 }
 
+const musicTokensPerCredit = 12;
+
+/** Read the Flow Music balance (tokens) through the configured music
+ * profile/home; null when unconfigured, locked out by the tool, or unreadable. */
+async function readMusicBalanceTokens(signal?: AbortSignal): Promise<number | null> {
+  const musicConfig = getGoogleFlowConfig();
+  if (!musicConfig.musicCommand || !musicConfig.musicProfile || !musicConfig.musicHome) return null;
+  try {
+    const result = await withGflowMcp(
+      { spend: false, signal, command: musicConfig.musicCommand, profile: musicConfig.musicProfile, home: musicConfig.musicHome },
+      callTool => callTool("gflow_get_music_credits", {}),
+    );
+    if (result.authenticated !== true) return null;
+    if (typeof result.tokens === "number" && Number.isFinite(result.tokens)) return result.tokens;
+    if (typeof result.credits === "number" && Number.isFinite(result.credits)) return Math.round(result.credits * musicTokensPerCredit);
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+/** GF-MUS-3 (policy B): when the manifest carries no measured cost, confirm the
+ * charge by balance delta instead of assuming the estimate. The upstream
+ * after-read can race the debit posting, so re-read a bounded number of times;
+ * a delta of at least one song's price is the measured cost (ceil to credits,
+ * mirroring upstream _compute_cost). Anything else stays unknown. */
+async function measureMusicDeltaCredits(beforeTokens: number, signal?: AbortSignal): Promise<number | null> {
+  for (const delayMs of [0, 5000, 10000, 15000]) {
+    if (delayMs > 0) await new Promise(resolve => setTimeout(resolve, delayMs));
+    signal?.throwIfAborted();
+    const afterTokens = await readMusicBalanceTokens(signal);
+    if (afterTokens === null) continue;
+    const deltaTokens = beforeTokens - afterTokens;
+    if (deltaTokens >= flowMusicCreditsPerSong * musicTokensPerCredit) return Math.ceil(deltaTokens / musicTokensPerCredit);
+    if (deltaTokens < 0) return null;
+  }
+  return null;
+}
+
 /** Validate the real upstream manifest shape: `sounds` is an ID-indexed object
  * in manifest.json (the MCP report uses an array). No public_url is kept. */
 function validateMusicManifest(manifest: Record<string, unknown> | null, fileBytes: Uint8Array, expectedSeconds: number): MusicProvenance {
@@ -1031,6 +1070,10 @@ export function createGoogleFlowRuntimeProvider(
         if (expectedCost === null || expectedCost !== flowMusicCreditsPerSong || expectedCost > musicMaxCredits) {
           fail("Flow Music 预估费用不符合固定单价或超出音乐积分上限，已拒绝生成", 502);
         }
+        // GF-MUS-3 (policy B): baseline balance before sending, so a manifest
+        // without measured cost can later be reconciled by delta. Absent
+        // (older executables) simply leaves the strict accounting untouched.
+        const balanceBeforeTokens = await readMusicBalanceTokens(signal);
         submitted = true;
         const reply = await withGflowMcp(mcpOptions, callTool => musicCall(callTool, false));
         if (reply.status === "error") {
@@ -1053,8 +1096,13 @@ export function createGoogleFlowRuntimeProvider(
               // success path — a discrepancy stays pending-reconciliation with
               // its evidence conserved, never recoverable as a valid result.
               const discrepancy = musicCostDiscrepancy(chargedProvenance, replySpent, reply.spent_is_lower_bound === true);
-              const known = chargedProvenance.costKnown && replySpent !== null && !discrepancy;
-              const accounting: MusicProvenance = { ...chargedProvenance, costKnown: known, spent: known ? chargedProvenance.spent : null };
+              let known = chargedProvenance.costKnown && replySpent !== null && !discrepancy;
+              let measuredSpent: number | null = null;
+              if (!known && !discrepancy && balanceBeforeTokens !== null) {
+                measuredSpent = await measureMusicDeltaCredits(balanceBeforeTokens, signal).catch(() => null);
+                known = measuredSpent !== null;
+              }
+              const accounting: MusicProvenance = { ...chargedProvenance, costKnown: known, spent: known ? chargedProvenance.spent ?? measuredSpent : null };
               await saveTaskData?.({ stage: discrepancy ? "pending-reconciliation" : "charged-error", mediaType: "audio", stagingId, outFile, model, seconds, musicMaxCredits, musicProvenance: accounting }).catch(() => {});
               fail(`Flow Music 报告错误但本地存在可能已扣费的构图，证据已保留待对账：${errMessage}`, 409);
             }
@@ -1069,11 +1117,22 @@ export function createGoogleFlowRuntimeProvider(
         // is not an ordinary success. Evidence stays in staging + task checkpoint.
         const replySpent = typeof reply.spent === "number" ? reply.spent : null;
         const lowerBound = reply.spent_is_lower_bound === true;
-        const effectiveSpent = provenance.spent ?? replySpent;
+        let effectiveSpent = provenance.spent ?? replySpent;
         // Cross-check MCP report vs manifest (amount, unit, lower-bound condition):
         // any disagreement is a discrepancy, never silently resolved either way.
         const discrepancy = musicCostDiscrepancy(provenance, replySpent, lowerBound);
-        const costKnown = provenance.costKnown && !lowerBound && !discrepancy && effectiveSpent !== null;
+        let costKnown = provenance.costKnown && !lowerBound && !discrepancy && effectiveSpent !== null;
+        // GF-MUS-3 (policy B): manifest without measured cost — confirm by
+        // balance delta measured around the send; the estimate alone never
+        // confirms. A measured delta replaces the unknown, then the same
+        // discrepancy/cap branches below judge it.
+        if (!costKnown && !discrepancy && !provenance.costKnown && balanceBeforeTokens !== null) {
+          const measuredSpent = await measureMusicDeltaCredits(balanceBeforeTokens, signal).catch(() => null);
+          if (measuredSpent !== null) {
+            costKnown = true;
+            effectiveSpent = measuredSpent;
+          }
+        }
         const accounting: MusicProvenance = { ...provenance, costKnown, spent: costKnown ? effectiveSpent : null };
         if (discrepancy) {
           await saveTaskData?.({ stage: "pending-reconciliation", mediaType: "audio", stagingId, outFile, model, seconds, musicMaxCredits, musicProvenance: accounting }).catch(() => {});
@@ -1125,11 +1184,17 @@ export function createGoogleFlowRuntimeProvider(
         const stage = typeof data.stage === "string" ? data.stage : "";
         const savedProvenance = record(data.musicProvenance);
         const cap = typeof data.musicMaxCredits === "number" ? data.musicMaxCredits : undefined;
+        // GF-MUS-3 (policy B): a checkpoint whose spend was confirmed by balance
+        // delta (savedProvenance costKnown with a numeric spent) also recovers
+        // when the manifest itself carries no cost; when both sources state a
+        // cost they must agree, and either stated cost must fit the cap.
+        const savedSpent = typeof savedProvenance.spent === "number" ? savedProvenance.spent : null;
         const pending = stage === "unknown-cost" || stage === "over-cap" || stage === "pending-reconciliation"
-          || savedProvenance.costKnown !== true
-          || recovered.costKnown !== true
-          || recovered.costUnit !== "credits"
-          || (cap !== undefined && (recovered.spent === null || recovered.spent > cap));
+          || (savedProvenance.costKnown !== true && recovered.costKnown !== true)
+          || (savedProvenance.costKnown === true && recovered.costKnown === true && savedSpent !== recovered.spent)
+          || (recovered.costKnown && recovered.costUnit !== "credits")
+          || (cap !== undefined && recovered.costKnown && (recovered.spent === null || recovered.spent > cap))
+          || (cap !== undefined && savedProvenance.costKnown === true && (savedSpent === null || savedSpent > cap));
         if (pending) {
           fail("Flow Music 结果处于待对账状态（消费未知、超预算或报告不一致），已保留本地证据且不自动恢复为成功；请先核对用量后处置", 409, "MEDIA_TASK_FAILED");
         }
