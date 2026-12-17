@@ -10,6 +10,7 @@ import { z } from "zod";
 import { error, errorFromCause, success } from "@/lib/responseFormat";
 import conf from "@/utils/conf";
 import { generateMedia, isMediaNotSubmitted, type MediaGenerationCheckpoint } from "@/utils/media/generation";
+import { reconcileFlowMusicAccounting } from "@/utils/media/googleFlow";
 import { lockWorkspaceFiles, resolveWorkspacePath } from "@/utils/workspace/files";
 import { modelGateway } from "@/utils/multiTenant/gateway";
 import { readPriceReference } from "@/utils/media/priceReference";
@@ -559,6 +560,73 @@ export async function cancel(cwd: string, taskIds: string[], owner?: AuthIdentit
       await releaseCharge(task);
     });
   }));
+}
+
+// ACT (GF-MUS-4b §A/E): adopción explícita, por el propietario, de una
+// composición Flow Music válida cuyo cargo sigue desconocido. Marca el flag
+// en el checkpoint y relanza la MISMA tarea en modo resume: el pipeline
+// adopta el asset ya generado (nunca se crea otra solicitud al proveedor) y
+// el estado contable permanece pending-reconciliation con spent=null.
+// Idempotente: si la tarea ya succeeded, no se relanza nada.
+export async function adoptPendingMusic(cwd: string, taskIds: string[], owner?: AuthIdentity | null) {
+  requireOwner(owner);
+  cwd = await realpath(cwd);
+  const results: { taskId: string; files: GeneratedMedia[] }[] = [];
+  for (const taskId of taskIds) {
+    const key = taskPath(cwd, taskId);
+    const already = await locked(key, async () => {
+      const task = await load(cwd, taskId, key, owner);
+      if (!task) invalid("生成任务不存在", 404);
+      if (task.persistenceError) await persist(task);
+      await reconcileCharge(task);
+      if (task.record.state === "succeeded") return task.record.result?.data ?? [];
+      if (task.active) invalid("任务正在运行，不能重复adoptar", 409);
+      const data = task.record.checkpoint.providerData;
+      const provenance = data && typeof data === "object" && !Array.isArray(data) ? (data.musicProvenance as Record<string, unknown> | undefined) : undefined;
+      if (task.record.mediaType !== "audio" || !data || data.model !== "flow-music" || data.stage !== "unknown-cost"
+        || typeof data.stagingId !== "string" || !data.stagingId || provenance?.costKnown === true) {
+        invalid("该任务不是可按待对账采用的 Flow Music 任务（仅 unknown-cost 且已交付音频可采用）", 409);
+      }
+      task.record.checkpoint.providerData = {
+        ...data,
+        ownerAdoptedPending: true,
+        ownerAdoptedAt: new Date().toISOString(),
+        musicProvenance: { ...(provenance ?? {}), costKnown: false, spent: null, accountingStatus: "pending-reconciliation" },
+      };
+      await persist(task);
+      await launch(task, true);
+      return undefined;
+    });
+    const files = already ?? await wait(cwd, taskId, owner);
+    results.push({ taskId, files });
+  }
+  return results;
+}
+
+// ACT (GF-MUS-4b §D): reconciliación posterior sin regenerar. Lee el saldo
+// actual, lo compara con la línea base persistida si existe y registra la
+// lectura; solo cierra con delta exacto. Nunca atribuye deltas ambiguos.
+export async function reconcileMusic(cwd: string, taskIds: string[], owner?: AuthIdentity | null) {
+  requireOwner(owner);
+  cwd = await realpath(cwd);
+  const results: { taskId: string; reconciled: boolean; currentTokens: number | null; deltaTokens: number | null; note: string; providerData: Record<string, unknown> }[] = [];
+  for (const taskId of taskIds) {
+    const key = taskPath(cwd, taskId);
+    results.push(await locked(key, async () => {
+      const task = await load(cwd, taskId, key, owner);
+      if (!task) invalid("生成任务不存在", 404);
+      if (task.persistenceError) await persist(task);
+      const data = task.record.checkpoint.providerData;
+      if (!data || data.model !== "flow-music" || typeof data.stagingId !== "string" || !data.stagingId) {
+        invalid("该任务不是 Flow Music 任务，无法对账", 409);
+      }
+      const outcome = await reconcileFlowMusicAccounting(data as Record<string, unknown>);
+      task.record.checkpoint.providerData = outcome.providerData as ProviderTaskData;
+      await persist(task);
+      return { taskId, reconciled: outcome.reconciled, currentTokens: outcome.currentTokens, deltaTokens: outcome.deltaTokens, note: outcome.note, providerData: outcome.providerData };
+    }));
+  }
+  return results;
 }
 
 export async function wait(cwd: string, taskId: string, owner?: AuthIdentity | null, signal?: AbortSignal): Promise<GeneratedMedia[]> {

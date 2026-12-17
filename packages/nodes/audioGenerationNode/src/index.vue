@@ -54,7 +54,7 @@
             <el-button
               class="sendButton"
               :icon="running ? IconPlayerStop : IconArrowUp"
-              :disabled="costBlocked || cancelling || deleting || uploading || transcribing || actions?.processing || (!generating && !pendingRecovery && (!generationPrompt || !selectedModel))"
+              :disabled="costBlocked || cancelling || deleting || uploading || transcribing || actions?.processing || (musicPendingRecovery && !musicRecoveryDismissed && !outputFile) || (!generating && !pendingRecovery && (!generationPrompt || !selectedModel))"
               :title="running ? '停止生成' : pendingRecovery ? '复查任务' : '生成音频'"
               :aria-label="running ? '停止生成' : pendingRecovery ? '复查任务' : '生成音频'"
               @click="running ? generationState.cancel().catch(error => showNodeError(error, '停止生成失败')) : startGeneration().catch(error => showNodeError(error, '音频生成失败'))" />
@@ -64,6 +64,23 @@
           <span>目标时长 {{ musicTargetSeconds }}s · 预计 5 音乐积分 · 预算 {{ musicBudgetCredits }} · 输出 MP3</span>
           <span>时长由本地裁剪/循环适配完整构图得到；公开 URL 同意仅在供应商设置中由所有者开启。</span>
         </div>
+        <div v-if="musicPendingRecovery && !musicRecoveryDismissed" class="musicRecovery">
+          <span>{{ translate('音频已生成，费用待确认。可直接采用已生成的音频，无需重新生成。') }}</span>
+          <div class="musicRecoveryActions">
+            <el-button size="small" :loading="musicAction === 'adopt'" :disabled="busy || !!outputFile" @click.stop="adoptPendingMusicCharge">{{ translate('采用音频 — 费用待确认') }}</el-button>
+            <el-button size="small" :loading="musicAction === 'reconcile'" :disabled="busy" @click.stop="reconcileMusicChargeAction">{{ translate('对账费用') }}</el-button>
+            <el-button size="small" @click.stop="musicEvidenceOpen = !musicEvidenceOpen">{{ translate('查看证据') }}</el-button>
+            <el-button size="small" text @click.stop="musicRecoveryDismissed = true">{{ translate('保留以待后续处理') }}</el-button>
+          </div>
+          <dl v-if="musicEvidenceOpen && musicSavedTask?.providerData" class="musicEvidence">
+            <div><dt>stagingId</dt><dd>{{ String(musicSavedTask.providerData.stagingId ?? "—") }}</dd></div>
+            <div><dt>SHA-256</dt><dd>{{ String(musicProvenance.sha256 ?? "—") }}</dd></div>
+            <div><dt>{{ translate('预计费用（Flow Music 积分）') }}</dt><dd>{{ musicProvenance.estimatedCost ?? "—" }}</dd></div>
+            <div><dt>{{ translate('实际费用') }}</dt><dd>{{ musicProvenance.spent ?? translate('未知（待对账）') }}</dd></div>
+            <div><dt>{{ translate('发送前余额（Flow Music 积分）') }}</dt><dd>{{ musicEvidence.balanceBeforeAt ? `${Number(musicEvidence.balanceBeforeTokens ?? 0) / 12} (${String(musicEvidence.balanceBeforeAt)})` : translate('未保存') }}</dd></div>
+            <div><dt>{{ translate('记账状态') }}</dt><dd>{{ String(musicProvenance.accountingStatus ?? musicSavedTask.providerData.stage ?? "—") }}</dd></div>
+          </dl>
+        </div>
       </el-card>
     </template>
   </nodeSkeleton>
@@ -72,7 +89,8 @@
 
 <script setup lang="ts">
 import { computed, onMounted, onScopeDispose, ref, shallowRef, watch } from "vue";
-import { ElButton, ElCard, ElOption, ElOptionGroup } from "element-plus";
+import { ElButton, ElCard, ElMessage, ElOption, ElOptionGroup } from "element-plus";
+import { translate } from "@toonflow/i18n/vue";
 import { IconArrowUp, IconGauge, IconMusicBolt, IconPlayerStop, IconScissors, IconTransfer, IconTextRecognition } from "@tabler/icons-vue";
 import { findNodeModel, getNodeModelIdentity, getNodeModelKey, isTypeCompatible, nodeSkeleton, nodeTools, useNode, useNodeInputs, useNodeModelMemory, useNodeModelSelection, z, type NodeAudioRequest, type NodeHandle, type NodeInputValue, type NodeMediaModel } from "@toonflow/nodes-scaffold/runtime";
 import { groupNodeModels } from "@toonflow/node-shared/groupNodeModels";
@@ -146,6 +164,72 @@ watch(() => selectedModel.value?.providerId, async providerId => {
 });
 const musicTargetSeconds = computed(() => typeof data.value.other?.seconds === "number" ? data.value.other.seconds : 30);
 const musicBudgetCredits = computed(() => typeof data.value.other?.musicMaxCredits === "number" ? data.value.other.musicMaxCredits : "—");
+// ACT (GF-MUS-4b §F): composición Flow Music ya generada con cargo pendiente.
+// Se ofrece adoptarla sin regenerar; mientras no haya salida adoptada, el
+// botón principal de generación no se presenta como solución.
+const musicSavedTask = computed(() => (node.data as { mediaTask?: { taskId?: string; directory?: string; state?: string; providerData?: Record<string, unknown> } }).mediaTask);
+const musicProvenance = computed(() => (musicSavedTask.value?.providerData?.musicProvenance ?? {}) as Record<string, unknown>);
+const musicEvidence = computed(() => (musicSavedTask.value?.providerData?.accountingEvidence ?? {}) as Record<string, unknown>);
+const musicPendingRecovery = computed(() => {
+  const providerData = musicSavedTask.value?.providerData;
+  return !!providerData && providerData.model === "flow-music"
+    && (providerData.stage === "unknown-cost" || providerData.stage === "adopted-pending-reconciliation");
+});
+const musicRecoveryDismissed = ref(false);
+const musicEvidenceOpen = ref(false);
+const musicAction = ref<"adopt" | "reconcile" | null>(null);
+
+async function postMusicTaskAction(action: "adoptPending" | "reconcile") {
+  const task = musicSavedTask.value;
+  if (!task?.taskId || !task.directory) throw new Error(translate('Flow Music 任务不存在'));
+  const response = await fetch(`/api/ai/media/tasks/${action}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "x-toonflow-workspace": "1" },
+    body: JSON.stringify({ directory: task.directory, taskIds: [task.taskId] }),
+  });
+  const body = await response.json().catch(() => null) as { code?: number; data?: unknown; message?: string } | null;
+  if (!response.ok || body?.code !== 200) throw new Error(body?.message || response.statusText);
+  return body.data;
+}
+
+async function adoptPendingMusicCharge() {
+  if (musicAction.value || busy.value) return;
+  musicAction.value = "adopt";
+  try {
+    const data = await postMusicTaskAction("adoptPending") as { files?: { path: string; mimeType: string }[] }[] | undefined;
+    const file = data?.[0]?.files?.[0];
+    if (!file) throw new Error(translate('音频采用后未返回文件'));
+    outputs.value.audio = { dataType: "AUDIO", value: { url: file.path, mimeType: file.mimeType } };
+    const task = (node.data as { mediaTask?: Record<string, unknown> }).mediaTask;
+    if (task) {
+      task.state = "succeeded";
+      const providerData = (task.providerData ?? {}) as Record<string, unknown>;
+      task.providerData = { ...providerData, stage: "adopted-pending-reconciliation" };
+    }
+    ElMessage.success(translate('音频已采用，费用仍待确认'));
+  } catch (error) {
+    showNodeError(error, translate('采用音频失败'));
+  } finally {
+    musicAction.value = null;
+  }
+}
+
+async function reconcileMusicChargeAction() {
+  if (musicAction.value || busy.value) return;
+  musicAction.value = "reconcile";
+  try {
+    const data = await postMusicTaskAction("reconcile") as { reconciled?: boolean; note?: string; providerData?: Record<string, unknown> }[] | undefined;
+    const result = data?.[0];
+    const task = (node.data as { mediaTask?: Record<string, unknown> }).mediaTask;
+    if (task && result?.providerData) task.providerData = result.providerData;
+    if (result?.reconciled) ElMessage.success(result.note || translate('费用已对账'));
+    else ElMessage.warning(result?.note || translate('费用仍待确认'));
+  } catch (error) {
+    showNodeError(error, translate('对账失败'));
+  } finally {
+    musicAction.value = null;
+  }
+}
 // ACT: Flow Music tiene precio fijo por canción; al seleccionar el modelo se
 // prefiere el tope mínimo (5) y la duración de referencia (30s) como valores
 // visibles y editables, en vez de exigir teclearlos para un primer uso.
@@ -409,6 +493,39 @@ nodeTools.register({
     color: var(--el-text-color-secondary);
     font-size: 11px;
     line-height: 16px;
+  }
+  .musicRecovery {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 8px;
+    padding: 8px;
+    border: 1px solid var(--el-border-color);
+    border-radius: 6px;
+    color: var(--el-text-color-regular);
+    font-size: 11px;
+    line-height: 16px;
+  }
+  .musicRecoveryActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .musicEvidence {
+    margin: 0;
+    color: var(--el-text-color-secondary);
+    div {
+      display: flex;
+      gap: 8px;
+    }
+    dt {
+      flex-shrink: 0;
+    }
+    dd {
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
   }
 
   .promptFooter {
