@@ -55,6 +55,10 @@ export default router.put("/", validateFields({ expectedRevision: z.number().int
     if (!nextAccount?.token || nextAccount.token !== previousAccount?.token) settings.toonflowProvider = null;
     // 开关只由超管接口修改；保存时读取最新值，避免其他页面的旧快照覆盖。
     settings.multiTenantEnabled = u.multiTenant.isEnabled();
+    // ACT (NEX-1a): la política de ejecución nativa solo la modifica su ruta
+    // dedicada; un guardado genérico de ajustes jamás la crea, restaura ni borra.
+    if (previousSettings.nativeExecution === undefined) delete settings.nativeExecution;
+    else settings.nativeExecution = previousSettings.nativeExecution;
     u.conf.set("settings", settings);
     await u.mcpRuntime.reloadMcpRuntime();
     return { customProviders: settings.customProviders ?? [], mediaProviderConfigs: settings.mediaProviderConfigs ?? {}, toonflowProvider: settings.toonflowProvider ?? null,

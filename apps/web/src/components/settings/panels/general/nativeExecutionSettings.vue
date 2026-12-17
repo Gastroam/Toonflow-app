@@ -20,7 +20,7 @@
           <el-option label="Trusted Host（真实用户权限）" value="trustedHost" />
         </el-select>
       </div>
-      <p class="description">Trusted Host 以当前系统用户的真实权限运行（不会以 root 或自动提权运行），仅在确有需要时开启。</p>
+      <p class="description">Trusted Host 以当前系统用户的真实权限运行（不会以 root 或自动提权运行），网络与用户文件系统不受限制、环境脱敏不保护凭据文件；仅在确有需要时开启。授权解释器（node/bun/python/bash）等于授权其在该模式边界内执行任意代码。</p>
       <div class="nativeRow">
         <span>允许 Trusted Host</span>
         <el-switch v-model="policy.trustedHostEnabled" aria-label="允许 Trusted Host" @change="save" />

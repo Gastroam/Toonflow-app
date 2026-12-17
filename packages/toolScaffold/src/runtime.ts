@@ -277,12 +277,20 @@ export interface NativeExecJobView {
   durationMs?: number;
   logBytes: number;
   allowNetwork: boolean;
+  /** 真实解析后的可执行文件路径与分类（system/userHome/project/external）。 */
+  executablePath?: string;
+  executableKind?: "system" | "userHome" | "project" | "external";
+  /** Trusted Host 模式不限制网络，此标志如实标注（并非保护）。 */
+  networkUnrestricted?: boolean;
+  /** Unidad scope de systemd que contiene el árbol (frontera de terminación), si aplica. */
+  scopeUnit?: string;
+  persistError?: string;
   outputs: { path: string; exists: boolean; size?: number }[];
   error?: string;
 }
 
 export interface NativeExecContext {
-  discover(): Promise<{ enabled: boolean; mode: string; tools: { name: string; path?: string; version?: string }[]; isolation?: string }>;
+  discover(): Promise<{ enabled: boolean; mode: string; tools: { name: string; path?: string; version?: string; usableInNativeWorkspace?: boolean }[]; isolation?: string }>;
   run(request: NativeExecRequest, signal?: AbortSignal): Promise<{ job: NativeExecJobView; stdoutTail: string; stderrTail: string }>;
   start(request: NativeExecRequest): Promise<NativeExecJobView>;
   status(jobId: string): Promise<{ job: NativeExecJobView; stdoutTail: string; stderrTail: string }>;

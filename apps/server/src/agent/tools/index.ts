@@ -131,8 +131,14 @@ export function createAgentToolContext(cwd: string, config: Record<string, unkno
     browser: createBrowserContext(cwd),
     // ACT: OHOS 使用禁用 WASM 的嵌入式 Node，无法启动当前沙盒子进程。
     sandbox: workspaceAvailable && getRuntimePlatform().os !== "ohos" ? createSandboxContext({ files, resolvePath }) : undefined,
-    // ACT: NEX-1 有硬性运行边界：远程/多租户模式不提供原生执行上下文，工具插件据此不注册任何原生工具。
-    nativeExec: workspaceAvailable && !modelGateway.enabled() ? createNativeExecContext(cwd, true) : undefined,
+    // ACT (NEX-1a): 硬性运行边界多重校验——仅无 modelGateway 不足以证明本地：
+    // 还需未启用多租户、非 root_euid、非 ohos；任一不满足则不提供原生上下文，
+    // 插件不注册任何原生工具。精确策略在每次执行前由宿主复核。
+    nativeExec: workspaceAvailable && !modelGateway.enabled()
+      && (conf.get("settings", {}) as Record<string, unknown>).multiTenantEnabled !== true
+      && (typeof process.geteuid !== "function" || process.geteuid() !== 0)
+      && getRuntimePlatform().os !== "ohos"
+      ? createNativeExecContext(cwd, true) : undefined,
     asr: {
       async transcribe(path, options = {}) {
         requireWorkspace();

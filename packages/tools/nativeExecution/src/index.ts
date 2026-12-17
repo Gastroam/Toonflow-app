@@ -19,7 +19,8 @@ const plugin: ToolPlugin = {
     const guidelines = [
       "执行路由：技能附带 JS/Python 脚本验证→sandbox；媒体处理→ffmpeg/ffprobe 专用工具；真实本地程序/构建/长 render → nativeRun/nativeJobStart；外部服务→MCP；系统其余操作不要绕过这些工具。",
       "先用 nativeEnvironment 发现真实工具链与版本，不要假设 bun/node/python/ffmpeg 路径。结构化执行用 command+args；只有明确需要 shell 语法时才用 shellScript（需所有者 allowShell）。",
-      "Native Workspace（bwrap）是真实隔离：仅工作区文件可见、无网络（除非策略授权）、环境已脱敏；需要工作区外二进制时先用 list/status 报错信息报告所有者处理（additionalBinds/trustedExecutables/trustedHost），不要试图绕过。",
+      "Native Workspace（bwrap）是真实隔离：仅工作区文件可见、无网络（除非策略授权）、环境已脱敏；需要工作区外二进制时先用 list/status 报错信息报告所有者处理（additionalBinds/trustedExecutables/trustedHost），不要试图绕过。basename 授权只对系统工具链生效；解释器（node/bun/python/bash）一旦获授权即可在该模式边界内执行任意代码，请把解释器授权理解为代码执行授权。",
+      "Trusted Host 以当前系统用户真实权限运行：其网络与文件系统访问不受限制（allowNetwork=false 在该模式不是保护），环境脱敏也不保护用户可读的凭据文件；仅在所有者显式启用后使用，jobs 会标记 networkUnrestricted。",
       "长任务用 nativeJobStart 后轮询 nativeJobStatus/nativeJobLogs（分页读取，禁止一次读取日志全文）；结果未知（interrupted）时不要自动重跑，先核对供应商/文件系统状态。",
       "outputs 声明期望产物，结束时由宿主校验真实存在与大小；再用既有节点/资产工具把产物连入 canvas（如 Soundtrack 节点），不要直接编辑 canvas JSON。",
     ];

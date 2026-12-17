@@ -1,5 +1,6 @@
 import { resolve } from "node:path";
 import { createApp } from "./app";
+import { shutdownNativeExecution } from "./utils/nativeExecution/manager";
 import config from "../../../electrobun.config";
 
 const startTime = Date.now();
@@ -39,6 +40,8 @@ const server = app.listen(realPort, async (error?: Error) => {
 async function shutdown() {
   server.close();
   await stopAutomations();
+  // NEX-1a: cierre ordenado de la ejecución nativa (sin huérfanos de render).
+  await shutdownNativeExecution().catch(error => console.error("原生执行关闭失败：", error));
   process.exit(0);
 }
 process.once("SIGINT", shutdown);
