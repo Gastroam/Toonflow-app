@@ -1,56 +1,56 @@
 <template>
-  <nodeSkeleton v-bind="nodeProps" :processing="busy" :topVisible="node.selected && !busy" topWidth="max-content">
+  <nodeSkeleton
+    v-bind="nodeProps"
+    :titleDetail="resolution"
+    :processing="busy"
+    :topVisible="node.selected && !busy"
+    topWidth="max-content"
+    :downloadUrl="previewUrl"
+    :downloadName="outputFile?.url.split(/[\\/]/).at(-1)"
+    :mediaAspect="previewUrl ? mediaAspect : 0"
+    @fullscreen="player?.enterFullscreen()">
     <template #topActions>
       <el-button :icon="IconPlayerPlay" text :title="t`组装序列`" :aria-label="t`组装序列`" :disabled="busy || !data.clips.length" @click.stop="startAssemble">{{ t`组装` }}</el-button>
       <el-button v-if="busy && activeJobId" :icon="IconPlayerStop" text :title="t`取消组装`" :aria-label="t`取消组装`" @click.stop="cancelActive">{{ t`取消` }}</el-button>
+      <el-button :icon="IconPlus" text :disabled="busy" :title="t`接收已连接输入`" :aria-label="t`接收已连接输入`" @click.stop="adoptInputs">{{ t`接收输入` }}</el-button>
     </template>
-    <div class="sequenceContent nopan" :inert="busy">
-      <div class="sequenceMeta">
-        <span>{{ data.clips.length }} clips · {{ totalSeconds.toFixed(1) }}s</span>
-        <el-button size="small" text :icon="IconPlus" :title="t`接收已连接输入`" :aria-label="t`接收已连接输入`" @click.stop="adoptInputs">{{ t`接收输入` }}</el-button>
+    <template #topRightActions>
+      <el-dropdown trigger="click" placement="bottom-end" :disabled="busy || !player?.ready || player?.capturing" @command="player?.captureFrame($event)">
+        <el-button :icon="IconPhotoScan" :loading="player?.capturing" :disabled="busy || !player?.ready || player?.capturing" text :title="t`截取视频帧`" :aria-label="t`截取视频帧`" />
+        <template #dropdown>
+          <el-dropdown-menu>
+            <el-dropdown-item command="current" :icon="IconPhotoScan">截取当前帧</el-dropdown-item>
+            <el-dropdown-item command="first" :icon="IconPlayerSkipBack">截取首帧</el-dropdown-item>
+            <el-dropdown-item command="last" :icon="IconPlayerSkipForward">截取尾帧</el-dropdown-item>
+          </el-dropdown-menu>
+        </template>
+      </el-dropdown>
+    </template>
+    <mediaNodePreview v-model:resolution="resolution" :src="previewUrl" class="videoContent nopan">
+      <videoPlayer
+        v-if="previewUrl"
+        :key="previewUrl"
+        ref="player"
+        :src="previewUrl"
+        preload="metadata"
+        @loadedmetadata="resizeVideo" />
+      <div v-else class="videoEmpty" role="img" aria-label="暂无组装视频">
+        <IconLayoutGrid :size="48" stroke="1.25" aria-hidden="true" />
       </div>
-      <div v-for="(clip, index) in data.clips" :key="index" class="clipRow">
-        <el-tag size="small">{{ index + 1 }}</el-tag>
-        <span class="clipPath">{{ clip.path }}</span>
-        <el-input-number v-model="clip.trimStartSeconds" size="small" :min="0" :step="0.1" controlsPosition="right" placeholder="in" :aria-label="t`入点`" />
-        <el-input-number v-model="clip.trimEndSeconds" size="small" :min="0" :step="0.1" controlsPosition="right" placeholder="out" :aria-label="t`出点`" />
-        <el-button size="small" text :icon="IconArrowUp" :disabled="index === 0" @click.stop="moveClip(index, -1)" />
-        <el-button size="small" text :icon="IconArrowDown" :disabled="index === data.clips.length - 1" @click.stop="moveClip(index, 1)" />
-        <el-button size="small" text type="danger" :icon="IconTrash" @click.stop="data.clips.splice(index, 1)" />
+      <div v-if="busy" class="renderProgress nopan" role="status">
+        <el-progress :percentage="progress" :showText="false" />
+        <span v-if="statusText">{{ statusText }}</span>
       </div>
-      <el-input v-model="data.outputPath" size="small" :aria-label="t`输出路径`" />
-      <div class="clipRow">
-        <el-input-number v-model="data.width" size="small" :min="16" :step="2" controlsPosition="right" placeholder="W" :aria-label="t`宽度`" />
-        <el-input-number v-model="data.height" size="small" :min="16" :step="2" controlsPosition="right" placeholder="H" :aria-label="t`高度`" />
-        <el-input-number v-model="data.fps" size="small" :min="1" :step="1" controlsPosition="right" placeholder="fps" :aria-label="t`帧率`" />
-        <el-select v-model="data.transition" size="small" :aria-label="t`转场`" style="flex: 1">
-          <el-option label="cut" value="cut" />
-          <el-option label="xfade" value="xfade" />
-        </el-select>
-        <el-select v-model="data.audioPolicy" size="small" :aria-label="t`音频策略`" style="flex: 1">
-          <el-option :label="t`保留源音频`" value="retain" />
-          <el-option :label="t`静音`" value="mute" />
-          <el-option :label="t`音频分离`" value="separate" />
-        </el-select>
-      </div>
-      <div class="renderRow">
-        <el-button size="small" type="primary" :loading="busy" :disabled="busy || !data.clips.length" @click.stop="startAssemble">{{ t`组装序列` }}</el-button>
-        <el-select v-model="data.mode" size="small" :aria-label="t`执行模式`" style="flex: 1">
-          <el-option :label="t`Native Workspace`" value="nativeWorkspace" />
-          <el-option :label="t`Trusted Host`" value="trustedHost" />
-        </el-select>
-      </div>
-      <el-progress v-if="busy" :percentage="progress" />
-      <div v-if="statusText" class="statusText">{{ statusText }}</div>
-      <div v-if="errorText" class="renderError">{{ errorText }}</div>
-    </div>
+    </mediaNodePreview>
   </nodeSkeleton>
 </template>
 
 <script setup lang="ts">
-import { computed, onScopeDispose, ref, shallowRef } from "vue";
-import { ElButton, ElInput, ElInputNumber, ElOption, ElProgress, ElSelect, ElTag } from "element-plus";
-import { IconArrowDown, IconArrowUp, IconLayoutGrid, IconPlayerPlay, IconPlayerStop, IconPlus, IconTrash } from "@tabler/icons-vue";
+import { computed, nextTick, onScopeDispose, ref, shallowRef } from "vue";
+import { ElButton, ElDropdown, ElDropdownMenu, ElDropdownItem, ElProgress } from "element-plus";
+import { IconLayoutGrid, IconPlayerPlay, IconPlayerStop, IconPhotoScan, IconPlayerSkipBack, IconPlayerSkipForward, IconPlus } from "@tabler/icons-vue";
+import mediaNodePreview from "@toonflow/node-shared/mediaNodePreview";
+import videoPlayer from "@toonflow/node-video/videoPlayer";
 import { t } from "@toonflow/i18n/vue";
 import { nodeSkeleton, nodeTools, useNode, useNodeInputs, z, type NodeInputValue } from "@toonflow/nodes-scaffold/runtime";
 import { showNodeError } from "@toonflow/node-shared/showNodeError";
@@ -81,7 +81,7 @@ type SequenceNodeData = {
   lastJobId?: string;
 };
 
-const { id, node, nodeProps, outputs, nodeEvent, files } = useNode({ label: "Sequence Assembly" });
+const { id, node, nodeProps, outputs, nodeEvent, files, updateNodeInternals } = useNode({ label: "Sequence Assembly" });
 const data = computed(() => node.data as unknown as SequenceNodeData);
 data.value.clips ??= [];
 data.value.outputPath ??= "exports/sequence.mp4";
@@ -98,7 +98,26 @@ const connectedInputs = shallowRef<Array<NodeInputValue & { value: { url: string
 let pollTimer: ReturnType<typeof setInterval> | undefined;
 let directoryCache: string | undefined;
 
-const totalSeconds = computed(() => data.value.clips.reduce((sum, clip) => sum + Math.max(0, (clip.trimEndSeconds ?? 0) - (clip.trimStartSeconds ?? 0)), 0));
+// REM-UX-1: standard media presentation (same shell/player as Video
+// Node). Sequence organization stays with the agent tools (setSequence);
+// there is no in-node editing form.
+const player = ref<InstanceType<typeof videoPlayer>>();
+const resolution = ref("");
+const mediaAspect = ref(0);
+const outputFile = computed(() => outputs.value.video?.dataType === "VIDEO" ? outputs.value.video.value : undefined);
+const previewUrl = files.useFileUrl(outputFile, error => showError(error));
+async function resizeVideo(event: Event) {
+  const video = event.currentTarget as HTMLVideoElement;
+  if (!video.videoWidth || !video.videoHeight) return;
+  mediaAspect.value = video.videoWidth / video.videoHeight;
+  await nextTick();
+  updateNodeInternals();
+}
+function clearAssembledOutputs() {
+  outputs.value.video = undefined;
+  outputs.value.timing = undefined;
+  outputs.value.audio = undefined;
+}
 
 const inputs = useNodeInputs();
 nodeEvent.on("input:in", values => {
@@ -128,16 +147,16 @@ function showError(error: unknown) {
 }
 
 function adoptInputs() {
+  let added = false;
   for (const input of connectedInputs.value) {
-    if (!data.value.clips.some(clip => clip.path === input.value.url)) data.value.clips.push({ path: input.value.url });
+    if (!data.value.clips.some(clip => clip.path === input.value.url)) {
+      data.value.clips.push({ path: input.value.url });
+      added = true;
+    }
   }
-}
-
-function moveClip(index: number, delta: number) {
-  const target = index + delta;
-  if (target < 0 || target >= data.value.clips.length) return;
-  const [clip] = data.value.clips.splice(index, 1);
-  data.value.clips.splice(target, 0, clip);
+  // The clip list changed: a previously assembled output no longer
+  // corresponds to the current sequence identity.
+  if (added) clearAssembledOutputs();
 }
 
 async function startAssemble() {
@@ -252,7 +271,7 @@ nodeTools.register({
   parameters: z.strictObject({}),
   async execute(_args, { signal }) {
     signal?.throwIfAborted();
-    return { clips: data.value.clips, outputPath: data.value.outputPath, width: data.value.width, height: data.value.height, fps: data.value.fps, transition: data.value.transition, mode: data.value.mode, lastJobId: activeJobId.value ?? data.value.lastJobId };
+    return { clips: data.value.clips, outputPath: data.value.outputPath, width: data.value.width, height: data.value.height, fps: data.value.fps, transition: data.value.transition, transitionDurationSeconds: data.value.transitionDurationSeconds, audioPolicy: data.value.audioPolicy, mode: data.value.mode, lastJobId: activeJobId.value ?? data.value.lastJobId, outputs: outputs.value };
   },
 });
 nodeTools.register({
@@ -262,19 +281,24 @@ nodeTools.register({
     clips: z.array(z.strictObject({ path: z.string().min(1), trimStartSeconds: z.number().nonnegative().optional(), trimEndSeconds: z.number().positive().optional() })).min(1),
     outputPath: z.string().min(1).optional(), width: z.number().int().positive().optional(), height: z.number().int().positive().optional(), fps: z.number().positive().optional(),
     transition: z.enum(["cut", "xfade"]).optional(), transitionDurationSeconds: z.number().positive().optional(),
+    audioPolicy: z.enum(["retain", "mute", "separate"]).optional(),
     mode: z.enum(["nativeWorkspace", "trustedHost"]).optional(),
   }),
   async execute(args, { signal }) {
     signal?.throwIfAborted();
+    const identityChanged = JSON.stringify(data.value.clips) !== JSON.stringify(args.clips)
+      || (!!args.outputPath && args.outputPath !== data.value.outputPath);
     data.value.clips = args.clips;
+    if (identityChanged) clearAssembledOutputs();
     if (args.outputPath) data.value.outputPath = args.outputPath;
     if (args.width) data.value.width = args.width;
     if (args.height) data.value.height = args.height;
     if (args.fps) data.value.fps = args.fps;
     if (args.transition) data.value.transition = args.transition;
     if (args.transitionDurationSeconds) data.value.transitionDurationSeconds = args.transitionDurationSeconds;
+    if (args.audioPolicy) data.value.audioPolicy = args.audioPolicy;
     if (args.mode) data.value.mode = args.mode;
-    return { clips: data.value.clips, outputPath: data.value.outputPath };
+    return { clips: data.value.clips, outputPath: data.value.outputPath, audioPolicy: data.value.audioPolicy };
   },
 });
 nodeTools.register({
@@ -285,6 +309,16 @@ nodeTools.register({
     signal?.throwIfAborted();
     await startAssemble();
     return { jobId: activeJobId.value, clips: data.value.clips.length, outputPath: data.value.outputPath };
+  },
+});
+nodeTools.register({
+  name: "cancelAssemble",
+  description: "取消正在进行的序列组装工作",
+  parameters: z.strictObject({}),
+  async execute(_args, { signal }) {
+    signal?.throwIfAborted();
+    await cancelActive();
+    return { cancelling: activeJobId.value };
   },
 });
 nodeTools.register({
@@ -300,28 +334,46 @@ nodeTools.register({
 </script>
 
 <style lang="scss" scoped>
-.sequenceContent {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 280px;
+.videoContent {
+  .nodeSkeleton.resized & {
+    height: 100%;
+    min-height: 0;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    --nodeMediaHeight: 100%;
 
-  .clipRow, .renderRow, .sequenceMeta {
+    .videoEmpty { min-height: 0; height: 100%; }
+  }
+
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 144px;
+  overflow: hidden;
+  border-radius: var(--el-border-radius-base);
+
+  .videoEmpty {
+    display: grid;
+    place-items: center;
+    min-height: 144px;
+    color: var(--el-text-color-placeholder);
+  }
+
+  .renderProgress {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
     display: flex;
     align-items: center;
     gap: 8px;
-  }
-
-  .clipPath {
-    flex: 1;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    padding: 6px 10px;
+    border-radius: var(--el-border-radius-base);
+    background: color-mix(in srgb, var(--el-bg-color-overlay) 85%, transparent);
+    color: var(--el-text-color-primary);
     font-size: 12px;
-  }
 
-  .statusText { font-size: 12px; color: var(--el-text-color-secondary); word-break: break-all; }
-  .renderError { font-size: 12px; color: var(--el-color-danger); word-break: break-all; }
+    .el-progress { flex: 1; min-width: 0; }
+    span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  }
 }
 </style>
