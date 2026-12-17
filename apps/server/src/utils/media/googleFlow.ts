@@ -809,13 +809,28 @@ export function createGoogleFlowRuntimeProvider(
     tool,
     getBalance: async (): Promise<ProviderBalance> => {
       assertLocalReadOnlyAccess();
-      return withGflowMcp({ spend: false, signal }, async callTool => {
+      const balance = await withGflowMcp({ spend: false, signal }, async callTool => {
         const result = await callTool("gflow_get_credits", {});
         if (result.authenticated !== true || typeof result.credits !== "number") {
           fail("Google Flow 账号未登录或无法读取积分余额", 401);
         }
-        return { balance: result.credits, unit: "Flow video credits" };
+        return { balance: result.credits, unit: "Flow video credits" } as ProviderBalance;
       });
+      // GF-MUS-3: Flow Music balance is a separate account read through the
+      // independently configured music profile/home (read-only, spends
+      // nothing). Best-effort: unconfigured, locked, unauthenticated or older
+      // executables without the tool simply omit the field.
+      const musicConfig = getGoogleFlowConfig();
+      if (musicConfig.musicCommand && musicConfig.musicProfile && musicConfig.musicHome && isGoogleFlowMusicAuthorized()) {
+        try {
+          const music = await withGflowMcp(
+            { spend: false, signal, command: musicConfig.musicCommand, profile: musicConfig.musicProfile, home: musicConfig.musicHome },
+            callTool => callTool("gflow_get_music_credits", {}),
+          );
+          if (music.authenticated === true && typeof music.credits === "number") balance.musicBalance = music.credits;
+        } catch { /* music balance is supplementary; the video balance stands */ }
+      }
+      return balance;
     },
     getPrice: async (request: ProviderPriceRequest): Promise<ProviderPrice | null> => {
       assertLocalReadOnlyAccess();

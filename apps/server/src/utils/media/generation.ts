@@ -79,10 +79,10 @@ let musicReadinessCache: { key: string; at: number; value: MusicReadiness } | un
  * home + profile must be configured, the executable must resolve and report a
  * compatible version offline, and only then is auth state "unknown" (never
  * probed against the real service here). */
-const flowMusicPilotCandidateSha = "7c9e04f2554b2ad03bd6a7931e91dc788aee5bb0";
+const flowMusicPilotCandidateSha = "208636494738f8e0fcfde9ca733c4cb099c3130c";
 
 /** Pilot identity: when the resolved executable lives inside a git checkout,
- * that checkout must be exactly the frozen reconciled candidate (clean tree).
+ * that checkout must be exactly the frozen GF-MUS-3 candidate (clean tree).
  * Executables outside any checkout (simulated/fake) fall back to the version
  * check only — this is a preparation check, not general fingerprinting. */
 async function matchesFrozenPilotCandidate(command: string): Promise<boolean> {

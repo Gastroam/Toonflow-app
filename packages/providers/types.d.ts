@@ -291,6 +291,8 @@ interface ProviderBalance {
   unit: string;
   /** null 表示密钥额度无限制；缺省表示供应商不提供独立密钥额度。 */
   keyBalance?: number | null;
+  /** Optional second-axis balance in the provider's own unit (e.g. Flow Music credits); absent when not reported. */
+  musicBalance?: number;
   totalConsumption?: number;
   totalRecharge?: number;
 }
