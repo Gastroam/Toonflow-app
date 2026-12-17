@@ -1,25 +1,82 @@
 import { createHash, randomUUID } from "node:crypto";
 import { basename, isAbsolute } from "node:path";
 import { DEFAULT_MAX_BYTES, formatSize, type ToolDefinition } from "@earendil-works/pi-coding-agent";
-import { connectMcpServer, getMcpError, mcpServerSchema } from "@toonflow/mcp/client";
+import { connectMcpServer, getMcpError, isMcpUnauthorized, mcpServerSchema } from "@toonflow/mcp/client";
 import type { McpServerConfig, SavedMcpServer } from "@toonflow/mcp/client";
 import conf from "@/utils/conf";
 import { getRuntimePlatform } from "@/lib/platform";
 import { removeMcpBundle } from "@/utils/mcp/dxt";
+import { beginMcpOAuthSession, cancelMcpOAuthSession, createMcpOAuthProvider, hasMcpOAuthSession, revokeMcpOAuthTokens } from "@/utils/mcp/oauthProvider";
+import { deleteMcpOAuthEntry, getMcpOAuthEntry, peekMcpOAuthEntry } from "@/utils/mcp/oauthStore";
 import { t, translateMessage } from "@/lib/i18n";
 
 export { mcpServerSchema };
 
 type Connection = Awaited<ReturnType<typeof connectMcpServer>>;
-type ServerState = { status: "connected" | "error"; toolCount?: number; loadError?: string };
+type McpAuthStatus = "required" | "pending" | "connected" | "expired" | "revoked" | "scopeRequired";
+type ServerState = { status: "connected" | "error"; toolCount?: number; loadError?: string; authStatus?: McpAuthStatus; grantedScopes?: string };
+
+function isOAuthServer(server: McpServerConfig): boolean {
+  return server.transport !== "stdio" && !!server.auth;
+}
+
+function effectiveExposure(server: McpServerConfig): "off" | "readOnly" | "all" {
+  if (server.transport === "stdio") return "all";
+  // ACT (MCP-AUTH-1 §4): los remotos autenticados nacen con exposición OFF.
+  // Los conectores legados sin OAuth conservan el comportamiento histórico.
+  return server.exposure ?? (server.auth ? "off" : "all");
+}
+
+function toolAllowed(server: McpServerConfig, name: string, readOnlyHint?: boolean): boolean {
+  const exposure = effectiveExposure(server);
+  if (exposure === "off") return false;
+  if (exposure === "readOnly" && readOnlyHint !== true) return false;
+  if (server.transport !== "stdio" && server.authorizedTools && !server.authorizedTools.includes(name)) return false;
+  return true;
+}
+
+function authStatusFor(server: SavedMcpServer, state?: ServerState): McpAuthStatus | undefined {
+  if (!isOAuthServer(server)) return undefined;
+  if (hasMcpOAuthSession(server.id)) return "pending";
+  if (state?.authStatus) return state.authStatus;
+  const entry = peekMcpOAuthEntry(server.id);
+  if (entry?.tokens) return "connected";
+  return entry ? "expired" : "required";
+}
+
+function markAuthError(server: McpServerConfig, error: unknown) {
+  if (!isOAuthServer(server) || !("id" in server) || !server.id) return;
+  const message = error instanceof Error ? `${error.name} ${error.message}` : String(error);
+  const insufficientScope = message.includes("InsufficientScopeError") || message.includes("insufficient_scope");
+  if (insufficientScope) {
+    serverStates.set(server.id, { ...serverStates.get(server.id), status: "error", authStatus: "scopeRequired" });
+    return;
+  }
+  if (isMcpUnauthorized(error) || /\b401\b/.test(message)) {
+    const hadTokens = !!peekMcpOAuthEntry(server.id)?.tokens;
+    serverStates.set(server.id, { ...serverStates.get(server.id), status: "error", authStatus: hadTokens ? "expired" : "required" });
+  }
+}
+
+function connectWithAuth(server: McpServerConfig) {
+  if (!isOAuthServer(server) || !("id" in server) || !server.id) return connectMcpServer(server);
+  const saved = server as SavedMcpServer;
+  return connectMcpServer(server, createMcpOAuthProvider(saved, () => {
+    serverStates.set(saved.id, { ...serverStates.get(saved.id), status: "error", authStatus: "required" });
+  }));
+}
 const connections = new Map<string, { revision: string; pending: Promise<Connection> }>();
 const serverStates = new Map<string, ServerState>();
 
 export function listMcpServers() {
   return conf.get("mcpServers", []).map(server => {
     const state = server.enabled ? serverStates.get(server.id) : undefined;
+    const authStatus = server.enabled ? authStatusFor(server, state) : undefined;
+    const grantedScopes = state?.grantedScopes ?? peekMcpOAuthEntry(server.id)?.grantedScopes;
     return {
       ...server, status: server.enabled ? "idle" : "disabled", ...state,
+      ...(authStatus ? { authStatus } : {}),
+      ...(isOAuthServer(server) && grantedScopes ? { grantedScopes } : {}),
       ...(state?.loadError ? { loadError: translateMessage(state.loadError) } : {}),
     };
   });
@@ -52,10 +109,18 @@ export async function saveMcpServer(input: McpServerConfig) {
   if (parsed.id && index < 0) throw Object.assign(new Error("MCP 配置不存在，请刷新后重试"), { status: 404 });
   if (index < 0 && servers.length >= 128) throw Object.assign(new Error("最多添加 128 个 MCP 服务"), { status: 400 });
   const server: SavedMcpServer = { ...parsed, id: parsed.id ?? randomUUID() };
+  const previous = index >= 0 ? servers[index] : undefined;
   if (index < 0) servers.push(server);
   else servers[index] = server;
   conf.set("mcpServers", servers);
   await closeServer(server.id);
+  // ACT: cambiar la URL o el CIMD (binding) invalida las credenciales ligadas;
+  // quitar OAuth también las retira. Cambiar solo scopes/exposición no.
+  const bindingOf = (item: McpServerConfig) => item.transport === "stdio" ? item.transport : `${item.transport}\0${item.url}\0${item.auth?.clientMetadataUrl ?? ""}\0${item.auth ? "oauth" : "none"}`;
+  if (previous && bindingOf(previous) !== bindingOf(server)) {
+    cancelMcpOAuthSession(server.id);
+    await deleteMcpOAuthEntry(server.id).catch(() => undefined);
+  }
   return server;
 }
 
@@ -89,7 +154,7 @@ export function importMcpServers(source: string) {
     entries = [[undefined, parsed]];
   } else return invalid("请提供 mcpServers 对象或带名称的 MCP 配置");
   if (!entries.length || entries.length > 128) return invalid("一次可导入 1 至 128 个 MCP 服务");
-  const fields = new Set(["id", "name", "type", "transport", "enabled", "disabled", "command", "args", "env", "cwd", "url", "headers"]);
+  const fields = new Set(["id", "name", "type", "transport", "enabled", "disabled", "command", "args", "env", "cwd", "url", "headers", "auth", "exposure", "authorizedTools"]);
   const servers = entries.map(([key, value], index) => {
     const label = t`第 ${index + 1} 个 MCP 配置`;
     if (!isRecord(value)) return invalid(t`${label}必须是 JSON 对象`);
@@ -128,6 +193,8 @@ export async function removeMcpServer(id: string) {
   // ACT: 包文件删除失败时保留已停用的配置，用户可重试，Agent 不会重新启动正在删除的服务。
   conf.set("mcpServers", servers.map(server => server.id === id ? { ...server, enabled: false } : server));
   await closeServer(id);
+  cancelMcpOAuthSession(id);
+  await deleteMcpOAuthEntry(id).catch(() => undefined);
   await removeMcpBundle(id);
   conf.set("mcpServers", conf.get("mcpServers", []).filter(server => server.id !== id));
 }
@@ -141,17 +208,73 @@ export async function testMcpServer(input: McpServerConfig) {
   const server = validateServer(input);
   let connection: Connection | undefined;
   try {
-    connection = await connectMcpServer(server);
+    connection = await connectWithAuth(server);
     const tools = await readTools(connection);
     return {
       serverName: connection.client.getServerVersion()?.name,
       tools: tools.map(tool => ({ name: tool.name, description: tool.description ?? "" })),
     };
   } catch (error) {
+    markAuthError(server, error);
+    if (isOAuthServer(server) && (isMcpUnauthorized(error) || /\b401\b/.test(error instanceof Error ? error.message : String(error)))) {
+      throw Object.assign(new Error(t`该 MCP 需要 OAuth 登录：请先保存配置并在服务器卡片上点击登录（浏览器授权），然后再测试连接`), { status: 400 });
+    }
     throw Object.assign(new Error(getMcpError(error, server)), { status: 400 });
   } finally {
     await connection?.close();
   }
+}
+
+function findSavedServer(id: string): SavedMcpServer {
+  const server = conf.get("mcpServers", []).find(item => item.id === id);
+  if (!server) throw Object.assign(new Error("MCP 配置不存在，请刷新后重试"), { status: 404 });
+  return server;
+}
+
+export async function startMcpOAuthLogin(id: string) {
+  const server = findSavedServer(id);
+  if (!isOAuthServer(server)) throw Object.assign(new Error(t`该 MCP 未配置 OAuth 登录`), { status: 400 });
+  const previous = serverStates.get(id);
+  serverStates.set(id, { ...previous, status: previous?.status ?? "error", authStatus: "pending" });
+  const handle = beginMcpOAuthSession(server);
+  handle.completion.then(async () => {
+    await closeServer(id);
+    const entry = await getMcpOAuthEntry(id).catch(() => undefined);
+    serverStates.set(id, { status: "error", authStatus: "connected", grantedScopes: entry?.grantedScopes });
+  }).catch(error => {
+    const current = serverStates.get(id);
+    if (current?.authStatus !== "pending") return;
+    const message = error instanceof Error ? error.message : String(error);
+    const insufficientScope = message.includes("insufficient_scope");
+    serverStates.set(id, {
+      ...current, status: "error",
+      authStatus: insufficientScope ? "scopeRequired" : "required",
+      loadError: getMcpError(error, server),
+    });
+  });
+  let authorizationUrl: string | null;
+  try {
+    authorizationUrl = await handle.ready;
+  } catch (error) {
+    throw Object.assign(new Error(getMcpError(error, server)), { status: 400 });
+  }
+  return { authorizationUrl, expiresAt: handle.expiresAt };
+}
+
+export function cancelMcpOAuthLogin(id: string) {
+  findSavedServer(id);
+  cancelMcpOAuthSession(id);
+  const current = serverStates.get(id);
+  serverStates.set(id, { ...current, status: current?.status ?? "error", authStatus: "required" });
+}
+
+export async function disconnectMcpOAuth(id: string) {
+  const server = findSavedServer(id);
+  cancelMcpOAuthSession(id);
+  if (isOAuthServer(server)) await revokeMcpOAuthTokens(server).catch(() => false);
+  await deleteMcpOAuthEntry(id).catch(() => undefined);
+  await closeServer(id);
+  serverStates.set(id, { status: "error", authStatus: "revoked" });
 }
 
 async function getConnection(server: SavedMcpServer) {
@@ -165,7 +288,7 @@ async function getConnection(server: SavedMcpServer) {
     pending: Promise.resolve().then(async () => {
       if (existing) await (await existing.pending.catch(() => undefined))?.close().catch(() => { });
       if (connections.get(server.id) !== entry) throw new Error("MCP 配置已修改，请重新连接");
-      return connectMcpServer(server);
+      return connectWithAuth(server);
     }).then(async connection => {
       if (connections.get(server.id) !== entry) {
         await connection.close();
@@ -174,7 +297,7 @@ async function getConnection(server: SavedMcpServer) {
       connection.client.onclose = () => {
         if (connections.get(server.id) !== entry) return;
         connections.delete(server.id);
-        serverStates.set(server.id, { status: "error", loadError: "MCP 连接已断开，下次使用时重新连接" });
+        serverStates.set(server.id, { ...serverStates.get(server.id), status: "error", loadError: "MCP 连接已断开，下次使用时重新连接" });
       };
       return connection;
     }).catch(error => {
@@ -229,12 +352,24 @@ export async function createMcpAgentTools(): Promise<ToolDefinition[]> {
   const groups = await Promise.all(servers.map(async server => {
     try {
       validateServer(server);
+      // ACT (MCP-AUTH-1 §4): exposición OFF ni siquiera conecta para el agente;
+      // el descubrimiento queda para test/listado y revisión del propietario.
+      if (effectiveExposure(server) === "off") {
+        serverStates.set(server.id, { ...serverStates.get(server.id), status: "error", authStatus: authStatusFor(server, serverStates.get(server.id)) });
+        return [];
+      }
       const connection = await getConnection(server);
       const definitions = await readTools(connection);
-      serverStates.set(server.id, { status: "connected", toolCount: definitions.length });
+      serverStates.set(server.id, {
+        status: "connected", toolCount: definitions.length,
+        ...(isOAuthServer(server) ? { authStatus: "connected" as const, grantedScopes: peekMcpOAuthEntry(server.id)?.grantedScopes } : {}),
+      });
       const guideline = isNonSpendingGoogleFlowMcp(server) ? [googleFlowMcpGuideline] : undefined;
       // ACT: Cada herramienta conserva la guía tras el filtrado de equipos; buildSystemPrompt ya deduplica el texto.
-      return definitions.map((definition): ToolDefinition => ({
+      // Las anotaciones readOnlyHint son declaraciones no confiables del servidor:
+      // filtran la exposición inicial, pero la autorización por herramienta se
+      // re-verifica en cada invocación contra la configuración vigente.
+      return definitions.filter(definition => toolAllowed(server, definition.name, definition.annotations?.readOnlyHint)).map((definition): ToolDefinition => ({
         name: toolName(server.id, definition.name),
         label: `${server.name} · ${definition.title ?? definition.name}`,
         description: `[MCP: ${server.name}] ${definition.description ?? definition.name}`,
@@ -245,6 +380,9 @@ export async function createMcpAgentTools(): Promise<ToolDefinition[]> {
           const current = conf.get("mcpServers", []).find(item => item.id === server.id);
           if (!current?.enabled) throw new Error(`MCP ${server.name} 已停用或删除`);
           if (JSON.stringify(current) !== JSON.stringify(server)) throw new Error(`MCP ${server.name} 配置已修改，请重新发送消息以加载工具`);
+          if (!toolAllowed(current, definition.name, definition.annotations?.readOnlyHint)) {
+            throw new Error(`MCP ${server.name} 工具 ${definition.name} 未获所有者授权（exposure=${effectiveExposure(current)}）：请在设置中显式启用并授权该工具`);
+          }
           const active = await getConnection(current);
           const result = await active.client.callTool({ name: definition.name, arguments: args as Record<string, unknown> }, { signal, timeout: 30 * 60_000 });
           const content = limitResultText(result.content.map(part => {
@@ -259,8 +397,11 @@ export async function createMcpAgentTools(): Promise<ToolDefinition[]> {
         },
       }));
     } catch (error) {
-      const loadError = getMcpError(error, server);
-      serverStates.set(server.id, { status: "error", loadError });
+      markAuthError(server, error);
+      const loadError = isOAuthServer(server) && isMcpUnauthorized(error)
+        ? t`需要 OAuth 登录：请在设置中为该 MCP 点击登录（浏览器授权）`
+        : getMcpError(error, server);
+      serverStates.set(server.id, { ...serverStates.get(server.id), status: "error", loadError });
       // ACT: 单个外部服务离线时保留其他工具，并向 Agent 明确提供故障原因。
       return [{
         name: toolName(server.id, "connectionError"), label: `${server.name} · 连接失败`,
