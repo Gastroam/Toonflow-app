@@ -1,0 +1,379 @@
+<template>
+  <nodeSkeleton v-bind="nodeProps" :processing="busy" :topVisible="node.selected && !busy" topWidth="max-content">
+    <template #topActions>
+      <el-button :icon="IconPlayerPlay" text :title="t`渲染片段`" :aria-label="t`渲染片段`" :disabled="busy || !data.clipId" @click.stop="startRender('media')">{{ t`渲染` }}</el-button>
+      <el-button v-if="busy && activeJobId" :icon="IconPlayerStop" text :title="t`取消渲染`" :aria-label="t`取消渲染`" @click.stop="cancelActive">{{ t`取消` }}</el-button>
+      <el-button :icon="IconTrash" text :title="t`删除项目`" :aria-label="t`删除项目`" :disabled="busy" @click.stop="removeProject">{{ t`删除` }}</el-button>
+    </template>
+    <div class="remotionContent nopan" :inert="busy">
+      <div class="clipRow">
+        <el-input v-model="data.projectId" size="small" :aria-label="t`Remotion 项目 ID`" @change="loadProject().catch(showError)" />
+        <el-button size="small" text :icon="IconRefresh" :title="t`刷新片段列表`" :aria-label="t`刷新`" :loading="loading" @click.stop="loadProject().catch(showError)" />
+      </div>
+      <el-select v-model="data.clipId" size="small" filterable :placeholder="t`选择片段`" :aria-label="t`选择片段`" @change="onClipChange">
+        <el-option v-for="clip in clips" :key="clip.id" :label="`${clip.id} · ${clip.width}×${clip.height} · ${clip.fps}fps · ${clip.durationInFrames}f`" :value="clip.id" />
+      </el-select>
+      <div class="clipMeta" v-if="selectedClip">
+        <span>{{ selectedClip.width }}×{{ selectedClip.height }} · {{ selectedClip.fps }}fps · {{ selectedClip.durationInFrames }}f</span>
+        <span v-if="projectRevision">rev {{ projectRevision.slice(0, 8) }}</span>
+        <span v-if="renderOutdated" class="outdated">{{ t`已渲染输出基于旧修订` }}</span>
+        <span v-else-if="lastRenderPath" class="rendered">{{ t`已按当前修订渲染` }}</span>
+      </div>
+      <el-input v-model="data.propsText" size="small" type="textarea" :rows="2" :aria-label="t`输入 Props (JSON)`" />
+      <div class="clipRow">
+        <el-select v-model="data.mode" size="small" :aria-label="t`执行模式`" style="flex: 1">
+          <el-option :label="t`Native Workspace`" value="nativeWorkspace" />
+          <el-option :label="t`Trusted Host`" value="trustedHost" />
+        </el-select>
+      </div>
+      <div class="renderRow">
+        <el-button size="small" type="primary" :loading="busy" :disabled="busy || !data.clipId" @click.stop="startRender('media')">{{ t`渲染片段` }}</el-button>
+        <el-button size="small" :disabled="busy || !data.clipId" @click.stop="startRender('still')">{{ t`渲染帧` }}</el-button>
+        <el-button size="small" :icon="studioRunning ? IconPlayerStop : IconDeviceDesktop" :loading="studioBusy" :disabled="!data.projectId" @click.stop="toggleStudio">{{ studioRunning ? t`停止 Studio` : t`Studio` }}</el-button>
+      </div>
+      <el-progress v-if="busy" :percentage="progress" />
+      <div v-if="statusText" class="statusText">{{ statusText }}</div>
+      <div v-if="errorText" class="renderError">{{ errorText }}</div>
+    </div>
+  </nodeSkeleton>
+</template>
+
+<script setup lang="ts">
+import { computed, onScopeDispose, ref, watch } from "vue";
+import { ElButton, ElInput, ElMessage, ElMessageBox, ElOption, ElProgress, ElSelect } from "element-plus";
+import { IconDeviceDesktop, IconLayoutGrid, IconPlayerPlay, IconPlayerStop, IconRefresh, IconTrash } from "@tabler/icons-vue";
+import { t } from "@toonflow/i18n/vue";
+import { nodeSkeleton, nodeTools, useNode, useNodeInputs, z } from "@toonflow/nodes-scaffold/runtime";
+import { showNodeError } from "@toonflow/node-shared/showNodeError";
+
+defineOptions({
+  inheritAttrs: false,
+  icon: IconLayoutGrid,
+  handles: [
+    { id: "in", type: "target", dataType: ["STRING", "IMAGE", "AUDIO", "VIDEO", "FILE"], label: "输入" },
+    { id: "video", type: "source", dataType: "VIDEO", label: "片段视频" },
+    { id: "still", type: "source", dataType: "IMAGE", label: "渲染帧" },
+    { id: "manifest", type: "source", dataType: "FILE", label: "项目清单" },
+  ],
+});
+
+type RemotionNodeData = {
+  projectId: string;
+  clipId: string;
+  propsText: string;
+  mode: "nativeWorkspace" | "trustedHost";
+  lastJobId?: string;
+  lastKind?: "media" | "still";
+  frame?: number;
+};
+
+interface ClipInfo { id: string; width: number; height: number; fps: number; durationInFrames: number }
+interface ProjectInfo { id: string; name: string; clips: ClipInfo[]; revision?: string; renders?: { clipId: string; revision: string; outputPath: string; status: string }[] }
+
+const { node, nodeProps, outputs, nodeEvent, files } = useNode({ label: "Remotion Clip" });
+const data = computed(() => node.data as unknown as RemotionNodeData);
+data.value.projectId ??= "main";
+data.value.clipId ??= "";
+data.value.propsText ??= "{}";
+data.value.mode ??= "nativeWorkspace";
+
+const clips = ref<ClipInfo[]>([]);
+const projectRevision = ref("");
+const loading = ref(false);
+const busy = ref(false);
+const progress = ref(0);
+const statusText = ref("");
+const errorText = ref("");
+const activeJobId = ref<string | undefined>(data.value.lastJobId);
+const studioRunning = ref(false);
+const studioUrl = ref("");
+const studioBusy = ref(false);
+let pollTimer: ReturnType<typeof setInterval> | undefined;
+let directoryCache: string | undefined;
+
+const selectedClip = computed(() => clips.value.find(clip => clip.id === data.value.clipId));
+const lastRender = computed(() => {
+  const renders = projectInfo.value?.renders ?? [];
+  return [...renders].reverse().find(record => record.clipId === data.value.clipId && record.status === "succeeded");
+});
+const projectInfo = ref<ProjectInfo | undefined>(undefined);
+const lastRenderPath = computed(() => lastRender.value?.outputPath);
+const renderOutdated = computed(() => !!lastRender.value && !!projectRevision.value && lastRender.value.revision !== projectRevision.value);
+
+const inputs = useNodeInputs();
+nodeEvent.on("input:in", () => undefined);
+void inputs;
+
+async function workspaceDirectory(): Promise<string> {
+  directoryCache ??= (await files.getWorkspaceFiles().list("")).directory;
+  return directoryCache;
+}
+
+async function api<T>(path: string, init?: RequestInit): Promise<T> {
+  const response = await fetch(path, {
+    ...init,
+    headers: { "x-toonflow-workspace": "1", "Content-Type": "application/json", ...(init?.headers ?? {}) },
+  });
+  const body = await response.json().catch(() => null) as { code?: number; data?: T; message?: string } | null;
+  if (!response.ok || !body || body.code !== 200) throw new Error(body?.message ?? `请求失败 (${response.status})`);
+  return body.data as T;
+}
+
+function showError(error: unknown) {
+  const message = error instanceof Error ? error.message : String(error);
+  errorText.value = message;
+  showNodeError(error, t`Remotion 操作失败`);
+}
+
+async function loadProject(): Promise<ProjectInfo> {
+  loading.value = true;
+  try {
+    const directory = await workspaceDirectory();
+    const { project } = await api<{ project: ProjectInfo }>("/api/remotion/getProject?" + new URLSearchParams({ directory, project: data.value.projectId }));
+    projectInfo.value = project;
+    clips.value = project.clips ?? [];
+    projectRevision.value = project.revision ?? "";
+    if (!clips.value.some(clip => clip.id === data.value.clipId) && clips.value[0]) data.value.clipId = clips.value[0].id;
+    outputs.value.manifest = { dataType: "FILE", value: { url: `remotion/${data.value.projectId}/production.json`, mimeType: "application/json" } };
+    return project;
+  } finally { loading.value = false; }
+}
+
+function onClipChange() {
+  errorText.value = "";
+  statusText.value = "";
+}
+
+function parseProps(): Record<string, unknown> {
+  const parsed = JSON.parse(data.value.propsText || "{}") as unknown;
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new Error("Props 必须是 JSON 对象");
+  return parsed as Record<string, unknown>;
+}
+
+async function startRender(kind: "media" | "still", frame?: number) {
+  errorText.value = "";
+  statusText.value = "";
+  busy.value = true;
+  progress.value = 0;
+  try {
+    const directory = await workspaceDirectory();
+    const { job } = await api<{ job: { id: string } }>("/api/remotion/renderClip", {
+      method: "POST",
+      body: JSON.stringify({ directory, project: data.value.projectId, clip: data.value.clipId, kind, frame, inputProps: parseProps(), mode: data.value.mode }),
+    });
+    activeJobId.value = job.id;
+    data.value.lastJobId = job.id;
+    data.value.lastKind = kind;
+    if (kind === "still") data.value.frame = frame ?? 0;
+    startPolling();
+  } catch (error) {
+    busy.value = false;
+    showError(error);
+  }
+}
+
+function startPolling() {
+  stopPolling();
+  pollTimer = setInterval(() => { void pollStatus().catch(() => undefined); }, 2000);
+}
+
+function stopPolling() {
+  if (pollTimer) { clearInterval(pollTimer); pollTimer = undefined; }
+}
+
+async function pollStatus() {
+  if (!activeJobId.value) return;
+  const directory = await workspaceDirectory();
+  const { status } = await api<{ status: { job: { status: string; outputs?: { path: string; exists: boolean }[] }; stdoutTail?: string } }>(
+    "/api/remotion/renderStatus?" + new URLSearchParams({ directory, jobId: activeJobId.value, project: data.value.projectId }));
+  const tail = `${status.stdoutTail ?? ""}`;
+  const match = tail.match(/PROGRESS (\d+)/g);
+  if (match?.length) progress.value = Number(match.at(-1)?.split(" ")[1] ?? progress.value);
+  const jobStatus = status.job.status;
+  statusText.value = `${jobStatus}${progress.value ? ` · ${progress.value}%` : ""}`;
+  if (["succeeded", "failed", "cancelled", "interrupted"].includes(jobStatus)) {
+    stopPolling();
+    busy.value = false;
+    progress.value = jobStatus === "succeeded" ? 100 : progress.value;
+    const output = status.job.outputs?.[0];
+    if (jobStatus === "succeeded" && output?.exists) {
+      if (data.value.lastKind === "still") outputs.value.still = { dataType: "IMAGE", value: { url: output.path, mimeType: "image/png" } };
+      else outputs.value.video = { dataType: "VIDEO", value: { url: output.path, mimeType: "video/mp4" } };
+      statusText.value = `${jobStatus} · ${output.path}`;
+      await loadProject().catch(() => undefined);
+    } else if (jobStatus !== "succeeded") {
+      errorText.value = jobStatus === "cancelled" ? t`渲染已取消` : `${jobStatus}`;
+    }
+    activeJobId.value = undefined;
+  }
+}
+
+async function cancelActive() {
+  if (!activeJobId.value) return;
+  try {
+    const directory = await workspaceDirectory();
+    await api("/api/remotion/cancelRender", { method: "POST", body: JSON.stringify({ directory, jobId: activeJobId.value, project: data.value.projectId }) });
+    statusText.value = t`正在取消…`;
+  } catch (error) { showError(error); }
+}
+
+async function toggleStudio() {
+  studioBusy.value = true;
+  try {
+    const directory = await workspaceDirectory();
+    if (studioRunning.value) {
+      await api("/api/remotion/studioStop", { method: "POST", body: JSON.stringify({ directory, project: data.value.projectId }) });
+      studioRunning.value = false;
+      studioUrl.value = "";
+    } else {
+      const { studio } = await api<{ studio: { url: string; port: number } }>("/api/remotion/studioStart", {
+        method: "POST",
+        body: JSON.stringify({ directory, project: data.value.projectId, mode: data.value.mode }),
+      });
+      studioRunning.value = true;
+      studioUrl.value = studio.url;
+      ElMessage.success(`${t`Studio 已启动`}: ${studio.url}`);
+    }
+  } catch (error) { showError(error); }
+  finally { studioBusy.value = false; }
+}
+
+async function removeProject() {
+  try {
+    await ElMessageBox.confirm(t`删除 Remotion 项目`, { type: "warning" });
+  } catch { return; }
+  try {
+    const directory = await workspaceDirectory();
+    await api("/api/remotion/removeProject", { method: "POST", body: JSON.stringify({ directory, project: data.value.projectId, confirm: true }) });
+    clips.value = [];
+    data.value.clipId = "";
+    projectInfo.value = undefined;
+    statusText.value = t`项目已删除`;
+  } catch (error) { showError(error); }
+}
+
+watch(() => data.value.lastJobId, jobId => {
+  if (jobId && jobId === activeJobId.value) { busy.value = true; startPolling(); }
+}, { immediate: true });
+
+onScopeDispose(stopPolling);
+void loadProject().catch(() => undefined);
+
+nodeTools.register({
+  name: "getClipConfig",
+  description: "读取当前 Remotion Clip 节点配置与该项目下全部 clip 注册表",
+  parameters: z.strictObject({}),
+  async execute(_args, { signal }) {
+    signal?.throwIfAborted();
+    const project = await loadProject().catch(() => projectInfo.value);
+    return { projectId: data.value.projectId, clipId: data.value.clipId, mode: data.value.mode, propsText: data.value.propsText, revision: projectRevision.value, clips: clips.value, lastJobId: activeJobId.value, project };
+  },
+});
+nodeTools.register({
+  name: "setClipConfig",
+  description: "设置项目、clip、输入 Props(JSON) 与执行模式（不自动渲染）",
+  parameters: z.strictObject({ projectId: z.string().min(1).optional(), clipId: z.string().min(1).optional(), propsText: z.string().max(20000).optional(), mode: z.enum(["nativeWorkspace", "trustedHost"]).optional() }),
+  async execute(args, { signal }) {
+    signal?.throwIfAborted();
+    if (args.projectId) data.value.projectId = args.projectId;
+    if (args.clipId) data.value.clipId = args.clipId;
+    if (args.propsText !== undefined) data.value.propsText = args.propsText;
+    if (args.mode) data.value.mode = args.mode;
+    await loadProject().catch(() => undefined);
+    return { projectId: data.value.projectId, clipId: data.value.clipId, mode: data.value.mode, clips: clips.value };
+  },
+});
+nodeTools.register({
+  name: "renderClip",
+  description: "渲染当前 clip 为视频（后台工作，返回 jobId 后轮询 getRenderStatus）",
+  parameters: z.strictObject({ props: z.record(z.string(), z.unknown()).optional(), mode: z.enum(["nativeWorkspace", "trustedHost"]).optional() }),
+  async execute(args, { signal }) {
+    signal?.throwIfAborted();
+    if (args.props) data.value.propsText = JSON.stringify(args.props);
+    if (args.mode) data.value.mode = args.mode;
+    await startRender("media");
+    return { jobId: activeJobId.value, clipId: data.value.clipId, projectId: data.value.projectId };
+  },
+});
+nodeTools.register({
+  name: "renderStill",
+  description: "渲染当前 clip 的单帧 still 图片",
+  parameters: z.strictObject({ frame: z.number().int().nonnegative().default(0), props: z.record(z.string(), z.unknown()).optional(), mode: z.enum(["nativeWorkspace", "trustedHost"]).optional() }),
+  async execute(args, { signal }) {
+    signal?.throwIfAborted();
+    if (args.props) data.value.propsText = JSON.stringify(args.props);
+    if (args.mode) data.value.mode = args.mode;
+    await startRender("still", args.frame);
+    return { jobId: activeJobId.value, clipId: data.value.clipId, frame: args.frame };
+  },
+});
+nodeTools.register({
+  name: "getRenderStatus",
+  description: "查询当前/最近渲染工作的状态；成功后输出端口已写入产物路径",
+  parameters: z.strictObject({}),
+  async execute(_args, { signal }) {
+    signal?.throwIfAborted();
+    await pollStatus().catch(() => undefined);
+    return { jobId: activeJobId.value ?? data.value.lastJobId, busy: busy.value, status: statusText.value, outputs: outputs.value, revision: projectRevision.value };
+  },
+});
+nodeTools.register({
+  name: "cancelRender",
+  description: "取消正在进行的渲染工作",
+  parameters: z.strictObject({}),
+  async execute(_args, { signal }) {
+    signal?.throwIfAborted();
+    await cancelActive();
+    return { cancelling: activeJobId.value };
+  },
+});
+nodeTools.register({
+  name: "studioStart",
+  description: "启动该 Remotion 项目的 Studio 预览（localhost），返回 URL",
+  parameters: z.strictObject({ mode: z.enum(["nativeWorkspace", "trustedHost"]).optional() }),
+  async execute(args, { signal }) {
+    signal?.throwIfAborted();
+    if (args.mode) data.value.mode = args.mode;
+    if (!studioRunning.value) await toggleStudio();
+    return { running: studioRunning.value, url: studioUrl.value };
+  },
+});
+nodeTools.register({
+  name: "studioStop",
+  description: "停止 Studio 预览并清理其进程",
+  parameters: z.strictObject({}),
+  async execute(_args, { signal }) {
+    signal?.throwIfAborted();
+    if (studioRunning.value) await toggleStudio();
+    return { running: studioRunning.value };
+  },
+});
+</script>
+
+<style lang="scss" scoped>
+.remotionContent {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 240px;
+
+  .clipRow, .renderRow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .clipMeta {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--el-text-color-secondary);
+  }
+
+  .statusText { font-size: 12px; color: var(--el-text-color-secondary); word-break: break-all; }
+  .renderError { font-size: 12px; color: var(--el-color-danger); word-break: break-all; }
+  .outdated { color: var(--el-color-warning); }
+  .rendered { color: var(--el-color-success); }
+}
+</style>

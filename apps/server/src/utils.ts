@@ -44,6 +44,7 @@ import * as channel from "@/utils/channel";
 import * as multiTenant from "@/utils/multiTenant";
 import * as pluginServer from "@/utils/pluginServer";
 import * as nativeExecution from "@/utils/nativeExecution/manager";
+import * as remotion from "@/utils/remotion/manager";
 
 export default {
   assets,
@@ -95,4 +96,5 @@ export default {
   multiTenant,
   pluginServer,
   nativeExecution,
+  remotion,
 };

@@ -225,6 +225,7 @@ export interface ToolContext {
   assets?: { execute: ToolDefinition["execute"] };
   sandbox?: { execute: ToolDefinition["execute"] };
   nativeExec?: NativeExecContext;
+  remotion?: RemotionContext;
   browser?: {
     execute(sessionId: string, args: Record<string, unknown>, config: Record<string, unknown>, signal?: AbortSignal,
       onUpdate?: Parameters<ToolDefinition["execute"]>[3]): ReturnType<ToolDefinition["execute"]>;
@@ -297,6 +298,56 @@ export interface NativeExecContext {
   logs(jobId: string, options?: { offsetBytes?: number; limitBytes?: number; tailBytes?: number }): Promise<{ text: string; offsetBytes: number; nextOffsetBytes: number; totalBytes: number }>;
   cancel(jobId: string): Promise<NativeExecJobView>;
   list(options?: { workspace?: string; status?: string; limit?: number }): Promise<NativeExecJobView[]>;
+}
+
+export interface RemotionClipEntry {
+  id: string;
+  component: string;
+  exportName?: string;
+  width: number;
+  height: number;
+  fps: number;
+  durationInFrames: number;
+  defaultProps?: Record<string, unknown>;
+}
+
+export interface RemotionRenderRecord {
+  jobId: string;
+  clipId: string;
+  revision: string;
+  outputPath: string;
+  kind: "media" | "still";
+  frameRange?: [number, number];
+  frame?: number;
+  status: string;
+  startedAt?: string;
+}
+
+export interface RemotionProjectManifest {
+  version: 1;
+  id: string;
+  name: string;
+  remotionVersion: string;
+  createdAt: string;
+  clips: RemotionClipEntry[];
+  renders: RemotionRenderRecord[];
+  studio?: { jobId: string; port: number; startedAt: string };
+}
+
+export interface RemotionContext {
+  discover(): Promise<{ nodePath?: string; nodeVersion?: string; remotionVersion: string; isolation?: string; tools: { name: string; path?: string; version?: string; usableInNativeWorkspace?: boolean }[] }>;
+  createProject(request: { id?: string; name?: string }): Promise<RemotionProjectManifest>;
+  listProjects(): Promise<{ id: string; name: string; clips: number }[]>;
+  getProject(projectId: string): Promise<RemotionProjectManifest & { revision: string; studioRunning?: boolean }>;
+  syncRoot(projectId: string): Promise<RemotionProjectManifest>;
+  render(projectId: string, clipId: string, options?: { kind?: "media" | "still"; frame?: number; frameRange?: [number, number]; inputProps?: Record<string, unknown>; outputPath?: string; mode?: NativeExecMode; concurrency?: number; scale?: number; quality?: number }): Promise<NativeExecJobView>;
+  jobStatus(jobId: string, projectId?: string): Promise<{ job: NativeExecJobView; stdoutTail: string; stderrTail: string }>;
+  cancel(jobId: string, projectId?: string): Promise<NativeExecJobView>;
+  removeProject(projectId: string, options?: { confirm?: boolean }): Promise<{ removed: string }>;
+  studioStart(projectId: string, options?: { port?: number; mode?: NativeExecMode }): Promise<{ jobId: string; port: number; url: string }>;
+  studioStop(projectId: string): Promise<void>;
+  studioStatus(projectId: string): Promise<{ running: boolean; jobId?: string; port?: number; url?: string }>;
+  assembleSequence(request: { clips: { path: string; trimStartSeconds?: number; trimEndSeconds?: number }[]; outputPath: string; width?: number; height?: number; fps?: number; transition?: "cut" | "xfade"; transitionDurationSeconds?: number; mode?: NativeExecMode }): Promise<NativeExecJobView>;
 }
 
 export interface ToolPlugin {
