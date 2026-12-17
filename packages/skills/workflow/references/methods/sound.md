@@ -109,3 +109,13 @@ El bloque de diálogo escribe cuatro hechos: **quién habla, en qué ventana de 
 | El diálogo se corta | Se acumuló acción al principio | Empieza la frase en 0,3 s o divide el plano |
 | Querías un radio y salió música | No se separó el sonido con fuente de la música | El sonido con fuente va a los eventos; la música se escribe como «añadida en postproducción» |
 | Boca al vacío, se niega a cantar | El modelo no sabe cantar | Primero la pista, apaga el audio generado, clava los labios, coloca la pista en post |
+
+## Ampliación profesional REM-2b — ambientes, foley y jerarquía de mezcla
+
+**Jerarquía de mezcla por género**: voz (documental/diálogo) > sonido con fuente > ambientes > música. En ficción sin voz en un pasaje, el ambiente y la música reordenan la jerarquía por decisión escrita, no por deriva.
+
+**Ambientes con geografía**: cada ambiente es un lugar (capas: fondo continuo + eventos locales + silencio relativo del lugar). Cambiar de ambiente = cambiar de lugar: se anuncia por la imagen o por el sonido, nunca a medias.
+
+**Foley mínimo viable**: pasos, roces, objetos que la imagen toca. El foley que no corresponde a nada visible se corta: el oído castiga más el exceso que la ausencia.
+
+**Transición sonora entre escenas**: ver musicalDirection (ambiente que entra antes del corte). El sonido continuado sobre el corte crea continuidad emocional aunque la imagen cambie de lugar.

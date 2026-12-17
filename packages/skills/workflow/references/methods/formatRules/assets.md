@@ -115,3 +115,7 @@ Si hay que cambiar más de dos cosas, o se toca la composición, la identidad o 
 | Modelo, relación, resolución | Configuración de la plataforma |
 | Actuación, movimiento de cámara, diálogo | Van al prompt de vídeo; no entran a la imagen de recursos |
 | Razonamiento del diseño, procedencia | Se quedan en la tabla de recursos |
+
+## 8. Soberanía de referencias (aplica a todas las plantillas)
+
+Los `{{ref N}}` de estas plantillas son las referencias reales conectadas/asignadas por el usuario, en su orden real: la política canónica (jerarquía, responsabilidades, alcance y materialización) vive en `../assetDesign.md` §«Soberanía de referencias del usuario». En concreto: una referencia de estilo visual no redefine la identidad de una referencia de personaje; si el usuario asignó una referencia de identidad distinta de la plantilla, su identidad manda y la plantilla se adapta a ella; nunca se escribe un `{{ref N}}` que no exista ni se afirma un uso que el proveedor no recibió.

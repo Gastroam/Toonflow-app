@@ -1,0 +1,934 @@
+{
+  "generatedFor": "REM-2a Production Knowledge and Skills Integration Assessment",
+  "baselineBranch": "feature/rem-2-integrated-production-pipelines",
+  "baselineCommit": "31568a2b17146f7de5509af688f5060f573d2c23",
+  "remoteVerified": "origin/feature/rem-2-integrated-production-pipelines == 31568a2b",
+  "shortlistLocal": {
+    "remotion-best-practices": {
+      "disposition": "REFERENCE",
+      "destination": "workflow/references/methods/remotionProduction.md",
+      "reason": "Router de conocimiento Remotion; idéntico al upstream @5aa7ec5. Se conserva como referencia experta local, no como skill efectiva de ToonFlow.",
+      "origin": "~/.agents/skills/remotion-best-practices",
+      "skillMdLines": 126,
+      "files": 129,
+      "hasReferences": true,
+      "hasScripts": false,
+      "license": "not declared in skill package",
+      "riskCountsInSkillMd": {
+        "remotionCli": 6,
+        "destructive": 1
+      },
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "remotion-markup": {
+      "disposition": "REFERENCE",
+      "destination": "remotionProduction.md (composición)",
+      "reason": "Anatomía de composiciones/props; bundled con subskills. Ejecución solo vía Remotion Clip Node/jobs nativos.",
+      "origin": "~/.agents/skills/remotion-markup",
+      "skillMdLines": 331,
+      "files": 57,
+      "hasReferences": true,
+      "hasScripts": false,
+      "license": "not declared in skill package",
+      "riskCountsInSkillMd": {
+        "remotionCli": 2,
+        "ffmpegDirect": 2,
+        "destructive": 1
+      },
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "remotion-elements": {
+      "disposition": "REFERENCE",
+      "destination": "remotionProduction.md (componentes)",
+      "reason": "Elementos reutilizables; adaptar a componentes del proyecto compartido.",
+      "origin": "~/.agents/skills/remotion-elements",
+      "skillMdLines": 100,
+      "files": 3,
+      "hasReferences": false,
+      "hasScripts": false,
+      "license": "not declared in skill package",
+      "riskCountsInSkillMd": {
+        "remotionCli": 6,
+        "destructive": 1
+      },
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "remotion-interactivity": {
+      "disposition": "REFERENCE",
+      "destination": "remotionProduction.md (Studio)",
+      "reason": "Interactividad de Studio; en ToonFlow Studio es job NEX-1 gestionado en localhost, no servidor paralelo del agente.",
+      "origin": "~/.agents/skills/remotion-interactivity",
+      "skillMdLines": 342,
+      "files": 5,
+      "hasReferences": false,
+      "hasScripts": false,
+      "license": "not declared in skill package",
+      "riskCountsInSkillMd": {
+        "remotionCli": 1
+      },
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "remotion-captions": {
+      "disposition": "REFERENCE",
+      "destination": "S6 subtítulos + timing canónico",
+      "reason": "Conocimiento de captions; en ToonFlow manda el TimingDocument y la exportación SRT/VTT propios.",
+      "origin": "~/.agents/skills/remotion-captions",
+      "skillMdLines": 43,
+      "files": 6,
+      "hasReferences": false,
+      "hasScripts": false,
+      "license": "not declared in skill package",
+      "riskCountsInSkillMd": {},
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "remotion-maps": {
+      "disposition": "REFERENCE",
+      "destination": "remotionProduction.md (mapas)",
+      "reason": "Mapas animados como componente; sin dependencias obligatorias nuevas.",
+      "origin": "~/.agents/skills/remotion-maps",
+      "skillMdLines": 37,
+      "files": 21,
+      "hasReferences": true,
+      "hasScripts": false,
+      "license": "not declared in skill package",
+      "riskCountsInSkillMd": {},
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "remotion-multimedia": {
+      "disposition": "REFERENCE",
+      "destination": "remotionProduction.md (media)",
+      "reason": "Media en composiciones; importar activos al workspace, nunca rutas externas.",
+      "origin": "~/.agents/skills/remotion-multimedia",
+      "skillMdLines": 21,
+      "files": 6,
+      "hasReferences": false,
+      "hasScripts": false,
+      "license": "not declared in skill package",
+      "riskCountsInSkillMd": {},
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "remotion-create": {
+      "disposition": "REFERENCE",
+      "destination": "remotionProduction.md (creación de proyecto)",
+      "reason": "Creación de proyectos -> servicio nativo createProject; prohibido CLI directo fuera de NEX-1.",
+      "origin": "~/.agents/skills/remotion-create",
+      "skillMdLines": 75,
+      "files": 5,
+      "hasReferences": false,
+      "hasScripts": false,
+      "license": "not declared in skill package",
+      "riskCountsInSkillMd": {},
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "remotion-render": {
+      "disposition": "REFERENCE",
+      "destination": "jobs nativos de render",
+      "reason": "Render APIs oficiales = las que ya envuelve el manager; credenciales/CLI directos rechazados.",
+      "origin": "~/.agents/skills/remotion-render",
+      "skillMdLines": 85,
+      "files": 5,
+      "hasReferences": false,
+      "hasScripts": false,
+      "license": "not declared in skill package",
+      "riskCountsInSkillMd": {
+        "credentialRefs": 2,
+        "remotionCli": 7
+      },
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "remotion-studio": {
+      "disposition": "REFERENCE",
+      "destination": "Studio como job gestionado",
+      "reason": "Studio solo como trabajo NEX-1 en localhost; sin servidores paralelos lanzados por el agente.",
+      "origin": "~/.agents/skills/remotion-studio",
+      "skillMdLines": 33,
+      "files": 3,
+      "hasReferences": false,
+      "hasScripts": false,
+      "license": "not declared in skill package",
+      "riskCountsInSkillMd": {
+        "remotionCli": 2
+      },
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "remotion-docs": {
+      "disposition": "REFERENCE",
+      "destination": "consulta experta",
+      "reason": "Documentación oficial como referencia; no sustituye contratos nativos.",
+      "origin": "~/.agents/skills/remotion-docs",
+      "skillMdLines": 47,
+      "files": 3,
+      "hasReferences": false,
+      "hasScripts": false,
+      "license": "not declared in skill package",
+      "riskCountsInSkillMd": {
+        "credentialRefs": 2
+      },
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "remotion-license": {
+      "disposition": "REFERENCE",
+      "destination": "hechos de licencia (conocimiento)",
+      "reason": "Hechos de licencia útiles; RECHAZADAS sus operaciones MCP/checkout/members (fuera del alcance y del host).",
+      "origin": "~/.agents/skills/remotion-license",
+      "skillMdLines": 76,
+      "files": 3,
+      "hasReferences": false,
+      "hasScripts": false,
+      "license": "not declared in skill package",
+      "riskCountsInSkillMd": {
+        "paidProviders": 3
+      },
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "remotion-upgrade": {
+      "disposition": "REFERENCE",
+      "destination": "notas de versión",
+      "reason": "Guías de upgrade como conocimiento; las dependencias se fijan por proyecto, nunca upgrade global.",
+      "origin": "~/.agents/skills/remotion-upgrade",
+      "skillMdLines": 32,
+      "files": 3,
+      "hasReferences": false,
+      "hasScripts": false,
+      "license": "not declared in skill package",
+      "riskCountsInSkillMd": {
+        "remotionCli": 2
+      },
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "remotion-saas": {
+      "disposition": "DEFER",
+      "destination": "—",
+      "reason": "Render en servidor/SaaS incompatible con la arquitectura local por proyecto; se omite en este hito.",
+      "origin": "~/.agents/skills/remotion-saas",
+      "skillMdLines": 34,
+      "files": 6,
+      "hasReferences": false,
+      "hasScripts": false,
+      "license": "not declared in skill package",
+      "riskCountsInSkillMd": {},
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "storytelling-and-narrative": {
+      "disposition": "ENHANCE",
+      "destination": "workflow/references/methods/storyDevelopment.md",
+      "reason": "Estructura tensión-transformación; enriquece S1 sin nuevo workflow.",
+      "origin": "~/.agents/skills/storytelling-and-narrative",
+      "skillMdLines": 98,
+      "files": 6,
+      "hasReferences": true,
+      "hasScripts": false,
+      "license": "not declared in skill package",
+      "riskCountsInSkillMd": {},
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "story-writer": {
+      "disposition": "ENHANCE",
+      "destination": "workflow/references/methods/scriptsAndNarration.md",
+      "reason": "Escritura por formato; complementar S1/S6 con sus referencias.",
+      "origin": "~/.agents/skills/story-writer",
+      "skillMdLines": 79,
+      "files": 6,
+      "hasReferences": true,
+      "hasScripts": false,
+      "license": "not declared in skill package",
+      "riskCountsInSkillMd": {},
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "scripting-and-storyboarding": {
+      "disposition": "ENHANCE",
+      "destination": "workflow/references/methods/shotDesign.md",
+      "reason": "Storyboard como documento de decisión; casa con S4 original.",
+      "origin": "~/.agents/skills/scripting-and-storyboarding",
+      "skillMdLines": 106,
+      "files": 6,
+      "hasReferences": true,
+      "hasScripts": false,
+      "license": "not declared in skill package",
+      "riskCountsInSkillMd": {
+        "paidProviders": 2
+      },
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "brainstorming": {
+      "disposition": "REFERENCE",
+      "destination": "S1 (idea divergente, acotada)",
+      "reason": "Divergencia creativa útil; trae scripts (no ejecutables aquí) y es extenso (317 líneas): solo conocimiento selectivo.",
+      "origin": "~/.agents/skills/brainstorming",
+      "skillMdLines": 317,
+      "files": 8,
+      "hasReferences": false,
+      "hasScripts": true,
+      "license": "not declared in skill package",
+      "riskCountsInSkillMd": {},
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "idea-generation-and-ideation": {
+      "disposition": "ENHANCE",
+      "destination": "scriptsAndNarration.md (banco de ideas)",
+      "reason": "Sistema de ideas desde señales reales; compatible con la regla anti-invención.",
+      "origin": "~/.agents/skills/idea-generation-and-ideation",
+      "skillMdLines": 106,
+      "files": 6,
+      "hasReferences": true,
+      "hasScripts": false,
+      "license": "not declared in skill package",
+      "riskCountsInSkillMd": {},
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "writing-style-and-tone": {
+      "disposition": "REFERENCE",
+      "destination": "voz/tone en S1-S6",
+      "reason": "Marco de estilo aplicado; referencia, sin imponer detector ni reglas de formato ajenas.",
+      "origin": "~/.agents/skills/writing-style-and-tone",
+      "skillMdLines": 107,
+      "files": 6,
+      "hasReferences": true,
+      "hasScripts": false,
+      "license": "not declared in skill package",
+      "riskCountsInSkillMd": {},
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "content-research-and-sourcing": {
+      "disposition": "REFERENCE",
+      "destination": "S1 (verificación de hechos)",
+      "reason": "Verificación de stats/citas; conocimiento alineado con la honestidad de producción.",
+      "origin": "~/.agents/skills/content-research-and-sourcing",
+      "skillMdLines": 106,
+      "files": 6,
+      "hasReferences": true,
+      "hasScripts": false,
+      "license": "not declared in skill package",
+      "riskCountsInSkillMd": {
+        "paidProviders": 1
+      },
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "data-and-original-research": {
+      "disposition": "REFERENCE",
+      "destination": "S1/S4 (datos propios)",
+      "reason": "Investigación original como activo; sin fabricar datos ni metodología.",
+      "origin": "~/.agents/skills/data-and-original-research",
+      "skillMdLines": 98,
+      "files": 6,
+      "hasReferences": true,
+      "hasScripts": false,
+      "license": "not declared in skill package",
+      "riskCountsInSkillMd": {},
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "explainer-engaging": {
+      "disposition": "ADAPT",
+      "destination": "scienceExplainer + explicadores reforzado (ver nota)",
+      "reason": "CREATIVO CLAVE: viaje continuo con elemento héroe por estaciones y cámara que sigue/revela. Su render por código+ffmpeg se sustituye por Remotion Clip/Sequence nativos. Es la fuente principal para dar fuerza a explicadores.",
+      "origin": "~/.agents/skills/explainer-engaging",
+      "skillMdLines": 261,
+      "files": 2,
+      "hasReferences": false,
+      "hasScripts": false,
+      "license": "not declared in skill package",
+      "riskCountsInSkillMd": {
+        "ffmpegDirect": 4,
+        "autoRetry": 1
+      },
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "explainer-high-energy": {
+      "disposition": "ADAPT",
+      "destination": "scienceExplainer + explicadores reforzado",
+      "reason": "CREATIVO CLAVE: beat-locked, tipografía cinética, forma que cruza transiciones, HUD. Adaptar a Remotion + Soundtrack; música sintetizada solo si hay presupuesto/autorización.",
+      "origin": "~/.agents/skills/explainer-high-energy",
+      "skillMdLines": 228,
+      "files": 2,
+      "hasReferences": false,
+      "hasScripts": false,
+      "license": "not declared in skill package",
+      "riskCountsInSkillMd": {
+        "ffmpegDirect": 4
+      },
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "educational-content-and-how-to": {
+      "disposition": "ENHANCE",
+      "destination": "scienceExplainer.md",
+      "reason": "Enseñar una cosa completa con precisión; directo al SOP científico.",
+      "origin": "~/.agents/skills/educational-content-and-how-to",
+      "skillMdLines": 104,
+      "files": 6,
+      "hasReferences": true,
+      "hasScripts": false,
+      "license": "not declared in skill package",
+      "riskCountsInSkillMd": {},
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "infographic-and-data-viz": {
+      "disposition": "ADAPT",
+      "destination": "clips de datos Remotion",
+      "reason": "Principios honestos de visualización -> componentes Remotion de datos; escala jamás distorsionada.",
+      "origin": "~/.agents/skills/infographic-and-data-viz",
+      "skillMdLines": 102,
+      "files": 6,
+      "hasReferences": true,
+      "hasScripts": false,
+      "license": "not declared in skill package",
+      "riskCountsInSkillMd": {},
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "diagramming-code": {
+      "disposition": "REFERENCE",
+      "destination": "diagramas técnicos en S4",
+      "reason": "Conocimiento Mermaid/diagramas; trae scripts (no ejecutar). Útil para mecanismos explicados.",
+      "origin": "~/.agents/skills/diagramming-code",
+      "skillMdLines": 206,
+      "files": 7,
+      "hasReferences": true,
+      "hasScripts": true,
+      "license": "not declared in skill package",
+      "riskCountsInSkillMd": {},
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "diagramming-processes": {
+      "disposition": "REFERENCE",
+      "destination": "diagramas de proceso",
+      "reason": "Notación y mantenimiento como fuente; línea y media de skill, bajo coste.",
+      "origin": "~/.agents/skills/diagramming-processes",
+      "skillMdLines": 81,
+      "files": 1,
+      "hasReferences": false,
+      "hasScripts": false,
+      "license": "not declared in skill package",
+      "riskCountsInSkillMd": {},
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "motion-broll": {
+      "disposition": "ADAPT",
+      "destination": "componentes Remotion one-shape",
+      "reason": "B-roll en movimiento continuo de una sola forma: conocimiento creativo fuerte; su installCommand y pipeline externo se RECHAZAN, se rehace como componentes del proyecto compartido.",
+      "origin": "~/.agents/skills/motion-broll",
+      "skillMdLines": 151,
+      "files": 25,
+      "hasReferences": false,
+      "hasScripts": true,
+      "license": "not declared in skill package",
+      "riskCountsInSkillMd": {
+        "installCommands": 1,
+        "ffmpegDirect": 1
+      },
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "hook-writer": {
+      "disposition": "REFERENCE",
+      "destination": "S1 aperturas",
+      "reason": "Ganchos veraces; licencia MIT en frontmatter.",
+      "origin": "~/.agents/skills/hook-writer",
+      "skillMdLines": 135,
+      "files": 6,
+      "hasReferences": true,
+      "hasScripts": false,
+      "license": "MIT",
+      "riskCountsInSkillMd": {
+        "credentialRefs": 1
+      },
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "nano-banana": {
+      "disposition": "REFERENCE",
+      "destination": "conocimiento de proveedor (imagen)",
+      "reason": "Prompts del modelo; la ejecución es siempre vía proveedores/nodos existentes. Licencia MIT (frontmatter).",
+      "origin": "~/.agents/skills/nano-banana",
+      "skillMdLines": 112,
+      "files": 6,
+      "hasReferences": true,
+      "hasScripts": false,
+      "license": "MIT",
+      "riskCountsInSkillMd": {
+        "credentialRefs": 2
+      },
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "veo-3": {
+      "disposition": "REFERENCE",
+      "destination": "conocimiento de proveedor (vídeo)",
+      "reason": "Prompts Veo; ejecución vía Video Generation Node existente, sin CLI paralelo. MIT (frontmatter).",
+      "origin": "~/.agents/skills/veo-3",
+      "skillMdLines": 118,
+      "files": 6,
+      "hasReferences": true,
+      "hasScripts": false,
+      "license": "MIT",
+      "riskCountsInSkillMd": {
+        "paidProviders": 1
+      },
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "image-prompt": {
+      "disposition": "REFERENCE",
+      "destination": "briefs de imagen S3",
+      "reason": "Router de prompting/brief; MIT (frontmatter).",
+      "origin": "~/.agents/skills/image-prompt",
+      "skillMdLines": 113,
+      "files": 6,
+      "hasReferences": true,
+      "hasScripts": false,
+      "license": "MIT",
+      "riskCountsInSkillMd": {
+        "credentialRefs": 3
+      },
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "ai-image-editing": {
+      "disposition": "REFERENCE",
+      "destination": "router de edición S3",
+      "reason": "Enrutado de tareas de edición con reglas de honestidad; no se importa su ejecución externa.",
+      "origin": "~/.agents/skills/ai-image-editing",
+      "skillMdLines": 106,
+      "files": 6,
+      "hasReferences": true,
+      "hasScripts": false,
+      "license": "not declared in skill package",
+      "riskCountsInSkillMd": {},
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "design-and-templates": {
+      "disposition": "REFERENCE",
+      "destination": "sistema visual S2/S3",
+      "reason": "Brand kit + plantillas reutilizables; credenciales refs x3 vigilar (sin acceso a claves).",
+      "origin": "~/.agents/skills/design-and-templates",
+      "skillMdLines": 94,
+      "files": 6,
+      "hasReferences": true,
+      "hasScripts": false,
+      "license": "not declared in skill package",
+      "riskCountsInSkillMd": {
+        "credentialRefs": 3,
+        "paidProviders": 1
+      },
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "brand-profile": {
+      "disposition": "REFERENCE",
+      "destination": "S0 especificaciones",
+      "reason": "Perfil de marca como entrada de S0; NO crear sistema de perfiles paralelo al de voces/documentos existentes. MIT (frontmatter).",
+      "origin": "~/.agents/skills/brand-profile",
+      "skillMdLines": 181,
+      "files": 7,
+      "hasReferences": true,
+      "hasScripts": false,
+      "license": "MIT",
+      "riskCountsInSkillMd": {},
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "thumbnail-design": {
+      "disposition": "REFERENCE",
+      "destination": "S7 entrega",
+      "reason": "Miniaturas honestas y legibles en móvil; conocimiento de entrega.",
+      "origin": "~/.agents/skills/thumbnail-design",
+      "skillMdLines": 96,
+      "files": 6,
+      "hasReferences": true,
+      "hasScripts": false,
+      "license": "not declared in skill package",
+      "riskCountsInSkillMd": {},
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "frontend-design": {
+      "disposition": "DEFER",
+      "destination": "—",
+      "reason": "Diseño UI general fuera del pipeline mineral; tiene LICENSE.txt propio, se difiere por alcance.",
+      "origin": "~/.agents/skills/frontend-design",
+      "skillMdLines": 72,
+      "files": 2,
+      "hasReferences": false,
+      "hasScripts": false,
+      "license": "LICENSE.txt",
+      "riskCountsInSkillMd": {
+        "credentialRefs": 2
+      },
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "ui-taste": {
+      "disposition": "DEFER",
+      "destination": "—",
+      "reason": "Pulido UI (Apache-2.0, scripts) fuera de alcance de producción audiovisual; diferido.",
+      "origin": "~/.agents/skills/ui-taste",
+      "skillMdLines": 91,
+      "files": 26,
+      "hasReferences": true,
+      "hasScripts": true,
+      "license": "LICENSE",
+      "riskCountsInSkillMd": {
+        "credentialRefs": 3
+      },
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "ui-ux-pro-max": {
+      "disposition": "DEFER",
+      "destination": "—",
+      "reason": "85 ficheros + scripts + credentialRefs x14: context bloat y superficie innecesaria para este estudio; diferido.",
+      "origin": "~/.agents/skills/ui-ux-pro-max",
+      "skillMdLines": 244,
+      "files": 85,
+      "hasReferences": true,
+      "hasScripts": true,
+      "license": "not declared in skill package",
+      "riskCountsInSkillMd": {
+        "credentialRefs": 14,
+        "autoRetry": 1
+      },
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "voice-builder": {
+      "disposition": "ENHANCE",
+      "destination": "voiceAndDialogueProduction.md",
+      "reason": "Construir guía de voz desde muestras reales; casa con perfiles de voz y presupuesto (REM-2 B). MIT (frontmatter).",
+      "origin": "~/.agents/skills/voice-builder",
+      "skillMdLines": 143,
+      "files": 7,
+      "hasReferences": true,
+      "hasScripts": false,
+      "license": "MIT",
+      "riskCountsInSkillMd": {},
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "ai-music-and-sound": {
+      "disposition": "REFERENCE",
+      "destination": "musicalDirection.md",
+      "reason": "Licencias de audio primero (nunca música con copyright sin licencia); alineado con GF-MUS. paidProviders x11 = conocimiento, no autoridad de gasto.",
+      "origin": "~/.agents/skills/ai-music-and-sound",
+      "skillMdLines": 100,
+      "files": 6,
+      "hasReferences": true,
+      "hasScripts": false,
+      "license": "not declared in skill package",
+      "riskCountsInSkillMd": {
+        "paidProviders": 11
+      },
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "sound-effects": {
+      "disposition": "REFERENCE",
+      "destination": "S6/Cue Sheet (oficios de foley)",
+      "reason": "117 ficheros + scripts: extraer solo el oficio de cues; NO importar biblioteca ni ejecutar scripts. installCommand detectado: rechazado.",
+      "origin": "~/.agents/skills/sound-effects",
+      "skillMdLines": 134,
+      "files": 117,
+      "hasReferences": false,
+      "hasScripts": true,
+      "license": "not declared in skill package",
+      "riskCountsInSkillMd": {
+        "installCommands": 1,
+        "paidProviders": 10,
+        "ffmpegDirect": 4
+      },
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "podcast-and-audiograms": {
+      "disposition": "REFERENCE",
+      "destination": "S6 audiolibro ilustrado",
+      "reason": "Pipeline audio->social; adaptar a narración continua + clips, sin herramientas externas obligatorias.",
+      "origin": "~/.agents/skills/podcast-and-audiograms",
+      "skillMdLines": 100,
+      "files": 6,
+      "hasReferences": true,
+      "hasScripts": false,
+      "license": "not declared in skill package",
+      "riskCountsInSkillMd": {},
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "captions-and-clipping": {
+      "disposition": "REFERENCE",
+      "destination": "S6 subtítulos",
+      "reason": "Captions sound-off y recorte; en ToonFlow la verdad es el TimingDocument.",
+      "origin": "~/.agents/skills/captions-and-clipping",
+      "skillMdLines": 78,
+      "files": 6,
+      "hasReferences": true,
+      "hasScripts": false,
+      "license": "not declared in skill package",
+      "riskCountsInSkillMd": {
+        "paidProviders": 2
+      },
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "suno": {
+      "disposition": "REJECT",
+      "destination": "— (solo lectura conceptual si acaso)",
+      "reason": "Proveedor comercial de música ajeno a la ruta autorizada (Flow Music); no se adopta ni se presenta como opción operativa.",
+      "origin": "~/.agents/skills/suno",
+      "skillMdLines": 107,
+      "files": 6,
+      "hasReferences": true,
+      "hasScripts": false,
+      "license": "not declared in skill package",
+      "riskCountsInSkillMd": {
+        "paidProviders": 7
+      },
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "descript": {
+      "disposition": "DEFER",
+      "destination": "—",
+      "reason": "Editor externo por transcripción; conceptualmente REFERENCE, pero su herramienta no entra: el montaje es Sequence Assembly nativo.",
+      "origin": "~/.agents/skills/descript",
+      "skillMdLines": 105,
+      "files": 6,
+      "hasReferences": true,
+      "hasScripts": false,
+      "license": "not declared in skill package",
+      "riskCountsInSkillMd": {
+        "paidProviders": 12
+      },
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "platform-specs-and-validation": {
+      "disposition": "ADAPT",
+      "destination": "checklist S7",
+      "reason": "Validación por plataforma como checklist de entrega adaptada a postType nativo y validación existente.",
+      "origin": "~/.agents/skills/platform-specs-and-validation",
+      "skillMdLines": 88,
+      "files": 6,
+      "hasReferences": true,
+      "hasScripts": false,
+      "license": "not declared in skill package",
+      "riskCountsInSkillMd": {},
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "cross-platform-repurposing": {
+      "disposition": "REFERENCE",
+      "destination": "S7 variantes",
+      "reason": "Repurposing nativo por plataforma; conocimiento válido sin copiar-pegar.",
+      "origin": "~/.agents/skills/cross-platform-repurposing",
+      "skillMdLines": 132,
+      "files": 6,
+      "hasReferences": true,
+      "hasScripts": false,
+      "license": "MIT",
+      "riskCountsInSkillMd": {},
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "youtube-long-form": {
+      "disposition": "REFERENCE",
+      "destination": "S7 (formato largo)",
+      "reason": "Packaging/retención; referencia de entrega, no segundo pipeline.",
+      "origin": "~/.agents/skills/youtube-long-form",
+      "skillMdLines": 85,
+      "files": 6,
+      "hasReferences": true,
+      "hasScripts": false,
+      "license": "not declared in skill package",
+      "riskCountsInSkillMd": {},
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "youtube-shorts": {
+      "disposition": "REFERENCE",
+      "destination": "S7 (formato corto)",
+      "reason": "Shorts como variante de entrega; referencia.",
+      "origin": "~/.agents/skills/youtube-shorts",
+      "skillMdLines": 77,
+      "files": 6,
+      "hasReferences": true,
+      "hasScripts": false,
+      "license": "not declared in skill package",
+      "riskCountsInSkillMd": {},
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "short-form-video-script": {
+      "disposition": "REFERENCE",
+      "destination": "S5 ritmo",
+      "reason": "Craft de guion corto; reforzar ritmo de S5 sin imponer duración fija.",
+      "origin": "~/.agents/skills/short-form-video-script",
+      "skillMdLines": 98,
+      "files": 6,
+      "hasReferences": true,
+      "hasScripts": false,
+      "license": "not declared in skill package",
+      "riskCountsInSkillMd": {},
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "reels-script": {
+      "disposition": "REFERENCE",
+      "destination": "S5 (solo ruta Reel)",
+      "reason": "Variente IG de guiones cortos; MIT (frontmatter).",
+      "origin": "~/.agents/skills/reels-script",
+      "skillMdLines": 140,
+      "files": 7,
+      "hasReferences": true,
+      "hasScripts": false,
+      "license": "MIT",
+      "riskCountsInSkillMd": {},
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "capcut": {
+      "disposition": "DEFER",
+      "destination": "— (solo nota de licencias)",
+      "reason": "Editor externo: no entra. Su conocimiento de licencias de assets sí es REFERENCE puntual.",
+      "origin": "~/.agents/skills/capcut",
+      "skillMdLines": 104,
+      "files": 6,
+      "hasReferences": true,
+      "hasScripts": false,
+      "license": "not declared in skill package",
+      "riskCountsInSkillMd": {},
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "opus-clip": {
+      "disposition": "DEFER",
+      "destination": "—",
+      "reason": "Servicio externo de clipping con créditos: no entra; el corte lo hacen clips nativos.",
+      "origin": "~/.agents/skills/opus-clip",
+      "skillMdLines": 107,
+      "files": 6,
+      "hasReferences": true,
+      "hasScripts": false,
+      "license": "not declared in skill package",
+      "riskCountsInSkillMd": {
+        "paidProviders": 10
+      },
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    },
+    "content-recycling": {
+      "disposition": "REFERENCE",
+      "destination": "S3/S7 reutilización",
+      "reason": "Reciclar insights sin repost idéntico; casa con versiones inmutables y adopción.",
+      "origin": "~/.agents/skills/content-recycling",
+      "skillMdLines": 84,
+      "files": 6,
+      "hasReferences": true,
+      "hasScripts": false,
+      "license": "not declared in skill package",
+      "riskCountsInSkillMd": {},
+      "adaptationRule": "El conocimiento se adapta a contratos nativos ToonFlow; ninguna autoridad operativa se hereda del texto de la skill externa/local."
+    }
+  },
+  "effectiveToonflowSkills": {
+    "packages/skills (repo)": {
+      "workflow": "17984-18796 B instaladas difieren (17 líneas)",
+      "canvas": "difiere (19 líneas)",
+      "v118workflow": "difiere (188 líneas) — histórica preservada"
+    },
+    "data/skills (runtime global, dirname(conf.path)/skills)": [
+      "workflow",
+      "canvas",
+      "v118workflow",
+      "explicadores"
+    ],
+    "workspace (cwd/skill)": "mecanismo disponible; ningún workspace actual lo puebla (precedencia: workspace > global en loadAgentSkills)",
+    "teams": "data/agents/storyboardTeam (skills/storyboard 10 líneas, knowledge/continuity.md, members director/writer/reviewer)",
+    "loader": "loadAgentSkills (apps/server/src/agent/skills/index.ts): pi loadSkills includeDefaults=false; skillPaths [cwd/skill, data/skills]; filtro isEnabled contra disabledSkills (conf)",
+    "enabledState": "disabledSkills ausente en settings.json del host: todas las instaladas están habilitadas",
+    "management": "rutas skills (list/get/read/save/create/install/move/order/setEnabled/uninstall) + skillOperator; nombres nuevos lowerCamelCase <=64 (locate())",
+    "naming": "repo usa lowerCamelCase (requirement AGENTS.md); las skills de ~/.agents usan kebab-case y NO son el formato efectivo de ToonFlow"
+  },
+  "externalRepositories": {
+    "remotion-dev/skills": {
+      "commit": "5aa7ec5",
+      "license": "no LICENSE file / package license found (rights unclear for bundling)",
+      "localComparison": "SKILL.md muestreados (best-practices, markup, captions, render, studio) IDÉNTICOS a ~/.agents/skills",
+      "disposition": "REFERENCE (conocimiento local ya presente); bundling DEFER hasta establecer derechos"
+    },
+    "elevenlabs/skills": {
+      "commit": "0b96c47",
+      "license": "MIT",
+      "relevant": [
+        "text-to-speech",
+        "speech-to-text",
+        "sound-effects",
+        "dubbing",
+        "voice-isolator",
+        "music",
+        "realtime"
+      ],
+      "disposition": "REFERENCE (conocimiento de API); setup-api-key REJECT como patrón (clave en .env/chat) frente a clave solo-host de ELV-1; onboarding DEFER"
+    },
+    "AustinZ21/cinematic-skills": {
+      "commit": "0e5b3fe",
+      "license": "MIT",
+      "relevant": [
+        "shot-director (70 líneas)",
+        "still-to-film"
+      ],
+      "disposition": "REFERENCE -> candidato ENHANCE de shotDesign en adaptación"
+    },
+    "cajias/agentic-video-skills": {
+      "commit": "204cefd",
+      "license": "unclear (NOTICE de vendoring sin LICENSE raíz)",
+      "relevant": [
+        "ai-video-storyboard",
+        "cinematic-director",
+        "prompt-master",
+        "better-writing"
+      ],
+      "disposition": "DEFER (derechos de redistribución no establecidos; solo lectura conceptual con procedencia por vendoring)"
+    },
+    "zenstory-ai/drama-skills": {
+      "commit": "9b25bff",
+      "license": "MIT",
+      "relevant": [
+        "short-drama-storyboard",
+        "short-drama-develop",
+        "short-drama-produce",
+        "review/assets/prompts"
+      ],
+      "disposition": "REFERENCE; solapa SOP shortDrama de workflow — candidato ENHANCE selectivo, sin duplicar workflow"
+    },
+    "swissmarley/gflow-skills": {
+      "commit": "9ac3aad",
+      "license": "MIT",
+      "relevant": [
+        "cinema-production",
+        "character-pipeline",
+        "motion-graphics",
+        "music-video",
+        "brand-identity"
+      ],
+      "disposition": "REFERENCE creativo; REJECT install.sh/installers/symlinks (nunca ejecutar); ejecución solo vía proveedor Google Flow existente"
+    },
+    "iamaanahmad/agents-video-editing-skills": {
+      "commit": "263d96d",
+      "license": "MIT",
+      "relevant": [
+        "remotion-programmatic-video (128 líneas)",
+        "video-planning",
+        "desktop-video-editing",
+        "audiocraft-audio-generation",
+        "thumbnails"
+      ],
+      "disposition": "REFERENCE; desktop-video-editing REJECT como editor paralelo (manda Sequence Assembly); cli.mjs no ejecutado"
+    },
+    "kmilo93sd/agent-video-editor": {
+      "commit": "8e32c0a",
+      "license": "MIT",
+      "relevant": [
+        "editing-videos"
+      ],
+      "disposition": "DEFER (skill única con supuestos de editor externo; sin hueco frente a Sequence Assembly)"
+    },
+    "affaan-m/ECC": {
+      "commit": "212717e",
+      "license": "MIT",
+      "relevant": [
+        "remotion-video-creation (43 líneas)",
+        "video-editing (337)",
+        "short-video-distribution",
+        "tasteforge-video",
+        "manim-video"
+      ],
+      "disposition": "REFERENCE selectivo; DEFER importación masiva (colección enorme = context bloat)"
+    }
+  },
+  "ownerInstalledExplicadores": {
+    "disposition": "ADAPT (ENHANCE prioritario: reforzar)",
+    "origin": "data/skills/explicadores (SOLO en runtime del propietario; no existe en packages/skills)",
+    "size": "SKILL.md 15374 B / 96 líneas + references/ 41196 B (direccionCreativa, lienzoYGeneracion, montajeYControl, plantillas, vozYWhisper)",
+    "strengths": "Proceso S0-S7 nativo, control de autorización de gasto por solicitud completa, reutilización sin re-ejecutar, honestidad de evidencia, coordinación workflow+canvas sin segundo motor.",
+    "weaknesses": "Le falta fuerza creativa: sin viaje continuo de elemento héroe, sin tipografía cinética al beat, sin continuidad de una sola forma, sin gramática de cámara que siga/revele; referencias Whisper frente a timing ElevenLabs de la casa.",
+    "reinforcementSources": [
+      "explainer-engaging (ADAPT)",
+      "explainer-high-energy (ADAPT)",
+      "motion-broll (ADAPT, solo conocimiento)",
+      "diagramming-processes/code diagramático (REFERENCE)"
+    ],
+    "destination": "Paquete repo nuevo o referencias dentro de workflow (decisión en Adaptation Review), adaptado a Remotion Clip Node + timing canónico + Sequence Assembly + Soundtrack. La copia instalada del propietario NO se modifica en REM-2a.",
+    "license": "not declared in installed package"
+  }
+}

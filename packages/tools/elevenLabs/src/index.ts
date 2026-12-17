@@ -91,7 +91,7 @@ const plugin: ToolPlugin = {
       promptGuidelines: guidelines,
       execute(_id, params) {
         const request = elevenLabsAlignSchema.parse(params);
-        return elevenLabs.align(request.audioPath, request.transcript).then(textResult);
+        return elevenLabs.align(request.audioPath, request.transcript, { maxBillableUnits: request.maxBillableUnits }).then(textResult);
       },
     }, {
       name: "elevenLabsTimingFromTts",

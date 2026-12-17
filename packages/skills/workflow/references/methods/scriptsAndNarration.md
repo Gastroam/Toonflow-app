@@ -104,3 +104,13 @@ Al escribir, revisa punto por punto las afirmaciones; las que no te cuadren, cá
 | Los datos no cuadran con la realidad | Se reutilizaron datos viejos | Cada cifra se verifica en la fuente más reciente |
 | Una sola versión para todos los sitios | No se hizo la matriz de versiones | Principal, cortes, vertical y sin sonido por separado |
 | La imagen generada se acusa de trampa | Se usó lo generado haciendo pasar por real | Personas y hechos reales con rodaje; lo generado solo para vacíos y esquemas |
+
+## Ampliación profesional REM-2b — escaleta, función de escena y adaptación
+
+**Escaleta antes que guion**: para piezas no narrativas con estructura (documental, explicativo, promocional largo), la escaleta es la lista ordenada de bloques funcionales (gancho → contexto → cadena → cierre usable), cada uno con su pregunta, su evidencia visual y su texto previsto. El guion se escribe por bloque contra la escaleta; si un bloque no cabe en la cadena, se corta el bloque, no se parchea el texto.
+
+**Tesis + pruebas visibles** (ya núcleo de este método): refuérzalo con la prueba de inversión — lee el guion sustituyendo cada afirmación por su contraria; si el texto seguiría funcionando, la afirmación no tenía evidencia ni consecuencia: reescríbela o bórrala.
+
+**Adaptación de material existente**: conserva la tesis y las evidencias fuertes; reordena para la pantalla (lo que en texto se explica, en imagen se muestra en orden causal); nunca copies frases del material como voice-over por autoridad: reescribe en voz de la pieza y marca qué se simplificó.
+
+**Narración documental frente a promocional**: la documental admite duda declarada («aún no se sabe») y la promocional no; no mezcles registros dentro de una pieza. La cifra que abre una pieza debe poder sostenerse en el cierre sin cambiar de significado.

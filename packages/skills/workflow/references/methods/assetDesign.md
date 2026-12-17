@@ -186,3 +186,32 @@ Las pruebas dejan registro: acción, tamaño de plano, lugar, aciertos; conclusi
 Un tema por vez. **La cara es zona intocable**: no se remodela, no se embellece, no se alisa, no se adelgaza, no se cambia la edad, no se vuelve a iluminar — cambiar una chaqueta y acabar con la cara alisada es el accidente más frecuente.
 
 **Estado nuevo, nombre nuevo; no se sobrescribe el archivo antiguo.** El nombrado según el `AGENTS.md` del proyecto (por defecto `personaje-estado-versión`); el día, la noche y la lluvia de un mismo lugar son cada uno un recurso.
+
+## Ampliación profesional REM-2b — identidad de personaje y entorno
+
+**Identidad por silueta primero**: cada personaje recurrente se reconoce por silueta y tres rasgos (forma, paleta propia, marca de utilería), antes que por detalle fino. Si tapando la cara no se distingue quién es, el diseño no está cerrado. Esta identidad es la que sobrevive a cambios de plano, modelo y sesión.
+
+**Entorno como sistema reutilizable**: el lugar recurrente se diseña como conjunto coherente (geometría, luz propia, objetos ancla, desgaste) con estados declarados (día/noche/dañado) como variantes nombradas, no como imágenes sueltas parecidas. El ancla visual del lugar (una puerta, una máquina, una ventana) permite reorientar al espectador en un plano.
+
+**Diseño para la reutilización**: un activo que se usará en tres episodios se prueba en tres condiciones (luz, escala, estado) antes de adoptarlo; el coste de esa prueba en S3 ahorra derivas en S5.
+
+**Referencias honestas**: toda referencia visual externa se analiza por sistema (ver lightingAndColor) y se registra su procedencia en la ficha del activo; nunca se calca una obra protegida ni se presenta material generado como fotografía documental.
+
+## Soberanía de referencias del usuario (política canónica REM-2b)
+
+Esta sección es la **regla canónica** de referencias creativas del estudio; el Charter (§13) la fundamenta y los demás métodos la citan brevemente sin duplicarla. Resumen normativo: las referencias de skills, SOPs, plantillas y ejemplos nunca sustituyen a las referencias que el usuario indicó en el canvas; dentro del ámbito creativo mandan, en orden: instrucciones explícitas vigentes → referencias seleccionadas/asignadas/conectadas por el usuario para ese alcance → activos y decisiones aprobados → preferencias confirmadas del proyecto → metodologías de las skills → ejemplos/plantillas/defaults → criterio del agente solo en lo no definido. Nada de esto otorga autoridad operativa ni modifica seguridad, permisos, límites técnicos, autorizaciones de gasto o contratos de ejecución.
+
+**Procedimiento obligatorio antes de crear, modificar o generar contenido que dependa de referencias** (con las herramientas nativas, sin editar el JSON del canvas):
+
+1. Identifica el canvas y el alcance pertinente (producción, episodio, escena, plano, clip u operación).
+2. Descubre los nodos relevantes y sus conexiones existentes (quién alimenta a quién, con qué puerto).
+3. Lee el material y los parámetros necesarios de esos nodos.
+4. Clasifica cada referencia: **activa** (conectada/asignada para este alcance), **alternativa** (disponible pero no asignada aquí), **candidata** (generada, aún no adoptada) o **histórica** (versión anterior; no manda salvo adopción explícita).
+5. Determina la responsabilidad creativa de cada referencia activa (identidad, anatomía, estructura, espacio, estilo, iluminación, composición, movimiento, cámara, ritmo, narrativa, voz, música, sonido, datos o parámetros técnicos — una referencia puede controlar varias, pero solo las suyas).
+6. Recupera las decisiones previamente aprobadas que afecten (adopciones, Cue Sheet, perfiles, production.json).
+7. Consulta las skills pertinentes y **adapta** sus recomendaciones al material real del usuario (la skill propone; la referencia del usuario dispone).
+8. Verifica el resultado preparado frente a esas referencias antes de producirlo: puertos y modos que el modelo soporta, conexiones conservadas, orden real de referencias, identificadores correctos en el prompt (`{{ref N}}` = la referencia N real, en su orden), y parámetros efectivos.
+
+**Reglas de alcance y conflicto**: una referencia de estilo no altera automáticamente una identidad aprobada; no todo lo que existe en el canvas es referencia global; cuando el propósito de una referencia es inequívoco se continúa sin reconfirmaciones innecesarias; si existe una contradicción material no resoluble se pide únicamente la decisión creativa pendiente. Seleccionar un nodo no autoriza operaciones facturables.
+
+**Materialización efectiva** (la referencia debe participar de verdad, no solo citarse): en imagen/vídeo se conservan conexiones, orden e identificadores, y nunca se afirma un uso que el proveedor no recibió; en Remotion se usan bindings/props reales y componentes adoptados; en audio se reutilizan grabaciones, perfiles y música indicados sin regenerar lo adoptado. Si el motor no soporta las referencias necesarias se informa de la limitación y solo se usa alternativa compatible dentro del alcance autorizado — jamás se descartan ni sustituyen referencias en silencio.

@@ -206,3 +206,13 @@ Dos ingredientes que se pueden añadir directamente:
 - **Estratificación del aire** (solo para exteriores grandes y planos de establecimiento): el aire ocupa cerca de la mitad de la imagen; tres capas de luminosidad — nubes altas lo más oscuro, banda de niebla intermedia en el centro, franja de horizonte lo más claro; el reflejo del agua repite estas tres capas.
 
 La marcha de los animales y la conducta individual de las multitudes no tienen forma fiable de escribir; se aproximan con el trío de causalidad, masa y contacto; no se inventen marchas de cuatro patas.
+
+## Ampliación profesional REM-2b — subtexto corporal y escucha
+
+**El cuerpo dice lo contrario**: la actuación creíble en imagen generada o animada se escribe en verbos con objetivo («esconde la carta tras la espalda», «retrasa la mano antes de tocar la puerta»), no en adjetivos de emoción. Cada gesto debe poder filmarse o dibujarse en un fotograma.
+
+**Escucha visible**: en diálogo, quien no habla actúa: sostener la mirada, interrumpir con el cuerpo, retirarse un paso. Un plano de dos personas donde solo una se mueve delata texto leído; la reacción es mitad de la escena.
+
+**Subtexto corporal**: lo que el personaje no puede decir se filtra en la proxémica (acorta distancia al mentir, la alarga al avergonzarse), en los objetos que toca sin mirar y en lo que evita tocar. Escribe el gesto prohibido de cada personaje: su cuerpo lo intentará dos veces por escena.
+
+**Continuidad de actuación entre clips**: el estado corporal (herida, cansancio, prisa) viaja entre planos como los demás hechos del plano; un personaje «recién llegado corriendo» no aparece descansado en el plano siguiente sin transición.

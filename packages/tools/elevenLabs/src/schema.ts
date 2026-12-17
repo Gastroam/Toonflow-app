@@ -47,6 +47,7 @@ export const elevenLabsTranscribeSchema = z.strictObject({
   modelId: z.string().max(200).optional().default("scribe_v2"),
   diarize: z.boolean().optional().describe("true 显式请求说话人分离（Scribe）; 缺省不请求"),
   numSpeakers: z.number().int().positive().max(32).optional(),
+  maxBillableUnits: z.number().finite().positive().describe("Presupuesto de ESTA operación (minutos estimados); obligatorio: ausente no significa ilimitado"),
 });
 
 export const elevenLabsTimingFromTtsSchema = z.strictObject({
@@ -61,6 +62,7 @@ export const elevenLabsRecoverAudioSchema = z.strictObject({
 export const elevenLabsAlignSchema = z.strictObject({
   audioPath: z.string().min(1).max(4096),
   transcript: z.string().min(1).max(2_000_000).describe("已批准的准确文本（强制对齐，不做说话人分离）"),
+  maxBillableUnits: z.number().finite().positive().describe("Presupuesto de ESTA operación (caracteres estimados); obligatorio"),
 });
 
 export const timingExportSchema = z.strictObject({

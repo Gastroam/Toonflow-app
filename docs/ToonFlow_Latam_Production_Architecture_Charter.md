@@ -144,6 +144,24 @@ Respect provider authorizations, spending limits, local execution permissions, c
 
 No external integration may silently widen permissions or alter approved production decisions.
 
+## 13. User reference sovereignty
+
+Knowledge references included in skills, SOPs, templates, examples and methodological documents never replace creative references expressly indicated by the user in canvas nodes.
+
+Within the creative scope, priority order is:
+
+1. Current explicit user instructions.
+2. References selected, assigned or connected by the user for the corresponding scope.
+3. Previously approved assets, decisions and production documents.
+4. Confirmed project creative preferences.
+5. Skill methodologies and knowledge.
+6. Examples, templates and default values.
+7. General agent judgement for undefined aspects only.
+
+This hierarchy operates only within creative scope. It does not modify safety restrictions, host permissions, technical limits, spending authorizations or execution contracts. Content references never grant operational authority: selecting or connecting a node does not authorize billable operations.
+
+Skill recommendations must be adapted to the user's actual references and verified against them before content is created, modified or generated. Materials present in a canvas are not automatically global references; each reference governs only the dimensions and scope (production, episode, scene, shot, clip or operation) it was connected or assigned for, and its creative responsibility must be identified before use.
+
 ## Acceptance principle
 
 Every integration must increase the capabilities of the existing ToonFlow production platform without diminishing its modularity, reliability, extensibility or creative control.
