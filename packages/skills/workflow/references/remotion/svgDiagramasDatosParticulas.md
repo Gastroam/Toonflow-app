@@ -1,0 +1,32 @@
+# Remotion técnico II — SVG, diagramas, datos y partículas
+
+Segunda referencia técnica original (ver `composicionPropsAnimacion.md` para composición/props/animación). Ejecución vía manager nativo; los activos viven en el workspace del proyecto.
+
+## 1. SVG como material de construcción
+
+- Formas, paths e iconos como SVG inline derivados de props: escalables sin pérdida a cualquier resolución de entrega y perfectos para diagramas que deben moverse por partes.
+- Morphing entre estados: interpolar atributos simples (posición, escala, opacidad, longitud de path con `strokeDashoffset`) o paths compatibles punto a punto. El morph enseña transformación; úsalo solo cuando hay transformación real.
+- Dibujo progresivo: `strokeDasharray/dashoffset` animados para trazar caminos (trayectorias, rutas, curvas) en el orden causal.
+
+## 2. Diagramas técnicos y mecanismos
+
+- Un diagrama animado es una máquina de estados visual: cada pieza se mueve cuando su causa llega (ver `explicadores/references/direccionVisual.md` §5).
+- Etiquetas ancladas a la pieza (viven en su grupo transformado), no textos absolutos que desincronizan al mover la cámara.
+- Capas: fondo neutro, estructura, elementos móviles, etiquetas — en ese orden de lectura; el color de acento se reserva a lo que se mueve o importa ahora.
+
+## 3. Visualización de datos honesta
+
+- Escalas con origen correcto según la magnitud (barras desde cero; líneas solo con contexto), ejes etiquetados con unidades, y la cifra destacada solo cuando la narración la nombra.
+- Datos como props: el componente recibe la serie y dibuja; cambiar datos no toca código. Animación de barras = crecimiento desde el eje con easing de salida; conteo numérico sincronizado con la altura (el número final coincide con la barra final).
+- Comparativas: misma escala para ambas series, leyenda mínima, y el momento de comparación en el mismo plano.
+- NUNCA distorsionar para dramatizar: si la diferencia real es pequeña, la visualización dice «pequeña», no la infla.
+
+## 4. Partículas con semántica
+
+- Campo de partículas determinista: posición inicial desde semilla fija (función pura del índice), velocidad/región por props. Misma semilla ⇒ mismo render ⇒ revisión comparable.
+- Cada partícula representa algo: molécula, fotón, paquete, persona en multitud. La densidad en pantalla debe corresponder a la magnitud narrada.
+- Rendimiento: cientos de partículas con transforms simples rinden bien; miles exigen agrupar (puntos/sprites) o reducir. Si el render se atasca, se simplifica la representación, no se sube la máquina.
+
+## 5. Diagramas de flujo y procesos
+
+Para procesos (no mecanismos físicos): nodos como tarjetas con estado (pendiente/activo/hecho) que se iluminan al paso de la narración, conectores que se trazan cuando la relación se nombra. El estado «hecho» persiste atenuado: el espectador ve el camino recorrido completo al final.

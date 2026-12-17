@@ -186,3 +186,13 @@ Las pruebas dejan registro: acción, tamaño de plano, lugar, aciertos; conclusi
 Un tema por vez. **La cara es zona intocable**: no se remodela, no se embellece, no se alisa, no se adelgaza, no se cambia la edad, no se vuelve a iluminar — cambiar una chaqueta y acabar con la cara alisada es el accidente más frecuente.
 
 **Estado nuevo, nombre nuevo; no se sobrescribe el archivo antiguo.** El nombrado según el `AGENTS.md` del proyecto (por defecto `personaje-estado-versión`); el día, la noche y la lluvia de un mismo lugar son cada uno un recurso.
+
+## Ampliación profesional REM-2b — identidad de personaje y entorno
+
+**Identidad por silueta primero**: cada personaje recurrente se reconoce por silueta y tres rasgos (forma, paleta propia, marca de utilería), antes que por detalle fino. Si tapando la cara no se distingue quién es, el diseño no está cerrado. Esta identidad es la que sobrevive a cambios de plano, modelo y sesión.
+
+**Entorno como sistema reutilizable**: el lugar recurrente se diseña como conjunto coherente (geometría, luz propia, objetos ancla, desgaste) con estados declarados (día/noche/dañado) como variantes nombradas, no como imágenes sueltas parecidas. El ancla visual del lugar (una puerta, una máquina, una ventana) permite reorientar al espectador en un plano.
+
+**Diseño para la reutilización**: un activo que se usará en tres episodios se prueba en tres condiciones (luz, escala, estado) antes de adoptarlo; el coste de esa prueba en S3 ahorra derivas en S5.
+
+**Referencias honestas**: toda referencia visual externa se analiza por sistema (ver lightingAndColor) y se registra su procedencia en la ficha del activo; nunca se calca una obra protegida ni se presenta material generado como fotografía documental.

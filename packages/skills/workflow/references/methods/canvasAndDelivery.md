@@ -82,3 +82,11 @@ Las rutas que se afirma que existen deben venir de una lectura, escritura o devo
 La entrega de varias versiones (pieza principal, cortes, versión vertical, versión sin sonido) se acepta versión por versión; cada versión es una pieza aparte y se registra por separado.
 
 **Música**: la Musical Bible y la Music Cue Sheet del proyecto (`music/` en el directorio del proyecto) son el registro musical: composiciones adoptadas (ruta real, versión, prompt, procedencia, estado creativo), cues con tiempos previstos y verificados, y mezcla exportada. Se registran en el libro de registro con la misma disciplina (identidad, uso/escena, versión fija adoptada); reutilizar una composición adoptada en otro cue es registrar ese uso, no generar otra. Los derivados de mezcla son entregables nuevos; los originales adoptados nunca se sobrescriben.
+
+## Ampliación profesional REM-2b — exportaciones y aceptación por destino
+
+**Cada destino es una aceptación separada**: la versión principal, el corte vertical, el sin-sonido o el de plataforma concreta se revisan contra sus propios requisitos (encuadre que no ampute el modelo visual, subtítulos legibles en su tamaño, loudness del destino). Un recorte vertical se **diseña** (qué se conserva del encuadre), no se aplica a ciegas sobre el horizontal.
+
+**Estándar creativo frente a requisito técnico**: la intención (ritmo, jerarquía, sincronía) se conserva entre versiones; el requisito técnico (resolución, fps, loudness, duración máxima de plataforma) puede obligar a adaptar sin traicionar la intención. Cuando ambos chocan, manda la intención y se documenta la adaptación.
+
+**Registro de entrega**: cada versión lista sus clips adoptados con revisión, el audio adoptado y su timing, la Cue Sheet ejecutada y los costes conocidos por operación. Lo incierto se declara como incierto en el registro, no se redondea a éxito.

@@ -125,3 +125,11 @@ No rehagas las tres capas enteras en cuanto aparezca un problema.
 Los valores numéricos llevan objeto de aplicación, unidad y referencia; «contraste 70» no está definido y no se puede reutilizar entre programas. Un valor de color debe indicar si es desvío de sombra, color propio del recurso o color de luz. La temperatura de color de la fuente, el balance de blancos de la cámara y el frío-cálido final de la imagen son tres conceptos; no se derivan unos de otros. Cuando el 2D pintado plano no tiene modelo de luz real, escribe directamente «tendencia fría / cálida»; no inventes una temperatura de color por cada mancha de color.
 
 Los parámetros del prompt son descripciones objetivo; con ellos no se puede afirmar que la salida ya cumple; la aceptación se mira en la imagen real.
+
+## Ampliación profesional REM-2b — identidad cromática y análisis de referencias
+
+**Identidad cromática de producción (S1)**: paleta acotada con roles (base, acento, peligro/error, memoria), fijada una vez y reutilizada entre recursos y planos; el acento se reserva a lo narrativamente caliente (peligro, deseo, decisión) para que su aparición signifique. Cambiar la paleta a mitad de producción es cambiar el estilo visual: decisión de S1, no de un plano.
+
+**Análisis de referencias sin copiar**: de una referencia se extrae sistema (de dónde viene la luz, qué contraste domina, qué temperatura ordena) y se descarta su firma reconocible. Prohibido reproducir el encuadre-imagen de una obra concreta; permitido —y útil— heredar su lógica de luz.
+
+**Color como continuidad**: entre planos del mismo espacio, la temperatura y el contraste no saltan sin causa (hora, fuente, estado emocional declarado). El salto cromático es un corte narrativo: se decide, no ocurre por deriva entre generaciones.

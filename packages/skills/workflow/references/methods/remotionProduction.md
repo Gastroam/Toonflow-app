@@ -8,6 +8,10 @@
 - **Vídeo generativo (Omni/Veo)**: movimiento fotorrealista o físico no programable con fidelidad razonable.
 - **Combinado**: ambos producen clips intercambiables en la misma secuencia; el nodo de generación existente no cambia y Remotion es opcional (los proyectos sin Remotion no lo requieren).
 
+## Referencias técnicas (progressive disclosure)
+
+Antes de construir un clip de familia nueva, lee solo la referencia de esa familia: composición/props/animación (`workflow/references/remotion/composicionPropsAnimacion.md`), SVG/diagramas/datos/partículas (`svgDiagramasDatosParticulas.md`), cámara/tipografía/subtítulos sincronizados (`camaraTipografiaSubtitulos.md`) y operación de render/Studio/revisión (`renderStudioRevision.md`). Son conocimiento original del estudio para el manager nativo; no se cargan skills externas de Remotion en runtime.
+
 ## Estructura
 
 Un proyecto Remotion compartido por producción (`remotion/<id>/`, en el workspace): dependencias y lockfile únicos, `production.json` como registro (cada clip: composition ID estable, componente, resolución, fps, duración en fotogramas, props por defecto, historial de renders con revisión de código), `src/clips/` con componentes reutilizables compartidos (estilos, tipografía, paleta, cámara simulada, partículas), `renders/` versionado por revisión (nunca sobrescribir salidas adoptadas).

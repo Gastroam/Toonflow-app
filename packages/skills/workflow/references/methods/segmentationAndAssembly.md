@@ -121,3 +121,15 @@ La constante se escribe en una posición fija — el nodo de texto de constantes
 ## 11. Continuidad musical entre piezas
 
 El tema asociado a una secuencia (ver `musicalDirection.md`) se anota en la ficha de plano como constante cuando debe repetirse idéntico: descripción literal del motivo, no una paráfrasis por plano. Un corte no reinicia la música por defecto: si el cue cruza el empalme, la Cue Sheet lo declara con el mismo `themeId` y las entradas/salidas correspondientes; si el corte debe cortar también la música, se escribe como decisión (silencio intencionado o corte seco), no como accidente del montaje. Cambiar el orden de piezas en montaje actualiza los tiempos previstos de la Cue Sheet; no regenera ninguna composición.
+
+## Ampliación profesional REM-2b — selección, ritmo y contraste en montaje
+
+**Seleccionar es cortar con criterio**: ante alternativas de un mismo plano/clip, se elige por (1) claridad de la acción, (2) continuidad con vecinos, (3) emoción legible, (4) coste ya incurrido — nunca por coste solo (lo caro no se queda por haber costado: se queda si funciona; lo adoptado en S3 no se regenera por capricho).
+
+**Ritmo por acción, no por metrónomo**: el corte llega cuando la acción completa su gesto o cuando la información cambia; duraciones de plano uniformes delatan montaje mecánico. Alterna densidad y respiro: tras el plano más informativo, uno de consecuencias.
+
+**Contraste deliberado**: tamaño de plano, luz, sonido y velocidad varían por contraste cuando el contenido cambia de fase; la uniformidad sostenida solo sirve a la monotonía contemplativa declarada.
+
+**Transiciones justificadas**: corte seco (decisión, impacto), fundido (tiempo, memoria), xfade corto (viaje continuo entre clips programáticos). Cada transición declara su motivo en el storyboard; la que no lo tiene, es corte.
+
+**Control de calidad de montaje (S7)**: duración real medida contra declarada, sincronía narración-imagen en muestreo, continuidad de posiciones entre clips vecinos, y audio (original conservado o separado según política). Todo defecto se corrige en su capa: remontar no regenera clips, remezclar no remonta.

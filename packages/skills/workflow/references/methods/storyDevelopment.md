@@ -244,3 +244,15 @@ Revisado el formato, revisa la escena.
 3. **Biografía de personajes, trama por fases y episodio de muestra**: 3–5 personajes principales de 80–150 caracteres cada uno, destacando contraste de identidad, deseo y nudo de relación; esquema por fases (300–500 caracteres) indicando inicio-desarrollo-nudo-desenlace y diseño de bloques; adjunta el esquema conciso del rango de la tarjeta 1 (primeros 10–15 episodios, 2–3 frases por episodio y marcando el bloque) y el guion terminado de los primeros 1–3 episodios (o la primera tarjeta).
 
 Antes de entregar, comprueba seis cosas: título, nombres, identidades y ajustes son idénticos en todo el pack; el gancho y la sinopsis no destapan el final; el recuento de caracteres está dentro del límite de presentación y es fácil de escanear; la posición de los bloques y el gancho de apertura están anotados con claridad; las biografías no se desvían de las fichas originales; el formato y la extensión del guion de muestra cumplen la vía elegida.
+
+## Ampliación profesional REM-2b — arco, subtexto y continuidad episódica
+
+**Arco por estaciones, no por moraleja**: define para cada personaje recurrente (1) deseo consciente, (2) carencia que lo sabotea, (3) método viejo que falla con coste creciente. El arco se escribe como secuencia de métodos que se agotan: cada episodio importante cobra un método distinto; el cambio final es obligado por la suma de fracasos, nunca por una revelación que llega de fuera.
+
+**Conflicto y motivación en capas**: el obstáculo externo (quién frena), el interno (qué en sí mismo frena) y el relacional (qué precio cobra la relación) deben poder nombrarse por separado; una escena sin las tres capas suele ser solo obstáculo decorativo.
+
+**Subtexto operativo**: lo que el personaje dice ≠ lo que hace. Escribe siempre la capa doble: qué pide con palabras y qué consigue/huye con acciones. El espectador que solo oye el diálogo debe perder información clave; el que solo ve la acción también.
+
+**Continuidad episódica como contrato**: entornos, relaciones y reglas de mundo se registran en los documentos de producción existentes (fichas, registro de continuidad de §11); una decisión creativa aprobada se anota con su episodio y no se reabre sin causa registrada. La evolución de un personaje entre episodios se mide por decisiones distintas ante el mismo tipo de presión, no por declaraciones de cambio.
+
+**Adaptación literaria**: conserva función, no letra. Ante una escena del original «intocable», pregunta qué función cumple (presionar, revelar, cobrar una deuda) y rodéala con ese oficio; la letra que no resiste la imagen se convierte en acción u objeto (ver §3).

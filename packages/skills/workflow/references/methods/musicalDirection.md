@@ -70,3 +70,15 @@ La materialización visual es el nodo nativo **Soundtrack / Cue Sheet** (`remote
 ## 6. Fases
 
 La dirección musical atraviesa S0–S7 sin fase propia: esbozo de identidad en S1, inventario de temas y activos en S2, generación/adoptación de cues en S3–S5 según el plan autorizado, ejecución de la Cue Sheet y mezcla en S6, y verificación de entrega (pistas, duración, loudness del destino) en S7. Los tiempos previstos viven en la Cue Sheet; los verificados sobre el archivo final se anotan aparte al cerrar S6/S7.
+
+## Ampliación profesional REM-2b — leitmotivs, sonido diegético y silencio
+
+**Leitmotiv con disciplina**: un motivo recurrente se define por descripción literal (instrumento, ritmo, contorno) y se repite **idéntico** salvo variación declarada (orquestación, tempo) que marque desarrollo del arco. Si cada aparición suena distinta sin intención, no hay leitmotiv: hay relleno. El motivo pertenece a la Musical Bible con su `themeId`; reutilizarlo es registrar un uso, no componer otro.
+
+**Sonido diegético frente a añadido**: lo que suena en el mundo (máquinas, ambiente, pasos) se escribe como evento del plano; la música añadida en post se declara como tal. Mezclarlos sin declarar confunde la geografía sonora y arruina la inteligibilidad (ver sound.md).
+
+**Diseño de transiciones sonoras**: el cambio de escena puede anunciarse por el sonido antes que por la imagen (el ambiente nuevo entra un instante antes del corte) o negarse (el ambiente anterior persiste sobre el plano nuevo creando ironía). Ambas son decisiones de Cue Sheet, no accidentes de mezcla.
+
+**Silencio narrativo**: el silencio pleno es un recurso de primer orden (impacto, duelo, revelación). Se escribe en la Cue Sheet como entrada intencional con duración; un hueco de audio no planificado es un defecto, un silencio escrito es dirección.
+
+**Dinámica y mezcla**: la música explicativa/dramática respira en rango estrecho para no pelear con la voz; los picos (golpe, revelación) se reservan a los momentos que los justifican. Loudness según destino (lo fija S0), verificado sobre el archivo final en S7.

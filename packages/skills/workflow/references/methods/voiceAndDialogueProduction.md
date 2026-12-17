@@ -29,3 +29,15 @@ Modelo de efectos del Audio Generation Node (`eleven_text_to_sound_v3`, modelo p
 
 - Los clips Remotion consumen el timing por `timingPath` (prop `timing` si cabe, si no `timingRef`): palabras disparan animaciones, subtítulos animados, callouts y cambios de hablante sin generar narración por clip visual; la narración es continua entre fronteras.
 - El saldo de caracteres ElevenLabs es un eje independiente (`elevenLabsBalance`), jamás mezclado con créditos Flow Music ni puntos de la plataforma. Las peticiones conservan su request ID en el checkpoint; una respuesta perdida **no** prueba ausencia de cargo: no repitas automáticamente envíos ambiguos.
+
+## Ampliación profesional REM-2b — interpretación, pronunciación e inteligibilidad
+
+**Interpretación antes que ajustes**: el perfil fija la voz; la interpretación por escena se dirige en el texto y los parámetros aprobados (intención, ritmo, energía), no cambiando de voz. Cuando una toma «suena a lectura», se reescribe la intención de la frase, no se regenera con otro timbre.
+
+**Pronunciación como activo**: nombres propios, tecnicismos y préstamos se fijan una vez por producción (diccionarios del perfil cuando el proveedor los soporta, o grafía fonética aprobada en el texto cuando no). La misma palabra mal pronunciada en tres episodios es un defecto de producción, no tres accidentes.
+
+**Narración documental**: tercera persona sobria, frases con aire, cero énfasis teatral en cada término. La credibilidad viene de la precisión del texto y de no subrayar lo obvio; el énfasis se reserva al término que cambia el modelo mental.
+
+**Diálogo dramático**: cada intervención persigue un objetivo sobre el otro (convencer, desviar, probar, callar); subtexto en el texto, interpretación en los parámetros. Si una línea no cambia ni la relación ni la información, es relleno sonoro: se corta.
+
+**Inteligibilidad como criterio de aceptación**: en la mezcla de S6 la voz manda; música y efectos ceden en las palabras clave (ducking declarado en la Cue Sheet). Se verifica escuchando la mezcla en el destino real (móvil incluido), no solo en monitores. Ninguna mejora estética justifica perder una palabra de la cadena causal.

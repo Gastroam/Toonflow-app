@@ -131,3 +131,17 @@ Cuando la escala tiene una sola fuente, el modelo se inventará una, y distinta 
 | Solo se escribió «él está a la izquierda» y primer plano y fondo saltan | Faltan los siete hechos | Completa posición, orientación, mirada y capa |
 | Un mismo objeto tiene distinto tamaño en cada plano | La escala tiene una sola fuente | El trío de escala |
 | La multitud colapsa a tres o cinco personas | La multitud se toma como individuos contables | La multitud como recurso; escribe cuerpos en los bordes, no el número de personas |
+
+## Ampliación profesional REM-2b — composición, óptica y continuidad espacial
+
+**Composición como jerarquía, no como decoración**: en cada plano, orden de lectura = [sujeto de la acción] → [lo que cambia] → [contexto]. Si el ojo tarda en encontrar al sujeto, el plano está mal compuesto aunque sea bonito. Reglas prácticas: el borde del encuadre no corta lo que importa; el fondo no compite en contraste con el sujeto; el espacio vacío señala dirección de mirada o de movimiento.
+
+**Escala de planos con función**: general (geografía y posición), medio (relación y acción), primer plano (decisión y detalle), detalle extremo (la prueba). Subir o bajar de escala es una decisión narrativa: se sube para leer una elección y se baja para reorientar. Dos planos seguidos de la misma escala sin cambio de información desperdician corte.
+
+**Óptica y profundidad**: la profundidad de campo es información — enfocar es elegir qué existe para el espectador. En imagen generada se pide el foco por descripción del resultado («solo se lee el menú; el fondo es masa»), no por valores fotográficos que el modelo no garantiza. La perspectiva coherente (horizonte único por espacio) se mantiene entre planos del mismo lugar.
+
+**Movimiento de cámara con causa**: se mueve para seguir a quien actúa, revelar un espacio o acercar una decisión; nunca «por dinamismo». En programático, la cámara simulada hereda la misma regla (ver referencias Remotion).
+
+**Continuidad espacial (180° y ejes)**: dentro de una escena, la cámara no cruza el eje de acción sin cobertura o sin decisión declarada; posiciones, miradas y lados se anotan en los siete hechos del plano. En montaje, el corte conserva geografía aunque conserve poco más.
+
+**Blocking**: quién ocupa el centro, quién bloquea la salida, quién está de pie tras la revelación — la puesta en escena es la primera versión del conflicto; escríbela antes que el diálogo que la explica.
