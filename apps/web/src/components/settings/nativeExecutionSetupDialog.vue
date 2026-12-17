@@ -4,7 +4,10 @@
       <p class="setupIntro">
         {{ t`此操作需要尚未授权的本机执行环境。下方仅列出缺失的授权；批准后将合并保存到现有原生执行策略，不会覆盖已有授权。` }}
       </p>
-      <el-alert v-if="policyError" type="error" :closable="false" show-icon :title="`${t`已保存的策略无效（已按空策略安全关闭）：`}${policyError}`" />
+      <el-alert v-if="policyError" type="error" :closable="false" show-icon :title="`${t`已保存的策略无效：`}${policyError}`" />
+      <p v-if="policyError" class="setupNote">
+        {{ t`恢复方式：无效的已保存配置不会被静默保留或修复。确认保存后，将以本次新配置完整替换该无效配置（此前无效条目不会恢复）；在你确认之前，系统按空策略安全关闭原生执行。` }}
+      </p>
       <template v-if="enableItem">
         <h4>{{ t`需要启用` }}</h4>
         <ul class="setupList">
@@ -46,7 +49,7 @@
       </p>
     </div>
     <template #footer>
-      <el-button @click="visible = false">{{ t`取消` }}</el-button>
+      <el-button @click="cancelSetup">{{ t`取消` }}</el-button>
       <el-button type="primary" :loading="saving" :disabled="loading || (!enableItem && !missingBinds.length && !missingExecutables.length)" @click="applyConfiguration">
         {{ t`配置并记住` }}
       </el-button>
@@ -59,6 +62,7 @@ import { onMounted, onScopeDispose, ref } from "vue";
 import { ElAlert, ElButton, ElDialog, ElLoading, vLoading } from "element-plus";
 import { t } from "@toonflow/i18n/vue";
 import http from "@/lib/http";
+import { computeNativeSetupMissing, nativeSetupSatisfied, type NativeSetupMissing, type NativeSetupRequestDetail } from "@toonflow/node-shared/mediaCommands";
 
 // CREATIVE-1c §C/D: assisted Native Execution setup. Triggered when a render
 // is blocked by missing environment authorization (nodes dispatch
@@ -88,12 +92,10 @@ const missingBinds = ref<Array<{ dir: string; tools: string[] }>>([]);
 const missingExecutables = ref<Array<{ name: string; path: string }>>([]);
 const notInstalled = ref<string[]>([]);
 const remainingBlockers = ref<string[]>([]);
+const activeRequest = ref<NativeSetupRequestDetail | undefined>(undefined);
+let lastMissing = ref<NativeSetupMissing | undefined>(undefined);
 
-function parentDir(path: string): string {
-  const trimmed = path.replace(/\/+$/, "");
-  const index = trimmed.lastIndexOf("/");
-  return index > 0 ? trimmed.slice(0, index) : trimmed;
-}
+
 
 async function loadAssessment() {
   loading.value = true;
@@ -109,23 +111,15 @@ async function loadAssessment() {
     policy.value = policyResult.policy;
     policyError.value = policyResult.policyError;
     const environment = environmentResult.environment;
-    enableItem.value = !environment.enabled;
-    const binds = new Map<string, string[]>();
-    const executables: Array<{ name: string; path: string }> = [];
-    const missing: string[] = [];
-    for (const tool of environment.tools ?? []) {
-      if (!tool.path) { missing.push(tool.name); continue; }
-      if (environment.mode === "nativeWorkspace" && !tool.visibleInNativeWorkspace) {
-        const dir = parentDir(tool.path);
-        binds.set(dir, [...(binds.get(dir) ?? []), tool.name]);
-      } else if (!tool.authorized) {
-        executables.push({ name: tool.name, path: tool.path });
-      }
-    }
-    missingBinds.value = [...binds.entries()].map(([dir, tools]) => ({ dir, tools }));
-    missingExecutables.value = executables;
-    notInstalled.value = missing;
-    remainingBlockers.value = environment.executionBlockers ?? [];
+    // Only the tools the originating operation requires are proposed
+    // (adjustment 2); the manual wizard passes its own basic toolchain set.
+    const missing = computeNativeSetupMissing(environment, activeRequest.value?.requiredTools);
+    lastMissing.value = missing;
+    enableItem.value = missing.enable;
+    missingBinds.value = missing.binds;
+    missingExecutables.value = missing.executables;
+    notInstalled.value = missing.notInstalled;
+    remainingBlockers.value = missing.blockers;
   } catch (error) {
     remainingBlockers.value = [error instanceof Error ? error.message : String(error)];
   } finally {
@@ -133,10 +127,21 @@ async function loadAssessment() {
   }
 }
 
-async function open(detail?: { workspace?: string }) {
+async function open(detail?: NativeSetupRequestDetail) {
+  activeRequest.value = detail;
   workspace.value = detail?.workspace;
   visible.value = true;
   await loadAssessment();
+}
+
+function cancelSetup() {
+  // Adjustment 3: cancelling discards the pending resume for exactly this
+  // request; the originating node drops its retry and nothing revives it.
+  if (activeRequest.value) {
+    window.dispatchEvent(new CustomEvent("toonflow:native-setup-cancelled", { detail: { requestId: activeRequest.value.requestId } }));
+  }
+  activeRequest.value = undefined;
+  visible.value = false;
 }
 
 async function applyConfiguration() {
@@ -159,10 +164,15 @@ async function applyConfiguration() {
     }
     const result = await http<{ policy: NativePolicy }>({ method: "PUT", url: "/api/nativeExecution/save", data: { policy: next } });
     policy.value = result.policy;
+    policyError.value = undefined;
     await loadAssessment();
-    const stillMissing = missingBinds.value.length > 0 || missingExecutables.value.length > 0 || enableItem.value;
-    if (!stillMissing) {
-      window.dispatchEvent(new CustomEvent("toonflow:native-setup-configured", { detail: { workspace: workspace.value } }));
+    // Adjustment 4: resume only when revalidation against the ORIGINAL
+    // request's required tools confirms satisfaction — never merely
+    // because no (other) permissions happen to remain unlisted.
+    const satisfied = lastMissing.value !== undefined && nativeSetupSatisfied(lastMissing.value) && !policyError.value;
+    if (satisfied && activeRequest.value) {
+      window.dispatchEvent(new CustomEvent("toonflow:native-setup-configured", { detail: activeRequest.value }));
+      activeRequest.value = undefined;
       visible.value = false;
     }
   } catch (error) {
@@ -173,7 +183,7 @@ async function applyConfiguration() {
 }
 
 function onSetupNeeded(event: Event) {
-  const detail = (event as CustomEvent<{ workspace?: string }>).detail;
+  const detail = (event as CustomEvent<NativeSetupRequestDetail>).detail;
   void open(detail);
 }
 

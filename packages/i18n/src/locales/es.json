@@ -4739,5 +4739,7 @@
   "仍需处理（无法自动配置）": "Aún requiere atención (no se puede configurar automáticamente)",
   "原生执行环境已就绪，没有缺失的授权。": "El entorno de ejecución nativa está listo; no falta ninguna autorización.",
   "配置并记住": "Configurar y recordar",
-  "运行环境配置向导": "Ejecutar el asistente de configuración del entorno"
+  "运行环境配置向导": "Ejecutar el asistente de configuración del entorno",
+  "已保存的策略无效：": "La política guardada no es válida: ",
+  "恢复方式：无效的已保存配置不会被静默保留或修复。确认保存后，将以本次新配置完整替换该无效配置（此前无效条目不会恢复）；在你确认之前，系统按空策略安全关闭原生执行。": "Recuperación: la configuración guardada inválida no se conserva ni se repara en silencio. Al confirmar el guardado, será reemplazada por completo por la nueva configuración (las entradas inválidas previas no se restauran); hasta que confirmes, la ejecución nativa permanece desactivada de forma segura con una política vacía."
 }

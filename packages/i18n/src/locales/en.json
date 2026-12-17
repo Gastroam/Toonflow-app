@@ -4776,5 +4776,7 @@
   "仍需处理（无法自动配置）": "Still needs attention (cannot be configured automatically)",
   "原生执行环境已就绪，没有缺失的授权。": "The native execution environment is ready; no authorizations are missing.",
   "配置并记住": "Configure and remember",
-  "运行环境配置向导": "Run environment setup wizard"
+  "运行环境配置向导": "Run environment setup wizard",
+  "已保存的策略无效：": "Saved policy is invalid: ",
+  "恢复方式：无效的已保存配置不会被静默保留或修复。确认保存后，将以本次新配置完整替换该无效配置（此前无效条目不会恢复）；在你确认之前，系统按空策略安全关闭原生执行。": "Recovery: the invalid saved configuration is neither silently kept nor repaired. When you confirm saving, it will be fully replaced by the new configuration (previously invalid entries are not restored); until you confirm, native execution stays safely off with an empty policy."
 }

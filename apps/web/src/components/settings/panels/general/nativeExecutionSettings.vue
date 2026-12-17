@@ -15,7 +15,8 @@
       </div>
     </div>
 
-    <el-alert v-if="policyError" type="error" :closable="false" show-icon :title="`${t`已保存的策略无效（已按空策略安全关闭）：`}${policyError}`" />
+    <el-alert v-if="policyError" type="error" :closable="false" show-icon :title="`${t`已保存的策略无效：`}${policyError}`" />
+    <p v-if="policyError" class="description">{{ t`恢复方式：无效的已保存配置不会被静默保留或修复。确认保存后，将以本次新配置完整替换该无效配置（此前无效条目不会恢复）；在你确认之前，系统按空策略安全关闭原生执行。` }}</p>
     <div class="nativeRows" v-if="policy.enabled">
       <div class="nativeRow">
         <span>默认模式</span>
@@ -131,7 +132,8 @@ const policy = reactive<NativePolicy>(defaultPolicy());
 const policyError = ref<string | undefined>();
 
 function openSetupWizard() {
-  window.dispatchEvent(new CustomEvent("toonflow:native-setup-needed", { detail: {} }));
+  // Manual wizard = basic toolchain only (adjustment 2), never every discovered tool.
+  window.dispatchEvent(new CustomEvent("toonflow:native-setup-needed", { detail: { operation: "manualWizard", requiredTools: ["node", "ffmpeg", "ffprobe"] } }));
 }
 const saving = ref(false);
 const isolation = ref("");

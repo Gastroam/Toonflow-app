@@ -50,7 +50,7 @@ import { IconDeviceDesktop, IconLayoutGrid, IconPlayerPlay, IconPlayerStop, Icon
 import { t } from "@toonflow/i18n/vue";
 import { nodeSkeleton, nodeTools, useNode, useNodeInputs, z, type NodeInputValue } from "@toonflow/nodes-scaffold/runtime";
 import { showNodeError } from "@toonflow/node-shared/showNodeError";
-import { requestNativeExecutionSetup } from "@toonflow/node-shared/mediaCommands";
+import { computeNativeSetupMissing, nativeSetupSatisfied, requestNativeExecutionSetup } from "@toonflow/node-shared/mediaCommands";
 
 defineOptions({
   inheritAttrs: false,
@@ -80,7 +80,7 @@ type RemotionNodeData = {
 interface ClipInfo { id: string; width: number; height: number; fps: number; durationInFrames: number }
 interface ProjectInfo { id: string; name: string; clips: ClipInfo[]; revision?: string; renders?: { clipId: string; revision: string; outputPath: string; status: string; kind?: string }[] }
 
-const { node, nodeProps, outputs, nodeEvent, files } = useNode({ label: "Remotion Clip" });
+const { id, node, nodeProps, outputs, nodeEvent, files } = useNode({ label: "Remotion Clip" });
 const data = computed(() => node.data as unknown as RemotionNodeData);
 data.value.projectId ??= "main";
 data.value.clipId ??= "";
@@ -285,18 +285,45 @@ async function startRender(kind: "media" | "still", frame?: number) {
     // CREATIVE-1c §F: an unauthorized/missing environment never freezes or
     // blocks node creation; offer assisted setup and retry this render once
     // after configuration (the attempt never started a job).
-    if (requestNativeExecutionSetup(error, directoryCache)) pendingRetryRender.value = { kind, frame };
+    // Adjustment 3/4: bind the setup request to this node/operation and
+    // remember it ONLY when no job ever started (activeJobId unset).
+    if (!activeJobId.value) {
+      const requestId = requestNativeExecutionSetup(error, { workspace: directoryCache, nodeId: id, operation: "remotionRender", requiredTools: ["node"] });
+      if (requestId) pendingRetryRender.value = { kind, frame, requestId };
+    }
   }
 }
 
-const pendingRetryRender = ref<{ kind: "media" | "still"; frame?: number } | undefined>(undefined);
-function onNativeSetupConfigured() {
+const pendingRetryRender = ref<{ kind: "media" | "still"; frame?: number; requestId: string } | undefined>(undefined);
+async function nativeRenderReady(): Promise<boolean> {
+  // Adjustment 4: resume only after revalidating THIS operation's required
+  // tools against fresh discovery — not merely because some other
+  // permission list happens to be empty.
+  try {
+    const directory = directoryCache ?? await workspaceDirectory();
+    const { environment } = await api<{ environment: Parameters<typeof computeNativeSetupMissing>[0] }>(
+      "/api/nativeExecution/environment?" + new URLSearchParams({ workspace: directory, recheck: "1" }));
+    return nativeSetupSatisfied(computeNativeSetupMissing(environment, ["node"]));
+  } catch { return false; }
+}
+function onNativeSetupConfigured(event: Event) {
+  const detail = (event as CustomEvent<{ requestId?: string }>).detail;
   const retry = pendingRetryRender.value;
+  if (!retry || detail?.requestId !== retry.requestId) return;
   pendingRetryRender.value = undefined;
-  if (retry && !busy.value) void startRender(retry.kind, retry.frame);
+  if (busy.value) return;
+  void nativeRenderReady().then(ready => { if (ready && !busy.value) void startRender(retry.kind, retry.frame); });
+}
+function onNativeSetupCancelled(event: Event) {
+  const detail = (event as CustomEvent<{ requestId?: string }>).detail;
+  if (pendingRetryRender.value && detail?.requestId === pendingRetryRender.value.requestId) pendingRetryRender.value = undefined;
 }
 window.addEventListener("toonflow:native-setup-configured", onNativeSetupConfigured);
-onScopeDispose(() => window.removeEventListener("toonflow:native-setup-configured", onNativeSetupConfigured));
+window.addEventListener("toonflow:native-setup-cancelled", onNativeSetupCancelled);
+onScopeDispose(() => {
+  window.removeEventListener("toonflow:native-setup-configured", onNativeSetupConfigured);
+  window.removeEventListener("toonflow:native-setup-cancelled", onNativeSetupCancelled);
+});
 
 function startPolling() {
   stopPolling();
