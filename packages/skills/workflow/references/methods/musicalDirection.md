@@ -63,6 +63,10 @@ La mezcla es procesamiento local con FFmpeg sobre archivos reales (herramienta `
 
 Si falta una herramienta de mezcla en el entorno, entrega la Cue Sheet y dilo: un plan de mezcla no es una mezcla.
 
-## 5. Fases
+## 5. Nodo Soundtrack / Cue Sheet en el canvas
+
+La materialización visual es el nodo nativo **Soundtrack / Cue Sheet** (`remote-soundtrackNode`): referencia el mismo documento canónico `music/musicCueSheet.json` (sin segunda copia), mantiene su revisión con detección de conflictos, y muestra la timeline multipista sincronizada con la hoja. Entradas: audio y vídeo conectados desde nodos de audio/vídeo/generación o la biblioteca (desconectar una arista no borra el cue ni su activo adoptado). Salidas: mezcla de audio, vídeo con mezcla si hay vídeo base, y el documento Cue Sheet. Herramientas del agente del nodo: `getCueSheet`, `createCueSheet`, `addCue`, `updateCue`, `deleteCue`, `linkCueAsset`, `validateCueSheet`, `saveCueSheet`, `reloadCueSheet`, `renderMix`, `cancelRender`, `getRenderStatus` — misma validación y persistencia que la edición visual, sin editar el JSON interno del canvas y sin autorización implícita de generación. El render usa la revisión guardada en ese momento; si la hoja cambia después, la salida anterior queda identificada con su revisión de origen. Borrar el nodo no borra el documento ni los activos.
+
+## 6. Fases
 
 La dirección musical atraviesa S0–S7 sin fase propia: esbozo de identidad en S1, inventario de temas y activos en S2, generación/adoptación de cues en S3–S5 según el plan autorizado, ejecución de la Cue Sheet y mezcla en S6, y verificación de entrega (pistas, duración, loudness del destino) en S7. Los tiempos previstos viven en la Cue Sheet; los verificados sobre el archivo final se anotan aparte al cerrar S6/S7.
