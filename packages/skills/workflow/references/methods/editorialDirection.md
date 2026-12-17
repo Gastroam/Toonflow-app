@@ -77,3 +77,5 @@ Orden de trabajo: exposición y balance de blancos primero, matching entre plano
 ## 7. Licencias de recursos
 
 Solo CC0, biblioteca de audio de la plataforma con licencia escrita que permita uso comercial, o material propio. Nada «NC», nada «encontrado en internet» sin licencia leída en la página del autor. CC BY exige crédito registrado en la descripción del entregable. Content ID no mira licencias: una reclamación sobre material licenciado se disputa con el enlace a la licencia; no se registran nunca músicas gratuitas a nombre propio. El inventario de recursos CC0 evaluados vive en `docs/CREATIVE-1_Asset_Library_Inventory.md`.
+
+> **Espacio estéreo (CREATIVE-1a)**: la posición de una fuente en el encuadre se materializa con `pan` por cue (`sound-designer` §3b); un desplazamiento en pantalla que el sonido no acompaña —o un paneo sin movimiento que lo cause— es una incoherencia editorial a revisar en la dimensión creativa.

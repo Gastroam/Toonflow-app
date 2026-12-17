@@ -16,6 +16,12 @@ import { lockWorkspaceFiles, resolveWorkspacePath } from "@/utils/workspace/file
 
 export type MusicCueSource = "score" | "diegetic" | "ambience" | "sfx" | "dialogue" | "narration" | "silence";
 
+/** Which layers an intentional-silence cue gates. "all" gates everything
+ * including voice; "music" (default) withdraws score/diegetic only and
+ * keeps narration over musical silence; "effects" pauses sfx/diegetic;
+ * "ambience" lowers ambience; "nonVoice" gates everything except voice. */
+export type SoundtrackSilenceMode = "all" | "music" | "ambience" | "effects" | "nonVoice";
+
 export type MusicCue = {
   /** Stable identifier, unique within the sheet; renames of scenes must reuse it. */
   id: string;
@@ -43,6 +49,10 @@ export type MusicCue = {
   assetInSeconds?: number;
   assetOutSeconds?: number;
   volumeDb?: number;
+  /** Stereo pan/balance: -1 left .. 1 right; omitted keeps the source presentation. */
+  pan?: number;
+  /** Only on silence cues: which layers the intentional silence gates. */
+  silenceMode?: SoundtrackSilenceMode;
   fadeInSeconds?: number;
   fadeOutSeconds?: number;
   /** Name of the mix layer this cue belongs to (overlapping layers are allowed). */
@@ -109,6 +119,13 @@ export function validateMusicCueSheet(value: unknown): MusicCueSheet {
     const composition = (cue.composition && typeof cue.composition === "object" && !Array.isArray(cue.composition)
       ? cue.composition as Record<string, unknown> : {});
     if (cue.source === "silence" && composition.path) invalid(`MusicCueSheet: silence cue ${id} must not reference an asset`);
+    if (cue.pan !== undefined) {
+      const pan = finiteNumber(cue.pan, `cue ${id} pan`);
+      if (pan < -1 || pan > 1) invalid(`MusicCueSheet: cue ${id} pan must be between -1 and 1`);
+    }
+    if (cue.silenceMode !== undefined && !["all", "music", "ambience", "effects", "nonVoice"].includes(String(cue.silenceMode))) {
+      invalid(`MusicCueSheet: cue ${id} silenceMode is invalid`);
+    }
     const assetIn = cue.assetInSeconds === undefined ? undefined : finiteNumber(cue.assetInSeconds, `cue ${id} assetInSeconds`);
     const assetOut = cue.assetOutSeconds === undefined ? undefined : finiteNumber(cue.assetOutSeconds, `cue ${id} assetOutSeconds`);
     if (assetIn !== undefined && assetIn < 0) invalid(`MusicCueSheet: cue ${id} assetInSeconds must be >= 0`);
@@ -131,6 +148,8 @@ export type SoundtrackMixTrack = {
   kind: SoundtrackMixTrackKind;
   /** Timeline placement of the track entry, in seconds. */
   startSeconds?: number;
+  /** Timeline window end; the audible span never exceeds the window. */
+  endSeconds?: number;
   assetInSeconds?: number;
   assetOutSeconds?: number;
   volumeDb?: number;
@@ -138,12 +157,21 @@ export type SoundtrackMixTrack = {
   fadeOutSeconds?: number;
   /** Duck this track under the dialogue/narration bus (sidechain). */
   duckUnderDialogue?: boolean;
+  /** -1 left .. 1 right; mono pan / stereo balance. Omitted = original presentation. */
+  pan?: number;
 };
+
+export type SoundtrackSilenceWindow = { startSeconds: number; endSeconds: number; mode: SoundtrackSilenceMode };
 
 export type SoundtrackMixSpec = {
   /** Optional video whose picture (and, by default, native audio) is preserved. */
   videoPath?: string;
+  /** Explicit native-audio decision: true keeps the original track,
+   * false replaces it with the new mix. Ignored when the video has no
+   * audio stream (detected by probing, never fabricated). */
   preserveNativeAudio?: boolean;
+  /** Intentional-silence windows gating only the layers each mode names. */
+  silenceWindows?: SoundtrackSilenceWindow[];
   tracks: SoundtrackMixTrack[];
   /** Integrated loudness target (LUFS I) chosen for the delivery format; omitted = no loudnorm. */
   loudnessTargetI?: number;
@@ -152,12 +180,17 @@ export type SoundtrackMixSpec = {
   outputPath: string;
 };
 
-async function probeDuration(command: { ffprobe: (path: string, cb: (err: Error | null, data: { format?: { duration?: string } }) => void) => unknown }, path: string): Promise<number> {
-  const data = await new Promise<{ format?: { duration?: string } }>((resolve, reject) =>
+type ProbedMedia = { duration: number; audioStreams: Array<{ channels: number }> };
+
+async function probeMediaInfo(command: { ffprobe: (path: string, cb: (err: Error | null, data: { format?: { duration?: string }; streams?: Array<{ codec_type?: string; channels?: number }> }) => void) => unknown }, path: string): Promise<ProbedMedia> {
+  const data = await new Promise<{ format?: { duration?: string }; streams?: Array<{ codec_type?: string; channels?: number }> }>((resolve, reject) =>
     command.ffprobe(path, (err, result) => err ? reject(err) : resolve(result)));
   const duration = Number(data.format?.duration);
   if (!Number.isFinite(duration) || duration <= 0) invalid(`Cannot probe duration of ${path}`);
-  return duration;
+  const audioStreams = (data.streams ?? [])
+    .filter(stream => stream.codec_type === "audio")
+    .map(stream => ({ channels: Number(stream.channels) || 2 }));
+  return { duration, audioStreams };
 }
 
 /**
@@ -173,11 +206,15 @@ export async function renderSoundtrackMix(cwd: string, spec: SoundtrackMixSpec, 
   const factory = await createWorkspaceFfmpeg(cwd, signal);
   const command = factory();
   const video = spec.videoPath ? (await resolveWorkspacePath(cwd, spec.videoPath)).path : undefined;
-  const tracks = await Promise.all(spec.tracks.map(async track => ({
-    track,
-    path: (await resolveWorkspacePath(cwd, track.path)).path,
-    duration: await probeDuration(factory as never, (await resolveWorkspacePath(cwd, track.path)).path),
-  })));
+  const tracks = await Promise.all(spec.tracks.map(async track => {
+    const path = (await resolveWorkspacePath(cwd, track.path)).path;
+    const info = await probeMediaInfo(factory as never, path);
+    if (!info.audioStreams.length) invalid(`SoundtrackMix: ${track.path} has no audio stream`);
+    return { track, path, duration: info.duration, channels: info.audioStreams[0].channels };
+  }));
+  const videoInfo = video ? await probeMediaInfo(factory as never, video) : undefined;
+  const hasNativeAudio = !!videoInfo?.audioStreams.length;
+  const nativeChannels = videoInfo?.audioStreams[0]?.channels;
   const output = (await resolveWorkspacePath(cwd, spec.outputPath, true)).path;
   const release = lockWorkspaceFiles([output, ...tracks.map(t => t.path), ...(video ? [video] : [])]);
   try {
@@ -189,7 +226,10 @@ export async function renderSoundtrackMix(cwd: string, spec: SoundtrackMixSpec, 
       ({ segments } = buildSoundtrackGraph({
         hasVideo: !!video,
         preserveNativeAudio: spec.preserveNativeAudio !== false,
-        tracks: tracks.map(({ track, duration }) => ({ ...track, duration })),
+        hasNativeAudio,
+        nativeChannels,
+        tracks: tracks.map(({ track, duration, channels }) => ({ ...track, duration, channels })),
+        silenceWindows: spec.silenceWindows,
         loudnessTargetI: spec.loudnessTargetI,
         loudnessTruePeakDb: spec.loudnessTruePeakDb,
       }));

@@ -16,7 +16,7 @@ Si no hay especificación oficial, se elige un objetivo de partida conservador y
 
 ## 2. Inspección y preparación de sesión
 
-1. **Inspecciona cada archivo** con FFprobe: duración real, canales, sample rate, códec. Un estéreo tratado como mono (o al revés) se detecta aquí, no en la mezcla.
+1. **Inspecciona cada archivo** con FFprobe: duración real, canales, sample rate, códec y layout. Un estéreo tratado como mono (o al revés) se detecta aquí, no en la mezcla; en fuentes estéreo reales se comprueban ambos canales por separado (señal distinta L/R no debe colapsar a doble mono ni perder un lado) y la coherencia de fase antes de sumar capas.
 2. **Originales intocables**: se trabaja sobre copias/derivados; nunca se sobrescribe la voz, la música o el SFX adoptado.
 3. **Agrupa por rol**: diálogo/narración, música (score + diegética), ambiente, SFX/foley, silencios. Nombra buses por su capa de Cue Sheet.
 4. **Sincronía**: comprueba el alineamiento al inicio, mitad y fin; marca regiones problemáticas (clipping, plosivas, sibilancia, ruido de sala, artefactos de voz IA, huecos de silencio digital).
@@ -44,8 +44,6 @@ Si no hay especificación oficial, se elige un objetivo de partida conservador y
 
 - Fundidos de entrada/salida por cue (la Cue Sheet los declara); crossfades entre ambientes del mismo lugar; la música se edita en frases/compases **solo** con rejilla verificada (ver `sound-designer` §4).
 - Continuidad ambiental entre cortes: la cama del lugar persiste o entra antes del corte (J) / continúa sobre la imagen nueva (L) según `editorialDirection.md`.
-- **Preservación estéreo**: en mono-a-estéreo se duplica con criterio y se declara; en estéreo real se conserva la imagen (bajo centrado para entregas sociales por colapso en móvil).
-
 ## 6. Loudness, true peak y masterización por destino
 
 Medir con algoritmo tipo ITU-R BS.1770 (FFmpeg `loudnorm` en modo análisis imprime Integrated LUFS, True Peak, LRA y threshold). Objetivos orientativos por destino — se usa la especificación oficial del destino si existe; si no, heurística declarada:
@@ -60,22 +58,26 @@ Medir con algoritmo tipo ITU-R BS.1770 (FFmpeg `loudnorm` en modo análisis impr
 
 Reglas: medir **el archivo codificado final** tras exportar (el códec puede crear overs); si tras limitar falta loudness, se corrige la dinámica de la mezcla antes que empujar ganancia; no perseguir sonoridad de corto plazo aplastando el master — la plataforma normalizará y quedará solo la distorsión.
 
-## 7. Realidad de nuestro runtime (capacidades y límites verificados)
+## 7. Realidad de nuestro runtime (capacidades verificadas, CREATIVE-1a)
 
-Lo que hoy hace `renderSoundtrackMix` + grafo compartido — ni más ni menos:
+Lo que hace `renderSoundtrackMix` + grafo compartido — ni más ni menos:
 
-- **Implementado**: trim por cue (`assetIn/Out`), volumen en dB, fundidos entrada/salida, desplazamiento temporal, buses diálogo/narración separados, ducking sidechain de pistas marcadas bajo diálogo (parámetros fijos ratio 4, ataque 200 ms, release 800 ms), mezcla por suma sin normalizar por pista, loudnorm de una pasada opcional (I/TP elegibles, LRA fijo 11), remux con vídeo copiado cuando hay vídeo base.
-- **Estéreo NO preservado**: cada pista (y el audio nativo) pasa por `pan=stereo|c0=c0|c1=c0` — el canal derecho se descarta y se duplica el izquierdo. Una mezcla con imagen estéreo real suena mono ensanchada a doble mono. *Limitación identificada*: corregir el grafo para conservar estéreo cuando la fuente es estéreo es un cambio de runtime con justificación propia; no se ha aplicado en esta fase.
-- **Cue `silence` = marcador**: no aporta audio ni silencia otras capas; el silencio real se logra por ausencia/buses.
-- **Sin bucle en el grafo**: un cue no puede pedir loop; repetir un activo exige cues repetidos o un derivado ya extendido. Lo que la Cue Sheet documente como bucle debe existir como activo derivado o no se promete.
-- **Duración de cue no forzada**: la ventana prevista no recorta el activo si falta `assetOut`; el sonido puede sangrar más allá del cue o acabar antes si el activo es corto. Se verifica cue a cue (§2.5).
-- **Audio nativo del vídeo**: el renderer lo conserva por defecto y el nodo lo fija siempre en `true` — si el vídeo ya trae voz/música horneadas y además van como cues, **se duplican**. Antes de renderizar con vídeo base: decidir explícitamente qué entra por cues y qué se conserva; no existe hoy interruptor por cue en el nodo para descartar el nativo (limitación identificada, igual que el estéreo).
-- **Sin verificación post-render incorporada**: el renderer no mide el resultado. La verificación de §8 es responsabilidad del agente/operador tras cada render.
+- **Estéreo preservado**: las fuentes estéreo conservan ambos canales (sin el antiguo `pan=c0|c1=c0`); el audio nativo conserva su configuración cuando se conserva. Las fuentes mono se panean al bus estéreo con ley de igual potencia (centro por defecto; potencia total conservada, sin incrementos involuntarios de ganancia). Las multicanal (>2) se reducen a estéreo con el downmix estándar explícito de FFmpeg (`aformat=channel_layouts=stereo`), nunca descartando canales a mano; cualquier otra limitación de formato se declara al entregar.
+- **Paneo por cue** (`pan` −1..1 en Cue Sheet, nodo, herramientas del agente y renderer): mono = paneo; estéreo = balance (centro intacto; extremos silencian el lado opuesto). Omitido conserva la presentación original.
+- **Ducking sin voz**: sin diálogo/narración, las pistas `duckUnderDialogue` se reproducen normalmente (nunca se omiten); durante las pausas de voz la música vuelve a su nivel porque el sidechain solo actúa con señal de voz.
+- **Ventanas temporales forzadas**: cada cue se recorta a su ventana (`plannedStart→plannedEnd` acotada por `assetIn/Out`); un activo largo nunca sangra fuera de su cue y uno corto nunca se extiende artificialmente (repetir/estirar exige decisión explícita, p. ej. cues repetidos o un derivado).
+- **Silencio intencionado** (`silenceMode`): compuertas suaves (~50 ms) sobre las capas nombradas — `music`, `ambience`, `effects`, `nonVoice`, `all` — sin apagar el resto de la mezcla.
+- **Audio nativo**: control explícito en nodo y herramientas (`Conservar/Sustituir`); se detecta por sondeo si el vídeo trae pista de audio y nunca se procesa una inexistente; sustituir elimina el nativo de la mezcla (sin duplicar voz/música/efectos ya horneados). El audio nativo solo se compuerta con silencios `all`/`nonVoice` (no es separable por capas).
+- **Implementado además**: trim, volumen en dB, fundidos, desplazamiento, buses diálogo/narración, ducking sidechain (ratio 4, ataque 200 ms, release 800 ms), mezcla por suma sin normalizar por pista, loudnorm de una pasada opcional (I/TP elegibles, LRA fijo 11) contra el objetivo del destino declarado — nunca un −14 LUFS universal impuesto.
+- **Sin bucle en el grafo**: repetir un activo exige cues repetidos o un derivado ya extendido; no se promete loop si el derivado no existe.
+- **Verificación post-render** (§8): el renderer no impone la medición; se mide el archivo codificado (duración, canales, sample rate, LUFS integrado, true peak) tras cada render, con discrepancia visible si no cumple el objetivo. Dos pasadas de loudnorm son posibles como corrección local cuando el resultado de una pasada no cumple (medir → ajustar → re-renderizar), nunca como automatismo universal.
+
+**Preservación estéreo**: en mono-a-estéreo se duplica con criterio y se declara; en estéreo real se conserva la imagen (bajo centrado para entregas sociales por colapso en móvil).
 
 ## 8. Exportación y verificación del archivo final
 
 1. Exportar a coordenadas derivadas nuevas (`exports/…` o el output del nodo); los originales adoptados no se sobrescriben.
-2. **Verificar**: duración esperada (±frames de fundidos), canales y sample rate declarados, códec, LUFS integrado y true peak **medidos sobre el fichero codificado**, ausencia de silencios digitales no intencionados y de clipping.
+2. **Verificar**: duración esperada (±frames de fundidos y de las ventanas forzadas), canales y sample rate declarados, códec, LUFS integrado y true peak **medidos sobre el fichero codificado**, ausencia de silencios digitales no intencionados y de clipping. **Estéreo real, no solo «dos canales»**: se mide/compara cada canal por separado — una imagen estéreo deliberada conserva diferencia L/R; una mezcla centrada deliberada es válida, pero la pérdida involuntaria de información estéreo (doble mono por defecto) es un defecto a declarar. Se comprueba compatibilidad mono razonable (suma de ambos canales sin cancelaciones graves: el bajo y la voz no deben desaparecer al colapsar) y headroom (ningún pico por encima del true peak objetivo tras codificar).
 3. Comprobar sincronía en inicio/medio/fin y que ninguna voz/música/efecto aparece duplicado respecto al audio nativo del vídeo.
 4. Registrar en la entrega: destino, objetivo LUFS/TP usado, medición resultante, supuesto de monitorización y — con honestidad — si hubo escucha real o solo medición. **Las métricas no prueban inteligibilidad ni gusto**: la aceptación auditiva final es del propietario; el agente declara qué midió y qué no pudo escuchar.
 

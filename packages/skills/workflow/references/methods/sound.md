@@ -2,7 +2,7 @@
 
 El sonido que en S4 se escribe en el prompt de vídeo, y en S6 el doblaje, los efectos, la música y los subtítulos. Cómo se actúa, «cómo se dice», no entra en este archivo.
 
-> Capas relacionadas (CREATIVE-1 ampliación de sonido): la **dirección sonora creativa** (identidad, spotting, paleta, motivos, silencios) vive en la skill `sound-designer`; la **mezcla/máster técnica** (medición, niveles, verificación) en `audio-mixing-mastering` — incluidos los límites reales del grafo de mezcla (estéreo, cue `silence`, bucle, audio nativo) que este método presupone. Este archivo conserva lo suyo: escribir el sonido *dentro* del prompt de generación y la disciplina de diálogo en S6. No mantener tres descripciones contradictorias del mismo mezclado: en caso de conflicto sobre capacidades del runtime, manda `audio-mixing-mastering` §7.
+> Capas relacionadas (CREATIVE-1 ampliación de sonido): la **dirección sonora creativa** (identidad, spotting, paleta, motivos, silencios) vive en la skill `sound-designer`; la **mezcla/máster técnica** (medición, niveles, verificación) en `audio-mixing-mastering` — con el grafo de mezcla ya corregido (estéreo preservado, silencios por capa, ventanas forzadas, audio nativo conservar/sustituir) que este método presupone. Este archivo conserva lo suyo: escribir el sonido *dentro* del prompt de generación y la disciplina de diálogo en S6. No mantener tres descripciones contradictorias del mismo mezclado: en caso de conflicto sobre capacidades del runtime, manda `audio-mixing-mastering` §7.
 
 ## 1. El audio generado está activado por defecto
 

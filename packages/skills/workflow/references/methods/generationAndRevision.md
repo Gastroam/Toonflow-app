@@ -133,3 +133,5 @@ La biblioteca de reglas es un registro de cicatrices, no un manifiesto estético
 3. ¿Solo vale en esta pieza? Si es así, va al archivo de estado del proyecto o al nodo de reglas del lienzo; si vale en todas las piezas, ahí se propone mejorar la metodología de esta skill.
 
 Los ítems son siempre de tres partes: **síntoma → arreglo → en qué bloque se pone**. Los fallos nuevos se añaden como ítems nuevos; los viejos no se reordenan ni se borran. Que una regla esté escrita no significa que se cumpla: periódicamente toma unos prompts ya aprobados y revísalos; si la regla no se ejecutó, complétala; no des por «en vigor» algo que solo está «escrito en un documento».
+
+> **Revisión técnica de audio (CREATIVE-1a)**: incluye estéreo real verificado por canal (no solo presencia de dos canales), ventanas de cue respetadas, ausencia de duplicación con el audio nativo cuando se conserva, y LUFS/true peak medidos sobre el archivo codificado contra el objetivo del destino.

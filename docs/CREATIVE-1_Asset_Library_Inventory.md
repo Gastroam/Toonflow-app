@@ -47,3 +47,7 @@ Solo referencia interpretativa (qué significa cada formato, riesgo Content ID, 
 2. Medir antes de usar (LUFS/true peak reales del fichero en nuestro pipeline); los valores del catálogo de origen son referencia, no garantía tras cualquier transcodificación.
 3. Nada «NC», nada sin licencia escrita, nada de Freesound/Pixabay sin verificación fichero a fichero en la página del autor (cuenta y términos).
 4. Los recursos gráficos se reimplementan en React/SVG/CSS del proyecto cuando se necesitan; no se importan snippets HyperFrames.
+
+## 6. Incorporación CREATIVE-1a (autorizada por el propietario)
+
+El subset ampliado quedó incorporado en `packages/assets/soundLibrary/` (59 efectos SFX CC0: transiciones/whoosh/risers/descendentes, impactos, stingers, ambientes, foley de objetos y materiales —papel/libro/lápiz/reloj—, sonidos de interfaz/UI, tecleo, notificaciones/éxito/error), con `catalog.json` (origen, licencia, duración, canales, sample rate, loudness y true peak medidos localmente por fichero, sha256) y `LICENSE.md` (procedencia CC0 1.0 por fichero desde el `LICENSES.md` upstream). Nombres de fichero convertidos a `lowerCamelCase` por las normas del repo, conservando `upstreamId` en el catálogo. Las 15 pistas musicales CC0 quedan solo catalogadas (`musicCatalog`, sin copiar): Flow Music sigue siendo la ruta musical. Adopción: copiar el fichero al workspace de la producción y referenciarlo desde la Cue Sheet; nunca rutas absolutas externas. Sin gestor nuevo: se usa la capacidad de assets/archivos existente.

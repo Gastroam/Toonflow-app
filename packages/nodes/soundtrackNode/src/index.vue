@@ -36,6 +36,10 @@
       </div>
       <div class="renderRow">
         <el-button size="small" type="primary" :loading="rendering" :disabled="rendering || conflict" @click.stop="startRender().catch(showError)">{{ t`渲染混合` }}</el-button>
+        <el-select v-if="baseVideo" v-model="nativeAudioMode" size="small" class="nativeAudioSelect" :aria-label="t`原生音频`" @click.stop>
+          <el-option :label="t`保留原声`" :value="true" />
+          <el-option :label="t`替换原声`" :value="false" />
+        </el-select>
         <el-progress v-if="rendering" :percentage="renderProgress" style="flex: 1" />
         <span v-else-if="lastRender" class="lastRender" :title="lastRender.audioPath">
           <template v-if="lastRender.revision === snapshot?.revision">{{ t`已按此修订渲染` }}</template>
@@ -104,6 +108,12 @@
           </el-form-item>
           <el-form-item :label="t`生成提示词`"><el-input v-model="selectedCue.prompt" type="textarea" :rows="3" /></el-form-item>
           <el-form-item :label="`${t`音量`} (dB)`"><el-slider v-model="cueVolume" :min="-30" :max="6" :step="0.5" show-input /></el-form-item>
+          <el-form-item v-if="selectedCue.source !== 'silence'" :label="`${t`声像`} (pan)`"><el-slider v-model="cuePan" :min="-1" :max="1" :step="0.1" show-input /></el-form-item>
+          <el-form-item v-if="selectedCue.source === 'silence'" :label="t`静默范围`">
+            <el-select v-model="selectedCue.silenceMode" :placeholder="t`音乐`" style="width: 100%">
+              <el-option v-for="m in silenceModeOptions" :key="m.value" :label="m.label" :value="m.value" />
+            </el-select>
+          </el-form-item>
           <div class="inlinePair">
             <el-form-item :label="`${t`淡入`} (s)`"><el-input-number v-model="selectedCue.fadeInSeconds" :min="0" :step="0.5" controlsPosition="right" /></el-form-item>
             <el-form-item :label="`${t`淡出`} (s)`"><el-input-number v-model="selectedCue.fadeOutSeconds" :min="0" :step="0.5" controlsPosition="right" /></el-form-item>
@@ -147,7 +157,7 @@ import { nodeSkeleton, nodeTools, useNode, useNodeInputs, z, type NodeInputValue
 import { buildSoundtrackGraph, type SoundtrackGraphTrack } from "@toonflow/node-shared/soundtrackGraph";
 import { probeMedia, runCommand } from "@toonflow/node-shared/mediaCommands";
 import { showNodeError } from "@toonflow/node-shared/showNodeError";
-import { cueAudible, cueLayer, cueSheetLayers, cuesToMixTracks, emptyCueSheet, newCueId, sheetEndSeconds, validateCueSheet, type MusicCue, type MusicCueSheet, type MusicCueSource } from "./cueSheet";
+import { cueAudible, cueLayer, cueSheetLayers, cuesToMixTracks, emptyCueSheet, newCueId, sheetEndSeconds, silenceWindowsFromSheet, validateCueSheet, type CueProbeInfo, type MusicCue, type MusicCueSheet, type MusicCueSource, type SoundtrackSilenceMode } from "./cueSheet";
 import cueTimeline from "./components/cueTimeline.vue";
 
 defineOptions({
@@ -169,6 +179,8 @@ type SoundtrackNodeData = {
   layerMuted?: string[];
   layerSolo?: string[];
   loudnessTargetI?: number;
+  /** Explicit native-audio decision for renders with a base video. */
+  preserveNativeAudio?: boolean;
   lastRender?: LastRender;
 };
 
@@ -202,6 +214,15 @@ const layerSolo = computed(() => data.value.layerSolo ?? []);
 const endSeconds = computed(() => sheetEndSeconds(sheet.value));
 const selectedCue = computed(() => sheet.value.cues.find(cue => cue.id === selectedCueId.value));
 const cueVolume = computed({ get: () => selectedCue.value?.volumeDb ?? 0, set: value => { if (selectedCue.value) selectedCue.value.volumeDb = value; } });
+const cuePan = computed({ get: () => selectedCue.value?.pan ?? 0, set: value => { if (selectedCue.value) selectedCue.value.pan = value === 0 ? undefined : value; } });
+const nativeAudioMode = computed({ get: () => data.value.preserveNativeAudio !== false, set: value => { data.value.preserveNativeAudio = value; } });
+const silenceModeOptions: Array<{ value: SoundtrackSilenceMode; label: string }> = [
+  { value: "music", label: t`音乐` },
+  { value: "ambience", label: t`环境声` },
+  { value: "effects", label: t`音效` },
+  { value: "nonVoice", label: t`非人声` },
+  { value: "all", label: t`全部` },
+];
 const rendering = computed(() => renderState.value.status === "rendering");
 const renderError = computed(() => renderState.value.status === "error" ? renderState.value.error : undefined);
 const selectedLayer = computed(() => selectedCue.value ? cueLayer(selectedCue.value) : (layers.value[0] ?? "score"));
@@ -456,19 +477,31 @@ async function startRender() {
     const ffmpeg = await ffmpegFactory(controller.signal);
     const opts = { mutedLayers: new Set(layerMuted.value), soloLayers: new Set(layerSolo.value) };
     const paths = [...new Set(sheet.value.cues.flatMap(cue => cue.composition.path && cue.source !== "silence" && cueAudible(cue, opts) ? [cue.composition.path] : []))];
-    const durations = new Map<string, number>();
+    const probes = new Map<string, CueProbeInfo>();
     for (const path of paths) {
       const media = await probeMedia(ffmpeg, path, controller.signal);
       const duration = Number(media.format?.duration);
-      if (Number.isFinite(duration) && duration > 0) durations.set(path, duration);
+      const channels = Number(media.streams?.find(stream => stream.codec_type === "audio")?.channels) || 2;
+      if (Number.isFinite(duration) && duration > 0) probes.set(path, { duration, channels });
     }
-    const tracks: Array<SoundtrackGraphTrack & { path: string }> = cuesToMixTracks(sheet.value, durations, opts);
+    const tracks: Array<SoundtrackGraphTrack & { path: string }> = cuesToMixTracks(sheet.value, probes, opts);
     const videoPath = baseVideo.value?.value.url;
     if (!tracks.length && !videoPath) throw new Error(t`没有可渲染的片段`);
+    let hasNativeAudio: boolean | undefined;
+    let nativeChannels: number | undefined;
+    if (videoPath) {
+      const videoProbe = await probeMedia(ffmpeg, videoPath, controller.signal);
+      const nativeStream = videoProbe.streams?.find(stream => stream.codec_type === "audio");
+      hasNativeAudio = !!nativeStream;
+      nativeChannels = Number(nativeStream?.channels) || undefined;
+    }
     const { segments } = buildSoundtrackGraph({
       hasVideo: !!videoPath,
-      preserveNativeAudio: true,
+      preserveNativeAudio: data.value.preserveNativeAudio !== false,
+      hasNativeAudio,
+      nativeChannels,
       tracks,
+      silenceWindows: silenceWindowsFromSheet(sheet.value),
       loudnessTargetI: data.value.loudnessTargetI,
     });
     await workspace().mkdir("exports").catch(() => {});
@@ -552,6 +585,8 @@ const cuePatchSchema = z.looseObject({
   assetInSeconds: z.number().min(0).optional(),
   assetOutSeconds: z.number().min(0).optional(),
   volumeDb: z.number().optional(),
+  pan: z.number().min(-1).max(1).optional(),
+  silenceMode: z.enum(["all", "music", "ambience", "effects", "nonVoice"]).optional(),
   fadeInSeconds: z.number().min(0).optional(),
   fadeOutSeconds: z.number().min(0).optional(),
   layer: z.string().optional(),
@@ -576,7 +611,7 @@ nodeTools.register({
     signal?.throwIfAborted();
     if (!snapshot.value) await loadSheet(data.value.sheetPath).catch(() => {});
     signal?.throwIfAborted();
-    return { path: data.value.sheetPath, revision: snapshot.value?.revision, sheet: sheet.value, dirty: dirty.value, conflict: conflict.value, layers: layers.value, biblePath: data.value.biblePath };
+    return { path: data.value.sheetPath, revision: snapshot.value?.revision, sheet: sheet.value, dirty: dirty.value, conflict: conflict.value, layers: layers.value, biblePath: data.value.biblePath, preserveNativeAudio: data.value.preserveNativeAudio !== false };
   },
 });
 nodeTools.register({
@@ -690,12 +725,13 @@ nodeTools.register({
 });
 nodeTools.register({
   name: "renderMix",
-  description: "Renderizar la mezcla de la Cue Sheet (revisión actual, guardada antes de renderizar) con FFmpeg local; no genera música nueva; salida audio y, si hay vídeo conectado, vídeo con mezcla",
-  parameters: z.strictObject({}),
-  async execute(_args, { signal }) {
+  description: "Renderizar la mezcla de la Cue Sheet (revisión actual, guardada antes de renderizar) con FFmpeg local; no genera música nueva; salida audio y, si hay vídeo conectado, vídeo con mezcla. preserveNativeAudio=true conserva el audio original del vídeo; =false lo sustituye por la nueva mezcla (si el vídeo no tiene pista de audio, se ignora sin error)",
+  parameters: z.strictObject({ preserveNativeAudio: z.boolean().optional() }),
+  async execute({ preserveNativeAudio }, { signal }) {
     signal?.throwIfAborted();
+    if (preserveNativeAudio !== undefined) data.value.preserveNativeAudio = preserveNativeAudio;
     void startRender().catch(() => {});
-    return { status: "rendering" };
+    return { status: "rendering", preserveNativeAudio: data.value.preserveNativeAudio !== false };
   },
 });
 nodeTools.register({
@@ -735,6 +771,7 @@ void loadSheet(data.value.sheetPath).catch(() => { /* created explicitly on firs
 .playheadReadout { font-variant-numeric: tabular-nums; font-size: 12px; min-width: 44px; }
 .lastRender { font-size: 11px; color: var(--el-text-color-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .renderError { font-size: 12px; color: var(--el-color-danger); }
+.nativeAudioSelect { width: 132px; flex: none; }
 .editorLayout { display: flex; gap: 14px; min-height: 420px; }
 .editorMain { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
 .inspector { width: 320px; flex: none; overflow-y: auto; max-height: 72vh; display: flex; flex-direction: column; gap: 6px; padding-right: 4px; }

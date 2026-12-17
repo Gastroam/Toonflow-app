@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
-import { copyFile, cp, mkdir, readFile, readdir, rename, rmdir, unlink, writeAtomic, writeFile } from "@toonflow/file";
-import { dirname, join, resolve } from "node:path";
+import { copyFile, cp, mkdir, readFile, readdir, rename, rmdir, stat, unlink, writeAtomic, writeFile } from "@toonflow/file";
+import { dirname, join, resolve, sep } from "node:path";
 
 // ACT (CREATIVE-1 P0): sincronización de directorios embarcado (skills/agentes)
 // con manifiesto de hashes. La única fuente de verdad de lo embarcado es el
@@ -51,7 +51,21 @@ async function copyShippedFile(source: string, target: string) {
   }
 }
 
+function isConfinedPath(root: string, relative: string): boolean {
+  if (!relative || relative.startsWith("/") || relative.includes("\\")) return false;
+  const resolved = resolve(root, relative);
+  return resolved.startsWith(resolve(root) + sep);
+}
+
 async function syncShippedDirectory(targetDirectory: string, sourceDirectory: string) {
+  // CREATIVE-1a §D: an absent/invalid source (or an invalid manifest) must
+  // never delete installed content. Abort the whole sync instead: missing
+  // source is logged and leaves the installed tree untouched.
+  const sourceStat = await stat(sourceDirectory).catch(() => null);
+  if (!sourceStat?.isDirectory()) {
+    console.warn(`[skills] Directorio fuente ausente o inválido (${sourceDirectory}); no se sincroniza ni se elimina contenido instalado`);
+    return;
+  }
   const manifestPath = resolve(targetDirectory, syncManifestName);
   const rawManifest = await readFile(manifestPath, "utf8").catch((error: NodeJS.ErrnoException) => {
     if (error.code === "ENOENT") return null;
@@ -60,15 +74,22 @@ async function syncShippedDirectory(targetDirectory: string, sourceDirectory: st
   const bootstrap = rawManifest === null;
   let shipped: Record<string, string> = {};
   if (rawManifest !== null) {
-    try {
-      const parsed = JSON.parse(rawManifest) as { files?: Record<string, unknown> };
-      if (parsed.files && typeof parsed.files === "object" && !Array.isArray(parsed.files)) {
-        shipped = Object.fromEntries(Object.entries(parsed.files).filter((entry): entry is [string, string] => typeof entry[1] === "string"));
-      }
-    } catch { shipped = {}; }
+    let parsed: { files?: Record<string, unknown> } | null = null;
+    try { parsed = JSON.parse(rawManifest) as { files?: Record<string, unknown> }; }
+    catch { parsed = null; }
+    const entries = parsed?.files && typeof parsed.files === "object" && !Array.isArray(parsed.files)
+      ? Object.entries(parsed.files) : null;
+    if (!entries || entries.some(([relative, hash]) => typeof hash !== "string" || !isConfinedPath(targetDirectory, relative))) {
+      console.warn("[skills] Manifiesto de sincronización inválido; no se escribe ni se elimina nada en esta pasada");
+      return;
+    }
+    shipped = Object.fromEntries(entries) as Record<string, string>;
   }
   const sourceFiles = await listShippedFiles(sourceDirectory).catch(() => null);
-  if (!sourceFiles) return;
+  if (!sourceFiles || sourceFiles.some(relative => !isConfinedPath(sourceDirectory, relative))) {
+    console.warn(`[skills] Listado del directorio fuente inválido (${sourceDirectory}); no se sincroniza`);
+    return;
+  }
   await mkdir(targetDirectory, { recursive: true });
   const nextShipped: Record<string, string> = {};
   for (const relative of sourceFiles) {
@@ -97,7 +118,7 @@ async function syncShippedDirectory(targetDirectory: string, sourceDirectory: st
   const sourceSet = new Set(sourceFiles);
   const removedDirectories = new Set<string>();
   for (const [relative, recorded] of Object.entries(shipped)) {
-    if (sourceSet.has(relative)) continue;
+    if (sourceSet.has(relative) || !isConfinedPath(targetDirectory, relative)) continue;
     const target = join(targetDirectory, relative);
     if (await hashFile(target) === recorded) {
       await unlink(target).catch((error: NodeJS.ErrnoException) => { if (error.code !== "ENOENT") throw error; });
