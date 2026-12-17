@@ -2,6 +2,8 @@
 
 Procedimiento completo de producción musical del estudio. Complementa `sound.md` §6 (qué suena en cuadro) y la ficha del modelo en `formatRules/flowMusic.md` (cómo se pide una composición). No impone generación: si el usuario solo pide planificación, la Bible y la Cue Sheet se escriben sin generar nada.
 
+> Ampliación de sonido (CREATIVE-1): el **diseño sonoro completo** (spotting, familias, perspectiva, silencios, sonificación) vive en la skill `sound-designer`; la **ejecución de mezcla** con sus límites verificados del grafo (estéreo no preservado, cue `silence` sin efecto acústico, sin bucle, audio nativo forzado a conservado en el nodo, sin verificación post-render incorporada) vive en `audio-mixing-mastering` §7. Donde este método describía bucles o descarte de audio nativo como si fueran del grafo, esta nota los corrige: no existen hoy como operaciones del nodo.
+
 ## 1. Musical Bible (identidad musical de la producción)
 
 Documento de trabajo del proyecto, en el directorio del proyecto junto a los demás documentos de producción (no en el `AGENTS.md`, que solo guarda preferencias; no duplica el canon: enlaza a los activos reales). Ruta habitual: `music/musicalBible.md`. Registra:
@@ -55,11 +57,11 @@ Para generar un cue nuevo: el modelo `flow-music` debe estar en el catálogo con
 
 La mezcla es procesamiento local con FFmpeg sobre archivos reales (herramienta `executeFfmpeg` del agente o la función de mezcla del servidor), nunca una instrucción sin ejecutar:
 
-1. Por cue: recorta entrada/salida del activo, aplica volumen y fundidos, colócalo en su tiempo (`adelay`), y repite en bucle solo si la Cue Sheet declara bucle con su período.
+1. Por cue: recorta entrada/salida del activo, aplica volumen y fundidos, colócalo en su tiempo (`adelay`). **Bucle**: el grafo no implementa loop — un bucle declarado exige un activo derivado ya extendido o cues repetidos con su período; si no existe ese derivado, no se promete bucle en la mezcla.
 2. Monta buses por capa: diálogo/narración, música (score + diegética), ambiente, efectos/foley. La música con ducking declarado se comprime bajo el bus de diálogo (sidechain) en vez de bajarla a mano donde haya voz.
-3. Conserva el audio nativo del vídeo cuando forma parte de la producción: añadiendo música no se pisa indiscriminadamente; si un plano debe quedarse sin su audio nativo, el cue lo dice.
+3. Audio nativo del vídeo: el renderer lo conserva por defecto y **el nodo Soundtrack lo fija siempre en conservado** (sin interruptor por cue ni por render en la interfaz). Consecuencia práctica: si el vídeo ya trae voz/música horneadas y además van como cues, **se duplican** — no se añadan cues de lo ya horneado. Descartar el nativo requiere hoy renderizar por la vía de especificación con `preserveNativeAudio: false` fuera del nodo o un cambio de runtime futuro (limitación identificada en `audio-mixing-mastering` §7); decir «este plano va sin nativo» solo en la Cue Sheet **no** lo ejecuta.
 4. Normaliza con loudnorm solo al objetivo del formato de entrega de esa pieza (p. ej. −14/−16 LUFS publicación, −23 LUFS EBU R128 para emisión): el objetivo se anota en la Cue Sheet o en el registro de entrega, no se impone uno universal. True-peak según el mismo destino.
-5. Exporta el resultado como derivado nuevo (`exports/…`), verifica con ffprobe que existen las pistas esperadas y la duración, y mide la loudness integrada resultante antes de declarar la mezcla terminada.
+5. Exporta el resultado como derivado nuevo (`exports/…`), verifica con ffprobe que existen las pistas esperadas y la duración, y mide la loudness integrada y el true peak **sobre el fichero codificado** antes de declarar la mezcla terminada. El renderer no incorpora esa medición: es paso del agente/operador (procedimiento en `audio-mixing-mastering` §8), y se declara si hubo escucha real o solo medición.
 
 Si falta una herramienta de mezcla en el entorno, entrega la Cue Sheet y dilo: un plan de mezcla no es una mezcla.
 

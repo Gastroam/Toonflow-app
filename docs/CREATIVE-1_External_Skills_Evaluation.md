@@ -119,3 +119,33 @@ Conceptos estudiados y destino (reescritos en términos propios):
 - **Tabla de escenas canónica** con justificación obligatoria de motor por escena («rendererRationale»: una línea de por qué este motor gana aquí), dependencias entre escenas (`dependsOn`), transición de ensamblado declarada y **escena ancla** (la que valida continuidad y se produce primero). Destino: contrato narrativo por escena (`scriptMaster/references/sceneContract.md`) traducido a nuestras rutas R1–R5, sin su formato JSON paralelo ni sus tres renderers PPQ/Remotion/Manim.
 - **Rutas creativas** (segura/audaz/experimental con hook, metáfora, promesa emocional, primer fotograma y riesgo; motivos recurrentes; lista de clichés a evitar) → incorporadas como herramienta opcional de concepto en `scriptMaster` (sin obligar tres opciones por decisión).
 - **Rechazado expresamente**: proveedores PPQ y su orquestación de gasto (sin PPQ en ToonFlow), Manim como requisito, scripts de ensamblado/bootstrap/preflight, configuración de permisos de OpenCode de los agentes, y cualquier importación de sus prompts o textos (sin licencia que lo ampare).
+
+### 4.3 `calesthio/generative-media-skills` — `sound-design-foley` + `audio-mixing-mastering`
+
+| Campo | Valor |
+|---|---|
+| URL / HEAD | `github.com/calesthio/generative-media-skills` · `main` @ `8c85352d5d75d4dcbe58480bd138e37b9742bab1` |
+| Licencia | **MIT** |
+| Contenido | Familia `production/audio-craft/`: sound-design-foley (366 líneas), audio-mixing-mastering (con script Python de medición loudnorm), dialogue-editing-adr, music-supervision-scoring, captions-media-accessibility, localization-dubbing-production, video-to-audio-foley |
+
+Conocimiento adoptado (reescrito, con atribución): spotting pass por familias y trabajo emocional por evento, diseño de efectos por capas (transitorio/cuerpo/cola/sub/detalle), perspectiva por material/distancia, jerarquía de impactos con restricción deliberada, anticipación de transiciones, cadena de limpieza de diálogo, contrato de audio previo a la mezcla y tabla de objetivos loudness por destino con tipos de fuente. **No importado**: su script de medición Python (se usa el `loudnorm` de FFmpeg ya disponible en el host, medido sobre el archivo codificado), ni sus skills de generación/PPQ/localización.
+
+### 4.4 `langchain-ai/design-agent` — skill `sound`
+
+| Campo | Valor |
+|---|---|
+| URL / HEAD | `github.com/langchain-ai/design-agent` · `main` @ `b9661f5bd5fc688dcd9bed37aca62002877d4e0f` |
+| Licencia | **Apache-2.0** |
+| Contenido | Skill `sound` (72 líneas + referencia de voz/plan): síntesis de cues UI sin clave, generación vía herramientas del host, plan de mezcla JSON, vor a −16 LUFS, cama bajo la voz con ducking, cues con ganancia tal que el pico quede ~2 dB bajo la voz, master −14 LUFS/≤−1 dBTP medido con códigos de salida honestos |
+
+Adoptado (conceptos): la voz manda y se nivela primero; la densidad sigue a la imagen (silencio donde la imagen reposa); familia consistente de micro-sonidos UI; «medido, no asumido» con fallo visible. **No importado**: sus scripts (`score.mjs`, `master.mjs`, síntesis de cues), su modelo de herramientas host ni su pipeline HyperFrames.
+
+### 4.5 `Leonxlnx/earshot` — skill `real-sound`
+
+| Campo | Valor |
+|---|---|
+| URL / HEAD | `github.com/Leonxlnx/earshot` · `main` @ `7a7f7c5c70d4a763a1eca4b3666af7c77e313f97` |
+| Licencia | **MIT** |
+| Contenido | Skill `real-sound` (199 líneas + 5 referencias + plantillas): soundtrack solo con grabaciones reales licenciadas, supervisor que «no puede oír» la película y mide en su lugar, sourcing por categoría con auditoría de licencia por fichero, edición musical a compases con confianza de downbeat declarada, QA medido (clics, edges, masking, harshness, sync, loudness) y crítica en cinco lentes |
+
+Adoptado (conceptos): grabaciones reales primero y generación al final en la jerarquía de fuentes; auditoría de licencia por activo antes de entrar; lista de cues derivada de frames reales de la imagen (contactos, picos, impactos de texto) en vez de segundos inventados; edición musical por compases solo con confianza verificada; QA medido con trazabilidad regla→muestra; y la postura honesta «construyo la banda de una película que no puedo oír: mido, y declaro lo que no pude escuchar». **No importado**: el paquete Python `earshot`, sus scripts de sourcing/descarga (Freesound/Mixkit), su mixer determinista ni sus agentes críticos como runtime.
