@@ -4758,5 +4758,7 @@
   "对账失败": "Reconciliation failed",
   "费用已对账：保留原确认结果": "Already reconciled: keeping the original confirmation",
   "原始计费配置文件无法验证：不自动对账": "Original billing profile identity cannot be verified: not auto-reconciled",
-  "无法排除其他操作干扰：不自动对账": "Interference from other operations cannot be ruled out: not auto-reconciled"
+  "无法排除其他操作干扰：不自动对账": "Interference from other operations cannot be ruled out: not auto-reconciled",
+  "选择声音": "Select voice",
+  "此路线不提供时间对齐": "This route provides no timing alignment"
 }

@@ -87,6 +87,7 @@ export interface MediaModel {
   rules?: Rule[];
   supportsPrice?: boolean;
   readiness?: "ready" | "locked" | "unconfigured" | "unknown" | "incompatible" | "authUnknown";
+  readinessReason?: string;
   providerId: string;
   providerLabel: string;
   modelId: string;
@@ -97,7 +98,7 @@ export interface MediaModel {
   imageRatios?: string[];
   durationResolutionMap?: { duration: number[]; resolution: string[]; ratio?: string[] }[];
   audio?: boolean | "optional";
-  voices?: { title: string; voice: string }[];
+  voices?: { title: string; voice: string; category?: string; language?: string }[];
 }
 
 export interface MediaReference {

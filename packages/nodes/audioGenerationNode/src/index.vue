@@ -60,6 +60,7 @@
               @click="running ? generationState.cancel().catch(error => showNodeError(error, '停止生成失败')) : startGeneration().catch(error => showNodeError(error, '音频生成失败'))" />
           </div>
         </div>
+        <div v-if="selectedModel?.readinessReason" class="readinessNote">{{ selectedModel.readinessReason }}</div>
         <div v-if="isFlowMusicModel" class="musicInfo">
           <span>目标时长 {{ musicTargetSeconds }}s · 预计 5 音乐积分 · 预算 {{ musicBudgetCredits }} · 输出 MP3</span>
           <span>时长由本地裁剪/循环适配完整构图得到；公开 URL 同意仅在供应商设置中由所有者开启。</span>
@@ -493,6 +494,13 @@ nodeTools.register({
     color: var(--el-text-color-secondary);
     font-size: 11px;
     line-height: 16px;
+  }
+  .readinessNote {
+    margin-top: 8px;
+    color: var(--el-text-color-secondary);
+    font-size: 11px;
+    line-height: 16px;
+    overflow-wrap: anywhere;
   }
   .musicRecovery {
     display: flex;

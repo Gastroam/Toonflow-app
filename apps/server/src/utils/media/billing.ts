@@ -5,6 +5,7 @@ import { getQuoteTotal, type ProviderBalance, type ProviderPrice, type ProviderP
 import conf from "@/utils/conf";
 import { getMediaProvider, loadMediaProviderSource } from "@/utils/media/provider";
 import { createGoogleFlowRuntimeProvider, googleFlowProviderId } from "@/utils/media/googleFlow";
+import { createElevenLabsMcpRuntimeProvider, elevenLabsMcpProviderId } from "@/utils/media/elevenLabsMcp";
 
 type RuntimeProvider = Awaited<ReturnType<typeof loadMediaProviderSource>>;
 type BalanceSnapshot = { accountId: string; balance: ProviderBalance | null; revision: number };
@@ -126,7 +127,9 @@ export async function getProviderBalance(providerId: string, apiKey?: string): P
   const configs = conf.get("settings", {}).mediaProviderConfigs as Record<string, Record<string, unknown>> | undefined;
   const provider = providerId === googleFlowProviderId
     ? createGoogleFlowRuntimeProvider()
-    : await loadMediaProviderSource((await getMediaProvider(providerId)).source, { ...configs?.[providerId], ...(apiKey === undefined ? {} : { apiKey }) });
+    : providerId === elevenLabsMcpProviderId
+      ? createElevenLabsMcpRuntimeProvider()
+      : await loadMediaProviderSource((await getMediaProvider(providerId)).source, { ...configs?.[providerId], ...(apiKey === undefined ? {} : { apiKey }) });
   const account = getAccount(provider);
   if (account.provider && account.provider.sourceRevision !== provider.sourceRevision) account.epoch++;
   account.provider = provider;
