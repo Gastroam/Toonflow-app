@@ -79,6 +79,30 @@ let musicReadinessCache: { key: string; at: number; value: MusicReadiness } | un
  * home + profile must be configured, the executable must resolve and report a
  * compatible version offline, and only then is auth state "unknown" (never
  * probed against the real service here). */
+const flowMusicPilotCandidateSha = "7c9e04f2554b2ad03bd6a7931e91dc788aee5bb0";
+
+/** Pilot identity: when the resolved executable lives inside a git checkout,
+ * that checkout must be exactly the frozen reconciled candidate (clean tree).
+ * Executables outside any checkout (simulated/fake) fall back to the version
+ * check only — this is a preparation check, not general fingerprinting. */
+async function matchesFrozenPilotCandidate(command: string): Promise<boolean> {
+  const { existsSync } = await import("@toonflow/file");
+  let dir = command;
+  for (let depth = 0; depth < 8; depth++) {
+    const parent = dir.slice(0, dir.lastIndexOf("/"));
+    if (!parent || parent === dir) return true;
+    dir = parent;
+    if (existsSync(`${dir}/.git/HEAD`)) {
+      const head = Bun.spawnSync(["git", "-C", dir, "rev-parse", "HEAD"], { timeout: 5_000, stdout: "pipe", stderr: "pipe" });
+      const sha = new TextDecoder().decode(head.stdout).trim();
+      if (head.exitCode !== 0 || sha !== flowMusicPilotCandidateSha) return false;
+      const status = Bun.spawnSync(["git", "-C", dir, "status", "--porcelain"], { timeout: 5_000, stdout: "pipe", stderr: "pipe" });
+      return status.exitCode === 0 && new TextDecoder().decode(status.stdout).trim() === "";
+    }
+  }
+  return true;
+}
+
 async function googleFlowMusicReadiness(): Promise<MusicReadiness> {
   const config = getGoogleFlowConfig();
   if (!config.musicCommand || !config.musicHome || !config.musicProfile) return "unconfigured";
@@ -90,6 +114,7 @@ async function googleFlowMusicReadiness(): Promise<MusicReadiness> {
   let value: MusicReadiness = "incompatible";
   try {
     const command = await resolveGflowCommand({ ...config, command: config.musicCommand });
+    if (!await matchesFrozenPilotCandidate(command)) throw new Error("pilot identity mismatch");
     const proc = Bun.spawnSync([command, "--version"], {
       env: { PATH: process.env.PATH ?? "", HOME: process.env.HOME ?? "", GFLOW_CLI_HOME: config.musicHome },
       timeout: 10_000,
