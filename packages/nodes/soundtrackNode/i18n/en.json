@@ -68,5 +68,14 @@
   "剪辑表无效": "Invalid cue sheet",
   "修订冲突：文档已被外部修改，请重新加载": "Revision conflict: document changed externally; reload first",
   "片段不存在": "Cue not found",
-  "渲染进行中，请稍后重试": "Rendering in progress; retry later"
+  "渲染进行中，请稍后重试": "Rendering in progress; retry later",
+  "原生音频": "Native audio",
+  "保留原声": "Keep original audio",
+  "替换原声": "Replace original audio",
+  "声像": "Pan",
+  "静默范围": "Silence scope",
+  "音乐": "Music",
+  "音效": "Effects",
+  "非人声": "Non-voice",
+  "全部": "Everything"
 }

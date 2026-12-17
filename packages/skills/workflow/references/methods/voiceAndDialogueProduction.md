@@ -1,6 +1,6 @@
 # Voz, diálogo y producción de audio profesional (ElevenLabs)
 
-> Complementa la ruta de música (`musicalDirection`) sin sustituirla: Flow Music para música; ElevenLabs para voz hablada, diálogo y efectos. Todo pasa por el Audio Generation Node y el Cue Sheet existentes.
+> Complementa la ruta de música (`musicalDirection`) sin sustituirla: Flow Music para música; ElevenLabs para voz hablada, diálogo y efectos. Todo pasa por el Audio Generation Node y el Cue Sheet existentes. Las decisiones de audio son independientes de la técnica visual (CREATIVE-1.6): se consulta la capacidad real de cada ruta (readiness y su `readinessReason`) antes de seleccionar, y se distingue siempre locución, diálogo, música, efectos, ambiente y alineación como capas separadas.
 
 ## Casting y archivos de voz reutilizables
 
@@ -14,6 +14,24 @@
 - Narración de un hablante: Audio Generation Node con modelo TTS y `voiceProfileId` (o voice). Prefiere respuestas con timestamps cuando el modelo las soporta: la alineación queda guardada junto al audio.
 - Diálogo multi-hablante: modo explícito `other.dialogueSegments` (lista ordenada de {voz o perfil, texto}). Las intervenciones se agrupan en **bloques narrativos** de ≤1800 caracteres por petición (endpoint oficial with-timestamps cuando el modelo lo soporta), con sesión persistida en `audio/dialogue/<sessionId>.json`: cada bloque completado guarda audio, alineación, requestId e identidad de hablantes **antes** de enviar el siguiente; un fallo parcial conserva lo completado, un bloque `unknown` (respuesta perdida) jamás se reenvía automáticamente (requiere `retryUnknownBlocks` explícito), y regenerar un bloque (`regenerateBlockIndex` + sesión) no toca los demás ni mueve la interpretación adoptada: la versión nueva queda **candidata** (`candidateVersion`) hasta adopción creativa explícita (`adoptBlockIndex`+`adoptBlockVersion`).
 - Toda operación facturable (TTS, diálogo, efectos, transcripción, alineación) exige su **presupuesto por operación** (`maxBillableUnits` obligatorio: ausente no significa ilimitado) y la **autorización general del proveedor** al lanzar el servidor (`TOONFLOW_ELEVENLABS_AUTHORIZED=1`): es solo un interruptor general, **no** un límite de gasto. El presupuesto de cada operación concreta se declara por llamada (`other.maxBillableUnits`: caracteres estimados en TTS/diálogo, segundos en efectos; `other.operationAuthorized` registra la confirmación explícita) y se comprueba antes de enviar. La clave configurada por sí sola no autoriza ningún cargo. En diálogo, cada bloque se persiste como `submitting` (intento, instante, versión) **antes** de la petición: un cierre abrupto lo convierte en `unknown` al recargar y jamás se reenvía solo; la sesión admite una sola operación concurrente (409 si hay otra en curso); regenerar un bloque crea una versión nueva inmutable (`block-N.v<versión>-<attempt>` con su alineación) sin borrar la adoptada, y volver a una versión anterior es adopción explícita (`adoptBlockIndex`/`adoptBlockVersion`) sin red. La alineación de una síntesis ya pagada se convierte a timing canónico sin nueva llamada (`elevenLabsTimingFromTts`, por hash de audio); si no hay evidencia, se falla explícitamente.
+
+## Ruta ElevenLabs (MCP OAuth) — diferenciada de la nativa
+
+- Existe como proveedor multimedia propio `elevenLabsMcp` («ElevenLabs (MCP OAuth)») en el mismo Audio Generation Node, **sin API key**: usa la sesión OAuth del conector MCP ya autenticado. No comparte config ni readiness con el nativo `elevenLabs` (API key, caracteres): son dos ejes económicos distintos y jamás se mezclan.
+- Su presupuesto por operación es `other.maxCredits` en **créditos MCP** (nunca caracteres): estimación `estimate_only` obligatoria antes de enviar, una sola toma, polling del trabajo remoto y recuperación por `resumeTask` sin regenerar. Sin tope o con estimación por encima del tope, no se envía nada.
+- Las voces se descubren con `creative_list_voices` (búsqueda paginada en el propio nodo: nombre, idioma, categoría professional/premade); el `voice_id` queda en la configuración del nodo. Los perfiles nativos (`voiceProfiles.json`) no aplican a esta ruta.
+- La ruta MCP **no devuelve alineación temporal**: se declara como limitación, no como error. La narración así generada es utilizable en modo definitivo sin sincronización por palabra o por frases (ver modos de sincronización); jamás se inventa un timing.
+- Herramientas: OAuth autenticado ≠ exposición ≠ autorización de herramientas ≠ autorización de operación ≠ presupuesto. La ruta exige exposición activada y las herramientas creativas autorizadas en el conector (la `readinessReason` del modelo lo dice); las herramientas de generación creativa de ElevenLabs **no** se invocan por la ruta genérica del agente (eludiría estimación y presupuesto). No se amplían scopes automáticamente ni se reutiliza el token fuera de su recurso.
+- Procedencia adoptada: sidecar `audio/provenance/<sha256>.json` (generación, voz, modelo, créditos estimados/reportados, hash); las URLs firmadas no se persisten.
+
+## Música Flow Music: recuperación sin regeneración (GF-MUS-4b)
+
+- Toda generación Flow Music exige evidencia de saldo persistida **antes** del envío; sin ella no se gasta. El cargo se reconcilia solo con identidad de perfil verificada y sin operaciones intervinientes; un cargo ya reconciliado jamás se degrada a «desconocido» por una consulta posterior.
+- Si una generación entregó audio con coste desconocido, el nodo ofrece **adoptar el audio existente** (cargo pendiente, `spent: null`, nunca cero) y reconciliar después — sin regenerar música y sin borrar el staging. La adopción y la reconciliación son acciones explícitas del propietario en la interfaz; el agente no adopta en su nombre. Los créditos Flow Music son un eje separado de los caracteres ElevenLabs y de los créditos MCP.
+
+## Modos de sincronización declarados
+
+El modo se elige y se declara por producción; ninguno se inventa: (1) audio provisional de guía; (2) audio definitivo sin sincronización por palabra; (3) sincronización por frases; (4) sincronización por palabra solo con evidencia válida (alineación verificada); (5) subtítulos opcionales; (6) sin narración. La ausencia de timestamps no invalida una narración: invalida solo el karaoke por palabra.
 
 ## Efectos de sonido
 

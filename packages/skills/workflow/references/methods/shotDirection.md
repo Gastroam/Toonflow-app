@@ -1,0 +1,33 @@
+# Dirección cinematográfica transversal
+
+> Interfaz entre la narrativa, el storyboard y la ejecución (contrato CREATIVE-1.4 aprobado). La dirección es independiente del motor: describe qué debe verse y sentirse plano a plano; cada motor traduce esa intención a lo que realmente puede ejecutar. Cuando la producción lo justifica, se usa la skill `shot-director` (conocimiento de dirección: 22 movimientos, pares confusos, relojes de tiempo/ritmo, geografía y escala, revisión por shot list) — no es un workflow ni una autoridad operativa.
+
+## Contrato narrativo por escena (complemento CREATIVE-1)
+
+La definición de plano se complementa con la intención narrativa de la escena (desarrollo completo en la skill `script-master`, `references/sceneContract.md`). Campos que aportan decisión y no burocracia: **propósito narrativo** de la escena; **información nueva** que entra; **emoción buscada**; **acción visible**; **narración o diálogo** que la sostiene; **metáfora visual** cuando enseña (declarada como tal); **imagen memorable** cuando la escena la tiene; **continuidad** entrante/saliente; **justificación de la ruta** elegida para ese plano (una línea: qué gana este motor aquí); **dependencias reales** previas; **motivación de la transición** hacia el siguiente plano; **riesgos creativos y técnicos** y cómo se verifican. En encargos sencillos bastan propósito, información nueva y acción visible; el resto se rellena cuando cambia una decisión. Estos campos viven en el guion audiovisual/storyboard existentes — no se crea un segundo formato canónico.
+
+## Escena de calibración
+
+Cuando el coste de equivocarse es alto o la complejidad creativa lo justifica (identidad visual nueva, continuidad de personaje exigente, motor sin cualificar en este tipo de plano), se produce primero **una escena de calibración**: la muestra representativa que concentra identidad, continuidad, movimiento, tipografía, luz/color y viabilidad técnica, con el mismo criterio de aceptación que el resto. Su resultado aprobado se convierte en **referencia vinculante** para las demás escenas (paleta, ritmo, nivel de detalle, límites del motor). No es una puerta obligatoria: en encargos sencillos o con técnica ya cualificada se omite declarándolo. Producir primero la escena más representativa —no necesariamente la primera— es la forma habitual de absorber el riesgo.
+
+## Definición de plano (vocabulario común, proporcional a la producción)
+
+Cada plano puede declararse con: identificador; propósito narrativo; información que debe transmitir; emoción buscada; sujeto y acción visible (blocking: posición, movimiento, giro); encuadre (tamaño), ángulo y altura; perspectiva/profundidad y espacio vertical; distancia focal real o simulada cuando corresponda; **un** movimiento principal (máx. 2 en planos cortos) con nombre, dirección, velocidad, objeto seguido, frames inicial/final y qué permanece estable; movimiento secundario solo si está justificado; ritmo y aceleración; duración estimada derivada de la narración/material; relación con narración y sonido; continuidad con planos adyacentes (dirección de pantalla, geografía, objetos que cruzan el corte); motor elegido por plano; recursos necesarios; criterio de aceptación verificable.
+
+Ningún campo es burocracia obligatoria en escenas sencillas: la profundidad de planificación es proporcional a la producción. Lo innegociable: geografía y escala se establecen antes de la acción; todo plano ancho lleva regla de escala conocida; el blocking del sujeto se define siempre (si solo se describe la cámara, sujeto y cámara derivan).
+
+## Traducción por motor
+
+- **TrumanMap**: posiciones espaciales, trayectorias, keyframes y encuadres verificados en 3D, iluminación del set, timeline. Entrega geografía/blocking/cámaras como origen de storyboard y referencias. Previsión ≠ acabado definitivo.
+- **Google Flow**: referencias aprobadas primero, fotogramas inicial/final cuando el modelo los admite, prompts de dirección con parámetros admitidos (acción, movimiento, start→end, holds, estabilidad) y restricciones de continuidad explícitas. Sin prometer control de movimiento/geometría que el proveedor no garantiza; la desviación se declara y se verifica contra el criterio del plano.
+- **Remotion**: transformaciones deterministas por capas; cámara simulada con **velocidades distintas por capa de profundidad** (parallax real — escalar todo el grupo es un zoom, no un travelling, y se declara como tal); SVG, partículas con semántica, máscaras, interpolaciones y springs declarados por causa.
+- **Still-to-Film**: cámara virtual sobre la imagen con rangos seguros (ver `stillToFilm.md`); movimiento interno obligatorio en cada plano.
+- **Material importado / híbrido**: el plano importado reconcilia dirección de pantalla, color y escala con sus vecinos; el motor se elige por plano y la identidad se preserva entre técnicas.
+
+## Revisión
+
+Los fallos se anotan en el mismo lenguaje de la shot list (plano, timestamp, movimiento, dirección, start→end, velocidad, qué permanece estable), por plano y por secuencia (dirección volteada, sin geografía/escala, ritmo plano, sin momento quieto, corte fuera de beat). El criterio es mejora perceptible y claridad — nunca cantidad de efectos. En divulgación científica, la claridad conceptual prevalece sobre cualquier efecto cinematográfico que la dificulte.
+
+## Límites
+
+Esta dirección no habilita herramientas bloqueadas, no autoriza gasto ni amplía scopes, y no sustituye las decisiones narrativas ni las referencias aprobadas del propietario (que prevalecen sobre cualquier recomendación de estilo o de motor).

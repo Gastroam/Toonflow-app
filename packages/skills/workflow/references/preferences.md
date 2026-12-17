@@ -67,7 +67,7 @@ El formato es una preferencia de ingeniería del proyecto y no se escribe en el 
 
 Formas comunes (valores de partida, no una norma): vertical 9:16 y 6:7, horizontal 16:9, cuadrado 1:1. La elegida la decide la preferencia del proyecto.
 
-**El formato de los prompts sigue al modelo elegido.** Consulta en `references/methods/formatRules/` solo el archivo del modelo real seleccionado (`nanoBanana.md`, `geminiImage.md`, `veo.md`, `omni.md`, `xiaomiMimoTts.md`, `geminiTts.md`, `assets.md`, `flowMusic.md`, o `seedance.md` / `minimaxH3.md` por compatibilidad). Una sola pieza usa un solo formato de vídeo; no impongas reglas de Seedance o MiniMax a otros modelos. Si cambias a otro modelo sin archivo propio, toma el más parecido, avisa al usuario y prueba primero 1 pieza.
+**El formato de los prompts sigue al modelo elegido.** Consulta en `references/methods/formatRules/` solo el archivo del modelo real seleccionado (`nanoBanana.md`, `geminiImage.md`, `veo.md`, `omni.md`, `xiaomiMimoTts.md`, `geminiTts.md`, `assets.md`, `flowMusic.md`). Una sola pieza usa un solo formato de vídeo; no impongas reglas de un modelo a otros modelos. Si cambias a otro modelo sin archivo propio, toma el más parecido, avisa al usuario y prueba primero 1 pieza.
 
 ## Cómo se usa
 

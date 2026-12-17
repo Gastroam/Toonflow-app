@@ -2,7 +2,7 @@
 name: workflow
 description: Convierte ideas, novelas, guiones o tareas encomendadas por un superior en videos. Sirve para empezar de cero o continuar un proyecto existente; vale cuando el usuario solo tiene una idea, solo el texto de una historia, solo un guion o solo una instrucción de tarea. Primero se define el tipo de encargo (tarea/idea/novela/guion), luego se alinea el tipo en la conversación; el estilo se fija con un texto fijo y puede confirmarse con una imagen de prueba. Lleva al usuario de forma guiada, usando opciones, ejemplos y paráfrasis para que él mismo lo diga, sin interrogar con preguntas abiertas. No se inicia la producción cuando es una conversación pura o solo se habla de la habilidad en sí.
 metadata:
-  version: "4.4.1"
+  version: "4.5.0"
   displayName: Flujo de trabajo de producción de vídeo
   author: Toonflow
   github: https://github.com/HBAI-Ltd/Toonflow-app
@@ -10,24 +10,19 @@ metadata:
 
 # Flujo de trabajo de producción de vídeo
 
-Esta skill produce **vídeos**. Da igual que el usuario diga cortometraje, drama animado, animación o pieza: es lo mismo, no hay que divagar con los nombres.
+Esta skill es la **coordinación general única** de producción audiovisual. Produce vídeos de muchos tipos —cortometraje, drama animado, animación, explicador, documental, pieza— y cada tipo se trata según su naturaleza: el material recibido decide por dónde se empieza y el tipo de producción deseada decide la ruta (programática, generativa, espacial, basada en imágenes o híbrida, incluso por plano). No hay un motor ni una técnica por defecto para todo.
 
 El destinatario es alguien que no entiende de producción. No sabe qué le falta; solo sabe «quiero un vídeo».
 
-## La versión antigua sigue aquí
+## Técnicas episódicas y versiones anteriores
 
-`old/` es la versión anterior del flujo de trabajo (2.7.0 «Flujo de producción de lienzo Toonflow»: con el guion finalizado se pasaba directamente a escribir los prompts de dirección por episodio en Seedance); se conserva tal cual para quien esté acostumbrado a la versión antigua.
-
-- Si el usuario dice explícitamente «hazlo como antes» o «usa el conjunto de antes», lee `old/SKILL.md` y termina el encargo con la versión antigua; no la mezcles con este archivo.
-- Si el usuario dice «antes no era así» o «¿por qué ya no escribes los prompts directamente?», cuéntale que la versión antigua sigue disponible y pregúntale si quiere usarla; cuando asienta, cambia.
-- Si el usuario no menciona la versión antigua, sigue este archivo.
-- Al actualizar o limpiar esta skill, conserva la carpeta `old/` entera; no la borres ni la modifiques.
+Las técnicas de producción por episodios (serie con activos recurrentes, estructura de lienzos guion/activos/episodio, registro de estado por fase) viven como metodología especializada en `references/methods/episodicSeries.md`, dentro de esta misma coordinación; no son una segunda coordinación. Las versiones antiguas completas de esta skill no se mantienen en el árbol activo: quedan en el historial del repositorio (Git), sin competir en el descubrimiento de skills.
 
 ## Cómo hablarle
 
 Ver `references/responseStyle.md`.
 
-En una frase: **guiar, no interrogar.** Usa opciones, ejemplos y paráfrasis para que él mismo lo diga; en cada frase hazle tomar solo una decisión.
+En una frase: **guiar, no interrogar.** Usa opciones, ejemplos y paráfrasis para que él mismo lo diga; agrupa las decisiones relacionadas en una sola ronda y no impongas una pregunta por turno.
 
 ## Flujo
 
@@ -58,17 +53,17 @@ Dos casos cambian este paso:
 
 ### 3. Ejecutar el SOP
 
-Entra en la categoría correspondiente de `references/sop/`. Antes de entrar, juzga qué hay en tus manos (tarea / idea / novela / guion, ver `references/sopRouting.md`) y luego trabaja según la estructura, los recursos y la aceptación de esa categoría.
+Entra en la categoría correspondiente de `references/sop/`. Antes de entrar, juzga qué hay en tus manos (tarea / idea / novela / guion / material audiovisual, ver `references/sopRouting.md`): **el material recibido decide por dónde se empieza; el tipo de producción deseada decide la ruta** (R1 programática, R2 generativa, R3 espacial TrumanMap, R4 basada en imágenes, R5 híbrida por plano — tabla en `methods/remotionProduction.md` §«Selección de ruta») y luego trabaja según la estructura, los recursos y la aceptación de esa categoría. La dirección de planos se declara con `methods/shotDirection.md` (y la skill `shot-director` cuando la complejidad lo justifique), independiente del motor.
 
 Elige el SOP por el encargo real y reutiliza las respuestas conocidas. Resuelve solo los datos pendientes necesarios; no vuelvas a confirmar el briefing por rutina ni obligues a fijar el estilo para escribir el guion.
 
-**El SOP es la guía de este tipo de piezas.** Lee primero el SOP elegido completo; luego, en cada fase, lee solo los archivos y apartados de `references/methods/` que esa fase liste en su sección 6 «Invocación de metodología», hasta que sea suficiente; no los leas todos por adelantado. Los archivos de metodología son independientes entre sí y no se referencian; lo que la sección 6 del SOP no liste no se usa en esta categoría.
+**El SOP es la guía de este tipo de piezas.** Lee primero el SOP elegido completo; luego, en cada fase, lee los archivos y apartados de `references/methods/` que esa fase necesite — la sección 6 «Invocación de metodología» es la guía de lectura habitual, no una puerta cerrada: las rutas transversales (`remotionProduction.md`, `shotDirection.md`, `stillToFilm.md`, `episodicSeries.md`, `voiceAndDialogueProduction.md`, `musicalDirection.md`, `flowMusic` en formatRules) se invocan cuando la producción las necesita aunque un SOP concreto no las liste. No los leas todos por adelantado ni copies el workflow completo dentro de cada referencia.
 
-**Dos tipos de archivo no están limitados por la sección 6**: antes de escribir cualquier prompt de generación, lee `references/methods/promptWriting.md` y luego **solo** las reglas de estructura del modelo elegido en `references/methods/formatRules/` (`nanoBanana.md`, `geminiImage.md`, `veo.md`, `omni.md`, `xiaomiMimoTts.md`, `geminiTts.md`, `assets.md`, o por compatibilidad `seedance.md` / `minimaxH3.md`); si escribes un guion, lee `references/methods/formatRules/script.md`. Puedes avanzar guion, storyboard, prompts y estructura de lienzo aunque los proveedores de generación estén bloqueados o sin configurar.
+**Las reglas de estructura del modelo no están limitadas por la sección 6**: antes de escribir cualquier prompt de generación, lee `references/methods/promptWriting.md` y luego **solo** las reglas de estructura del modelo elegido en `references/methods/formatRules/` (`nanoBanana.md`, `geminiImage.md`, `veo.md`, `omni.md`, `xiaomiMimoTts.md`, `geminiTts.md`, `flowMusic.md`, `assets.md`); si escribes un guion, lee `references/methods/formatRules/script.md`. Los nombres de modelo en esas reglas se contrastan siempre con el catálogo y la readiness reales del momento; si un modelo no aparece en el catálogo, no se presupone disponible. Puedes avanzar guion, storyboard, prompts y estructura de lienzo aunque los proveedores de generación estén bloqueados o sin configurar.
 
 **Los textos finales se guardan en la misma ronda.** El estilo visual, el guion, la tabla de recursos y cada prompt se escriben en la ronda en que el usuario lo apruebe o tú lo entregues: en el paso 1 ya viste si el lienzo admite escritura; si admite, cada texto final se escribe a la vez en el documento de trabajo y en el nodo de texto del lienzo (nombre y posición según `references/preferences.md`); si no admite, escribe solo el documento de trabajo y di en cada guardado una frase como «aún no está en el lienzo; queda en el documento de trabajo/…». «Todavía no llegamos a eso» no cuenta como imposibilidad. Se escribe el texto completo, no «véase la conversación»; si un archivo contiene varios prompts o varias imágenes de recursos, cada uno es un texto completo utilizable por separado, no «ídem». El nodo del lienzo y el documento de trabajo son el mismo texto completo; no se abrevian ni se reescriben; si más tarde cambias una parte, en esa misma ronda cambia la otra igual. Al crear o reescribir un nodo, copia el texto completo tal cual del documento de trabajo; no lo reescribas de memoria. Mantén una fuente literal y copia el mismo texto a sus destinos. Verifica el resultado de escritura y los campos o secciones afectados; relee solo cuando la respuesta no permita comprobar persistencia, haya truncado, conflicto o discrepancia. La igualdad exacta sigue siendo obligatoria; no releas documentos completos ni nodos ajenos por rutina. Si el proyecto tiene archivo de estado, actualízalo en cada guardado. Di en la respuesta dónde se guardó; esa ubicación debe poder abrirse de verdad.
 
-**Sin storyboard completo de todo el episodio, no se escribe el primer prompt de vídeo.** Aunque el usuario diga «escribe el primero para ver», escribe primero el storyboard completo y guárdalo (segundos por plano, duración total verificada, repartido en barras) y luego la barra 1; este paso no se salta por ahorrar espacio. Una vez completo el storyboard del alcance y cubiertas las aprobaciones necesarias, puedes preparar los prompts en la misma ronda. En esa misma ronda en que se reparten las barras, vuelve a la tabla de recursos y cambia «pendiente de repartir» por el número real de barras, ajustando también el número de imágenes a generar.
+**El storyboard se gradúa según la producción.** Para producir un tramo hace falta el storyboard de ese tramo completo (segundos por plano y duración verificada); para iterar rápido puede hacerse primero un **mini-fragmento** de prueba (uno o dos planos) aunque el storyboard del episodio entero esté pendiente — es la vía recomendada cuando la técnica o el estilo aún no están cualificados. El storyboard completo del episodio se exige antes de generar en lote todo el episodio, no antes de cualquier muestra. Si el usuario dice «escribe el primero para ver», produce el mini-fragmento con su storyboard y su prompt, y deja el resto planificado como pendiente declarado. En la misma ronda en que se reparten las barras, vuelve a la tabla de recursos y cambia «pendiente de repartir» por el número real de barras, ajustando también el número de imágenes a generar.
 
 **Si el usuario dice «¿y ahora qué?» o «continúa», escribe directamente el siguiente documento**, sin preguntar «¿primero el storyboard o los prompts?» o «¿los reviso uno a uno o los escribo todos?».
 
@@ -85,7 +80,7 @@ Las reglas de esta skill sobre reutilización de decisiones, avance por dependen
 3. **El SOP y la metodología de esta skill** (`references/sop/`, `references/methods/`); el SOP indica los valores de esta categoría; si difieren de otro, para esta categoría manda el SOP
 4. El sentido común general
 
-**Los números del SOP son valores de partida; trabaja directamente con ellos.** Los marcados como «caducos» (duración de modelos y límites de referencia), sigue el valor escrito; si la interfaz o las instrucciones del modelo dan otra cifra, calcula con la nueva; no vayas a internet a verificar estos números.
+**Los números del SOP son valores de partida orientativos, no puertas de aceptación.** Duraciones, cantidades de planos y ritmos de cambio se derivan de la narración disponible, el material recibido y el criterio de aceptación de la pieza; los números del SOP sirven como punto de partida razonable cuando no hay mejor evidencia, y se apartan con motivo declarado (duración real de la locución, continuidad del fenómeno, formato de entrega). Los marcados como «caducos» (duración de modelos y límites de referencia): si la interfaz o las instrucciones del modelo dan otra cifra, calcula con la nueva; no vayas a internet a verificar estos números.
 
 ## Formato (relación de aspecto)
 
@@ -93,7 +88,7 @@ Vertical u horizontal, relación y nivel de resolución son preferencias de inge
 
 ## Criterio de fases (S0–S7)
 
-Todo el repositorio comparte un mismo nombre de fases; las secciones 6 y 7 de cada SOP se escriben con este criterio y los matices se explican en el propio SOP:
+Todo el repositorio comparte un mismo **mapa conceptual** de fases (Charter §9, enmienda CREATIVE-1): S0–S7 nombra responsabilidades, no una secuencia obligatoria. Se entra por la fase que corresponda al material disponible, se omiten actividades innecesarias, se reutilizan decisiones confirmadas, se trabaja en paralelo cuando las dependencias lo permiten, se hacen muestras visuales antes de completar planificaciones extensas y se continúa una producción existente sin reiniciar su planificación. Las autorizaciones de gasto, seguridad, integridad de recursos y decisiones creativas relevantes siguen firmes: la flexibilidad del orden nunca es autorización implícita de operaciones facturables. Las secciones 6 y 7 de cada SOP se escriben con este criterio y los matices se explican en el propio SOP:
 
 | Fase | Qué se hace |
 |---|---|

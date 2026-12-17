@@ -4,6 +4,18 @@ Se usa en S5: antes de empezar a sacar muestras, fija el presupuesto y el criter
 
 Toda generación se pregunta antes al usuario: qué se genera, cuántas imágenes o piezas, y para qué sirven.
 
+## 0. Revisión en tres dimensiones (técnica, creativa, auditiva)
+
+Toda pieza que se declara aceptada pasa tres revisiones distintas; ninguna sustituye a otra, y cada una dice solo lo que realmente puede afirmar:
+
+**Revisión técnica** (medible): duración frente a la declarada, resolución y fps, integridad del archivo (decodifica completo), sonoridad integrada (LUFS) y true peak frente al destino, fotogramas negros o congelados **no intencionados**, problemas de sincronización (audio desfasado, subtítulos corridos). Se mide sobre el fichero final exportado, no sobre clips sueltos.
+
+**Revisión creativa** (juzgada con ojos): composición y uso del espacio del formato, movimiento con intención (¿cada movimiento gana algo?), continuidad entre planos y entre motores, claridad (¿se entiende sin audio?), legibilidad de texto en el dispositivo destino, intención narrativa cumplida por escena, coherencia con las referencias aprobadas (Charter §13). Se revisa con **previews animadas** y en los límites entre clips (entrada/salida de cada plano); nunca se aprueba un movimiento complejo basándose solo en fotogramas estáticos — un still no prueba ritmo, continuidad de acción ni ausencia de saltos.
+
+**Revisión auditiva** (solo cuando existe capacidad real de escucha): inteligibilidad de la voz sobre música/efectos, artefactos (clipping, cortes audibles, bombeo del ducking), competencia entre capas, uso de efectos con medida, continuidad sonora entre planos (ambiente, fundidos). **Jamás se afirma haber escuchado un archivo cuando solo se han inspeccionado métricas**: si no hubo escucha real, la revisión auditiva se declara «no realizada» y quedan solo las mediciones técnicas (LUFS/true peak), que no prueban inteligibilidad.
+
+El resultado se anota por dimensión (pasa / no pasa / no realizada) con la evidencia de cada una; una pieza no se declara aceptada con una dimensión en «no pasa» ni se disimula una «no realizada» como aprobada.
+
 ## 1. Antes de empezar: presupuesto y criterio de aprobación
 
 Antes de empezar escribe «cuántas veces y qué cuenta como aprobado»; no decidas a media sacada según el ánimo. Cuando pidas autorización al usuario, explica estas dos cosas a la vez.
@@ -121,3 +133,5 @@ La biblioteca de reglas es un registro de cicatrices, no un manifiesto estético
 3. ¿Solo vale en esta pieza? Si es así, va al archivo de estado del proyecto o al nodo de reglas del lienzo; si vale en todas las piezas, ahí se propone mejorar la metodología de esta skill.
 
 Los ítems son siempre de tres partes: **síntoma → arreglo → en qué bloque se pone**. Los fallos nuevos se añaden como ítems nuevos; los viejos no se reordenan ni se borran. Que una regla esté escrita no significa que se cumpla: periódicamente toma unos prompts ya aprobados y revísalos; si la regla no se ejecutó, complétala; no des por «en vigor» algo que solo está «escrito en un documento».
+
+> **Revisión técnica de audio (CREATIVE-1a)**: incluye estéreo real verificado por canal (no solo presencia de dos canales), ventanas de cue respetadas, ausencia de duplicación con el audio nativo cuando se conserva, y LUFS/true peak medidos sobre el archivo codificado contra el objetivo del destino — medición posterior del agente/operador, nunca automática del renderer.

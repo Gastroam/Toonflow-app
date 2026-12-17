@@ -85,8 +85,8 @@ Los 48 SOP son borradores de partida; trabaja con los valores escritos (ver «Fu
 
 Cada SOP tiene el mismo esquema de diez secciones: Aplicabilidad / Preguntas obligatorias al empezar / Especificaciones / Estructura / Recursos / **Invocación de metodología** / Flujo de producción / Aceptación / Fallos frecuentes / Ejemplo.
 
-- Lee primero el SOP elegido completo y pregunta una a una según la segunda sección.
-- En cada fase, ve con la sección 6 a leer en `references/methods/` los archivos y apartados listados. Los archivos de metodología son independientes entre sí; lee solo los que liste la sección 6.
+- Lee primero el SOP elegido completo; las preguntas de su segunda sección se plantean agrupando las relacionadas que bloqueen el trabajo actual (no como interrogatorio serial), reutilizando lo ya conocido.
+- En cada fase, usa la sección 6 como guía de lectura de `references/methods/`; no es una puerta cerrada: las rutas transversales (Remotion, TrumanMap como previsión, dirección cinematográfica, still-to-film, episodios, voz/diálogo, música) se invocan cuando la producción las necesita.
 - Cuando no te cuadre cómo aterrizar algo, mira el ejemplo de la décima sección; copia el procedimiento, no el contenido.
 - Antes de entregar, pasa la octava sección; la novena solo lista los errores propios de esta categoría; los errores comunes están en `references/methods/generationAndRevision.md`.
 - Para añadir o modificar un SOP, escríbelo según `references/sop/sopTemplate.md`.
@@ -114,7 +114,9 @@ references/
     storyDevelopment.md  scriptsAndNarration.md  assetDesign.md  lightingAndColor.md
     shotDesign.md    segmentationAndAssembly.md  actingAndMovement.md  sound.md
     promptWriting.md  generationAndRevision.md  canvasAndDelivery.md
-    formatRules/  script.md  assets.md  nanoBanana.md  geminiImage.md  veo.md  omni.md  xiaomiMimoTts.md  geminiTts.md  seedance.md  minimaxH3.md
+    remotionProduction.md  shotDirection.md  stillToFilm.md  episodicSeries.md
+    voiceAndDialogueProduction.md  musicalDirection.md  sound.md
+    formatRules/  script.md  assets.md  nanoBanana.md  geminiImage.md  veo.md  omni.md  xiaomiMimoTts.md  geminiTts.md  flowMusic.md
 ```
 
 ## 7. Prohibiciones

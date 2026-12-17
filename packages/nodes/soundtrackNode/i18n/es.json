@@ -68,5 +68,14 @@
   "剪辑表无效": "Cue Sheet inválida",
   "修订冲突：文档已被外部修改，请重新加载": "Conflicto de revisión: el documento cambió externamente; recarga primero",
   "片段不存在": "Cue no encontrado",
-  "渲染进行中，请稍后重试": "Render en curso; reinténtalo luego"
+  "渲染进行中，请稍后重试": "Render en curso; reinténtalo luego",
+  "原生音频": "Audio nativo",
+  "保留原声": "Conservar audio original",
+  "替换原声": "Sustituir audio original",
+  "声像": "Paneo",
+  "静默范围": "Alcance del silencio",
+  "音乐": "Música",
+  "音效": "Efectos",
+  "非人声": "No voz",
+  "全部": "Todo"
 }

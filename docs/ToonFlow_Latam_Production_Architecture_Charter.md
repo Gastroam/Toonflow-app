@@ -116,7 +116,7 @@ Existing canvases, nodes, connections, providers, assets, skills and projects mu
 
 Changes to shared contracts require justification and backward compatibility qualification.
 
-Preserve the established S0–S7 production workflow.
+Preserve the established S0–S7 production workflow as a conceptual responsibility map. (CREATIVE-1 amendment, owner-authorized 2026-12-17: S0–S7 is no longer a mandatory sequence for every production. The agent may enter at the phase matching the available material, skip unnecessary activities, reuse confirmed decisions, work in parallel where dependencies allow, make visual samples before completing extensive planning, continue existing productions without restarting their planning, and group related decisions. Spend authorization, security, asset integrity and relevant creative decisions remain firm; workflow flexibility never implies implicit authorization for billable operations.)
 
 ## 10. Production-scale qualification
 

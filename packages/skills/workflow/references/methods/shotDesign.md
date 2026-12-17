@@ -1,5 +1,7 @@
 # Diseño de planos
 
+> Dirección cinematográfica transversal: este método decide el plano; la skill `shot-director` aporta el vocabulario de movimientos (22, con pares confusos), relojes de ritmo y revisión por shot list, y `shotDirection.md` traduce la intención a cada motor. Cuando la geografía/blocking lo justifica, la previsualización espacial con TrumanMap (R3) fija posiciones y cámaras en 3D antes de escribir prompts — previsión, no acabado.
+
 La decisión de imagen de cada plano en S4: qué debe entender el espectador en este plano, con qué tamaño de plano y focal, qué se escribe primero en la composición, si hay que moverse y cómo se sitúa la persona en el espacio. No depende del modelo.
 
 ## 1. Primero, dale a este plano una tarea de visualización

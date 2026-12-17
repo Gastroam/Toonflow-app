@@ -1,4 +1,6 @@
-import type { SoundtrackGraphTrack, SoundtrackGraphTrackKind } from "@toonflow/node-shared/soundtrackGraph";
+import type { SoundtrackGraphTrack, SoundtrackGraphTrackKind, SoundtrackSilenceMode, SoundtrackSilenceWindow } from "@toonflow/node-shared/soundtrackGraph";
+
+export type { SoundtrackSilenceMode, SoundtrackSilenceWindow };
 
 /** Client mirror of the server cue-sheet contract (utils/media/soundtrack.ts).
  * The workspace JSON document is canonical; this module only adapts it to the
@@ -23,6 +25,10 @@ export type MusicCue = {
   assetInSeconds?: number;
   assetOutSeconds?: number;
   volumeDb?: number;
+  /** Stereo pan/balance -1..1 (mono pan / stereo balance); omitted = source presentation. */
+  pan?: number;
+  /** Silence cues only: layers this intentional silence gates (default "music"). */
+  silenceMode?: SoundtrackSilenceMode;
   fadeInSeconds?: number;
   fadeOutSeconds?: number;
   layer?: string;
@@ -78,6 +84,8 @@ export function validateCueSheet(sheet: MusicCueSheet): string[] {
     if (!(cue.plannedEndSeconds > cue.plannedStartSeconds) || cue.plannedStartSeconds < 0) errors.push(`${cue.id}: rango temporal inválido`);
     if (cue.source === "silence" && cue.composition?.path) errors.push(`${cue.id}: el silencio no referencia activo`);
     if (cue.assetOutSeconds !== undefined && cue.assetInSeconds !== undefined && cue.assetOutSeconds <= cue.assetInSeconds) errors.push(`${cue.id}: assetOut debe ser mayor que assetIn`);
+    if (cue.pan !== undefined && (!Number.isFinite(cue.pan) || cue.pan < -1 || cue.pan > 1)) errors.push(`${cue.id}: pan fuera de rango -1..1`);
+    if (cue.silenceMode !== undefined && cue.source === "silence" && !["all", "music", "ambience", "effects", "nonVoice"].includes(cue.silenceMode)) errors.push(`${cue.id}: silenceMode inválido`);
   }
   return errors;
 }
@@ -101,12 +109,16 @@ const kindBySource: Record<Exclude<MusicCueSource, "silence">, SoundtrackGraphTr
   narration: "narration",
 };
 
-/** Cues → mix tracks. Silence, rejected and path-less cues contribute no
- * audio (planning-only cues never block a render). Durations are probed
- * assets; cues whose asset could not be probed are skipped by the caller. */
+/** Probed source facts the graph needs: duration and channel count. */
+export type CueProbeInfo = { duration: number; channels: number };
+
+/** Cues → mix tracks. Silence cues contribute no audio themselves (they
+ * become gates via silenceWindowsFromSheet); rejected and path-less cues
+ * are skipped. Each track carries its timeline window end so the graph
+ * trims long assets to the cue window. */
 export function cuesToMixTracks(
   sheet: MusicCueSheet,
-  durations: ReadonlyMap<string, number>,
+  probes: ReadonlyMap<string, CueProbeInfo>,
   options: CueAudibleOptions,
 ): Array<SoundtrackGraphTrack & { cueId: string; path: string }> {
   const tracks: Array<SoundtrackGraphTrack & { cueId: string; path: string }> = [];
@@ -115,23 +127,41 @@ export function cuesToMixTracks(
     const path = cue.composition?.path;
     if (!path) continue;
     if (!cueAudible(cue, options)) continue;
-    const duration = durations.get(path);
-    if (duration === undefined) continue;
+    const probe = probes.get(path);
+    if (!probe) continue;
     tracks.push({
       cueId: cue.id,
       path,
       kind: kindBySource[cue.source],
-      duration,
+      duration: probe.duration,
+      channels: probe.channels,
       startSeconds: cue.plannedStartSeconds || undefined,
+      endSeconds: cue.plannedEndSeconds,
       assetInSeconds: cue.assetInSeconds,
       assetOutSeconds: cue.assetOutSeconds,
       volumeDb: cue.volumeDb,
+      pan: cue.pan,
       fadeInSeconds: cue.fadeInSeconds,
       fadeOutSeconds: cue.fadeOutSeconds,
       duckUnderDialogue: cue.duckUnderDialogue ?? cue.source === "score",
     });
   }
   return tracks;
+}
+
+/** Intentional-silence cues → gate windows. Default mode "music" withdraws
+ * score/diegetic only (narration stays); a silence never mutes the whole
+ * mix unless its mode explicitly says so. Caveat: "nonVoice" preserves
+ * cue voices, but on conserved native audio it gates the entire native
+ * track (baked dialogue is not separable) — see audio-mixing-mastering §7. */
+export function silenceWindowsFromSheet(sheet: MusicCueSheet): SoundtrackSilenceWindow[] {
+  return sheet.cues
+    .filter(cue => cue.source === "silence" && cue.approvalStatus !== "rejected" && !cue.muted)
+    .map(cue => ({
+      startSeconds: cue.plannedStartSeconds,
+      endSeconds: cue.plannedEndSeconds,
+      mode: cue.silenceMode ?? "music",
+    }));
 }
 
 export function emptyCueSheet(production: string): MusicCueSheet {
