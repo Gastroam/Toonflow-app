@@ -4,7 +4,9 @@ const projectId = z.string().min(1).max(128).describe("Remotion 项目 ID（work
 const mode = z.enum(["nativeWorkspace", "trustedHost"]).optional()
   .describe("执行模式：优先 nativeWorkspace；不要自动改用 trustedHost");
 
-export const remotionDiscoverSchema = z.strictObject({});
+export const remotionDiscoverSchema = z.strictObject({
+  recheck: z.boolean().optional().describe("Forzar re-sondeo de aislamiento y herramientas (ignora cachés; p. ej. tras reparar bubblewrap/AppArmor fuera de la app)"),
+});
 
 export const remotionCreateProjectSchema = z.strictObject({
   id: z.string().min(1).max(128).optional().describe("项目 ID（缺省自动生成）"),
@@ -54,6 +56,11 @@ export const remotionStudioStartSchema = z.strictObject({
 export const remotionStudioProjectSchema = z.strictObject({ project: projectId });
 
 export const remotionProvisionBrowserSchema = z.strictObject({ project: projectId });
+
+export const remotionManageScriptsSchema = z.strictObject({
+  project: projectId,
+  action: z.enum(["update", "rollback"]).describe("update: actualiza scripts gestionados desactualizados con respaldo; rollback: restaura la última copia"),
+});
 
 export const assembleSequenceSchema = z.strictObject({
   clips: z.array(z.strictObject({

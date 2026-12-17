@@ -47,6 +47,7 @@ const manifestSchema = z.strictObject({
     startedAt: z.string().max(64).optional(),
   })).max(512),
   studio: z.strictObject({ jobId: z.string().min(1).max(128), port: z.number().int().positive(), startedAt: z.string().min(1) }).optional(),
+  managedScripts: z.record(z.string(), z.string()).optional(),
 });
 
 const renderScriptSource = `// Generado por ToonFlow (REM-1). No editar a mano: se regenera con cada proyecto.
@@ -147,6 +148,27 @@ const status = await ensureBrowser();
 console.log("BROWSER " + JSON.stringify(status));
 if (status.type === "no-browser" || status.type === "version-mismatch") process.exit(2);
 `;
+
+// ACT (NEX-REM-1b §A): scripts que ToonFlow regenera en proyectos existentes.
+// Hashes de versiones gestionadas anteriores conocidas (render.mjs v1, el de
+// ensureBrowser() incondicional) para reconocer proyectos ya creados sin
+// sobrescribir modificaciones del usuario.
+const previousRenderScriptHashes = new Set([
+  "69107d65801860fcd70aa25040bd3bbee79be62374553c85f5e6e2ce01669213",
+]);
+
+function sha256Text(content: string): string {
+  return createHash("sha256").update(content, "utf8").digest("hex");
+}
+
+const managedScriptDefinitions = [
+  { relative: "scripts/render.mjs", source: renderScriptSource, previousHashes: previousRenderScriptHashes },
+  { relative: "scripts/provision-browser.mjs", source: provisionBrowserScriptSource, previousHashes: new Set<string>() },
+];
+
+function managedScriptHashes(): Record<string, string> {
+  return Object.fromEntries(managedScriptDefinitions.map(definition => [definition.relative, sha256Text(definition.source)]));
+}
 
 const exampleClipSource = `import React from "react";
 import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
@@ -340,6 +362,7 @@ class RemotionManager {
         defaultProps: { title: "Hola REM-1", accent: "#7c5cff" },
       }],
       renders: [],
+      managedScripts: managedScriptHashes(),
     };
     await mkdir(join(dir, "src", "clips"), { recursive: true });
     await mkdir(join(dir, "scripts"), { recursive: true });
@@ -392,23 +415,123 @@ class RemotionManager {
     return undefined;
   }
 
-  private async chromiumLibrariesOk(executable: string): Promise<boolean> {
-    try { await access("/usr/bin/ldd", constants.X_OK); } catch { return false; }
-    const { spawn } = await import("node:child_process");
-    return new Promise(resolvePromise => {
-      const child = spawn("/usr/bin/ldd", [executable], { windowsHide: true, stdio: ["ignore", "pipe", "ignore"] });
-      let out = "";
-      const timer = setTimeout(() => { child.kill("SIGKILL"); resolvePromise(false); }, 8_000);
-      child.stdout?.on("data", chunk => { out += String(chunk); });
-      child.on("error", () => { clearTimeout(timer); resolvePromise(false); });
-      child.on("close", () => { clearTimeout(timer); resolvePromise(!out.includes("not found")); });
-    });
+  private chromiumProbeCache = new Map<string, boolean>();
+
+  // ACT (NEX-REM-1b §B): el binario del proyecto NUNCA se inspecciona/ejecuta
+  // en el host sin restricciones. La capacidad de lanzamiento se verifica con
+  // un job del Native Execution Manager: Node (ya autorizado) lanza
+  // `chromium --version` como hijo dentro del sandbox — el mismo camino que
+  // usará el render. Fallo de proceso, salida vacía o error ⇒ false.
+  private async chromiumLaunchable(projectId: string, dir: string, chromium: string): Promise<boolean> {
+    let stamp = "";
+    try { const info = await stat(chromium); stamp = `${info.size}:${Math.round(info.mtimeMs)}`; } catch { return false; }
+    const cacheKey = `${projectId}\0${chromium}\0${stamp}`;
+    const cached = this.chromiumProbeCache.get(cacheKey);
+    if (cached !== undefined) return cached;
+    let ok = false;
+    try {
+      const nodePath = await this.findTool("node");
+      if (nodePath) {
+        const probeScript = `import { execFileSync } from "node:child_process"; const out = execFileSync(${JSON.stringify(chromium)}, ["--version"], { encoding: "utf8", timeout: 10000 }); if (!out.trim()) process.exit(3); console.log(out.trim());`;
+        const ctx = createNativeExecContext(this.workspace, true);
+        const result = await ctx.run({
+          cwd: join("remotion", projectId),
+          command: nodePath,
+          args: ["--input-type=module", "-e", probeScript],
+          timeoutMs: 20_000,
+        });
+        ok = result.job.status === "succeeded" && result.stdoutTail.trim().length > 0;
+      }
+    } catch { ok = false; }
+    if (this.chromiumProbeCache.size >= 64) this.chromiumProbeCache.clear();
+    this.chromiumProbeCache.set(cacheKey, ok);
+    return ok;
+  }
+
+  private async managedScriptStatus(projectId: string, manifest?: RemotionProjectManifest) {
+    const dir = await this.projectDir(projectId);
+    const current = await manifest ? manifest : await this.readManifest(projectId).catch(() => undefined);
+    const files = [];
+    for (const definition of managedScriptDefinitions) {
+      const absolute = join(dir, definition.relative);
+      let content: string | undefined;
+      try { content = await readFile(absolute, "utf8"); } catch { content = undefined; }
+      if (content === undefined) { files.push({ file: definition.relative, status: "missing" as const }); continue; }
+      const hash = sha256Text(content);
+      const currentHash = sha256Text(definition.source);
+      const status = hash === currentHash ? "current" as const
+        : hash === current?.managedScripts?.[definition.relative] || definition.previousHashes.has(hash) ? "outdated" as const
+        : "modified" as const;
+      files.push({ file: definition.relative, status });
+    }
+    return files;
+  }
+
+  async updateManagedScripts(projectId: string) {
+    const manifest = await this.readManifest(projectId);
+    const dir = await this.projectDir(projectId);
+    const statuses = await this.managedScriptStatus(projectId, manifest);
+    const updated: string[] = [];
+    const backedUp: string[] = [];
+    const skippedModified: string[] = [];
+    const alreadyCurrent: string[] = [];
+    const stamp = new Date().toISOString().replace(/[:.]/g, "-");
+    for (const entry of statuses) {
+      const definition = managedScriptDefinitions.find(item => item.relative === entry.file)!;
+      if (entry.status === "current") { alreadyCurrent.push(entry.file); continue; }
+      if (entry.status === "modified") { skippedModified.push(entry.file); continue; }
+      const absolute = join(dir, definition.relative);
+      if (entry.status === "outdated") {
+        const backupRelative = `${definition.relative}.toonflow-backup-${stamp}`;
+        await writeAtomic(join(dir, backupRelative), await readFile(absolute, "utf8"), { exclusive: true });
+        backedUp.push(backupRelative);
+      }
+      await writeAtomic(absolute, definition.source);
+      updated.push(entry.file);
+    }
+    if (updated.length) {
+      await this.mutateManifest(projectId, draft => {
+        draft.managedScripts = { ...(draft.managedScripts ?? {}), ...Object.fromEntries(updated.map(file => [file, sha256Text(managedScriptDefinitions.find(item => item.relative === file)!.source)])) };
+      });
+    }
+    return { projectId, updated, backedUp, skippedModified, alreadyCurrent };
+  }
+
+  async rollbackManagedScripts(projectId: string) {
+    const dir = await this.projectDir(projectId);
+    const scriptsDir = join(dir, "scripts");
+    const restored: string[] = [];
+    for (const definition of managedScriptDefinitions) {
+      const base = definition.relative.split("/").pop()!;
+      let names: string[] = [];
+      try { names = await readdir(scriptsDir); } catch { names = []; }
+      const backups = names.filter(name => name.startsWith(`${base}.toonflow-backup-`)).sort();
+      const latest = backups[backups.length - 1];
+      if (!latest) continue;
+      const content = await readFile(join(scriptsDir, latest), "utf8");
+      await writeAtomic(join(dir, definition.relative), content);
+      restored.push(definition.relative);
+    }
+    if (restored.length) {
+      await this.mutateManifest(projectId, draft => {
+        draft.managedScripts = { ...(draft.managedScripts ?? {}) };
+        for (const file of restored) delete draft.managedScripts![file];
+      });
+    }
+    return { projectId, restored };
   }
 
   private async projectReadiness(projectId: string, workstationRenderReady: boolean) {
     const dir = await this.projectDir(projectId);
+    // ACT: instalado usable = paquetes clave presentes, no solo el .bin.
     let dependenciesInstalled = false;
-    try { await access(join(dir, "node_modules", ".bin", "remotion"), constants.X_OK); dependenciesInstalled = true; } catch { /* sin instalar */ }
+    try {
+      await access(join(dir, "node_modules", ".bin", "remotion"), constants.X_OK);
+      for (const pkg of ["remotion", "@remotion/renderer", "@remotion/bundler"]) {
+        await stat(join(dir, "node_modules", ...pkg.split("/"), "package.json"));
+      }
+      dependenciesInstalled = true;
+    } catch { /* sin instalar o incompleto */ }
     const blockers: string[] = [];
     let chromiumReady = false;
     if (!dependenciesInstalled) {
@@ -416,10 +539,21 @@ class RemotionManager {
     } else {
       const chromium = await this.findLocalChromium(dir);
       if (!chromium) blockers.push(`Chromium no aprovisionado en el proyecto ${projectId}: ejecuta el aprovisionamiento explícito con red autorizada`);
-      else if (await this.chromiumLibrariesOk(chromium)) chromiumReady = true;
-      else blockers.push(`Librerías del Chromium (${chromium}) no disponibles en el host`);
+      else if (await this.chromiumLaunchable(projectId, dir, chromium)) chromiumReady = true;
+      else blockers.push(`Chromium presente (${chromium}) pero no ejecutable dentro del Native Workspace: revisa autorización de Node, aislamiento y librerías del sandbox`);
     }
-    return { id: projectId, dependenciesInstalled, chromiumReady, readyToRender: workstationRenderReady && dependenciesInstalled && chromiumReady, blockers };
+    const managedScripts = await this.managedScriptStatus(projectId);
+    const managedBlockers = managedScripts
+      .filter(entry => entry.status === "outdated" || entry.status === "modified")
+      .map(entry => entry.status === "outdated"
+        ? `Script gestionado desactualizado (${entry.file}): actualízalo con updateManagedScripts antes de renderizar`
+        : `Script gestionado modificado por el usuario (${entry.file}): no se sobrescribe; revísalo o elimínalo para regenerarlo`);
+    blockers.push(...managedBlockers);
+    const managedReady = managedBlockers.length === 0;
+    return {
+      id: projectId, dependenciesInstalled, chromiumReady, managedReady, managedScripts,
+      readyToRender: workstationRenderReady && dependenciesInstalled && chromiumReady && managedReady, blockers,
+    };
   }
 
   async provisionBrowser(projectId: string) {
@@ -478,13 +612,17 @@ class RemotionManager {
     // ACT (corrección operativa): preflight de readiness ANTES de sincronizar el
     // Root o tocar el manifiesto. Un render denegado no crea job, no muta
     // production.json y devuelve UN error accionable recuperable.
-    const readiness = await this.context().discover();
+    const readiness = await this.context().discover({ mode: options.mode });
     if (!readiness.nodePath) throw new Error("Node.js no encontrado en el host (nativeEnvironment); instálalo o autoriza su ruta");
     const effectiveMode = options.mode ?? readNativeExecutionPolicy().defaultMode;
     if (effectiveMode !== "trustedHost" && readiness.blockers.length) {
       throw new Error(`Render no iniciado: ${readiness.blockers.join(" · ")}`);
     }
     const projectState = readiness.projectReadiness?.find(project => project.id === projectId);
+    if (projectState && projectState.managedReady === false) {
+      const managedBlocker = projectState.blockers.find(blocker => blocker.includes("Script gestionado"));
+      if (managedBlocker) throw new Error(`Render no iniciado: ${managedBlocker}`);
+    }
     if (projectState && !projectState.dependenciesInstalled) {
       throw new Error(`Dependencias de Remotion no instaladas en el proyecto ${projectId}: instálalas con nativeRun (autorización de red del propietario) antes de renderizar`);
     }
@@ -846,9 +984,9 @@ class RemotionManager {
 
   context(): RemotionContext {
     return {
-      discover: async () => {
+      discover: async opts => {
         const ctx = createNativeExecContext(this.workspace, true);
-        const discovered = await ctx.discover();
+        const discovered = await ctx.discover(opts);
         const policy = readNativeExecutionPolicy();
         const grant = policy.projectGrants[this.workspace];
         const node = discovered.tools.find(tool => tool.name === "node");
@@ -890,6 +1028,8 @@ class RemotionManager {
         };
       },
       provisionBrowser: projectId => this.provisionBrowser(projectId),
+      updateManagedScripts: projectId => this.updateManagedScripts(projectId),
+      rollbackManagedScripts: projectId => this.rollbackManagedScripts(projectId),
       createProject: request => this.createProject(request),
       listProjects: () => this.listProjects(),
       getProject: async projectId => {

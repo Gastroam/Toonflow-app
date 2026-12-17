@@ -18,9 +18,13 @@ export default router.post("/", validateFields({
   lagMs: z.number().min(0).max(60_000),
   longTasks: z.number().int().min(0).max(1_000_000),
   saves: z.number().int().min(0).max(1_000_000),
-}), (req, res) => {
+}), async (req, res) => {
   if (!u.workspace.isLocalWorkspaceRequest(req)) return res.status(403).json(error("请在本机记录诊断数据", null, 403));
   const line = JSON.stringify({ ts: new Date().toISOString(), lagMs: Math.round(req.body.lagMs), longTasks: req.body.longTasks, saves: req.body.saves });
+  // ACT (NEX-REM-1b §E): el fallo de persistencia se DISTINGUE de la ausencia
+  // de muestras: se responde persisted:false y queda constancia en el log del
+  // servidor. La ausencia de líneas por sí sola no prueba ningún fallo.
+  let persisted = true;
   queue = queue.then(async () => {
     const path = join(dirname(u.conf.path), "diagnostics.jsonl");
     let previous = "";
@@ -28,6 +32,10 @@ export default router.post("/", validateFields({
     const lines = previous ? previous.trimEnd().split("\n").slice(-999) : [];
     lines.push(line);
     await writeAtomic(path, `${lines.join("\n")}\n`, { mode: 0o600 });
-  }).catch(() => undefined);
-  res.json(success(null));
+  }).catch(cause => {
+    persisted = false;
+    console.warn(`[diagnostics] persistencia falló: ${cause instanceof Error ? cause.message : String(cause)}`);
+  });
+  await queue;
+  res.json(success({ persisted }));
 });

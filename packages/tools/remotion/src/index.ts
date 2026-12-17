@@ -3,7 +3,7 @@ import type { ToolPlugin } from "@toonflow/tools-scaffold/runtime";
 import {
   assembleSequenceSchema, remotionCreateProjectSchema, remotionDiscoverSchema,
   remotionGetProjectSchema, remotionJobStatusSchema, remotionListProjectsSchema,
-  remotionProvisionBrowserSchema, remotionRemoveProjectSchema, remotionRenderSchema, remotionStudioProjectSchema, remotionStudioStartSchema, remotionSyncRootSchema,
+  remotionManageScriptsSchema, remotionProvisionBrowserSchema, remotionRemoveProjectSchema, remotionRenderSchema, remotionStudioProjectSchema, remotionStudioStartSchema, remotionSyncRootSchema,
 } from "./schema";
 
 const configSchema = z.strictObject({});
@@ -32,9 +32,9 @@ const plugin: ToolPlugin = {
       parameters: z.toJSONSchema(remotionDiscoverSchema, { io: "input", target: "draft-07" }),
       promptGuidelines: guidelines,
       execute(_id, params, signal) {
-        remotionDiscoverSchema.parse(params);
+        const request = remotionDiscoverSchema.parse(params);
         signal?.throwIfAborted();
-        return remotion.discover().then(textResult);
+        return remotion.discover({ recheck: request.recheck === true }).then(textResult);
       },
     }, {
       name: "remotionCreateProject",
@@ -123,6 +123,16 @@ const plugin: ToolPlugin = {
       execute(_id, params) {
         const request = remotionProvisionBrowserSchema.parse(params);
         return remotion.provisionBrowser(request.project).then(textResult);
+      },
+    }, {
+      name: "remotionManageScripts",
+      label: "更新管理脚本",
+      description: "Actualiza o revierte los scripts gestionados por ToonFlow (render.mjs/provision-browser.mjs) de un proyecto existente: con respaldo previo, idempotente, y nunca sobrescribe archivos modificados por el usuario (los reporta como skippedModified).",
+      parameters: z.toJSONSchema(remotionManageScriptsSchema, { io: "input", target: "draft-07" }),
+      promptGuidelines: guidelines,
+      execute(_id, params) {
+        const request = remotionManageScriptsSchema.parse(params);
+        return (request.action === "rollback" ? remotion.rollbackManagedScripts(request.project) : remotion.updateManagedScripts(request.project)).then(textResult);
       },
     }, {
       name: "remotionStudioStart",
