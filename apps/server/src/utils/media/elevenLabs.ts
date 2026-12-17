@@ -1,15 +1,15 @@
 import { spawn } from "node:child_process";
 import { createHash, randomUUID } from "node:crypto";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
 import { z } from "zod";
-import { mkdir, readdir, readFile, realpath, rm, stat, writeFile } from "@toonflow/file";
-import { isWithin } from "@/utils/workspace/files";
+import { mkdir, readdir, readFile, realpath, rm, stat, writeAtomic, writeFile } from "@toonflow/file";
+import { isWithin, resolveWorkspacePath } from "@/utils/workspace/files";
 import conf from "@/utils/conf";
 import { getRuntimePlatform } from "@/lib/platform";
 import { isEnabled as isMultiTenantEnabled } from "@/utils/multiTenant/mode";
 import type { ProviderBalance, ProviderPrice, ProviderPriceRequest, ProviderTaskData, ProviderTools } from "@toonflow/providers";
 import { deleteVoiceProfile, readVoiceProfiles, resolveVoiceProfile, saveVoiceProfile, type VoiceProfile } from "@/utils/media/voiceProfiles";
-import { buildTimingDocument, exportSubtitles, writeTimingDocument, type TimingDocument } from "@/utils/media/timing";
+import { buildTimingDocument, exportSubtitles, timingDocumentSchema, writeTimingDocument, type TimingDocument } from "@/utils/media/timing";
 import type { ElevenLabsContext } from "@toonflow/tools-scaffold/runtime";
 import { lockWorkspaceFiles } from "@/utils/workspace/files";
 
@@ -130,6 +130,7 @@ export function elevenLabsProviderMetadata() {
       "- Voice profiles are reusable project documents (audio/voiceProfiles.json); an unavailable selected voice is never silently substituted.",
       "- Character usage is a separate balance axis and is never mixed with Flow Music credits or platform points.",
       "- No paid call is made by listing models/voices or reading balance; generation requires the owner's configured API key and the normal generation flow.",
+      "- TOONFLOW_ELEVENLABS_AUTHORIZED=1 is only the provider-level enablement switch at server launch, NOT a spending limit. Per-operation budget: other.maxBillableUnits (estimated characters for TTS/dialogue, seconds for sound effects) checked before sending; other.operationAuthorized records explicit confirmation for that concrete operation.",
     ].join("\n"),
     modelsUrl: undefined as string | undefined,
     rules: elevenLabsRules as { type: string; field: string; title: string; value: boolean | string }[],
@@ -144,6 +145,23 @@ export function elevenLabsProviderMetadata() {
 
 function fail(message: string, status = 400, code?: string): never {
   throw Object.assign(new Error(message), { status, ...(code ? { code } : {}) });
+}
+
+// ACT (ELV-1 cierre §6): la autorización general del proveedor
+// (TOONFLOW_ELEVENLABS_AUTHORIZED=1 al lanzar) solo habilita que existan
+// operaciones facturables; NO es un límite de gasto por operación. El
+// presupuesto de una operación concreta se declara por llamada en
+// other.maxBillableUnits (+ other.operationAuthorized como confirmación
+// explícita) y se comprueba ANTES de enviar nada, con la estimación propia
+// de cada tipo (caracteres en TTS/diálogo; segundos en efectos).
+export function assertOperationBudget(other: Record<string, unknown>, estimatedUnits: number, unitLabel: string) {
+  const maxRaw = other.maxBillableUnits;
+  if (maxRaw === undefined) return;
+  const max = Number(maxRaw);
+  if (!Number.isFinite(max) || max <= 0) fail(`other.maxBillableUnits inválido: ${String(maxRaw)} (debe ser un número positivo de unidades para ESTA operación)`);
+  if (estimatedUnits > max) {
+    fail(`Presupuesto de la operación excedido antes de enviar: estimado ${estimatedUnits} ${unitLabel} > maxBillableUnits ${max} para esta operación. La autorización general del proveedor no actúa como límite de gasto; ajusta maxBillableUnits de esta llamada o divídela.`, 402);
+  }
 }
 
 const voiceSettingsSchema = z.strictObject({
@@ -265,7 +283,7 @@ export class ElevenLabsClient {
     // ACT (ELV-1 §C): una clave configurada no autoriza por sí sola operaciones
     // facturables; se exige la autorización de gasto del propietario al lanzar.
     if (process.env.TOONFLOW_ELEVENLABS_AUTHORIZED !== "1") {
-      fail("ElevenLabs 计费操作未授权：请以 TOONFLOW_ELEVENLABS_AUTHORIZED=1 启动服务器（发现/余额只读不受此限制）", 403);
+      fail("ElevenLabs: autorización general del proveedor ausente — se requiere TOONFLOW_ELEVENLABS_AUTHORIZED=1 al lanzar el servidor. Es un interruptor general (discovery/saldo siguen en solo lectura), NO un límite de gasto: el presupuesto de cada operación concreta se declara con other.maxBillableUnits.", 403);
     }
   }
 
@@ -596,6 +614,12 @@ export async function discoverProviderVoices(signal?: AbortSignal): Promise<{ ti
   } catch { return []; }
 }
 
+// ACT (ELV-1 cierre §2): exclusión efectiva en proceso por workspace+sesión
+// de diálogo. El servidor de escritorio/independiente es monoproceso (ver
+// AGENTS); una segunda operación concurrente sobre la misma sesión se
+// rechaza con 409 en lugar de duplicar envíos facturables.
+const activeDialogueSessions = new Set<string>();
+
 export function createElevenLabsRuntimeProvider(signal?: AbortSignal, saveTaskData?: (data: ProviderTaskData) => Promise<void>, directory?: string) {
   const sourceRevision = createHash("sha256").update(JSON.stringify({ id: elevenLabsProviderId, version: elevenLabsVersion, models: elevenLabsModels })).digest("hex");
   const tool: ProviderTools = {
@@ -665,6 +689,7 @@ export function createElevenLabsRuntimeProvider(signal?: AbortSignal, saveTaskDa
       if (request.model === "eleven_text_to_sound_v2" || request.model === "eleven_text_to_sound_v3") {
         const text = request.text ?? request.prompt;
         if (!text?.trim()) fail("音效提示词不能为空");
+        assertOperationBudget(other, typeof other.durationSeconds === "number" ? other.durationSeconds : (typeof (request as { seconds?: number }).seconds === "number" ? (request as { seconds?: number }).seconds! : 30), "segundos estimados (efectos)");
         const result = await client.soundGeneration({
           modelId: "eleven_text_to_sound_v3",
           text,
@@ -673,7 +698,7 @@ export function createElevenLabsRuntimeProvider(signal?: AbortSignal, saveTaskDa
           loop: typeof other.loop === "boolean" ? other.loop : undefined,
           outputFormat: outputFormatFor(request),
         });
-        if (result.requestId) await remember({ elevenLabsRequestId: result.requestId, elevenLabsKind: "sound" });
+        if (result.requestId) await remember({ elevenLabsRequestId: result.requestId, elevenLabsKind: "sound", elevenLabsOperationAuthorized: other.operationAuthorized === true, elevenLabsMaxBillableUnits: typeof other.maxBillableUnits === "number" ? other.maxBillableUnits : null });
         return [{ type: "binary", data: new Uint8Array(result.audio), mimeType: outputFormatFor(request).startsWith("pcm") ? "audio/wav" : "audio/mpeg", mediaType: "audio" }];
       }
 
@@ -704,8 +729,9 @@ export function createElevenLabsRuntimeProvider(signal?: AbortSignal, saveTaskDa
         const sessionId = sessionIdRaw;
         const sessionDir = join(directory, "audio", "dialogue", sessionId);
         const sessionPath = join(directory, "audio", "dialogue", `${sessionId}.json`);
-        interface DialogueBlockRecord { index: number; inputs: { text: string; voiceId: string; profileId?: string }[]; status: "pending" | "completed" | "failed" | "unknown"; requestId?: string; audioPath?: string; alignmentPath?: string; error?: string }
-        interface DialogueSession { version: 1; sessionId: string; modelId: string; inputsHash: string; blocks: DialogueBlockRecord[]; updatedAt: string }
+        interface DialogueBlockVersion { version: number; attemptId: string; audioPath?: string; alignmentPath?: string; requestId?: string; audioSha256?: string; createdAt: string }
+        interface DialogueBlockRecord { index: number; inputs: { text: string; voiceId: string; profileId?: string }[]; status: "pending" | "submitting" | "completed" | "failed" | "unknown"; requestId?: string; audioPath?: string; alignmentPath?: string; error?: string; attemptId?: string; submittedAt?: string; version?: number; versions?: DialogueBlockVersion[] }
+        interface DialogueSession { version: 1; sessionId: string; modelId: string; inputsHash: string; blocks: DialogueBlockRecord[]; updatedAt: string; operationAuthorized?: boolean; maxBillableUnits?: number }
         const inputsHash = createHash("sha256").update(JSON.stringify(segments)).digest("hex");
         const packBlocks = (): DialogueSegmentInput[][] => {
           const blocks: DialogueSegmentInput[][] = [];
@@ -728,10 +754,21 @@ export function createElevenLabsRuntimeProvider(signal?: AbortSignal, saveTaskDa
             if (parsed.inputsHash !== inputsHash && typeof other.regenerateBlockIndex !== "number") {
               fail(`La sesión de diálogo ${sessionId} ya existe con otros inputs; usa un dialogueSessionId nuevo`);
             }
+            // ACT (cierre §1): un bloque "submitting" al cargar significa que un
+            // proceso anterior murió tras persistir el envío pero antes de
+            // confirmar resultado: pasa a unknown y jamás se reenvía solo.
+            for (const block of parsed.blocks ?? []) {
+              if (block.status === "submitting") {
+                block.status = "unknown";
+                block.error = `Envío interrumpido en estado submitting (attempt ${block.attemptId ?? "?"}, ${block.submittedAt ?? "?"}) sin resultado confirmado: tratado como unknown; no reenviar sin decisión explícita`;
+              }
+              block.versions ??= block.audioPath ? [{ version: block.version ?? 1, attemptId: block.attemptId ?? "legacy", audioPath: block.audioPath, alignmentPath: block.alignmentPath, requestId: block.requestId, createdAt: parsed.updatedAt ?? "" }] : [];
+              block.version ??= block.versions.length ? block.versions.at(-1)!.version : undefined;
+            }
             return parsed;
           } catch (error) {
             if (error instanceof Error && error.message.includes("ya existe")) throw error;
-            const blocks = packBlocks().map((inputs, index) => ({ index, inputs, status: "pending" as const }));
+            const blocks = packBlocks().map((inputs, index) => ({ index, inputs, status: "pending" as const, versions: [] }));
             return { version: 1, sessionId, modelId: request.model, inputsHash, blocks, updatedAt: new Date().toISOString() };
           }
         };
@@ -741,9 +778,40 @@ export function createElevenLabsRuntimeProvider(signal?: AbortSignal, saveTaskDa
           const { writeAtomic } = await import("@toonflow/file");
           await writeAtomic(sessionPath, JSON.stringify(session, null, 2) + "\n");
         };
+        // ACT (cierre §2): exclusión por workspace+sesión ANTES de cargar.
+        const sessionLockKey = `${resolve(directory)}::${sessionId}`;
+        if (activeDialogueSessions.has(sessionLockKey)) fail(`La sesión de diálogo ${sessionId} ya tiene una operación en curso en este workspace: no se admiten operaciones concurrentes duplicadas (409)`, 409);
+        activeDialogueSessions.add(sessionLockKey);
+        try {
         const session = await loadSession();
+        if (typeof other.operationAuthorized === "boolean") session.operationAuthorized = other.operationAuthorized;
+        if (typeof other.maxBillableUnits === "number") session.maxBillableUnits = other.maxBillableUnits;
         const regenerateIndex = typeof other.regenerateBlockIndex === "number" ? other.regenerateBlockIndex : undefined;
         const retryUnknown = other.retryUnknownBlocks === true;
+        // ACT (cierre §6): presupuesto de ESTA operación, estimado solo sobre
+        // los bloques que realmente se enviarán; la puerta general no limita.
+        const willSubmitChars = session.blocks
+          .filter(b => b.index === regenerateIndex || (b.status !== "completed" && !(b.status === "unknown" && !retryUnknown)))
+          .reduce((sum, b) => sum + b.inputs.reduce((s, i) => s + [...i.text].length, 0), 0);
+        assertOperationBudget(other, willSubmitChars, "caracteres estimados (diálogo)");
+        // ACT (cierre §3): adopción explícita de una versión anterior de un
+        // bloque ya generado (sin red): solo re-apunta el puntero; ninguna
+        // versión se borra jamás.
+        const adoptIndex = typeof other.adoptBlockIndex === "number" ? other.adoptBlockIndex : undefined;
+        const adoptVersion = typeof other.adoptBlockVersion === "number" ? other.adoptBlockVersion : undefined;
+        if (adoptIndex !== undefined || adoptVersion !== undefined) {
+          if (adoptIndex === undefined || adoptVersion === undefined) fail("other.adoptBlockIndex y other.adoptBlockVersion deben indicarse juntos para adoptar una versión");
+          const adoptBlock = session.blocks.find(b => b.index === adoptIndex);
+          const target = adoptBlock?.versions?.find(v => v.version === adoptVersion);
+          if (!adoptBlock || !target?.audioPath) fail(`Versión ${adoptVersion} del bloque ${adoptIndex} no encontrada en la sesión ${sessionId}`);
+          adoptBlock.audioPath = target.audioPath;
+          adoptBlock.alignmentPath = target.alignmentPath;
+          adoptBlock.requestId = target.requestId;
+          adoptBlock.version = target.version;
+          adoptBlock.status = "completed";
+          adoptBlock.error = undefined;
+          await saveSession(session);
+        }
         const dialogueTimestampsModels = new Set(["eleven_multilingual_v2", "eleven_v3"]);
         const useTimestamps = dialogueTimestampsModels.has(request.model) && other.withTimestamps !== false;
         await mkdir(sessionDir, { recursive: true });
@@ -756,8 +824,21 @@ export function createElevenLabsRuntimeProvider(signal?: AbortSignal, saveTaskDa
           if (block.status === "completed" && !isRegenerate) continue;
           if (regenerateIndex !== undefined && !isRegenerate) continue;
           signal?.throwIfAborted();
-          block.status = "pending";
+          // ACT (cierre §1+§3): primero se persiste "submitting" (attempt,
+          // instante, número de versión) y SOLO después se envía la petición
+          // facturable. Un cierre abrupto deja submitting -> unknown al
+          // recargar. Audio/alineación van a ficheros de versión nuevos
+          // (exclusive): regenerar nunca sobrescribe una versión adoptada.
+          const attemptId = randomUUID();
+          const versionNumber = (block.versions?.length ?? 0) + 1;
+          block.attemptId = attemptId;
+          block.version = versionNumber;
+          block.status = "submitting";
+          block.submittedAt = new Date().toISOString();
           block.error = undefined;
+          await saveSession(session);
+          await remember({ elevenLabsDialogueSessionId: sessionId, elevenLabsBlockIndex: block.index, elevenLabsAttemptId: attemptId, elevenLabsStatus: "submitting", elevenLabsKind: "dialogue", elevenLabsOperationAuthorized: session.operationAuthorized === true, elevenLabsMaxBillableUnits: other.maxBillableUnits ?? null });
+          let submittedAudioSha256: string | undefined;
           try {
             const { writeAtomic } = await import("@toonflow/file");
             if (useTimestamps) {
@@ -770,9 +851,10 @@ export function createElevenLabsRuntimeProvider(signal?: AbortSignal, saveTaskDa
                 settings: profile?.settings,
               });
               const isWav = result.audio.subarray(0, 4).toString("ascii") === "RIFF";
-              const audioRelative = join("audio", "dialogue", sessionId, `block-${block.index}.${isWav ? "wav" : "mp3"}`);
-              await writeAtomic(join(directory, audioRelative), result.audio);
-              const alignmentRelative = join("audio", "dialogue", sessionId, `block-${block.index}.alignment.json`);
+              submittedAudioSha256 = createHash("sha256").update(result.audio).digest("hex");
+              const audioRelative = join("audio", "dialogue", sessionId, `block-${block.index}.v${versionNumber}-${attemptId.slice(0, 8)}.${isWav ? "wav" : "mp3"}`);
+              await writeAtomic(join(directory, audioRelative), result.audio, { exclusive: true });
+              const alignmentRelative = join("audio", "dialogue", sessionId, `block-${block.index}.v${versionNumber}-${attemptId.slice(0, 8)}.alignment.json`);
               await writeAtomic(join(directory, alignmentRelative), JSON.stringify({
                 audioSha256: createHash("sha256").update(result.audio).digest("hex"),
                 kind: "dialogue-block", sessionId, blockIndex: block.index,
@@ -793,12 +875,17 @@ export function createElevenLabsRuntimeProvider(signal?: AbortSignal, saveTaskDa
                 settings: profile?.settings,
               });
               const isWav = result.audio.subarray(0, 4).toString("ascii") === "RIFF";
-              const audioRelative = join("audio", "dialogue", sessionId, `block-${block.index}.${isWav ? "wav" : "mp3"}`);
-              await writeAtomic(join(directory, audioRelative), result.audio);
+              submittedAudioSha256 = createHash("sha256").update(result.audio).digest("hex");
+              const audioRelative = join("audio", "dialogue", sessionId, `block-${block.index}.v${versionNumber}-${attemptId.slice(0, 8)}.${isWav ? "wav" : "mp3"}`);
+              await writeAtomic(join(directory, audioRelative), result.audio, { exclusive: true });
               block.audioPath = audioRelative;
               block.requestId = result.requestId;
             }
             block.status = "completed";
+            block.submittedAt = undefined;
+            // ACT (cierre §3): la versión queda registrada y pasa a ser la
+            // adoptada; las anteriores permanecen en disco intactas.
+            block.versions = [...(block.versions ?? []), { version: versionNumber, attemptId, audioPath: block.audioPath, alignmentPath: block.alignmentPath, requestId: block.requestId, audioSha256: submittedAudioSha256, createdAt: new Date().toISOString() }];
             if (block.requestId) previousRequestIds.push(block.requestId);
             await saveSession(session);
             // Checkpoint ANTES de enviar el siguiente bloque facturable.
@@ -820,6 +907,9 @@ export function createElevenLabsRuntimeProvider(signal?: AbortSignal, saveTaskDa
         await remember({ elevenLabsDialogueSessionId: sessionId, elevenLabsRequestIds: session.blocks.map(b => b.requestId).filter(Boolean), elevenLabsKind: "dialogue" });
         const joined = await concatMp3Chunks(directory, blockAudios);
         return [{ type: "binary", data: new Uint8Array(joined), mimeType: "audio/mpeg", mediaType: "audio" }];
+        } finally {
+          activeDialogueSessions.delete(sessionLockKey);
+        }
       }
 
       // Single-speaker TTS.
@@ -836,6 +926,7 @@ export function createElevenLabsRuntimeProvider(signal?: AbortSignal, saveTaskDa
         ...(request.speed !== undefined ? { speed: request.speed } : {}),
         ...(typeof other.speed === "number" ? { speed: other.speed } : {}),
       });
+      assertOperationBudget(other, [...text].length, "caracteres estimados (TTS)");
       const withTimestamps = other.withTimestamps !== false && TIMING_TTS_MODELS.has(request.model);
       const result = await client.textToSpeech({
         voiceId,
@@ -847,7 +938,7 @@ export function createElevenLabsRuntimeProvider(signal?: AbortSignal, saveTaskDa
         withTimestamps,
         pronunciationDictionaryLocators: profile?.pronunciationDictionaries,
       });
-      if (result.requestId) await remember({ elevenLabsRequestId: result.requestId, elevenLabsKind: "tts", elevenLabsVoiceId: voiceId, elevenLabsModel: request.model });
+      if (result.requestId) await remember({ elevenLabsRequestId: result.requestId, elevenLabsKind: "tts", elevenLabsVoiceId: voiceId, elevenLabsModel: request.model, elevenLabsOperationAuthorized: other.operationAuthorized === true, elevenLabsMaxBillableUnits: typeof other.maxBillableUnits === "number" ? other.maxBillableUnits : null });
       if (result.alignment && directory) {
         // ACT (§D): la alineación oficial (original + normalizada) queda ligada
         // por hash de audio; tras adoptar el fichero se convierte en timing
@@ -855,12 +946,27 @@ export function createElevenLabsRuntimeProvider(signal?: AbortSignal, saveTaskDa
         const audioHash = createHash("sha256").update(result.audio).digest("hex");
         const sidecarDir = join(directory, "audio", "timings");
         await mkdir(sidecarDir, { recursive: true }).catch(() => undefined);
-        await writeFile(join(sidecarDir, `${audioHash.slice(0, 8)}.alignment.json`), JSON.stringify({
+        // ACT (cierre §5): el sidecar se nombra por el hash COMPLETO del audio
+        // y nunca se sobrescribe en silencio: si ya existe evidencia con otro
+        // requestId, la nueva se guarda junto a ella (sufijo de requestId).
+        const sidecarPayload = JSON.stringify({
           audioSha256: audioHash, kind: "tts", text, normalizedText: result.alignment.normalizedText ?? null,
           modelId: request.model, voiceId, requestId: result.requestId ?? null,
           characters: result.alignment.characters,
           normalizedCharacters: result.alignment.normalizedCharacters ?? null,
-        }, null, 2)).catch(() => undefined);
+        }, null, 2) + "\n";
+        const sidecarPath = join(sidecarDir, `${audioHash}.alignment.json`);
+        const existingSidecar = await readFile(sidecarPath, "utf8").catch(() => null);
+        if (!existingSidecar) {
+          await writeAtomic(sidecarPath, sidecarPayload, { exclusive: true }).catch(() => undefined);
+        } else {
+          let sameRequest = false;
+          try { sameRequest = (JSON.parse(existingSidecar) as { requestId?: string | null }).requestId === (result.requestId ?? null); } catch { sameRequest = false; }
+          if (!sameRequest) {
+            const altPath = join(sidecarDir, `${audioHash}.${(result.requestId ?? "sin-request").slice(0, 8)}.alignment.json`);
+            await writeAtomic(altPath, sidecarPayload, { exclusive: true }).catch(() => undefined);
+          }
+        }
       }
       return [{ type: "binary", data: new Uint8Array(result.audio), mimeType: outputFormatFor(request).startsWith("pcm") ? "audio/wav" : "audio/mpeg", mediaType: "audio" }];
     },
@@ -887,11 +993,20 @@ export async function timingFromTtsAlignment(workspace: string, audioPath: strin
   const audioHash = createHash("sha256").update(bytes).digest("hex");
   const short = audioHash.slice(0, 8);
   const candidates = [
+    join(workspace, "audio", "timings", `${audioHash}.alignment.json`),
     join(workspace, "audio", "timings", `${short}.alignment.json`),
   ];
   let sidecar: Record<string, unknown> | undefined;
   for (const candidate of candidates) {
     try { sidecar = JSON.parse(await readFile(candidate, "utf8")) as Record<string, unknown>; break; } catch { /* siguiente */ }
+  }
+  if (!sidecar) {
+    // Variantes por requestId del mismo hash completo (cierre §5).
+    const timingsDir = join(workspace, "audio", "timings");
+    const timingFiles = (await readdir(timingsDir).catch(() => [] as string[])).filter(name => name.startsWith(`${audioHash}.`) && name.endsWith(".alignment.json")).sort();
+    for (const name of timingFiles) {
+      try { sidecar = JSON.parse(await readFile(join(timingsDir, name), "utf8")) as Record<string, unknown>; break; } catch { /* siguiente */ }
+    }
   }
   if (!sidecar) {
     const dialogueRoot = join(workspace, "audio", "dialogue");
@@ -910,6 +1025,12 @@ export async function timingFromTtsAlignment(workspace: string, audioPath: strin
     }
   }
   if (!sidecar) fail(`Sin evidencia de alineación para ${audioPath} (hash ${short}): usa elevenLabsAlign sobre el audio adoptado`, 404);
+  // ACT (cierre §4): el hash COMPLETO del audio adoptado debe coincidir con
+  // el de la evidencia ANTES de producir el documento canónico; un prefijo
+  // corto o una evidencia de otro audio jamás se adoptan.
+  if (typeof sidecar!.audioSha256 !== "string" || !/^[a-f0-9]{64}$/.test(sidecar!.audioSha256) || sidecar!.audioSha256 !== audioHash) {
+    fail(`El hash completo del audio (${audioHash.slice(0, 12)}…) no coincide con la evidencia de alineación (${typeof sidecar!.audioSha256 === "string" ? sidecar!.audioSha256.slice(0, 12) : "sin hash"}…): se rechaza producir el documento canónico`, 409);
+  }
   const characters = (sidecar!.characters as { text: string; start: number; end: number }[] | undefined) ?? [];
   const normalizedCharacters = sidecar!.normalizedCharacters as { text: string; start: number; end: number }[] | null | undefined;
   const voiceSegments = sidecar!.voiceSegments as { voiceId: string; start: number; end: number; characterStartIndex: number; characterEndIndex: number; dialogueInputIndex: number }[] | undefined;
@@ -991,26 +1112,44 @@ export function createElevenLabsContext(workspace: string, signal?: AbortSignal)
       return { timingPath: result.timingPath, document: result.document };
     },
     async recoverAudio(requestId, outputPath) {
+      if (!requestId?.trim()) fail("recoverAudio requiere un requestId conocido (checkpoint), sin él no hay recuperación posible");
+      // ACT (cierre §5): frontera de workspace (ruta real contenida, sin
+      // escapes por symlink) y protección de sobrescritura ANTES de red.
+      const workspaceReal = await realpath(workspace).catch(() => fail(`Workspace no existe: ${workspace}`, 400));
+      const resolved = await resolveWorkspacePath(workspaceReal!, outputPath, true);
+      const alreadyExists = await stat(resolved.path).then(() => true).catch(() => false);
+      if (alreadyExists) fail(`outputPath ya existe y no se sobrescribe (protección de sobrescritura): ${outputPath}; elige otra ruta de salida`, 409);
       const client = new ElevenLabsClient({ signal });
       const audio = await client.downloadHistoryAudioByRequestId(requestId);
-      const absolute = join(workspace, outputPath);
-      const workspaceReal = await realpath(workspace).catch(() => resolve(workspace));
-      if (!isWithin(workspaceReal, absolute)) fail(`outputPath fuera del workspace: ${outputPath}`, 403);
-      await mkdir(join(workspace, dirname(outputPath)), { recursive: true });
-      const { writeAtomic } = await import("@toonflow/file");
-      await writeAtomic(absolute, audio);
-      return { path: outputPath, bytes: audio.length, requestId };
+      await mkdir(dirname(resolved.path), { recursive: true });
+      try {
+        await writeAtomic(resolved.path, audio, { exclusive: true });
+      } catch {
+        fail(`No se pudo adoptar la recuperación sin sobrescribir: ${outputPath} ya existe (protección de sobrescritura)`, 409);
+      }
+      return { path: relative(workspaceReal!, resolved.path), bytes: audio.length, requestId };
     },
     async align(audioPath, transcript) {
       const result = await alignWithElevenLabs(workspace, audioPath, transcript, { signal });
       return { timingPath: result.timingPath, document: result.document };
     },
     async exportSubtitles(timingPath, format, options) {
-      const doc = JSON.parse(await readFile(join(workspace, timingPath), "utf8")) as TimingDocument;
+      // ACT (cierre §5): lectura contenida en el workspace con esquema
+      // canónico validado, y escritura exclusiva (sin sobrescribir).
+      const workspaceReal = await realpath(workspace).catch(() => fail(`Workspace no existe: ${workspace}`, 400));
+      const resolved = await resolveWorkspacePath(workspaceReal!, timingPath);
+      const doc = timingDocumentSchema.parse(JSON.parse(await readFile(resolved.path, "utf8")) as unknown);
       const content = exportSubtitles(doc, format, options);
-      const outPath = join(workspace, timingPath.replace(/\.timing\.json$/, `.${format}`));
-      await writeFile(outPath, content);
-      return { path: timingPath.replace(/\.timing\.json$/, `.${format}`), format };
+      const relativeTiming = relative(workspaceReal!, resolved.path);
+      const outRelative = relativeTiming.replace(/\.timing\.json$/, `.${format}`);
+      if (outRelative === relativeTiming) fail(`timingPath debe terminar en .timing.json para derivar la salida: ${timingPath}`);
+      const outResolved = await resolveWorkspacePath(workspaceReal!, outRelative, true);
+      try {
+        await writeAtomic(outResolved.path, content, { exclusive: true });
+      } catch {
+        fail(`La exportación ya existe y no se sobrescribe (protección de sobrescritura): ${outRelative}; elimínala o elige otro timingPath`, 409);
+      }
+      return { path: outRelative, format };
     },
   };
 }

@@ -1,8 +1,8 @@
 import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
-import { basename, join } from "node:path";
+import { basename, join, sep } from "node:path";
 import { z } from "zod";
-import { readFile, stat, writeAtomic } from "@toonflow/file";
+import { readFile, realpath, stat, writeAtomic } from "@toonflow/file";
 import { isEnabled as isMultiTenantEnabled } from "@/utils/multiTenant/mode";
 import { getRuntimePlatform } from "@/lib/platform";
 
@@ -123,6 +123,11 @@ export async function buildTimingDocument(workspace: string, input: {
   generator: string;
 }): Promise<TimingDocument> {
   const absolute = join(workspace, input.audioPath);
+  // ACT (cierre §5): el audio referenciado debe residir realmente dentro
+  // del workspace (ruta real contenida) antes de medirlo o fecharlo.
+  const workspaceReal = await realpath(workspace).catch(() => workspace);
+  const audioReal = await realpath(absolute).catch(() => absolute);
+  if (audioReal !== workspaceReal && !audioReal.startsWith(workspaceReal + sep)) throw new Error(`El audio escapa del workspace: ${input.audioPath}`);
   const bytes = await readFile(absolute);
   const info = await stat(absolute);
   if (!info.isFile()) throw new Error(`El activo de audio no es un fichero: ${input.audioPath}`);
@@ -181,8 +186,22 @@ export async function writeTimingDocument(workspace: string, doc: TimingDocument
   const path = timingPathFor(workspace, doc);
   const { mkdir } = await import("@toonflow/file");
   await mkdir(join(workspace, "audio", "timings"), { recursive: true });
-  await writeAtomic(path, JSON.stringify(doc, null, 2) + "\n");
-  return path;
+  // ACT (cierre §5): nunca sobrescribir un documento de timing ya adoptado.
+  // Contenido equivalente (salvo revision/provenance) reutiliza el fichero;
+  // contenido distinto se guarda como revisión nueva junto al anterior.
+  const existingRaw = await readFile(path, "utf8").catch(() => null);
+  if (existingRaw === null) {
+    await writeAtomic(path, JSON.stringify(doc, null, 2) + "\n", { exclusive: true });
+    return path;
+  }
+  let existing: TimingDocument | null = null;
+  try { existing = timingDocumentSchema.parse(JSON.parse(existingRaw) as unknown); } catch { existing = null; }
+  const stripVolatile = (value: TimingDocument) => ({ ...value, revision: 1, provenance: { ...value.provenance, createdAt: "" } });
+  if (existing && JSON.stringify(stripVolatile(existing)) === JSON.stringify(stripVolatile(doc))) return path;
+  const revision = (existing?.revision ?? doc.revision) + 1;
+  const revisedPath = path.replace(/\.timing\.json$/, `.r${revision}.timing.json`);
+  await writeAtomic(revisedPath, JSON.stringify({ ...doc, revision }, null, 2) + "\n", { exclusive: true });
+  return revisedPath;
 }
 
 function formatTimestamp(seconds: number, vtt: boolean): string {

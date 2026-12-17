@@ -29,7 +29,7 @@
 ## Puertas que deben cumplirse antes
 
 - [ ] Clave configurada solo en el host (Ajustes → ElevenLabs) y proveedor habilitado.
-- [ ] `TOONFLOW_ELEVENLABS_AUTHORIZED=1` fijado por el propietario al lanzar el servidor (sin esto, toda operación facturable se rechaza; discovery/saldo siguen siendo de solo lectura).
-- [ ] Texto exacto y gasto máximo aprobados por el propietario en esta plantilla.
+- [ ] `TOONFLOW_ELEVENLABS_AUTHORIZED=1` fijado por el propietario al lanzar el servidor (sin esto, toda operación facturable se rechaza; discovery/saldo siguen siendo de solo lectura). Nota: es solo la autorización **general** del proveedor, no un límite de gasto; la operación concreta se acota además con `other.maxBillableUnits` (caracteres estimados) y `other.operationAuthorized`.
+- [ ] Texto exacto y gasto máximo aprobados por el propietario en esta plantilla (el gasto máximo se aplica como `maxBillableUnits` de la llamada, no como la variable general).
 - [ ] Pre-estado de cuenta registrado.
 - [ ] Ninguna otra operación facturable en la misma ventana (una sola petición en esta primera activación).
