@@ -257,7 +257,8 @@ export function configureAgentRequests(session: AgentSession, limits?: { maxRequ
           const stream = await raceWithAbortSignal(Promise.resolve(streamFunction(model, requestContext, {
             ...options,
             apiKey,
-            ...(configured?.route ? { maxRetries: 0 } : {}),
+            // ACT: CTX-1.3a — al compactar se desactivan los reintentos HTTP del proveedor para que cada solicitud real pase por el presupuesto global contado en Pi; el chat normal no cambia.
+            ...(configured?.route || session.isCompacting ? { maxRetries: 0 } : {}),
             ...(requestMaxTokens !== undefined ? { maxTokens: requestMaxTokens } : {}),
             onPayload: async (payload, requestModel) => {
               try {

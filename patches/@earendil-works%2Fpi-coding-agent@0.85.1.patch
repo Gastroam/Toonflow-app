@@ -208,8 +208,102 @@ index 66e874efd252470d00d3cdaad2e2b4b6121de15b..007fa34a01c77941296603309e0ae5b7
          this.abortRetry();
          this.abortCompaction();
          this.abortBranchSummary();
+diff --git a/dist/core/compaction/branch-summarization.js b/dist/core/compaction/branch-summarization.js
+index 8b733ddaa8b61949afcbf8e18e956616252a79e3..a3a3265c964ef99727a09698d4a6e7efdf22f934 100644
+--- a/dist/core/compaction/branch-summarization.js
++++ b/dist/core/compaction/branch-summarization.js
+@@ -6,7 +6,7 @@
+  */
+ import { contentText } from "@earendil-works/pi-ai";
+ import { convertToLlm, createBranchSummaryMessage, createCompactionSummaryMessage, createCustomMessage, } from "../messages.js";
+-import { completeSummarization, estimateTokens, getSummarizationFailure } from "./compaction.js";
++import { estimateTokens, summarizeBounded } from "./compaction.js";
+ import { computeFileLists, createFileOps, extractFileOpsFromMessage, formatFileOperations, SUMMARIZATION_SYSTEM_PROMPT, serializeConversation, } from "./utils.js";
+ // ============================================================================
+ // Entry Collection
+@@ -196,7 +196,6 @@ export async function generateBranchSummary(entries, options) {
+     // Transform to LLM-compatible messages, then serialize to text
+     // Serialization prevents the model from treating it as a conversation to continue
+     const llmMessages = convertToLlm(messages);
+-    const conversationText = serializeConversation(llmMessages);
+     // Build prompt
+     let instructions;
+     if (replaceInstructions && customInstructions) {
+@@ -208,34 +207,38 @@ export async function generateBranchSummary(entries, options) {
+     else {
+         instructions = BRANCH_SUMMARY_PROMPT;
+     }
+-    const promptText = `<conversation>\n${conversationText}\n</conversation>\n\n${instructions}`;
+-    const summarizationMessages = [
+-        {
+-            role: "user",
+-            content: [{ type: "text", text: promptText }],
+-            timestamp: Date.now(),
+-        },
+-    ];
+     const maxTokens = Math.min(4096, model.maxTokens > 0 ? model.maxTokens : Number.POSITIVE_INFINITY);
+-    // Call LLM for summarization. Prefer the session stream function so SDK
+-    // request behavior (timeouts, retries, attribution headers) stays consistent
+-    // without running through agent state/events. Retried via completeSummarization
+-    // so transient stream drops reuse the configured retry policy.
+-    const context = { systemPrompt: SUMMARIZATION_SYSTEM_PROMPT, messages: summarizationMessages };
+-    const requestOptions = { apiKey, headers, env, signal, maxTokens };
+-    const response = await completeSummarization(model, context, requestOptions, streamFn, retry, callbacks);
+-    // Check if aborted or errored
+-    if (response.stopReason === "aborted") {
+-        return { aborted: true };
++    // ACT: CTX-1.3a — mismo bucle acotado compartido (presupuesto global de solicitudes, validacion uniforme y recuperacion ante tamano) sin cambiar la preparacion por tokenBudget ni el formato de salida.
++    const branchSegments = llmMessages.map((message) => serializeConversation([message])).filter((segment) => segment.length > 0);
++    let bounded;
++    try {
++        bounded = await summarizeBounded({
++            label: "Branch summarization",
++            segments: branchSegments,
++            model,
++            outputBudget: maxTokens,
++            apiKey,
++            headers,
++            env,
++            signal,
++            thinkingLevel: undefined,
++            streamFn,
++            retry,
++            callbacks,
++            sessionId: undefined,
++            initialSummary: undefined,
++            promptFor: (accumulated, blockText) => {
++                const base = `<conversation>\n${blockText}\n</conversation>\n\n${instructions}`;
++                return accumulated ? `${base}\n\nPrevious branch summary:\n${accumulated}\n\nUpdate that summary with the new part, preserving the format above.` : base;
++            },
++        });
+     }
+-    const failure = getSummarizationFailure(response, "Branch summarization");
+-    if (failure) {
+-        return { error: failure };
++    catch (error) {
++        if (signal?.aborted)
++            return { aborted: true };
++        return { error: error instanceof Error ? error.message : String(error) };
+     }
+-    if (response.content.some((block) => block.type === "toolCall")) {
+-        return { error: "Branch summarization attempted to call a tool" };
+-    }
+-    let summary = contentText(response.content);
++    let summary = bounded.text;
+     // Prepend preamble to provide context about the branch summary
+     summary = BRANCH_SUMMARY_PREAMBLE + summary;
+     // Compute file lists and append to summary
+@@ -243,7 +246,7 @@ export async function generateBranchSummary(entries, options) {
+     summary += formatFileOperations(readFiles, modifiedFiles);
+     return {
+         summary: summary || "No summary generated",
+-        usage: response.usage,
++        usage: bounded.usage,
+         readFiles,
+         modifiedFiles,
+     };
 diff --git a/dist/core/compaction/compaction.js b/dist/core/compaction/compaction.js
-index e936db7dc2617b5c0ff43ea11942c5a79b672dc6..8f6aa0a02f11b71769107db273a0b10ea425f119 100644
+index e936db7dc2617b5c0ff43ea11942c5a79b672dc6..3c397b8b0de7bff4faae427d7a02c181f6f6f534 100644
 --- a/dist/core/compaction/compaction.js
 +++ b/dist/core/compaction/compaction.js
 @@ -166,14 +166,21 @@ export function shouldCompact(contextTokens, contextWindow, settings) {
@@ -268,11 +362,20 @@ index e936db7dc2617b5c0ff43ea11942c5a79b672dc6..8f6aa0a02f11b71769107db273a0b10e
              return Math.ceil(chars / 4);
          }
      }
-@@ -484,35 +491,157 @@ function buildSummarizationContext(promptText) {
+@@ -484,35 +491,185 @@ function buildSummarizationContext(promptText) {
          ],
      };
  }
 -/** Generate or update a conversation summary and return its provider usage. */
+-export async function generateSummaryWithUsage(currentMessages, model, reserveTokens, apiKey, headers, signal, customInstructions, previousSummary, thinkingLevel, streamFn, env, retry, callbacks, sessionId) {
+-    const maxTokens = Math.min(Math.floor(0.8 * reserveTokens), model.maxTokens > 0 ? model.maxTokens : Number.POSITIVE_INFINITY);
+-    // Use update prompt if we have a previous summary, otherwise initial prompt
+-    let basePrompt = previousSummary ? UPDATE_SUMMARIZATION_PROMPT : SUMMARIZATION_PROMPT;
+-    if (customInstructions) {
+-        basePrompt = `${basePrompt}\n\nAdditional focus: ${customInstructions}`;
+-    }
+-    // Serialize conversation to text so model doesn't try to continue it
+-    // Convert to LLM messages first (handles custom types like bashExecution, custom, etc.)
 +// ACT: CTX-1.3 — bounded summarization. The native single call is preserved when the whole serialized conversation fits the effective budget; otherwise derived segments are summarized sequentially chaining the update prompt, recomputing the full-request budget (instructions + accumulated summary + block + output budget + safety margin, in tokens and bytes) on every iteration. Original messages are never modified: segmentation applies only to the serialized representation. At most 2 halvings per block on unequivocal size errors and 64 requests per operation; intermediate summaries are never persisted.
 +const MAX_SUMMARIZATION_REQUESTS = 64;
 +const MAX_BLOCK_REDUCTIONS = 2;
@@ -281,7 +384,7 @@ index e936db7dc2617b5c0ff43ea11942c5a79b672dc6..8f6aa0a02f11b71769107db273a0b10e
 +    return model.contextWindow > 0 ? Math.min(base, 8192, Math.floor(model.contextWindow / 8)) : base;
 +}
 +const promptTokenEstimate = (text) => estimateTokens({ role: "user", content: [{ type: "text", text }], timestamp: 0 });
-+const isSummarizationSizeError = (message) => /context_length|maximum context|too many tokens|too large|payload too large|request.*too large|413/i.test(message ?? "");
++const isSummarizationSizeError = (message) => /context_length_exceeded|maximum context length|context window.*(exceed|too large)|exceeds? the (maximum )?(context|input)|input.*exceed|prompt.*too long|payload too large|status code 413|\b413\b|本地字节限制|字节预算/i.test(message ?? "");
 +function halveSegmentText(text) {
 +    if (text.length <= 2)
 +        return [text];
@@ -293,10 +396,16 @@ index e936db7dc2617b5c0ff43ea11942c5a79b672dc6..8f6aa0a02f11b71769107db273a0b10e
 +        cut = text.lastIndexOf(" ", mid);
 +    if (cut < text.length / 4 || cut >= text.length - 1)
 +        cut = mid;
-+    const second = text.slice(cut).trimStart();
-+    return second ? [text.slice(0, cut), second] : [text];
++    if (cut < text.length / 4 || cut >= text.length - 1)
++        cut = mid;
++    const before = text.charCodeAt(cut - 1);
++    if (before >= 0xd800 && before <= 0xdbff)
++        cut = cut + 1 < text.length ? cut + 1 : cut - 1;
++    if (cut < 1 || cut >= text.length)
++        return [text];
++    return [text.slice(0, cut), text.slice(cut)];
 +}
-+async function summarizeBounded({ label, segments, model, outputBudget, apiKey, headers, env, signal, thinkingLevel, streamFn, retry, callbacks, sessionId, initialSummary, promptFor }) {
++export async function summarizeBounded({ label, segments, model, outputBudget, apiKey, headers, env, signal, thinkingLevel, streamFn, retry, callbacks, sessionId, initialSummary, promptFor, requestBudget }) {
 +    if (!(outputBudget >= 1))
 +        throw new Error(`${label} failed: configured context window leaves no output budget for summarization`);
 +    const systemPrompt = SUMMARIZATION_SYSTEM_PROMPT;
@@ -304,20 +413,36 @@ index e936db7dc2617b5c0ff43ea11942c5a79b672dc6..8f6aa0a02f11b71769107db273a0b10e
 +    const byteLimit = Number.isFinite(model.maxRequestBytes) && model.maxRequestBytes > 0 ? model.maxRequestBytes : Number.POSITIVE_INFINITY;
 +    const marginTokens = Number.isFinite(contextWindow) ? Math.max(128, Math.floor(contextWindow * 0.02)) : 0;
 +    const encoder = new TextEncoder();
-+    const systemBytes = encoder.encode(systemPrompt).length;
++    const byteEstimate = (promptText) => encoder.encode(JSON.stringify(systemPrompt)).length + encoder.encode(JSON.stringify(promptText)).length + 512;
 +    const fits = (promptText) => {
-+        if (Number.isFinite(byteLimit) && (systemBytes + encoder.encode(promptText).length) * 1.05 > byteLimit)
++        if (Number.isFinite(byteLimit) && byteEstimate(promptText) > byteLimit)
 +            return false;
 +        if (!Number.isFinite(contextWindow))
 +            return true;
 +        const estimated = Math.ceil(1.15 * (promptTokenEstimate(promptText) + promptTokenEstimate(systemPrompt)));
 +        return estimated + outputBudget + marginTokens <= contextWindow;
 +    };
++    const availableTokens = (accumulatedForEstimate, firstForEstimate) => Number.isFinite(contextWindow)
++        ? contextWindow - outputBudget - marginTokens - Math.ceil(1.15 * (promptTokenEstimate(promptFor(accumulatedForEstimate, "", firstForEstimate)) + promptTokenEstimate(systemPrompt)))
++        : Number.POSITIVE_INFINITY;
++    const budget = requestBudget ?? { remaining: MAX_SUMMARIZATION_REQUESTS };
++    // ACT: CTX-1.3a — cada invocacion real al streamFn (incluidos los reintentos internos de completeSummarization) consume presupuesto visible; superarlo aborta antes de enviar nada.
++    const countingStreamFn = async (...args) => {
++        if (budget.remaining <= 0)
++            throw new Error(`${label} failed: maximum of ${MAX_SUMMARIZATION_REQUESTS} summarization requests reached`);
++        budget.remaining--;
++        return streamFn ? streamFn(...args) : { result: () => completeSimple(...args) };
++    };
 +    const runCall = async (promptText) => {
-+        const response = await completeSummarization(model, buildSummarizationContext(promptText), createSummarizationOptions(model, outputBudget, apiKey, headers, env, signal, thinkingLevel, sessionId), streamFn, retry, callbacks);
++        signal?.throwIfAborted?.();
++        if (!fits(promptText))
++            throw new Error(`${label} failed: request does not fit the configured budget (estimated ${promptTokenEstimate(promptText)} estimated prompt tokens, ${availableTokens(initialSummary, true)} available)`);
++        const response = await completeSummarization(model, buildSummarizationContext(promptText), createSummarizationOptions(model, outputBudget, apiKey, headers, env, signal, thinkingLevel, sessionId), countingStreamFn, retry, callbacks);
 +        const failure = getSummarizationFailure(response, "Summarization");
-+        if (failure)
-+            return { failure: label === "Summarization" ? failure : failure.replace("Summarization", label), sizeError: isSummarizationSizeError(response.errorMessage) };
++        if (failure) {
++            const delivered = response.content.some((block) => block.type === "toolCall" || (block.type === "text" && block.text?.trim()) || (block.type === "thinking" && block.thinking?.trim()));
++            return { failure: label === "Summarization" ? failure : failure.replace("Summarization", label), sizeError: !delivered && isSummarizationSizeError(response.errorMessage) };
++        }
 +        if (response.content.some((block) => block.type === "toolCall"))
 +            return { failure: `${label} attempted to call a tool` };
 +        const text = contentText(response.content);
@@ -333,8 +458,8 @@ index e936db7dc2617b5c0ff43ea11942c5a79b672dc6..8f6aa0a02f11b71769107db273a0b10e
 +    }
 +    let accumulated = initialSummary;
 +    let totalUsage;
-+    let requests = 0;
 +    let first = true;
++    let shrunkAccumulated = false;
 +    const queue = segments.map((text) => ({ text, depth: 0 }));
 +    let forceSingleSegment = false;
 +    while (queue.length > 0) {
@@ -355,24 +480,30 @@ index e936db7dc2617b5c0ff43ea11942c5a79b672dc6..8f6aa0a02f11b71769107db273a0b10e
 +        forceSingleSegment = false;
 +        if (block.length === 0) {
 +            const parts = [queue[0]];
-+            while (!fits(promptFor(accumulated, parts[0].text, first)) && parts[0].text.length > 512) {
++            while (!fits(promptFor(accumulated, parts[0].text, first)) && parts[0].text.length > 1) {
 +                const halves = halveSegmentText(parts[0].text);
 +                if (halves.length === 1)
 +                    break;
 +                parts.splice(0, 1, { text: halves[0], depth: parts[0].depth }, { text: halves[1], depth: parts[0].depth });
 +            }
 +            if (!fits(promptFor(accumulated, parts[0].text, first))) {
-+                const overhead = Math.ceil(1.15 * (promptTokenEstimate(promptFor(accumulated, "", first)) + promptTokenEstimate(systemPrompt)));
-+                const available = Number.isFinite(contextWindow) ? contextWindow - outputBudget - marginTokens - overhead : 0;
++                // ACT: CTX-1.3a — un resumen anterior que por si solo no cabe junto al siguiente bloque se recompacta una sola vez como segmento derivado (el original en JSONL no se toca hasta la persistencia final).
++                if (accumulated && !shrunkAccumulated) {
++                    queue.unshift({ text: accumulated, depth: 0 });
++                    accumulated = undefined;
++                    shrunkAccumulated = true;
++                    first = true;
++                    continue;
++                }
++                const available = availableTokens(accumulated, first);
 +                throw new Error(`${label} failed: no room for the next segment within the configured context window (${promptTokenEstimate(queue[0].text)} estimated tokens needed, ${available} available)`);
 +            }
 +            queue.splice(0, 1, ...parts);
 +            continue;
 +        }
 +        for (;;) {
-+            if (requests >= MAX_SUMMARIZATION_REQUESTS)
++            if (budget.remaining <= 0)
 +                throw new Error(`${label} failed: maximum of ${MAX_SUMMARIZATION_REQUESTS} summarization requests reached with ${block.length + queue.length} segment(s) remaining`);
-+            requests++;
 +            const outcome = await runCall(promptFor(accumulated, blockText, first));
 +            if (!outcome.failure) {
 +                accumulated = outcome.text;
@@ -394,18 +525,9 @@ index e936db7dc2617b5c0ff43ea11942c5a79b672dc6..8f6aa0a02f11b71769107db273a0b10e
 +    }
 +    return { text: accumulated ?? initialSummary ?? "", usage: totalUsage };
 +}
- export async function generateSummaryWithUsage(currentMessages, model, reserveTokens, apiKey, headers, signal, customInstructions, previousSummary, thinkingLevel, streamFn, env, retry, callbacks, sessionId) {
--    const maxTokens = Math.min(Math.floor(0.8 * reserveTokens), model.maxTokens > 0 ? model.maxTokens : Number.POSITIVE_INFINITY);
--    // Use update prompt if we have a previous summary, otherwise initial prompt
--    let basePrompt = previousSummary ? UPDATE_SUMMARIZATION_PROMPT : SUMMARIZATION_PROMPT;
--    if (customInstructions) {
--        basePrompt = `${basePrompt}\n\nAdditional focus: ${customInstructions}`;
--    }
--    // Serialize conversation to text so model doesn't try to continue it
--    // Convert to LLM messages first (handles custom types like bashExecution, custom, etc.)
++export async function generateSummaryWithUsage(currentMessages, model, reserveTokens, apiKey, headers, signal, customInstructions, previousSummary, thinkingLevel, streamFn, env, retry, callbacks, sessionId, requestBudget) {
 +    const maxTokens = summarizationOutputBudget(model, reserveTokens, 0.8);
 +    const focus = customInstructions ? `\n\nAdditional focus: ${customInstructions}` : "";
-+    const initialBase = previousSummary ? UPDATE_SUMMARIZATION_PROMPT : SUMMARIZATION_PROMPT;
      const llmMessages = convertToLlm(currentMessages);
 -    const conversationText = serializeConversation(llmMessages);
 -    // Build the prompt with conversation wrapped in tags
@@ -441,23 +563,56 @@ index e936db7dc2617b5c0ff43ea11942c5a79b672dc6..8f6aa0a02f11b71769107db273a0b10e
 +        callbacks,
 +        sessionId,
 +        initialSummary: previousSummary,
-+        promptFor: (accumulated, blockText, first) => {
++        requestBudget,
++        promptFor: (accumulated, blockText) => {
 +            let promptText = `<conversation>\n${blockText}\n</conversation>\n\n`;
 +            if (accumulated) {
 +                promptText += `<previous-summary>\n${accumulated}\n</previous-summary>\n\n`;
 +            }
-+            promptText += `${first ? initialBase : UPDATE_SUMMARIZATION_PROMPT}${focus}`;
++            promptText += `${accumulated ? UPDATE_SUMMARIZATION_PROMPT : SUMMARIZATION_PROMPT}${focus}`;
 +            return promptText;
 +        },
 +    });
  }
  export function prepareCompaction(pathEntries, settings) {
      if (pathEntries.length > 0 && pathEntries[pathEntries.length - 1].type === "compaction") {
-@@ -648,21 +777,28 @@ export async function compact(preparation, model, apiKey, headers, customInstruc
+@@ -608,6 +765,7 @@ Be concise. Focus on what's needed to understand the kept suffix.`;
+  */
+ export async function compact(preparation, model, apiKey, headers, customInstructions, signal, thinkingLevel, streamFn, env, retry, callbacks, sessionId) {
+     const { firstKeptEntryId, messagesToSummarize, turnPrefixMessages, isSplitTurn, tokensBefore, previousSummary, fileOps, settings, } = preparation;
++    const requestBudget = { remaining: MAX_SUMMARIZATION_REQUESTS };
+     // Generate summaries and merge into one
+     let summary;
+     let summaryUsage;
+@@ -615,18 +773,18 @@ export async function compact(preparation, model, apiKey, headers, customInstruc
+         let historyText = "No prior history.";
+         let historyUsage;
+         if (messagesToSummarize.length > 0) {
+-            const historyResult = await generateSummaryWithUsage(messagesToSummarize, model, settings.reserveTokens, apiKey, headers, signal, customInstructions, previousSummary, thinkingLevel, streamFn, env, retry, callbacks, sessionId);
++            const historyResult = await generateSummaryWithUsage(messagesToSummarize, model, settings.reserveTokens, apiKey, headers, signal, customInstructions, previousSummary, thinkingLevel, streamFn, env, retry, callbacks, sessionId, requestBudget);
+             historyText = historyResult.text;
+             historyUsage = historyResult.usage;
+         }
+-        const turnPrefixResult = await generateTurnPrefixSummary(turnPrefixMessages, model, settings.reserveTokens, apiKey, headers, env, signal, thinkingLevel, streamFn, retry, callbacks, sessionId);
++        const turnPrefixResult = await generateTurnPrefixSummary(turnPrefixMessages, model, settings.reserveTokens, apiKey, headers, env, signal, thinkingLevel, streamFn, retry, callbacks, sessionId, requestBudget);
+         // Merge into single summary
+         summary = `${historyText}\n\n---\n\n**Turn Context (split turn):**\n\n${turnPrefixResult.text}`;
+         summaryUsage = historyUsage ? combineUsage(historyUsage, turnPrefixResult.usage) : turnPrefixResult.usage;
+     }
+     else {
+         // Just generate history summary
+-        const result = await generateSummaryWithUsage(messagesToSummarize, model, settings.reserveTokens, apiKey, headers, signal, customInstructions, previousSummary, thinkingLevel, streamFn, env, retry, callbacks, sessionId);
++        const result = await generateSummaryWithUsage(messagesToSummarize, model, settings.reserveTokens, apiKey, headers, signal, customInstructions, previousSummary, thinkingLevel, streamFn, env, retry, callbacks, sessionId, requestBudget);
+         summary = result.text;
+         summaryUsage = result.usage;
+     }
+@@ -647,22 +805,30 @@ export async function compact(preparation, model, apiKey, headers, customInstruc
+ /**
   * Generate a summary for a turn prefix (when splitting a turn).
   */
- async function generateTurnPrefixSummary(messages, model, reserveTokens, apiKey, headers, env, signal, thinkingLevel, streamFn, retry, callbacks, sessionId) {
+-async function generateTurnPrefixSummary(messages, model, reserveTokens, apiKey, headers, env, signal, thinkingLevel, streamFn, retry, callbacks, sessionId) {
 -    const maxTokens = Math.min(Math.floor(0.5 * reserveTokens), model.maxTokens > 0 ? model.maxTokens : Number.POSITIVE_INFINITY); // Smaller budget for turn prefix
++async function generateTurnPrefixSummary(messages, model, reserveTokens, apiKey, headers, env, signal, thinkingLevel, streamFn, retry, callbacks, sessionId, requestBudget) {
 +    const maxTokens = summarizationOutputBudget(model, reserveTokens, 0.5);
      const llmMessages = convertToLlm(messages);
 -    const conversationText = serializeConversation(llmMessages);
@@ -490,9 +645,10 @@ index e936db7dc2617b5c0ff43ea11942c5a79b672dc6..8f6aa0a02f11b71769107db273a0b10e
 +        callbacks,
 +        sessionId,
 +        initialSummary: undefined,
-+        promptFor: (accumulated, blockText, first) => {
++        requestBudget,
++        promptFor: (accumulated, blockText) => {
 +            const base = `<conversation>\n${blockText}\n</conversation>\n\n${TURN_PREFIX_SUMMARIZATION_PROMPT}`;
-+            return first ? base : `${base}\n\nPrevious prefix summary:\n${accumulated}\n\nUpdate that summary with the new part, preserving the format above.`;
++            return accumulated ? `${base}\n\nPrevious prefix summary:\n${accumulated}\n\nUpdate that summary with the new part, preserving the format above.` : base;
 +        },
 +    });
  }
