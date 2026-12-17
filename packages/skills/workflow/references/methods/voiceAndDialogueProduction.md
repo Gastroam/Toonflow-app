@@ -17,7 +17,7 @@
 
 ## Efectos de sonido
 
-Modelo de efectos del Audio Generation Node (`eleven_text_to_sound_v2`): prompt descriptivo por familia (foley, ambiente, mecánico, impactos cinematográficos, transiciones, diegético), con duración, loop e influencia de prompt cuando el modelo los soporta. Los efectos generados son activos ordinarios para las capas del Cue Sheet (ambiente/foley/…); no sustituyen a Flow Music ni crean otro mezclador.
+Modelo de efectos del Audio Generation Node (`eleven_text_to_sound_v3`, modelo principal vigente; `eleven_text_to_sound_v2` deprecado: las peticiones guardadas con v2 se mapean a v3): prompt descriptivo por familia (foley, ambiente, mecánico, impactos cinematográficos, transiciones, diegético), con duración, loop e influencia de prompt cuando el modelo los soporta. Los efectos generados son activos ordinarios para las capas del Cue Sheet (ambiente/foley/…); no sustituyen a Flow Music ni crean otro mezclador.
 
 ## Transcripción, alineación y timing canónico
 

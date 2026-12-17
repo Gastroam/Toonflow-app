@@ -9,7 +9,7 @@ import { getRuntimePlatform } from "@/lib/platform";
 import { isEnabled as isMultiTenantEnabled } from "@/utils/multiTenant/mode";
 import type { ProviderBalance, ProviderPrice, ProviderPriceRequest, ProviderTaskData, ProviderTools } from "@toonflow/providers";
 import { deleteVoiceProfile, readVoiceProfiles, resolveVoiceProfile, saveVoiceProfile, type VoiceProfile } from "@/utils/media/voiceProfiles";
-import { buildTimingDocument, exportSubtitles, timingDocumentSchema, writeTimingDocument, type TimingDocument } from "@/utils/media/timing";
+import { buildTimingDocument, exportSubtitles, findFfprobe, probeAudioDuration, timingDocumentSchema, writeTimingDocument, type TimingDocument } from "@/utils/media/timing";
 import type { ElevenLabsContext } from "@toonflow/tools-scaffold/runtime";
 import { lockWorkspaceFiles } from "@/utils/workspace/files";
 
@@ -155,8 +155,13 @@ function fail(message: string, status = 400, code?: string): never {
 // explícita) y se comprueba ANTES de enviar nada, con la estimación propia
 // de cada tipo (caracteres en TTS/diálogo; segundos en efectos).
 export function assertOperationBudget(other: Record<string, unknown>, estimatedUnits: number, unitLabel: string) {
+  // ACT (REM-2 §B1): el presupuesto por operación es obligatorio en toda
+  // ruta de gasto; su ausencia ya no significa consumo ilimitado. Solo se
+  // exime cuando la estimación es cero (nada se enviará: p. ej. reanudar
+  // una sesión ya completada).
+  if (estimatedUnits <= 0) return;
   const maxRaw = other.maxBillableUnits;
-  if (maxRaw === undefined) return;
+  if (maxRaw === undefined) fail(`Presupuesto por operación requerido: define other.maxBillableUnits para ESTA operación (estimación: ${estimatedUnits} ${unitLabel}); sin presupuesto no se envía nada facturable`, 402);
   const max = Number(maxRaw);
   if (!Number.isFinite(max) || max <= 0) fail(`other.maxBillableUnits inválido: ${String(maxRaw)} (debe ser un número positivo de unidades para ESTA operación)`);
   if (estimatedUnits > max) {
@@ -730,7 +735,7 @@ export function createElevenLabsRuntimeProvider(signal?: AbortSignal, saveTaskDa
         const sessionDir = join(directory, "audio", "dialogue", sessionId);
         const sessionPath = join(directory, "audio", "dialogue", `${sessionId}.json`);
         interface DialogueBlockVersion { version: number; attemptId: string; audioPath?: string; alignmentPath?: string; requestId?: string; audioSha256?: string; createdAt: string }
-        interface DialogueBlockRecord { index: number; inputs: { text: string; voiceId: string; profileId?: string }[]; status: "pending" | "submitting" | "completed" | "failed" | "unknown"; requestId?: string; audioPath?: string; alignmentPath?: string; error?: string; attemptId?: string; submittedAt?: string; version?: number; versions?: DialogueBlockVersion[] }
+        interface DialogueBlockRecord { index: number; inputs: { text: string; voiceId: string; profileId?: string }[]; status: "pending" | "submitting" | "completed" | "failed" | "unknown"; requestId?: string; audioPath?: string; alignmentPath?: string; error?: string; attemptId?: string; submittedAt?: string; version?: number; versions?: DialogueBlockVersion[]; candidateVersion?: number }
         interface DialogueSession { version: 1; sessionId: string; modelId: string; inputsHash: string; blocks: DialogueBlockRecord[]; updatedAt: string; operationAuthorized?: boolean; maxBillableUnits?: number }
         const inputsHash = createHash("sha256").update(JSON.stringify(segments)).digest("hex");
         const packBlocks = (): DialogueSegmentInput[][] => {
@@ -749,28 +754,44 @@ export function createElevenLabsRuntimeProvider(signal?: AbortSignal, saveTaskDa
           return blocks;
         };
         const loadSession = async (): Promise<DialogueSession> => {
+          let raw: string;
           try {
-            const parsed = JSON.parse(await readFile(sessionPath, "utf8")) as DialogueSession;
-            if (parsed.inputsHash !== inputsHash && typeof other.regenerateBlockIndex !== "number") {
-              fail(`La sesión de diálogo ${sessionId} ya existe con otros inputs; usa un dialogueSessionId nuevo`);
-            }
-            // ACT (cierre §1): un bloque "submitting" al cargar significa que un
-            // proceso anterior murió tras persistir el envío pero antes de
-            // confirmar resultado: pasa a unknown y jamás se reenvía solo.
-            for (const block of parsed.blocks ?? []) {
-              if (block.status === "submitting") {
-                block.status = "unknown";
-                block.error = `Envío interrumpido en estado submitting (attempt ${block.attemptId ?? "?"}, ${block.submittedAt ?? "?"}) sin resultado confirmado: tratado como unknown; no reenviar sin decisión explícita`;
-              }
-              block.versions ??= block.audioPath ? [{ version: block.version ?? 1, attemptId: block.attemptId ?? "legacy", audioPath: block.audioPath, alignmentPath: block.alignmentPath, requestId: block.requestId, createdAt: parsed.updatedAt ?? "" }] : [];
-              block.version ??= block.versions.length ? block.versions.at(-1)!.version : undefined;
-            }
-            return parsed;
+            raw = await readFile(sessionPath, "utf8");
           } catch (error) {
-            if (error instanceof Error && error.message.includes("ya existe")) throw error;
+            const code = (error as { code?: string }).code;
+            if (code !== "ENOENT") {
+              fail(`No se puede leer la sesión de diálogo ${sessionId} (${String(error)}): se bloquea la recuperación; no se crea una sesión nueva sobre datos ilegibles`, 409);
+            }
             const blocks = packBlocks().map((inputs, index) => ({ index, inputs, status: "pending" as const, versions: [] }));
             return { version: 1, sessionId, modelId: request.model, inputsHash, blocks, updatedAt: new Date().toISOString() };
           }
+          // ACT (REM-2 §B2): corrupción o validación fallida bloquean; jamás
+          // se inicializa una sesión nueva encima de un documento dañado.
+          let parsed: DialogueSession;
+          try {
+            parsed = JSON.parse(raw) as DialogueSession;
+          } catch {
+            fail(`Sesión de diálogo ${sessionId} corrupta (JSON inválido): recuperación bloqueada; no se crea sesión nueva`, 409);
+          }
+          const validStatus = new Set(["pending", "submitting", "completed", "failed", "unknown"]);
+          const structurallyValid = parsed!.version === 1 && parsed!.sessionId === sessionId && Array.isArray(parsed!.blocks)
+            && parsed!.blocks.every(b => typeof b?.index === "number" && Array.isArray(b?.inputs) && validStatus.has(b?.status));
+          if (!structurallyValid) fail(`Sesión de diálogo ${sessionId} corrupta (estructura/validación): recuperación bloqueada; no se crea sesión nueva`, 409);
+          if (parsed!.inputsHash !== inputsHash && typeof other.regenerateBlockIndex !== "number") {
+            fail(`La sesión de diálogo ${sessionId} ya existe con otros inputs; usa un dialogueSessionId nuevo`);
+          }
+          // ACT (cierre §1): un bloque "submitting" al cargar significa que un
+          // proceso anterior murió tras persistir el envío pero antes de
+          // confirmar resultado: pasa a unknown y jamás se reenvía solo.
+          for (const block of parsed!.blocks) {
+            if (block.status === "submitting") {
+              block.status = "unknown";
+              block.error = `Envío interrumpido en estado submitting (attempt ${block.attemptId ?? "?"}, ${block.submittedAt ?? "?"}) sin resultado confirmado: tratado como unknown; no reenviar sin decisión explícita`;
+            }
+            block.versions ??= block.audioPath ? [{ version: block.version ?? 1, attemptId: block.attemptId ?? "legacy", audioPath: block.audioPath, alignmentPath: block.alignmentPath, requestId: block.requestId, createdAt: parsed!.updatedAt ?? "" }] : [];
+            block.version ??= block.versions.length ? block.versions.at(-1)!.version : undefined;
+          }
+          return parsed!;
         };
         const saveSession = async (session: DialogueSession) => {
           session.updatedAt = new Date().toISOString();
@@ -808,6 +829,7 @@ export function createElevenLabsRuntimeProvider(signal?: AbortSignal, saveTaskDa
           adoptBlock.alignmentPath = target.alignmentPath;
           adoptBlock.requestId = target.requestId;
           adoptBlock.version = target.version;
+          if (adoptBlock.candidateVersion === adoptVersion) adoptBlock.candidateVersion = undefined;
           adoptBlock.status = "completed";
           adoptBlock.error = undefined;
           await saveSession(session);
@@ -831,6 +853,7 @@ export function createElevenLabsRuntimeProvider(signal?: AbortSignal, saveTaskDa
           // (exclusive): regenerar nunca sobrescribe una versión adoptada.
           const attemptId = randomUUID();
           const versionNumber = (block.versions?.length ?? 0) + 1;
+          const adoptedVersionBeforeAttempt = block.version;
           block.attemptId = attemptId;
           block.version = versionNumber;
           block.status = "submitting";
@@ -839,6 +862,9 @@ export function createElevenLabsRuntimeProvider(signal?: AbortSignal, saveTaskDa
           await saveSession(session);
           await remember({ elevenLabsDialogueSessionId: sessionId, elevenLabsBlockIndex: block.index, elevenLabsAttemptId: attemptId, elevenLabsStatus: "submitting", elevenLabsKind: "dialogue", elevenLabsOperationAuthorized: session.operationAuthorized === true, elevenLabsMaxBillableUnits: other.maxBillableUnits ?? null });
           let submittedAudioSha256: string | undefined;
+          let generatedAudioPath: string | undefined;
+          let generatedAlignmentPath: string | undefined;
+          let generatedRequestId: string | undefined;
           try {
             const { writeAtomic } = await import("@toonflow/file");
             if (useTimestamps) {
@@ -862,9 +888,9 @@ export function createElevenLabsRuntimeProvider(signal?: AbortSignal, saveTaskDa
                 characters: result.alignment.characters, normalizedCharacters: result.alignment.normalizedCharacters ?? null,
                 normalizedText: result.alignment.normalizedText ?? null, voiceSegments: result.voiceSegments,
               }, null, 2) + "\n");
-              block.audioPath = audioRelative;
-              block.alignmentPath = alignmentRelative;
-              block.requestId = result.requestId;
+              generatedAudioPath = audioRelative;
+              generatedAlignmentPath = alignmentRelative;
+              generatedRequestId = result.requestId;
             } else {
               const result = await client.textToDialogue({
                 inputs: block.inputs,
@@ -878,15 +904,31 @@ export function createElevenLabsRuntimeProvider(signal?: AbortSignal, saveTaskDa
               submittedAudioSha256 = createHash("sha256").update(result.audio).digest("hex");
               const audioRelative = join("audio", "dialogue", sessionId, `block-${block.index}.v${versionNumber}-${attemptId.slice(0, 8)}.${isWav ? "wav" : "mp3"}`);
               await writeAtomic(join(directory, audioRelative), result.audio, { exclusive: true });
-              block.audioPath = audioRelative;
-              block.requestId = result.requestId;
+              generatedAudioPath = audioRelative;
+              generatedRequestId = result.requestId;
             }
             block.status = "completed";
             block.submittedAt = undefined;
-            // ACT (cierre §3): la versión queda registrada y pasa a ser la
-            // adoptada; las anteriores permanecen en disco intactas.
-            block.versions = [...(block.versions ?? []), { version: versionNumber, attemptId, audioPath: block.audioPath, alignmentPath: block.alignmentPath, requestId: block.requestId, audioSha256: submittedAudioSha256, createdAt: new Date().toISOString() }];
-            if (block.requestId) previousRequestIds.push(block.requestId);
+            // ACT (cierre §3 + REM-2 §B3): la versión queda registrada e
+            // intacta. Solo se adopta automáticamente cuando el bloque aún
+            // no tenía interpretación adoptada; si ya había una aprobada, la
+            // nueva queda como candidata (candidateVersion) y el puntero
+            // adoptado NO se mueve hasta una adopción explícita
+            // (adoptBlockIndex/adoptBlockVersion, sin red).
+            block.versions = [...(block.versions ?? []), { version: versionNumber, attemptId, audioPath: generatedAudioPath, alignmentPath: generatedAlignmentPath, requestId: generatedRequestId, audioSha256: submittedAudioSha256, createdAt: new Date().toISOString() }];
+            if (block.audioPath === undefined) {
+              block.audioPath = generatedAudioPath;
+              block.alignmentPath = generatedAlignmentPath;
+              block.requestId = generatedRequestId;
+              block.version = versionNumber;
+              block.candidateVersion = undefined;
+            } else {
+              block.candidateVersion = versionNumber;
+              // block.version quedó con la versión del intento al persistir
+              // submitting: se restaura la adoptada (el puntero no se movió).
+              block.version = adoptedVersionBeforeAttempt ?? block.versions.at(-2)?.version ?? versionNumber;
+            }
+            if (generatedRequestId) previousRequestIds.push(generatedRequestId);
             await saveSession(session);
             // Checkpoint ANTES de enviar el siguiente bloque facturable.
             await remember({ elevenLabsDialogueSessionId: sessionId, elevenLabsBlockIndex: block.index, elevenLabsRequestId: block.requestId ?? null, elevenLabsKind: "dialogue" });
@@ -1129,8 +1171,8 @@ export function createElevenLabsContext(workspace: string, signal?: AbortSignal)
       }
       return { path: relative(workspaceReal!, resolved.path), bytes: audio.length, requestId };
     },
-    async align(audioPath, transcript) {
-      const result = await alignWithElevenLabs(workspace, audioPath, transcript, { signal });
+    async align(audioPath, transcript, options?: { maxBillableUnits?: number }) {
+      const result = await alignWithElevenLabs(workspace, audioPath, transcript, { signal, maxBillableUnits: options?.maxBillableUnits });
       return { timingPath: result.timingPath, document: result.document };
     },
     async exportSubtitles(timingPath, format, options) {
@@ -1154,9 +1196,14 @@ export function createElevenLabsContext(workspace: string, signal?: AbortSignal)
   };
 }
 
-export async function transcribeWithElevenLabs(workspace: string, audioPath: string, options: { modelId?: string; language?: string; diarize?: boolean; numSpeakers?: number; signal?: AbortSignal } = {}): Promise<{ timingPath: string; document: TimingDocument }> {
+export async function transcribeWithElevenLabs(workspace: string, audioPath: string, options: { modelId?: string; language?: string; diarize?: boolean; numSpeakers?: number; signal?: AbortSignal; maxBillableUnits?: number } = {}): Promise<{ timingPath: string; document: TimingDocument }> {
   const client = new ElevenLabsClient({ signal: options.signal });
   const bytes = await readWorkspaceAudioFile(workspace, audioPath, 1024 * 1024 * 1024);
+  // ACT (REM-2 §B1): presupuesto obligatorio ANTES de red; estimación en
+  // minutos de audio medidos localmente (unidad de facturación de STT).
+  const measuredSeconds = await probeAudioDuration(findFfprobe(), join(workspace, audioPath)).catch(() => null);
+  if (measuredSeconds === null) fail(`No se pudo medir la duración de ${audioPath} para estimar el presupuesto de transcripción: no se envía nada facturable`, 502);
+  assertOperationBudget({ maxBillableUnits: options.maxBillableUnits }, Math.max(1, Math.ceil(measuredSeconds! / 60)), "minutos estimados (transcripción)");
   const result = await client.speechToText(bytes, audioPath.split("/").pop() ?? "audio.wav", { modelId: options.modelId, languageCode: languageCodeFor(options.language), diarize: options.diarize, numSpeakers: options.numSpeakers });
   const document = await buildTimingDocument(workspace, {
     audioPath,
@@ -1169,8 +1216,9 @@ export async function transcribeWithElevenLabs(workspace: string, audioPath: str
   return { timingPath: await writeTimingDocument(workspace, document), document };
 }
 
-export async function alignWithElevenLabs(workspace: string, audioPath: string, transcript: string, options: { signal?: AbortSignal } = {}): Promise<{ timingPath: string; document: TimingDocument }> {
+export async function alignWithElevenLabs(workspace: string, audioPath: string, transcript: string, options: { signal?: AbortSignal; maxBillableUnits?: number } = {}): Promise<{ timingPath: string; document: TimingDocument }> {
   const client = new ElevenLabsClient({ signal: options.signal });
+  assertOperationBudget({ maxBillableUnits: options.maxBillableUnits }, [...transcript].length, "caracteres estimados (alineación forzada)");
   const absolute = join(workspace, audioPath);
   const bytes = await readWorkspaceAudioFile(workspace, audioPath, 1024 * 1024 * 1024);
   const result = await client.forcedAlignment(bytes, audioPath.split("/").pop() ?? "audio.wav", transcript);

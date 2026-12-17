@@ -377,8 +377,8 @@ export interface ElevenLabsContext {
   getVoiceProfile(profileId: string): Promise<VoiceProfileInfo>;
   saveVoiceProfile(profile: Omit<VoiceProfileInfo, "revision"> & { revision?: number }, expectedRevision?: string): Promise<{ profiles: VoiceProfileInfo[]; revision: string }>;
   deleteVoiceProfile(profileId: string, expectedRevision?: string): Promise<{ profiles: VoiceProfileInfo[]; revision: string }>;
-  transcribe(audioPath: string, options?: { language?: string; modelId?: string; diarize?: boolean; numSpeakers?: number }): Promise<{ timingPath: string; document: unknown }>;
-  align(audioPath: string, transcript: string): Promise<{ timingPath: string; document: unknown }>;
+  transcribe(audioPath: string, options?: { language?: string; modelId?: string; diarize?: boolean; numSpeakers?: number; maxBillableUnits?: number }): Promise<{ timingPath: string; document: unknown }>;
+  align(audioPath: string, transcript: string, options?: { maxBillableUnits?: number }): Promise<{ timingPath: string; document: unknown }>;
   timingFromTtsAlignment(audioPath: string): Promise<{ timingPath: string; document: unknown }>;
   recoverAudio(requestId: string, outputPath: string): Promise<{ path: string; bytes: number; requestId: string }>;
   exportSubtitles(timingPath: string, format: "srt" | "vtt", options?: { offsetSeconds?: number; clipStartSeconds?: number; clipEndSeconds?: number }): Promise<{ path: string; format: string }>;

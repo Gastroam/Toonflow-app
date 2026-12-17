@@ -198,10 +198,21 @@ export async function writeTimingDocument(workspace: string, doc: TimingDocument
   try { existing = timingDocumentSchema.parse(JSON.parse(existingRaw) as unknown); } catch { existing = null; }
   const stripVolatile = (value: TimingDocument) => ({ ...value, revision: 1, provenance: { ...value.provenance, createdAt: "" } });
   if (existing && JSON.stringify(stripVolatile(existing)) === JSON.stringify(stripVolatile(doc))) return path;
-  const revision = (existing?.revision ?? doc.revision) + 1;
-  const revisedPath = path.replace(/\.timing\.json$/, `.r${revision}.timing.json`);
-  await writeAtomic(revisedPath, JSON.stringify({ ...doc, revision }, null, 2) + "\n", { exclusive: true });
-  return revisedPath;
+  // ACT (REM-2): si la revisión candidata ya existe (corridas anteriores),
+  // se comparan contenidos y se avanza al siguiente hueco libre.
+  let revision = (existing?.revision ?? doc.revision) + 1;
+  for (let attempt = 0; attempt < 50; attempt++, revision++) {
+    const revisedPath = path.replace(/\.timing\.json$/, `.r${revision}.timing.json`);
+    const revisedRaw = await readFile(revisedPath, "utf8").catch(() => null);
+    if (revisedRaw === null) {
+      await writeAtomic(revisedPath, JSON.stringify({ ...doc, revision }, null, 2) + "\n", { exclusive: true });
+      return revisedPath;
+    }
+    let revisedExisting: TimingDocument | null = null;
+    try { revisedExisting = timingDocumentSchema.parse(JSON.parse(revisedRaw) as unknown); } catch { revisedExisting = null; }
+    if (revisedExisting && JSON.stringify(stripVolatile(revisedExisting)) === JSON.stringify(stripVolatile(doc))) return revisedPath;
+  }
+  throw new Error(`No se encontró revisión libre para el documento de timing de ${doc.audio.path} (50 intentos)`);
 }
 
 function formatTimestamp(seconds: number, vtt: boolean): string {
