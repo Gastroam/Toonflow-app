@@ -32,7 +32,7 @@ No se confunde con ninguno de estos entregables vecinos:
 ## 3. Técnicas por ruta (R1–R5)
 
 - **R1 Remotion**: style frames, concept art, esquemas/diagramas SVG, bocetos locales, ilustraciones existentes, imágenes generadas con proveedor autorizado, o **composiciones estáticas de calibración** (un still o una composición mínima no definitiva que muestra encuadre/paleta/tipografía). Una composición estática experimental es previsualización mientras se declara como tal; no es la realización definitiva ni se adopta como clip.
-- **R2 Google Flow**: referencias visuales y fotogramas clave compatibles con el modelo elegido. Se distingue siempre entre **imagen de referencia creativa** (informa la intención) e **entrada efectiva de generación** (lo que el modo real del modelo consume: `imageReference`, `singleImage`, inicial/final). Que una imagen esté en el storyboard no la convierte en entrada si el modelo no la admite en ese modo.
+- **R2 Google Flow**: referencias visuales y fotogramas clave compatibles con el modelo elegido. Se distingue siempre entre **imagen de referencia creativa** (informa la intención) e **entrada efectiva de generación** (lo que el modo real del modelo consume: `imageReference`, `singleImage`, inicial/final). Que una imagen esté en el storyboard no la convierte en entrada si el modelo no la admite en ese modo. La selección deliberada de técnica (T2V/I2V/First & Last Frame/R2V) y la definición de fotogramas inicial/final efectivos están en §7; los seis papeles posibles de una imagen en el storyboard, en §8; los traspasos entre motores, en §9.
 - **R3 TrumanMap**: el escenario 3D, el blocking, las cámaras y sus capturas **son** el origen del storyboard visual; no se obliga a generar imágenes externas cuando TrumanMap valida la composición.
 - **R4 Still-to-Film**: las imágenes originales, sus encuadres y los momentos clave del movimiento proyectado (inicio/recorrido/cierre seguros) cumplen la función de storyboard visual.
 - **R5 Híbridas**: se combinan los métodos anteriores manteniendo coherencia visual y narrativa entre técnicas; cada escena declara qué técnica de previsualización usó.
@@ -59,3 +59,55 @@ El storyboard visual es visible en el lienzo (skill `canvas`), con los nodos de 
 ## 6. Cuándo puede omitirse
 
 Solo en los casos declarados: (a) previsualización abreviada por encargo sencillo/delegado; (b) el material recibido ya es un storyboard visual aprobado (referencias del propietario que fijan la imagen); (c) alcance puramente documental de material real sin decisiones de imagen nuevas, donde la previsión es la selección/orden del material. Fuera de esos casos, pasar de la shot list textual a componer/generar en lote sin presentar el storyboard visual es una omisión, no una simplificación.
+
+## 7. Selección de técnica de vídeo y dirección First & Last Frame (CREATIVE-1d)
+
+Antes de escribir el prompt de un plano generativo se elige deliberadamente la técnica según la intención cinematográfica, la continuidad necesaria, las referencias disponibles y las capacidades **reales** del modelo elegido en el catálogo efectivo (modo del nodo, límites declarados vs cualificados en su ficha `formatRules/`; nunca se amplían por analogía):
+
+| Técnica | Cuándo aporta | Entradas efectivas típicas |
+|---|---|---|
+| **Text-to-Video (T2V)** | La imagen está enteramente en el texto y no hay referencia que fijar | Solo prompt |
+| **Image-to-Video (I2V)** | Un estado inicial aprobado debe ser el arranque visual | 1 imagen inicial (`singleImage`) |
+| **First & Last Frame** | El plano trata de llegar de un estado visible a otro: aproximaciones/alejamientos, revelaciones, cambios de encuadre, movimiento de personaje, acción física con inicio y fin legibles, transformaciones, cambios temporales, transiciones entre estados o continuidad exacta entre clips | Imagen inicial + imagen final (`endFrameOptional`/`startEndRequired` según el modelo) |
+| **Reference-to-Video (R2V)** | Deben conservarse identidades/elementos de varias referencias sin fijar estados inicial/final | 1–N referencias de contenido (`imageReference:*`) |
+
+**First & Last Frame no se impone a todos los planos.** Es una técnica más, y a menudo la incorrecta: si no hay dos estados que definan el plano, o el modelo no la admite cualificada, se elige T2V/I2V/R2V según la tabla.
+
+Cuando se elige, el plano se define **antes** de generar, en estos términos:
+
+- **Estado visual inicial** y **estado visual final**: qué se ve exactamente en cada fotograma (sujeto, posición, encuadre, luz, elementos).
+- **Acción que conecta ambos estados**: el cambio físico/narrativo que ocurre entre ellos, en una frase causal.
+- **Movimiento del sujeto** y **movimiento de cámara**: un movimiento principal de cámara cuando favorece la coherencia; qué se sigue y qué permanece estable.
+- **Continuidad espacial**: geografía, eje y referencias que no cambian entre ambos estados.
+- **Duración**: dentro del límite real del modo (p. ej. con fotograma final, el máximo declarado/cualificado de la ficha del modelo).
+- **Identidad visual** que debe conservarse y **elementos estables** (no cambian).
+- **Transformaciones permitidas**: qué puede cambiar y qué no; toda transformación se declara (no aparece por sorpresa).
+- **Criterio de aceptación**: cómo se juzgará el resultado (estados inicial/final reconocibles, acción completa, continuidad, sin saltos de identidad).
+
+Reglas de dirección:
+
+- **El prompt dirige la transición entre los fotogramas**, no se limita a describir dos imágenes estáticas: nombra la acción que conecta, su ritmo y qué permanece estable. Describir «primero X, luego Y» sin el cómo genera dos poses pegadas.
+- **Estados compatibles**: si se pretende una acción física continua, inicial y final deben poder conectarse físicamente (posiciones, apoyos, trayectorias); dos estados incompatibles producen saltos, no una acción.
+- Se distingue **movimiento cinematográfico** (la cámara/sujeto se desplaza en un espacio continuo), **transformación** (un elemento cambia de forma/estado conservando identidad narrativa), **timelapse** (el tiempo se acelera visiblemente) y **transición estilizada** (fundido/máscara): son intenciones distintas y se nombran como tales en el prompt, no se mezclan.
+- **No se promete interpolación geométrica exacta ni trayectorias deterministas** mediante un modelo generativo: el proveedor genera una transición plausible entre estados, no una interpolación verificable fotograma a fotograma. Si el plano exige exactitud geométrica, la ruta correcta es programática (R1), no First & Last Frame.
+
+En el canvas, los fotogramas efectivos son nodos/salidas reales de imagen conectados al Video Generation Node según sus puertos y su modo efectivo (§4): con `startEndRequired` se configuran ambos explícitamente y se verifica el orden real de entradas (primera imagen = inicio, segunda = final; ver `canvas/references/videoProduction.md` §3). El texto del prompt nunca establece por sí solo esas funciones, y no se mezclan entradas First & Last Frame con referencias R2V cuando el modelo no lo admite en el mismo modo.
+
+## 8. Los seis papeles de una imagen en el storyboard
+
+Una misma imagen puede cumplir papeles distintos; se declaran por plano para no confundirlos:
+
+1. **Viñeta de storyboard**: muestra la intención; es planificación, no necesariamente entrada de generación.
+2. **Referencia creativa**: fija paleta, identidad o lenguaje visual que la realización debe respetar.
+3. **Fotograma inicial efectivo**: entrada real de inicio en el modo del modelo.
+4. **Fotograma final efectivo**: entrada real de fin en el modo del modelo.
+5. **Referencia de identidad**: conserva quién/cómo es un personaje u objeto recurrente (papel típico R2V).
+6. **Fotograma extraído de un clip generado**: evidencia de un resultado ya producido (revisión o arranque del siguiente clip, §9); nunca una viñeta previa.
+
+Una viñeta de storyboard puede convertirse en fotograma inicial o final **si cumple las necesidades técnicas y creativas del plano** (resolución/proporción del modo, estado correcto, acabado suficiente): primero se reutilizan las imágenes aprobadas existentes y solo se generan fotogramas nuevos cuando ninguno sirve. No se generan automáticamente dos imágenes para todos los planos: fotograma inicial/final nuevos solo cuando la técnica elegida (§7) los necesita.
+
+## 9. Traspasos entre motores
+
+- **TrumanMap → Google Flow**: las cámaras, el blocking y las capturas de TrumanMap son referencias **espaciales**. Cuando el plano generativo necesita fotogramas inicial/final, se preparan versiones **visualmente acabadas** a partir de esa previsión (luz, materiales, paleta, detalle). El whitebox/screenshot de previsión no es el acabado artístico definitivo y no se presenta como tal.
+- **Remotion → Google Flow**: los fotogramas programáticos (stills de una composición o de calibración) se reutilizan como entradas cuando permiten controlar geometría, composición, estados o continuidad que el texto no fija. Son entradas efectivas solo si el modo destino las admite en ese papel (§8).
+- **Google Flow → Google Flow**: cuando la continuidad entre clips lo exige, el **último fotograma real** de un clip adoptado se extrae con las herramientas multimedia existentes y sirve de fotograma inicial efectivo del siguiente. No se sustituye por una referencia aproximada (otra imagen «parecida») si la continuidad exige el fotograma real. Tras encadenar se verifican los saltos de identidad, iluminación, movimiento y exposición en la unión, y en el montaje se evita duplicar fotogramas innecesariamente (el fotograma compartido no se repite como dos tiempos en la secuencia).
