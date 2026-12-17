@@ -88,7 +88,17 @@ El cap del resumidor sube de 8192 a 32768 de forma coordinada en `resources.ts`,
 
 **Pendiente de aceptación real (no sustituida por simulación):** primer turno con el `muse-ember-1.1` real del propietario en su flujo desktop habitual (~36K entrada, salida larga), contextos 256K–2M reales, razonamiento y compactación en vivo. Requiere autorización expresa de generación (coste) — no ejecutada.
 
+## G. Addendum de compleción arquitectónica (`87d84ba2`)
+
+- **Contrato íntegro (A)**: `getConfiguredModel` propaga `maxInputTokens`, `windowKind`, procedencias, perfil y `compactionPolicy` al modelo configurado que consume el runtime/planner; el catálogo expone lo mismo. La semántica de ventana es **explícita por modelo** (`windowSemantics`), nunca inferida solo por la presencia de campos de límite — verificado: un modelo con campos de entrada/salida anunciados pero sin semántica declarada permanece `shared` (salida acotada por ventana en resolución).
+- **Planner (B)**: para ventanas independientes el transporte restaura el presupuesto resuelto en el payload tras los transforms del SDK (misma mecánica D-CTX17-1, ahora también en generación normal solo en ese caso); el cap de ruta gateway MT sigue mandando. Evidencia: payload Responses independiente 2000000 anunciado → clamp Pi 996178 → **2000000 restaurado** por el planner. Compartidas: planificación coherente sin cambios.
+- **Descubrimiento (C)**: el diálogo rellena `advertised*` de modelos existentes al refrescar sin tocar overrides, permite editar entrada máxima y semántica por modelo, y personalizar perfiles Studio (Custom con valores). Alias real `Muse Ember` (id duplicado del propietario) resuelto vía entrada de catálogo `muse-ember` (1.0/1.1 coinciden en el catálogo Pi: 1048576/524288): las cinco entradas Muse del propietario resuelven ahora 1M/524288.
+- **Compactación (D)**: política configurable por proveedor (`compactionPolicy`: reserva/reciente/resumen) aplicada en runtime, single-agent y umbral de observabilidad; **sin techo fijo de 32768** — el presupuesto del resumidor deriva de capacidad+política (a 2M: 104857). Parche Pi actualizado y reinstalado (verificado en el paquete). Integridad CTX-1 intacta.
+- **Observabilidad (E)**: contexto inicial estimado (sistema, instrucciones, AGENTS.md global/workspace, memoria, skills y herramientas) antes del primer uso anclado, `lastStopReason`, presupuesto solicitado (límite efectivo de salida) y procedencia visibles durante la conversación; recálculo por sesión sin borrar historial. Localización ES/EN de los controles nuevos en `packages/i18n` (resto de locales con fallback existente).
+
+**Cualificación (F)** ejecutada sobre `87d84ba2`: matriz de resolución (advertised/explicit/profile/independent/shared/fallback), tiers 256K–2M con y sin política, payloads Pi en Responses/Completions/Anthropic, restore independiente, cap de ruta, y las cinco entradas reales del propietario a 1M. `typecheck` raíz ✔, `build` raíz ✔, `git diff --check` ✔. La aceptación de producción (G) sigue siendo el uso real acotado y autorizado en desktop; no se ejecutaron llamadas reales.
+
 ## Estado
 
-- SHA de implementación: ver commit de código de esta fase sobre `8493589d` (rama `feature/ctx-2-full-capacity-models`).
+- SHA de implementación: `07df9ec1` (base) + `87d84ba2` (compleción) sobre `8493589d` (rama `feature/ctx-2-full-capacity-models`).
 - Sin publicar, sin empaquetar, sin sustituir instalaciones; CTX-1 RC1 y música offline intactos. Detenido para tu revisión.
