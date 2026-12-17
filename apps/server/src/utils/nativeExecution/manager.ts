@@ -3,8 +3,10 @@ import { constants } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { z } from "zod";
-import { access, createReadStream, createWriteStream, mkdir, readFile, readdir, realpath, stat, writeAtomic } from "@toonflow/file";
+import { access, createReadStream, createWriteStream, lstat, mkdir, readFile, readdir, realpath, stat, writeAtomic } from "@toonflow/file";
 import conf from "@/utils/conf";
+import { getRuntimePlatform } from "@/lib/platform";
+import { currentIdentity } from "@/utils/multiTenant/context";
 import { isWithin } from "@/utils/workspace/files";
 import type { NativeExecContext, NativeExecJobView, NativeExecMode, NativeExecRequest } from "@toonflow/tools-scaffold/runtime";
 
@@ -39,6 +41,9 @@ export type NativeExecutionPolicy = z.infer<typeof nativeExecutionPolicySchema>;
 const secretKeyPattern = /key|token|secret|password|passwd|credential|cookie|authorization|session/i;
 // ACT: variables que controlan loader/resolución/lanzador; nunca aceptadas desde el agente.
 const launcherControlledPattern = /^(PATH|HOME|TMPDIR|SHELL|LD_|DYLD_|BUBBLEWRAP_|_)/i;
+// ACT (NEX-1b): variables de comunicación del lanzador systemd/host. Solo viven
+// en el entorno del proceso lanzador; jamás en la app dentro de Native Workspace.
+const launcherCommPattern = /^(DBUS_SESSION_BUS_ADDRESS|XDG_RUNTIME_DIR|WAYLAND_DISPLAY|XAUTHORITY)$/;
 const maxLogBytes = 32 * 1024 * 1024;
 const maxJobsKept = 200;
 const tailLimit = 32 * 1024;
@@ -50,9 +55,38 @@ export function readNativeExecutionPolicy(): NativeExecutionPolicy {
   return parsed.success ? parsed.data : nativeExecutionPolicySchema.parse({});
 }
 
+function canonicalPolicy(policy: NativeExecutionPolicy): string {
+  const sortDeep = (value: unknown): unknown => {
+    if (Array.isArray(value)) return value.map(sortDeep);
+    if (value && typeof value === "object") return Object.fromEntries(Object.entries(value).sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => [k, sortDeep(v)]));
+    return value;
+  };
+  return JSON.stringify(sortDeep(policy));
+}
+
 function assertUnprivilegedUser() {
   const euid = typeof process.geteuid === "function" ? process.geteuid() : undefined;
   if (euid === 0) throw new Error("原生执行拒绝以 root 身份运行：请使用普通系统用户启动 ToonFlow");
+}
+
+// ACT (NEX-1b): autorización local POSITIVA del propietario/sesión. La ausencia
+// de multi-tenancy/gateway/root no basta: se exige una señal afirmativa que el
+// agente no puede fabricar — el host de escritorio registrado por la propia app
+// (setRuntimeHost("desktop")) o la variable de proceso que solo el propietario
+// fija al lanzar el servidor (mismo precedente que TOONFLOW_GFLOW_MUSIC_AUTHORIZED).
+// Una sesión multi-tenant de rol "user" jamás cuenta como autorización local.
+export function hasPositiveLocalOwnerAuthorization(): boolean {
+  const identity = currentIdentity();
+  if (identity && identity.role === "user") return false;
+  if ((conf.get("settings", {}) as Record<string, unknown>).multiTenantEnabled === true) return false;
+  if (getRuntimePlatform().desktop) return true;
+  return process.env.TOONFLOW_NATIVE_EXECUTION_OWNER === "1";
+}
+
+function assertPositiveLocalOwnerAuthorization() {
+  if (!hasPositiveLocalOwnerAuthorization()) {
+    throw new Error("缺少正面的本地所有者授权：原生执行仅允许由所有者通过桌面应用启动的本地会话，或以 TOONFLOW_NATIVE_EXECUTION_OWNER=1 启动服务器；无多租户/无 gateway 本身不构成授权");
+  }
 }
 
 type ExecutableKind = "system" | "userHome" | "project" | "external";
@@ -64,6 +98,7 @@ interface ResolvedExecutable {
 }
 
 interface RunningJob {
+  jobId: string;
   child: ChildProcess;
   scopeUnit?: string;
   logStream: ReturnType<typeof createWriteStream>;
@@ -109,7 +144,7 @@ class NativeExecutionManager {
     } catch { /* primer arranque: aún no hay jobs persistidos */ }
     if (!this.shutdownHooked) {
       this.shutdownHooked = true;
-      const killAll = () => { for (const run of this.running.values()) this.killTree(run, "SIGTERM"); };
+      const killAll = () => { for (const run of this.running.values()) void this.terminateJob(run.jobId, run, "SIGTERM"); };
       process.once("SIGTERM", killAll);
       process.once("SIGINT", killAll);
     }
@@ -256,21 +291,33 @@ class NativeExecutionManager {
     return { path: candidate, kind: this.classifyExecutable(workspaceReal, candidate) };
   }
 
-  private executableAuthorized(policy: NativeExecutionPolicy, workspace: string, command: string, resolved: ResolvedExecutable): boolean {
+  // ACT (NEX-1b): ninguna coincidencia nominal elude la clasificación de la ruta
+  // real. Se autoriza por: (a) ruta real exacta (entrada absoluta comparada tras
+  // realpath), (b) basename SOLO para toolchain del sistema ya clasificada,
+  // (c) ruta del proyecto resuelta contra el workspace real del grant,
+  // (d) allowAllExecutables explícito del propietario para ese proyecto.
+  private async executableAuthorized(policy: NativeExecutionPolicy, workspace: string, resolved: ResolvedExecutable): Promise<boolean> {
     const grant = policy.projectGrants[workspace];
-    const absoluteHit = (entries: string[] | undefined) => (entries ?? []).some(entry =>
-      entry === resolved.path || entry === command || (isAbsolute(entry) && resolve(entry) === resolved.path));
-    if (absoluteHit(policy.trustedExecutables) || absoluteHit(grant?.executables)) return true;
-    // ACT: basename solo autoriza toolchain del sistema. Un basename jamás
-    // autoriza binarios del proyecto ni del HOME (identidad ≠ nombre).
-    const basenameHit = (entries: string[] | undefined) => resolved.kind === "system" && (entries ?? []).some(entry => !isAbsolute(entry) && !entry.includes("/") && entry === (command.split("/").pop() ?? command));
-    if (basenameHit(policy.trustedExecutables) && resolved.kind === "system") return true;
+    const absoluteHit = async (entries: string[] | undefined) => {
+      for (const entry of entries ?? []) {
+        if (!isAbsolute(entry)) continue;
+        try { if (await realpath(entry) === resolved.path) return true; } catch { /* entrada inexistente */ }
+      }
+      return false;
+    };
+    if (await absoluteHit(policy.trustedExecutables) || await absoluteHit(grant?.executables)) return true;
+    const base = resolved.path.split("/").pop() ?? resolved.path;
+    const bareHit = (entries: string[] | undefined) => resolved.kind === "system" && (entries ?? []).some(entry => !isAbsolute(entry) && !entry.includes("/") && entry === base);
+    if (bareHit(policy.trustedExecutables) || bareHit(grant?.executables)) return true;
+    if (resolved.kind === "project") {
+      for (const entry of grant?.executables ?? []) {
+        if (isAbsolute(entry)) continue;
+        const absolute = resolve(workspace, entry);
+        if (absolute === resolved.path) return true;
+        try { if (await realpath(absolute) === resolved.path) return true; } catch { /* inexistente */ }
+      }
+    }
     if (grant?.allowAllExecutables) return true;
-    // Proyecto: las entradas del grant pueden ser rutas relativas al workspace.
-    if (resolved.kind === "project" && (grant?.executables ?? []).some(entry => {
-      const absolute = isAbsolute(entry) ? resolve(entry) : resolve(workspace, entry);
-      return absolute === resolved.path || (dirname(absolute) === resolved.path && command === entry);
-    })) return true;
     return false;
   }
 
@@ -291,13 +338,20 @@ class NativeExecutionManager {
       // ACT: Trusted Host tampoco hereda el entorno del servidor; solo claves
       // listadas por el propietario cruzan (y nunca las de aspecto secreto).
       for (const key of policy.envPassthrough) {
-        if (secretKeyPattern.test(key) || launcherControlledPattern.test(key)) continue;
+        if (launcherControlledPattern.test(key)) continue;
+        // ACT: DBUS_SESSION_BUS_ADDRESS contiene "session" pero no es un secreto;
+        // si el propietario lo lista explícitamente, cruza como variable de launcher.
+        if (secretKeyPattern.test(key) && !launcherCommPattern.test(key)) continue;
         if (process.env[key] !== undefined) env[key] = process.env[key];
       }
     }
     for (const [key, value] of Object.entries(extra ?? {})) {
-      if (secretKeyPattern.test(key)) throw new Error(`拒绝将疑似密钥的环境变量 ${key} 传入执行环境；请由所有者通过 envPassthrough 显式配置`);
       if (launcherControlledPattern.test(key)) throw new Error(`环境变量 ${key} 由启动器控制，不接受 Agent 覆盖（PATH/HOME/TMPDIR 与 loader 变量由宿主固定）`);
+      if (launcherCommPattern.test(key)) {
+        if (mode === "nativeWorkspace") throw new Error(`环境变量 ${key} 是启动器通信变量，不进入 Native Workspace 应用环境`);
+      } else if (secretKeyPattern.test(key)) {
+        throw new Error(`拒绝将疑似密钥的环境变量 ${key} 传入执行环境；请由所有者通过 envPassthrough 显式配置`);
+      }
       env[key] = value;
     }
     // Las críticas del lanzador se fijan siempre DESPUÉS de la entrada del agente.
@@ -305,6 +359,9 @@ class NativeExecutionManager {
       env.PATH = "/usr/local/bin:/usr/bin:/bin";
       env.HOME = join(workspace, ".toonflow", "nativeHome");
       env.TMPDIR = "/tmp";
+      // Defensa en profundidad: ninguna variable de comunicación del lanzador
+      // (DBUS/XDG/Wayland) existe en el entorno de la aplicación aislada.
+      for (const key of Object.keys(env)) if (launcherCommPattern.test(key)) delete env[key];
     } else {
       env.PATH = process.env.PATH || "/usr/local/bin:/usr/bin:/bin";
       env.HOME = process.env.HOME || homedir();
@@ -327,7 +384,7 @@ class NativeExecutionManager {
       args = ["-lc", request.shellScript];
     } else {
       resolved = await this.resolveExecutable(policy, workspace, workspaceReal, mode, request.command!);
-      if (!this.executableAuthorized(policy, workspace, request.command!, resolved)) {
+      if (!(await this.executableAuthorized(policy, workspace, resolved))) {
         throw new Error(`可执行文件 ${resolved.path}（${resolved.kind}）未获授权：basename 仅对系统工具链有效；请在设置 > 原生执行中按完整路径加入 trustedExecutables，或为项目 ${workspace} 授予该路径`);
       }
       file = resolved.path;
@@ -385,30 +442,83 @@ class NativeExecutionManager {
     return found;
   }
 
-  private stopScope(unit: string) {
-    // ACT: la sesión D-Bus del usuario es del host (nunca del agente); sin ella systemctl no puede parar la unidad.
+  // ACT: sesión D-Bus del host (nunca del agente) para hablar con systemd --user.
+  private hostSessionEnv(): Record<string, string> {
     const env: Record<string, string> = { PATH: "/usr/bin:/bin" };
     if (process.env.DBUS_SESSION_BUS_ADDRESS) env.DBUS_SESSION_BUS_ADDRESS = process.env.DBUS_SESSION_BUS_ADDRESS;
     if (process.env.XDG_RUNTIME_DIR) env.XDG_RUNTIME_DIR = process.env.XDG_RUNTIME_DIR;
-    const child = spawn("/usr/bin/systemctl", ["--user", "stop", `${unit}.scope`], { env, windowsHide: true, detached: true, stdio: "ignore" });
-    child.on("error", () => undefined);
-    child.unref();
+    return env;
   }
 
-  private killTree(job: RunningJob, signal: NodeJS.Signals) {
-    const pid = job.child.pid;
-    // ACT: con scope de systemd, parar la unidad mata el cgroup completo,
-    // incluidos descendientes huérfanos/setsid que ya perdieron su cadena ppid.
-    if (job.scopeUnit && signal === "SIGTERM") this.stopScope(job.scopeUnit);
+  private runSystemctl(args: string[]): Promise<{ code: number | null; stdout: string }> {
+    return new Promise(resolvePromise => {
+      const child = spawn("/usr/bin/systemctl", ["--user", ...args], { env: this.hostSessionEnv(), windowsHide: true, stdio: ["ignore", "pipe", "ignore"] });
+      let stdout = "";
+      const timer = setTimeout(() => { child.kill("SIGKILL"); resolvePromise({ code: null, stdout }); }, 10000);
+      child.stdout?.on("data", chunk => { stdout += String(chunk); });
+      child.on("error", () => { clearTimeout(timer); resolvePromise({ code: null, stdout }); });
+      child.on("close", code => { clearTimeout(timer); resolvePromise({ code, stdout }); });
+    });
+  }
+
+  private scopeCgroupPaths = new Map<string, string>();
+
+  /** true = cgroup vacío; false = aún con procesos; undefined = no se pudo comprobar. */
+  private async scopeEmpty(unit: string): Promise<boolean | undefined> {
+    let cgroupPath = this.scopeCgroupPaths.get(unit);
+    if (!cgroupPath) {
+      const shown = await this.runSystemctl(["show", `${unit}.scope`, "--property=ControlGroup", "--value"]);
+      cgroupPath = shown.stdout.trim().split("\n")[0]?.trim();
+      if (!cgroupPath || shown.code !== 0) return undefined;
+      this.scopeCgroupPaths.set(unit, cgroupPath);
+    }
+    try {
+      const procs = await readFile(join("/sys/fs/cgroup", cgroupPath, "cgroup.procs"), "utf8");
+      return procs.trim().length === 0;
+    } catch { return undefined; }
+  }
+
+  private async waitScopeEmpty(unit: string, timeoutMs: number): Promise<boolean> {
+    const deadline = Date.now() + timeoutMs;
+    for (;;) {
+      const empty = await this.scopeEmpty(unit);
+      if (empty !== false) return empty === true;
+      if (Date.now() >= deadline) return false;
+      await new Promise(resolvePromise => setTimeout(resolvePromise, 150));
+    }
+  }
+
+  /**
+   * ACT (NEX-1b): terminación ÚNICA para cancelación, timeout y shutdown.
+   * Con scope: para la unidad y CONFIRMA el cgroup vacío antes de concluir;
+   * si no vacía, escala a SIGKILL sobre la unidad. Sin scope: grupo + árbol.
+   * Guarda de membresía: si el job ya salió (running ya no lo contiene), no se
+   * señala ningún pid — los pids pudieron reutilizarse por otros procesos.
+   */
+  private async terminateJob(jobId: string, running: RunningJob, signal: NodeJS.Signals): Promise<void> {
+    if (this.running.get(jobId) !== running) return;
+    if (running.scopeUnit) {
+      if (signal === "SIGKILL") await this.runSystemctl(["kill", "--signal=SIGKILL", `${running.scopeUnit}.scope`]);
+      else await this.runSystemctl(["stop", `${running.scopeUnit}.scope`]);
+      let empty = await this.waitScopeEmpty(running.scopeUnit, 3000);
+      if (!empty) {
+        await this.runSystemctl(["kill", "--signal=SIGKILL", `${running.scopeUnit}.scope`]);
+        empty = await this.waitScopeEmpty(running.scopeUnit, 2000);
+      }
+      if (this.running.get(jobId) !== running) return;
+      if (empty) return;
+      // Scope no confirmable: respaldo por grupo/árbol solo si sigue siendo nuestro.
+    }
+    if (this.running.get(jobId) !== running) return;
+    const pid = running.child.pid;
     if (pid) {
       try { process.kill(-pid, signal); } catch { /* grupo ya disuelto */ }
-      // Descendientes que aún cuelgan del árbol antes de reparentarse.
-      void this.descendants(pid).then(descendants => {
-        for (const childPid of descendants) {
-          try { process.kill(childPid, signal); } catch { /* ya terminado */ }
-        }
-      }).catch(() => undefined);
-      try { job.child.kill(signal); } catch { /* ya terminado */ }
+      const descendants = await this.descendants(pid).catch(() => [] as number[]);
+      if (this.running.get(jobId) !== running) return;
+      for (const childPid of descendants) {
+        try { process.kill(childPid, signal); } catch { /* ya terminado */ }
+      }
+      try { running.child.kill(signal); } catch { /* ya terminado */ }
     }
   }
 
@@ -451,7 +561,7 @@ class NativeExecutionManager {
       env: spawnEnv, detached: true, windowsHide: true, stdio: ["pipe", "pipe", "pipe"],
     });
     child.stdin?.on("error", () => { /* stdin cerrado por el hijo: no es error del job */ });
-    const running: RunningJob = { child, scopeUnit, logStream, stdoutTail: "", stderrTail: "", cancelRequested: false, logBytes: 0 };
+    const running: RunningJob = { jobId: id, child, scopeUnit, logStream, stdoutTail: "", stderrTail: "", cancelRequested: false, logBytes: 0 };
     this.running.set(id, running);
     job.status = "running";
     job.pid = child.pid;
@@ -473,7 +583,7 @@ class NativeExecutionManager {
     if (request.timeoutMs && request.timeoutMs > 0) {
       running.timeout = setTimeout(() => {
         job.error = `执行超过 ${request.timeoutMs} ms，已终止`;
-        this.killTree(running, "SIGKILL");
+        void this.terminateJob(id, running, "SIGKILL");
       }, request.timeoutMs);
       running.timeout.unref?.();
     }
@@ -574,11 +684,13 @@ class NativeExecutionManager {
   private async prepare(workspace: string, request: NativeExecRequest, signal?: AbortSignal): Promise<{ policy: NativeExecutionPolicy; job: NativeExecJobView }> {
     await this.ensureLoaded();
     assertUnprivilegedUser();
+    assertPositiveLocalOwnerAuthorization();
     signal?.throwIfAborted();
     if ((conf.get("settings", {}) as Record<string, unknown>).multiTenantEnabled === true) {
       throw new Error("多租户模式不允许原生执行；Native Execution 仅限本地单用户工作站");
     }
     let policy = readNativeExecutionPolicy();
+    const policySnapshot = canonicalPolicy(policy);
     if (!policy.enabled) throw new Error("原生执行未启用：请在设置 > 原生执行中由所有者开启 Native Execution");
     if (request.shellScript !== undefined && request.command !== undefined) {
       throw new Error("command/args 与 shellScript 不能同时使用；结构化执行优先，仅在明确需要 shell 时使用 shellScript");
@@ -594,16 +706,39 @@ class NativeExecutionManager {
     if (!isWithin(workspaceReal, cwdReal)) throw new Error(`cwd 必须位于工作区内（按真实路径校验）：${request.cwd}`);
     signal?.throwIfAborted();
     const appEnv = this.buildAppEnv(policy, mode, workspace, request.env);
-    if (mode === "nativeWorkspace") await mkdir(appEnv.HOME, { recursive: true });
+    if (mode === "nativeWorkspace") {
+      // ACT (NEX-1b): validar contención real del HOME del proyecto ANTES de crear
+      // directorios — un .toonflow symlink fuera del workspace se rechaza.
+      const homeParent = join(workspaceReal, ".toonflow");
+      try {
+        const parentStat = await lstat(homeParent);
+        if (parentStat.isSymbolicLink() && !isWithin(workspaceReal, await realpath(homeParent))) {
+          throw new Error(`项目 HOME 父路径逃逸出工作区：${homeParent}`);
+        }
+      } catch (error) {
+        if (error instanceof Error && error.message.includes("逃逸")) throw error;
+        /* .toonflow aún no existe: se crea dentro, validado abajo */
+      }
+      await mkdir(appEnv.HOME, { recursive: true });
+      const homeReal = await realpath(appEnv.HOME);
+      if (!isWithin(workspaceReal, homeReal)) throw new Error(`项目 HOME 逃逸出工作区：${appEnv.HOME}`);
+    }
     const networkAllowed = mode === "nativeWorkspace" && request.allowNetwork === true && (policy.allowNetwork || policy.projectGrants[workspace]?.allowNetwork === true);
     const command = await this.buildCommand(policy, workspace, workspaceReal, mode, cwdReal, request, appEnv, networkAllowed);
     signal?.throwIfAborted();
-    // ACT: relectura y reautorización inmediatamente antes de crear el proceso:
-    // si la política cambió durante la preparación (sondas/awaits), no se lanza.
+    // ACT (NEX-1b): revalidación completa inmediatamente antes del lanzamiento.
+    // El perfil ya construido (red, binds, modo, ejecutable, entorno) depende de
+    // la política leída al inicio; si CUALQUIER campo cambió durante las sondas
+    // (red/binds/modo/ejecutables/env/grants), se rechaza en vez de lanzar un
+    // perfil obsoleto. La autorización positiva local también se re-verifica.
+    assertPositiveLocalOwnerAuthorization();
     policy = readNativeExecutionPolicy();
+    if (canonicalPolicy(policy) !== policySnapshot) {
+      throw new Error("原生执行策略在准备期间已变更（网络/绑定/模式/可执行文件/环境授权），拒绝按旧配置启动；请重试");
+    }
     if (!policy.enabled) throw new Error("原生执行策略已变更（已禁用），取消本次执行");
     if (mode === "trustedHost" && !policy.trustedHostEnabled) throw new Error("原生执行策略已变更（Trusted Host 已禁用），取消本次执行");
-    if (command.resolved && !this.executableAuthorized(policy, workspace, request.command!, command.resolved)) {
+    if (command.resolved && !(await this.executableAuthorized(policy, workspace, command.resolved))) {
       throw new Error(`可执行文件 ${command.resolved.path} 的授权已变更，取消本次执行`);
     }
     if (request.shellScript !== undefined && !(policy.allowShell || policy.projectGrants[workspace]?.allowShell === true)) {
@@ -689,8 +824,8 @@ class NativeExecutionManager {
       throw new Error(`任务 ${jobId} 不在本进程中运行（当前状态 ${job.status}），无法取消；若状态为 interrupted，其结果未知，不会自动重跑`);
     }
     running.cancelRequested = true;
-    this.killTree(running, "SIGTERM");
-    running.killTimer = setTimeout(() => this.killTree(running, "SIGKILL"), 3000);
+    void this.terminateJob(jobId, running, "SIGTERM");
+    running.killTimer = setTimeout(() => { void this.terminateJob(jobId, running, "SIGKILL"); }, 3000);
     running.killTimer.unref?.();
     return this.view(job);
   }
@@ -709,10 +844,21 @@ class NativeExecutionManager {
   }
 
   async shutdown() {
+    // ACT (NEX-1b): misma terminación unificada que cancelación/timeout;
+    // se espera a que cada scope confirme el cgroup vacío (con tope global).
     const running = [...this.running.values()];
-    for (const run of running) { run.cancelRequested = true; this.killTree(run, "SIGTERM"); }
-    await new Promise(resolvePromise => setTimeout(resolvePromise, 800));
-    for (const run of running) this.killTree(run, "SIGKILL");
+    for (const run of running) run.cancelRequested = true;
+    await Promise.race([
+      Promise.allSettled(running.map(run => this.terminateJob(run.jobId, run, "SIGTERM"))),
+      new Promise(resolvePromise => setTimeout(resolvePromise, 5000)),
+    ]);
+    const stillRunning = running.filter(run => this.running.get(run.jobId) === run);
+    if (stillRunning.length) {
+      await Promise.race([
+        Promise.allSettled(stillRunning.map(run => this.terminateJob(run.jobId, run, "SIGKILL"))),
+        new Promise(resolvePromise => setTimeout(resolvePromise, 3000)),
+      ]);
+    }
   }
 
   context(workspace: string): NativeExecContext {
