@@ -97,7 +97,7 @@ export function elevenLabsMcpReadiness(state: ElevenLabsMcpRouteState, voicesVer
   if (!state.grantedScopes.split(/\s+/).filter(Boolean).includes(REQUIRED_SCOPE)) {
     return { readiness: "locked", readinessReason: `Scope insuficiente: la sesión concede «${state.grantedScopes || "ninguno"}» y esta ruta requiere ${REQUIRED_SCOPE}. Re-autentícate con ese scope explícito; no se amplía automáticamente.` };
   }
-  if (state.exposureOff) return { readiness: "locked", readinessReason: "Exposición desactivada en el conector MCP: actívala y autoriza las herramientas mínimas (descubrir voces, generar voz y consultar el estado); el login por sí solo no expone nada." };
+  if (state.exposureOff) return { readiness: "locked", readinessReason: `Exposición desactivada en el conector MCP: actívala y autoriza exactamente ${LIST_VOICES_TOOL}, ${GENERATE_SPEECH_TOOL} y ${RUN_STATUS_TOOL} (y ${GENERATE_SPEECH_TOOL} también en el tier de operación); el login por sí solo no expone nada.` };
   const missingAccess = [GENERATE_SPEECH_TOOL, RUN_STATUS_TOOL].filter(name => !state.accessAuthorized.includes(name));
   if (missingAccess.length) {
     return { readiness: "locked", readinessReason: `Herramientas no autorizadas: faltan ${missingAccess.join(", ")} en la allowlist del conector.` };
@@ -124,28 +124,37 @@ function payloadOf(result: Awaited<ReturnType<typeof callMcpTool>>): Record<stri
   return {};
 }
 
-interface McpVoice { title: string; voice: string; category?: string; labels?: Record<string, string> }
+export interface McpVoice { title: string; voice: string; category?: string; language?: string }
 const voicesCache = new Map<string, { at: number; value: { voices: McpVoice[]; hasMore: boolean; nextCursor?: string; totalCount?: number } }>();
 
-export async function searchElevenLabsMcpVoices(options: { search?: string; languages?: string[]; pageSize?: number; cursor?: string; signal?: AbortSignal; connectorId?: string } = {}): Promise<{ voices: McpVoice[]; hasMore: boolean; nextCursor?: string; totalCount?: number }> {
+const mcpVoiceCategories = ["professional", "famous", "high_quality"] as const;
+
+export async function searchElevenLabsMcpVoices(options: { search?: string; languages?: string[]; voiceCategory?: string; pageSize?: number; cursor?: string; signal?: AbortSignal; connectorId?: string } = {}): Promise<{ voices: McpVoice[]; hasMore: boolean; nextCursor?: string; totalCount?: number }> {
   const state = await getElevenLabsMcpRouteState(options.connectorId);
   const server = state.server;
   if (!server) fail("Sin conector MCP de ElevenLabs configurado", 400);
+  const voiceCategory = options.voiceCategory && (mcpVoiceCategories as readonly string[]).includes(options.voiceCategory) ? options.voiceCategory : undefined;
   const cacheKey = createHash("sha256").update(JSON.stringify([
-    server!.id, state.grantedScopes, state.exposureOff, state.accessAuthorized, options.search ?? "", options.languages ?? [], options.pageSize ?? 100, options.cursor ?? "",
+    server!.id, state.grantedScopes, state.exposureOff, state.accessAuthorized, options.search ?? "", options.languages ?? [], voiceCategory ?? "", options.pageSize ?? 100, options.cursor ?? "",
   ])).digest("hex");
   const cached = voicesCache.get(cacheKey);
   if (cached && Date.now() - cached.at < 5 * 60_000) return cached.value;
   const payload = payloadOf(await callMcpTool(server!.id, LIST_VOICES_TOOL, {
     ...(options.search ? { search: options.search } : {}),
     ...(options.languages?.length ? { languages: options.languages } : {}),
+    ...(voiceCategory ? { voice_category: voiceCategory } : {}),
     page_size: Math.min(Math.max(options.pageSize ?? 100, 1), 100),
     ...(options.cursor ? { cursor: options.cursor } : {}),
   }, options.signal));
-  const voices = (Array.isArray(payload.voices) ? payload.voices : []).flatMap(item => {
+  const voices: McpVoice[] = (Array.isArray(payload.voices) ? payload.voices : []).flatMap(item => {
     const voice = record(item);
+    const labels = record(voice.labels);
     return typeof voice.voice_id === "string" && typeof voice.name === "string"
-      ? [{ title: voice.name, voice: voice.voice_id, category: typeof voice.category === "string" ? voice.category : undefined, labels: record(voice.labels) as Record<string, string> }]
+      ? [{
+          title: voice.name, voice: voice.voice_id,
+          category: typeof voice.category === "string" ? voice.category : undefined,
+          language: typeof labels.language === "string" ? labels.language : undefined,
+        }]
       : [];
   });
   const value = {
@@ -167,7 +176,21 @@ export async function listElevenLabsMcpMediaModels(connectorIdOverride?: string)
     && (!state.grantedScopes || state.grantedScopes.split(/\s+/).includes(REQUIRED_SCOPE));
   if (canDiscover) {
     try {
-      voices = (await searchElevenLabsMcpVoices({ connectorId: state.server.id })).voices;
+      // ACT (MCP-MEDIA-2a §3): el catálogo inicial sigue páginas hasta 300
+      // voces; el resto se alcanza con la búsqueda paginada del nodo (ruta
+      // elevenLabsMcpVoices), nunca queda limitado a la primera página.
+      const seen = new Set<string>();
+      let cursor: string | undefined;
+      for (let page = 0; page < 3; page++) {
+        const result = await searchElevenLabsMcpVoices({ connectorId: state.server.id, cursor });
+        for (const voice of result.voices) {
+          if (seen.has(voice.voice)) continue;
+          seen.add(voice.voice);
+          voices.push(voice);
+        }
+        if (!result.hasMore || !result.nextCursor) break;
+        cursor = result.nextCursor;
+      }
       voicesVerified = true;
     } catch { /* el estado de readiness lo refleja, nunca se inventan voces */ }
   }
@@ -182,13 +205,13 @@ export async function listElevenLabsMcpMediaModels(connectorIdOverride?: string)
     readiness,
     readinessReason,
     rules: model.rules.map(rule => rule.field === "voice" && voices.length
-      ? { ...rule, options: voices.map(voice => ({ label: voice.title, value: voice.voice })) }
+      ? { ...rule, options: voices.map(voice => ({ label: [voice.title, voice.category, voice.language].filter(Boolean).join(" · "), value: voice.voice })) }
       : rule),
-    voices: voices.map(voice => ({ title: voice.title, voice: voice.voice })),
+    voices: voices.map(voice => ({ title: voice.title, voice: voice.voice, category: voice.category, language: voice.language })),
   })) as MediaModel[];
 }
 
-export interface ElevenLabsMcpEstimate { credits: number; priceCents?: number; currency: string; estimatedRuntimeSeconds?: number }
+export interface ElevenLabsMcpEstimate { credits: number; priceCents?: number; currency: string; estimatedRuntimeSeconds?: number; flowId?: string }
 
 export async function estimateElevenLabsMcpSpeech(input: { modelId: string; voiceId: string; text: string; signal?: AbortSignal; connectorId?: string }): Promise<ElevenLabsMcpEstimate> {
   const state = await getElevenLabsMcpRouteState(input.connectorId);
@@ -215,6 +238,9 @@ export async function estimateElevenLabsMcpSpeech(input: { modelId: string; voic
     priceCents: typeof estimate.price_cents === "number" ? estimate.price_cents : undefined,
     currency: typeof estimate.currency === "string" && estimate.currency ? estimate.currency : "credits",
     estimatedRuntimeSeconds: typeof estimate.estimated_runtime_seconds === "number" ? estimate.estimated_runtime_seconds : undefined,
+    // ACT (MCP-MEDIA-2a): la estimación crea un flow esqueleto; se reutiliza en
+    // la llamada real («pass the same flow_id») en vez de crear otro.
+    flowId: typeof payload.flow_id === "string" && payload.flow_id ? payload.flow_id : undefined,
   };
 }
 
@@ -371,7 +397,20 @@ export function createElevenLabsMcpRuntimeProvider(
     ffmpeg: async () => fail("ElevenLabs MCP no usa FFmpeg"),
     terminal: async () => fail("ElevenLabs MCP no permite terminal genérica", 403),
   };
-  const remember = async (data: Record<string, unknown>) => { await saveTaskData?.(data as ProviderTaskData).catch(() => undefined); };
+  // ACT (MCP-MEDIA-2a, lección GF-MUS-4b): persistir NO es best-effort. Si el
+  // checkpoint no se guarda, resumeTask perdería el trabajo remoto y un
+  // reintento podría cobrar dos veces. Se reintenta una vez y después se
+  // falla con la identidad remota incluida en el mensaje.
+  const remember = async (data: Record<string, unknown>) => {
+    if (!saveTaskData) return;
+    try { await saveTaskData(data as ProviderTaskData); return; }
+    catch { /* un reintento inmediato antes de declarar el fallo */ }
+    try { await saveTaskData(data as ProviderTaskData); }
+    catch (cause) {
+      const ids = [data.elevenLabsMcpFlowId, ...(Array.isArray(data.elevenLabsMcpSessionIds) ? data.elevenLabsMcpSessionIds : [])].filter(Boolean).join(", ");
+      fail(`No se pudo persistir el estado de la tarea MCP ElevenLabs (etapa ${String(data.elevenLabsMcpStage ?? "?")}): ${cause instanceof Error ? cause.message : String(cause)}${ids ? `; flow_id/session_ids=${ids}` : ""}. No reenvíes la generación sin revisar el trabajo remoto`, 502);
+    }
+  };
   const resolveConnector = async () => {
     const state = await getElevenLabsMcpRouteState(connectorIdOverride);
     if (!state.server) fail("Sin conector MCP de ElevenLabs configurado: añade el servidor MCP OAuth en Ajustes", 400);
@@ -471,11 +510,12 @@ export function createElevenLabsMcpRuntimeProvider(
       if (estimate.credits > maxCredits!) {
         fail(`Presupuesto MCP excedido antes de enviar: estimado ${estimate.credits} créditos > maxCredits ${maxCredits} para esta operación. La estimación no es el coste real final; ajusta el tope o divide el texto`, 402);
       }
-      await remember({ elevenLabsMcpStage: "estimated", elevenLabsMcpEstimatedCredits: estimate.credits, elevenLabsMcpMaxCredits: maxCredits, elevenLabsMcpVoiceId: voiceId, elevenLabsMcpModelId: request.model });
+      await remember({ elevenLabsMcpStage: "estimated", elevenLabsMcpEstimatedCredits: estimate.credits, elevenLabsMcpMaxCredits: maxCredits, elevenLabsMcpVoiceId: voiceId, elevenLabsMcpModelId: request.model, ...(estimate.flowId ? { elevenLabsMcpFlowId: estimate.flowId } : {}) });
       let started: Record<string, unknown>;
       try {
         started = payloadOf(await callMcpTool(state.server!.id, GENERATE_SPEECH_TOOL, {
           prompt: text, model_id: request.model, voice_id: voiceId, generations_count: 1,
+          ...(estimate.flowId ? { flow_id: estimate.flowId } : {}),
         }, signal));
       } catch (cause) {
         if (signal?.aborted) {
