@@ -4628,5 +4628,12 @@
   "Windows 更新": "Windows updates",
   "Windows 通知": "Windows notifications",
   "逐帧拉片": "Frame-by-frame breakdown",
-  "从视频或视频生成节点可一键创建并自动连线，默认不在添加节点菜单显示，可在「节点菜单管理」中开启。默认本地提取关键帧、片段和原音轨，开启 AI 后可逐镜头分析并总结全片。": "Create and connect it in one click from a video or video generation node. It is hidden from the Add node menu by default; turn it on in \"Node menu management\". It extracts keyframes, clips, and the original audio track locally by default. Turn on AI for per-shot analysis and a video summary."
+  "从视频或视频生成节点可一键创建并自动连线，默认不在添加节点菜单显示，可在「节点菜单管理」中开启。默认本地提取关键帧、片段和原音轨，开启 AI 后可逐镜头分析并总结全片。": "Create and connect it in one click from a video or video generation node. It is hidden from the Add node menu by default; turn it on in \"Node menu management\". It extracts keyframes, clips, and the original audio track locally by default. Turn on AI for per-shot analysis and a video summary.",
+  "剩余容量": "Remaining capacity",
+  "剩余容量（估算）": "Remaining capacity (estimated)",
+  "自动压缩阈值（估算）": "Auto-compaction threshold (estimated)",
+  "下一操作模型": "Model for next operation",
+  "所选模型窗口小于当前占用，请切换更大窗口的模型或先压缩": "The selected model window is smaller than the current usage; switch to a larger-window model or compact first",
+  "当前占用已超过自动压缩阈值": "Current usage exceeds the auto-compaction threshold",
+  "上次压缩": "Last compaction"
 }

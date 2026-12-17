@@ -63,6 +63,9 @@
       :contextUsage="contextUsage"
       :stats="stats"
       :contextWindow="contextWindow"
+      :selectedModelId="selectedModelChoice?.modelId"
+      :selectedContextWindow="selectedModelChoice?.contextWindow ?? 0"
+      :compactionReduction="compactionReduction"
       @submit="submitMessage"
       @compact="compactContext"
       @automations="openAutomations"
@@ -155,6 +158,19 @@ function openAutomations(timer: boolean, token?: string, prompt?: string, runTas
 }
 const selectedModelChoice = useNodeModelSelection(modelChoices, selectedModel);
 const contextWindow = computed(() => contextUsage.value?.contextWindow ?? selectedModelChoice.value?.contextWindow ?? 0);
+// ACT: CTX-1.6 — antes/despues de la ultima compactacion, solo cuando ambas cifras pertenecen al mismo modelo (comparables).
+const compactionReduction = ref<{ before: number; after: number }>();
+const compactionBefore = ref<{ tokens: number; key: string }>();
+function snapshotContextTokens() {
+  const usage = contextUsage.value;
+  return usage?.tokens != null ? { tokens: usage.tokens, key: `${usage.providerId ?? ""}/${usage.modelId ?? ""}` } : undefined;
+}
+function finalizeCompactionReduction() {
+  const before = compactionBefore.value;
+  compactionBefore.value = undefined;
+  const current = snapshotContextTokens();
+  if (before && current && current.key === before.key && current.tokens < before.tokens) compactionReduction.value = { before: before.tokens, after: current.tokens };
+}
 function showSteeringMessage(message: AgentQueuedMessage) {
   if (messages.value.some(item => item.role === "user" && (item.queueId === message.id || item.id === message.id))) return;
   const user = messages.value.findLast(item => item.role === "user");
@@ -198,7 +214,11 @@ function applyEvent(event: AgentEvent) {
       });
       if (event.startsTurn) stream.receive(event);
       break;
-    case "compaction": compacting.value = event.active; break;
+    case "compaction":
+      if (event.active) compactionBefore.value = snapshotContextTokens();
+      else if (compacting.value) finalizeCompactionReduction();
+      compacting.value = event.active;
+      break;
     case "queue": applyQueue(event); break;
     case "session":
       if (runId !== event.runId) {
@@ -213,7 +233,10 @@ function applyEvent(event: AgentEvent) {
       lastSessionRunId = event.runId;
       emit("session", event.file);
       break;
-    case "stats": stats.value = event.stats; contextUsage.value = event.contextUsage; break;
+    case "stats":
+      stats.value = event.stats; contextUsage.value = event.contextUsage;
+      if (!compacting.value) finalizeCompactionReduction();
+      break;
     default: stream.receive(event);
   }
 }
@@ -326,6 +349,7 @@ async function compactContext(tokenToClear?: string, instructions = "") {
   runId = requestRunId;
   busy.value = true;
   compacting.value = true;
+  compactionBefore.value = snapshotContextTokens();
   try {
     await refreshModelChoices(true, request.signal);
     request.signal.throwIfAborted();
@@ -353,6 +377,7 @@ async function compactContext(tokenToClear?: string, instructions = "") {
       runId = undefined;
       remoteRunning.value = false;
       compacting.value = false;
+      finalizeCompactionReduction();
     }
     busy.value = false;
     controller = undefined;

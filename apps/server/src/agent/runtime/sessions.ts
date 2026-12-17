@@ -16,6 +16,7 @@ import { thinkingLevels } from "@/lib/modelReasoning";
 import { translateMessage } from "@/lib/i18n";
 import { modelGateway } from "@/utils/multiTenant/gateway";
 import { isEnabled as isMultiTenantEnabled } from "@/utils/multiTenant/mode";
+import { agentCompactionSettings } from "@/agent/runtime/resources";
 
 export const agentAttachmentsSchema = z
   .array(
@@ -754,11 +755,21 @@ export function getAgentContext(history: SessionManager, contextWindow = 0, iden
     usageAnchored
       ? calculateContextTokens(usage!) + tailMessages.reduce((total, message) => total + estimateTokens(message), 0)
       : messages.reduce((total, message) => total + estimateTokens(message), 0);
+  // ACT: CTX-1.6 — el backend es la fuente de presupuestos: restante y umbral de compactacion automatica
+  // (ventana menos la reserva adaptativa de CTX-1.2) se calculan aqui; el frontend no introduce constantes.
+  let compactionThresholdTokens: number | undefined;
+  try {
+    compactionThresholdTokens = contextWindow - agentCompactionSettings(contextWindow, contextWindow).reserveTokens;
+  } catch {
+    compactionThresholdTokens = undefined;
+  }
   return {
     tokens, contextWindow, percent: (tokens / contextWindow) * 100,
     ...(identity?.providerId ? { providerId: identity.providerId } : {}),
     ...(identity?.modelId ? { modelId: identity.modelId } : {}),
     estimated: !usageAnchored || tailMessages.length > 0,
+    remainingTokens: Math.max(0, contextWindow - tokens),
+    ...(compactionThresholdTokens !== undefined ? { compactionThresholdTokens, ready: tokens <= compactionThresholdTokens } : {}),
   };
 }
 

@@ -20,6 +20,12 @@
           <span>{{ contextPercent.toFixed(1) }}%</span>
         </div>
         <el-progress :percentage="Math.min(100, contextPercent)" :color="contextColor" :showText="false" />
+        <div v-if="usage.remainingTokens !== undefined" class="contextTokens"><span>{{ usage.estimated ? "剩余容量（估算）" : "剩余容量" }}</span><span>{{ usage.remainingTokens.toLocaleString() }} tok</span></div>
+        <div v-if="usage.compactionThresholdTokens !== undefined" class="contextTokens"><span>自动压缩阈值（估算）</span><span>{{ usage.compactionThresholdTokens.toLocaleString() }} tok</span></div>
+        <div v-if="nextModelDiffers" class="contextTokens"><span>下一操作模型</span><span>{{ selectedModelId }}</span></div>
+        <p v-if="capacityWarning" class="contextWarning">所选模型窗口小于当前占用，请切换更大窗口的模型或先压缩</p>
+        <p v-else-if="usage.ready === false" class="contextWarning">当前占用已超过自动压缩阈值</p>
+        <div v-if="compactionReduction" class="contextTokens"><span>上次压缩</span><span>{{ compactionReduction.before.toLocaleString() }} → {{ compactionReduction.after.toLocaleString() }} tok</span></div>
       </template>
       <span v-else class="contextHint">{{ usage ? "等待下一次回复更新用量" : "尚无用量数据" }}</span>
       <div v-if="stats" class="contextStats">
@@ -38,9 +44,12 @@ import { computed } from "vue";
 import type { AgentContext, AgentStats } from "@toonflow/server/agent/types";
 import { touchScreen } from "@/lib/platform";
 
-const props = defineProps<{ usage?: AgentContext; stats?: AgentStats; contextWindow: number; disabled: boolean }>();
+const props = defineProps<{ usage?: AgentContext; stats?: AgentStats; contextWindow: number; disabled: boolean; selectedModelId?: string; selectedContextWindow?: number; compactionReduction?: { before: number; after: number } }>();
 const visible = defineModel<boolean>("visible", { default: false });
 const contextPercent = computed(() => props.contextWindow > 0 ? (props.usage?.tokens ?? 0) / props.contextWindow * 100 : 0);
+// ACT: CTX-1.6 — aviso solo informativo: nunca inicia operaciones; las cifras mostradas vienen del backend.
+const nextModelDiffers = computed(() => !!props.selectedModelId && !!props.usage?.modelId && props.selectedModelId !== props.usage.modelId);
+const capacityWarning = computed(() => (props.selectedContextWindow ?? 0) > 0 && props.usage?.tokens != null && props.usage.tokens > (props.selectedContextWindow ?? 0));
 const contextColor = computed(() => contextPercent.value >= 90 ? "var(--el-color-danger)" : contextPercent.value >= 75 ? "var(--el-color-warning)" : "var(--el-color-primary)");
 const inputTokens = computed(() => props.stats ? props.stats.tokens.input + props.stats.tokens.cacheRead + props.stats.tokens.cacheWrite : 0);
 </script>
@@ -76,6 +85,12 @@ const inputTokens = computed(() => props.stats ? props.stats.tokens.input + prop
 
     .contextHint {
       color: var(--el-text-color-secondary);
+      font-size: 12px;
+    }
+
+    .contextWarning {
+      margin: 0;
+      color: var(--el-color-warning);
       font-size: 12px;
     }
   }
