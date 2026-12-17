@@ -629,14 +629,33 @@ export async function getAgentSession(cwd: string, path: string) {
       : context.model;
   const provider = providerSchema.safeParse(getConfiguredProviders().find((item) => item?.id === model?.provider));
   const configuredModel = provider.success ? provider.data.models.find((item) => item.id === model?.modelId) : undefined;
-  // ACT: CTX-1.5 — en modo multiinquilino el proveedor local no contiene las rutas publicadas; se resuelven las capacidades vigentes por el gateway (solo lectura de configuracion: sin inferencia, reservas ni llamadas pagadas) y cualquier fallo degrada a sin datos de contexto.
-  let contextWindow = active?.session?.model?.contextWindow ?? (configuredModel && model ? getModelLimits(model.provider, configuredModel).contextWindow : 0);
-  if (!contextWindow && model && isMultiTenantEnabled()) {
+  // ACT: CTX-1.5 Gate F — ventana e identidad de contextUsage pertenecen siempre al mismo modelo: el de la
+  // sesion activa si la hay (operacion en curso, p. ej. compactacion con modelo alternativo; su identidad
+  // NO se persiste como modelo establecido) o el persistido en reposo. En MT las sesiones del proveedor
+  // virtual multiTenant se resuelven primero por el gateway autorizado (solo lectura de configuracion,
+  // sin inferencia ni reservas; la identidad upstream solo aporta la ventana y nunca se expone) y un
+  // fallo degrada a sin datos, sin recurrir a configuraciones locales.
+  const activeModel = active?.session?.model;
+  const usageIdentity = activeModel
+    ? { providerId: activeModel.provider, modelId: activeModel.id }
+    : model ? { providerId: model.provider, modelId: model.modelId } : undefined;
+  let contextWindow = activeModel?.contextWindow ?? 0;
+  if (!contextWindow && model && isMultiTenantEnabled() && model.provider === "multiTenant") {
     try {
       const execution = await modelGateway.resolve("text", model.provider, model.modelId);
       contextWindow = getModelLimits(execution.route.providerId, execution.upstream.model).contextWindow;
     } catch {
       contextWindow = 0;
+    }
+  } else if (!contextWindow && configuredModel && model) {
+    contextWindow = getModelLimits(model.provider, configuredModel).contextWindow;
+    if (!contextWindow && isMultiTenantEnabled()) {
+      try {
+        const execution = await modelGateway.resolve("text", model.provider, model.modelId);
+        contextWindow = getModelLimits(execution.route.providerId, execution.upstream.model).contextWindow;
+      } catch {
+        contextWindow = 0;
+      }
     }
   }
   const subAgents = new Map<string, AgentSubAgent>();
@@ -654,7 +673,7 @@ export async function getAgentSession(cwd: string, path: string) {
     goal: readAgentGoal(history, active),
     messages,
     stats: getAgentStats(history),
-    contextUsage: getAgentContext(history, contextWindow, model ? { providerId: model.provider, modelId: model.modelId } : undefined),
+    contextUsage: getAgentContext(history, contextWindow, usageIdentity),
     providerId: model?.provider,
     modelId: model?.modelId,
     thinkingLevel: reasoningSelection.success ? reasoningSelection.data.thinkingLevel ?? undefined : context.thinkingLevel,
@@ -722,16 +741,24 @@ export function getAgentContext(history: SessionManager, contextWindow = 0, iden
       Date.parse(entry.timestamp) >= (messages[usageIndex]?.timestamp ?? 0)
   );
   // ACT: 压缩后先按摘要与保留消息估算，首条新回复后再使用模型 usage。
-  const usageAnchored = Boolean(usage && usageIndex >= 0 && !deletedAfterReply);
+  // ACT: CTX-1.5 Gate F — el ancla de usage solo es exacta para el modelo que la genero: si la identidad
+  // objetivo es otro modelo (p. ej. compactar con modelo alternativo), o hay mensajes posteriores al ancla
+  // estimados por caracteres, el valor combinado se declara estimado.
+  const anchor = usageIndex >= 0 ? messages[usageIndex] : undefined;
+  const anchorCompatible = !anchor || anchor.role !== "assistant" || !identity
+    || ((!identity.providerId || !anchor.provider || anchor.provider === identity.providerId)
+      && (!identity.modelId || !anchor.model || anchor.model === identity.modelId));
+  const usageAnchored = Boolean(usage && usageIndex >= 0 && !deletedAfterReply && anchorCompatible);
+  const tailMessages = usageAnchored ? messages.slice(usageIndex + 1) : [];
   const tokens =
     usageAnchored
-      ? calculateContextTokens(usage!) + messages.slice(usageIndex + 1).reduce((total, message) => total + estimateTokens(message), 0)
+      ? calculateContextTokens(usage!) + tailMessages.reduce((total, message) => total + estimateTokens(message), 0)
       : messages.reduce((total, message) => total + estimateTokens(message), 0);
   return {
     tokens, contextWindow, percent: (tokens / contextWindow) * 100,
     ...(identity?.providerId ? { providerId: identity.providerId } : {}),
     ...(identity?.modelId ? { modelId: identity.modelId } : {}),
-    estimated: !usageAnchored,
+    estimated: !usageAnchored || tailMessages.length > 0,
   };
 }
 

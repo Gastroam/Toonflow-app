@@ -95,3 +95,16 @@ git diff --check    # OK (exit 0)
 - Diff CTX-1.5: `types.ts`, `sessions.ts`, `runtime/index.ts`, `conversation.vue`, `contextUsage.vue` (+33/−13) y este informe, sin commitear sobre `bac21d13`.
 - Sin cambios en canal, TrumanMap, skills/MCP, facturación, formato JSONL ni persistencia nueva; sin publicar/fusionar/desplegar.
 - Detenido en **Gate F**. No se inicia CTX-1.6 sin autorización explícita.
+
+## 8. Cierre Gate F (Parte A) — condiciones del propietario
+
+Candidato revisado: `9a7901ee6c432ba9bdb1ff8fd8e7dbcaa1192530`. Correcciones y evidencia adicional:
+
+1. **Misma-modelo en `getAgentSession`**: se calcula una única identidad de uso — la del modelo de la sesión activa si la hay (operación en curso), o el persistido en reposo — y ventana e identidad de `contextUsage` salen siempre de ella. El `providerId/modelId` de nivel superior sigue siendo el modelo establecido persistido (no cambia por compactar con otro modelo). Evidencia integrada (A1): durante una compactación en vuelo con `gpt-5.5` sobre sesión persistida `small-sim`, `contextUsage={gpt-5.5,128000,estimated:true}` y nivel superior `small-sim`; tras terminar, las stats vuelven a `small-sim/8192` y no hay `model_change` nuevo.
+2. **Identidad pública MT vs upstream**: en rutas MT la identidad reportada es siempre la pública (`multiTenant` + modelo público persistido); la identidad upstream (`route.providerId`/`upstream.model`) se usa solo internamente para resolver la ventana vía `getModelLimits` y nunca se expone. Evidencia: payload sin `relay-sim`/`gpt-5.5` ni secretos.
+3. **MT inactivo por gateway primero**: si el proveedor persistido es el virtual `multiTenant` y MT está activado, se resuelve por `modelGateway.resolve` antes que cualquier configuración local; un fallo degrada a sin datos. Evidencia: con un proveedor local señuelo de igual ID y ventana 999999, el resultado es la ventana real del gateway (128000), sin reservas ni cargos (wallet intacta).
+4. **Semántica de `estimated`**: ahora es `true` cuando (a) no hay ancla de usage, (b) el ancla pertenece a otro modelo que la identidad objetivo, (c) hay mensajes posteriores al ancla estimados por caracteres, o (d) hay borrado posterior a la respuesta. Solo es `false` con ancla compatible y sin cola. Evidencia: A4 (misma identidad → false), A4b (ancla + cola → true, 1059 tok), A4d (identidad distinta → true).
+5. **Reconciliación I01–I26**: la matriz §4 se mantiene con estas precisiones — I03 queda reforzado por A1 (integración real, no solo captura); I09 se corrige el umbral aritmético inicial (ocupación real 7 vs acumulado 26200, comportamiento correcto); I24 se acota al caso ancla compatible sin cola (A4b/A4d cubren los casos mixtos); I11/I15/I18 sin cambio. Ningún criterio autorizado queda sin evidencia ejecutada o inspección declarada como tal.
+6. **Pruebas adicionales ejecutadas**: 7 checks MT/gateway (decoy local, identidad pública, estimated mixto, sin cargos) y 5 checks de integración `run()`+HTTP simulado en vuelo (A1). Sin llamadas pagadas; sesiones y datos temporales fuera del repo.
+
+**Congelación:** commit independiente de cierre sobre `9a7901ee`; su SHA es la baseline registrada de CTX-1.6.

@@ -13,7 +13,8 @@
 | CTX-1.2 | Política adaptativa con fórmula del propietario (Task 2), presupuesto de resumen independiente y integridad de transporte (Task 3) | Cerrado en Gate C (commit de cierre); SHA como baseline de CTX-1.3 |
 | CTX-1.3 | Compactación acotada por bloques con segmentación no destructiva (Task 4) | Cerrado con CTX-1.3a en Gate D.1 (condicionado): presupuesto global compartido, validación uniforme, bytes efectivos, clasificación segura, continuidad verificada y branch acotado; limitación aceptada: mensaje retenido sobredimensionado (K29) con error explícito |
 | CTX-1.4 | Preservación semántica de contexto en prompts de resumen (Task 7) | Cerrado en Gate E (Part A: foco personalizado también en split-turn + reglas de idioma/hechos); Q1–Q4 cualitativas NOT RUN sin autorización de modelos reales |
-| CTX-1.5 | Identidad de modelo y consistencia de contexto/estadísticas (Task 5 ampliada) | Autorizado tras el cierre de CTX-1.4 |
+| CTX-1.5 | Identidad de modelo y consistencia de contexto/estadísticas (Task 5 ampliada) | Aprobado funcionalmente en Gate F con cierre Part A (misma-identidad en `getAgentSession`, pública MT vs upstream, gateway primero en MT inactivo, semántica `estimated`); SHA de cierre = baseline de CTX-1.6 |
+| CTX-1.6 | UX de contexto y transparencia de compactación (B1–B7, matriz U01–U22) | Autorizado en Gate F tras cerrar CTX-1.5; presupuestos CTX-1.2 sin recalibrar |
 
 **Goal:** Corregir la resolución de capacidades efectivas del modelo, los presupuestos de generación, la compactación automática y manual acotada por bloques, la recuperación de historiales sobredimensionados y la consistencia de las estadísticas de contexto del agente.
 
@@ -166,7 +167,7 @@ const summaryMaxTokens = Math.min(
 - [ ] **Step 1: Capturar prompts antes/después con fixtures y comparar.**
 - [ ] **Step 2: Ejecutar matriz S01–S22; evaluaciones cualitativas con modelos reales quedan como pendientes sin llamadas pagadas.**
 
-### Task 5: Consistencia de estadísticas de contexto (`contextUsage`)
+### Task 5: Consistencia de estadísticas de contexto (`contextUsage`) — COMPLETADA (CTX-1.5, Gate F)
 
 **Files:**
 - Modify: `apps/server/src/agent/runtime/sessions.ts:645` (fallback al recargar: resolver límites contra el catálogo MT cuando el proveedor local no existe)
