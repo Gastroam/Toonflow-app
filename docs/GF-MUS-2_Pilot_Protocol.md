@@ -33,7 +33,7 @@
    - `manifest.json` del staging: `source="flow-music"`, coste 5, `public_url` presente (no compartirla).
    - Duración real ≈30 s (ffprobe de la propia verificación del proveedor).
    - Consumo: delta de créditos de música = 5 (lectura de billing del perfil).
-5. Criterios de parada/aborto: estimación ≠5, cualquier error de manifiesto/validación, duración fuera de tolerancia, o consumo distinto de 5 ⇒ **detener**, conservar staging para inspección, no reintentar automáticamente (la recuperación es por `resumeTask`, sin nuevo cargo).
+5. Criterios de parada/aborto: estimación ≠5, cualquier error de manifiesto/validación, duración fuera de tolerancia, o consumo distinto de 5 ⇒ **detener**. Comportamiento efectivo verificado en GF-MUS-1a: el cargo se registra en el checkpoint de la tarea (`musicProvenance`, sin URLs públicas ni credenciales) **antes** de la limpieza normal del staging; si el consumo es desconocido o excede el cap, la generación no se presenta como éxito ordinario, el staging se conserva para inspección/reconciliación, y la recuperación (`resumeTask`/revisar tarea) aplica las mismas verificaciones de manifest/archivo **sin enviar una nueva generación**. No reintentar manualmente hasta reconciliar el consumo con el billing del perfil.
 6. Cierre: retirar `TOONFLOW_GFLOW_MUSIC_AUTHORIZED` del entorno, decidir si se conserva el perfil musical o se elimina su sesión (`gflow auth logout` del perfil independiente), y registrar el resultado en el informe de cierre.
 
 ## 4. Fuera de alcance del piloto

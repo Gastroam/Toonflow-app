@@ -94,3 +94,14 @@ Revisión final offline sobre `b5408a1a` detectó y corrigió dos defectos demos
 5. **Imagen/vídeo/TTS intactos**: el diff completo es aditivo en rutas de audio (más la línea de readiness por modelo); typecheck de server y `bun run build` raíz en verde en `141bbf38`.
 
 Protocolo piloto listo para GF-MUS-2 en `docs/GF-MUS-2_Pilot_Protocol.md` (sin ejecutar).
+
+## 7. Addendum GF-MUS-1a — contratos finales (commit `bfd11002`)
+
+Correcciones de contrato demostradas en la revisión final, cualificadas por la ruta completa `tasks.start → provider → MCP (fake con estructuras reales) → manifest → asset → workspace`:
+
+- **F1**: `validateMusicRequest` lee el prompt de `text` (contrato real de `prepareRequest`), no solo de `prompt`. Ruta completa ejercida: MP3 importado a `assets/music/*.mp3` en el workspace temporal.
+- **F2**: manifest real con `sounds` como **objeto indexado por ID** (distinto del array del informe MCP); validación de identidad, `source`, estado, archivo, `requested/delivered_seconds` y `sha256` del archivo. Fixtures generados ejecutando el serializador real del candidato reconciliado (`_write_manifest`/`payload`) con un `Provenance` simulado.
+- **F3**: respuesta MCP procesada (`status=error` ⇒ fallo; `spent`/`spent_is_lower_bound`): consumo desconocido ⇒ error explícito 409 con staging conservado y `musicProvenance` (coste conocido/desconocido, estimado, duración entregada, sha256 — **sin** `public_url` ni credenciales) persistida en el checkpoint antes de limpiar; cargo sobre el cap ⇒ error 409 análogo; `resumeTask` reaplica manifest+archivo y **no** reenvía (verificado: 0 llamadas reales nuevas en la recuperación).
+- **F4**: readiness distinguida y ejecutada: `unconfigured` (falta comando/home/perfil), `locked` (sin autorización de música), `incompatible` (ejecutable 0.118.0 detectado por `--version` local), `authUnknown` (configurado+compatible+autorizado; la autenticación no se sondea contra el servicio real).
+- **F5**: nodo de audio con controles musicales diferenciados (sin idioma/muestreo/formato para Flow Music; duración objetivo, coste estimado y presupuesto musical visibles; MP3 efectivo; nota de adaptación local por recorte/loop; consentimiento solo en configuración del proveedor). TTS intacto para los demás modelos.
+- **F6**: ruta completa offline ejecutada (prompt vía API, manifest real, importación, rechazos, consumo conocido/desconocido/sobre-cap, cancelación sin reenvío, procedencia persistida, readiness). `typecheck` raíz + `build` raíz exit 0; `git diff --check` limpio.
