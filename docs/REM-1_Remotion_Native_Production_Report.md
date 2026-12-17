@@ -50,3 +50,9 @@ Aditivo y opcional: sin Remotion instalado los proyectos existentes no cambian; 
 
 - Commits REM-1: `85030573` (servicio, rutas, herramientas, nodos, skills) + correcciones de cualificación (still `output`, ensamblado) + este informe. SHA definitivo en el commit del informe.
 - Detenido en **REM-1 — Native Programmatic Production Acceptance**: sin merge, sin empaquetado, sin ElevenLabs. Siguiente prueba en tu escritorio: la animación 1080p pedida al agente con este runtime (Native Workspace primero; si la sonda bwrap de tu Ubuntu confirma, Chromium también renderizará aislado).
+
+## Adenda de cierre (Carta §8/§10, sobre `54676afb`)
+
+- **Ciclo de vida de eliminación**: `removeProject` (servicio + ruta + herramienta `remotionRemoveProject` + botón con confirmación en el nodo) exige `confirm: true`; detiene Studio, cancela los trabajos del proyecto y borra solo su directorio (contención por ruta real verificada). Sin confirmación: rechazo sin tocar nada.
+- **Cualificación rem3** (`/tmp/opencode/rem-residual/rem3-qual.ts`, sobre el proyecto modular): xfade con trims declarados → 5,5 s exactos (3+3−0,5); dos renders **concurrentes** correctos; fallo parcial (fuente de EndCard corrupta) → render `failed` limpio sin salida y con los outputs ajenos intactos (hash), recuperación al restaurar la fuente → render correcto; eliminación con Studio en marcha → rechazada sin confirmación, ejecutada con confirmación, puerto cerrado y proyecto modular intacto.
+- **Carta adoptada**: `docs/ToonFlow_Latam_Production_Architecture_Charter.md` (`54676afb`) rige desde ahora toda integración nueva; la evaluación de cumplimiento §1–§12 quedó registrada en el propio documento.
