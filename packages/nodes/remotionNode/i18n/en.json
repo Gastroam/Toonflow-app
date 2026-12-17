@@ -38,5 +38,8 @@
   "参数名": "Prop name",
   "保留源音频": "Retain source audio",
   "静音": "Mute",
-  "音频分离": "Separate audio"
+  "音频分离": "Separate audio",
+  "未绑定片段，无法采用渲染": "No clip bound; cannot adopt a render",
+  "工作区中未找到采用文件": "Adoption file not found in workspace",
+  "已采用现有渲染": "Existing render adopted"
 }

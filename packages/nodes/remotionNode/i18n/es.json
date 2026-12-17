@@ -38,5 +38,8 @@
   "参数名": "Nombre de prop",
   "保留源音频": "Conservar audio fuente",
   "静音": "Silenciar",
-  "音频分离": "Audio separado"
+  "音频分离": "Audio separado",
+  "未绑定片段，无法采用渲染": "Ningún clip vinculado; no se puede adoptar un render",
+  "工作区中未找到采用文件": "Archivo a adoptar no encontrado en el workspace",
+  "已采用现有渲染": "Render existente adoptado"
 }

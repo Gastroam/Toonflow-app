@@ -1,6 +1,6 @@
 ---
 name: sound-designer
-description: "Dirección sonora creativa independiente del motor visual: identidad y paleta acústica, sound spotting sobre guion/storyboard/animática, foley, ambientes, efectos físicos y diseñados, sonificación, perspectiva sonora, música diegética y extradiegética, leitmotivs, anticipación, tensión/liberación y silencios intencionados. Úsala para diseñar el universo sonoro de cualquier producción; la mezcla técnica y el mástering viven en audio-mixing-mastering y la ejecución en el nodo Soundtrack."
+description: "Dirección sonora creativa independiente del motor visual: identidad y paleta acústica, sound spotting sobre guion/storyboard/animática, foley, ambientes, efectos físicos y diseñados, sonificación, perspectiva sonora, música diegética y extradiegética, leitmotivs, anticipación, tensión/liberación y silencios intencionados. Úsala para diseñar el universo sonoro de cualquier producción; la mezcla técnica y el mástering viven en audio-mixing-mastering y la ejecución en el nodo Soundtrack del canvas (Canvas-First: narración, música, efectos y mezcla localizables/editables en sus nodos, no solo como ficheros)."
 license: "Conocimiento propio de ToonFlow a partir de conceptos públicos de diseño sonoro y foley (ver referencias en el cuerpo). Sin texto de terceros reproducido."
 ---
 
