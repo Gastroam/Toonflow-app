@@ -59,3 +59,10 @@ No verificado (es la aceptación): el clic real de adopción en tu producción t
 4. **Consultar evidencia** muestra stagingId, SHA y el estado contable completo.
 
 Rollback: revert del commit; la ruta es aditiva excepto el preflight obligatorio (intencionado) y la adopción pendiente acotada a `unknown-cost` con flag explícito.
+
+## Correcciones previas al merge (condiciones residuales del propietario)
+
+1. **Sin reconciliación automática por delta sin identidad ni descarte de interferencias.** `reconcileFlowMusicAccounting` solo reconcilia por delta exacto si (a) la identidad del perfil de facturación persistida coincide con el perfil musical actualmente configurado y (b) el llamador aporta `interveningOperations === 0` verificado. En `tasks.reconcileMusic` esa verificación escanea los registros locales de tareas del workspace buscando operaciones musicales enviadas tras la línea base (`createdAt >= balanceBeforeAt` con stagingId); registro corrupto o directorio ilegible ⇒ `null` ⇒ no reconcilia. En la ruta de generación, un registro en proceso de envíos musicales concurrentes (`activeMusicSubmissions`) invalida la confirmación por delta del mismo modo. Notas localizadas específicas para perfil no verificable e interferencia no descartable.
+2. **Un cargo ya reconciliado nunca se degrada.** Si la procedencia ya es `costKnown:true` con `accountingStatus:"reconciled"`, toda consulta posterior conserva `spent` y estado (solo se añade la lectura a la evidencia) aunque el saldo se haya movido después.
+
+Cualificación ampliada (misma suite durable, 35 comprobaciones PASS): delta exacto con perfil verificado y cero interferencias reconcilia; con interferencia declarada, no verificable (`null`), ausente o perfil distinto, no reconcilia; a nivel de tareas, una tarea musical interviniente local bloquea y su retirada permite reconciliar; un cargo reconciliado se conserva tras mover el saldo. La adopción real del audio histórico **no** se ha ejecutado en nombre del propietario: sigue pendiente de su clic en la interfaz tras reconstruir con `bun run dev:desktop`.

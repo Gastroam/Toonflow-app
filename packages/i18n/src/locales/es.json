@@ -4718,5 +4718,8 @@
   "音频已采用，费用仍待确认": "Audio adoptado; el cargo sigue pendiente de confirmación",
   "费用已对账": "Cargo reconciliado",
   "费用仍待确认": "El cargo sigue pendiente de confirmación",
-  "对账失败": "Error en la reconciliación"
+  "对账失败": "Error en la reconciliación",
+  "费用已对账：保留原确认结果": "Cargo ya reconciliado: se conserva la confirmación original",
+  "原始计费配置文件无法验证：不自动对账": "No se puede verificar la identidad del perfil de facturación original: sin reconciliación automática",
+  "无法排除其他操作干扰：不自动对账": "No se puede descartar la interferencia de otras operaciones: sin reconciliación automática"
 }

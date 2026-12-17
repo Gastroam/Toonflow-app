@@ -521,6 +521,15 @@ export function musicCostDiscrepancy(provenance: Pick<MusicProvenance, "costKnow
 
 const musicTokensPerCredit = 12;
 
+// ACT (GF-MUS-4b correcciones previas al merge): registro en proceso de las
+// operaciones musicales enviadas. Un delta exacto solo puede atribuirse a
+// ESTA generación si ninguna otra operación musical se envió durante la
+// ventana de observación; en caso contrario el cargo permanece desconocido.
+const activeMusicSubmissions = new Map<string, number>();
+function musicInterferenceSince(excludeStagingId: string, sinceMs: number): boolean {
+  return [...activeMusicSubmissions].some(([id, at]) => id !== excludeStagingId && at >= sinceMs);
+}
+
 /** Read the Flow Music balance (tokens) through the configured music
  * profile/home; null when unconfigured, locked out by the tool, or unreadable. */
 async function readMusicBalanceTokens(signal?: AbortSignal): Promise<number | null> {
@@ -546,7 +555,7 @@ async function readMusicBalanceTokens(signal?: AbortSignal): Promise<number | nu
  * Confirmation requires the delta to equal exactly the expected price of this
  * one generation: a larger delta may include another concurrent charge and is
  * never attributed to this generation (it stays unknown for manual review). */
-async function measureMusicDeltaCredits(beforeTokens: number, expectedCredits: number, signal?: AbortSignal): Promise<{ credits: number | null; readings: MusicBalanceReading[]; stopReason: string }> {
+async function measureMusicDeltaCredits(beforeTokens: number, expectedCredits: number, signal?: AbortSignal, guard?: { profileVerified: boolean; interfered: () => boolean }): Promise<{ credits: number | null; readings: MusicBalanceReading[]; stopReason: string }> {
   // ACT (GF-MUS-4b §D): ventana de observación ampliada y acotada — el débito
   // puede postear con retraso — conservando CADA lectura. Un delta cero,
   // incluso sostenido durante toda la ventana, NO demuestra gratuidad: sigue
@@ -561,7 +570,12 @@ async function measureMusicDeltaCredits(beforeTokens: number, expectedCredits: n
     readings.push({ at: new Date().toISOString(), tokens: afterTokens, deltaTokens: afterTokens === null ? null : beforeTokens - afterTokens });
     if (afterTokens === null) continue;
     const deltaTokens = beforeTokens - afterTokens;
-    if (deltaTokens === expectedTokens) return { credits: expectedCredits, readings, stopReason: "delta-exacto" };
+    if (deltaTokens === expectedTokens) {
+      if (guard && (!guard.profileVerified || guard.interfered())) {
+        return { credits: null, readings, stopReason: "identidad-o-interferencia-no-verificable" };
+      }
+      return { credits: expectedCredits, readings, stopReason: "delta-exacto" };
+    }
     if (deltaTokens < 0 || deltaTokens > expectedTokens) return { credits: null, readings, stopReason: "delta-fuera-de-rango" };
   }
   return { credits: null, readings, stopReason: "sin-delta-exacto-en-ventana" };
@@ -1109,6 +1123,7 @@ export function createGoogleFlowRuntimeProvider(
         if (balanceBeforeTokens === null) {
           fail(t`Flow Music：发送前余额读取不可用，已在产生费用前停止；请稍后重试或检查音乐会话。`, 502);
         }
+        const balanceBeforeAtMs = Date.now();
         const accountingEvidence = {
           operationId: stagingId,
           billingProfile: config.musicProfile ?? "",
@@ -1117,9 +1132,14 @@ export function createGoogleFlowRuntimeProvider(
           authorizedCredits: musicMaxCredits,
           estimatedCost: expectedCost,
           balanceBeforeTokens,
-          balanceBeforeAt: new Date().toISOString(),
+          balanceBeforeAt: new Date(balanceBeforeAtMs).toISOString(),
         };
         await saveTaskData({ stage: "submitting", mediaType: "audio", stagingId, outFile, model, seconds, musicMaxCredits, accountingEvidence });
+        activeMusicSubmissions.set(stagingId, balanceBeforeAtMs);
+        const makeDeltaGuard = () => ({
+          profileVerified: getGoogleFlowConfig().musicProfile === (config.musicProfile ?? ""),
+          interfered: () => musicInterferenceSince(stagingId, balanceBeforeAtMs),
+        });
         submitted = true;
         const reply = await withGflowMcp(mcpOptions, callTool => musicCall(callTool, false));
         if (reply.status === "error") {
@@ -1147,7 +1167,7 @@ export function createGoogleFlowRuntimeProvider(
               let deltaReadings: MusicBalanceReading[] = [];
               let deltaStopReason: string | undefined;
               if (!known && !discrepancy) {
-                const measured = await measureMusicDeltaCredits(balanceBeforeTokens, chargedProvenance.estimatedCost ?? flowMusicCreditsPerSong, signal).catch(() => null);
+                const measured = await measureMusicDeltaCredits(balanceBeforeTokens, chargedProvenance.estimatedCost ?? flowMusicCreditsPerSong, signal, makeDeltaGuard()).catch(() => null);
                 measuredSpent = measured?.credits ?? null;
                 deltaReadings = measured?.readings ?? [];
                 deltaStopReason = measured?.stopReason;
@@ -1183,7 +1203,7 @@ export function createGoogleFlowRuntimeProvider(
         let deltaReadings: MusicBalanceReading[] = [];
         let deltaStopReason: string | undefined;
         if (!costKnown && !discrepancy && !provenance.costKnown) {
-          const measured = await measureMusicDeltaCredits(balanceBeforeTokens, provenance.estimatedCost ?? flowMusicCreditsPerSong, signal).catch(() => null);
+          const measured = await measureMusicDeltaCredits(balanceBeforeTokens, provenance.estimatedCost ?? flowMusicCreditsPerSong, signal, makeDeltaGuard()).catch(() => null);
           deltaReadings = measured?.readings ?? [];
           deltaStopReason = measured?.stopReason;
           if (measured?.credits !== null && measured?.credits !== undefined) {
@@ -1210,6 +1230,7 @@ export function createGoogleFlowRuntimeProvider(
         }
         generated = true;
         await saveAccounting({ stage: "staged", mediaType: "audio", stagingId, outFile, model, seconds, musicMaxCredits, musicProvenance: accounting, accountingEvidence: evidenceWithReadings });
+        activeMusicSubmissions.delete(stagingId);
         return [asset];
       } catch (error) {
         // Once the spend call was submitted, the charge/outcome may be unknown:
@@ -1219,6 +1240,7 @@ export function createGoogleFlowRuntimeProvider(
           const existing = await readStagedAudio(stagingDir, outFile, signal).catch(() => null);
           if (!existing) await rm(stagingDir, { recursive: true, force: true }).catch(() => {});
         }
+        activeMusicSubmissions.delete(stagingId);
         throw error;
       }
     },
@@ -1314,6 +1336,7 @@ export function createGoogleFlowRuntimeProvider(
 export async function reconcileFlowMusicAccounting(
   providerData: Record<string, unknown>,
   signal?: AbortSignal,
+  options?: { interveningOperations?: number | null },
 ): Promise<{ providerData: Record<string, unknown>; reconciled: boolean; currentTokens: number | null; deltaTokens: number | null; note: string }> {
   const evidence = record(providerData.accountingEvidence);
   const provenance = record(providerData.musicProvenance);
@@ -1325,10 +1348,28 @@ export async function reconcileFlowMusicAccounting(
   const deltaTokens = beforeTokens !== null && currentTokens !== null ? beforeTokens - currentTokens : null;
   const readings = [...previousReadings, { at: new Date().toISOString(), tokens: currentTokens, deltaTokens, via: "reconcile" }];
   const expectedTokens = expectedCredits * musicTokensPerCredit;
+  // ACT (corrección previa al merge): un cargo YA reconciliado jamás se
+  // degrada a desconocido por una consulta posterior. Se conserva la
+  // procedencia confirmada (solo se añade la lectura a la evidencia).
+  const alreadyReconciled = provenance.costKnown === true && typeof provenance.spent === "number" && provenance.accountingStatus === "reconciled";
+  if (alreadyReconciled) {
+    return {
+      providerData: { ...providerData, accountingEvidence: { ...evidence, afterReadings: readings } },
+      reconciled: true, currentTokens, deltaTokens, note: t`费用已对账：保留原确认结果`,
+    };
+  }
   if (currentTokens === null) {
     return { providerData: { ...providerData, accountingEvidence: { ...evidence, afterReadings: readings } }, reconciled: false, currentTokens, deltaTokens, note: t`无法读取当前余额` };
   }
-  if (beforeTokens !== null && deltaTokens === expectedTokens) {
+  // ACT (corrección previa al merge): el delta solo reconcilia si se verifica
+  // la identidad del perfil original (el persistido coincide con el actual
+  // configurado) y se descartan operaciones intervinientes
+  // (interveningOperations === 0 aportado por el llamador que escanea las
+  // tareas; ausente o distinto de cero = no verificable = no reconciliar).
+  const profileVerified = typeof evidence.billingProfile === "string" && evidence.billingProfile.length > 0
+    && evidence.billingProfile === getGoogleFlowConfig().musicProfile;
+  const interferenceCleared = options?.interveningOperations === 0;
+  if (beforeTokens !== null && deltaTokens === expectedTokens && profileVerified && interferenceCleared) {
     const accounting: MusicProvenance = {
       source: "flow-music", costKnown: true, spent: expectedCredits, costUnit: "credits",
       estimatedCost: expectedCredits,
@@ -1346,9 +1387,13 @@ export async function reconcileFlowMusicAccounting(
   }
   const note = beforeTokens === null
     ? t`无已持久化的发送前余额：费用不可归属，保持未知`
-    : deltaTokens === 0
-      ? t`差值为零：不能证明免费，费用保持未知`
-      : t`差值与预期费用不精确一致（可能混有其他消费）：保持待对账`;
+    : deltaTokens === expectedTokens && !profileVerified
+      ? t`原始计费配置文件无法验证：不自动对账`
+      : deltaTokens === expectedTokens && !interferenceCleared
+        ? t`无法排除其他操作干扰：不自动对账`
+        : deltaTokens === 0
+          ? t`差值为零：不能证明免费，费用保持未知`
+          : t`差值与预期费用不精确一致（可能混有其他消费）：保持待对账`;
   return {
     providerData: {
       ...providerData,

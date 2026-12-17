@@ -4755,5 +4755,8 @@
   "音频已采用，费用仍待确认": "Audio adopted; the charge is still pending confirmation",
   "费用已对账": "Charge reconciled",
   "费用仍待确认": "Charge still pending confirmation",
-  "对账失败": "Reconciliation failed"
+  "对账失败": "Reconciliation failed",
+  "费用已对账：保留原确认结果": "Already reconciled: keeping the original confirmation",
+  "原始计费配置文件无法验证：不自动对账": "Original billing profile identity cannot be verified: not auto-reconciled",
+  "无法排除其他操作干扰：不自动对账": "Interference from other operations cannot be ruled out: not auto-reconciled"
 }

@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { dirname, join, relative } from "node:path";
-import { lstat, mkdir, readFile, realpath, writeAtomic } from "@toonflow/file";
+import { lstat, mkdir, readdir, readFile, realpath, writeAtomic } from "@toonflow/file";
 import type { ProviderTaskData } from "@toonflow/providers";
 import type { GeneratedMedia, MediaGenerationRequest } from "@toonflow/tools-scaffold/runtime";
 import type { AuthIdentity } from "@toonflow/multi-tenant-auth";
@@ -603,6 +603,29 @@ export async function adoptPendingMusic(cwd: string, taskIds: string[], owner?: 
   return results;
 }
 
+// ACT (correcciones previas al merge): cuenta las operaciones musicales
+// locales enviadas después de la línea base persistida (createdAt >= sinceMs,
+// con stagingId). Devuelve null si no puede verificarse (directorio ilegible
+// o registro corrupto): en ese caso la reconciliación automática no procede.
+async function countInterveningMusicOperations(cwd: string, excludeTaskId: string, sinceMs: number): Promise<number | null> {
+  try {
+    const dir = dirname(taskPath(cwd, excludeTaskId));
+    const names = await readdir(dir).catch(() => null);
+    if (!names) return null;
+    let count = 0;
+    for (const name of names) {
+      if (!/^task[0-9a-f]+\.json$/i.test(name)) continue;
+      const parsed = JSON.parse(await readFile(join(dir, name), "utf8")) as Record<string, unknown>;
+      if (parsed.taskId === excludeTaskId) continue;
+      const request = parsed.request as Record<string, unknown> | undefined;
+      const providerData = (parsed.checkpoint as Record<string, unknown> | undefined)?.providerData as Record<string, unknown> | undefined;
+      if (request?.modelId === "flow-music" && typeof providerData?.stagingId === "string"
+        && typeof parsed.createdAt === "number" && parsed.createdAt >= sinceMs) count++;
+    }
+    return count;
+  } catch { return null; }
+}
+
 // ACT (GF-MUS-4b §D): reconciliación posterior sin regenerar. Lee el saldo
 // actual, lo compara con la línea base persistida si existe y registra la
 // lectura; solo cierra con delta exacto. Nunca atribuye deltas ambiguos.
@@ -620,7 +643,10 @@ export async function reconcileMusic(cwd: string, taskIds: string[], owner?: Aut
       if (!data || data.model !== "flow-music" || typeof data.stagingId !== "string" || !data.stagingId) {
         invalid("该任务不是 Flow Music 任务，无法对账", 409);
       }
-      const outcome = await reconcileFlowMusicAccounting(data as Record<string, unknown>);
+      const evidence = (data.accountingEvidence ?? {}) as Record<string, unknown>;
+      const sinceMs = typeof evidence.balanceBeforeAt === "string" ? Date.parse(evidence.balanceBeforeAt) : NaN;
+      const interveningOperations = Number.isFinite(sinceMs) ? await countInterveningMusicOperations(cwd, taskId, sinceMs) : null;
+      const outcome = await reconcileFlowMusicAccounting(data as Record<string, unknown>, undefined, { interveningOperations });
       task.record.checkpoint.providerData = outcome.providerData as ProviderTaskData;
       await persist(task);
       return { taskId, reconciled: outcome.reconciled, currentTokens: outcome.currentTokens, deltaTokens: outcome.deltaTokens, note: outcome.note, providerData: outcome.providerData };
