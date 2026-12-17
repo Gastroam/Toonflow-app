@@ -38,13 +38,13 @@ export default Router().post("/", validateFields(inputSchema.shape), async (req,
   req.socket.once("close", abort);
   let heartbeat: ReturnType<typeof setInterval> | undefined;
   try {
-    await u.singleAgent.run(input, event => {
+    await u.workspace.runWithLocalSession(req, () => u.singleAgent.run(input, event => {
       if (!res.destroyed) res.write(`${JSON.stringify(event.type === "error" ? { ...event, message: translateError(new Error(event.message)) } : event)}\n`);
     }, controller.signal, () => {
       res.set({ "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "no-store, no-transform", "X-Accel-Buffering": "no" });
       res.flushHeaders();
       heartbeat = setInterval(() => { if (!res.destroyed && !res.writableNeedDrain) res.write("\n"); }, 1000);
-    });
+    }));
     if (!res.destroyed) res.end();
   } finally {
     clearInterval(heartbeat);

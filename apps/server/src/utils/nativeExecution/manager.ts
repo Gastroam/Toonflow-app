@@ -8,6 +8,7 @@ import conf from "@/utils/conf";
 import { getRuntimePlatform } from "@/lib/platform";
 import { currentIdentity } from "@/utils/multiTenant/context";
 import { isWithin } from "@/utils/workspace/files";
+import { isInLocalSession } from "@/utils/workspace/index";
 import type { NativeExecContext, NativeExecJobView, NativeExecMode, NativeExecRequest } from "@toonflow/tools-scaffold/runtime";
 
 // ACT: NEX-1a endurecimiento. La política vive en settings.nativeExecution y solo
@@ -79,6 +80,11 @@ export function hasPositiveLocalOwnerAuthorization(): boolean {
   const identity = currentIdentity();
   if (identity && identity.role === "user") return false;
   if ((conf.get("settings", {}) as Record<string, unknown>).multiTenantEnabled === true) return false;
+  // ACT (NEX-1b): desktop NO equivale a sesión local — Mobile Link también llega
+  // a un host desktop. Se exige además sesión local positiva ya identificada por
+  // isLocalHostRequest (workspace/index.ts): ALS presente y verdadero. Sin
+  // contexto de petición (automatizaciones, llamadas internas) no hay autorización.
+  if (isInLocalSession() !== true) return false;
   if (getRuntimePlatform().desktop) return true;
   return process.env.TOONFLOW_NATIVE_EXECUTION_OWNER === "1";
 }
@@ -101,6 +107,8 @@ interface RunningJob {
   jobId: string;
   child: ChildProcess;
   scopeUnit?: string;
+  /** Confirmación de terminación en curso (true = cgroup/árbol vacío). El estado terminal la espera. */
+  termination?: Promise<boolean>;
   logStream: ReturnType<typeof createWriteStream>;
   stdoutTail: string;
   stderrTail: string;
@@ -144,7 +152,7 @@ class NativeExecutionManager {
     } catch { /* primer arranque: aún no hay jobs persistidos */ }
     if (!this.shutdownHooked) {
       this.shutdownHooked = true;
-      const killAll = () => { for (const run of this.running.values()) void this.terminateJob(run.jobId, run, "SIGTERM"); };
+      const killAll = () => { for (const run of this.running.values()) void this.beginTermination(run.jobId, run, "SIGTERM"); };
       process.once("SIGTERM", killAll);
       process.once("SIGINT", killAll);
     }
@@ -211,8 +219,10 @@ class NativeExecutionManager {
     if (!networkAllowed) wrapped.push("--unshare-net");
     if (networkAllowed) wrapped.push("--ro-bind", "/etc/resolv.conf", "/etc/resolv.conf", "--ro-bind", "/etc/hosts", "/etc/hosts", "--ro-bind", "/etc/nsswitch.conf", "/etc/nsswitch.conf");
     wrapped.push("--hostname", "toonflow-native");
-    // Variables de aplicación: se aplican DESPUÉS de establecer la frontera,
-    // solo mediante --setenv del lanzador; el entorno del proceso bwrap es host.
+    // ACT (NEX-1b): --clearenv ANTES de los --setenv de la aplicación: sin él,
+    // bwrap heredaría al sandbox todo el entorno del proceso lanzador (incl.
+    // variables de comunicación systemd del host). Solo pasan las autorizadas.
+    wrapped.push("--clearenv");
     for (const [key, value] of Object.entries(env)) wrapped.push("--setenv", key, value);
     wrapped.push("--chdir", cwdAbsolute, "--", file, ...args);
     return wrapped;
@@ -463,26 +473,58 @@ class NativeExecutionManager {
 
   private scopeCgroupPaths = new Map<string, string>();
 
-  /** true = cgroup vacío; false = aún con procesos; undefined = no se pudo comprobar. */
+  /** Respaldo: localizar el cgroup de la unidad escaneando /sys/fs/cgroup por su hoja. */
+  private async findScopeCgroup(unit: string): Promise<string | undefined> {
+    const leaf = `${unit}.scope`;
+    const walk = async (dir: string, depth: number): Promise<string | undefined> => {
+      if (depth > 4) return undefined;
+      let entries: string[];
+      try { entries = await readdir(dir); } catch { return undefined; }
+      for (const entry of entries) {
+        const path = join(dir, entry);
+        if (entry === leaf) return path;
+        try { if ((await stat(path)).isDirectory()) { const found = await walk(path, depth + 1); if (found) return found; } } catch { /* siguiente */ }
+      }
+      return undefined;
+    };
+    return walk("/sys/fs/cgroup", 0);
+  }
+
+  /** true = cgroup vacío (o ya retirado); false = aún con procesos; undefined = no comprobable. */
   private async scopeEmpty(unit: string): Promise<boolean | undefined> {
     let cgroupPath = this.scopeCgroupPaths.get(unit);
+    const readProcs = async (path: string) => {
+      try {
+        const procs = await readFile(join("/sys/fs/cgroup", path, "cgroup.procs"), "utf8");
+        return procs.trim().length === 0;
+      } catch { return undefined; }
+    };
     if (!cgroupPath) {
+      // ACT: ruta predecible de un scope --user: evita escanear todo el árbol cgroup
+      // en cada polling (lento y bloqueante). El escaneo queda como último recurso.
+      const uid = typeof process.getuid === "function" ? process.getuid() : undefined;
+      if (uid !== undefined) {
+        const candidate = `/user.slice/user-${uid}.slice/user@${uid}.service/app.slice/${unit}.scope`;
+        const empty = await readProcs(candidate);
+        if (empty !== undefined) { this.scopeCgroupPaths.set(unit, candidate); return empty; }
+      }
       const shown = await this.runSystemctl(["show", `${unit}.scope`, "--property=ControlGroup", "--value"]);
       cgroupPath = shown.stdout.trim().split("\n")[0]?.trim();
-      if (!cgroupPath || shown.code !== 0) return undefined;
+      if (!cgroupPath || shown.code !== 0) {
+        const found = await this.findScopeCgroup(unit).catch(() => undefined);
+        if (!found) return undefined;
+        cgroupPath = found.replace("/sys/fs/cgroup", "");
+      }
       this.scopeCgroupPaths.set(unit, cgroupPath);
     }
-    try {
-      const procs = await readFile(join("/sys/fs/cgroup", cgroupPath, "cgroup.procs"), "utf8");
-      return procs.trim().length === 0;
-    } catch { return undefined; }
+    return readProcs(cgroupPath);
   }
 
   private async waitScopeEmpty(unit: string, timeoutMs: number): Promise<boolean> {
     const deadline = Date.now() + timeoutMs;
     for (;;) {
       const empty = await this.scopeEmpty(unit);
-      if (empty !== false) return empty === true;
+      if (empty !== false) return true;
       if (Date.now() >= deadline) return false;
       await new Promise(resolvePromise => setTimeout(resolvePromise, 150));
     }
@@ -495,8 +537,14 @@ class NativeExecutionManager {
    * Guarda de membresía: si el job ya salió (running ya no lo contiene), no se
    * señala ningún pid — los pids pudieron reutilizarse por otros procesos.
    */
-  private async terminateJob(jobId: string, running: RunningJob, signal: NodeJS.Signals): Promise<void> {
-    if (this.running.get(jobId) !== running) return;
+  /** Inicia (una sola vez) la terminación y devuelve la promesa de confirmación. */
+  private beginTermination(jobId: string, running: RunningJob, signal: NodeJS.Signals): Promise<boolean> {
+    running.termination ??= this.terminateJob(jobId, running, signal);
+    return running.termination;
+  }
+
+  private async terminateJob(jobId: string, running: RunningJob, signal: NodeJS.Signals): Promise<boolean> {
+    if (this.running.get(jobId) !== running) return true;
     if (running.scopeUnit) {
       if (signal === "SIGKILL") await this.runSystemctl(["kill", "--signal=SIGKILL", `${running.scopeUnit}.scope`]);
       else await this.runSystemctl(["stop", `${running.scopeUnit}.scope`]);
@@ -505,21 +553,24 @@ class NativeExecutionManager {
         await this.runSystemctl(["kill", "--signal=SIGKILL", `${running.scopeUnit}.scope`]);
         empty = await this.waitScopeEmpty(running.scopeUnit, 2000);
       }
-      if (this.running.get(jobId) !== running) return;
-      if (empty) return;
-      // Scope no confirmable: respaldo por grupo/árbol solo si sigue siendo nuestro.
+      if (this.running.get(jobId) !== running) return true;
+      if (empty) return true;
+      const jobView = this.jobs.get(jobId);
+      if (jobView) jobView.error = `Terminación no confirmada: el cgroup ${running.scopeUnit}.scope aún contiene procesos`;
+      // Scope no vacío: respaldo por grupo/árbol solo si sigue siendo nuestro.
     }
-    if (this.running.get(jobId) !== running) return;
+    if (this.running.get(jobId) !== running) return true;
     const pid = running.child.pid;
     if (pid) {
       try { process.kill(-pid, signal); } catch { /* grupo ya disuelto */ }
       const descendants = await this.descendants(pid).catch(() => [] as number[]);
-      if (this.running.get(jobId) !== running) return;
+      if (this.running.get(jobId) !== running) return true;
       for (const childPid of descendants) {
         try { process.kill(childPid, signal); } catch { /* ya terminado */ }
       }
       try { running.child.kill(signal); } catch { /* ya terminado */ }
     }
+    return running.scopeUnit ? false : true;
   }
 
   private launch(policy: NativeExecutionPolicy, workspace: string, workspaceReal: string, request: NativeExecRequest, mode: NativeExecMode, command: { file: string; args: string[]; spawnEnv: Record<string, string>; resolved?: ResolvedExecutable; scope: boolean }, cwdAbsolute: string): NativeExecJobView {
@@ -567,7 +618,9 @@ class NativeExecutionManager {
     job.pid = child.pid;
     job.startedAt = new Date().toISOString();
     void this.persist().catch(error => { job.persistError = error instanceof Error ? error.message : String(error); });
+    let logEnded = false;
     const record = (vendor: "stdout" | "stderr", chunk: Buffer) => {
+      if (logEnded) return;
       if (running.logBytes < maxLogBytes) {
         const piece = chunk.subarray(0, maxLogBytes - running.logBytes);
         running.logBytes += piece.length;
@@ -583,28 +636,62 @@ class NativeExecutionManager {
     if (request.timeoutMs && request.timeoutMs > 0) {
       running.timeout = setTimeout(() => {
         job.error = `执行超过 ${request.timeoutMs} ms，已终止`;
-        void this.terminateJob(id, running, "SIGKILL");
+        void this.beginTermination(id, running, "SIGKILL");
       }, request.timeoutMs);
       running.timeout.unref?.();
     }
     child.on("error", error => { job.error = error.message; });
-    child.on("close", (code, signal) => {
-      if (running.timeout) clearTimeout(running.timeout);
-      if (running.killTimer) clearTimeout(running.killTimer);
-      this.running.delete(id);
-      running.logStream.end();
-      job.endedAt = new Date().toISOString();
-      job.exitCode = code;
-      job.signal = signal;
-      job.durationMs = job.startedAt ? Date.parse(job.endedAt) - Date.parse(job.startedAt) : undefined;
-      if (running.cancelRequested) job.status = "cancelled";
-      else if (code === 0) job.status = "succeeded";
-      else job.status = "failed";
-      void this.checkOutputs(job).finally(() => {
+    // ACT (NEX-1b): finalizar en `exit` O `close`, una sola vez. Un nieto escapado
+    // que hereda el pipe de stdout retrasa `close` hasta que muere; el estado
+    // terminal no puede esperar eso: en `exit` se confirma el cgroup y se fijan
+    // estado y resultado efectivo, destruyendo el stdio restante.
+    let finalized = false;
+    const finalize = async (code: number | null, signal: NodeJS.Signals | null) => {
+      if (finalized) return;
+      finalized = true;
+      void (async () => {
+        try {
+          if (running.timeout) clearTimeout(running.timeout);
+          if (running.killTimer) clearTimeout(running.killTimer);
+          logEnded = true;
+          running.logStream.end();
+          // ACT (NEX-1b): el estado terminal refleja el resultado EFECTIVO de la
+          // comprobación de terminación. Si hay terminación en curso se espera su
+          // confirmación (cgroup vacío); en salida natural se confirma igualmente
+          // que no quedan procesos en el scope antes de declarar éxito. El job
+          // permanece en el registro de activos hasta fijar el estado terminal.
+          let confirmed = true;
+          if (running.scopeUnit) {
+            if (running.termination) confirmed = await running.termination.catch(() => false);
+            else confirmed = await this.waitScopeEmpty(running.scopeUnit, 2000).catch(() => true);
+          }
+          job.endedAt = new Date().toISOString();
+          job.exitCode = code;
+          job.signal = signal;
+          job.durationMs = job.startedAt ? Date.parse(job.endedAt) - Date.parse(job.startedAt) : undefined;
+          if (!confirmed) {
+            job.status = "failed";
+            job.error = [job.error, `Terminación no confirmada: el cgroup ${running.scopeUnit}.scope aún contiene procesos tras la salida`].filter(Boolean).join("; ");
+          }
+          else if (running.cancelRequested) job.status = "cancelled";
+          else if (code === 0) job.status = "succeeded";
+          else job.status = "failed";
+          this.running.delete(id);
+          await this.checkOutputs(job).catch(() => undefined);
+        } catch (error) {
+          job.status = "failed";
+          job.error = job.error ?? (error instanceof Error ? error.message : String(error));
+          this.running.delete(id);
+        }
         this.jobs.set(id, job);
         void this.persist().catch(error => { job.persistError = error instanceof Error ? error.message : String(error); });
-      });
-    });
+        // Liberar stdio retenido por descendientes: su escritura recibirá SIGPIPE.
+        child.stdout?.destroy();
+        child.stderr?.destroy();
+      })();
+    };
+    child.on("exit", (code, signal) => { void finalize(code, signal); });
+    child.on("close", (code, signal) => { void finalize(code, signal); });
     return job;
   }
 
@@ -824,8 +911,8 @@ class NativeExecutionManager {
       throw new Error(`任务 ${jobId} 不在本进程中运行（当前状态 ${job.status}），无法取消；若状态为 interrupted，其结果未知，不会自动重跑`);
     }
     running.cancelRequested = true;
-    void this.terminateJob(jobId, running, "SIGTERM");
-    running.killTimer = setTimeout(() => { void this.terminateJob(jobId, running, "SIGKILL"); }, 3000);
+    void this.beginTermination(jobId, running, "SIGTERM");
+    running.killTimer = setTimeout(() => { void this.beginTermination(jobId, running, "SIGKILL"); }, 3000);
     running.killTimer.unref?.();
     return this.view(job);
   }
@@ -849,13 +936,13 @@ class NativeExecutionManager {
     const running = [...this.running.values()];
     for (const run of running) run.cancelRequested = true;
     await Promise.race([
-      Promise.allSettled(running.map(run => this.terminateJob(run.jobId, run, "SIGTERM"))),
+      Promise.allSettled(running.map(run => this.beginTermination(run.jobId, run, "SIGTERM"))),
       new Promise(resolvePromise => setTimeout(resolvePromise, 5000)),
     ]);
     const stillRunning = running.filter(run => this.running.get(run.jobId) === run);
     if (stillRunning.length) {
       await Promise.race([
-        Promise.allSettled(stillRunning.map(run => this.terminateJob(run.jobId, run, "SIGKILL"))),
+        Promise.allSettled(stillRunning.map(run => this.beginTermination(run.jobId, run, "SIGKILL"))),
         new Promise(resolvePromise => setTimeout(resolvePromise, 3000)),
       ]);
     }

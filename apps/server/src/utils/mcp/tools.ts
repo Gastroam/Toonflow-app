@@ -16,7 +16,7 @@ import { appOperations, runAppOperation, type InstallDetails } from "@/utils/mcp
 import { listTools } from "@/utils/plugins/tools";
 import { runPluginDevelopment } from "@/utils/plugins/development";
 import { installMarketPlugin, installMarketPluginSchema, resolveMarketPlugin, searchPluginMarket, searchPluginMarketSchema } from "@/lib/pluginMarket";
-import { isLocalHostRequest, isLocalWorkspaceRequest } from "@/utils/workspace";
+import { isLocalHostRequest, isLocalWorkspaceRequest, runWithLocalSessionValue } from "@/utils/workspace";
 import { isWithin, lockWorkspaceFiles, protectWorkspaceRoot, renameWorkspaceFile, removeWorkspaceFile, resolveWorkspacePath, writeWorkspaceFile } from "@/utils/workspace/files";
 import { getRuntimePlatform } from "@/lib/platform";
 import { thinkingLevels } from "@/lib/modelReasoning";
@@ -28,7 +28,7 @@ export function runInMcpRequest<T>(request: Request, operation: () => T): T {
   // 逐次判定实际调用来源，不能沿用初始化 MCP 会话时的本机权限。
   const local = isLocalHostRequest(request) && !getRuntimePlatform().mobile
     && !Object.keys(request.headers).some(key => key === "forwarded" || key === "x-real-ip" || key.startsWith("x-forwarded-"));
-  return localMcpRequest.run(local, () => runWithLocale(resolveRequestLocale(request.get("accept-language")), operation));
+  return runWithLocalSessionValue(local, () => localMcpRequest.run(local, () => runWithLocale(resolveRequestLocale(request.get("accept-language")), operation)));
 }
 
 let authorizationController = new AbortController();
