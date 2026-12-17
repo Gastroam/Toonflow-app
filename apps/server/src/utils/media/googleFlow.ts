@@ -455,7 +455,9 @@ function validateMusicRequest(request: AudioRequest) {
   const model = googleFlowModels.find(item => item.id === request.model && item.type === "audio");
   if (!model) fail(`Google Flow 不支持音频模型 ${request.model}`);
   if (request.images?.length || request.audios?.length) fail("Flow Music 仅支持文本提示词，不支持参考图片或音频");
-  const prompt = (request.prompt ?? "").trim();
+  // prepareRequest maps the audio prompt to `text` (AudioRequest contract);
+  // `prompt` only exists on directly-constructed requests.
+  const prompt = (request.text ?? request.prompt ?? "").trim();
   if (!prompt) fail("Flow Music 提示词不能为空");
   const rawSeconds = (request as AudioRequest & { seconds?: unknown }).seconds ?? request.other?.seconds;
   const seconds = typeof rawSeconds === "number" ? rawSeconds : typeof rawSeconds === "string" ? Number(rawSeconds) : NaN;
@@ -487,6 +489,48 @@ async function readMusicManifest(stagingDir: string) {
   } catch {
     return null;
   }
+}
+
+type MusicProvenance = {
+  source: "flow-music";
+  costKnown: boolean;
+  spent: number | null;
+  estimatedCost: number | null;
+  deliveredSeconds: number | null;
+  sha256: string | null;
+};
+
+/** Validate the real upstream manifest shape: `sounds` is an ID-indexed object
+ * in manifest.json (the MCP report uses an array). No public_url is kept. */
+function validateMusicManifest(manifest: Record<string, unknown> | null, fileBytes: Uint8Array, expectedSeconds: number): MusicProvenance {
+  if (!manifest) fail("Flow Music 未返回 manifest.json", 502);
+  const sounds = manifest.sounds;
+  if (!sounds || typeof sounds !== "object" || Array.isArray(sounds)) fail("Flow Music manifest 结构不符合上游格式", 502);
+  const entry = record((sounds as Record<string, unknown>).music);
+  if (!Object.keys(entry).length) fail("Flow Music manifest 缺少 music 记录", 502);
+  if (entry.id !== "music" || entry.file !== "music.mp3" || entry.status !== "made" || entry.source !== "flow-music") {
+    fail("Flow Music manifest 记录身份或溯源不一致", 502);
+  }
+  const requested = typeof entry.requested_seconds === "number" ? entry.requested_seconds : NaN;
+  const delivered = typeof entry.delivered_seconds === "number" ? entry.delivered_seconds : NaN;
+  if (!Number.isFinite(requested) || Math.abs(requested - expectedSeconds) > 0.001 || !(delivered > 0)) {
+    fail("Flow Music manifest 时长与请求不一致", 502);
+  }
+  const sha256 = typeof entry.sha256 === "string" ? entry.sha256 : null;
+  if (sha256) {
+    const actual = new Bun.CryptoHasher("sha256").update(fileBytes).digest("hex");
+    if (actual !== sha256) fail("Flow Music 输出文件与其 manifest 哈希不一致", 502);
+  }
+  const cost = entry.cost && typeof entry.cost === "object" && !Array.isArray(entry.cost) ? record(entry.cost) : null;
+  const costAmount = cost && typeof cost.amount === "number" ? cost.amount : null;
+  return {
+    source: "flow-music",
+    costKnown: costAmount !== null,
+    spent: costAmount,
+    estimatedCost: typeof entry.estimated_cost === "number" ? entry.estimated_cost : null,
+    deliveredSeconds: delivered,
+    sha256,
+  };
 }
 
 async function stageInputImage(stagingDir: string, image: MediaInput, fileStem: string): Promise<string> {
@@ -958,20 +1002,32 @@ export function createGoogleFlowRuntimeProvider(
           fail("Flow Music 预估费用不符合固定单价或超出音乐积分上限，已拒绝生成", 502);
         }
         submitted = true;
-        await withGflowMcp(mcpOptions, async callTool => {
-          const reply = await musicCall(callTool, false);
-          const manifest = await readMusicManifest(stagingDir);
-          const sounds = Array.isArray(manifest?.sounds) ? manifest.sounds.map(item => record(item)) : [];
-          const entry = sounds.find(item => item.id === "music");
-          if (!entry || entry.source !== "flow-music" || typeof entry.file !== "string") {
-            fail("Flow Music 未返回可验证的 manifest 记录", 502);
-          }
-          generated = true;
-          void reply;
-        });
+        const reply = await withGflowMcp(mcpOptions, callTool => musicCall(callTool, false));
+        if (reply.status === "error") {
+          const errInfo = record(reply.error);
+          fail(`Flow Music 生成失败：${typeof errInfo.detail === "string" ? errInfo.detail : typeof errInfo.title === "string" ? errInfo.title : "上游返回错误"}`, 502);
+        }
         const asset = await readStagedAudio(stagingDir, outFile, signal, seconds);
         if (!asset) fail("Google Flow Music 未生成有效的本地音频文件", 502);
-        await saveTaskData?.({ stage: "staged", mediaType: "audio", stagingId, outFile, model, seconds });
+        const manifest = await readMusicManifest(stagingDir);
+        const provenance = validateMusicManifest(manifest, asset.data, seconds);
+        // Accounting: unknown spend is never 0; a charge above the estimate/cap
+        // is not an ordinary success. Evidence stays in staging + task checkpoint.
+        const replySpent = typeof reply.spent === "number" ? reply.spent : null;
+        const lowerBound = reply.spent_is_lower_bound === true;
+        const effectiveSpent = provenance.spent ?? replySpent;
+        const costKnown = provenance.costKnown && !lowerBound && effectiveSpent !== null;
+        const accounting: MusicProvenance = { ...provenance, costKnown, spent: costKnown ? effectiveSpent : null };
+        if (!costKnown) {
+          await saveTaskData?.({ stage: "unknown-cost", mediaType: "audio", stagingId, outFile, model, seconds, musicProvenance: accounting }).catch(() => {});
+          fail("Flow Music 实际扣费未知，结果已保留在本地暂存等待对账恢复；未将其计为零成本成功", 409);
+        }
+        if (effectiveSpent! > musicMaxCredits) {
+          await saveTaskData?.({ stage: "over-cap", mediaType: "audio", stagingId, outFile, model, seconds, musicProvenance: accounting }).catch(() => {});
+          fail(`Flow Music 实际扣费 ${effectiveSpent} 超出 ${musicMaxCredits} 积分上限，结果已保留在本地暂存等待对账`, 409);
+        }
+        generated = true;
+        await saveTaskData?.({ stage: "staged", mediaType: "audio", stagingId, outFile, model, seconds, musicProvenance: accounting });
         return [asset];
       } catch (error) {
         // Once the spend call was submitted, the charge/outcome may be unknown:
@@ -997,6 +1053,13 @@ export function createGoogleFlowRuntimeProvider(
         : mediaType === "audio"
           ? await readStagedAudio(stagingDir, outFile, signal, typeof data.seconds === "number" ? data.seconds : undefined)
           : await readStagedImage(stagingDir, outFile);
+      if (staged && mediaType === "audio") {
+        // Recovery applies the same manifest/file checks as generation and
+        // never submits a new generation.
+        const manifest = await readMusicManifest(stagingDir);
+        const expected = manifest && record((record(manifest.sounds).music)).requested_seconds;
+        validateMusicManifest(manifest, staged.data, typeof expected === "number" ? expected : typeof data.seconds === "number" ? data.seconds : 0);
+      }
       if (staged) return [staged];
       const mediaId = typeof data.mediaId === "string" ? data.mediaId : "";
       if (mediaType === "video" && mediaId) {

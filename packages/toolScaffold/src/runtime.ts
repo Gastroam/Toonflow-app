@@ -86,7 +86,7 @@ export interface CanvasContext extends CanvasInfo {
 export interface MediaModel {
   rules?: Rule[];
   supportsPrice?: boolean;
-  readiness?: "ready" | "locked" | "unconfigured" | "unknown";
+  readiness?: "ready" | "locked" | "unconfigured" | "unknown" | "incompatible" | "authUnknown";
   providerId: string;
   providerLabel: string;
   modelId: string;

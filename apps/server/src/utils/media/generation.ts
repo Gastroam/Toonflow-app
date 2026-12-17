@@ -11,7 +11,7 @@ import { lockWorkspaceFiles, resolveWorkspacePath, writeWorkspaceFile } from "@/
 import { beginGeneration, getProviderPrice } from "@/utils/media/billing";
 import { detectMimeType, readPriceReference } from "@/utils/media/priceReference";
 import { modelGateway } from "@/utils/multiTenant/gateway";
-import { cleanupGoogleFlowStaging, createGoogleFlowRuntimeProvider, googleFlowProviderId, googleFlowProviderMetadata, isGoogleFlowEnabled, isGoogleFlowGenerationAuthorized, isGoogleFlowMusicAuthorized, resolveGoogleFlowPrompt } from "@/utils/media/googleFlow";
+import { cleanupGoogleFlowStaging, createGoogleFlowRuntimeProvider, getGoogleFlowConfig, googleFlowProviderId, googleFlowProviderMetadata, isGoogleFlowEnabled, isGoogleFlowGenerationAuthorized, isGoogleFlowMusicAuthorized, resolveGflowCommand, resolveGoogleFlowPrompt } from "@/utils/media/googleFlow";
 
 const maxMediaSize = 100 * 1024 * 1024;
 export type MediaGenerationCheckpoint = {
@@ -72,11 +72,49 @@ function providerReadiness(provider: Awaited<ReturnType<typeof listMediaProvider
   return "unknown";
 }
 
+type MusicReadiness = NonNullable<MediaModel["readiness"]>;
+let musicReadinessCache: { key: string; at: number; value: MusicReadiness } | undefined;
+
+/** Flow Music readiness is more than the env gate: independent executable +
+ * home + profile must be configured, the executable must resolve and report a
+ * compatible version offline, and only then is auth state "unknown" (never
+ * probed against the real service here). */
+async function googleFlowMusicReadiness(): Promise<MusicReadiness> {
+  const config = getGoogleFlowConfig();
+  if (!config.musicCommand || !config.musicHome || !config.musicProfile) return "unconfigured";
+  if (!isGoogleFlowMusicAuthorized()) return "locked";
+  const cacheKey = `${config.musicCommand}\0${config.musicHome}`;
+  if (musicReadinessCache && musicReadinessCache.key === cacheKey && Date.now() - musicReadinessCache.at < 5 * 60_000) {
+    return musicReadinessCache.value;
+  }
+  let value: MusicReadiness = "incompatible";
+  try {
+    const command = await resolveGflowCommand({ ...config, command: config.musicCommand });
+    const proc = Bun.spawnSync([command, "--version"], {
+      env: { PATH: process.env.PATH ?? "", HOME: process.env.HOME ?? "", GFLOW_CLI_HOME: config.musicHome },
+      timeout: 10_000,
+      stdout: "pipe",
+      stderr: "pipe",
+    });
+    const output = new TextDecoder().decode(proc.stdout);
+    const match = output.match(/(\d+)\.(\d+)\.(\d+)/);
+    const compatible = proc.exitCode === 0 && match && (Number(match[1]) > 0 || Number(match[2]) >= 119);
+    value = compatible ? "authUnknown" : "incompatible";
+  } catch {
+    value = "incompatible";
+  }
+  musicReadinessCache = { key: cacheKey, at: Date.now(), value };
+  return value;
+}
+
 export async function listMediaModels(): Promise<MediaModel[]> {
   if (modelGateway.enabled()) return modelGateway.catalog(["image", "video", "audio"]);
   const installedProviders = await listMediaProviders();
   const configurations = record(conf.get("settings", {}).mediaProviderConfigs);
   installedProviders.sort((left, right) => Number(right.id === "toonflow") - Number(left.id === "toonflow"));
+  const musicReadiness: MusicReadiness | undefined = installedProviders.some(provider => provider.id === googleFlowProviderId && isGoogleFlowEnabled())
+    ? await googleFlowMusicReadiness()
+    : undefined;
   // ACT: 模型能力以已安装源码为准，读取目录不请求在线预设；旧源码需更新后才能获得新增能力。
   return installedProviders.filter(provider => (provider.id !== "toonflow" || !!getAccountProvider()) && (provider.id !== googleFlowProviderId || isGoogleFlowEnabled())).flatMap(provider => {
     const readiness = providerReadiness(provider, configurations);
@@ -86,7 +124,7 @@ export async function listMediaModels(): Promise<MediaModel[]> {
         providerId: provider.id, providerLabel: provider.label, modelId: model.id, label: model.label, type: model.type,
         supportsPrice: "supportsPrice" in provider && provider.supportsPrice === true,
         // Flow Music has an independent authorization gate, separate from image/video.
-        readiness: provider.id === googleFlowProviderId && model.type === "audio" ? (isGoogleFlowMusicAuthorized() ? "ready" : "locked") : readiness,
+        readiness: provider.id === googleFlowProviderId && model.type === "audio" ? (musicReadiness ?? "unconfigured") : readiness,
         rules: model.rules,
         mode: model.mode, durationResolutionMap: model.durationResolutionMap, audio: model.audio,
         ...(model.type === "audio" ? { voices: model.voices } : {}),

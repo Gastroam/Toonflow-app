@@ -48,7 +48,7 @@
               </el-option>
             </el-option-group>
           </modelSelect>
-          <generationSettings v-model:language="data.language" v-model:sampleRate="data.sampleRate" v-model:format="data.format" v-model:other="data.other" :model="selectedModel" :disabled="busy || !selectedModel" />
+          <generationSettings v-model:language="data.language" v-model:sampleRate="data.sampleRate" v-model:format="data.format" v-model:other="data.other" :model="selectedModel" :disabled="busy || !selectedModel" :hideTtsControls="isFlowMusicModel" />
           <div class="generationActions">
             <mediaPrice v-if="generationInput" :quote="mediaQuote" />
             <el-button
@@ -59,6 +59,10 @@
               :aria-label="running ? '停止生成' : pendingRecovery ? '复查任务' : '生成音频'"
               @click="running ? generationState.cancel().catch(error => showNodeError(error, '停止生成失败')) : startGeneration().catch(error => showNodeError(error, '音频生成失败'))" />
           </div>
+        </div>
+        <div v-if="isFlowMusicModel" class="musicInfo">
+          <span>目标时长 {{ musicTargetSeconds }}s · 预计 5 音乐积分 · 预算 {{ musicBudgetCredits }} · 输出 MP3</span>
+          <span>时长由本地裁剪/循环适配完整构图得到；公开 URL 同意仅在供应商设置中由所有者开启。</span>
         </div>
       </el-card>
     </template>
@@ -127,6 +131,9 @@ let generation: Promise<void> | undefined;
 let modelsRequest: Promise<void> | undefined;
 let modelsRefreshPending = false;
 const selectedModel = useNodeModelSelection(models, computed({ get: () => data.value.model, set: value => { data.value.model = value; } }));
+const isFlowMusicModel = computed(() => selectedModel.value?.providerId === "googleFlow" && selectedModel.value?.modelId === "flow-music");
+const musicTargetSeconds = computed(() => typeof data.value.other?.seconds === "number" ? data.value.other.seconds : 30);
+const musicBudgetCredits = computed(() => typeof data.value.other?.musicMaxCredits === "number" ? data.value.other.musicMaxCredits : "—");
 const modelMemory = useNodeModelMemory("audio");
 useModelForm(data, selectedModel);
 const modelGroups = computed(() => groupNodeModels(models.value));
@@ -374,6 +381,16 @@ nodeTools.register({
   .audioEmpty { display: grid; place-items: center; width: 100%; min-height: 144px; color: var(--el-text-color-placeholder); }
 }
 .promptCard {
+  .musicInfo {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 8px;
+    color: var(--el-text-color-secondary);
+    font-size: 11px;
+    line-height: 16px;
+  }
+
   .promptFooter {
     display: flex;
     align-items: center;
