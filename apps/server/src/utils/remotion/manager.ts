@@ -1,6 +1,6 @@
 import { constants } from "node:fs";
 import { createHash, randomUUID } from "node:crypto";
-import { dirname, join, relative, resolve } from "node:path";
+import { dirname, join, relative, resolve, sep } from "node:path";
 import { z } from "zod";
 import { access, mkdir, readdir, readFile, realpath, rm, stat, writeAtomic, writeFile } from "@toonflow/file";
 import { createNativeExecContext, getNativeExecutionManager } from "@/utils/nativeExecution/manager";
@@ -38,6 +38,7 @@ const manifestSchema = z.strictObject({
     jobId: z.string().min(1).max(128),
     clipId: z.string().min(1).max(128),
     revision: z.string().min(1).max(128),
+    identity: z.string().min(1).max(128).optional(),
     outputPath: z.string().min(1).max(4096),
     kind: z.enum(["media", "still"]),
     frameRange: z.tuple([z.number().int().nonnegative(), z.number().int().nonnegative()]).optional(),
@@ -213,6 +214,26 @@ class RemotionManager {
     await writeAtomic(path, JSON.stringify(manifest, null, 2) + "\n");
   }
 
+  private manifestLocks = new Map<string, Promise<unknown>>();
+
+  // ACT (ELV-1 §A3): mutaciones de manifiesto serializadas por proyecto —
+  // renders concurrentes no pierden historial ni se pisan entre sí.
+  private withManifestLock<T>(projectId: string, operation: () => Promise<T>): Promise<T> {
+    const previous = this.manifestLocks.get(projectId) ?? Promise.resolve();
+    const next = previous.then(operation, operation);
+    this.manifestLocks.set(projectId, next.catch(() => undefined));
+    return next;
+  }
+
+  private async mutateManifest<T>(projectId: string, mutator: (manifest: RemotionProjectManifest) => T | Promise<T>): Promise<T> {
+    return this.withManifestLock(projectId, async () => {
+      const manifest = await this.readManifest(projectId);
+      const result = await mutator(manifest);
+      await this.writeManifest(manifest);
+      return result;
+    });
+  }
+
   /** Hash de revisión: código fuente + config + package.json (sin node_modules ni salidas). */
   async revision(projectId: string): Promise<string> {
     const dir = await this.projectDir(projectId);
@@ -232,7 +253,8 @@ class RemotionManager {
       }
     };
     await walk(join(dir, "src")).catch(() => undefined);
-    for (const file of ["remotion.config.ts", "package.json", "scripts/render.mjs"]) {
+    // ACT (ELV-1 §A2): el lockfile forma parte de la identidad de revisión.
+    for (const file of ["remotion.config.ts", "package.json", "package-lock.json", "scripts/render.mjs"]) {
       const content = await readFile(join(dir, file)).catch(() => null);
       if (content) { hash.update(file); hash.update(content); }
     }
@@ -317,10 +339,32 @@ class RemotionManager {
     return discovered.tools.find(tool => tool.name === name)?.path;
   }
 
+  /** ACT (ELV-1 §A2): identidad inmutable del render — revisión + composition + props efectivos + activos de entrada + parámetros. */
+  private async renderIdentity(projectId: string, clipId: string, revision: string, kind: string, effectiveProps: Record<string, unknown>, options: { frame?: number; frameRange?: [number, number]; scale?: number; quality?: number; assetRefs?: string[]; timingPath?: string }): Promise<string> {
+    const hash = createHash("sha256");
+    hash.update(JSON.stringify({ projectId, clipId, revision, kind, props: effectiveProps, frame: options.frame ?? null, frameRange: options.frameRange ?? null, scale: options.scale ?? 1, quality: options.quality ?? null }));
+    for (const ref of options.assetRefs ?? []) {
+      const absolute = resolve(this.workspace, ref);
+      if (!isWithin(this.workspace, absolute)) throw new Error(`assetRef fuera del workspace: ${ref}`);
+      const info = await stat(absolute).catch(() => null);
+      if (!info?.isFile()) throw new Error(`assetRef no existe o no es fichero: ${ref}`);
+      hash.update(ref);
+      hash.update(`${info.size}:${Math.round(info.mtimeMs)}`);
+    }
+    if (options.timingPath) {
+      const absolute = resolve(this.workspace, options.timingPath);
+      if (!isWithin(this.workspace, absolute)) throw new Error(`timingPath fuera del workspace: ${options.timingPath}`);
+      const content = await readFile(absolute).catch(() => null);
+      if (!content) throw new Error(`timingPath no existe: ${options.timingPath}`);
+      hash.update(content);
+    }
+    return hash.digest("hex");
+  }
+
   async render(projectId: string, clipId: string, options: {
     kind?: "media" | "still"; frame?: number; frameRange?: [number, number];
     inputProps?: Record<string, unknown>; outputPath?: string; mode?: NativeExecMode;
-    concurrency?: number; scale?: number; quality?: number }): Promise<NativeExecJobView> {
+    concurrency?: number; scale?: number; quality?: number; assetRefs?: string[]; timingPath?: string }): Promise<NativeExecJobView> {
     const manifest = await this.readManifest(projectId);
     const clip = manifest.clips.find(entry => entry.id === clipId);
     if (!clip) throw new Error(`Composición no encontrada en ${projectId}: ${clipId}`);
@@ -329,7 +373,18 @@ class RemotionManager {
     const revision = await this.revision(projectId);
     const kind = options.kind ?? "media";
     const extension = kind === "still" ? "png" : "mp4";
-    const outputPath = options.outputPath ?? join("remotion", projectId, "renders", `${clipId}-${revision.slice(0, 8)}${kind === "still" ? `-f${options.frame ?? 0}` : ""}.${extension}`);
+    const effectiveProps: Record<string, unknown> = { ...(clip.defaultProps ?? {}), ...(options.inputProps ?? {}) };
+    if (options.assetRefs?.length) effectiveProps.assetRefs = options.assetRefs;
+    if (options.timingPath) {
+      const timingAbsolute = resolve(this.workspace, options.timingPath);
+      const timingContent = await readFile(timingAbsolute).catch(() => null);
+      if (!timingContent) throw new Error(`timingPath no existe: ${options.timingPath}`);
+      // ACT (ELV-1 §J): el documento de timing viaja como prop si cabe; si no, como referencia.
+      if (timingContent.byteLength <= 65_536) effectiveProps.timing = JSON.parse(timingContent.toString("utf8"));
+      else effectiveProps.timingRef = options.timingPath;
+    }
+    const identity = await this.renderIdentity(projectId, clipId, revision, kind, effectiveProps, options);
+    const outputPath = options.outputPath ?? join("remotion", projectId, "renders", `${clipId}-${identity.slice(0, 12)}${kind === "still" ? `-f${options.frame ?? 0}` : ""}.${extension}`);
     if (!isWithin(this.workspace, resolve(this.workspace, outputPath))) throw new Error(`outputPath fuera del workspace: ${outputPath}`);
     const nodePath = await this.findTool("node");
     if (!nodePath) throw new Error("Node.js no encontrado en el host (nativeEnvironment); instálalo o autoriza su ruta");
@@ -340,7 +395,7 @@ class RemotionManager {
       "--output", resolve(this.workspace, outputPath),
       "--kind", kind,
       "--revision", revision,
-      "--props", JSON.stringify({ ...(clip.defaultProps ?? {}), ...(options.inputProps ?? {}) }),
+      "--props", JSON.stringify(effectiveProps),
     ];
     if (options.frame !== undefined) scriptArgs.push("--frame", String(options.frame));
     if (options.frameRange) scriptArgs.push("--frame-range", `${options.frameRange[0]}-${options.frameRange[1]}`);
@@ -356,12 +411,14 @@ class RemotionManager {
       env: { REMOTION_REVISION: revision },
       outputs: [outputPath],
     });
-    manifest.renders.push({
-      jobId: job.id, clipId, revision, outputPath, kind,
-      frameRange: options.frameRange, frame: options.frame,
-      status: job.status, startedAt: job.startedAt ?? new Date().toISOString(),
+    await this.mutateManifest(projectId, manifest => {
+      manifest.renders.push({
+        jobId: job.id, clipId, revision, identity, outputPath, kind,
+        frameRange: options.frameRange, frame: options.frame,
+        status: job.status, startedAt: job.startedAt ?? new Date().toISOString(),
+      });
+      if (manifest.renders.length > 512) manifest.renders = manifest.renders.slice(-512);
     });
-    await this.writeManifest(manifest);
     return job;
   }
 
@@ -369,15 +426,12 @@ class RemotionManager {
     const ctx = createNativeExecContext(this.workspace, true);
     const status = await ctx.status(jobId);
     if (projectId) {
-      const manifest = await this.readManifest(projectId).catch(() => null);
-      if (manifest) {
-        let changed = false;
+      await this.mutateManifest(projectId, manifest => {
         for (const record of manifest.renders) {
-          if (record.jobId === jobId && record.status !== status.job.status) { record.status = status.job.status; changed = true; }
+          if (record.jobId === jobId) record.status = status.job.status;
         }
-        if (manifest.studio?.jobId === jobId && status.job.status !== "running" && status.job.status !== "queued") { delete manifest.studio; changed = true; }
-        if (changed) await this.writeManifest(manifest);
-      }
+        if (manifest.studio?.jobId === jobId && status.job.status !== "running" && status.job.status !== "queued") delete manifest.studio;
+      }).catch(() => undefined);
     }
     return status;
   }
@@ -413,8 +467,7 @@ class RemotionManager {
       // para 127.0.0.1; la autorización de red de la política sigue mandando.
       allowNetwork: mode === "nativeWorkspace" ? true : undefined,
     });
-    manifest.studio = { jobId: job.id, port, startedAt: new Date().toISOString() };
-    await this.writeManifest(manifest);
+    await this.mutateManifest(projectId, current => { current.studio = { jobId: job.id, port, startedAt: new Date().toISOString() }; });
     return { jobId: job.id, port, url: `http://localhost:${port}` };
   }
 
@@ -436,10 +489,12 @@ class RemotionManager {
       }
     }
     await new Promise(resolvePromise => setTimeout(resolvePromise, 400));
-    await rm(dirReal, { recursive: true, force: true });
-    try { await stat(dirReal); throw new Error(`La eliminación no se completó: ${dirReal}`); } catch (error) {
-      if (error instanceof Error && error.message.startsWith("La eliminación")) throw error;
-    }
+    await this.withManifestLock(projectId, async () => {
+      await rm(dirReal, { recursive: true, force: true });
+      try { await stat(dirReal); throw new Error(`La eliminación no se completó: ${dirReal}`); } catch (error) {
+        if (error instanceof Error && error.message.startsWith("La eliminación")) throw error;
+      }
+    });
     return { removed: projectId };
   }
 
@@ -451,8 +506,7 @@ class RemotionManager {
     const job = jobs.find(entry => entry.id === manifest.studio!.jobId);
     const running = job?.status === "running" || job?.status === "queued";
     if (!running) {
-      delete manifest.studio;
-      await this.writeManifest(manifest);
+      await this.mutateManifest(projectId, current => { delete current.studio; }).catch(() => undefined);
       return { running: false };
     }
     return { running: true, jobId: manifest.studio.jobId, port: manifest.studio.port, url: `http://localhost:${manifest.studio.port}` };
@@ -461,74 +515,174 @@ class RemotionManager {
   async studioStop(projectId: string): Promise<void> {
     const manifest = await this.readManifest(projectId);
     if (!manifest.studio) return;
+    const jobId = manifest.studio.jobId;
     const ctx = createNativeExecContext(this.workspace, true);
-    await ctx.cancel(manifest.studio.jobId).catch(() => undefined);
-    delete manifest.studio;
-    await this.writeManifest(manifest);
+    await ctx.cancel(jobId).catch(() => undefined);
+    await this.mutateManifest(projectId, current => { if (current.studio?.jobId === jobId) delete current.studio; }).catch(() => undefined);
+  }
+
+  /** Sonda real de duración y streams (ffprobe estructurado) para timing verificado. */
+  private async probeClip(ffprobePath: string, absolute: string): Promise<{ duration: number; hasAudio: boolean }> {
+    const { spawn } = await import("node:child_process");
+    const output = await new Promise<string>((resolvePromise, rejectPromise) => {
+      const child = spawn(ffprobePath, ["-v", "error", "-show_entries", "stream=codec_type:format=duration", "-of", "json", absolute], { windowsHide: true, stdio: ["ignore", "pipe", "pipe"] });
+      let out = "";
+      let err = "";
+      child.stdout?.on("data", chunk => { out += String(chunk); });
+      child.stderr?.on("data", chunk => { err += String(chunk); });
+      child.on("error", rejectPromise);
+      child.on("close", code => code === 0 ? resolvePromise(out) : rejectPromise(new Error(`ffprobe falló (${code}): ${err.slice(0, 300)}`)));
+    });
+    const parsed = JSON.parse(output) as { format?: { duration?: string }; streams?: { codec_type?: string }[] };
+    const duration = Number(parsed.format?.duration);
+    if (!Number.isFinite(duration) || duration <= 0) throw new Error(`Duración no válida detectada en ${absolute}`);
+    return { duration, hasAudio: (parsed.streams ?? []).some(stream => stream.codec_type === "audio") };
   }
 
   async assembleSequence(request: {
     clips: { path: string; trimStartSeconds?: number; trimEndSeconds?: number }[];
     outputPath: string; width?: number; height?: number; fps?: number;
     transition?: "cut" | "xfade"; transitionDurationSeconds?: number; mode?: NativeExecMode;
+    audioPolicy?: "retain" | "mute" | "separate";
   }): Promise<NativeExecJobView> {
     if (!request.clips.length) throw new Error("La secuencia necesita al menos un clip");
     const ffmpeg = await this.findTool("ffmpeg");
-    if (!ffmpeg) throw new Error("FFmpeg no encontrado en el host (nativeEnvironment)");
+    const ffprobe = await this.findTool("ffprobe");
+    if (!ffmpeg || !ffprobe) throw new Error("FFmpeg/FFprobe no encontrados en el host (nativeEnvironment)");
     const outputAbsolute = resolve(this.workspace, request.outputPath);
     if (!isWithin(this.workspace, outputAbsolute)) throw new Error(`outputPath fuera del workspace: ${request.outputPath}`);
     const workspaceReal = await realpath(this.workspace);
+    // ACT (ELV-1 §A5): duraciones REALES probadas; trims validados contra ellas.
+    interface ProbedClip { path: string; absolute: string; duration: number; hasAudio: boolean; trimStart: number; trimEnd: number; effective: number; globalStart: number }
+    const probed: ProbedClip[] = [];
+    for (const clip of request.clips) {
+      const absolute = resolve(this.workspace, clip.path);
+      const real = await realpath(absolute).catch(() => { throw new Error(`Clip no existe: ${clip.path}`); });
+      if (!isWithin(workspaceReal, real)) throw new Error(`Clip fuera del workspace: ${clip.path}`);
+      const info = await this.probeClip(ffprobe, absolute);
+      const trimStart = clip.trimStartSeconds ?? 0;
+      const trimEnd = clip.trimEndSeconds ?? info.duration;
+      if (!(trimStart >= 0) || !(trimEnd > trimStart) || trimEnd > info.duration + 0.05) {
+        throw new Error(`Trim inválido en ${clip.path}: [${trimStart}, ${trimEnd}] fuera de la duración real ${info.duration.toFixed(3)}s`);
+      }
+      probed.push({ path: clip.path, absolute, duration: info.duration, hasAudio: info.hasAudio, trimStart, trimEnd: Math.min(trimEnd, info.duration), effective: Math.min(trimEnd, info.duration) - trimStart, globalStart: 0 });
+    }
+    const transition = request.transition ?? "cut";
+    const xfadeDuration = transition === "xfade" ? Math.max(0.05, request.transitionDurationSeconds ?? 0.5) : 0;
+    const transitions: { atSeconds: number; durationSeconds: number; type: string }[] = [];
+    let cursor = 0;
+    probed.forEach((clip, index) => {
+      if (index > 0 && transition === "xfade") {
+        cursor -= xfadeDuration;
+        transitions.push({ atSeconds: cursor, durationSeconds: xfadeDuration, type: "xfade" });
+      } else if (index > 0) {
+        transitions.push({ atSeconds: cursor, durationSeconds: 0, type: "cut" });
+      }
+      clip.globalStart = cursor;
+      cursor += clip.effective;
+    });
+    const totalDuration = cursor;
+    const audioPolicy = request.audioPolicy ?? "retain";
+    const wantsAudio = audioPolicy !== "mute" && probed.length > 0;
     const args: string[] = ["-y", "-hide_banner", "-loglevel", "error"];
     const filters: string[] = [];
-    const normalized: string[] = [];
-    let offset = 0;
-    const transition = request.transition ?? "cut";
-    const xfadeDuration = Math.max(0.05, request.transitionDurationSeconds ?? 0.5);
-    request.clips.forEach((clip, index) => {
-      const absolute = resolve(this.workspace, clip.path);
-      if (!isWithin(workspaceReal, absolute)) throw new Error(`Clip fuera del workspace: ${clip.path}`);
-      args.push("-i", absolute);
+    const videoLabels: string[] = [];
+    const audioLabels: string[] = [];
+    let silentInputs = 0;
+    probed.forEach((clip, index) => {
+      args.push("-i", clip.absolute);
       const parts: string[] = [];
-      if (clip.trimStartSeconds || clip.trimEndSeconds !== undefined) {
-        parts.push(`trim=start=${clip.trimStartSeconds ?? 0}${clip.trimEndSeconds !== undefined ? `:end=${clip.trimEndSeconds}` : ""}`, "setpts=PTS-STARTPTS");
-      }
+      if (clip.trimStart > 0 || clip.trimEnd < clip.duration) parts.push(`trim=start=${clip.trimStart}${clip.trimEnd < clip.duration ? `:end=${clip.trimEnd}` : ""}`, "setpts=PTS-STARTPTS");
       if (request.width || request.height) parts.push(`scale=${request.width ?? -2}:${request.height ?? -2}`);
       if (request.fps) parts.push(`fps=${request.fps}`);
-      filters.push(`[${index}:v]${parts.length ? parts.join(",") + "," : ""}`.replace(/,$/, "") + `[v${index}]`);
-      normalized.push(`v${index}`);
-      const duration = (clip.trimEndSeconds ?? 0) - (clip.trimStartSeconds ?? 0);
-      offset += Number.isFinite(duration) && duration > 0 ? duration : 0;
-    });
-    let outputLabel: string;
-    if (normalized.length === 1) outputLabel = normalized[0];
-    else if (transition === "xfade") {
-      let current = normalized[0];
-      let currentOffset = 0;
-      // ACT: offsets xfade acumulados aproximados desde trims declarados; sin
-      // duración declarada se usa 0 y el filtro falla de forma accionable.
-      const durations = request.clips.map(clip => Math.max(0, (clip.trimEndSeconds ?? 0) - (clip.trimStartSeconds ?? 0)));
-      for (let index = 1; index < normalized.length; index++) {
-        const at = Math.max(0, currentOffset + durations[index - 1] - xfadeDuration * index);
-        const out = index === normalized.length - 1 ? "vout" : `vx${index}`;
-        filters.push(`[${current}][${normalized[index]}]xfade=transition=fade:duration=${xfadeDuration}:offset=${at.toFixed(3)}[${out}]`);
-        current = out;
-        currentOffset = at;
+      filters.push(parts.length ? `[${index}:v]${parts.join(",")}[v${index}]` : `[${index}:v]null[v${index}]`);
+      videoLabels.push(`v${index}`);
+      if (wantsAudio) {
+        if (clip.hasAudio) {
+          const apart: string[] = [];
+          if (clip.trimStart > 0 || clip.trimEnd < clip.duration) apart.push(`atrim=start=${clip.trimStart}${clip.trimEnd < clip.duration ? `:end=${clip.trimEnd}` : ""}`, "asetpts=PTS-STARTPTS");
+          apart.push("aresample=48000", "aformat=sample_fmts=fltp:channel_layouts=stereo");
+          filters.push(`[${index}:a]${apart.join(",")}[a${index}]`);
+        } else {
+          // Clip sin audio: silencio de su duración efectiva para conservar el mapa (la política retain no descarta el audio de los demás).
+          const silenceIndex = probed.length + silentInputs++;
+          args.push("-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=48000");
+          filters.push(`[${silenceIndex}:a]atrim=end=${clip.effective.toFixed(3)},asetpts=PTS-STARTPTS,aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo[a${index}]`);
+        }
+        audioLabels.push(`a${index}`);
       }
-      outputLabel = current;
+    });
+    let videoOut: string;
+    let audioOut: string | undefined;
+    if (videoLabels.length === 1) videoOut = videoLabels[0];
+    else if (transition === "xfade") {
+      let current = videoLabels[0];
+      let currentStart = 0;
+      for (let index = 1; index < probed.length; index++) {
+        const at = currentStart + probed[index - 1].effective - xfadeDuration;
+        const out = index === probed.length - 1 ? "vout" : `vx${index}`;
+        filters.push(`[${current}][${videoLabels[index]}]xfade=transition=fade:duration=${xfadeDuration}:offset=${at.toFixed(3)}[${out}]`);
+        current = out;
+        currentStart = at;
+      }
+      videoOut = current;
+      if (wantsAudio) {
+        let acurrent = audioLabels[0];
+        let aStart = 0;
+        for (let index = 1; index < probed.length; index++) {
+          const at = aStart + probed[index - 1].effective - xfadeDuration;
+          const out = index === probed.length - 1 ? "aout" : `ax${index}`;
+          filters.push(`[${acurrent}][${audioLabels[index]}]acrossfade=d=${xfadeDuration}:c1=tri:c2=tri[${out}]`);
+          acurrent = out;
+          aStart = at;
+        }
+        audioOut = acurrent;
+      }
     } else {
-      filters.push(`${normalized.map(label => `[${label}]`).join("")}concat=n=${normalized.length}:v=1:a=0[vout]`);
-      outputLabel = "vout";
+      filters.push(`${videoLabels.map(label => `[${label}]`).join("")}concat=n=${videoLabels.length}:v=1:a=0[vout]`);
+      videoOut = "vout";
+      if (wantsAudio) {
+        filters.push(`${audioLabels.map(label => `[${label}]`).join("")}concat=n=${audioLabels.length}:v=0:a=1[aout]`);
+        audioOut = "aout";
+      }
     }
+    const separateAudioPath = audioPolicy === "separate" ? `${outputAbsolute.replace(/\.[^.]+$/, "")}.audio.m4a` : undefined;
     await mkdir(dirname(outputAbsolute), { recursive: true });
+    if (separateAudioPath) await mkdir(dirname(separateAudioPath), { recursive: true });
+    // Mapa de tiempos verificado (ofrece la fuente para narración/subtítulos/Soundtrack).
+    const timingMap = {
+      version: 1,
+      outputPath: request.outputPath,
+      audioPolicy,
+      totalDurationSeconds: Math.round(totalDuration * 1000) / 1000,
+      transitions,
+      clips: probed.map(clip => ({
+        path: clip.path, durationSeconds: Math.round(clip.duration * 1000) / 1000,
+        trimStartSeconds: clip.trimStart, trimEndSeconds: Math.round(clip.trimEnd * 1000) / 1000,
+        effectiveDurationSeconds: Math.round(clip.effective * 1000) / 1000,
+        globalStartSeconds: Math.round(clip.globalStart * 1000) / 1000,
+        hasAudio: clip.hasAudio,
+      })),
+    };
+    const timingRelative = `${request.outputPath}.timing.json`;
+    await writeProjectFile(resolve(this.workspace, timingRelative), JSON.stringify(timingMap, null, 2) + "\n");
     const scriptRelative = join(".toonflow", `sequence-${randomUUID().slice(0, 8)}.txt`);
     await writeProjectFile(resolve(this.workspace, scriptRelative), filters.join(";\n") + "\n");
-    args.push("-filter_complex_script", resolve(this.workspace, scriptRelative), "-map", `[${outputLabel}]`, "-an", "-c:v", "libx264", "-pix_fmt", "yuv420p", outputAbsolute);
+    args.push("-filter_complex_script", resolve(this.workspace, scriptRelative), "-map", `[${videoOut}]`);
+    if (audioOut && audioPolicy === "retain") args.push("-map", `[${audioOut}]`);
+    args.push("-c:v", "libx264", "-pix_fmt", "yuv420p");
+    if (audioOut) args.push("-c:a", "aac");
+    args.push(outputAbsolute);
+    if (separateAudioPath && audioOut) args.push("-map", `[${audioOut}]`, "-c:a", "aac", separateAudioPath);
+    if (!audioOut) args.push("-an");
     const ctx = createNativeExecContext(this.workspace, true);
+    const jobOutputs = [request.outputPath, timingRelative];
+    if (separateAudioPath) jobOutputs.push(relative(this.workspace, separateAudioPath).split(sep).join("/"));
     return ctx.start({
       mode: request.mode,
       command: ffmpeg,
       args,
-      outputs: [request.outputPath],
+      outputs: jobOutputs,
     });
   }
 

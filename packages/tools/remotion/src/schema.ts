@@ -34,6 +34,8 @@ export const remotionRenderSchema = z.strictObject({
   concurrency: z.number().int().positive().max(64).optional(),
   scale: z.number().positive().max(8).optional(),
   quality: z.number().int().min(1).max(100).optional(),
+  assetRefs: z.array(z.string().min(1).max(4096)).max(256).optional().describe("Entrada de activos del workspace vinculados a este render (forman parte de su identidad)"),
+  timingPath: z.string().min(1).max(4096).optional().describe("Documento de timing canónico a inyectar como prop (sincronización palabra–animación)"),
 });
 
 export const remotionJobStatusSchema = z.strictObject({
@@ -61,5 +63,6 @@ export const assembleSequenceSchema = z.strictObject({
   fps: z.number().positive().max(480).optional(),
   transition: z.enum(["cut", "xfade"]).optional().default("cut"),
   transitionDurationSeconds: z.number().positive().max(10).optional(),
+  audioPolicy: z.enum(["retain", "mute", "separate"]).optional().default("retain").describe("retain=conserva audio de los clips (silencio donde falta); mute=sin audio; separate=video + fichero de audio aparte"),
   mode,
 });

@@ -34,5 +34,9 @@
   "选择片段": "Select clip",
   "高度": "Height",
   "删除项目": "Delete project",
-  "删除": "Delete"
+  "删除": "Delete",
+  "参数名": "Prop name",
+  "保留源音频": "Retain source audio",
+  "静音": "Mute",
+  "音频分离": "Separate audio"
 }

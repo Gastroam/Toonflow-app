@@ -21,6 +21,7 @@ export default router.post("/", validateFields({
   fps: z.number().positive().max(480).optional(),
   transition: z.enum(["cut", "xfade"]).optional(),
   transitionDurationSeconds: z.number().positive().max(10).optional(),
+  audioPolicy: z.enum(["retain", "mute", "separate"]).optional(),
   mode: z.enum(["nativeWorkspace", "trustedHost"]).optional(),
 }), async (req, res) => {
   u.mcpControl.assertAppRequest(req);
@@ -29,7 +30,7 @@ export default router.post("/", validateFields({
   const { directory } = await u.workspaceFile.resolveWorkspaceFile(req, req.body.directory, "");
   const job = await runWithLocalSessionValue(true, () => createRemotionContext(directory).assembleSequence({
     clips: req.body.clips, outputPath: req.body.outputPath, width: req.body.width, height: req.body.height,
-    fps: req.body.fps, transition: req.body.transition, transitionDurationSeconds: req.body.transitionDurationSeconds, mode: req.body.mode,
+    fps: req.body.fps, transition: req.body.transition, transitionDurationSeconds: req.body.transitionDurationSeconds, audioPolicy: req.body.audioPolicy, mode: req.body.mode,
   }));
   res.json(success({ job }, "序列组装已启动"));
 });

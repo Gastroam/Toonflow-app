@@ -315,6 +315,8 @@ export interface RemotionRenderRecord {
   jobId: string;
   clipId: string;
   revision: string;
+  /** Immutable render identity: revision + composition + effective props + input assets + parameters. */
+  identity?: string;
   outputPath: string;
   kind: "media" | "still";
   frameRange?: [number, number];
@@ -340,14 +342,14 @@ export interface RemotionContext {
   listProjects(): Promise<{ id: string; name: string; clips: number }[]>;
   getProject(projectId: string): Promise<RemotionProjectManifest & { revision: string; studioRunning?: boolean }>;
   syncRoot(projectId: string): Promise<RemotionProjectManifest>;
-  render(projectId: string, clipId: string, options?: { kind?: "media" | "still"; frame?: number; frameRange?: [number, number]; inputProps?: Record<string, unknown>; outputPath?: string; mode?: NativeExecMode; concurrency?: number; scale?: number; quality?: number }): Promise<NativeExecJobView>;
+  render(projectId: string, clipId: string, options?: { kind?: "media" | "still"; frame?: number; frameRange?: [number, number]; inputProps?: Record<string, unknown>; outputPath?: string; mode?: NativeExecMode; concurrency?: number; scale?: number; quality?: number; assetRefs?: string[]; timingPath?: string }): Promise<NativeExecJobView>;
   jobStatus(jobId: string, projectId?: string): Promise<{ job: NativeExecJobView; stdoutTail: string; stderrTail: string }>;
   cancel(jobId: string, projectId?: string): Promise<NativeExecJobView>;
   removeProject(projectId: string, options?: { confirm?: boolean }): Promise<{ removed: string }>;
   studioStart(projectId: string, options?: { port?: number; mode?: NativeExecMode }): Promise<{ jobId: string; port: number; url: string }>;
   studioStop(projectId: string): Promise<void>;
   studioStatus(projectId: string): Promise<{ running: boolean; jobId?: string; port?: number; url?: string }>;
-  assembleSequence(request: { clips: { path: string; trimStartSeconds?: number; trimEndSeconds?: number }[]; outputPath: string; width?: number; height?: number; fps?: number; transition?: "cut" | "xfade"; transitionDurationSeconds?: number; mode?: NativeExecMode }): Promise<NativeExecJobView>;
+  assembleSequence(request: { clips: { path: string; trimStartSeconds?: number; trimEndSeconds?: number }[]; outputPath: string; width?: number; height?: number; fps?: number; transition?: "cut" | "xfade"; transitionDurationSeconds?: number; mode?: NativeExecMode; audioPolicy?: "retain" | "mute" | "separate" }): Promise<NativeExecJobView>;
 }
 
 export interface ToolPlugin {

@@ -32,5 +32,9 @@
   "输入 Props (JSON)": "Input props (JSON)",
   "输出路径": "Output path",
   "选择片段": "Select clip",
-  "高度": "Height"
+  "高度": "Height",
+  "参数名": "Prop name",
+  "保留源音频": "Retain source audio",
+  "静音": "Mute",
+  "音频分离": "Separate audio"
 }

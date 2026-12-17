@@ -34,5 +34,9 @@
   "选择片段": "Seleccionar clip",
   "高度": "Alto",
   "删除项目": "Eliminar proyecto",
-  "删除": "Eliminar"
+  "删除": "Eliminar",
+  "参数名": "Nombre de prop",
+  "保留源音频": "Conservar audio fuente",
+  "静音": "Silenciar",
+  "音频分离": "Audio separado"
 }

@@ -27,6 +27,11 @@
           <el-option label="cut" value="cut" />
           <el-option label="xfade" value="xfade" />
         </el-select>
+        <el-select v-model="data.audioPolicy" size="small" :aria-label="t`音频策略`" style="flex: 1">
+          <el-option :label="t`保留源音频`" value="retain" />
+          <el-option :label="t`静音`" value="mute" />
+          <el-option :label="t`音频分离`" value="separate" />
+        </el-select>
       </div>
       <div class="renderRow">
         <el-button size="small" type="primary" :loading="busy" :disabled="busy || !data.clips.length" @click.stop="startAssemble">{{ t`组装序列` }}</el-button>
@@ -56,6 +61,8 @@ defineOptions({
   handles: [
     { id: "in", type: "target", dataType: ["VIDEO", "IMAGE"], label: "片段输入" },
     { id: "video", type: "source", dataType: "VIDEO", label: "组装视频" },
+    { id: "timing", type: "source", dataType: "FILE", label: "时序图" },
+    { id: "audio", type: "source", dataType: "AUDIO", label: "分离音频" },
   ],
 });
 
@@ -68,6 +75,7 @@ type SequenceNodeData = {
   fps?: number;
   transition: "cut" | "xfade";
   transitionDurationSeconds?: number;
+  audioPolicy: "retain" | "mute" | "separate";
   mode: "nativeWorkspace" | "trustedHost";
   lastJobId?: string;
 };
@@ -77,6 +85,7 @@ const data = computed(() => node.data as unknown as SequenceNodeData);
 data.value.clips ??= [];
 data.value.outputPath ??= "exports/sequence.mp4";
 data.value.transition ??= "cut";
+data.value.audioPolicy ??= "retain";
 data.value.mode ??= "nativeWorkspace";
 
 const busy = ref(false);
@@ -145,6 +154,7 @@ async function startAssemble() {
         outputPath: data.value.outputPath,
         width: data.value.width, height: data.value.height, fps: data.value.fps,
         transition: data.value.transition, transitionDurationSeconds: data.value.transitionDurationSeconds,
+        audioPolicy: data.value.audioPolicy,
         mode: data.value.mode,
       }),
     });
@@ -180,6 +190,10 @@ async function pollStatus() {
     const output = status.job.outputs?.[0];
     if (jobStatus === "succeeded" && output?.exists) {
       outputs.value.video = { dataType: "VIDEO", value: { url: output.path, mimeType: "video/mp4" } };
+      const timing = status.job.outputs?.find(item => item.path.endsWith(".timing.json"));
+      if (timing?.exists) outputs.value.timing = { dataType: "FILE", value: { url: timing.path, mimeType: "application/json" } };
+      const separateAudio = status.job.outputs?.find(item => item.path.endsWith(".audio.m4a"));
+      if (separateAudio?.exists) outputs.value.audio = { dataType: "AUDIO", value: { url: separateAudio.path, mimeType: "audio/mp4" } };
       statusText.value = `${jobStatus} · ${output.path}`;
     } else if (jobStatus !== "succeeded") {
       errorText.value = jobStatus;

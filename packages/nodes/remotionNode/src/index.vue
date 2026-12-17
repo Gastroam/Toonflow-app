@@ -20,6 +20,11 @@
         <span v-else-if="lastRenderPath" class="rendered">{{ t`已按当前修订渲染` }}</span>
       </div>
       <el-input v-model="data.propsText" size="small" type="textarea" :rows="2" :aria-label="t`输入 Props (JSON)`" />
+      <div v-for="binding in bindings" :key="binding.key" class="bindingRow">
+        <el-tag size="small">{{ binding.dataType }}</el-tag>
+        <span class="bindingPath">{{ binding.display }}</span>
+        <el-input v-model="binding.propName" size="small" :aria-label="t`参数名`" style="width: 110px" />
+      </div>
       <div class="clipRow">
         <el-select v-model="data.mode" size="small" :aria-label="t`执行模式`" style="flex: 1">
           <el-option :label="t`Native Workspace`" value="nativeWorkspace" />
@@ -39,11 +44,11 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onScopeDispose, ref, watch } from "vue";
+import { computed, onScopeDispose, ref, shallowRef, watch } from "vue";
 import { ElButton, ElInput, ElMessage, ElMessageBox, ElOption, ElProgress, ElSelect } from "element-plus";
 import { IconDeviceDesktop, IconLayoutGrid, IconPlayerPlay, IconPlayerStop, IconRefresh, IconTrash } from "@tabler/icons-vue";
 import { t } from "@toonflow/i18n/vue";
-import { nodeSkeleton, nodeTools, useNode, useNodeInputs, z } from "@toonflow/nodes-scaffold/runtime";
+import { nodeSkeleton, nodeTools, useNode, useNodeInputs, z, type NodeInputValue } from "@toonflow/nodes-scaffold/runtime";
 import { showNodeError } from "@toonflow/node-shared/showNodeError";
 
 defineOptions({
@@ -65,6 +70,7 @@ type RemotionNodeData = {
   lastJobId?: string;
   lastKind?: "media" | "still";
   frame?: number;
+  bindingNames?: Record<string, string>;
 };
 
 interface ClipInfo { id: string; width: number; height: number; fps: number; durationInFrames: number }
@@ -101,8 +107,49 @@ const lastRenderPath = computed(() => lastRender.value?.outputPath);
 const renderOutdated = computed(() => !!lastRender.value && !!projectRevision.value && lastRender.value.revision !== projectRevision.value);
 
 const inputs = useNodeInputs();
-nodeEvent.on("input:in", () => undefined);
+const connectedInputs = shallowRef<NodeInputValue[]>([]);
+nodeEvent.on("input:in", values => { connectedInputs.value = values; });
 void inputs;
+
+// ACT (ELV-1 §A1): las entradas conectadas se resuelven a props explícitas con
+// nombres de parámetro editables por conexión; nunca son puertos decorativos.
+interface InputBinding { key: string; dataType: string; display: string; value: unknown; propName: string }
+const defaultPropName = (dataType: string, index: number) => dataType === "STRING" ? (index === 0 ? "text" : `text${index + 1}`)
+  : dataType === "IMAGE" ? (index === 0 ? "imageRef" : `imageRef${index + 1}`)
+  : dataType === "AUDIO" ? (index === 0 ? "audioRef" : `audioRef${index + 1}`)
+  : dataType === "VIDEO" ? (index === 0 ? "videoRef" : `videoRef${index + 1}`)
+  : (index === 0 ? "fileRef" : `fileRef${index + 1}`);
+const bindings = computed<InputBinding[]>(() => {
+  const custom = data.value.bindingNames ?? {};
+  const counts: Record<string, number> = {};
+  return connectedInputs.value.map((input, i) => {
+    const dataType = Array.isArray(input.dataType) ? (input.dataType[0] ?? "FILE") : input.dataType;
+    const value = input.value as { url?: unknown } | string | undefined;
+    const display = typeof value === "string" ? value : typeof value?.url === "string" ? value.url : String(dataType);
+    const index = counts[dataType] ?? 0;
+    counts[dataType] = index + 1;
+    const key = `${input.source}:${input.sourceHandle}:${i}`;
+    const isTiming = dataType === "FILE" && display.endsWith(".timing.json");
+    return { key, dataType, display, value, propName: custom[key] ?? (isTiming ? "timingRef" : defaultPropName(dataType, index)) };
+  });
+});
+watch(bindings, next => {
+  data.value.bindingNames = Object.fromEntries(next.map(binding => [binding.key, binding.propName]));
+}, { deep: true });
+function bindingProps(): { props: Record<string, unknown>; assetRefs: string[]; timingPath?: string } {
+  const props: Record<string, unknown> = {};
+  const assetRefs: string[] = [];
+  let timingPath: string | undefined;
+  for (const binding of bindings.value) {
+    const raw = typeof binding.value === "string" ? binding.value : (binding.value as { url?: unknown })?.url;
+    if (typeof raw !== "string") continue;
+    props[binding.propName] = raw;
+    if (!raw.startsWith("http://") && !raw.startsWith("https://")) assetRefs.push(raw);
+    if (binding.propName === "timingRef" && raw.endsWith(".timing.json")) timingPath = raw;
+  }
+  if (assetRefs.length) props.assetRefs = assetRefs;
+  return { props, assetRefs, timingPath };
+}
 
 async function workspaceDirectory(): Promise<string> {
   directoryCache ??= (await files.getWorkspaceFiles().list("")).directory;
@@ -157,9 +204,10 @@ async function startRender(kind: "media" | "still", frame?: number) {
   progress.value = 0;
   try {
     const directory = await workspaceDirectory();
+    const bound = bindingProps();
     const { job } = await api<{ job: { id: string } }>("/api/remotion/renderClip", {
       method: "POST",
-      body: JSON.stringify({ directory, project: data.value.projectId, clip: data.value.clipId, kind, frame, inputProps: parseProps(), mode: data.value.mode }),
+      body: JSON.stringify({ directory, project: data.value.projectId, clip: data.value.clipId, kind, frame, inputProps: { ...parseProps(), ...bound.props }, assetRefs: bound.assetRefs, timingPath: bound.timingPath, mode: data.value.mode }),
     });
     activeJobId.value = job.id;
     data.value.lastJobId = job.id;
@@ -369,6 +417,21 @@ nodeTools.register({
     flex-wrap: wrap;
     font-size: 12px;
     color: var(--el-text-color-secondary);
+  }
+
+  .bindingRow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+  }
+
+  .bindingPath {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .statusText { font-size: 12px; color: var(--el-text-color-secondary); word-break: break-all; }
