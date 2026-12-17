@@ -224,6 +224,7 @@ export interface ToolContext {
   };
   assets?: { execute: ToolDefinition["execute"] };
   sandbox?: { execute: ToolDefinition["execute"] };
+  nativeExec?: NativeExecContext;
   browser?: {
     execute(sessionId: string, args: Record<string, unknown>, config: Record<string, unknown>, signal?: AbortSignal,
       onUpdate?: Parameters<ToolDefinition["execute"]>[3]): ReturnType<ToolDefinition["execute"]>;
@@ -242,6 +243,52 @@ export interface ToolContext {
   sdk: Pick<typeof import("@earendil-works/pi-coding-agent"),
     "defineTool" | "createReadToolDefinition" | "createWriteToolDefinition" |
     "createEditToolDefinition" | "createLsToolDefinition" | "detectSupportedImageMimeTypeFromFile">;
+}
+
+export type NativeExecMode = "nativeWorkspace" | "trustedHost";
+
+export interface NativeExecRequest {
+  mode?: NativeExecMode;
+  cwd?: string;
+  command?: string;
+  args?: string[];
+  shellScript?: string;
+  input?: string;
+  env?: Record<string, string>;
+  timeoutMs?: number;
+  allowNetwork?: boolean;
+  outputs?: string[];
+}
+
+export interface NativeExecJobView {
+  id: string;
+  workspace: string;
+  mode: NativeExecMode;
+  command: string;
+  args: string[];
+  shellScript?: string;
+  cwd: string;
+  status: "queued" | "running" | "succeeded" | "failed" | "cancelled" | "interrupted";
+  pid?: number;
+  exitCode?: number | null;
+  signal?: string | null;
+  startedAt?: string;
+  endedAt?: string;
+  durationMs?: number;
+  logBytes: number;
+  allowNetwork: boolean;
+  outputs: { path: string; exists: boolean; size?: number }[];
+  error?: string;
+}
+
+export interface NativeExecContext {
+  discover(): Promise<{ enabled: boolean; mode: string; tools: { name: string; path?: string; version?: string }[]; isolation?: string }>;
+  run(request: NativeExecRequest, signal?: AbortSignal): Promise<{ job: NativeExecJobView; stdoutTail: string; stderrTail: string }>;
+  start(request: NativeExecRequest): Promise<NativeExecJobView>;
+  status(jobId: string): Promise<{ job: NativeExecJobView; stdoutTail: string; stderrTail: string }>;
+  logs(jobId: string, options?: { offsetBytes?: number; limitBytes?: number; tailBytes?: number }): Promise<{ text: string; offsetBytes: number; nextOffsetBytes: number; totalBytes: number }>;
+  cancel(jobId: string): Promise<NativeExecJobView>;
+  list(options?: { workspace?: string; status?: string; limit?: number }): Promise<NativeExecJobView[]>;
 }
 
 export interface ToolPlugin {

@@ -27,6 +27,7 @@ import { createPluginMarketTools } from "./pluginMarket";
 import { currentIdentity } from "@/utils/multiTenant/context";
 import { modelGateway, requireDirectModelAccess } from "@/utils/multiTenant/gateway";
 import * as mediaTasks from "@/utils/media/tasks";
+import { createNativeExecContext } from "@/utils/nativeExecution/manager";
 
 export function createAgentToolContext(cwd: string, config: Record<string, unknown> = {}, canvas?: CanvasContext, question?: QuestionContext, workspaceAvailable = true): ToolContext {
   const actor = currentIdentity();
@@ -130,6 +131,8 @@ export function createAgentToolContext(cwd: string, config: Record<string, unkno
     browser: createBrowserContext(cwd),
     // ACT: OHOS 使用禁用 WASM 的嵌入式 Node，无法启动当前沙盒子进程。
     sandbox: workspaceAvailable && getRuntimePlatform().os !== "ohos" ? createSandboxContext({ files, resolvePath }) : undefined,
+    // ACT: NEX-1 有硬性运行边界：远程/多租户模式不提供原生执行上下文，工具插件据此不注册任何原生工具。
+    nativeExec: workspaceAvailable && !modelGateway.enabled() ? createNativeExecContext(cwd, true) : undefined,
     asr: {
       async transcribe(path, options = {}) {
         requireWorkspace();
