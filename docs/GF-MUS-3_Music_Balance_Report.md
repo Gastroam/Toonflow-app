@@ -21,6 +21,13 @@
 
 Apunta `musicCommand` al ejecutable GF-MUS-3 (`~/Desktop/ToonFlow-LATAM/gflow-mus3/.venv/bin/gflow`) en los ajustes del proveedor —no se tocó la configuración real del propietario— manteniendo tu perfil/home musicales y el gate activado en el entorno del servidor. Sin el gate, el chip muestra solo el saldo de vídeo, igual que antes.
 
+## Revisión `estimated_cost` vs `cost` y política B (`8a006e42`)
+
+- `estimated_cost` es el precio **esperado** (fijo: 5 para Flow Music, devuelto también como `expected_cost` en el dry-run que ToonFlow ya exige); se estampa en el manifest pero no mide nada. `cost` es el **medido** por delta de billing dentro de gflow, y es `null` cuando la lectura posterior falta o el delta es menor que el precio de una canción (el caso del piloto GF-MUS-2: débito real confirmado por el propietario, lectura posterior demasiado temprana).
+- Política B (aprobada por el propietario): ToonFlow lee el saldo musical antes del envío real y, solo cuando el manifest no trae `cost` y no hay discrepancia manifest/reply, confirma el gasto por **delta medido** (relecturas acotadas 0/+5/+10/+15 s por si el débito tarda en reflejarse; delta ≥ 60 tokens ⇒ coste medido en créditos, techo aplicado igual). Sin delta confirmable ⇒ `unknown-cost` como antes. `resumeTask` acepta la procedencia guardada confirmada por delta cuando el manifest no trae coste (ambas fuentes presentes deben coincidir; cualquier coste declarado debe caber en el cap).
+- Cualificación offline (MCP falso con débito diferido una relectura): delta presente ⇒ éxito `staged` con `spent=5`; sin delta ⇒ `unknown-cost` y resume bloqueado; `status=error` con delta ⇒ `charged-error` recuperable sin nuevas llamadas; discrepancia manifest/reply ⇒ sigue bloqueando (regresión intacta); ruta feliz con `cost` en manifest ⇒ sin cambios. `typecheck`/`build` raíz ✔.
+- Sin herramienta de saldo en el ejecutable (candidato anterior), la lectura previa devuelve vacío y el comportamiento es exactamente el estricto anterior.
+
 ## Estado
 
-- Sin publicar, sin empaquetar, sin sustituir instalaciones (global gflow sigue en 0.118.0). Sin cambios en la política contable MUS-B.1/GF-MUS-2 (los manifests sin `cost` siguen requiriendo reconciliación cuando el cargo no se puede confirmar desde manifest/reply).
+- Sin publicar, sin empaquetar, sin sustituir instalaciones (global gflow sigue en 0.118.0). La política contable se refuerza con medición real por delta; la estimación (`estimated_cost`) nunca confirma gasto por sí sola.
