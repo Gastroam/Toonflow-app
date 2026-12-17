@@ -71,12 +71,9 @@ const musicMaxCreditsRule = {
   value: null,
   props: { min: 0, step: 1, precision: 0, placeholder: "必填，例如 5" },
 };
-const allowPublicClipsRule = {
-  type: "switch",
-  field: "allowPublicClips",
-  title: "允许 Flow Music 公开 URL (allow_public_clips)",
-  value: false,
-};
+// Owner consent for public Flow Music URLs lives in the provider config
+// (googleFlowRules.musicAllowPublicClips), never in per-request data an agent
+// could set through node config tools.
 const defaultGflowPaths = [
   join(homedir(), ".local", "bin", "gflow"),
   "/usr/local/bin/gflow",
@@ -161,7 +158,7 @@ const googleFlowModels: GoogleFlowModel[] = [
     label: "Flow Music",
     type: "audio" as const,
     mode: ["text"],
-    rules: [musicSecondsRule, musicMaxCreditsRule, allowPublicClipsRule],
+    rules: [musicSecondsRule, musicMaxCreditsRule],
   },
 ];
 
@@ -171,6 +168,8 @@ const googleFlowRules = [
   { type: "input", field: "command", title: "gflow 可执行文件路径（可选）", value: "" },
   { type: "input", field: "musicProfile", title: "Flow Music 配置文件（可选，独立）", value: "" },
   { type: "input", field: "musicCommand", title: "Flow Music 可执行文件路径（可选，独立）", value: "" },
+  { type: "input", field: "musicHome", title: "Flow Music 主目录 GFLOW_CLI_HOME（可选，独立）", value: "" },
+  { type: "switch", field: "musicAllowPublicClips", title: "允许 Flow Music 公开 URL 访问（仅所有者设置）", value: false },
 ];
 
 type GoogleFlowConfig = {
@@ -179,6 +178,8 @@ type GoogleFlowConfig = {
   command?: string;
   musicProfile?: string;
   musicCommand?: string;
+  musicHome?: string;
+  musicAllowPublicClips?: boolean;
 };
 
 function fail(message: string, status = 400, code?: string): never {
@@ -198,6 +199,8 @@ export function getGoogleFlowConfig(): GoogleFlowConfig {
     command: typeof raw.command === "string" ? raw.command.trim() : "",
     musicProfile: typeof raw.musicProfile === "string" ? raw.musicProfile.trim() : "",
     musicCommand: typeof raw.musicCommand === "string" ? raw.musicCommand.trim() : "",
+    musicHome: typeof raw.musicHome === "string" ? raw.musicHome.trim() : "",
+    musicAllowPublicClips: raw.musicAllowPublicClips === true,
   };
 }
 
@@ -463,9 +466,9 @@ function validateMusicRequest(request: AudioRequest) {
   if (musicMaxCredits === null) {
     fail("请先在模型设置中填写「Flow Music 积分上限」（非负整数）以防止超额扣费");
   }
-  const allowPublicClips = request.other?.allowPublicClips === true;
+  const allowPublicClips = getGoogleFlowConfig().musicAllowPublicClips === true;
   if (!allowPublicClips) {
-    fail("Flow Music 生成的片段可通过公开 URL 访问；请先在模型设置中显式允许公开 URL (allow_public_clips)");
+    fail("Flow Music 生成的片段可通过公开 URL 访问；须由所有者在供应商设置中显式允许公开 URL 后才能生成");
   }
   if (musicMaxCredits < flowMusicCreditsPerSong) {
     fail(`Flow Music 每首固定 ${flowMusicCreditsPerSong} 积分，当前上限不足`, 400);
@@ -501,7 +504,7 @@ async function stageInputImage(stagingDir: string, image: MediaInput, fileStem: 
   return target;
 }
 
-function buildMcpEnv(config: GoogleFlowConfig, stagingDir?: string, profile?: string) {
+function buildMcpEnv(config: GoogleFlowConfig, stagingDir?: string, profile?: string, home?: string) {
   const env: Record<string, string> = {};
   if (process.env.PATH) env.PATH = process.env.PATH;
   if (process.env.HOME) env.HOME = process.env.HOME;
@@ -511,6 +514,7 @@ function buildMcpEnv(config: GoogleFlowConfig, stagingDir?: string, profile?: st
   if (process.env.DBUS_SESSION_BUS_ADDRESS) env.DBUS_SESSION_BUS_ADDRESS = process.env.DBUS_SESSION_BUS_ADDRESS;
   const effectiveProfile = profile ?? config.profile;
   if (effectiveProfile) env.GFLOW_CLI_PROFILE = effectiveProfile;
+  if (home) env.GFLOW_CLI_HOME = home;
   if (stagingDir) env.GFLOW_CLI_OUTPUT_DIR = stagingDir;
   return env;
 }
@@ -518,7 +522,7 @@ function buildMcpEnv(config: GoogleFlowConfig, stagingDir?: string, profile?: st
 const gflowGenerationTimeoutMs = 300_000;
 
 async function withGflowMcp<T>(
-  options: { spend: boolean; stagingDir?: string; signal?: AbortSignal; timeoutMs?: number; command?: string; profile?: string },
+  options: { spend: boolean; stagingDir?: string; signal?: AbortSignal; timeoutMs?: number; command?: string; profile?: string; home?: string },
   run: (callTool: (name: string, args: Record<string, unknown>) => Promise<Record<string, unknown>>) => Promise<T>,
 ): Promise<T> {
   const config = getGoogleFlowConfig();
@@ -530,7 +534,7 @@ async function withGflowMcp<T>(
     transport: "stdio",
     command,
     args,
-    env: buildMcpEnv(config, options.stagingDir, options.profile),
+    env: buildMcpEnv(config, options.stagingDir, options.profile, options.home),
   });
   const onAbort = () => { void close().catch(() => {}); };
   options.signal?.addEventListener("abort", onAbort, { once: true });
@@ -923,6 +927,7 @@ export function createGoogleFlowRuntimeProvider(
       const outFile = flowMusicOutFile;
       await saveTaskData?.({ stage: "submitting", mediaType: "audio", stagingId, outFile, model, seconds });
       let generated = false;
+      let submitted = false;
       try {
         const planText = [
           `out = "sounds"`,
@@ -945,13 +950,14 @@ export function createGoogleFlowRuntimeProvider(
             ...(config.musicProfile ? { profile: config.musicProfile } : {}),
             allow_public_clips: allowPublicClips,
           });
-        const mcpOptions = { spend: true, stagingDir, signal, ...(config.musicCommand ? { command: config.musicCommand } : {}), ...(config.musicProfile ? { profile: config.musicProfile } : {}) };
+        const mcpOptions = { spend: true, stagingDir, signal, ...(config.musicCommand ? { command: config.musicCommand } : {}), ...(config.musicProfile ? { profile: config.musicProfile } : {}), ...(config.musicHome ? { home: config.musicHome } : {}) };
         // Dry run first: no session, no spend; the estimate must fit the music-only cap.
         const dryReply = await withGflowMcp(mcpOptions, callTool => musicCall(callTool, true));
         const expectedCost = typeof dryReply.expected_cost === "number" ? dryReply.expected_cost : null;
         if (expectedCost === null || expectedCost !== flowMusicCreditsPerSong || expectedCost > musicMaxCredits) {
           fail("Flow Music 预估费用不符合固定单价或超出音乐积分上限，已拒绝生成", 502);
         }
+        submitted = true;
         await withGflowMcp(mcpOptions, async callTool => {
           const reply = await musicCall(callTool, false);
           const manifest = await readMusicManifest(stagingDir);
@@ -968,7 +974,10 @@ export function createGoogleFlowRuntimeProvider(
         await saveTaskData?.({ stage: "staged", mediaType: "audio", stagingId, outFile, model, seconds });
         return [asset];
       } catch (error) {
-        if (!generated) {
+        // Once the spend call was submitted, the charge/outcome may be unknown:
+        // conserve staging (plan, manifest, .part evidence) for resume/reconciliation
+        // instead of deleting it. Only pre-submit failures clean up.
+        if (!generated && !submitted) {
           const existing = await readStagedAudio(stagingDir, outFile, signal).catch(() => null);
           if (!existing) await rm(stagingDir, { recursive: true, force: true }).catch(() => {});
         }
