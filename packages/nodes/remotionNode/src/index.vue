@@ -69,12 +69,15 @@ type RemotionNodeData = {
   mode: "nativeWorkspace" | "trustedHost";
   lastJobId?: string;
   lastKind?: "media" | "still";
+  /** Existing render adopted without regenerating (CREATIVE-1b). */
+  adoptedPath?: string;
+  adoptedKind?: "media" | "still";
   frame?: number;
   bindingNames?: Record<string, string>;
 };
 
 interface ClipInfo { id: string; width: number; height: number; fps: number; durationInFrames: number }
-interface ProjectInfo { id: string; name: string; clips: ClipInfo[]; revision?: string; renders?: { clipId: string; revision: string; outputPath: string; status: string }[] }
+interface ProjectInfo { id: string; name: string; clips: ClipInfo[]; revision?: string; renders?: { clipId: string; revision: string; outputPath: string; status: string; kind?: string }[] }
 
 const { node, nodeProps, outputs, nodeEvent, files } = useNode({ label: "Remotion Clip" });
 const data = computed(() => node.data as unknown as RemotionNodeData);
@@ -182,6 +185,16 @@ async function loadProject(): Promise<ProjectInfo> {
     projectRevision.value = project.revision ?? "";
     if (!clips.value.some(clip => clip.id === data.value.clipId) && clips.value[0]) data.value.clipId = clips.value[0].id;
     outputs.value.manifest = { dataType: "FILE", value: { url: `remotion/${data.value.projectId}/production.json`, mimeType: "application/json" } };
+    // CREATIVE-1b: an existing succeeded render in the project registry is
+    // the node's output without re-rendering. An explicitly adopted path
+    // (adoptRender) always wins over the registry restore.
+    if (!data.value.adoptedPath) {
+      const latest = [...(project.renders ?? [])].reverse().find(record => record.clipId === data.value.clipId && record.status === "succeeded");
+      if (latest) {
+        if (latest.kind === "still") outputs.value.still = { dataType: "IMAGE", value: { url: latest.outputPath, mimeType: "image/png" } };
+        else outputs.value.video = { dataType: "VIDEO", value: { url: latest.outputPath, mimeType: "video/mp4" } };
+      }
+    }
     return project;
   } finally { loading.value = false; }
 }
@@ -314,7 +327,7 @@ nodeTools.register({
   async execute(_args, { signal }) {
     signal?.throwIfAborted();
     const project = await loadProject().catch(() => projectInfo.value);
-    return { projectId: data.value.projectId, clipId: data.value.clipId, mode: data.value.mode, propsText: data.value.propsText, revision: projectRevision.value, clips: clips.value, lastJobId: activeJobId.value, project };
+    return { projectId: data.value.projectId, clipId: data.value.clipId, mode: data.value.mode, propsText: data.value.propsText, revision: projectRevision.value, clips: clips.value, lastJobId: activeJobId.value, adoptedPath: data.value.adoptedPath, adoptedKind: data.value.adoptedKind, outputs: outputs.value, project };
   },
 });
 nodeTools.register({
@@ -353,6 +366,32 @@ nodeTools.register({
     if (args.mode) data.value.mode = args.mode;
     await startRender("still", args.frame);
     return { jobId: activeJobId.value, clipId: data.value.clipId, frame: args.frame };
+  },
+});
+nodeTools.register({
+  name: "adoptRender",
+  description: "采用工作区中已有的渲染文件（例如 nativeRun 生成的 still/视频）作为当前片段输出，无需重新渲染、不复制文件；采用后输出端口立即可连接下游",
+  parameters: z.strictObject({ path: z.string().min(1), kind: z.enum(["media", "still"]).optional() }),
+  async execute(args, { signal }) {
+    signal?.throwIfAborted();
+    if (!data.value.clipId) throw new Error(t`未绑定片段，无法采用渲染`);
+    const path = args.path.replaceAll("\\", "/");
+    const ext = path.split(".").at(-1)?.toLowerCase() ?? "";
+    const kind = args.kind ?? (["png", "jpg", "jpeg", "webp"].includes(ext) ? "still" : "media");
+    // Verify the file really exists in the workspace (never fabricate an output port).
+    const slash = path.lastIndexOf("/");
+    const dir = slash >= 0 ? path.slice(0, slash) : "";
+    const base = slash >= 0 ? path.slice(slash + 1) : path;
+    const { entries } = await files.getWorkspaceFiles().list(dir);
+    if (!entries.some(entry => entry.name === base && entry.type === "file")) {
+      throw new Error(`${t`工作区中未找到采用文件`}：${path}`);
+    }
+    data.value.adoptedPath = path;
+    data.value.adoptedKind = kind;
+    if (kind === "still") outputs.value.still = { dataType: "IMAGE", value: { url: path, mimeType: "image/png" } };
+    else outputs.value.video = { dataType: "VIDEO", value: { url: path, mimeType: "video/mp4" } };
+    statusText.value = `${t`已采用现有渲染`} · ${path}`;
+    return { adopted: true, path, kind, clipId: data.value.clipId, projectId: data.value.projectId };
   },
 });
 nodeTools.register({

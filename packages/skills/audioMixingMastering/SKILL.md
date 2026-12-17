@@ -6,7 +6,7 @@ license: "Conocimiento propio de ToonFlow a partir de conceptos públicos de mez
 
 # Audio Mixing & Mastering — materialización y verificación
 
-Convierte el diseño sonoro (`sound-designer`) y la Cue Sheet en una mezcla real, medida y entregable, usando las capacidades existentes: nodo Soundtrack / `renderSoundtrackMix` (FFmpeg local), FFmpeg/FFprobe del host y los activos del workspace. No construye otro motor de audio ni llama a proveedores.
+Convierte el diseño sonoro (`sound-designer`) y la Cue Sheet en una mezcla real, medida y entregable, usando las capacidades existentes: el nodo Soundtrack / Cue Sheet visible en el canvas (Canvas-First: la mezcla se materializa y se renderiza desde ese nodo) y `renderSoundtrackMix` (FFmpeg local), FFmpeg/FFprobe del host y los activos del workspace. No construye otro motor de audio ni llama a proveedores.
 
 ## 1. Contrato de audio (antes de tocar niveles)
 
