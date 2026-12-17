@@ -716,3 +716,10 @@ export function getAgentContext(history: SessionManager, contextWindow = 0) {
       : messages.reduce((total, message) => total + estimateTokens(message), 0);
   return { tokens, contextWindow, percent: (tokens / contextWindow) * 100 };
 }
+
+// ACT: CTX-1.3a — una compactacion completada no siempre deja una conversacion lista para continuar con el modelo objetivo (p. ej. un mensaje reciente retenido que excede la ventana); el llamador debe distinguir ambos estados.
+export function isAgentContextReady(history: SessionManager, contextWindow: number, reserveTokens: number) {
+  const usage = getAgentContext(history, contextWindow);
+  if (!usage) return { ready: true, tokens: 0 };
+  return { ready: usage.tokens <= Math.max(0, contextWindow - reserveTokens), tokens: usage.tokens };
+}

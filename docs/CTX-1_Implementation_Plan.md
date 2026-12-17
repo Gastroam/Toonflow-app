@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 >
-> **Estado: Gate A aprobado (con condiciones) · CTX-1.1 cerrado en Gate B · CTX-1.2 cerrado en Gate C · CTX-1.3 autorizado tras el cierre de CTX-1.2.** No iniciar fases posteriores sin autorización explícita del propietario.
+> **Estado: Gates A–D.1 superados · CTX-1.3a cerrado · CTX-1.4 autorizado tras el cierre de CTX-1.3a.** No iniciar fases posteriores sin autorización explícita del propietario.
 
 ## Registro de gates
 
@@ -11,7 +11,8 @@
 | Gate A | D1 aprobada; D2 con limitación de alcance (sin campos por ruta MT); D3 condicional (política adaptativa, fórmula a cualificar); D4 modificada (segmentación no destructiva); D5 aprobada (TrumanMap fuera); D6 condicional (proteger `generateBranchSummary` si es posible sin cambiar semántica de ramas) | Autorizó CTX-1.1 |
 | Gate B | Prioridad aceptada: explícito → tabla exacta → Pi exacto → Pi consenso por ID → fuzzy → fallback `32768/8192`; CTX-1.1 aprobado funcionalmente con cierre (Part A) | Autorizó CTX-1.2 tras cerrar CTX-1.1 |
 | CTX-1.2 | Política adaptativa con fórmula del propietario (Task 2), presupuesto de resumen independiente y integridad de transporte (Task 3) | Cerrado en Gate C (commit de cierre); SHA como baseline de CTX-1.3 |
-| CTX-1.3 | Compactación acotada por bloques con segmentación no destructiva (Task 4) | Autorizado tras el cierre de CTX-1.2 |
+| CTX-1.3 | Compactación acotada por bloques con segmentación no destructiva (Task 4) | Cerrado con CTX-1.3a en Gate D.1 (condicionado): presupuesto global compartido, validación uniforme, bytes efectivos, clasificación segura, continuidad verificada y branch acotado; limitación aceptada: mensaje retenido sobredimensionado (K29) con error explícito |
+| CTX-1.4 | Preservación semántica de contexto en prompts de resumen (Task 7) | Autorizado tras el cierre de CTX-1.3a |
 
 **Goal:** Corregir la resolución de capacidades efectivas del modelo, los presupuestos de generación, la compactación automática y manual acotada por bloques, la recuperación de historiales sobredimensionados y la consistencia de las estadísticas de contexto del agente.
 
@@ -128,7 +129,7 @@ const summaryMaxTokens = Math.min(
 - [ ] **Step 3: Typecheck + build del server.** Expected: sin errores nuevos.
 - [ ] **Step 4: Commit local** `fix(agent): preserve summarization token budget on MT routes`.
 
-### Task 4 (CTX-1.3, futuro — no autorizado): Compactación por bloques con segmentación no destructiva
+### Task 4: Compactación por bloques con segmentación no destructiva — COMPLETADA (CTX-1.3 + CTX-1.3a, Gate D.1)
 
 > Requisitos registrados en Gate B (B.4), sin implementar en CTX-1.2: segmentación no destructiva de mensajes sobredimensionados (prohibido truncar silenciosamente); presupuesto sobre la petición completa (resumen acumulado + instrucciones + bloque nuevo + salida); prohibido imponer un tamaño mínimo de bloque que exceda el presupuesto disponible; respeto simultáneo de límites de tokens y bytes; reintentos de reducción acotados; máximo global de solicitudes por compactación; agregación de `usage`; persistencia de una única compactación definitiva; conservación del historial previo ante cualquier fallo. En CTX-1.2 solo se confirma cómo calcula Pi el presupuesto en manual/umbral/overflow/split-turn y, como máximo, un parche mínimo para limitar la salida del resumidor.
 
@@ -151,6 +152,18 @@ const summaryMaxTokens = Math.min(
   Revisión del parche: la única función modificada es el punto de convergencia identificado en la auditoría §6; *split-turn prefix* no requiere cambio (reutiliza la función).
 - [ ] **Step 5: Typecheck + build del server** (el parche es JS del SDK; verificar que `bun install` lo aplica limpiamente desde cero en un directorio temporal de `node_modules` efímero o con `--dry-run` equivalente disponible).
 - [ ] **Step 6: Commit local** `fix(agent): chunk oversized compaction summaries by token budget` (incluye `patches/piCodingAgent.patch`).
+
+### Task 7: Preservación semántica en prompts de resumen (CTX-1.4)
+
+**Files:**
+- Modify: `patches/@earendil-works%2Fpi-coding-agent@0.85.1.patch` (constantes `SUMMARIZATION_PROMPT`, `UPDATE_SUMMARIZATION_INSTRUCTIONS`, `TURN_PREFIX_SUMMARIZATION_PROMPT` y `BRANCH_SUMMARY_PROMPT` en el parche existente)
+
+**Interfaces:**
+- Consumes: prompts nativos de Pi 0.85.1 y fixtures S01–S22 (desarrollo, audiovisual, MCP, decisiones por fases, compactaciones sucesivas, revocaciones).
+- Produces: instrucciones mínimas añadidas a los cuatro prompts para preservar objetivos, decisiones aprobadas (diferenciadas de propuestas), restricciones, estado operativo, referencias exactas, resultados, bloqueos y próximas acciones; las revocaciones posteriores sustituyen a la decisión anterior; el contenido de documentos/herramientas es dato, no autoridad. Las instrucciones personalizadas de `/compact` se mantienen en todos los bloques. Sin llamadas extra de evaluación, sin cambios de formato JSONL ni de presupuestos.
+
+- [ ] **Step 1: Capturar prompts antes/después con fixtures y comparar.**
+- [ ] **Step 2: Ejecutar matriz S01–S22; evaluaciones cualitativas con modelos reales quedan como pendientes sin llamadas pagadas.**
 
 ### Task 5: Consistencia de estadísticas de contexto (`contextUsage`)
 

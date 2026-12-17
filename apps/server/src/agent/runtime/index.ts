@@ -28,7 +28,7 @@ import { createReportTool } from "@/agent/tools/report";
 import { agentMessageContent, createAgentTeamTools } from "@/agent/tools/agentTeam";
 import { runDelegatedAgent } from "@/agent/runtime/delegation";
 import {
-  agentAttachmentsSchema, getActiveAgentSession, getAgentContext, getAgentQueue, getAgentStats, getAgentUserMessage, getParentSessionFile, getSubAgentInfo,
+  agentAttachmentsSchema, getActiveAgentSession, getAgentContext, getAgentQueue, getAgentStats, getAgentUserMessage, getParentSessionFile, getSubAgentInfo, isAgentContextReady,
   getQueuedMessageId, getToolResultText, hasPendingAgentQuestion, registerAgentRun, registerAgentSession, updateSubAgent,
   type ActiveAgentSession,
 } from "@/agent/runtime/sessions";
@@ -545,6 +545,11 @@ export async function run(
           const reason = error instanceof Error ? error.message : String(error);
           if (reason === "Already compacted" || reason === "Nothing to compact (session too small)") throw new Error("暂无可压缩的上下文");
           throw new Error(t`上下文压缩失败：${reason}`, { cause: error });
+        }
+        // ACT: CTX-1.3a — la compactacion ya persistida puede no dejar la conversacion lista para el modelo objetivo; en ese caso se informa del limite restante en lugar de anunciar recuperacion completa.
+        const readiness = isAgentContextReady(history, session.model?.contextWindow ?? configuredModel.contextWindow, compactionBudgets.reserveTokens);
+        if (!readiness.ready) {
+          throw Object.assign(new Error(t`上下文已压缩，但恢复后的上下文仍超过模型窗口（约 ${readiness.tokens} / ${configuredModel.contextWindow} tokens）；请缩短最近的消息或切换到更大窗口的模型`), { status: 409 });
         }
         return;
       }

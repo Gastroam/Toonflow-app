@@ -209,7 +209,7 @@ index 66e874efd252470d00d3cdaad2e2b4b6121de15b..007fa34a01c77941296603309e0ae5b7
          this.abortCompaction();
          this.abortBranchSummary();
 diff --git a/dist/core/compaction/branch-summarization.js b/dist/core/compaction/branch-summarization.js
-index 8b733ddaa8b61949afcbf8e18e956616252a79e3..a3a3265c964ef99727a09698d4a6e7efdf22f934 100644
+index 8b733ddaa8b61949afcbf8e18e956616252a79e3..8f9737d500d59e3b365be4f7efeebb584b83d4fd 100644
 --- a/dist/core/compaction/branch-summarization.js
 +++ b/dist/core/compaction/branch-summarization.js
 @@ -6,7 +6,7 @@
@@ -229,7 +229,7 @@ index 8b733ddaa8b61949afcbf8e18e956616252a79e3..a3a3265c964ef99727a09698d4a6e7ef
      // Build prompt
      let instructions;
      if (replaceInstructions && customInstructions) {
-@@ -208,34 +207,38 @@ export async function generateBranchSummary(entries, options) {
+@@ -208,34 +207,39 @@ export async function generateBranchSummary(entries, options) {
      else {
          instructions = BRANCH_SUMMARY_PROMPT;
      }
@@ -241,7 +241,7 @@ index 8b733ddaa8b61949afcbf8e18e956616252a79e3..a3a3265c964ef99727a09698d4a6e7ef
 -            timestamp: Date.now(),
 -        },
 -    ];
-     const maxTokens = Math.min(4096, model.maxTokens > 0 ? model.maxTokens : Number.POSITIVE_INFINITY);
+-    const maxTokens = Math.min(4096, model.maxTokens > 0 ? model.maxTokens : Number.POSITIVE_INFINITY);
 -    // Call LLM for summarization. Prefer the session stream function so SDK
 -    // request behavior (timeouts, retries, attribution headers) stays consistent
 -    // without running through agent state/events. Retried via completeSummarization
@@ -252,6 +252,8 @@ index 8b733ddaa8b61949afcbf8e18e956616252a79e3..a3a3265c964ef99727a09698d4a6e7ef
 -    // Check if aborted or errored
 -    if (response.stopReason === "aborted") {
 -        return { aborted: true };
++    // ACT: CTX-1.3a — el planificador usa el mismo presupuesto de salida que aplica el transporte (tope 4096 nativo y ventana/8) para no prometer hueco que luego se recorta.
++    const maxTokens = Math.min(4096, model.maxTokens > 0 ? model.maxTokens : Number.POSITIVE_INFINITY, model.contextWindow > 0 ? Math.floor(model.contextWindow / 8) : Number.POSITIVE_INFINITY);
 +    // ACT: CTX-1.3a — mismo bucle acotado compartido (presupuesto global de solicitudes, validacion uniforme y recuperacion ante tamano) sin cambiar la preparacion por tokenBudget ni el formato de salida.
 +    const branchSegments = llmMessages.map((message) => serializeConversation([message])).filter((segment) => segment.length > 0);
 +    let bounded;
@@ -293,7 +295,7 @@ index 8b733ddaa8b61949afcbf8e18e956616252a79e3..a3a3265c964ef99727a09698d4a6e7ef
      // Prepend preamble to provide context about the branch summary
      summary = BRANCH_SUMMARY_PREAMBLE + summary;
      // Compute file lists and append to summary
-@@ -243,7 +246,7 @@ export async function generateBranchSummary(entries, options) {
+@@ -243,7 +247,7 @@ export async function generateBranchSummary(entries, options) {
      summary += formatFileOperations(readFiles, modifiedFiles);
      return {
          summary: summary || "No summary generated",
