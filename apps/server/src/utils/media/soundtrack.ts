@@ -1,6 +1,7 @@
 import { mkdir, rm } from "@toonflow/file";
 import { dirname } from "node:path";
 import { createWorkspaceFfmpeg } from "@/utils/ffmpeg";
+import { buildSoundtrackGraph } from "@toonflow/node-shared/soundtrackGraph";
 import { lockWorkspaceFiles, resolveWorkspacePath } from "@/utils/workspace/files";
 
 /**
@@ -151,10 +152,6 @@ export type SoundtrackMixSpec = {
   outputPath: string;
 };
 
-function num(value: number): string {
-  return String(Math.round(value * 1000) / 1000);
-}
-
 async function probeDuration(command: { ffprobe: (path: string, cb: (err: Error | null, data: { format?: { duration?: string } }) => void) => unknown }, path: string): Promise<number> {
   const data = await new Promise<{ format?: { duration?: string } }>((resolve, reject) =>
     command.ffprobe(path, (err, result) => err ? reject(err) : resolve(result)));
@@ -187,59 +184,17 @@ export async function renderSoundtrackMix(cwd: string, spec: SoundtrackMixSpec, 
     signal?.throwIfAborted();
     if (video) command.input(video);
     for (const { path } of tracks) command.input(path);
-    const inputIndex = (i: number) => (video ? i + 1 : i);
-    const segments: string[] = [];
-    const dialogueLabels: string[] = [];
-    const ducked: Array<{ index: number; label: string }> = [];
-    const plainLabels: string[] = [];
-    tracks.forEach(({ track, duration }, i) => {
-      const parts: string[] = [];
-      const inPoint = track.assetInSeconds ?? 0;
-      const outPoint = track.assetOutSeconds ?? duration;
-      if (track.assetInSeconds !== undefined || track.assetOutSeconds !== undefined) {
-        if (inPoint < 0 || outPoint <= inPoint || outPoint > duration + 0.05) invalid(`SoundtrackMix: track ${track.path} trim outside asset`);
-        parts.push(`atrim=start=${num(inPoint)}:end=${num(outPoint)}`, "asetpts=PTS-STARTPTS");
-      }
-      const trimmedDuration = outPoint - inPoint;
-      if (track.fadeInSeconds) parts.push(`afade=t=in:st=0:d=${num(track.fadeInSeconds)}`);
-      if (track.fadeOutSeconds) {
-        if (track.fadeOutSeconds >= trimmedDuration) invalid(`SoundtrackMix: fadeOut longer than track ${track.path}`);
-        parts.push(`afade=t=out:st=${num(trimmedDuration - track.fadeOutSeconds)}:d=${num(track.fadeOutSeconds)}`);
-      }
-      if (track.volumeDb) parts.push(`volume=${num(track.volumeDb)}dB`);
-      if (track.startSeconds) parts.push(`adelay=${Math.round(track.startSeconds * 1000)}:all=1`);
-      parts.push("pan=stereo|c0=c0|c1=c0", "aresample=48000");
-      const label = `t${i}`;
-      segments.push(`[${inputIndex(i)}:a]${parts.join(",")}[${label}]`);
-      if (track.kind === "dialogue" || track.kind === "narration") dialogueLabels.push(label);
-      else if (track.duckUnderDialogue) ducked.push({ index: i, label });
-      else plainLabels.push(label);
-    });
-    const mixInputs: string[] = [];
-    if (video && spec.preserveNativeAudio !== false) {
-      segments.push(`[0:a]pan=stereo|c0=c0|c1=c0,aresample=48000[native]`);
-      mixInputs.push("native");
-    }
-    if (dialogueLabels.length) {
-      if (dialogueLabels.length === 1) segments.push(`[${dialogueLabels[0]}]anull[dialogueRaw]`);
-      else segments.push(`${dialogueLabels.map(l => `[${l}]`).join("")}amix=inputs=${dialogueLabels.length}:normalize=0[dialogueRaw]`);
-      if (ducked.length) {
-        // One asplit keeps an untapped dialogue copy for the final mix.
-        const outs = ["dialogue", ...ducked.map(d => `sc${d.index}`)];
-        segments.push(`[dialogueRaw]asplit=${outs.length}${outs.map(o => `[${o}]`).join("")}`);
-        ducked.forEach(d => segments.push(`[${d.label}][sc${d.index}]sidechaincompress=threshold=0.02:ratio=4:attack=200:release=800:makeup=1[duck${d.index}]`));
-      } else {
-        segments.push(`[dialogueRaw]anull[dialogue]`);
-      }
-      mixInputs.push("dialogue", ...ducked.map(d => `duck${d.index}`));
-    }
-    mixInputs.push(...plainLabels);
-    if (!mixInputs.length) invalid("SoundtrackMix: resulting mix would be empty");
-    segments.push(`${mixInputs.map(l => `[${l}]`).join("")}amix=inputs=${mixInputs.length}:normalize=0:duration=longest[mix]`);
-    if (spec.loudnessTargetI !== undefined) {
-      segments.push(`[mix]loudnorm=I=${num(spec.loudnessTargetI)}:TP=${num(spec.loudnessTruePeakDb ?? -1.5)}:LRA=11[mixed]`);
-    } else {
-      segments.push(`[mix]anull[mixed]`);
+    let segments: string[];
+    try {
+      ({ segments } = buildSoundtrackGraph({
+        hasVideo: !!video,
+        preserveNativeAudio: spec.preserveNativeAudio !== false,
+        tracks: tracks.map(({ track, duration }) => ({ ...track, duration })),
+        loudnessTargetI: spec.loudnessTargetI,
+        loudnessTruePeakDb: spec.loudnessTruePeakDb,
+      }));
+    } catch (error) {
+      invalid(error instanceof Error ? error.message : "SoundtrackMix: invalid graph");
     }
     command.complexFilter(segments.join(";"));
     await mkdir(dirname(output), { recursive: true });
