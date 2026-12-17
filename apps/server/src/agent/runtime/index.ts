@@ -4,6 +4,7 @@ import { readFile, stat, unlink } from "@toonflow/file";
 import {
   createAgentSession,
   SessionManager,
+  SettingsManager,
 } from "@earendil-works/pi-coding-agent";
 import type { SessionEntry } from "@earendil-works/pi-coding-agent";
 import type { CanvasContext, QuestionContext } from "@toonflow/tools-scaffold/runtime";
@@ -11,7 +12,7 @@ import type { AgentAutomationSource, AgentEvent, AgentMention, AgentPeerMessage,
 import { agentMentionsSchema, mentionPrompt, snapshotMentions, validateMentionTokens } from "@/agent/runtime/mentions";
 import { readAiReferences, referenceContent } from "@/utils/ai";
 import { createAgentTools } from "@/agent/tools";
-import { createAgentResources } from "@/agent/runtime/resources";
+import { agentCompactionSettings, createAgentResources } from "@/agent/runtime/resources";
 import { replyLanguageInstruction } from "@/agent/runtime/prompt";
 import { createPlanTool, planInstructions, readAgentPlan } from "@/agent/runtime/plan";
 import { beginGoalRound, createGoalTools, finishGoalRun, readAgentGoal } from "@/agent/runtime/goal";
@@ -174,7 +175,7 @@ export async function run(
     if (operation && !history.getBranch().some(entry => entry.type === "message")) {
       throw Object.assign(new Error("暂无可压缩的上下文"), { status: 400 });
     }
-    const { provider, runtime, runtimeModel, effectiveThinkingLevel } = await createAgentModel(providerId, modelId, thinkingLevel);
+    const { provider, runtime, runtimeModel, effectiveThinkingLevel, model: configuredModel } = await createAgentModel(providerId, modelId, thinkingLevel);
     if (goalStart && parentFile) throw Object.assign(new Error("请在主对话中启动目标"), { status: 400 });
     const child = getSubAgentInfo(history)?.data;
     const liveTools = new Map<string, AgentToolCall>();
@@ -243,7 +244,10 @@ export async function run(
     const instructions = child
       ? `## 子 Agent 职责\n你正在执行委派任务：${JSON.stringify({ file, name: child.name, task: child.task })}。遵守当前工作区规则与授权，用户可以进入此子会话补充要求。需要其他 Agent 配合时使用 listAgents 与 sendAgentMessage 直接沟通。重要进展与最终结论使用 report 上报父 Agent。`
       : "";
-    const resources = await createAgentResources(cwd, tools, undefined, [instructions, scheduled
+    const compactionBudgets = agentCompactionSettings(configuredModel.contextWindow, configuredModel.maxOutputTokens);
+    const resources = await createAgentResources(cwd, tools, SettingsManager.inMemory({
+      compaction: { enabled: true, reserveTokens: compactionBudgets.reserveTokens, keepRecentTokens: compactionBudgets.keepRecentTokens },
+    }), [instructions, scheduled
       ? "本轮由定时任务在后台触发。按任务原有范围执行；需要用户确认、缺少前台画布或其他条件时，在结果中说明具体待办，供用户回到对话处理。"
       : ""].filter(Boolean).join("\n\n"));
     const resendEntry = resendFrom ? history.getBranch().find((item) => item.id === resendFrom) : undefined;

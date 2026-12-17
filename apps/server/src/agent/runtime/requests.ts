@@ -19,6 +19,17 @@ function contentHash(value: unknown) {
   return createHash("sha256").update(JSON.stringify(value)).digest("hex");
 }
 
+// ACT: CTX-1.2 — el presupuesto pedido por la operación manda acotado por el máximo de la ruta MT, nunca al alza; durante una compactación (manual, automática o branch-summary, todas cubiertas por session.isCompacting) se aplica además el tope independiente del resumidor.
+export function effectiveRequestMaxTokens(optionsMaxTokens: number | undefined, routeMaxTokens: number | undefined, compacting: boolean, contextWindow: number) {
+  let value = optionsMaxTokens;
+  if (routeMaxTokens !== undefined) value = Math.min(value ?? routeMaxTokens, routeMaxTokens);
+  if (compacting && contextWindow > 0) {
+    const cap = Math.min(8192, Math.floor(contextWindow / 8));
+    if (cap >= 1) value = Math.min(value ?? Number.POSITIVE_INFINITY, cap);
+  }
+  return value;
+}
+
 export function configureAgentRequests(session: AgentSession, limits?: { maxRequestImageBytes?: number; maxRequestBytes?: number }, runSignal?: AbortSignal, onRetry?: (replyTo?: string) => void) {
   const configured = getRuntimeModelConfiguration(session.modelRuntime);
   if (configured?.route) session.setAutoRetryEnabled(false);
@@ -242,10 +253,12 @@ export function configureAgentRequests(session: AgentSession, limits?: { maxRequ
           }
           const request = files.fetch;
           streamSignal.throwIfAborted();
+          const requestMaxTokens = effectiveRequestMaxTokens(options?.maxTokens, configured?.route ? configured.model.maxOutputTokens : undefined, session.isCompacting, model.contextWindow);
           const stream = await raceWithAbortSignal(Promise.resolve(streamFunction(model, requestContext, {
             ...options,
             apiKey,
-            ...(configured?.route ? { maxRetries: 0, maxTokens: configured.model.maxOutputTokens } : {}),
+            ...(configured?.route ? { maxRetries: 0 } : {}),
+            ...(requestMaxTokens !== undefined ? { maxTokens: requestMaxTokens } : {}),
             onPayload: async (payload, requestModel) => {
               try {
                 streamSignal.throwIfAborted();

@@ -9,6 +9,7 @@ import { createAgentToolContext } from "@/agent/tools";
 import { createAgentModel } from "@/agent/runtime/model";
 import { replyLanguageInstruction } from "@/agent/runtime/prompt";
 import { configureAgentRequests } from "@/agent/runtime/requests";
+import { agentCompactionSettings } from "@/agent/runtime/resources";
 import { getToolResultText } from "@/agent/runtime/sessions";
 import { createQuestionContext, answerQuestion } from "@/agent/bridge/question";
 import { listTools, loadTool, validateToolConfig } from "@/utils/plugins/tools";
@@ -223,11 +224,12 @@ export async function run(options: {
         finally { finishAction(active); }
       },
     }));
-    const { runtime, runtimeModel, effectiveThinkingLevel } = await createAgentModel(options.providerId, options.modelId, options.thinkingLevel);
+    const { runtime, runtimeModel, effectiveThinkingLevel, model: configuredModel } = await createAgentModel(options.providerId, options.modelId, options.thinkingLevel);
     if (options.images?.length && !runtimeModel.input.includes("image")) throw new Error(t`所选模型不支持图片输入，请选择支持视觉的模型`);
     active.controller.signal.throwIfAborted();
+    const compactionBudgets = agentCompactionSettings(configuredModel.contextWindow, configuredModel.maxOutputTokens);
     const settingsManager = SettingsManager.inMemory({
-      compaction: { enabled: options.compaction === true },
+      compaction: { enabled: options.compaction === true, reserveTokens: compactionBudgets.reserveTokens, keepRecentTokens: compactionBudgets.keepRecentTokens },
       retry: { enabled: true, maxRetries: 3, baseDelayMs: 2000, provider: { maxRetries: 0 } },
     });
     const agentDir = join(state.cwd, ".agent");
