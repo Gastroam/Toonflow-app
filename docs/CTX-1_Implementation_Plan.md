@@ -12,7 +12,8 @@
 | Gate B | Prioridad aceptada: explícito → tabla exacta → Pi exacto → Pi consenso por ID → fuzzy → fallback `32768/8192`; CTX-1.1 aprobado funcionalmente con cierre (Part A) | Autorizó CTX-1.2 tras cerrar CTX-1.1 |
 | CTX-1.2 | Política adaptativa con fórmula del propietario (Task 2), presupuesto de resumen independiente y integridad de transporte (Task 3) | Cerrado en Gate C (commit de cierre); SHA como baseline de CTX-1.3 |
 | CTX-1.3 | Compactación acotada por bloques con segmentación no destructiva (Task 4) | Cerrado con CTX-1.3a en Gate D.1 (condicionado): presupuesto global compartido, validación uniforme, bytes efectivos, clasificación segura, continuidad verificada y branch acotado; limitación aceptada: mensaje retenido sobredimensionado (K29) con error explícito |
-| CTX-1.4 | Preservación semántica de contexto en prompts de resumen (Task 7) | Autorizado tras el cierre de CTX-1.3a |
+| CTX-1.4 | Preservación semántica de contexto en prompts de resumen (Task 7) | Cerrado en Gate E (Part A: foco personalizado también en split-turn + reglas de idioma/hechos); Q1–Q4 cualitativas NOT RUN sin autorización de modelos reales |
+| CTX-1.5 | Identidad de modelo y consistencia de contexto/estadísticas (Task 5 ampliada) | Autorizado tras el cierre de CTX-1.4 |
 
 **Goal:** Corregir la resolución de capacidades efectivas del modelo, los presupuestos de generación, la compactación automática y manual acotada por bloques, la recuperación de historiales sobredimensionados y la consistencia de las estadísticas de contexto del agente.
 
@@ -153,7 +154,7 @@ const summaryMaxTokens = Math.min(
 - [ ] **Step 5: Typecheck + build del server** (el parche es JS del SDK; verificar que `bun install` lo aplica limpiamente desde cero en un directorio temporal de `node_modules` efímero o con `--dry-run` equivalente disponible).
 - [ ] **Step 6: Commit local** `fix(agent): chunk oversized compaction summaries by token budget` (incluye `patches/piCodingAgent.patch`).
 
-### Task 7: Preservación semántica en prompts de resumen (CTX-1.4)
+### Task 7: Preservación semántica en prompts de resumen (CTX-1.4) — COMPLETADA (Gate E, con cierre Part A)
 
 **Files:**
 - Modify: `patches/@earendil-works%2Fpi-coding-agent@0.85.1.patch` (constantes `SUMMARIZATION_PROMPT`, `UPDATE_SUMMARIZATION_INSTRUCTIONS`, `TURN_PREFIX_SUMMARIZATION_PROMPT` y `BRANCH_SUMMARY_PROMPT` en el parche existente)
