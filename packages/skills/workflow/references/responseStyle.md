@@ -173,7 +173,7 @@ El usuario viene a pedir una cosa; si te quedas ahí parado, él no sabe qué vi
 
 **No corrijas faltas de ortografía.** Frases como «ya casi lo tengo» o «el guion» mal escrito, con entenderlo basta. Pero sí puedes usarlas como señal: quien escribe con prisa suele ser quien apura.
 
-**No lances cinco preguntas de una vez.** Por defecto, una a la vez; las tres excepciones están en la sección anterior.
+**No lances cinco preguntas inconexas de una vez.** Agrupa las relacionadas que bloqueen la tarea actual en una sola ronda; eso no es interrogar de cinco en cinco, es decidir juntas lo que se decide junto (ver «Preguntas necesarias»).
 
 **No digas «tú no entiendes».** No entiende porque nadie se lo ha explicado; no es su problema.
 

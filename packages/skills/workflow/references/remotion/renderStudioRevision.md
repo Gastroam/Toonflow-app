@@ -7,6 +7,8 @@ Cómo se opera dentro de ToonFlow: todo pasa por el Remotion manager nativo y lo
 - Cada clip se renderiza solo (`remotionRenderClip`): la identidad de la salida = revisión de código + props + activos + parámetros; cambiar uno no invalida los demás.
 - Las salidas adoptadas no se sobrescriben: un re-render con cambios produce fichero nuevo (identidad nueva); el anterior queda disponible.
 - El render queda registrado en `production.json` (clip, revisión, identidad, salida, estado). Un render interrumpido se marca y no se relanza solo: primero se comprueba si el artefacto existe y es válido.
+- Rendimiento: `useCurrentFrame()` se consume en el componente más pequeño que necesita el frame; si lo consume un padre común, todo su subárbol se re-renderiza por frame. Las capas estáticas (fondos, estrellas fijas) no deben depender del frame. Si un clip tarda demasiado, se simplifica su representación (menos capas/partículas, stills en vez de vídeo donde baste) antes que escalar recursos.
+- Revisión temporal antes que render completo: se renderizan stills en los frames clave (inicio, momento de cambio, cierre) y se revisan en secuencia; un still aislado no valida movimiento ni continuidad (lección AT2026lck).
 
 ## 2. Paso previo interno (sin gasto)
 

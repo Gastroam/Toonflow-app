@@ -6,7 +6,10 @@
 
 - **Remotion (programático)**: motion graphics, tipografía animada, diagramas técnicos, gráficos/datos, personajes 2D, transiciones y cualquier fragmento que deba ser reproducible por código y re-renderizable con parámetros.
 - **Vídeo generativo (Omni/Veo)**: movimiento fotorrealista o físico no programable con fidelidad razonable.
-- **Combinado**: ambos producen clips intercambiables en la misma secuencia; el nodo de generación existente no cambia y Remotion es opcional (los proyectos sin Remotion no lo requieren).
+- **Previsualización espacial (TrumanMap)**: geografía, blocking y cámaras en 3D como origen de storyboard y referencias (para vídeo generativo o como animática); la previsión no es acabado definitivo y nunca se adopta como entrega.
+- **Basado en imágenes (Still-to-Film)**: ilustraciones/platos animados con cámara virtual y capas (`methods/stillToFilm.md`); prohibido reducirlo a presentación con zoom.
+- **Combinado**: todas las vías producen piezas intercambiables en la misma secuencia, elegibles por plano; el nodo de generación existente no cambia y Remotion es opcional (los proyectos sin Remotion no lo requieren).
+- **Dirección**: los planos se describen con el contrato de `methods/shotDirection.md` y, cuando la complejidad lo justifica, con la skill `shot-director` (dirección transversal, independiente del motor).
 
 ## Referencias técnicas (progressive disclosure)
 
@@ -15,6 +18,8 @@ Antes de construir un clip de familia nueva, lee solo la referencia de esa famil
 ## Estructura
 
 Un proyecto Remotion compartido por producción (`remotion/<id>/`, en el workspace): dependencias y lockfile únicos, `production.json` como registro (cada clip: composition ID estable, componente, resolución, fps, duración en fotogramas, props por defecto, historial de renders con revisión de código), `src/clips/` con componentes reutilizables compartidos (estilos, tipografía, paleta, cámara simulada, partículas), `renders/` versionado por revisión (nunca sobrescribir salidas adoptadas).
+
+**Vocabulario**: *plano* (unidad de dirección), *secuencia narrativa* (cadena de planos con una idea), *composición Remotion* (registro técnico que puede contener uno o varios planos) y *clip de montaje* (fichero adoptado) son cosas distintas y no se mezclan. Una **composición continua** que abarque varios planos o una secuencia completa está permitida —y es preferible— cuando la continuidad espacial, el movimiento del héroe o el fenómeno explicado cruzan lo que serían cortes técnicos; sus fases internas se declaran con `<Sequence>`. Ninguna regla impone duración uniforme de composición ni cortes entre planos por sistema.
 
 ## Flujo por fases
 
@@ -50,7 +55,8 @@ El agente elige la vía por necesidad creativa y capacidad real disponible — n
 | Audiolibro ilustrado | Narración continua (S6 adelantada) + clips visuales | Ilustraciones adoptadas en S3 mandan sobre el render |
 | Motion graphics | Programática | — |
 | Visualización de datos | Programática (datos = props del clip) | — |
-| Previsualización cinematográfica | Programática ligera o generativa rápida | Es previz, no entrega: no se adopta como resultado final |
+| Previsualización cinematográfica | TrumanMap (geografía/blocking/cámaras) | Es previz, no entrega: no se adopta como resultado final; sus encuadres alimentan storyboards y referencias generativas |
+| Ilustración animada / narrativa con imágenes | Basada en imágenes (Still-to-Film) o programática por capas | Movimiento interno real o se declara still-to-fade honesto; nunca zoom como sustituto |
 | Híbridas | Mezcla explícita por clip en S4 | Cada clip declara su vía en el storyboard |
 
 Reglas: ningún clip tiene duración fija obligatoria (los ~5–6 s de S4 son un valor creativo de partida); toda producción puede ser completamente local, completamente generativa o híbrida; la selección se registra en S0/S4 y se respeta en S5 sin re-decidir por clip en silencio.

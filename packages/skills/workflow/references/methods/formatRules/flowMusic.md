@@ -33,4 +33,4 @@ Duración objetivo: 30 segundos; salida con fundido largo.
 
 - No pidas stems, pistas separadas, «solo la melodía», edición de una toma concreta ni referencias a audios: el contrato no los acepta y el nodo los rechaza o los ignora según el caso.
 - No atribuyas al proveedor una selección de modelo, una duración distinta de la configurada en el nodo, ni un saldo: el saldo se lee del chip, no se inventa en el prompt.
-- No uses esta ficha para TTS: narración y diálogo van por los modelos de voz de su propia ficha (`geminiTts.md`, `xiaomiMimoTts.md`, `minimaxH3.md`).
+- No uses esta ficha para TTS: narración y diálogo van por los modelos de voz de su propia ficha (`geminiTts.md`, `xiaomiMimoTts.md`, y la ruta ElevenLabs de `voiceAndDialogueProduction.md`).

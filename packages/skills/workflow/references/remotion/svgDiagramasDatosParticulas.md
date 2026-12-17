@@ -24,9 +24,14 @@ Segunda referencia técnica original (ver `composicionPropsAnimacion.md` para co
 ## 4. Partículas con semántica
 
 - Campo de partículas determinista: posición inicial desde semilla fija (función pura del índice), velocidad/región por props. Misma semilla ⇒ mismo render ⇒ revisión comparable.
-- Cada partícula representa algo: molécula, fotón, paquete, persona en multitud. La densidad en pantalla debe corresponder a la magnitud narrada — salvo en líquidos casi incompresibles, donde la presión no se codifica como densidad (ver `explicadores/references/direccionVisual.md` §6).
+- Cada partícula representa algo: molécula, fotón, paquete, persona en multitud. Su posición es una función pura de (índice, frame, semilla): trayectorias con velocidad y deceleración declaradas por partícula; nada de fuerzas simuladas con estado entre frames (no reproducible). La densidad en pantalla debe corresponder a la magnitud narrada — salvo en líquidos casi incompresibles, donde la presión no se codifica como densidad (ver `explicadores/references/direccionVisual.md` §6).
 - Rendimiento: cientos de partículas con transforms simples rinden bien; miles exigen agrupar (puntos/sprites) o reducir. Si el render se atasca, se simplifica la representación, no se sube la máquina.
 
-## 5. Diagramas de flujo y procesos
+## 5. Máscaras y confinamiento de efectos
+
+- Un efecto que debe ocurrir *solo* en una superficie o región (un flash en la capa de una estrella, un frente que recorre una banda) se confina con `clipPath`/`mask` SVG de esa región: el efecto se dibuja grande y la máscara recorta, nunca al revés. Sin máscara, los efectos «flotan» y la escena miente.
+- Las máscaras con bordes duros delatan el truco: degradar el alfa en el borde (gradiente en la propia máscara) cuando el fenómeno es difuso (calor, glow, atmósfera).
+
+## 6. Diagramas de flujo y procesos
 
 Para procesos (no mecanismos físicos): nodos como tarjetas con estado (pendiente/activo/hecho) que se iluminan al paso de la narración, conectores que se trazan cuando la relación se nombra. El estado «hecho» persiste atenuado: el espectador ve el camino recorrido completo al final.
