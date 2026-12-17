@@ -133,7 +133,7 @@ export function buildSoundtrackGraph(input: SoundtrackGraphInput): { segments: s
   const segments: string[] = [];
   const trackInputIndexes = input.tracks.map((_, i) => (input.hasVideo ? i + 1 : i));
   const dialogueLabels: string[] = [];
-  const ducked: Array<{ index: number; label: string }> = [];
+  const ducked: Array<{ index: number; label: string; endSeconds: number }> = [];
   const plainLabels: string[] = [];
   const windows = (input.silenceWindows ?? []).filter(window => window.endSeconds > window.startSeconds);
   input.tracks.forEach((track, i) => {
@@ -167,7 +167,7 @@ export function buildSoundtrackGraph(input: SoundtrackGraphInput): { segments: s
     const label = `t${i}`;
     segments.push(`[${trackInputIndexes[i]}:a]${parts.join(",")}[${label}]`);
     if (track.kind === "dialogue" || track.kind === "narration") dialogueLabels.push(label);
-    else if (track.duckUnderDialogue) ducked.push({ index: i, label });
+    else if (track.duckUnderDialogue) ducked.push({ index: i, label, endSeconds: startSeconds + trimmedDuration });
     else plainLabels.push(label);
   });
   const mixInputs: string[] = [];
@@ -176,7 +176,10 @@ export function buildSoundtrackGraph(input: SoundtrackGraphInput): { segments: s
     const nativeParts = [formatPanFilter(input.nativeChannels, 0)];
     for (const window of windows) {
       // Native audio counts as already-rendered sound: only a full
-      // silence or a non-voice silence gates it (voice is not separable).
+      // silence or a non-voice silence gates it. IMPORTANT: nonVoice on
+      // native audio silences the WHOLE native track, including any
+      // baked-in dialogue — voices inside a native track are not
+      // separable, so nonVoice never promises to preserve them.
       if (window.mode === "all" || window.mode === "nonVoice") nativeParts.push(silenceGateFilter(window));
     }
     nativeParts.push("aresample=48000");
@@ -189,7 +192,16 @@ export function buildSoundtrackGraph(input: SoundtrackGraphInput): { segments: s
     if (ducked.length) {
       const outs = ["dialogue", ...ducked.map(d => `sc${d.index}`)];
       segments.push(`[dialogueRaw]asplit=${outs.length}${outs.map(o => `[${o}]`).join("")}`);
-      ducked.forEach(d => segments.push(`[${d.label}][sc${d.index}]sidechaincompress=threshold=0.02:ratio=4:attack=200:release=800:makeup=1[duck${d.index}]`));
+      // Extend ONLY the sidechain control signal (silence) to each ducked
+      // track's own end: sidechaincompress stops when its control input
+      // ends, which would otherwise truncate longer music at the end of
+      // the voice. The dialogue bus itself is never padded or trimmed, so
+      // narration and master durations are unchanged when voice is
+      // shorter, and gain recovers (silence control) after the voice.
+      ducked.forEach(d => {
+        segments.push(`[sc${d.index}]apad,atrim=end=${num(d.endSeconds)}[scp${d.index}]`);
+        segments.push(`[${d.label}][scp${d.index}]sidechaincompress=threshold=0.02:ratio=4:attack=200:release=800:makeup=1[duck${d.index}]`);
+      });
     } else {
       segments.push(`[dialogueRaw]anull[dialogue]`);
     }

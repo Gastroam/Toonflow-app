@@ -151,7 +151,9 @@ export function cuesToMixTracks(
 
 /** Intentional-silence cues → gate windows. Default mode "music" withdraws
  * score/diegetic only (narration stays); a silence never mutes the whole
- * mix unless its mode explicitly says so. */
+ * mix unless its mode explicitly says so. Caveat: "nonVoice" preserves
+ * cue voices, but on conserved native audio it gates the entire native
+ * track (baked dialogue is not separable) — see audio-mixing-mastering §7. */
 export function silenceWindowsFromSheet(sheet: MusicCueSheet): SoundtrackSilenceWindow[] {
   return sheet.cues
     .filter(cue => cue.source === "silence" && cue.approvalStatus !== "rejected" && !cue.muted)
