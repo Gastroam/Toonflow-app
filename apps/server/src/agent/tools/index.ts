@@ -28,6 +28,7 @@ import { currentIdentity } from "@/utils/multiTenant/context";
 import { modelGateway, requireDirectModelAccess } from "@/utils/multiTenant/gateway";
 import * as mediaTasks from "@/utils/media/tasks";
 import { createNativeExecContext, hasPositiveLocalOwnerAuthorization } from "@/utils/nativeExecution/manager";
+import { createRemotionContext } from "@/utils/remotion/manager";
 
 export function createAgentToolContext(cwd: string, config: Record<string, unknown> = {}, canvas?: CanvasContext, question?: QuestionContext, workspaceAvailable = true): ToolContext {
   const actor = currentIdentity();
@@ -140,6 +141,13 @@ export function createAgentToolContext(cwd: string, config: Record<string, unkno
       && (typeof process.geteuid !== "function" || process.geteuid() !== 0)
       && getRuntimePlatform().os !== "ohos"
       ? createNativeExecContext(cwd, true) : undefined,
+    // ACT (REM-1): Remotion comparte la misma puerta de sesión local positiva que
+    // la ejecución nativa; sin ella no se registra ninguna herramienta Remotion.
+    remotion: workspaceAvailable && hasPositiveLocalOwnerAuthorization()
+      && !modelGateway.enabled()
+      && (typeof process.geteuid !== "function" || process.geteuid() !== 0)
+      && getRuntimePlatform().os !== "ohos"
+      ? createRemotionContext(cwd) : undefined,
     asr: {
       async transcribe(path, options = {}) {
         requireWorkspace();

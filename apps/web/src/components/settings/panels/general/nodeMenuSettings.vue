@@ -148,6 +148,8 @@ const nodeIcons: Record<string, Component> = {
   "remote-audioNode": IconMusic,
   "remote-audioGenerationNode": IconMusicBolt,
   "remote-soundtrackNode": IconMusic,
+  "remote-remotionNode": IconPhotoAi,
+  "remote-sequenceAssemblyNode": IconVideo,
   "remote-imageGenerationNode": IconPhotoAi,
   "remote-videoGenerationNode": IconCameraAi,
 };
