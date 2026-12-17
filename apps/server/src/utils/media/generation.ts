@@ -11,7 +11,7 @@ import { lockWorkspaceFiles, resolveWorkspacePath, writeWorkspaceFile } from "@/
 import { beginGeneration, getProviderPrice } from "@/utils/media/billing";
 import { detectMimeType, readPriceReference } from "@/utils/media/priceReference";
 import { modelGateway } from "@/utils/multiTenant/gateway";
-import { cleanupGoogleFlowStaging, createGoogleFlowRuntimeProvider, googleFlowProviderId, googleFlowProviderMetadata, isGoogleFlowEnabled, isGoogleFlowGenerationAuthorized, resolveGoogleFlowPrompt } from "@/utils/media/googleFlow";
+import { cleanupGoogleFlowStaging, createGoogleFlowRuntimeProvider, googleFlowProviderId, googleFlowProviderMetadata, isGoogleFlowEnabled, isGoogleFlowGenerationAuthorized, isGoogleFlowMusicAuthorized, resolveGoogleFlowPrompt } from "@/utils/media/googleFlow";
 
 const maxMediaSize = 100 * 1024 * 1024;
 export type MediaGenerationCheckpoint = {
@@ -85,7 +85,8 @@ export async function listMediaModels(): Promise<MediaModel[]> {
       return [{
         providerId: provider.id, providerLabel: provider.label, modelId: model.id, label: model.label, type: model.type,
         supportsPrice: "supportsPrice" in provider && provider.supportsPrice === true,
-        readiness,
+        // Flow Music has an independent authorization gate, separate from image/video.
+        readiness: provider.id === googleFlowProviderId && model.type === "audio" ? (isGoogleFlowMusicAuthorized() ? "ready" : "locked") : readiness,
         rules: model.rules,
         mode: model.mode, durationResolutionMap: model.durationResolutionMap, audio: model.audio,
         ...(model.type === "audio" ? { voices: model.voices } : {}),
@@ -204,6 +205,7 @@ async function prepareRequest<T>(directory: string | undefined, mediaType: "imag
   if (mediaType === "audio") return {
     type: "audio" as const, model: request.modelId, text: request.prompt, images, audios: await references(request.audios, "audio"), other: request.other,
     voice: request.voice, speed: request.speed, volume: request.volume, pitch: request.pitch, language: request.language, format: request.format, sampleRate: request.sampleRate,
+    ...("seconds" in request && request.seconds !== undefined ? { seconds: request.seconds } : {}),
   };
   if (mediaType === "image") return { type: "image" as const, model: request.modelId, prompt, images, ratio: request.ratio, size: request.size, other: request.other };
   return {
