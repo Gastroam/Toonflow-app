@@ -82,3 +82,15 @@ Compatibilidad audiovisual **real**: no declarada — todo lo ejecutado es offli
 
 - Candidato ToonFlow: implementación `b5408a1a` + este informe. Candidato gflow: `7c9e04f2554b2ad03bd6a7931e91dc788aee5bb0` (persistente, §1).
 - **Detenido en Gate MUS-B.** Sin generación real, sin login, sin consumo, sin merge/publicación, sin tocar CTX-1 RC1 (tag intacto en `2cdbddb8`). La habilitación en vivo requiere resolver la autorización de acceso a Flow Music y una orden expresa de generación acotada.
+
+## 6. Addendum Gate MUS-B — cierre de evidencia (commit `141bbf38`)
+
+Revisión final offline sobre `b5408a1a` detectó y corrigió dos defectos demostrados (sin ampliar alcance; `git diff b5408a1a..141bbf38` = solo `googleFlow.ts` + este informe):
+
+1. **Aislamiento por `GFLOW_CLI_HOME`**: la música compartía el home por defecto. Ahora `musicHome` (configuración del proveedor) pasa `GFLOW_CLI_HOME` solo a las llamadas de música, junto a `musicCommand`/`musicProfile` independientes. Evidencia: el fake MCP registró `home=/tmp/opencode/gfmus1-gflow-home`, `profile=mus-test` en ambas llamadas.
+2. **Consentimiento del propietario**: `allowPublicClips` per-request era fijable por un agente vía `node:setConfig`. Ahora el consentimiento vive únicamente en la configuración del proveedor (`musicAllowPublicClips`, solo editable por el propietario); el valor per-request se ignora. Evidencia: con el consentimiento desactivado en configuración, una petición con `allowPublicClips:true` en `other` fue rechazada; con él activo, la generación procedió.
+3. **Conservación del staging ante consumo desconocido**: tras enviar la llamada con cargo, un fallo ya no borra el staging (plan/manifest/evidencia) — solo se limpia en fallos pre-submit. Evidencia ejecutada: manifest `elevenlabs` ⇒ rechazado con staging conservado; MP3 inválido ⇒ rechazado (mime/ffprobe) con staging conservado; cancelación durante la llamada ⇒ error propagado sin falso éxito y staging conservado (los directorios de staging crecieron 1→2→3→4 en cada escenario).
+4. **Recuperación sin nueva generación**: `resumeTask` sobre los datos capturados (`saveTaskData`) devolvió el mismo asset con **0 llamadas nuevas** al fake.
+5. **Imagen/vídeo/TTS intactos**: el diff completo es aditivo en rutas de audio (más la línea de readiness por modelo); typecheck de server y `bun run build` raíz en verde en `141bbf38`.
+
+Protocolo piloto listo para GF-MUS-2 en `docs/GF-MUS-2_Pilot_Protocol.md` (sin ejecutar).
