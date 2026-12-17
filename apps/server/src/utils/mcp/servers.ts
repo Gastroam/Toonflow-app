@@ -31,6 +31,14 @@ function toolAllowed(server: McpServerConfig, name: string, readOnlyHint?: boole
   const exposure = effectiveExposure(server);
   if (exposure === "off") return false;
   if (exposure === "readOnly" && readOnlyHint !== true) return false;
+  // ACT (MCP-AUTH-1a §A): en conectores autenticados la allowlist explícita del
+  // propietario es obligatoria y ningún modo de exposición la sustituye: campo
+  // ausente o vacío ⇒ nada autorizado. Las anotaciones remotas (readOnlyHint…)
+  // son declaraciones no confiables: solo filtran, nunca autorizan. Los
+  // conectores legados sin OAuth conservan su comportamiento previo.
+  if (server.transport !== "stdio" && server.auth) {
+    return !!server.authorizedTools?.length && server.authorizedTools.includes(name);
+  }
   if (server.transport !== "stdio" && server.authorizedTools && !server.authorizedTools.includes(name)) return false;
   return true;
 }
@@ -46,13 +54,24 @@ function authStatusFor(server: SavedMcpServer, state?: ServerState): McpAuthStat
 
 function markAuthError(server: McpServerConfig, error: unknown) {
   if (!isOAuthServer(server) || !("id" in server) || !server.id) return;
-  const message = error instanceof Error ? `${error.name} ${error.message}` : String(error);
-  const insufficientScope = message.includes("InsufficientScopeError") || message.includes("insufficient_scope");
+  const parts: string[] = [];
+  let cursor: unknown = error;
+  for (let depth = 0; depth < 5 && cursor; depth++) {
+    if (cursor instanceof Error) { parts.push(cursor.name, cursor.message); cursor = (cursor as { cause?: unknown }).cause; }
+    else { parts.push(String(cursor)); break; }
+  }
+  const message = parts.join(" ");
+  const insufficientScope = message.includes("InsufficientScopeError") || /insufficient[ _]scope/i.test(message);
   if (insufficientScope) {
     serverStates.set(server.id, { ...serverStates.get(server.id), status: "error", authStatus: "scopeRequired" });
     return;
   }
+  if (message.includes("invalid_grant")) {
+    serverStates.set(server.id, { ...serverStates.get(server.id), status: "error", authStatus: "expired" });
+    return;
+  }
   if (isMcpUnauthorized(error) || /\b401\b/.test(message)) {
+    if (serverStates.get(server.id)?.authStatus === "scopeRequired") return;
     const hadTokens = !!peekMcpOAuthEntry(server.id)?.tokens;
     serverStates.set(server.id, { ...serverStates.get(server.id), status: "error", authStatus: hadTokens ? "expired" : "required" });
   }
@@ -62,7 +81,9 @@ function connectWithAuth(server: McpServerConfig) {
   if (!isOAuthServer(server) || !("id" in server) || !server.id) return connectMcpServer(server);
   const saved = server as SavedMcpServer;
   return connectMcpServer(server, createMcpOAuthProvider(saved, () => {
-    serverStates.set(saved.id, { ...serverStates.get(saved.id), status: "error", authStatus: "required" });
+    if (serverStates.get(saved.id)?.authStatus !== "scopeRequired") {
+      serverStates.set(saved.id, { ...serverStates.get(saved.id), status: "error", authStatus: "required" });
+    }
   }));
 }
 const connections = new Map<string, { revision: string; pending: Promise<Connection> }>();
@@ -125,7 +146,15 @@ export async function saveMcpServer(input: McpServerConfig) {
 }
 
 export function saveImportedMcpServers(inputs: McpServerConfig[], bundleId?: string) {
-  const imported = inputs.map(input => ({ ...validateServer({ ...input, id: undefined }), id: randomUUID() }));
+  // ACT (MCP-AUTH-1a §A): una importación nunca concede herramientas a un
+  // remoto autenticado; el propietario debe revisarlas y autorizarlas a mano.
+  const imported = inputs.map(input => {
+    const validated = validateServer({ ...input, id: undefined });
+    const normalized = validated.transport !== "stdio" && validated.auth
+      ? { ...validated, exposure: "off" as const, authorizedTools: [] as string[] }
+      : validated;
+    return { ...normalized, id: randomUUID() };
+  });
   const servers = conf.get("mcpServers", []);
   if (!imported.length || imported.length + servers.length > 128) {
     throw Object.assign(new Error("请导入至少一个 MCP 服务，服务总数不能超过 128 个"), { status: 400 });
@@ -245,7 +274,7 @@ export async function startMcpOAuthLogin(id: string) {
     const current = serverStates.get(id);
     if (current?.authStatus !== "pending") return;
     const message = error instanceof Error ? error.message : String(error);
-    const insufficientScope = message.includes("insufficient_scope");
+    const insufficientScope = /insufficient[ _]scope/i.test(message);
     serverStates.set(id, {
       ...current, status: "error",
       authStatus: insufficientScope ? "scopeRequired" : "required",
@@ -258,7 +287,11 @@ export async function startMcpOAuthLogin(id: string) {
   } catch (error) {
     throw Object.assign(new Error(getMcpError(error, server)), { status: 400 });
   }
-  return { authorizationUrl, expiresAt: handle.expiresAt };
+  return {
+    authorizationUrl, expiresAt: handle.expiresAt,
+    scopesSupported: handle.scopesSupported,
+    requestedScopes: handle.requestedScopes ?? null,
+  };
 }
 
 export function cancelMcpOAuthLogin(id: string) {
@@ -271,10 +304,18 @@ export function cancelMcpOAuthLogin(id: string) {
 export async function disconnectMcpOAuth(id: string) {
   const server = findSavedServer(id);
   cancelMcpOAuthSession(id);
-  if (isOAuthServer(server)) await revokeMcpOAuthTokens(server).catch(() => false);
-  await deleteMcpOAuthEntry(id).catch(() => undefined);
+  // ACT (MCP-AUTH-1a §F): revocación remota y borrado local son resultados
+  // distintos. Si la revocación remota falla se reporta, pero el borrado local
+  // siempre se intenta y su fallo NO se silencia.
+  const revokedRemotely = isOAuthServer(server) ? await revokeMcpOAuthTokens(server).catch(() => false) : false;
+  try {
+    await deleteMcpOAuthEntry(id);
+  } catch (cause) {
+    throw Object.assign(new Error(t`本地凭据删除失败：${cause instanceof Error ? getMcpError(cause, server) : String(cause)}`), { status: 500 });
+  }
   await closeServer(id);
   serverStates.set(id, { status: "error", authStatus: "revoked" });
+  return { revokedRemotely, localDeleted: true };
 }
 
 async function getConnection(server: SavedMcpServer) {
@@ -379,11 +420,18 @@ export async function createMcpAgentTools(): Promise<ToolDefinition[]> {
           signal?.throwIfAborted();
           const current = conf.get("mcpServers", []).find(item => item.id === server.id);
           if (!current?.enabled) throw new Error(`MCP ${server.name} 已停用或删除`);
-          if (JSON.stringify(current) !== JSON.stringify(server)) throw new Error(`MCP ${server.name} 配置已修改，请重新发送消息以加载工具`);
+          // ACT (MCP-AUTH-1a §A): la autorización se verifica ANTES del control
+          // de revisión (revocación a mitad de turno ⇒ error de autorización
+          // preciso) y se RE-verifica tras establecer la conexión asíncrona.
           if (!toolAllowed(current, definition.name, definition.annotations?.readOnlyHint)) {
             throw new Error(`MCP ${server.name} 工具 ${definition.name} 未获所有者授权（exposure=${effectiveExposure(current)}）：请在设置中显式启用并授权该工具`);
           }
+          if (JSON.stringify(current) !== JSON.stringify(server)) throw new Error(`MCP ${server.name} 配置已修改，请重新发送消息以加载工具`);
           const active = await getConnection(current);
+          const afterConnect = conf.get("mcpServers", []).find(item => item.id === server.id);
+          if (!afterConnect?.enabled || !toolAllowed(afterConnect, definition.name, definition.annotations?.readOnlyHint)) {
+            throw new Error(`MCP ${server.name} 工具 ${definition.name} 未获所有者授权（exposure=${afterConnect ? effectiveExposure(afterConnect) : "off"}）：请在设置中显式启用并授权该工具`);
+          }
           const result = await active.client.callTool({ name: definition.name, arguments: args as Record<string, unknown> }, { signal, timeout: 30 * 60_000 });
           const content = limitResultText(result.content.map(part => {
             if (part.type === "text") return { type: "text" as const, text: part.text };

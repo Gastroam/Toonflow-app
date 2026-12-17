@@ -1,7 +1,7 @@
 import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
 import { constants } from "node:fs";
 import { dirname, join } from "node:path";
-import { access, lstat, mkdir, readFile, writeAtomic } from "@toonflow/file";
+import { access, chmod, lstat, mkdir, readFile, writeAtomic } from "@toonflow/file";
 import conf from "@/utils/conf";
 
 // ACT (MCP-AUTH-1 §E): las credenciales OAuth viven SOLO en este almacén
@@ -15,6 +15,7 @@ import conf from "@/utils/conf";
 
 export interface McpOAuthEntry {
   issuer?: string;
+  resource?: string;
   clientInformation?: Record<string, unknown>;
   tokens?: Record<string, unknown>;
   discoveryState?: Record<string, unknown>;
@@ -99,6 +100,14 @@ type SealedStore = Record<string, string>;
 let cache: Map<string, McpOAuthEntry> | undefined;
 let loadPromise: Promise<Map<string, McpOAuthEntry>> | undefined;
 let writeQueue: Promise<void> = Promise.resolve();
+// ACT (MCP-AUTH-1a §D): secuencia por servidor incrementada al borrar; un
+// provider creado antes de una desconexión no puede resucitar credenciales
+// guardando tokens de un refresco tardío (comparación en el provider).
+const sequences = new Map<string, number>();
+
+export function credentialSeq(serverId: string): number {
+  return sequences.get(serverId) ?? 0;
+}
 
 async function loadStore(): Promise<Map<string, McpOAuthEntry>> {
   if (cache) return cache;
@@ -108,6 +117,12 @@ async function loadStore(): Promise<Map<string, McpOAuthEntry>> {
       await access(join(dataDirectory(), storeFileName), constants.F_OK);
     } catch { cache = entries; return entries; }
     const key = await getKey();
+    // ACT: si el fichero quedó legible por grupo/otros, se restringe a 0600
+    // (la próxima persistencia también escribe con 0600).
+    try {
+      const info = await lstat(join(dataDirectory(), storeFileName));
+      if (process.platform !== "win32" && (info.mode & 0o077) !== 0) await chmod(join(dataDirectory(), storeFileName), 0o600).catch(() => undefined);
+    } catch { /* el parseo siguiente reporta el problema real */ }
     const raw: unknown = JSON.parse(await readFile(join(dataDirectory(), storeFileName), "utf8"));
     if (raw && typeof raw === "object" && !Array.isArray(raw)) {
       for (const [serverId, sealedValue] of Object.entries(raw as SealedStore)) {
@@ -143,8 +158,9 @@ export async function saveMcpOAuthEntry(serverId: string, patch: Partial<Omit<Mc
   const run = async () => {
     const store = await loadStore();
     const entry: McpOAuthEntry = { ...store.get(serverId), ...patch, updatedAt: new Date().toISOString() };
-    if (patch.clientInformation === undefined && "clientInformation" in patch) delete entry.clientInformation;
-    if (patch.tokens === undefined && "tokens" in patch) delete entry.tokens;
+    for (const key of Object.keys(patch) as (keyof typeof patch)[]) {
+      if (patch[key] === undefined) delete entry[key];
+    }
     store.set(serverId, entry);
     await persist();
     return entry;
@@ -157,8 +173,19 @@ export async function saveMcpOAuthEntry(serverId: string, patch: Partial<Omit<Mc
 export async function deleteMcpOAuthEntry(serverId: string): Promise<void> {
   const run = async () => {
     const store = await loadStore();
+    const previous = store.get(serverId);
+    const previousSeq = credentialSeq(serverId);
+    sequences.set(serverId, previousSeq + 1);
     if (!store.delete(serverId)) return;
-    await persist();
+    try {
+      await persist();
+    } catch (error) {
+      // ACT: si la persistencia falla, la credencial SIGUE vigente en memoria
+      // y en disco, y la secuencia se revierte (nada cambió para el llamador).
+      store.set(serverId, previous!);
+      sequences.set(serverId, previousSeq);
+      throw error;
+    }
   };
   const result = writeQueue.then(run, run);
   writeQueue = result.then(() => undefined, () => undefined);

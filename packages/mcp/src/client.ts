@@ -1,8 +1,8 @@
-import { Client, SSEClientTransport, StreamableHTTPClientTransport, UnauthorizedError, auth, validateClientMetadataUrl } from "@modelcontextprotocol/client";
-import type { OAuthClientMetadata, OAuthClientProvider, OAuthDiscoveryState, StoredOAuthClientInformation, StoredOAuthTokens } from "@modelcontextprotocol/client";
+import { Client, SSEClientTransport, StreamableHTTPClientTransport, UnauthorizedError, auth, discoverOAuthServerInfo, exchangeAuthorization, registerClient, startAuthorization, validateAuthorizationResponseIssuer, validateClientMetadataUrl } from "@modelcontextprotocol/client";
+import type { OAuthClientMetadata, OAuthClientProvider, OAuthDiscoveryState, OAuthServerInfo, StoredOAuthClientInformation, StoredOAuthTokens } from "@modelcontextprotocol/client";
 
-export { auth, validateClientMetadataUrl };
-export type { OAuthClientMetadata, OAuthClientProvider, OAuthDiscoveryState, StoredOAuthClientInformation, StoredOAuthTokens };
+export { auth, discoverOAuthServerInfo, exchangeAuthorization, registerClient, startAuthorization, validateAuthorizationResponseIssuer, validateClientMetadataUrl };
+export type { OAuthClientMetadata, OAuthClientProvider, OAuthDiscoveryState, OAuthServerInfo, StoredOAuthClientInformation, StoredOAuthTokens };
 import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
 import { z } from "zod";
 
@@ -37,13 +37,20 @@ export const mcpServerSchema = z.discriminatedUnion("transport", [
     // almacén sellado del host, nunca en la configuración exportable.
     auth: z.strictObject({
       type: z.literal("oauth"),
-      clientMetadataUrl: z.url().max(2048).refine(value => value.startsWith("https://"), "OAuth 客户端元数据地址必须是 HTTPS").optional(),
+      clientMetadataUrl: z.url().max(2048).refine(value => value.startsWith("https://") || /^http:\/\/(127\.0\.0\.1|localhost|\[::1\])(:\d+)?\//.test(value), "OAuth 客户端元数据地址必须是 HTTPS（本机回环测试环境除外）").optional(),
       scopes: z.array(z.string().trim().min(1).max(128)).max(32).optional(),
     }).optional(),
     exposure: z.enum(["off", "readOnly", "all"]).optional(),
     authorizedTools: z.array(textSchema).max(512).optional(),
   }).refine(value => !(value.auth && value.headers && Object.keys(value.headers).length),
-    "OAuth 与静态请求头不能同时用于鉴权，请二选一"),
+    "OAuth 与静态请求头不能同时用于鉴权，请二选一")
+    .refine(value => {
+      // ACT (MCP-AUTH-1a §E): OAuth remoto exige HTTPS; solo el loopback local
+      // (entornos de prueba explícitos) puede usar HTTP.
+      if (!value.auth) return true;
+      const url = new URL(value.url);
+      return url.protocol === "https:" || ["127.0.0.1", "localhost", "[::1]", "::1"].includes(url.hostname);
+    }, "OAuth 连接必须使用 HTTPS（仅本机回环测试环境例外）"),
 ]);
 
 export type McpServerConfig = z.infer<typeof mcpServerSchema>;
@@ -78,9 +85,11 @@ export async function connectMcpServer(server: McpServerConfig, authProvider?: O
   }
   const transport = server.transport === "stdio"
     ? new StdioClientTransport({ command: server.command, args: server.args, env: server.env, cwd: server.cwd || undefined, stderr: "pipe" })
+    // ACT (MCP-AUTH-1a §C): sin step-up automático de scopes. Ante un 403
+    // insufficient_scope el transporte lanza en vez de re-autorizar solo.
     : server.transport === "sse"
-      ? new SSEClientTransport(new URL(server.url), { requestInit: { headers: server.headers }, authProvider })
-      : new StreamableHTTPClientTransport(new URL(server.url), { requestInit: { headers: server.headers }, authProvider });
+      ? new SSEClientTransport(new URL(server.url), { requestInit: { headers: server.headers }, authProvider, ...(authProvider ? { maxStepUpRetries: 0 } : {}) })
+      : new StreamableHTTPClientTransport(new URL(server.url), { requestInit: { headers: server.headers }, authProvider, ...(authProvider ? { onInsufficientScope: "throw" as const } : {}) });
   let stderr = "";
   if (transport instanceof StdioClientTransport) {
     transport.stderr?.on("data", chunk => { stderr = `${stderr}${String(chunk)}`.slice(-2000); });

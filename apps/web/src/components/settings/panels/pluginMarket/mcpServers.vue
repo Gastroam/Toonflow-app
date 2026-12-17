@@ -495,11 +495,13 @@ async function signIn(server: McpServerConfig) {
   if (!canManage.value || !server.id || pendingServers.value.has(server.id)) return;
   pendingServers.value.add(server.id);
   try {
-    const { data } = await axios.post<{ code: number; data: { authorizationUrl: string | null; expiresAt: string }; message?: string }>(
+    const { data } = await axios.post<{ code: number; data: { authorizationUrl: string | null; expiresAt: string; scopesSupported?: string[]; requestedScopes?: string | null }; message?: string }>(
       "/api/mcp/servers/oauthStart", { id: server.id }, { headers: requestHeaders, signal: controller.signal });
     if (data.code !== 200) throw new Error(data.message || translate("发起 OAuth 登录失败"));
     if (data.data?.authorizationUrl) window.open(data.data.authorizationUrl, "_blank");
-    ElMessage.info(translate("已在浏览器中打开授权页面；登录完成后此处会自动更新"));
+    ElMessage.info(data.data?.requestedScopes
+      ? `${translate("请求的权限")}: ${data.data.requestedScopes}`
+      : translate("未请求额外权限：最终权限以授权服务器同意页为准，登录后将显示实际授予范围"));
     refreshKey.value++;
     pollAuthStatus();
   } catch (cause) {
@@ -527,9 +529,10 @@ async function disconnectLogin(server: McpServerConfig) {
   if (!canManage.value || !server.id || pendingServers.value.has(server.id)) return;
   pendingServers.value.add(server.id);
   try {
-    const { data } = await axios.post("/api/mcp/servers/oauthDisconnect", { id: server.id }, { headers: requestHeaders, signal: controller.signal });
-    if (data.code !== 200) throw new Error(data.data?.message || "断开登录失败");
-    ElMessage.success(translate("已断开登录"));
+    const { data } = await axios.post<{ code: number; data?: { revokedRemotely?: boolean }; message?: string }>("/api/mcp/servers/oauthDisconnect", { id: server.id }, { headers: requestHeaders, signal: controller.signal });
+    if (data.code !== 200) throw new Error(data.message || "断开登录失败");
+    if (data.data?.revokedRemotely) ElMessage.success(translate("已断开登录并在授权服务器撤销"));
+    else ElMessage.warning(translate("本地凭据已删除；远程撤销未确认"));
     refreshKey.value++;
   } catch (cause) {
     if (!controller.signal.aborted) ElMessage.error(errorMessage(cause));
