@@ -156,10 +156,11 @@ const normalizedLimits = modelContextLimits.flatMap(item => {
   return [{ name, pattern, limits: item }];
 }).sort((left, right) => right.name.length - left.name.length);
 
-export function findModelContextLimits(modelId: string) {
-  const exact = modelContextLimits.find(item => item.id === modelId);
-  if (exact) return exact;
+export function findExactModelContextLimits(modelId: string) {
+  return modelContextLimits.find(item => item.id === modelId);
+}
 
+export function findFuzzyModelContextLimits(modelId: string) {
   let name = normalizeModelId(modelId);
   // 蒸馏和微调模型中的基础型号名不能作为额度依据。
   if (/(?:^|-)(?:distill(?:ed)?|fine-?tuned?)(?:-|$)/.test(name)) return;
@@ -183,6 +184,10 @@ export function findModelContextLimits(modelId: string) {
   }
   // 正则针对规范化后的名称，显式日期条目已在上方优先匹配。
   return modelContextLimits.find(item => item.id instanceof RegExp && name.search(item.id) !== -1);
+}
+
+export function findModelContextLimits(modelId: string) {
+  return findExactModelContextLimits(modelId) ?? findFuzzyModelContextLimits(modelId);
 }
 
 export default modelContextLimits;

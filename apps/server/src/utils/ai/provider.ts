@@ -2,7 +2,7 @@ import { getBuiltinModels, getBuiltinProviders } from "@earendil-works/pi-ai/pro
 import { getSupportedThinkingLevels, type KnownApi, type Model, type ThinkingLevelMap } from "@earendil-works/pi-ai";
 import { defaultThinkingLevels, thinkingLevels, type ThinkingLevel } from "@/lib/modelReasoning";
 import conf from "@/utils/conf";
-import { findModelContextLimits } from "@/utils/ai/modelContextLimits";
+import { findExactModelContextLimits, findFuzzyModelContextLimits } from "@/utils/ai/modelContextLimits";
 import { validateHeaderName, validateHeaderValue } from "node:http";
 import { z } from "zod";
 
@@ -102,20 +102,46 @@ export function getModelReasoning(providerId: string, model: z.infer<typeof prov
   return { reasoning, thinkingLevelMap, reasoningLevels, compat };
 }
 
+export type ModelLimitSource = "explicit" | "tableExact" | "piExact" | "tableFuzzy" | "piConsensus" | "fallback";
+
+function validModelLimit(value: unknown): value is number {
+  return typeof value === "number" && Number.isSafeInteger(value) && value > 0;
+}
+
 export function getModelLimits(providerId: string, model: z.infer<typeof providerSchema>["models"][number]) {
-  const limits = findModelContextLimits(model.id);
-  if (limits) return { contextWindow: limits.contextWindow, maxTokens: limits.maxTokens };
-  if (model.contextWindow != null && model.maxOutputTokens != null) {
-    return { contextWindow: model.contextWindow, maxTokens: model.maxOutputTokens };
+  // ACT: CTX-1.1 — 显式配置逐项优先，表内精确匹配与模糊匹配不得覆盖用户为中转/网关模型设置的真实上限；来源随结果返回以便识别回退。
+  if (model.contextWindow !== undefined && !validModelLimit(model.contextWindow)) {
+    throw Object.assign(new Error("模型配置无效：contextWindow 必须是正整数"), { status: 400 });
   }
+  if (model.maxOutputTokens !== undefined && !validModelLimit(model.maxOutputTokens)) {
+    throw Object.assign(new Error("模型配置无效：maxOutputTokens 必须是正整数"), { status: 400 });
+  }
+  const exactTable = findExactModelContextLimits(model.id);
+  const fuzzyTable = findFuzzyModelContextLimits(model.id);
   const matches = builtinModels.filter(item => item.id === model.id);
-  const exact = matches.find(item => item.provider === providerId);
-  const candidates = exact ? [exact] : matches;
+  const piExact = matches.find(item => item.provider === providerId);
   // ACT: 只精确匹配 ID；跨供应商同名参数逐项一致才采用，不猜别名。
-  const contextWindow = candidates.every(item => item.contextWindow === candidates[0]?.contextWindow) ? candidates[0]?.contextWindow : undefined;
-  const maxTokens = candidates.every(item => item.maxTokens === candidates[0]?.maxTokens) ? candidates[0]?.maxTokens : undefined;
+  const piConsensus = (field: "contextWindow" | "maxTokens") =>
+    matches.length > 0 && matches.every(item => item[field] === matches[0]![field]) ? matches[0]![field] : undefined;
+  const resolveField = (explicit: number | undefined, tableExact: number | undefined, tableFuzzy: number | undefined, field: "contextWindow" | "maxTokens", fallback: number) => {
+    const candidates: [ModelLimitSource, unknown][] = [
+      ["explicit", explicit],
+      ["tableExact", tableExact],
+      ["piExact", piExact?.[field]],
+      ["tableFuzzy", tableFuzzy],
+      ["piConsensus", piConsensus(field)],
+    ];
+    for (const [source, value] of candidates) {
+      if (validModelLimit(value)) return { value, source };
+    }
+    return { value: fallback, source: "fallback" as const };
+  };
+  const context = resolveField(model.contextWindow, exactTable?.contextWindow, fuzzyTable?.contextWindow, "contextWindow", 32768);
+  const output = resolveField(model.maxOutputTokens, exactTable?.maxTokens, fuzzyTable?.maxTokens, "maxTokens", 8192);
+  // ACT: 输出上限不得超过已解析的上下文窗口；不一致的组合按窗口封顶，避免向供应商发送不可能兑现的请求。
+  const maxTokens = Math.min(output.value, context.value);
   return {
-    contextWindow: model.contextWindow ?? contextWindow ?? 262144,
-    maxTokens: model.maxOutputTokens ?? maxTokens ?? 32768,
+    contextWindow: context.value, maxTokens,
+    contextWindowSource: context.source, maxTokensSource: output.source,
   };
 }
