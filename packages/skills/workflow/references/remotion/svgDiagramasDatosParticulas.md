@@ -24,7 +24,7 @@ Segunda referencia técnica original (ver `composicionPropsAnimacion.md` para co
 ## 4. Partículas con semántica
 
 - Campo de partículas determinista: posición inicial desde semilla fija (función pura del índice), velocidad/región por props. Misma semilla ⇒ mismo render ⇒ revisión comparable.
-- Cada partícula representa algo: molécula, fotón, paquete, persona en multitud. La densidad en pantalla debe corresponder a la magnitud narrada.
+- Cada partícula representa algo: molécula, fotón, paquete, persona en multitud. La densidad en pantalla debe corresponder a la magnitud narrada — salvo en líquidos casi incompresibles, donde la presión no se codifica como densidad (ver `explicadores/references/direccionVisual.md` §6).
 - Rendimiento: cientos de partículas con transforms simples rinden bien; miles exigen agrupar (puntos/sprites) o reducir. Si el render se atasca, se simplifica la representación, no se sube la máquina.
 
 ## 5. Diagramas de flujo y procesos

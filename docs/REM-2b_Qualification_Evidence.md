@@ -10,7 +10,7 @@
 **Cadena causal (S1)**:
 1. Lluvia y escorrentía llenan el embalse (gravedad almacena energía potencial).
 2. Una turbina convierte el flujo en electricidad y la instalación controla el paso (varía por sistema: no toda red es así; el modelo de la pieza es un sistema bombeado representativo, declarado como tal).
-3. La red de tuberías transmite presión; cada tramo pierde energía por fricción.
+3. La red de tuberías transmite presión; cada tramo pierde energía por fricción (pérdida de carga). En la visualización, presión, velocidad, caudal y densidad son magnitudes distintas y se representan por separado: la densidad del agua líquida es prácticamente constante (casi incompresible), así que **no** se usa la densidad de partículas para representar la presión.
 4. La torre/bomba **repone** la presión perdida — la red no «empuja» sola.
 5. Al abrir el grifo, la diferencia entre la presión de la red y la atmosférica en la salida empuja el agua fuera; bombas o un depósito elevado mantienen esa presión de red.
 
@@ -22,7 +22,7 @@
 |---|---|---|---|---|
 | 1 | El agua embalsada «quiere» bajar | «embalse», «gravedad» | Aéreo→descenso siguiendo la gota | Héroe + macro |
 | 2 | La turbina deja pasar y genera | «turbina» | Interior: corte en sección de la turbina girando | Sección |
-| 3 | La presión se pierde por fricción | «presión» | Travelling lateral con la gota; color del agua se atenúa | Héroe + partículas |
+| 3 | La presión se pierde por fricción (pérdida de carga) | «presión» | Travelling con la gota; la presión se muestra con un medidor/escala de color con leyenda — **nunca** con la densidad de partículas: el agua líquida es casi incompresible y su densidad apenas cambia; la velocidad se lee en la rapidez de las marcas y el caudal en cuántas pasan por segundo con la sección dada | Héroe + medidor declarado |
 | 4 | La bomba repone la presión | «bomba», «presión» | Se aleja: torre y su depósito sobre la red | Héroe + comparativa antes/después |
 | 5 | Abres el grifo y sale | «grifo» | Macro del grifo; la gota sale hacia cámara | Macro |
 | 6 | Pull-out final: la red completa | «red» | Alejamiento continuo hasta ver embalse→casa | Revelación del sistema |
@@ -87,9 +87,17 @@ Cada afirmación material de los diseños KQ1/KQ2, con su tipo y fuente de conoc
 | Las tuberías pierden presión por fricción (pérdida de carga) | Hecho general | Mecánica de fluidos estándar (pérdida de carga); la atenuación de color en la animación es **ilustrativa**, no una escala |
 | Bombas/depósito elevado reponen la presión | Hecho general, sistema-dependiente | Redes reales combinan gravedad y bombeo en proporciones distintas; la pieza no afirma una proporción concreta |
 | Al abrir el grifo sale agua por la diferencia de presión red–atmósfera | Hecho general (corregido en REM-2b) | La versión anterior («la atmosférica y la de la red empujan») era imprecisa: se corrigió a diferencia de presiones |
-| La densidad de partículas visualiza la presión | Simulación ilustrativa | Declarada en el diseño; no se afirma proporcionalidad visual↔física |
+| ~~La densidad de partículas visualiza la presión~~ (retirado en esta revisión) | Representación **incorrecta** para agua líquida | El agua líquida es casi incompresible: su densidad varía muy poco con la presión en rangos domésticos/de red. La presión se representa con un medidor o escala de color con leyenda; la velocidad, con la rapidez de desplazamiento de las marcas; el caudal = velocidad × sección (cuántas marcas pasan por sección y tiempo) con densidad de partículas constante. Ver fuentes abajo. |
 | El aire caliente ocupa más y presiona más en volumen sellado | Hecho general (aprox. gas ideal) | Termodinámica básica; en un globo la membrana elástica complica la relación volumen–presión: la comparativa sol/sombra es cualitativa |
 | La goma cede estirándose y al pasar su límite una fisura se propaga | Hecho general con simplificación | Mecánica de materiales divulgativa; la velocidad de propagación comparada con redistribución es simplificación declarada, no medición |
 | Grosor de membrana y densidades en la sección | Representación ilustrativa | No están a escala; se dice en pantalla si se produce («representación no a escala») |
 
 Reglas aplicadas en la revisión: ninguna magnitud física se dibuja con escala falsa; toda simulación lleva su declaración (ilustrativa/validada); las referencias creativas del usuario pueden fijar estética y alcance, pero **no verifican** hechos — si una referencia contradice evidencia, se señala la discrepancia sin sustituirla en silencio; lo no verificado queda marcado pendiente.
+
+## Fuentes concretas verificables (revisión §2)
+
+- **Agua líquida casi incompresible / densidad**: U.S. Geological Survey, Water Science School, *Water Properties* (propiedades físicas: «Water Density» y «Water Compressibility»), https://water.usgs.gov/edu/waterproperties.html — página verificada en esta revisión. Uso en KQ1: justifica que la densidad de partículas NO represente la presión en líquido.
+- **Pérdida de carga por fricción en tuberías**: ecuación de Darcy-Weisbach y pérdidas menores, texto estándar *Fundamentals of Fluid Mechanics* (Munson, Young & Okiishi) — referencia bibliográfica de mecánica de fluidos; afirmación usada solo cualitativamente («hay pérdida por fricción»), sin valores numéricos de diseño.
+- **Presión en volumen sellado (KQ2)**: relación PV=nRT (gas ideal) como aproximación divulgativa; la membrana elástica del globo se declara simplificación, no medición.
+- **Pendientes de verificación** (declaradas, no afirmadas): cualquier cifra concreta de presión/caudal de una red real, velocidades de propagación de fisura en elastómeros y proporciones de bombeo vs gravedad de un sistema concreto requerirían fuentes de ingeniería del sistema específico; KQ1/KQ2 no las aportan ni las necesitan para su tesis cualitativa.
+

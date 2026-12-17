@@ -2,7 +2,7 @@
 
 ## 1. Montaje por causalidad
 
-- La secuencia se ordena por la cadena causal del S1, nunca por el orden de producción de los clips ni por coordenadas del canvas.
+- La secuencia se ordena por defecto por la cadena causal del S1, no por el orden de producción de los clips ni por coordenadas del canvas; una ordenación distinta (p. ej. reconstrucción inversa) se declara en el storyboard y se respeta.
 - Corte = cambio de fase causal (llega, se transforma, se revela) o decisión declarada. Transiciones cruzadas solo donde el tiempo/escala se solapan de verdad (xfade corto en viajes continuos); el resto, corte limpio.
 - Reordenar, recortar o sustituir un clip en Sequence Assembly **no regenera** ningún activo: el montaje es una capa de decisiones sobre archivos adoptados.
 
@@ -32,4 +32,4 @@
 
 ## 6. Errores de entrega frecuentes
 
-Montaje que reinicia la geografía en cada clip; música que compite con la voz en los disparos clave; subtítulos de otra revisión de audio; vertical recortado que amputa el modelo visual (el recorte se diseña, no se aplica a ciegas); duración final que no cuadra con lo declarado. La corrección es siempre sobre la capa responsable (montaje, mezcla o subtítulos), nunca regenerando lo demás.
+Montaje que reinicia la geografía en cada clip; música que compite con la voz en los disparos clave; subtítulos de otra revisión de audio; vertical recortado que amputa el modelo visual (el recorte se diseña, no se aplica a ciegas); duración final que no cuadra con lo declarado. La corrección se hace sobre la capa responsable (montaje, mezcla o subtítulos) sin regenerar activos adoptados ajenos a esa capa.

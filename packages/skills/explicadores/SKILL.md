@@ -16,12 +16,12 @@ Versión propia del estudio (REM-2b). Es una **metodología creativa especializa
 
 1. **Pregunta o tesis clara** en una frase: la pieza entera responde una sola pregunta.
 2. **Cadena causal rigurosa**: cada afirmación se sostiene en la anterior («porque» explícito); hechos, inferencias y simplificaciones se distinguen.
-3. **Modelo visual comprensible**: un modelo mental único (no diez metáforas) que el espectador pueda repetir con sus palabras.
-4. **Progresión de revelaciones**: el modelo se construye por capas; nunca se muestra el sistema completo antes de entender sus partes.
-5. **Relación narración–animación precisa**: cada palabra-clave dispara o acompaña el cambio visual que nombra.
+3. **Modelo visual comprensible**: un modelo mental coherente —principal, con complementarios solo si se declaran— que el espectador pueda repetir con sus palabras.
+4. **Progresión de revelaciones** (recomendación adaptable): por defecto el modelo se construye por capas antes de mostrar el sistema completo; el formato puede empezar por el conjunto y bajar al detalle cuando la pregunta lo pida.
+5. **Relación narración–animación declarada**: por defecto cada palabra-clave dispara o acompaña el cambio visual que nombra, según el nivel de sincronía que la evidencia de timing realmente soporta (palabra, frase o bloque).
 6. **Estrategia de cámara**: qué se sigue, cuándo se aleja, cuándo se entra a macro — decidida en S4, registrada en el storyboard.
 7. **Ritmo editorial**: densidad de información por minuto adecuada a la audiencia; respiros donde la causalidad cambia de fase.
-8. **Jerarquía visual**: un foco por plano; lo demás es contexto atenuado.
+8. **Jerarquía visual**: un foco principal por plano por defecto, con el resto como contexto atenuado; varios focos simultáneos son válidos cuando el usuario o el diagrama los pide.
 9. **Continuidad**: el sistema tiene geografía estable; los objetos mantienen identidad y posición entre clips salvo transformación declarada.
 10. **Revisión triple**: científica (exactitud), narrativa (causalidad) y audiovisual (ritmo, legibilidad, sincronía) antes de adoptar.
 
@@ -42,7 +42,7 @@ La selección se justifica en S1/S4 según fenómeno, narrativa, audiencia y for
 - **Visualización comparativa**: dos estados/lugares/magnitudes en el mismo marco con escala honesta; ideal para «cuánto» y «dónde».
 - **Macro a micro**: zoom semántico por niveles (planeta→región→estructura→partícula) con ancla visual constante.
 - **Partículas y flujo**: campos de partículas para difusión, presión, probabilidad; declarando qué representa cada partícula.
-- **Tipografía cinética al servicio de la causalidad**: las palabras aparecen cuando se nombran y se transforman cuando el fenómeno cambia; nunca como rótulo decorativo.
+- **Tipografía cinética al servicio de la causalidad**: las palabras aparecen cuando se nombran y se transforman cuando el fenómeno cambia (por defecto; el texto decorativo sin función pertenece a la lista de prohibiciones firmes de arriba).
 - **Animación causal de mecanismos**: diagramas que se mueven como la máquina real (engranajes, palancas, circuitos), con la física visible en el orden correcto.
 
 Detalle operativo de cada técnica (cuándo usarla, cómo construirla con Remotion, errores típicos): `references/direccionVisual.md`.

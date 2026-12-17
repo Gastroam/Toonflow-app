@@ -31,7 +31,7 @@ Un elemento que se transforma sin cortes obliga a diseñar bien los estados inte
 ## 4. Cortes en sección y vistas explosionadas
 
 - La sección se abre por la causa narrada («si cortáramos esto por la mitad…»), no como recurso de estilo.
-- En vista explosionada, las piezas se separan **a lo largo de ejes reales de montaje** y conservan alineación; líneas guía o ejes tenues si ayudan, nunca decoración.
+- En vista explosionada, las piezas se separan **a lo largo de ejes reales de montaje** y conservan alineación; líneas guía o ejes tenues si ayudan (las guías puramente decorativas solo si son seña visual adoptada del proyecto).
 - Al cerrar, las piezas vuelven: el espectador debe ver el objeto entero funcionando otra vez.
 
 ## 5. Diagramas causales animados
@@ -40,19 +40,19 @@ Un diagrama explica cuando el movimiento llega **en el orden causal**: entrada �
 
 ## 6. Partículas con semántica
 
-Cada partícula representa algo contable o se declara ambiente. Si son moléculas, su número y densidad importan (no decorar con «polvo mágico»): al aumentar concentración, aumenta densidad en pantalla. Semillas aleatorias fijas por clip para que el render sea reproducible y la revisión por frames compare lo mismo.
+Cada partícula representa algo contable o se declara ambiente. Si son moléculas, su número y densidad importan (no decorar con «polvo mágico»): al aumentar concentración, aumenta densidad en pantalla. **Excepción física**: en un líquido casi incompresible (agua en tuberías) la densidad apenas cambia con la presión — la presión se representa con medidor/escala con leyenda, nunca con densidad de partículas; la velocidad se lee en la rapidez de las marcas y el caudal (velocidad × sección) en cuántas pasan por segundo. Semillas aleatorias fijas por clip para que el render sea reproducible y la revisión por frames compare lo mismo.
 
 ## 7. Tipografía cinética con función
 
 - La palabra aparece **cuando la narración la nombra** (disparo por palabra desde el timing), en el lugar del fenómeno, no como rótulo inferior.
 - Se transforma cuando el concepto cambia («energía» → «calor» al disiparse), enseñando la equivalencia.
 - Texto decorativo prohibido: si una frase en pantalla no añade información que la voz no da (una cifra, un nombre, una etiqueta sobre el diagrama), se quita.
-- Jerarquía: máximo dos textos simultáneos salvo diagrama etiquetado; etiquetas sobre el elemento, nunca listas flotantes.
+- Jerarquía: por defecto como máximo dos textos simultáneos fuera de diagramas etiquetados; etiquetas sobre el elemento en vez de listas flotantes, salvo que el diseño del usuario pida otra disposición.
 
 ## 8. Ritmo editorial del género
 
 - Unidad de ritmo = paso causal, no segundo fijo: un clip por paso (o por transformación), con respiro cuando la consecuencia debe aterrizar.
-- Los cambios de plano ocurren por causa (llega el héroe, cambia el estado, se revela el conjunto), nunca por variedad visual.
+- Los cambios de plano ocurren por causa (llega el héroe, cambia el estado, se revela el conjunto) por defecto; un cambio por variedad o ritmo es válido como decisión declarada del proyecto, no como deriva.
 - El principio comprime la pregunta y el final devuelve la respuesta en el modelo visual completo, ya entendido.
 
 ## 9. Errores que delatan un mal explicador

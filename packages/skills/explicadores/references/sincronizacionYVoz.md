@@ -33,7 +33,7 @@ Los `characters` con timestamps de un proveedor son **tiempos por carácter**, n
 ## 6. Ritmo de narración y edición
 
 - La velocidad la manda la densidad causal: en pasos densos, frases cortas y pausas mínimas; en consecuencias, silencio breve deliberado (el silencio también es narración: úsalo, no lo rellenes).
-- Si la narración llega tarde a un disparo ya animado, se ajusta el disparo al timing — nunca se acelera la voz para casar con la imagen preconcebida.
+- Si la narración llega tarde a un disparo ya animado, se ajusta el disparo al timing verificado; acelerar o estirar la voz adoptada en silencio está prohibido (sería una adopción nueva de audio, con su propio timing).
 
 ## 7. Errores frecuentes
 
