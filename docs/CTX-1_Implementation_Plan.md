@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 >
-> **Estado: Gate A aprobado (con condiciones) · CTX-1.1 cerrado en Gate B · CTX-1.2 autorizado tras el cierre de CTX-1.1.** No iniciar CTX-1.3 sin autorización explícita del propietario.
+> **Estado: Gate A aprobado (con condiciones) · CTX-1.1 cerrado en Gate B · CTX-1.2 cerrado en Gate C · CTX-1.3 autorizado tras el cierre de CTX-1.2.** No iniciar fases posteriores sin autorización explícita del propietario.
 
 ## Registro de gates
 
@@ -10,7 +10,8 @@
 |---|---|---|
 | Gate A | D1 aprobada; D2 con limitación de alcance (sin campos por ruta MT); D3 condicional (política adaptativa, fórmula a cualificar); D4 modificada (segmentación no destructiva); D5 aprobada (TrumanMap fuera); D6 condicional (proteger `generateBranchSummary` si es posible sin cambiar semántica de ramas) | Autorizó CTX-1.1 |
 | Gate B | Prioridad aceptada: explícito → tabla exacta → Pi exacto → Pi consenso por ID → fuzzy → fallback `32768/8192`; CTX-1.1 aprobado funcionalmente con cierre (Part A) | Autorizó CTX-1.2 tras cerrar CTX-1.1 |
-| CTX-1.2 | Política adaptativa con fórmula del propietario (Task 2), presupuesto de resumen independiente y integridad de transporte (Task 3) | En curso; la segmentación por bloques queda para CTX-1.3 |
+| CTX-1.2 | Política adaptativa con fórmula del propietario (Task 2), presupuesto de resumen independiente y integridad de transporte (Task 3) | Cerrado en Gate C (commit de cierre); SHA como baseline de CTX-1.3 |
+| CTX-1.3 | Compactación acotada por bloques con segmentación no destructiva (Task 4) | Autorizado tras el cierre de CTX-1.2 |
 
 **Goal:** Corregir la resolución de capacidades efectivas del modelo, los presupuestos de generación, la compactación automática y manual acotada por bloques, la recuperación de historiales sobredimensionados y la consistencia de las estadísticas de contexto del agente.
 
@@ -42,7 +43,7 @@
 
 ---
 
-### Task 1: Prioridad por campo de los límites explícitos en `getModelLimits()`
+### Task 1: Prioridad por campo de los límites explícitos en `getModelLimits()` — COMPLETADA (CTX-1.1, Gate B)
 
 **Files:**
 - Modify: `apps/server/src/utils/ai/provider.ts:105-121` (`getModelLimits`)
@@ -66,7 +67,7 @@
 - [ ] **Step 5: Commit local en la rama**
   `git add apps/server/src/utils/ai/provider.ts apps/server/src/utils/ai/modelContextLimits.ts` + commit `fix(ai): explicit model limits win over legacy table`.
 
-### Task 2: Presupuestos de compaction escalados a la ventana real (`SettingsManager`)
+### Task 2: Presupuestos de compaction escalados a la ventana real (`SettingsManager`) — COMPLETADA (CTX-1.2, Gate C)
 
 **Files:**
 - Modify: `apps/server/src/agent/runtime/resources.ts:12,47` (`createAgentResources`: aceptar límites resueltos y construir el `SettingsManager.inMemory` con compaction escalada)
@@ -109,7 +110,7 @@ const summaryMaxTokens = Math.min(
 - [ ] **Step 4: Typecheck + build del server.** Expected: sin errores nuevos.
 - [ ] **Step 5: Commit local** `feat(agent): scale compaction budgets to resolved model window`.
 
-### Task 3: Dejar de pisar el `maxTokens` del resumidor en MT
+### Task 3: Dejar de pisar el `maxTokens` del resumidor en MT — COMPLETADA (CTX-1.2, Gate C)
 
 **Files:**
 - Modify: `apps/server/src/agent/runtime/requests.ts:245-249` (solo aplicar el default de ruta si el llamador no fijó `options.maxTokens`)

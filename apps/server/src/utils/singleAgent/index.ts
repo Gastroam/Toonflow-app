@@ -227,9 +227,12 @@ export async function run(options: {
     const { runtime, runtimeModel, effectiveThinkingLevel, model: configuredModel } = await createAgentModel(options.providerId, options.modelId, options.thinkingLevel);
     if (options.images?.length && !runtimeModel.input.includes("image")) throw new Error(t`所选模型不支持图片输入，请选择支持视觉的模型`);
     active.controller.signal.throwIfAborted();
-    const compactionBudgets = agentCompactionSettings(configuredModel.contextWindow, configuredModel.maxOutputTokens);
+    // ACT: CTX-1.2 cierre — sin compactación habilitada no se exigen presupuestos válidos: una configuración diminuta no debe impedir ejecutar SingleAgent.
+    const compactionBudgets = options.compaction === true ? agentCompactionSettings(configuredModel.contextWindow, configuredModel.maxOutputTokens) : undefined;
     const settingsManager = SettingsManager.inMemory({
-      compaction: { enabled: options.compaction === true, reserveTokens: compactionBudgets.reserveTokens, keepRecentTokens: compactionBudgets.keepRecentTokens },
+      compaction: compactionBudgets
+        ? { enabled: true, reserveTokens: compactionBudgets.reserveTokens, keepRecentTokens: compactionBudgets.keepRecentTokens }
+        : { enabled: false },
       retry: { enabled: true, maxRetries: 3, baseDelayMs: 2000, provider: { maxRetries: 0 } },
     });
     const agentDir = join(state.cwd, ".agent");
