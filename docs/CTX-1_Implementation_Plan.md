@@ -14,7 +14,8 @@
 | CTX-1.3 | Compactación acotada por bloques con segmentación no destructiva (Task 4) | Cerrado con CTX-1.3a en Gate D.1 (condicionado): presupuesto global compartido, validación uniforme, bytes efectivos, clasificación segura, continuidad verificada y branch acotado; limitación aceptada: mensaje retenido sobredimensionado (K29) con error explícito |
 | CTX-1.4 | Preservación semántica de contexto en prompts de resumen (Task 7) | Cerrado en Gate E (Part A: foco personalizado también en split-turn + reglas de idioma/hechos); Q1–Q4 cualitativas NOT RUN sin autorización de modelos reales |
 | CTX-1.5 | Identidad de modelo y consistencia de contexto/estadísticas (Task 5 ampliada) | Aprobado funcionalmente en Gate F con cierre Part A (misma-identidad en `getAgentSession`, pública MT vs upstream, gateway primero en MT inactivo, semántica `estimated`); SHA de cierre = baseline de CTX-1.6 |
-| CTX-1.6 | UX de contexto y transparencia de compactación (B1–B7, matriz U01–U22) | Autorizado en Gate F tras cerrar CTX-1.5 (SHA `ff2eed15`); presupuestos CTX-1.2 sin recalibrar; detenido en Gate G |
+| CTX-1.6 | UX de contexto y transparencia de compactación (B1–B7, matriz U01–U22) | Aprobado en Gate G con cierre Part A (ciclo de vida de estadísticas de compactación, indicador por umbral, identidad completa providerId+modelId, cualificación frontend con fixture); cualificación visual completa (app real, oscuro, transiciones en vivo) registrada como requisito de CTX-1.7 |
+| ADS-1.0 | Auditoría de residuo publicitario (solo lectura) | Autorizado tras el cierre de CTX-1.6 en Gate G; detenido en Gate ADS-A sin eliminar componentes |
 
 **Goal:** Corregir la resolución de capacidades efectivas del modelo, los presupuestos de generación, la compactación automática y manual acotada por bloques, la recuperación de historiales sobredimensionados y la consistencia de las estadísticas de contexto del agente.
 

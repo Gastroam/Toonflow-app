@@ -4635,5 +4635,10 @@
   "下一操作模型": "Model for next operation",
   "所选模型窗口小于当前占用，请切换更大窗口的模型或先压缩": "The selected model window is smaller than the current usage; switch to a larger-window model or compact first",
   "当前占用已超过自动压缩阈值": "Current usage exceeds the auto-compaction threshold",
-  "上次压缩": "Last compaction"
+  "上次压缩": "Last compaction",
+  "压缩状态": "Compaction status",
+  "未接近阈值": "Well below threshold",
+  "接近自动压缩阈值": "Approaching the auto-compaction threshold",
+  "已达到自动压缩阈值": "Auto-compaction threshold reached",
+  "超出模型窗口": "Exceeds the model window"
 }

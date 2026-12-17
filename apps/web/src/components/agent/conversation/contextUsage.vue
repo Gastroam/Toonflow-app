@@ -20,6 +20,7 @@
           <span>{{ contextPercent.toFixed(1) }}%</span>
         </div>
         <el-progress :percentage="Math.min(100, contextPercent)" :color="contextColor" :showText="false" />
+        <div v-if="thresholdState" class="contextTokens"><span>压缩状态</span><span v-if="thresholdState === 'ok'">未接近阈值</span><span v-else-if="thresholdState === 'approaching'">接近自动压缩阈值</span><span v-else-if="thresholdState === 'reached'">已达到自动压缩阈值</span><span v-else>超出模型窗口</span></div>
         <div v-if="usage.remainingTokens !== undefined" class="contextTokens"><span>{{ usage.estimated ? "剩余容量（估算）" : "剩余容量" }}</span><span>{{ usage.remainingTokens.toLocaleString() }} tok</span></div>
         <div v-if="usage.compactionThresholdTokens !== undefined" class="contextTokens"><span>自动压缩阈值（估算）</span><span>{{ usage.compactionThresholdTokens.toLocaleString() }} tok</span></div>
         <div v-if="nextModelDiffers" class="contextTokens"><span>下一操作模型</span><span>{{ selectedModelId }}</span></div>
@@ -44,13 +45,34 @@ import { computed } from "vue";
 import type { AgentContext, AgentStats } from "@toonflow/server/agent/types";
 import { touchScreen } from "@/lib/platform";
 
-const props = defineProps<{ usage?: AgentContext; stats?: AgentStats; contextWindow: number; disabled: boolean; selectedModelId?: string; selectedContextWindow?: number; compactionReduction?: { before: number; after: number } }>();
+const props = defineProps<{ usage?: AgentContext; stats?: AgentStats; contextWindow: number; disabled: boolean; selectedModelId?: string; selectedProviderId?: string; selectedContextWindow?: number; compactionReduction?: { before: number; after: number } }>();
 const visible = defineModel<boolean>("visible", { default: false });
 const contextPercent = computed(() => props.contextWindow > 0 ? (props.usage?.tokens ?? 0) / props.contextWindow * 100 : 0);
 // ACT: CTX-1.6 — aviso solo informativo: nunca inicia operaciones; las cifras mostradas vienen del backend.
-const nextModelDiffers = computed(() => !!props.selectedModelId && !!props.usage?.modelId && props.selectedModelId !== props.usage.modelId);
+const nextModelDiffers = computed(() => {
+  const usage = props.usage;
+  if (!usage?.modelId || !props.selectedModelId) return false;
+  // ACT: Gate G A3 — identidad completa (providerId + modelId): el mismo modelId en otro proveedor tambien difiere.
+  return props.selectedModelId !== usage.modelId
+    || (!!props.selectedProviderId && !!usage.providerId && props.selectedProviderId !== usage.providerId);
+});
 const capacityWarning = computed(() => (props.selectedContextWindow ?? 0) > 0 && props.usage?.tokens != null && props.usage.tokens > (props.selectedContextWindow ?? 0));
-const contextColor = computed(() => contextPercent.value >= 90 ? "var(--el-color-danger)" : contextPercent.value >= 75 ? "var(--el-color-warning)" : "var(--el-color-primary)");
+// ACT: Gate G A2 — proximidad segun el umbral efectivo del backend (sin reservas ni formulas nuevas en el frontend).
+const thresholdState = computed(() => {
+  const threshold = props.usage?.compactionThresholdTokens;
+  const tokens = props.usage?.tokens;
+  if (!threshold || threshold <= 0 || tokens == null) return undefined;
+  if (contextPercent.value > 100) return "exceeded";
+  const percent = tokens / threshold * 100;
+  return percent >= 100 ? "reached" : percent >= 75 ? "approaching" : "ok";
+});
+const contextColor = computed(() => thresholdState.value === "reached" || thresholdState.value === "exceeded"
+  ? "var(--el-color-danger)"
+  : thresholdState.value === "approaching"
+    ? "var(--el-color-warning)"
+    : thresholdState.value === "ok"
+      ? "var(--el-color-primary)"
+      : contextPercent.value >= 90 ? "var(--el-color-danger)" : contextPercent.value >= 75 ? "var(--el-color-warning)" : "var(--el-color-primary)");
 const inputTokens = computed(() => props.stats ? props.stats.tokens.input + props.stats.tokens.cacheRead + props.stats.tokens.cacheWrite : 0);
 </script>
 

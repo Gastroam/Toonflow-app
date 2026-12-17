@@ -4598,5 +4598,10 @@
   "下一操作模型": "Modelo para la siguiente operación",
   "所选模型窗口小于当前占用，请切换更大窗口的模型或先压缩": "La ventana del modelo seleccionado es menor que el uso actual; cambie a un modelo de ventana mayor o compacte primero",
   "当前占用已超过自动压缩阈值": "El uso actual supera el umbral de compactación automática",
-  "上次压缩": "Última compactación"
+  "上次压缩": "Última compactación",
+  "压缩状态": "Estado de compactación",
+  "未接近阈值": "Lejos del umbral",
+  "接近自动压缩阈值": "Cerca del umbral de compactación automática",
+  "已达到自动压缩阈值": "Umbral de compactación automática alcanzado",
+  "超出模型窗口": "Supera la ventana del modelo"
 }
