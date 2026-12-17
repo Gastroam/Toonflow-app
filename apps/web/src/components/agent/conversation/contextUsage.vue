@@ -13,8 +13,8 @@
       </el-button>
     </template>
     <div class="contextUsage">
-      <div class="contextHeader"><span>上下文用量</span><span class="contextHint">估算</span></div>
-      <template v-if="usage?.tokens != null">
+      <div class="contextHeader"><span>上下文用量</span><span v-if="usage?.estimated" class="contextHint">估算</span><span v-if="usage?.modelId" class="contextHint">{{ usage.modelId }}</span></div>
+      <template v-if="usage?.tokens != null && contextWindow > 0">
         <div class="contextTokens">
           <span>{{ usage.tokens.toLocaleString() }} / {{ contextWindow.toLocaleString() }} tok</span>
           <span>{{ contextPercent.toFixed(1) }}%</span>
@@ -40,7 +40,7 @@ import { touchScreen } from "@/lib/platform";
 
 const props = defineProps<{ usage?: AgentContext; stats?: AgentStats; contextWindow: number; disabled: boolean }>();
 const visible = defineModel<boolean>("visible", { default: false });
-const contextPercent = computed(() => (props.usage?.tokens ?? 0) / props.contextWindow * 100);
+const contextPercent = computed(() => props.contextWindow > 0 ? (props.usage?.tokens ?? 0) / props.contextWindow * 100 : 0);
 const contextColor = computed(() => contextPercent.value >= 90 ? "var(--el-color-danger)" : contextPercent.value >= 75 ? "var(--el-color-warning)" : "var(--el-color-primary)");
 const inputTokens = computed(() => props.stats ? props.stats.tokens.input + props.stats.tokens.cacheRead + props.stats.tokens.cacheWrite : 0);
 </script>

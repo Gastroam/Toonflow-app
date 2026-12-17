@@ -14,6 +14,8 @@ import { lockWorkspaceFiles, resolveWorkspacePath, writeWorkspaceFile } from "@/
 import { getReadableFileMimeType } from "@/lib/documentFormats";
 import { thinkingLevels } from "@/lib/modelReasoning";
 import { translateMessage } from "@/lib/i18n";
+import { modelGateway } from "@/utils/multiTenant/gateway";
+import { isEnabled as isMultiTenantEnabled } from "@/utils/multiTenant/mode";
 
 export const agentAttachmentsSchema = z
   .array(
@@ -627,6 +629,16 @@ export async function getAgentSession(cwd: string, path: string) {
       : context.model;
   const provider = providerSchema.safeParse(getConfiguredProviders().find((item) => item?.id === model?.provider));
   const configuredModel = provider.success ? provider.data.models.find((item) => item.id === model?.modelId) : undefined;
+  // ACT: CTX-1.5 — en modo multiinquilino el proveedor local no contiene las rutas publicadas; se resuelven las capacidades vigentes por el gateway (solo lectura de configuracion: sin inferencia, reservas ni llamadas pagadas) y cualquier fallo degrada a sin datos de contexto.
+  let contextWindow = active?.session?.model?.contextWindow ?? (configuredModel && model ? getModelLimits(model.provider, configuredModel).contextWindow : 0);
+  if (!contextWindow && model && isMultiTenantEnabled()) {
+    try {
+      const execution = await modelGateway.resolve("text", model.provider, model.modelId);
+      contextWindow = getModelLimits(execution.route.providerId, execution.upstream.model).contextWindow;
+    } catch {
+      contextWindow = 0;
+    }
+  }
   const subAgents = new Map<string, AgentSubAgent>();
   for (const entry of history.getEntries()) {
     if (entry.type !== "custom" || entry.customType !== "toonflowSubAgent") continue;
@@ -642,7 +654,7 @@ export async function getAgentSession(cwd: string, path: string) {
     goal: readAgentGoal(history, active),
     messages,
     stats: getAgentStats(history),
-    contextUsage: getAgentContext(history, active?.session?.model?.contextWindow ?? (configuredModel && model ? getModelLimits(model.provider, configuredModel).contextWindow : 0)),
+    contextUsage: getAgentContext(history, contextWindow, model ? { providerId: model.provider, modelId: model.modelId } : undefined),
     providerId: model?.provider,
     modelId: model?.modelId,
     thinkingLevel: reasoningSelection.success ? reasoningSelection.data.thinkingLevel ?? undefined : context.thinkingLevel,
@@ -695,7 +707,7 @@ export function getAgentStats(history: SessionManager, timing?: { outputTokens: 
   return { tokens, tokensPerSecond: decodeMs > 0 ? (outputTokens * 1000) / decodeMs : undefined };
 }
 
-export function getAgentContext(history: SessionManager, contextWindow = 0) {
+export function getAgentContext(history: SessionManager, contextWindow = 0, identity?: { providerId?: string; modelId?: string }) {
   if (contextWindow <= 0) return undefined;
   const branch = history.getBranch();
   const compactionIndex = branch.findLastIndex((entry) => entry.type === "compaction");
@@ -710,11 +722,17 @@ export function getAgentContext(history: SessionManager, contextWindow = 0) {
       Date.parse(entry.timestamp) >= (messages[usageIndex]?.timestamp ?? 0)
   );
   // ACT: 压缩后先按摘要与保留消息估算，首条新回复后再使用模型 usage。
+  const usageAnchored = Boolean(usage && usageIndex >= 0 && !deletedAfterReply);
   const tokens =
-    usage && usageIndex >= 0 && !deletedAfterReply
-      ? calculateContextTokens(usage) + messages.slice(usageIndex + 1).reduce((total, message) => total + estimateTokens(message), 0)
+    usageAnchored
+      ? calculateContextTokens(usage!) + messages.slice(usageIndex + 1).reduce((total, message) => total + estimateTokens(message), 0)
       : messages.reduce((total, message) => total + estimateTokens(message), 0);
-  return { tokens, contextWindow, percent: (tokens / contextWindow) * 100 };
+  return {
+    tokens, contextWindow, percent: (tokens / contextWindow) * 100,
+    ...(identity?.providerId ? { providerId: identity.providerId } : {}),
+    ...(identity?.modelId ? { modelId: identity.modelId } : {}),
+    estimated: !usageAnchored,
+  };
 }
 
 // ACT: CTX-1.3a — una compactacion completada no siempre deja una conversacion lista para continuar con el modelo objetivo (p. ej. un mensaje reciente retenido que excede la ventana); el llamador debe distinguir ambos estados.

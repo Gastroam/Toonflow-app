@@ -51,7 +51,7 @@ export type AgentStats = {
   tokensPerSecond?: number;
 };
 
-export type AgentContext = { tokens: number | null; contextWindow: number; percent: number | null };
+export type AgentContext = { tokens: number | null; contextWindow: number; percent: number | null; providerId?: string; modelId?: string; estimated?: boolean };
 
 export type AgentQueuedMessage = { id: string; content: string };
 export type AgentMessageDelivery = { mode: "steer" | "followUp"; taskMessageId: string };

@@ -289,6 +289,8 @@ export async function run(
     }, peerMessage?.id);
     active.forgetQueuedMessage = delivery.forgetQueuedMessage;
     active.session = session;
+    // ACT: CTX-1.5 — las estadisticas emitidas durante la operacion pertenecen al modelo de esta sesion (el seleccionado para esta operacion), no al persistido historico.
+    const contextUsageNow = () => getAgentContext(history, session.model?.contextWindow, { providerId: session.model?.provider, modelId: session.model?.id });
 
     const streamFunction = session.agent.streamFunction;
     session.agent.streamFunction = async (model, context, options) => {
@@ -505,7 +507,7 @@ export async function run(
       }
       if (event.type === "message_end" || event.type === "compaction_end") {
         // ACT: SDK 先通知监听器再保存消息，等本次同步落盘后按消息边界更新，避免逐 token 扫描历史。
-        queueMicrotask(() => send({ type: "stats", stats: getAgentStats(history, timing), contextUsage: getAgentContext(history, session.model?.contextWindow) }));
+        queueMicrotask(() => send({ type: "stats", stats: getAgentStats(history, timing), contextUsage: contextUsageNow() }));
       }
     });
     const abort = () => {
@@ -535,7 +537,7 @@ export async function run(
         send({ type: "plan", plan: readAgentPlan(history) });
         send({ type: "goal", goal: readAgentGoal(history, active) });
       }
-      send({ type: "stats", stats: getAgentStats(history), contextUsage: getAgentContext(history, session.model?.contextWindow) });
+      send({ type: "stats", stats: getAgentStats(history), contextUsage: contextUsageNow() });
       if (operation === "compact") {
         try {
           await session.compact(prompt.trim() || undefined);
@@ -608,7 +610,7 @@ export async function run(
         }
         // ACT: 只记录有首个内容增量的生成耗时，旧历史和未计时输出不参与速度统计。
         if (timing.decodeMs > 0) history.appendCustomEntry("toonflowTiming", timing);
-        send({ type: "stats", stats: getAgentStats(history), contextUsage: getAgentContext(history, session.model?.contextWindow) });
+        send({ type: "stats", stats: getAgentStats(history), contextUsage: contextUsageNow() });
         if (parentFile && child) {
           const entry = history.getBranch().findLast(entry => entry.type === "message" && entry.message.role === "assistant");
           const last = entry?.type === "message" ? entry.message : undefined;
