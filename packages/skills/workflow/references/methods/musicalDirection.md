@@ -82,3 +82,7 @@ La dirección musical atraviesa S0–S7 sin fase propia: esbozo de identidad en 
 **Silencio narrativo**: el silencio pleno es un recurso de primer orden (impacto, duelo, revelación). Se escribe en la Cue Sheet como entrada intencional con duración; un hueco de audio no planificado es un defecto, un silencio escrito es dirección.
 
 **Dinámica y mezcla**: la música explicativa/dramática respira en rango estrecho para no pelear con la voz; los picos (golpe, revelación) se reservan a los momentos que los justifican. Loudness según destino (lo fija S0), verificado sobre el archivo final en S7.
+
+## Referencias musicales del usuario (breve)
+
+Las composiciones y cues que el usuario asignó en el canvas o en la Cue Sheet adoptada mandan sobre cualquier recomendación de este método: se reutilizan tal cual (registrar el uso, no regenerar) y solo se genera lo que la Cue Sheet autoriza. Política canónica: `assetDesign.md` §«Soberanía de referencias del usuario».

@@ -67,6 +67,10 @@ El nombre, tras quitar espacios al inicio y al final, debe tener 1–120 caracte
 
 El ID del lienzo se asocia al nombre de archivo; tras renombrar, vuelve a leer para obtener el ID. Renombrar un lienzo no activo no lo activa. Tras crear o cambiar de lienzo con las herramientas anteriores, las llamadas siguientes de esta ronda actúan sobre el nuevo lienzo activo.
 
+## Referencias del usuario en el canvas
+
+Los nodos y conexiones que el usuario dejó en el canvas son referencias creativas con alcance propio: antes de generar o modificar contenido dependiente de ellas, lee los nodos relevantes y sus conexiones, distingue referencias activas/alternativas/candidatas/históricas y su responsabilidad (identidad, estilo, voz…), y adapta las recomendaciones de las skills a ese material — nunca al revés. Política canónica: `workflow/references/methods/assetDesign.md` §«Soberanía de referencias del usuario». Conservar conexiones y orden al generar; no editar el JSON del canvas.
+
 ## Nodos y conexiones
 
 | Herramienta | Parámetro | Comportamiento y retorno |

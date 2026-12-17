@@ -18,7 +18,7 @@ Tercera referencia técnica original. La sincronía se alimenta del TimingDocume
 ## 3. Subtítulos sincronizados y karaoke
 
 - Subtítulo por cue desde el TimingDocument: texto de las palabras cuyo intervalo cae en la ventana del cue; cambio de hablante visible si hay segmentos.
-- Realce palabra a palabra (karaoke) solo con tiempos verificados por palabra: activar por comparación frame ≥ round(word.start × fps) y cerrar en word.end. Sin evidencia por palabra, realce por frase.
+- Realce palabra a palabra (karaoke) solo con tiempos verificados por palabra: activar por comparación frame ≥ round(word.startSeconds × fps) y cerrar en word.endSeconds (campos canónicos del TimingDocument). Sin evidencia por palabra, realce por frase.
 - El subtítulo quemado y el fichero SRT/VTT exportado nacen de la misma evidencia: nunca dos transcripciones distintas conviviendo.
 
 ## 4. Disparos por palabra en la práctica

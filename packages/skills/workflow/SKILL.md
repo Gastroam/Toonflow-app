@@ -106,6 +106,10 @@ Todo el repositorio comparte un mismo nombre de fases; las secciones 6 y 7 de ca
 | S6 | Sonido y subtítulos: Music Cue Sheet ejecutada (tiempos, capas, reutilización, silencios), mezcla y efectos, música y subtítulos; la locución autorizada puede adelantarse para sincronizar S4–S5 |
 | S7 | Aceptación y entrega: pasar la lista del SOP punto por punto, entrega de varias versiones |
 
+## Soberanía de referencias del usuario
+
+Las referencias que el usuario indicó en los nodos del canvas mandan sobre cualquier recomendación de skill: primero lee conexiones, responsabilidades y alcance de cada referencia, y adapta la metodología a ese material (política canónica en `references/methods/assetDesign.md`, §«Soberanía de referencias del usuario»; fundamento en el Charter §13). Una selección en el canvas no autoriza gasto.
+
 ## No hagas sondeos
 
 **En ningún caso hagas sondeos proactivos.** Un sondeo es leer cada cierto tiempo el lienzo, los nodos o el estado de la tarea para ver si ya se generó; cada lectura es una llamada al modelo y consume cómputo por nada.

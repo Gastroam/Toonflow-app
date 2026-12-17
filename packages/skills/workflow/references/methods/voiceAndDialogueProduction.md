@@ -41,3 +41,7 @@ Modelo de efectos del Audio Generation Node (`eleven_text_to_sound_v3`, modelo p
 **Diálogo dramático**: cada intervención persigue un objetivo sobre el otro (convencer, desviar, probar, callar); subtexto en el texto, interpretación en los parámetros. Si una línea no cambia ni la relación ni la información, es relleno sonoro: se corta.
 
 **Inteligibilidad como criterio de aceptación**: en la mezcla de S6 la voz manda; música y efectos ceden en las palabras clave (ducking declarado en la Cue Sheet). Se verifica escuchando la mezcla en el destino real (móvil incluido), no solo en monitores. Ninguna mejora estética justifica perder una palabra de la cadena causal.
+
+## Referencias del usuario en audio (breve)
+
+Las grabaciones, perfiles de voz, músicas y efectos que el usuario conectó o asignó en el canvas son sus referencias creativas: se reutilizan y se preservan las decisiones de la Cue Sheet; no se sustituyen por generación nueva sin autorización. La política canónica completa vive en `assetDesign.md` §«Soberanía de referencias del usuario».

@@ -27,6 +27,10 @@ Versión propia del estudio (REM-2b). Es una **metodología creativa especializa
 
 Prohibido: sucesión de tarjetas desconectadas, texto decorativo sin función, animaciones que no explican nada, cambios de plano arbitrarios, sacrificar precisión por espectacularidad. Toda simulación se declara **ilustrativa** o **validada**: la ilustrativa simplifica y se dice; jamás se presenta una simplificación como medición.
 
+**Requisitos firmes** (no negociables ni por estética): rigor científico, coherencia causal, honestidad de evidencia, integridad de activos adoptados, respeto a las referencias del usuario (soberanía: ver «Reglas de ejecución») y autorizaciones operativas.
+
+**Recomendaciones adaptables** (valen cuando sirven a esta pieza; el usuario y el fenómeno pueden apartarlas): elemento héroe y su viaje, pull-out final, modelo visual único, revelación progresiva, tipografía cinética, una-sola-forma, número de focos simultáneos, cantidad de rótulos, sincronización exacta palabra→acción, duración de cada clip, ritmo editorial y estrategia de cámara. Se admiten varias preguntas subordinadas, modelos visuales complementarios y estrategias narrativas distintas en una misma producción; ninguna estética genérica se impone a todas las piezas.
+
 ## Técnicas visuales (elegir por fenómeno, nunca por obligación)
 
 La selección se justifica en S1/S4 según fenómeno, narrativa, audiencia y formato. Ninguna es requisito universal:
@@ -60,6 +64,7 @@ Detalle operativo de cada técnica (cuándo usarla, cómo construirla con Remoti
 - Nada se afirma generado/sincronizado/exportado sin comprobarlo (duración medida, hash, timing verificado).
 - Reutilizar resultados válidos y adoptados antes que regenerar; una corrección localiza el clip afectado y no invalida el resto.
 - Donde no haya capacidad real (proveedor no configurado, evidencia de timing ausente), se declara y se detiene: no se sustituye en silencio ni se inventa sincronía.
+- **Soberanía de referencias**: las referencias creativas que el usuario conectó/asignó en el canvas prevalecen sobre las técnicas y defaults de esta skill (política canónica en `workflow/references/methods/assetDesign.md`). Si una referencia del usuario fija el lenguaje visual (p. ej. corte en sección en vez de viaje del héroe), se produce con ese lenguaje; la técnica de esta skill se adapta o cede, y la discrepancia con evidencia factual se señala sin corregir en silencio.
 
 ## Navegación
 

@@ -17,12 +17,12 @@ La sincronía es el contrato central del género: la imagen cambia **cuando la v
 Diseño en S4, por clip:
 
 1. Cada clip declara sus disparos: palabra o intervalo → acción visual (aparece el elemento, cambia el estado, entra la etiqueta, se mueve la cámara).
-2. En Remotion, el disparo se implementa comparando el frame actual con el tiempo de la palabra (`word.start` → frame = round(start × fps)); la acción usa easing/springs con el tiempo de palabra como origen, no el inicio del clip.
+2. En Remotion, el disparo se implementa comparando el frame actual con el tiempo de la palabra usando los campos canónicos del TimingDocument: `word.startSeconds` → frame = round(startSeconds × fps), y el fin en `word.endSeconds`. La acción usa easing/springs con ese origen, no el inicio del clip. Los tiempos distinguen: **tiempo de origen** (posición en el audio adoptado, lo que guarda el documento), **tiempo local de composición** (origen menos el inicio del tramo que cubre el clip) y **tiempo global de secuencia** (origen más el offset del clip en el montaje). Los `characters` del documento tienen sus propios `startSeconds`/`endSeconds`.
 3. Localización global→local: el clip conoce su offset en la narración global; los tiempos del documento se convierten a tiempo local del clip (recorte por ventana cuando el clip cubre un tramo). La conversión se verifica en el render (la palabra cae en el frame esperado ±1 plano en la revisión de frames).
 
-## 4. Fonemas y micro-sincronía
+## 4. Caracteres, fonemas, visemas y micro-sincronía
 
-Solo cuando existe evidencia fonética real (caracteres con tiempos del proveedor): animación labial mínima, karaoke palabra a palabra o resaltado silábico. Sin esa evidencia no se fabrica micro-sincronía; el resaltado por palabra con tiempos verificados ya es el nivel por defecto suficiente para subtítulo animado.
+Los `characters` con timestamps de un proveedor son **tiempos por carácter**, no evidencia fonética: no prueban qué fonema suena ni qué visema corresponde, y jamás se presentan como sincronía labial. La sincronización labial solo se promete con datos fonéticos/visémicos apropiados (p. ej. alineación fonética real o rig de boca del activo); sin ellos, el nivel honesto es resaltado por palabra con tiempos verificados — suficiente para subtítulo animado y para disparos de animación, insuficiente y no anunciado para labios.
 
 ## 5. Subtítulos
 
