@@ -292,7 +292,7 @@ export interface NativeExecJobView {
 }
 
 export interface NativeExecContext {
-  discover(): Promise<{ enabled: boolean; mode: string; tools: { name: string; path?: string; version?: string; usableInNativeWorkspace?: boolean }[]; isolation?: string }>;
+  discover(): Promise<{ enabled: boolean; mode: string; tools: { name: string; path?: string; version?: string; usableInNativeWorkspace?: boolean; visibleInNativeWorkspace?: boolean; authorized?: boolean }[]; isolation?: string; isolationUsable?: boolean }>;
   run(request: NativeExecRequest, signal?: AbortSignal): Promise<{ job: NativeExecJobView; stdoutTail: string; stderrTail: string }>;
   start(request: NativeExecRequest): Promise<NativeExecJobView>;
   status(jobId: string): Promise<{ job: NativeExecJobView; stdoutTail: string; stderrTail: string }>;
@@ -338,7 +338,7 @@ export interface RemotionProjectManifest {
 }
 
 export interface RemotionContext {
-  discover(): Promise<{ nodePath?: string; nodeVersion?: string; remotionVersion: string; isolation?: string; tools: { name: string; path?: string; version?: string; usableInNativeWorkspace?: boolean }[] }>;
+  discover(): Promise<{ nodePath?: string; nodeVersion?: string; remotionVersion: string; isolation?: string; isolationUsable?: boolean; readyToRender: boolean; blockers: string[]; projectsWithoutDependencies?: string[]; tools: { name: string; path?: string; version?: string; usableInNativeWorkspace?: boolean; visibleInNativeWorkspace?: boolean; authorized?: boolean }[] }>;
   createProject(request: { id?: string; name?: string }): Promise<RemotionProjectManifest>;
   listProjects(): Promise<{ id: string; name: string; clips: number }[]>;
   getProject(projectId: string): Promise<RemotionProjectManifest & { revision: string; studioRunning?: boolean }>;

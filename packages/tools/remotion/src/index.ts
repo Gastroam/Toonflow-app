@@ -23,6 +23,7 @@ const plugin: ToolPlugin = {
       "组合边界：Remotion clip、Omni/Veo clip 与导入视频是可互换的生产单元；组装只切拼接不重生成。音频后期归 Soundtrack，避免 Remotion 内嵌音频与后期音轨重复。",
       "修订：改一个 clip 只重渲染该 clip；改共享组件后用 remotionGetProject 的 revision 变化识别受影响 clip 并标记旧输出过期，不要静默认删已采用输出。全局时间轴映射到 clip 本地时用全局帧偏移/props，不要假设本地边界即叙事边界。",
       "不要在 ToonFlow 界面上下文执行组合代码；所有执行都在 NEX-1 授权的本地运行时内。缺依赖时用 nativeRun 安装（需所有者授权网络），不要改用全局安装。",
+      "Readiness primero: si remotionDiscover devuelve readyToRender=false, detente y reporta los blockers al propietario ANTES de crear el proyecto o registrar clips; no construyas la producción completa para descubrir después que no puede renderizar, y no reintentes renders denegados.",
     ];
     return [{
       name: "remotionDiscover",

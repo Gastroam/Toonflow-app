@@ -122,7 +122,7 @@ class NativeExecutionManager {
   private jobs = new Map<string, NativeExecJobView>();
   private running = new Map<string, RunningJob>();
   private loaded = false;
-  private discoveryCache: { at: number; tools: { name: string; path?: string; version?: string; usableInNativeWorkspace?: boolean }[] } | undefined;
+  private discoveryCache: { at: number; tools: { name: string; path?: string; version?: string; usableInNativeWorkspace?: boolean; visibleInNativeWorkspace?: boolean; authorized?: boolean }[] } | undefined;
   private bwrapProbe = new Map<string, { path: string; usable: boolean; error?: string }>();
   private persistQueue: Promise<void> = Promise.resolve();
   private shutdownHooked = false;
@@ -710,14 +710,18 @@ class NativeExecutionManager {
     return { stdoutTail: text, stderrTail: "" };
   }
 
+  private classifyForDiscovery(workspaceReal: string | undefined, realPath: string): ExecutableKind {
+    return workspaceReal ? this.classifyExecutable(workspaceReal, realPath) : (systemToolDirs.some(dir => dirname(realPath) === dir) ? "system" : "external");
+  }
+
   private usableInNative(policy: NativeExecutionPolicy, workspaceReal: string | undefined, realPath: string | undefined): boolean {
     if (!realPath) return false;
-    const kind = workspaceReal ? this.classifyExecutable(workspaceReal, realPath) : (systemToolDirs.some(dir => dirname(realPath) === dir) ? "system" : "external");
+    const kind = this.classifyForDiscovery(workspaceReal, realPath);
     if (kind === "system" || kind === "project") return true;
     return policy.additionalBinds.some(bind => isWithin(bind, realPath) || realPath === bind);
   }
 
-  async discover(workspace?: string): Promise<{ enabled: boolean; mode: string; tools: { name: string; path?: string; version?: string; usableInNativeWorkspace?: boolean }[]; isolation: string }> {
+  async discover(workspace?: string): Promise<{ enabled: boolean; mode: string; tools: { name: string; path?: string; version?: string; usableInNativeWorkspace?: boolean; visibleInNativeWorkspace?: boolean; authorized?: boolean }[]; isolation: string; isolationUsable: boolean }> {
     await this.ensureLoaded();
     const policy = readNativeExecutionPolicy();
     let workspaceReal: string | undefined;
@@ -725,7 +729,7 @@ class NativeExecutionManager {
     const probe = await this.probeBwrap(workspaceReal ?? this.dataDirectory, policy);
     const isolation = !probe ? "bubblewrap 未安装" : probe.usable ? `bubblewrap 可用 (${probe.path})` : `bubblewrap 不可用: ${probe.error ?? "探活失败"}`;
     if (this.discoveryCache && Date.now() - this.discoveryCache.at < 60_000 && !workspace) {
-      return { enabled: policy.enabled, mode: policy.defaultMode, tools: this.discoveryCache.tools, isolation };
+      return { enabled: policy.enabled, mode: policy.defaultMode, tools: this.discoveryCache.tools, isolation, isolationUsable: probe?.usable ?? false };
     }
     const home = homedir();
     const candidates: Record<string, string[]> = {
@@ -741,13 +745,22 @@ class NativeExecutionManager {
       git: ["/usr/bin/git", "/usr/local/bin/git"],
     };
     const pathDirs = (process.env.PATH || "").split(":").filter(Boolean);
-    const tools: { name: string; path?: string; version?: string; usableInNativeWorkspace?: boolean }[] = [];
+    // ACT: Node instalado vía nvm vive bajo HOME (fuera del boundary por defecto);
+    // el discovery debe encontrarlo para poder reportarlo como instalado-pero-no-visible
+    // en vez de «no encontrado». Las versiones nvm se prueban tras PATH.
+    let nvmNodeGuesses: string[] = [];
+    try {
+      const versions = (await readdir(join(home, ".nvm", "versions", "node"))).sort().reverse();
+      nvmNodeGuesses = versions.map(version => join(home, ".nvm", "versions", "node", version, "bin", "node"));
+    } catch { /* nvm no presente */ }
+    const tools: { name: string; path?: string; version?: string; usableInNativeWorkspace?: boolean; visibleInNativeWorkspace?: boolean; authorized?: boolean }[] = [];
     for (const [name, guesses] of Object.entries(candidates)) {
       let found: string | undefined;
-      for (const candidate of [...guesses, ...pathDirs.map(dir => join(dir, name))]) {
+      const allGuesses = [...guesses, ...pathDirs.map(dir => join(dir, name)), ...(name === "node" ? nvmNodeGuesses : [])];
+      for (const candidate of allGuesses) {
         try { await access(candidate, constants.X_OK); found = candidate; break; } catch { /* siguiente */ }
       }
-      if (!found) { tools.push({ name, usableInNativeWorkspace: false }); continue; }
+      if (!found) { tools.push({ name, usableInNativeWorkspace: false, visibleInNativeWorkspace: false, authorized: false }); continue; }
       let realFound = found;
       try { realFound = await realpath(found); } catch { /* usa la ruta tal cual */ }
       const version = await new Promise<string | undefined>(resolvePromise => {
@@ -762,10 +775,15 @@ class NativeExecutionManager {
         child.on("error", () => { clearTimeout(timer); resolvePromise(undefined); });
         child.on("close", () => { clearTimeout(timer); resolvePromise(pick()); });
       });
-      tools.push({ name, path: found, version, usableInNativeWorkspace: this.usableInNative(policy, workspaceReal, realFound) });
+      const kind = this.classifyForDiscovery(workspaceReal, realFound);
+      const visible = this.usableInNative(policy, workspaceReal, realFound);
+      tools.push({
+        name, path: found, version, usableInNativeWorkspace: visible, visibleInNativeWorkspace: visible,
+        authorized: await this.executableAuthorized(policy, workspace ?? "", { path: realFound, kind }),
+      });
     }
     if (!workspace) this.discoveryCache = { at: Date.now(), tools };
-    return { enabled: policy.enabled, mode: policy.defaultMode, tools, isolation };
+    return { enabled: policy.enabled, mode: policy.defaultMode, tools, isolation, isolationUsable: probe?.usable ?? false };
   }
 
   private async prepare(workspace: string, request: NativeExecRequest, signal?: AbortSignal): Promise<{ policy: NativeExecutionPolicy; job: NativeExecJobView }> {

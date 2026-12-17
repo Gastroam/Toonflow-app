@@ -3,7 +3,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { z } from "zod";
 import { access, mkdir, readdir, readFile, realpath, rm, stat, writeAtomic, writeFile } from "@toonflow/file";
-import { createNativeExecContext, getNativeExecutionManager } from "@/utils/nativeExecution/manager";
+import { createNativeExecContext, getNativeExecutionManager, readNativeExecutionPolicy } from "@/utils/nativeExecution/manager";
 import { isWithin } from "@/utils/workspace/files";
 import type {
   NativeExecJobView, NativeExecMode, RemotionClipEntry, RemotionContext, RemotionProjectManifest,
@@ -374,8 +374,23 @@ class RemotionManager {
     const manifest = await this.readManifest(projectId);
     const clip = manifest.clips.find(entry => entry.id === clipId);
     if (!clip) throw new Error(`Composición no encontrada en ${projectId}: ${clipId}`);
-    await this.syncRoot(projectId);
+    // ACT (corrección operativa): preflight de readiness ANTES de sincronizar el
+    // Root o tocar el manifiesto. Un render denegado no crea job, no muta
+    // production.json y devuelve UN error accionable recuperable.
+    const readiness = await this.context().discover();
+    if (!readiness.nodePath) throw new Error("Node.js no encontrado en el host (nativeEnvironment); instálalo o autoriza su ruta");
+    const effectiveMode = options.mode ?? readNativeExecutionPolicy().defaultMode;
+    if (effectiveMode !== "trustedHost") {
+      const nodeBlocker = readiness.blockers.find(blocker => blocker.startsWith("Node.js"));
+      if (nodeBlocker) throw new Error(`Render no iniciado: ${nodeBlocker}`);
+      if (readiness.isolationUsable === false) {
+        throw new Error(`Render no iniciado: ${readiness.blockers.find(blocker => blocker.startsWith("El aislamiento")) ?? "aislamiento Native Workspace no disponible"}`);
+      }
+    }
     const dir = await this.projectDir(projectId);
+    try { await access(join(dir, "node_modules", ".bin", "remotion"), constants.X_OK); }
+    catch { throw new Error(`Dependencias de Remotion no instaladas en el proyecto ${projectId}: instálalas con nativeRun (autorización de red del propietario) antes de renderizar`); }
+    await this.syncRoot(projectId);
     const revision = await this.revision(projectId);
     const kind = options.kind ?? "media";
     const extension = kind === "still" ? "png" : "mp4";
@@ -392,8 +407,7 @@ class RemotionManager {
     const identity = await this.renderIdentity(projectId, clipId, revision, kind, effectiveProps, options);
     const outputPath = options.outputPath ?? join("remotion", projectId, "renders", `${clipId}-${identity.slice(0, 12)}${kind === "still" ? `-f${options.frame ?? 0}` : ""}.${extension}`);
     if (!isWithin(this.workspace, resolve(this.workspace, outputPath))) throw new Error(`outputPath fuera del workspace: ${outputPath}`);
-    const nodePath = await this.findTool("node");
-    if (!nodePath) throw new Error("Node.js no encontrado en el host (nativeEnvironment); instálalo o autoriza su ruta");
+    const nodePath = readiness.nodePath;
     const scriptArgs = [
       join(dir, "scripts", "render.mjs"),
       "--project", dir,
@@ -734,11 +748,36 @@ class RemotionManager {
         const ctx = createNativeExecContext(this.workspace, true);
         const discovered = await ctx.discover();
         const node = discovered.tools.find(tool => tool.name === "node");
+        const blockers: string[] = [];
+        if (!node?.path) {
+          blockers.push("Node.js no encontrado en el host: instálalo o revisa nativeEnvironment antes de construir la producción");
+        } else if (!node.visibleInNativeWorkspace && node.path) {
+          const nodeReal = await realpath(node.path).catch(() => node.path as string);
+          blockers.push(`Node.js instalado (${nodeReal}) pero NO visible dentro del Native Workspace: el propietario debe añadir su directorio (${dirname(nodeReal)}) a additionalBinds y su ruta exacta a trustedExecutables en Ajustes > Ejecución nativa; no hace falta exponer todo HOME ni usar Trusted Host`);
+        } else if (!node.authorized) {
+          blockers.push(`Node.js visible (${node.path}) pero sin autorización de ejecución: añade su ruta exacta a trustedExecutables en Ajustes > Ejecución nativa`);
+        }
+        if (discovered.isolationUsable === false) {
+          blockers.push(`El aislamiento Native Workspace no está disponible en este host (${discovered.isolation ?? "bubblewrap no utilizable"}): sin aislamiento real no se renderiza; corrige bubblewrap/user namespaces en el sistema — Trusted Host no se activa automáticamente`);
+        }
+        const projectsWithoutDependencies: string[] = [];
+        for (const project of await this.listProjects()) {
+          try {
+            await access(join(await this.projectDir(project.id), "node_modules", ".bin", "remotion"), constants.X_OK);
+          } catch { projectsWithoutDependencies.push(project.id); }
+        }
+        if (projectsWithoutDependencies.length) {
+          blockers.push(`Dependencias de Remotion no instaladas en: ${projectsWithoutDependencies.join(", ")} (instálalas en el proyecto con nativeRun y autorización de red del propietario; el navegador de Chromium se obtiene con las dependencias)`);
+        }
         return {
           nodePath: node?.path,
           nodeVersion: node?.version,
           remotionVersion: REMOTION_VERSION,
           isolation: discovered.isolation,
+          isolationUsable: discovered.isolationUsable ?? false,
+          readyToRender: blockers.length === 0,
+          blockers,
+          projectsWithoutDependencies,
           tools: discovered.tools,
         };
       },
