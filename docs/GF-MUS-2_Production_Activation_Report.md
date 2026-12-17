@@ -1,7 +1,7 @@
 # GF-MUS-2 — Flow Music Production Activation & Acceptance
 
 > Rama `feature/gf-mus-2-production-activation` desde `origin/master` `25351c84` (CTX-2 fusionado; verificada por `git fetch`: CTX-2 `47ef00c4` es ancestro del merge).
-> Sin publicar, sin empaquetar, sin sustituir la instalación activa de gflow 0.118.0 ni la de escritorio. Sin login real, sin red de generación y sin consumo en esta fase salvo el piloto D, pendiente de autorización.
+> Sin publicar, sin empaquetar, sin sustituir la instalación activa de gflow 0.118.0 ni la de escritorio. El piloto D se ejecutó con autorización expresa (login manual del propietario, un envío); su cargo quedó sin confirmar (ver §D).
 
 ## A. Entorno integrado ✔
 
@@ -20,13 +20,19 @@ Defecto MUS-B.1 cerrado en la función común de contabilidad: la ruta `status=e
 
 Evidencia offline (MCP falso en `/tmp`, cero red): igualdad 5=5 ⇒ `charged-error` recuperable; discrepancia 7≠5 ⇒ `pending-reconciliation`, manifest íntegro en disco, resume bloqueado con 0 llamadas nuevas; sobre-cap 10>5 en error ⇒ resume bloqueado por cap. `typecheck` raíz ✔, `build` raíz ✔, `git diff --check` ✔.
 
-## D. Piloto de producción — PENDIENTE DE AUTORIZACIÓN
+## D. Piloto de producción — EJECUTADO, CARGO SIN CONFIRMAR
 
-No ejecutado. Requiere, en este orden: (1) aceptación expresa del riesgo de acceso del §B por el propietario; (2) login manual del propietario en el perfil musical independiente (`musicHome`/`musicProfile` nuevos) y saldo ≥5; (3) configuración del propietario en ToonFlow (`musicCommand` absoluto al candidato, consentimiento de clips públicos) y `TOONFLOW_GFLOW_MUSIC_AUTHORIZED=1` solo para la ventana; (4) una composición instrumental de 30 s, cap 5, sin regeneraciones. El cap es presupuesto estimado, no garantía del cargo final del proveedor. Protocolo completo en `docs/GF-MUS-2_Pilot_Protocol.md`.
+Autorizado expresamente por el propietario (aceptación del riesgo del §B y consumo acotado), con login **manual** del propietario en el perfil musical independiente (`~/Desktop/ToonFlow-LATAM/gflow-music-home`, perfil `toonflow-music`; sesión presente localmente, cookies verificadas sin sondear el servicio). Se ejecutó **una** generación por la pipeline real de tareas (task `f6026811e5a949cf9eef60a26ce1e8f7`), sin reintentos:
+
+- Pre-chequeo de readiness `authUnknown` ✔; dry-run real con estimación exactamente 5 ⇒ único envío autorizado por el gate.
+- **Resultado técnico: la composición se generó.** MP3 de 480 621 bytes, `requested_seconds=30`, `delivered_seconds=30` (ffprobe propio: 30,024 s), manifest `status=made`, `source=flow-music`, SHA-256 `df1c46b0…020f` coincidente entre archivo, manifest y checkpoint. Prompt instrumental sin referencias privadas.
+- **Contabilidad: `unknown-cost` (409).** El manifest real de Flow Music trae `cost: null` y `last_run_spent: 0`, así que el cargo no pudo confirmarse desde manifest/reply; el checkpoint conserva `estimatedCost=5`, `spent=null`, `costKnown=false`. El propietario **no pudo verificar el saldo** en el momento del cierre, así que el estado correcto sigue siendo *pendiente de reconciliación manual*: no se presentó como éxito, no se importó al canvas y no se auto-recuperará.
+- Evidencia persistida fuera del repo: `~/Desktop/ToonFlow-LATAM/gfmus2-pilot-evidence/` (`music.mp3`, `manifest.json` con URL pública no reproducida en este informe, `task-checkpoint.json`). La reproducción en canvas queda pendiente de la reconciliación/GF-MUS-3; la integridad y duración del archivo sí están verificadas (ffprobe + SHA).
+- **Hallazgo para GF-MUS-3**: si el manifest real de Flow Music no registra coste (observado una vez: `cost=null`), la ruta de éxito MUS-B.1 es inalcanzable tal cual está diseñada — toda generación real caería en `unknown-cost`. GF-MUS-3 debe decidir la política (aceptar el gasto reportado por MCP cuando el manifest no trae coste pero estimación/reply coinciden y caben en el cap, o reconciliación manual explícita del propietario) antes de declarar la capacidad permanente. No se ha relajado ningún control en esta fase.
 
 ## E. Regresión audiovisual ✔ (offline)
 
-El diff de C toca solo `apps/server/src/utils/media/googleFlow.ts` (contabilidad musical). Catálogo del proveedor intacto: Nano Banana 2/2 Lite/3 (imagen, texto/singleImage/multiReference), Veo 3.1 Lite (+Low Priority) y Omni 1.2 Flash (vídeo, mismos modos `imageReference:3`/`:7` y duraciones/resoluciones), TTS sin cambios (proveedores separados), CTX-2 fusionado sin tocar. Build raíz en verde. La reapertura de proyecto con activo musical real queda ligada al piloto D (aún no existe activo real).
+El diff de C toca solo `apps/server/src/utils/media/googleFlow.ts` (contabilidad musical). Catálogo del proveedor intacto: Nano Banana 2/2 Lite/3 (imagen, texto/singleImage/multiReference), Veo 3.1 Lite (+Low Priority) y Omni 1.2 Flash (vídeo, mismos modos `imageReference:3`/`:7` y duraciones/resoluciones), TTS sin cambios (proveedores separados), CTX-2 fusionado sin tocar. Build raíz en verde. La reapertura de proyecto importando el activo al canvas queda ligada a la reconciliación del piloto D (el MP3 existe y es válido, pero al quedar `unknown-cost` no se importó).
 
 ## F. Preparación de workflows ✔ (condicional)
 
@@ -35,4 +41,4 @@ El diff de C toca solo `apps/server/src/utils/media/googleFlow.ts` (contabilidad
 ## Estado
 
 - Candidato integrado: ToonFlow `25351c84` + `0f4a6459` (C) + esta preparación; gflow reconciliado `7c9e04f2…` sin modificar; instalación global 0.118.0 intacta.
-- Detenido en la puerta D para decisión del propietario. GF-MUS-3 recomendado: capacidad musical permanente en producción (configuración guiada, readiness en canvas y consumo reconciliado visible) una vez aceptado el piloto.
+- Piloto D ejecutado y cerrado como `unknown-cost` pendiente de reconciliación manual cuando el propietario pueda verificar su saldo; sin reintentos ni recuperación automática. GF-MUS-3 recomendado: decidir la política de coste ante manifests sin `cost` (ver §D), capacidad musical permanente en producción (configuración guiada, readiness en canvas y consumo reconciliado visible) e importación/reapertura del activo ya generado.
