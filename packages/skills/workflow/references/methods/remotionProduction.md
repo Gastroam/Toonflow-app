@@ -56,7 +56,7 @@ El agente elige la vía por necesidad creativa y capacidad real disponible — n
 | Motion graphics | Programática | — |
 | Visualización de datos | Programática (datos = props del clip) | — |
 | Previsualización cinematográfica | TrumanMap (geografía/blocking/cámaras) | Es previz, no entrega: no se adopta como resultado final; sus encuadres alimentan storyboards y referencias generativas |
-| Ilustración animada / narrativa con imágenes | Basada en imágenes (Still-to-Film) o programática por capas | Movimiento interno real o se declara still-to-fade honesto; nunca zoom como sustituto |
+| Ilustración animada / narrativa con imágenes | Basada en imágenes (Still-to-Film) o programática por capas | Movimiento interno cuando la intención lo justifique, o cámara exclusiva / quietud intencional declaradas; nunca zoom como sustituto encubierto |
 | Híbridas | Mezcla explícita por clip en S4 | Cada clip declara su vía en el storyboard |
 
 Reglas: ningún clip tiene duración fija obligatoria (los ~5–6 s de S4 son un valor creativo de partida); toda producción puede ser completamente local, completamente generativa o híbrida; la selección se registra en S0/S4 y se respeta en S5 sin re-decidir por clip en silencio.

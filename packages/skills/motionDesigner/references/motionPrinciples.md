@@ -49,7 +49,7 @@ Sin estas tres respuestas, cualquier técnica produce movimiento correcto y vac�
 
 ## Ritmo, beat y quietud
 
-- Con música, los impactos de movimiento (aterrizajes, reveals, cortes) se posan **en** el beat, no entre beats; la cuadrícula (beat, semicorchea) se deriva del tempo real declarado.
+- Con música, la sincronización con el beat es un **recurso expresivo, no una obligación**: posar los impactos (aterrizajes, reveals, cortes) **en** el beat crea aserción y groove; **anticiparlos** (llegar unas fracciones antes) crea impulso; el **contrapunto** (movimiento en contratiempo o con otra subdivisión) crea tensión o baile; el **desfase deliberado** (fuera de la cuadrícula a propósito) sirve a lo mecánico, lo onírico o lo incómodo; y el movimiento puede ser **independiente del tempo** cuando el fenómeno manda sobre la música (un proceso lento bajo música rápida se declara y se sostiene). La cuadrícula (beat, semicorchea) se deriva del tempo real declarado cuando se usa; la relación elegida —sincronía, anticipación, contrapunto, desfase o independencia— se escribe en la decisión del plano, no se da por supuesta.
 - Sin música, se establece un pulso visual propio (un evento mayor por unidad de respiro) para que la pieza «respire» con regularidad intencional.
 - **Quietud intencional**: holds donde la acción termina y la información se lee, el momento quieto antes del pico, el hold final estable antes del corte. La quietud no es ausencia de dirección: es su gesto más caro. Variar tensión (gestos juntos) y liberación (hold) es ritmo editorial, no relleno.
 
