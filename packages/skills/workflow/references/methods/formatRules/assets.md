@@ -119,3 +119,12 @@ Si hay que cambiar más de dos cosas, o se toca la composición, la identidad o 
 ## 8. Soberanía de referencias (aplica a todas las plantillas)
 
 Los `{{ref N}}` de estas plantillas son las referencias reales conectadas/asignadas por el usuario, en su orden real: la política canónica (jerarquía, responsabilidades, alcance y materialización) vive en `../assetDesign.md` §«Soberanía de referencias del usuario». En concreto: una referencia de estilo visual no redefine la identidad de una referencia de personaje; si el usuario asignó una referencia de identidad distinta de la plantilla, su identidad manda y la plantilla se adapta a ella; nunca se escribe un `{{ref N}}` que no exista ni se afirma un uso que el proveedor no recibió.
+
+## 9. Separación personaje/fondo: matte local (ORMBG)
+
+Los generadores hornean un fondo en cada imagen: pedir «fondo transparente» en el prompt no garantiza canal alfa. Cuando el activo se va a componer sobre otro fondo (poses de personaje para OpenToonz o Remotion, utilería recortada, overlays), la separación se hace con el modelo local de matte, no con recortes ni plumas improvisados:
+
+- **Modelo:** ORMBG ya instalado en el equipo (`data/model/ormbg.onnx`, id de catálogo `ormbg`); corre en local por la inferencia de modelos locales (`POST /api/localModels/run`, `modelId: "ormbg"`) — sin coste de proveedor y sin generación nueva.
+- **Uso humano:** herramienta «去除背景» (quitar fondo) del Image Node sobre la imagen; el resultado es un activo derivado nuevo con alfa y el original no se toca.
+- **Uso programático/host:** el mismo modelo vía `runLocalModel`. Si en la sesión actual no hay herramienta invocable para correrlo, pide al usuario aplicar la herramienta del Image Node o deja el activo marcado «pendiente de matte» — nunca importes el personaje con el fondo quemado dentro ni lo recortes a mano.
+- **Adopción:** el PNG con alfa pasa a ser la pose/recurso que consume el nodo destino; revisa los bordes (halos blancos/negros) en la vista previa antes de darlo por bueno — la limpieza de bordes del Image Node existe para ese acabado.
