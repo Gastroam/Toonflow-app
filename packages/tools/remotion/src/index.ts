@@ -19,7 +19,7 @@ const plugin: ToolPlugin = {
     const remotion = context.remotion;
     const guidelines = [
       "架构（REM-1 修订）：基本生产单位是独立 clip（约 5–6 秒为常用创作默认，不是引擎限制）。多个 clip 共享同一个 Remotion 项目（依赖只装一次）；每个 clip 是 production.json 中注册的独立 composition。长篇连续动画才用完整 composition。",
-      "流程：remotionDiscover 确认 Node → remotionCreateProject（共用项目）→ 用 workspace 工具写 clip 组件到 src/clips/ 并登记进 production.json → remotionSyncRoot → remotionRenderClip/Stills（优先 nativeWorkspace；不要自动切 trustedHost，缺授权就报告缺口）→ 用 sequenceAssemble 按显式顺序组装（可重排/替换而不重渲染）→ 连接 Soundtrack Node 做音频后期。",
+      "流程：remotionDiscover 确认 Node → remotionCreateProject（共用项目）→ 用 workspace 工具写 clip 组件到 src/clips/ 并登记进 production.json → remotionSyncRoot → remotionRenderClip/Stills（优先 nativeWorkspace；不要自动切 trustedHost，缺授权就报告缺口）→ 在画布中优先用 Sequence Assembly 节点的 setSequence/assemble/getAssembleStatus 按显式顺序组装（可重排/替换而不重渲染；本 sequenceAssemble 工具只在没有画布/节点上下文时使用；若因未授权 ffmpeg/ffprobe 被阻挡，走节点触发的辅助配置对话框一次确认解决，绝不要改用通用 ffmpeg 工具绕过授权）→ 连接 Soundtrack Node 做音频后期。",
       "组合边界：Remotion clip、Omni/Veo clip 与导入视频是可互换的生产单元；组装只切拼接不重生成。音频后期归 Soundtrack，避免 Remotion 内嵌音频与后期音轨重复。",
       "修订：改一个 clip 只重渲染该 clip；改共享组件后用 remotionGetProject 的 revision 变化识别受影响 clip 并标记旧输出过期，不要静默认删已采用输出。全局时间轴映射到 clip 本地时用全局帧偏移/props，不要假设本地边界即叙事边界。",
       "不要在 ToonFlow 界面上下文执行组合代码；所有执行都在 NEX-1 授权的本地运行时内。缺依赖时用 nativeRun 安装（需所有者授权网络），不要改用全局安装。",

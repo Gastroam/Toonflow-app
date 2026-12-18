@@ -3,7 +3,7 @@ import { constants } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { z } from "zod";
-import { access, createReadStream, createWriteStream, lstat, mkdir, readFile, readdir, realpath, realpathSync, stat, writeAtomic } from "@toonflow/file";
+import { access, createReadStream, createWriteStream, existsSync, lstat, mkdir, readFile, readdir, realpath, realpathSync, stat, writeAtomic } from "@toonflow/file";
 import conf from "@/utils/conf";
 import { getRuntimePlatform } from "@/lib/platform";
 import { currentIdentity } from "@/utils/multiTenant/context";
@@ -252,6 +252,11 @@ class NativeExecutionManager {
       "--tmpfs", "/tmp",
       "--bind", workspace, workspace,
     ];
+    // ACT (MEDIA-OPS-1): system libraries resolve through
+    // /etc/alternatives symlinks (e.g. libblas.so.3 for ffmpeg); without
+    // this bind the loader fails inside the sandbox even for authorized
+    // system executables. Same read-only system profile as ld.so.cache.
+    if (existsSync("/etc/alternatives")) wrapped.push("--ro-bind", "/etc/alternatives", "/etc/alternatives");
     for (const bind of policy.additionalBinds) wrapped.push("--ro-bind", bind, bind);
     wrapped.push("--unshare-user", "--unshare-ipc", "--unshare-pid", "--unshare-uts");
     if (!networkAllowed) wrapped.push("--unshare-net");
