@@ -639,6 +639,24 @@
         "vue": "^3.5.42",
       },
     },
+    "packages/nodes/opentoonzNode": {
+      "name": "@toonflow/node-opentoonz",
+      "version": "2.0.0",
+      "dependencies": {
+        "@tabler/icons-vue": "^3.46.0",
+      },
+      "devDependencies": {
+        "@toonflow/nodes-scaffold": "workspace:*",
+        "typescript": "~6.0.3",
+        "vite": "^8.2.2",
+        "vue-tsc": "^3.3.11",
+      },
+      "peerDependencies": {
+        "@vue-flow/core": "^1.48.2",
+        "element-plus": "^2.14.5",
+        "vue": "^3.5.42",
+      },
+    },
     "packages/nodes/remotionNode": {
       "name": "@toonflow/node-remotion",
       "version": "2.0.0",
@@ -999,6 +1017,17 @@
       "name": "@toonflow/tool-native-execution",
       "version": "2.0.0",
       "dependencies": {
+        "zod": "^4.6.2",
+      },
+      "devDependencies": {
+        "@toonflow/tools-scaffold": "workspace:*",
+      },
+    },
+    "packages/tools/opentoonz": {
+      "name": "@toonflow/tool-opentoonz",
+      "version": "1.0.0",
+      "dependencies": {
+        "@toonflow/file": "workspace:*",
         "zod": "^4.6.2",
       },
       "devDependencies": {
@@ -1808,6 +1837,8 @@
 
     "@toonflow/node-image-generation": ["@toonflow/node-image-generation@workspace:packages/nodes/imageGenerationNode"],
 
+    "@toonflow/node-opentoonz": ["@toonflow/node-opentoonz@workspace:packages/nodes/opentoonzNode"],
+
     "@toonflow/node-remotion": ["@toonflow/node-remotion@workspace:packages/nodes/remotionNode"],
 
     "@toonflow/node-sequence-assembly": ["@toonflow/node-sequence-assembly@workspace:packages/nodes/sequenceAssemblyNode"],
@@ -1853,6 +1884,8 @@
     "@toonflow/tool-ffmpeg": ["@toonflow/tool-ffmpeg@workspace:packages/tools/ffmpeg"],
 
     "@toonflow/tool-native-execution": ["@toonflow/tool-native-execution@workspace:packages/tools/nativeExecution"],
+
+    "@toonflow/tool-opentoonz": ["@toonflow/tool-opentoonz@workspace:packages/tools/opentoonz"],
 
     "@toonflow/tool-plugin-developer": ["@toonflow/tool-plugin-developer@workspace:packages/tools/pluginDeveloper"],
 
@@ -3373,6 +3406,8 @@
     "@toonflow/node-image/typescript": ["typescript@6.0.3", "https://registry.npmmirror.com/typescript/-/typescript-6.0.3.tgz", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw=="],
 
     "@toonflow/node-image-generation/typescript": ["typescript@6.0.3", "https://registry.npmmirror.com/typescript/-/typescript-6.0.3.tgz", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw=="],
+
+    "@toonflow/node-opentoonz/typescript": ["typescript@6.0.3", "https://registry.npmmirror.com/typescript/-/typescript-6.0.3.tgz", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw=="],
 
     "@toonflow/node-remotion/typescript": ["typescript@6.0.3", "https://registry.npmmirror.com/typescript/-/typescript-6.0.3.tgz", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw=="],
 
