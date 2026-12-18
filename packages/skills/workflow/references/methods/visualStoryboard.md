@@ -1,6 +1,6 @@
 # Storyboard visual y previsualización — definición canónica (CREATIVE-1d)
 
-> Única definición canónica del storyboard visual en ToonFlow. `workflow`, `canvas`, `script-master`, `shot-director`, `explicadores` y los métodos `shotDirection.md`, `shotDesign.md`, `remotionProduction.md`, `renderStudioRevision.md` y `videoProduction.md` apuntan aquí; ninguno redefine el término.
+> Única definición canónica del storyboard visual en ToonFlow. `workflow`, `canvas`, `script-master`, `shot-director`, `motion-designer`, `explicadores` y los métodos `shotDirection.md`, `shotDesign.md`, `remotionProduction.md`, `renderStudioRevision.md` y `videoProduction.md` apuntan aquí; ninguno redefine el término.
 
 ## 1. Qué es y qué no es
 
@@ -111,3 +111,17 @@ Una viñeta de storyboard puede convertirse en fotograma inicial o final **si cu
 - **TrumanMap → Google Flow**: las cámaras, el blocking y las capturas de TrumanMap son referencias **espaciales**. Cuando el plano generativo necesita fotogramas inicial/final, se preparan versiones **visualmente acabadas** a partir de esa previsión (luz, materiales, paleta, detalle). El whitebox/screenshot de previsión no es el acabado artístico definitivo y no se presenta como tal.
 - **Remotion → Google Flow**: los fotogramas programáticos (stills de una composición o de calibración) se reutilizan como entradas cuando permiten controlar geometría, composición, estados o continuidad que el texto no fija. Son entradas efectivas solo si el modo destino las admite en ese papel (§8).
 - **Google Flow → Google Flow**: cuando la continuidad entre clips lo exige, el **último fotograma real** de un clip adoptado se extrae con las herramientas multimedia existentes y sirve de fotograma inicial efectivo del siguiente. No se sustituye por una referencia aproximada (otra imagen «parecida») si la continuidad exige el fotograma real. Tras encadenar se verifican los saltos de identidad, iluminación, movimiento y exposición en la unión, y en el montaje se evita duplicar fotogramas innecesariamente (el fotograma compartido no se repite como dos tiempos en la secuencia).
+
+## 10. Decisiones de movimiento integradas en la viñeta (MOTION-1)
+
+Cuando el movimiento es una decisión de diseño (responsabilidad de la skill `motion-designer`, dirección artística independiente del motor), la viñeta o secuencia de viñetas declara —en el propio storyboard existente, sin documento nuevo— estas siete respuestas por escena/plano cuando apliquen:
+
+1. **Qué se mueve**: sujeto, cámara, luz, texto o datos; con su capa (primario, secundario o ambiental).
+2. **Por qué se mueve**: la causa narrativa o física del gesto (qué revela, causa o cambia).
+3. **Cómo evoluciona**: inicio, desarrollo y asentamiento (arranque, ritmo, freno u overshoot, hold final), en el vocabulario de `motion-designer/references/motionPrinciples.md`.
+4. **Qué permanece estable**: identidad, anclas espaciales, elementos que no deben moverse.
+5. **Qué guía la atención**: el foco único por momento y los secundarios retardados que lo apoyan.
+6. **Cómo se relaciona con la cámara**: quién manda entre sujeto y cámara, destinos motivados y qué nunca tapa el viaje (ver `shotDirection.md` §«Coreografía cinematográfica y movimiento»).
+7. **Cómo conecta con el siguiente estado o plano**: hold final estable, corte editorial, transformación continua o fundido declarado.
+
+Varias viñetas de una secuencia continua muestran la evolución (inicio → cambio clave → cierre) en vez de un solo estado: el movimiento se previsualiza como trayectoria de estados, no como dos poses sueltas. La declaración es proporcional: en encargos sencillos basta intención y foco; el detalle completo aplica cuando el gesto es el riesgo creativo del plano. En proveedores generativos (Google Flow, First & Last Frame) estas decisiones alimentan el prompt como intención de transición —sin prometer control determinista—; en Remotion se traducen a funciones puras del frame.

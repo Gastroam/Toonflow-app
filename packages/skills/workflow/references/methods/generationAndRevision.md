@@ -16,6 +16,12 @@ Toda pieza que se declara aceptada pasa tres revisiones distintas; ninguna susti
 
 El resultado se anota por dimensión (pasa / no pasa / no realizada) con la evidencia de cada una; una pieza no se declara aceptada con una dimensión en «no pasa» ni se disimula una «no realizada» como aprobada.
 
+## Crítica visual sobre evidencia (MOTION-1)
+
+La revisión creativa anterior se ejecuta, cuando hay evidencia renderizada que juzgar, como **crítica visual** con la skill `motion-designer` (`references/visualCritic.md`): fotogramas representativos, contact-sheets a tamaño de destino y previews animadas cuando el ritmo importa, comparados contra storyboard visual aprobado, dirección artística y lenguaje de movimiento, fidelidad de investigación, especificidad del sujeto, composición y jerarquía, legibilidad en destino, calidad del movimiento, causalidad narrativa, continuidad, ritmo editorial y artefactos. **Un render técnicamente correcto no establece calidad creativa**: esta pasada existe para esa diferencia.
+
+Cada defecto relevante se anota en cinco partes —evidencia visual, diagnóstico, consecuencia perceptiva o narrativa, corrección propuesta y criterio de verificación— sin puntuaciones ni umbrales nuevos (la triage de §1 conserva su ámbito propio y esta pasada no le añade otra escala). Cuando la infraestructura soporta revisión independiente, el crítico juzga solo la evidencia e ignora las explicaciones del constructor; cuando no, la revisión la hace el constructor declarándola **explícitamente no independiente** — nunca se reclama una independencia que no ocurrió ni se hace obligatorio un subproceso crítico. Los patrones de plantilla se diagnostican con `motion-designer/references/rejectedPatterns.md` como diagnósticos contextuales frente a la dirección aprobada, sin prohibiciones universales de efectos.
+
 ## 1. Antes de empezar: presupuesto y criterio de aprobación
 
 Antes de empezar escribe «cuántas veces y qué cuenta como aprobado»; no decidas a media sacada según el ánimo. Cuando pidas autorización al usuario, explica estas dos cosas a la vez.

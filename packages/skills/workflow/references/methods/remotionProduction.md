@@ -9,7 +9,7 @@
 - **Previsualización espacial (TrumanMap)**: geografía, blocking y cámaras en 3D como origen de storyboard y referencias (para vídeo generativo o como animática); la previsión no es acabado definitivo y nunca se adopta como entrega.
 - **Basado en imágenes (Still-to-Film)**: ilustraciones/platos animados con cámara virtual y capas (`methods/stillToFilm.md`); prohibido reducirlo a presentación con zoom.
 - **Combinado**: todas las vías producen piezas intercambiables en la misma secuencia, elegibles por plano; el nodo de generación existente no cambia y Remotion es opcional (los proyectos sin Remotion no lo requieren).
-- **Dirección**: los planos se describen con el contrato de `methods/shotDirection.md` y, cuando la complejidad lo justifica, con la skill `shot-director` (dirección transversal, independiente del motor).
+- **Dirección**: los planos se describen con el contrato de `methods/shotDirection.md` y, cuando la complejidad lo justifica, con la skill `shot-director` (dirección transversal, independiente del motor). El carácter del movimiento (timing, peso, anticipación, asentamiento, capas — también en Google Flow, First & Last Frame, TrumanMap y Still-to-Film, con el control real de cada motor) es de la skill `motion-designer` y se integra en el storyboard existente (`visualStoryboard.md` §10), sin documento ni cadena de especialistas nueva.
 
 ## Referencias técnicas (progressive disclosure)
 

@@ -32,9 +32,28 @@ Ningún campo es burocracia obligatoria en escenas sencillas: la profundidad de 
 - **Still-to-Film**: cámara virtual sobre la imagen con rangos seguros (ver `stillToFilm.md`); movimiento interno obligatorio en cada plano.
 - **Material importado / híbrido**: el plano importado reconcilia dirección de pantalla, color y escala con sus vecinos; el motor se elige por plano y la identidad se preserva entre técnicas.
 
+## Coreografía cinematográfica y movimiento (MOTION-1)
+
+La coreografía reparte dos trabajos complementarios: `shot-director` decide encuadre, cámara y destinos; la skill `motion-designer` decide el carácter y comportamiento de todo lo que se mueve (ritmo, peso, anticipación, asentamiento, capas, quietudes). Se escriben juntas en el storyboard existente (`visualStoryboard.md` §10), sin cadena obligatoria de especialistas: en un plano sencillo basta una línea de intención.
+
+Patrones de coreografía (vocabulario, no obligación por plano):
+
+- **Hold → travel → hold**: la acción se completa durante los holds; el viaje de cámara lleva la vista del gesto que termina al gesto que importa, y ningún viaje tapa la acción que debe verse. Las claves repetidas o casi idénticas crean holds; el hold final estable prepara el corte.
+- **Entorno continuo en coordenadas compartidas**: un solo mundo mayor que el encuadre, con sujeto, cámara, cursor y efectos en el mismo sistema de coordenadas; los paneles existen si comparten ese mundo y una relación espacial con sentido — no tarjetas desconectadas en un vacío.
+- **Destinos de cámara motivados**: cada destino responde a qué se va a ver/entender allí; un destino sin información nueva no se visita.
+- **Reveals por movimiento**: lo que estaba fuera de cuadro, ocluido o a otra escala se revela porque la cámara/sujeto se mueve — no con una sustitución de escena gratuita.
+- **Transiciones macro→micro y micro→macro**: cambios de varios órdenes de magnitud con ancla visual constante y rótulo de nivel («×1000») o salto declarado; en 2D la escala intermedia se diseña, no se interpola a ciegas.
+- **Transformaciones espaciales y mecanismos conectados**: una sola forma que morfea entre estados, piezas que se separan/recomponen en vista explosionada, rutas que conectan estaciones — la continuidad enseña la relación.
+- **Staging por capas**: primer plano, sujeto y fondo con trabajos distintos (ocluir/revelar, actuar, contextualizar); en Remotion, velocidades de capa derivadas de una única trayectoria de cámara (parallax real, no zoom uniforme disfrazado).
+- **Holds finales y puntos de corte editoriales**: el gesto se asienta antes de cortar; el corte cae donde la idea cambia, nunca a mitad de un asentamiento que el espectador necesita ver terminar.
+
+La cámara apoya la acción: si un movimiento de cámara compite con el gesto del sujeto, manda el gesto y la cámara espera, sigue o se aparta — y se escribe. No todo desplazamiento es un zoom: travelling, pan, órbita, grúa y cambio focal son gestos distintos con lecturas distintas; se nombra el que ocurre.
+
+Traducción transversal (MOTION-1 §3): en Remotion la coreografía es determinista y verificable fotograma a fotograma; en Google Flow y First & Last Frame se dirige como intención de transición entre estados compatibles, sin prometer geometría exacta; en TrumanMap la coreografía se previsualiza espacialmente (trayectorias y cámaras) y se refina al pasar a fotogramas acabados; en Still-to-Film la cámara virtual y las capas ejecutan hold→travel→hold dentro de rangos seguros, con movimiento interno obligatorio.
+
 ## Revisión
 
-Los fallos se anotan en el mismo lenguaje de la shot list (plano, timestamp, movimiento, dirección, start→end, velocidad, qué permanece estable), por plano y por secuencia (dirección volteada, sin geografía/escala, ritmo plano, sin momento quieto, corte fuera de beat). El criterio es mejora perceptible y claridad — nunca cantidad de efectos. En divulgación científica, la claridad conceptual prevalece sobre cualquier efecto cinematográfico que la dificulte.
+Los fallos se anotan en el mismo lenguaje de la shot list (plano, timestamp, movimiento, dirección, start→end, velocidad, qué permanece estable), por plano y por secuencia (dirección volteada, sin geografía/escala, ritmo plano, sin momento quieto, corte fuera de beat). El criterio es mejora perceptible y claridad — nunca cantidad de efectos. En divulgación científica, la claridad conceptual prevalece sobre cualquier efecto cinematográfico que la dificulte. Cuando la revisión es sobre evidencia ya renderizada, se aplica además la crítica visual de `generationAndRevision.md` §«Crítica visual sobre evidencia» (skill `motion-designer/references/visualCritic.md`): cada defecto relevante con evidencia, diagnóstico, consecuencia, corrección y verificación.
 
 ## Límites
 

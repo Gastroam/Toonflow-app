@@ -33,7 +33,7 @@ Prohibido: sucesión de tarjetas desconectadas, texto decorativo sin función, a
 
 ## Técnicas visuales (elegir por fenómeno, nunca por obligación)
 
-La selección se justifica en S1/S4 según fenómeno, narrativa, audiencia y formato. Ninguna es requisito universal:
+La selección se justifica en S1/S4 según fenómeno, narrativa, audiencia y formato. Ninguna es requisito universal. El carácter del movimiento (timing, peso, anticipación, asentamiento, capas) es responsabilidad de la skill `motion-designer`; esta skill conserva la causalidad y el rigor: el movimiento explica, y su calidad se juzga sobre la evidencia contra el storyboard (`workflow/references/methods/visualStoryboard.md` §10 y la crítica visual de `generationAndRevision.md`):
 
 - **Viaje del elemento héroe**: un elemento (fotón, gota, célula, electrón, paquete) recorre el sistema por estaciones; la cámara lo sigue y al final se aleja para revelar el conjunto. Ideal para procesos con flujo.
 - **Continuidad de una sola forma**: un mismo elemento morfea entre estados (molécula→célula→tejido) sin cortes; ideal para cambios de escala y transformación.

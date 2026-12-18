@@ -36,6 +36,20 @@ Conocimiento técnico original para el agente interno. Ejecución siempre vía R
 - El audio del timeline se declara en el ensamblado (Sequence Assembly), no se quema por clip salvo que el clip nazca con sonido propio adoptado.
 - Mezclas de modos (blend) y máscaras con moderación: un efecto por frase visual; apilados ilegibles delatan falta de jerarquía.
 
-## 6. Errores típicos
+## 6. Técnicas de movimiento reutilizables (MOTION-1)
+
+Vocabulario práctico por familias; la elección y el diagnóstico de cada gesto siguen en la skill `motion-designer` (primario/secundario/ambiental, peso, anticipación, asentamiento) y aquí solo vive la mecánica Remotion. Todo nace de `useCurrentFrame()` como función pura, sin librerías nuevas por referencia externa:
+
+- **Reveals de trazo SVG**: `strokeDasharray/dashoffset` animados para dibujar caminos en orden causal (detalle en `svgDiagramasDatosParticulas.md` §1).
+- **Movimiento siguiendo una trayectoria (path-following)**: la posición del elemento en cada frame se calcula evaluando la misma curva declarada (muestreo de puntos sobre el path con easing sobre el parámetro), de modo que el elemento *recorre* la forma —flecha, vehículo, pulso— en vez de trasladarse en línea recta entre dos puntos. Etiquetas ancladas al elemento en su mismo grupo transformado.
+- **Partículas deterministas**: posición/velocidad como función pura de (índice, frame, semilla fija); cada partícula con semántica y densidad proporcional a la magnitud narrada (`svgDiagramasDatosParticulas.md` §4).
+- **Máscaras y capas**: un efecto se dibuja grande y la máscara/`clipPath` de su región lo confina, con alfa degradado en el borde si el fenómeno es difuso; la oclusión entre capas se compone en orden de profundidad (`svgDiagramasDatosParticulas.md` §5).
+- **Morphing y transformación continua**: interpolación de atributos o de paths compatibles punto a punto; una sola forma que cambia de estado conservando identidad, preferida al corte cuando hay transformación real.
+- **Infografías animadas y gráficos de datos**: el frame estático se diseña primero; la jerarquía visual manda el orden de revelado; contadores que se asientan exactamente en el valor final (numérica tabular), conectores que se trazan al nombrarse la relación (`svgDiagramasDatosParticulas.md` §3 y §7).
+- **Tipografía cinética**: cada texto entra por su disparo (timing o momento de diseño) y se ancla a lo que nombra; el highlight editorial (barrido/subrayado) se dispara sobre la palabra exacta con timing verificado (`camaraTipografiaSubtitulos.md` §2).
+- **Demostraciones auténticas de software/terminal**: capturas o grabaciones reales del producto (o su activo suministrado) dentro del mundo de la escena —cursor, tecleo y salida son salvados reales y legibles a tamaño de destino—; **nunca** una UI, métrica o estado inventados para «parecer» una herramienta. Sin activo auténtico, la pieza se hace abstracta-declarada o se pide el activo; no se fabrica la superficie.
+- **Profundidad sin 3D innecesario**: parallax por capas derivado de una única trayectoria de cámara, escala con distancia y oclusión por orden de capas; el 3D real es de TrumanMap cuando el espacio lo exige, no un adorno de capas planas (detalle en `camaraTipografiaSubtitulos.md` §1).
+
+## 7. Errores típicos
 
 Animar con `setTimeout`/estado; aleatoriedad sin semilla (renders no reproducibles); easing espectacular en mecanismos causales; props con funciones/objetos no serializables; duraciones en segundos mezcladas con frames sin conversión única; componentes monolíticos de 800 líneas imposibles de revisar por clip.
