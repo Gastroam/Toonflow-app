@@ -289,7 +289,7 @@ async function startRender(externalSignal?: AbortSignal) {
       `Look: ${lookDescriptions[look.value] ?? look.value}.`,
       script ? `Guion del plano:\n${script}` : undefined,
       directionText ? `Dirección del plano:\n${directionText}` : undefined,
-      ref ? `Hay una imagen de referencia adjunta a esta petición: úsala como referencia visual del plano (personaje/ambiente), no como fondo final salvo que la dirección lo pida.` : undefined,
+      ref ? `Hay una imagen de referencia adjunta a esta petición y también en el workspace en ${ref.url}: úsala como referencia visual del plano (personaje/ambiente) e impórtala a su capa con opentoonz_import_image pasando exactamente esa ruta relativa (el puente la resuelve contra el workspace); no la uses como fondo final salvo que la dirección lo pida.` : undefined,
       `Al renderizar pasa exactamente targetRelativePath="${targetRelativePath}" a opentoonz_render (format mp4).`,
     ].filter(Boolean).join("\n\n");
     await runOpenToonzAgent({

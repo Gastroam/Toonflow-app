@@ -1,5 +1,5 @@
 import { homedir } from "node:os";
-import { dirname, join, resolve, sep } from "node:path";
+import { dirname, isAbsolute, join, resolve, sep } from "node:path";
 import { file } from "@toonflow/file/bun";
 import { z } from "zod";
 import type { NativeExecContext, ToolContext, ToolDefinition, ToolPlugin } from "@toonflow/tools-scaffold/runtime";
@@ -327,6 +327,21 @@ function normalizeWorkspaceTarget(target: string): string {
   return segments.join("/");
 }
 
+// Las referencias del canvas llegan como rutas relativas al workspace (assets/...);
+// opentoonz-mcp las buscaría contra SU cwd (el del proceso uvx) y no las encontraría,
+// así que el wrapper las resuelve contra context.cwd antes de llamar al servidor.
+// ACT: una ruta absoluta explícita se respeta tal cual (origen legítimo fuera del
+// workspace, p. ej. material del usuario); una relativa jamás puede salir del workspace.
+function resolveWorkspaceInputPath(cwd: string, value: string): string {
+  if (isAbsolute(value)) return value;
+  const root = resolve(cwd);
+  const resolved = resolve(root, value);
+  if (resolved !== root && !resolved.startsWith(`${root}${sep}`)) {
+    throw new Error(`La ruta sale del workspace: ${value}`);
+  }
+  return resolved;
+}
+
 async function adoptRender(
   context: ToolContext,
   result: any,
@@ -418,7 +433,7 @@ const drawSchema = z.strictObject({
 const importImageSchema = z.strictObject({
   scene: sceneName,
   layer: z.string().trim().min(1),
-  path: z.string().trim().min(1).describe("Ruta local de la imagen (absoluta o relativa al sandbox)"),
+  path: z.string().trim().min(1).describe("Ruta de la imagen: relativa al workspace (assets/...; el puente la resuelve a absoluta) o absoluta"),
   frame: optPositiveInt,
   box: z.array(z.number()).optional(),
   fit: optString.describe("contain | cover | stretch"),
@@ -431,7 +446,7 @@ const importImageSchema = z.strictObject({
 const importSvgSchema = z.strictObject({
   scene: sceneName,
   layer: z.string().trim().min(1),
-  path: z.string().trim().min(1).describe("Ruta local del SVG"),
+  path: z.string().trim().min(1).describe("Ruta del SVG: relativa al workspace (assets/...; el puente la resuelve a absoluta) o absoluta"),
   frame: optPositiveInt,
   box: z.array(z.number()).optional(),
   human: optBool,
@@ -518,6 +533,7 @@ function passTool(options: {
   promptSnippet: string;
   schema: z.ZodType<any>;
   timeoutMs?: number;
+  absolutePathParam?: string;
 }): (context: ToolContext, config: OpenToonzConfig) => ToolDefinition {
   return (context, config) => ({
     name: options.name,
@@ -527,6 +543,12 @@ function passTool(options: {
     parameters: z.toJSONSchema(options.schema, { io: "input", target: "draft-07" }),
     async execute(_id, params, signal) {
       const args = stripUndefined(options.schema.parse(params)) as Record<string, unknown>;
+      if (options.absolutePathParam) {
+        const pathValue = args[options.absolutePathParam];
+        if (typeof pathValue === "string") {
+          args[options.absolutePathParam] = resolveWorkspaceInputPath(context.cwd, pathValue);
+        }
+      }
       const result = await callUpstream(config, context.nativeExec, options.upstream, args, {
         timeoutMs: options.timeoutMs ?? defaultTimeoutMs,
         signal,
@@ -599,6 +621,7 @@ const toolFactories = [
     description: "Importa una imagen (referencia, escaneo, pintura) a una capa raster o trazada como vector.",
     promptSnippet: "Trae una imagen de referencia a una capa.",
     schema: importImageSchema,
+    absolutePathParam: "path",
   }),
   passTool({
     name: "opentoonz_import_svg", upstream: "import_svg",
@@ -606,6 +629,7 @@ const toolFactories = [
     description: "Importa un SVG como formas vectoriales editables sobre un dibujo.",
     promptSnippet: "Importa un SVG como vectores editables.",
     schema: importSvgSchema,
+    absolutePathParam: "path",
   }),
   passTool({
     name: "opentoonz_set_exposure", upstream: "set_exposure",
