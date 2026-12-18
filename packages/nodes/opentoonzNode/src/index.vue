@@ -146,7 +146,7 @@ async function imageToDataUrl(url: string, mimeType: string) {
 
 const opentoonzToolNames = [
   "opentoonz_info", "opentoonz_scene_context", "opentoonz_create_scene", "opentoonz_list_scenes",
-  "opentoonz_set_scene_settings", "opentoonz_add_layer", "opentoonz_set_parent", "opentoonz_draw",
+  "opentoonz_set_scene_settings", "opentoonz_add_layer", "opentoonz_set_parent", "opentoonz_set_pivot", "opentoonz_draw",
   "opentoonz_import_image", "opentoonz_import_svg", "opentoonz_set_exposure", "opentoonz_set_keyframe",
   "opentoonz_camera_move", "opentoonz_lip_sync", "opentoonz_blink", "opentoonz_preview_frame",
   "opentoonz_validate_scene", "opentoonz_render", "opentoonz_style_guide", "opentoonz_list_looks",

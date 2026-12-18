@@ -424,6 +424,13 @@ const setParentSchema = z.strictObject({
   target: z.string().trim().min(1).describe("Capa o peg a re-parentar"),
   parent: z.string().trim().min(1).describe("Nuevo padre: Table, un peg o una capa"),
 });
+const setPivotSchema = z.strictObject({
+  scene: sceneName,
+  target: z.string().trim().min(1).describe("Capa o peg cuyo pivote se fija"),
+  x: z.union([z.number(), z.string()]).optional().describe("Centro x en px, o 'auto' desde el bbox del dibujo (default)"),
+  y: nullableNumber.describe("Centro y en px (null = auto)"),
+  anchor: z.enum(["bottom", "center", "top"]).optional().describe("Ancla: bottom = pies (default), center, top"),
+});
 const drawSchema = z.strictObject({
   scene: sceneName,
   layer: z.string().trim().min(1),
@@ -685,6 +692,13 @@ const toolFactories = [
     schema: setParentSchema,
   }),
   passTool({
+    name: "opentoonz_set_pivot", upstream: "set_pivot",
+    label: "OpenToonz: fijar pivote",
+    description: "Fija el pivote de rotación/escala de una capa o peg sin moverla (Stage Schematic): x/y en px o x='auto' desde el bbox; anchor 'bottom' (pies, para squash/stretch sobre el suelo) | 'center' | 'top'. Hacerlo antes de keyframes de escala/rotación.",
+    promptSnippet: "Fija el pivote (pies) de una capa/peg.",
+    schema: setPivotSchema,
+  }),
+  passTool({
     name: "opentoonz_draw", upstream: "draw",
     label: "OpenToonz: dibujar",
     description: "Dibuja formas vectoriales (px, origen top-left) en un frame de una capa: circle, ellipse, rect y demás formas del MCP, pintadas en orden.",
@@ -810,7 +824,7 @@ const toolFactories = [
   passTool({
     name: "opentoonz_walk_cycle", upstream: "walk_cycle",
     label: "OpenToonz: ciclo de caminata",
-    description: "Genera un ciclo de caminata para un personaje (poses, cadencia, avance). Es la vía correcta frente al desplazamiento de un dibujo estático (carboard sliding, bloqueado por el gate).",
+    description: "Genera un ciclo de caminata sobre el rig de build_character. OJO: solo es válido para blocking de ese puppet; NO es fuente legítima de personaje final y usarlo no resuelve CARDBOARD_SLIDING ante el gate (las capas finales deben ser poses importadas con import_image/svg).",
     promptSnippet: "Anima una caminata con poses reales.",
     schema: walkCycleSchema,
     timeoutMs: renderTimeoutMs,

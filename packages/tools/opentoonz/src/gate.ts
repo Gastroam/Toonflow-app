@@ -195,7 +195,7 @@ export async function evaluateRenderGate(options: {
         if (dx > SLIDING_PX || dy > SLIDING_PX) sliding = true;
       }
       if (sliding) {
-        violations.push({ code: "CARDBOARD_SLIDING", layer: layerName, detail: `La capa ${layerName} se desplaza >${SLIDING_PX} px manteniendo un único dibujo (personaje-cartón)`, remedy: "Usa opentoonz_walk_cycle o una secuencia de poses; no desplaces un dibujo estático como sustituto de caminar" });
+        violations.push({ code: "CARDBOARD_SLIDING", layer: layerName, detail: `La capa ${layerName} se desplaza >${SLIDING_PX} px manteniendo un único dibujo (personaje-cartón)`, remedy: "Importa una secuencia de poses reales (opentoonz_import_image u opentoonz_import_svg: contacto→paso→paso→contacto) y expónlas con opentoonz_set_exposure sincronizadas con la traslación; no uses opentoonz_walk_cycle/build_character (puppet de blocking, no fuente legítima) ni desplaces un dibujo estático como sustituto de caminar" });
       }
     }
   }
