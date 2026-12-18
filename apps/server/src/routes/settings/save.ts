@@ -59,6 +59,10 @@ export default router.put("/", validateFields({ expectedRevision: z.number().int
     // dedicada; un guardado genérico de ajustes jamás la crea, restaura ni borra.
     if (previousSettings.nativeExecution === undefined) delete settings.nativeExecution;
     else settings.nativeExecution = previousSettings.nativeExecution;
+    // Creative Studio (paso 0): los perfiles solo los modifica su ruta dedicada;
+    // un guardado genérico de ajustes jamás los crea, restaura ni borra.
+    if (previousSettings.creativeStudio === undefined) delete settings.creativeStudio;
+    else settings.creativeStudio = previousSettings.creativeStudio;
     u.conf.set("settings", settings);
     await u.mcpRuntime.reloadMcpRuntime();
     return { customProviders: settings.customProviders ?? [], mediaProviderConfigs: settings.mediaProviderConfigs ?? {}, toonflowProvider: settings.toonflowProvider ?? null,

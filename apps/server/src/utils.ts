@@ -45,6 +45,7 @@ import * as multiTenant from "@/utils/multiTenant";
 import * as pluginServer from "@/utils/pluginServer";
 import * as nativeExecution from "@/utils/nativeExecution/manager";
 import * as remotion from "@/utils/remotion/manager";
+import * as creativeStudio from "@/utils/creativeStudio";
 
 export default {
   assets,
@@ -97,4 +98,5 @@ export default {
   pluginServer,
   nativeExecution,
   remotion,
+  creativeStudio,
 };
