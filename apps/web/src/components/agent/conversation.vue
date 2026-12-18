@@ -25,7 +25,7 @@
       <span>正在压缩上下文…</span>
     </div>
     <goalBar v-if="goal && goal.status !== 'completed'" :goal="goal" :disabled="queueLocked" :busy="busy || remoteRunning" @command="applyCommand($event)" />
-    <productionAuthBar v-if="productionAuth?.status === 'active'" :productionAuth="productionAuth" :disabled="queueLocked" :busy="busy || remoteRunning" @command="applyCommand($event)" />
+    <productionAuthBar v-if="productionAuth?.status === 'active'" :productionAuth="productionAuth" :goal="goal" :subAgents="subAgents" :disabled="queueLocked" :busy="busy || remoteRunning" @command="applyCommand($event)" />
     <automationBar v-if="active && !disabled && !initialSession?.parentFile && !reviewQuestion && automations.length"
       :tasks="automations" :sessionFile="sessionFile" :cancelling="cancellingAutomation" @open="openAutomations(false)" @cancel="emit('cancelAutomation', $event)" />
     <section v-if="queuedMessages.length" class="messageQueue" aria-label="排队消息">
@@ -93,7 +93,7 @@ import anonymousData from "@/lib/anonymousData";
 import { modelChoices, refreshModelChoices } from "@/stores/settings";
 import { useWorkspaceStore } from "@/stores/workspace";
 import type { AgentAttachment, AgentAutomationEntry, AgentConversation, AgentMessage } from "./types";
-import type { AgentAutomation, AgentCommand, AgentEvent, AgentGoal, AgentPlan, AgentProductionAuth, AgentQueue, AgentQueuedMessage } from "@toonflow/server/agent/types";
+import type { AgentAutomation, AgentCommand, AgentEvent, AgentGoal, AgentPlan, AgentProductionAuth, AgentQueue, AgentQueuedMessage, AgentSubAgent } from "@toonflow/server/agent/types";
 import { createConversationStream, createReplyStream, readAgentEvents } from "./replyStream";
 import { mentionPlainText } from "./mentionText";
 import type { CanvasContext } from "@toonflow/tool-canvas/runtime";
@@ -104,7 +104,7 @@ import productionAuthBar from "./conversation/productionAuthBar.vue";
 import automationBar from "./conversation/automationBar.vue";
 import planReview from "./conversation/planReview.vue";
 
-const props = defineProps<{ active: boolean; initialSession: AgentConversation | null; initialModel?: string; sessionFile?: string; automations: AgentAutomation[]; cancellingAutomation: boolean; disabled: boolean; branchingId?: string }>();
+const props = defineProps<{ active: boolean; initialSession: AgentConversation | null; initialModel?: string; sessionFile?: string; automations: AgentAutomation[]; cancellingAutomation: boolean; disabled: boolean; branchingId?: string; subAgents?: AgentSubAgent[] }>();
 const emit = defineEmits<{ session: [file: string]; sent: [prompt: string]; event: [event: AgentEvent]; branch: [message: AgentMessage]; automations: [entry: AgentAutomationEntry]; automationsChanged: []; cancelAutomation: [task: AgentAutomation] }>();
 const workspaceStore = useWorkspaceStore();
 const directory = workspaceStore.project?.directory;
@@ -319,6 +319,7 @@ function refreshAutomation(session: AgentConversation) {
   contextUsage.value = session.contextUsage;
   planActive.value = session.plan?.active ?? false;
   goal.value = session.goal ?? null;
+  productionAuth.value = session.productionAuth ?? null;
   remoteRunning.value = false;
   runId = undefined;
   scheduledRunId = undefined;

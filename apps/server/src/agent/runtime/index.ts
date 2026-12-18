@@ -179,7 +179,7 @@ export async function run(
     // Creative Studio (paso 2): el contexto de autorización (raíz de la
     // conversación) viaja con este run para que los pipelines de gasto de
     // agentes y subagentes consulten los topes vigentes.
-    enterProductionAuthHistory(history, sessionsDir);
+    enterProductionAuthHistory(history, sessionsDir, productionAuth => send({ type: "productionAuth", productionAuth }));
     const automation = scheduled === "delegated" ? undefined : scheduled;
     if ((operation || automation) && parentFile) throw Object.assign(new Error("请在主对话中使用此命令"), { status: 400 });
     if (operation && !history.getBranch().some(entry => entry.type === "message")) {
