@@ -1,6 +1,6 @@
 # Creative Studio + autonomía autorizada — diseño por pasos (versión mínima)
 
-> Fase de diseño sobre master `fefea51a`, aprobada por el propietario. Estado: Paso 0 integrado (`1077d680`), Paso 1 integrado (`65a76e2e`), Paso 2 integrado (`3e1dc623`); Paso 3 (superficie de control en vivo) implementado en `feature/production-control-surface`. Sustituye al plan de seis fases inicial por una integración aditiva sobre raíles existentes: sin paquete de equipo nuevo, sin libro/servicio de presupuesto nuevo, sin sistema nuevo de modalidades. Todo lo nuevo es opt-in: sin autorización activa, el comportamiento actual no cambia.
+> Fase de diseño sobre master `fefea51a`, aprobada por el propietario. Estado: Paso 0 integrado (`1077d680`), Paso 1 integrado (`65a76e2e`), Paso 2 integrado (`3e1dc623`); Paso 3 integrado (`04d1bdb3`); diseño completo en master. Sustituye al plan de seis fases inicial por una integración aditiva sobre raíles existentes: sin paquete de equipo nuevo, sin libro/servicio de presupuesto nuevo, sin sistema nuevo de modalidades. Todo lo nuevo es opt-in: sin autorización activa, el comportamiento actual no cambia.
 
 ## Intención
 
