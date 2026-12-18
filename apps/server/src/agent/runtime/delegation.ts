@@ -12,6 +12,7 @@ import type { ThinkingLevel } from "@/lib/modelReasoning";
 export async function runDelegatedAgent(options: {
   cwd: string; parentFile?: string; name: string; task: string; message?: AgentPeerMessage;
   providerId: string; modelId: string; thinkingLevel?: ThinkingLevel;
+  instructions?: string; skills?: string[];
   canvas?: CanvasContext; signal?: AbortSignal; background?: boolean; send: (event: AgentEvent) => void; onProgress?: (text: string) => void;
   onCanvasCancel?: (reason: Error) => void; onReady?: () => void;
 }) {
@@ -43,7 +44,7 @@ export async function runDelegatedAgent(options: {
     const questions = options.background ? undefined : createQuestionContext(cwd, send, () => controller.abort());
     const result: SubAgentResult = { name, file: child.file, status: "running", result: "准备执行" };
     try {
-      await run({ prompt: task, cwd, runId, sessionFile: child.file, providerId, modelId, thinkingLevel, scheduled: options.background ? "delegated" : undefined,
+      await run({ prompt: task, cwd, runId, sessionFile: child.file, providerId, modelId, thinkingLevel, instructions: options.instructions, skills: options.skills, scheduled: options.background ? "delegated" : undefined,
         canvas: bridge?.context, question: questions?.context, signal: childSignal, onCancel: () => controller.abort(), onCanvasCancel: options.onCanvasCancel }, send, message ? { ...message, startsTurn: true } : undefined, snapshot => { entries = snapshot; });
       result.status = childSignal.aborted ? "cancelled" : "completed";
     } catch (error) {

@@ -37,7 +37,7 @@ export function agentCompactionSettings(contextWindow: number, maxTokens: number
   return { reserveTokens, keepRecentTokens, summaryMaxTokens };
 }
 
-export async function createAgentResources(cwd: string, tools: ToolDefinition[], settings = SettingsManager.inMemory(), instructions = "") {
+export async function createAgentResources(cwd: string, tools: ToolDefinition[], settings = SettingsManager.inMemory(), instructions = "", skillNames?: string[]) {
   const savedPrompt = conf.get("settings", {}).agentSystemPrompt;
   const systemPrompt = typeof savedPrompt === "string" ? savedPrompt : undefined;
   const agentDir = join(cwd, ".agent");
@@ -47,7 +47,13 @@ export async function createAgentResources(cwd: string, tools: ToolDefinition[],
     throw new Error(t`读取工作区 AGENTS.md 失败：${error.message}`, { cause: error });
   });
   const [globalAgents, memory] = await Promise.all([readDocument("agents"), isMemoryEnabled() ? readDocument("memory") : { content: "" }]);
-  const skills = loadAgentSkills(cwd);
+  const loaded = loadAgentSkills(cwd);
+  // Creative Studio (paso 0): un perfil con skills declaradas restringe el
+  // directorio de esta sesión a esas skills (las no listadas no se inyectan);
+  // sin lista, el directorio completo como hasta ahora.
+  const skills = skillNames?.length
+    ? { ...loaded, skills: loaded.skills.filter(skill => skillNames.includes(skill.name)) }
+    : loaded;
   const sdkSkills = tools.some(tool => tool.name === "skillOperator")
     ? { ...skills, skills: skills.skills.map(skill => ({ ...skill, disableModelInvocation: true })) }
     : skills;

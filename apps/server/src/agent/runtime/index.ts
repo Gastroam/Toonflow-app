@@ -27,6 +27,7 @@ import { isEnabled as isMultiTenantEnabled } from "@/utils/multiTenant/mode";
 import { createReportTool } from "@/agent/tools/report";
 import { agentMessageContent, createAgentTeamTools } from "@/agent/tools/agentTeam";
 import { runDelegatedAgent } from "@/agent/runtime/delegation";
+import { readCreativeStudio, resolveSpecialist } from "@/utils/creativeStudio";
 import {
   agentAttachmentsSchema, getActiveAgentSession, getAgentContext, getAgentQueue, getAgentStats, getAgentUserMessage, getParentSessionFile, getSubAgentInfo, isAgentContextReady,
   getQueuedMessageId, getToolResultText, hasPendingAgentQuestion, registerAgentRun, registerAgentSession, updateSubAgent,
@@ -47,6 +48,8 @@ type AgentOptions = {
   providerId: string;
   modelId: string;
   thinkingLevel?: ThinkingLevel;
+  instructions?: string;
+  skills?: string[];
   timeZone?: string;
   scheduled?: AgentAutomationSource | "delegated";
   sessionFile?: string;
@@ -72,6 +75,8 @@ export async function run(
     providerId,
     modelId,
     thinkingLevel,
+    instructions: profileInstructions,
+    skills: profileSkills,
     timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone,
     scheduled,
     sessionFile,
@@ -225,10 +230,20 @@ export async function run(
       }
       tools.push(await createSubAgentTool({
         cwd, tools, canvas, modelRuntime: runtime, model: runtimeModel, thinkingLevel: effectiveThinkingLevel,
-        runTask: (name, task, taskSignal, onProgress) => runDelegatedAgent({
-          cwd, parentFile: file, name, task, providerId, modelId, thinkingLevel, canvas, signal: taskSignal, send, onProgress, background: !!scheduled,
-          onCanvasCancel: reason => { controller.abort(reason); onCanvasCancel?.(reason); },
-        }),
+        runTask: (name, task, taskSignal, onProgress) => {
+          // Creative Studio (paso 0): un nombre que coincide con un perfil activo
+          // usa su modelo/razonamiento; sin perfil, herencia actual intacta.
+          const specialist = resolveSpecialist(readCreativeStudio(), name);
+          if (specialist.kind === "disabled") throw new Error(t`El especialista ${specialist.role} está deshabilitado en Creative Studio`);
+          const profile = specialist.kind === "profile" ? specialist : undefined;
+          return runDelegatedAgent({
+            cwd, parentFile: file, name, task,
+            providerId: profile?.providerId ?? providerId, modelId: profile?.modelId ?? modelId, thinkingLevel: profile?.thinkingLevel ?? thinkingLevel,
+            instructions: profile?.instructions, skills: profile?.skills,
+            canvas, signal: taskSignal, send, onProgress, background: !!scheduled,
+            onCanvasCancel: reason => { controller.abort(reason); onCanvasCancel?.(reason); },
+          });
+        },
       }));
       if (!parentFile) {
         const modeTools = [createPlanTool(history, question, plan => send({ type: "plan", plan })), ...createGoalTools(active)];
@@ -241,15 +256,15 @@ export async function run(
         }
       }
     }
-    const instructions = child
+    const instructions = [child
       ? `## 子 Agent 职责\n你正在执行委派任务：${JSON.stringify({ file, name: child.name, task: child.task })}。遵守当前工作区规则与授权，用户可以进入此子会话补充要求。需要其他 Agent 配合时使用 listAgents 与 sendAgentMessage 直接沟通。重要进展与最终结论使用 report 上报父 Agent。`
-      : "";
+      : "", profileInstructions?.trim() ? `## Instrucciones del especialista (Creative Studio)\n${profileInstructions.trim()}` : ""].filter(Boolean).join("\n\n");
     const compactionBudgets = agentCompactionSettings(configuredModel.contextWindow, configuredModel.maxOutputTokens, "compactionPolicy" in configuredModel ? configuredModel.compactionPolicy : undefined);
     const resources = await createAgentResources(cwd, tools, SettingsManager.inMemory({
       compaction: { enabled: true, reserveTokens: compactionBudgets.reserveTokens, keepRecentTokens: compactionBudgets.keepRecentTokens },
     }), [instructions, scheduled
       ? "本轮由定时任务在后台触发。按任务原有范围执行；需要用户确认、缺少前台画布或其他条件时，在结果中说明具体待办，供用户回到对话处理。"
-      : ""].filter(Boolean).join("\n\n"));
+      : ""].filter(Boolean).join("\n\n"), profileSkills);
     const resendEntry = resendFrom ? history.getBranch().find((item) => item.id === resendFrom) : undefined;
     if (resendFrom && (resendEntry?.type !== "message" || resendEntry.message.role !== "user")) {
       throw Object.assign(new Error("重发消息不在当前对话中，请重新打开对话"), { status: 400 });

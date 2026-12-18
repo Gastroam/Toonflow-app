@@ -73,6 +73,7 @@ const allSettingsPanels = [
     component: defineAsyncComponent(() => import("./panels/languageModel/index.vue")),
   },
   { id: "mediaModel", label: "媒体模型", icon: IconPhotoVideo, component: defineAsyncComponent(() => import("./panels/mediaModel/index.vue")) },
+  { id: "creativeStudio", label: "Creative Studio", icon: IconUsersGroup, component: defineAsyncComponent(() => import("./panels/creativeStudio/index.vue")) },
   {
     id: "pluginMarket",
     label: "插件市场",
@@ -98,7 +99,7 @@ const allSettingsPanels = [
 const publicAccountPanel = { ...allSettingsPanels[0]!, get label() { return translate("账号"); } };
 const settingsPanels = computed(() => allSettingsPanels.filter(item => {
   if (publicWeb.value && currentUser.value?.role === "user") return ["account", "general", "about"].includes(item.id);
-  if (publicWeb.value && ["multiTenant", "deviceLink", "mcp", "developer", "pluginMarket"].includes(item.id)) return false;
+  if (publicWeb.value && ["multiTenant", "deviceLink", "mcp", "developer", "pluginMarket", "creativeStudio"].includes(item.id)) return false;
   return !multiTenantEnabled.value || !["languageModel", "mediaModel", "developer"].includes(item.id);
 }).map(item => publicWeb.value && item.id === "account" ? publicAccountPanel : item));
 const activePanel = shallowRef(settingsPanels.value[0]!);
