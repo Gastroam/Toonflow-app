@@ -6,6 +6,7 @@ import type { MediaModel } from "@toonflow/tools-scaffold/runtime";
 import type { SavedMcpServer } from "@toonflow/mcp/client";
 import { callMcpTool, effectiveExposure, isElevenLabsMcpServer, listMcpServers, primeMcpOAuthStore } from "@/utils/mcp/servers";
 import { findFfprobe, probeAudioDuration } from "@/utils/media/timing";
+import { reserveProductionBudget } from "@/agent/runtime/productionAuth";
 import { detectMimeType } from "@/utils/media/priceReference";
 
 // ACT (MCP-MEDIA-2): ruta ElevenLabs (MCP OAuth) como proveedor multimedia
@@ -517,6 +518,9 @@ export function createElevenLabsMcpRuntimeProvider(
       if (estimate.credits > maxCredits!) {
         fail(`Presupuesto MCP excedido antes de enviar: estimado ${estimate.credits} créditos > maxCredits ${maxCredits} para esta operación. La estimación no es el coste real final; ajusta el tope o divide el texto`, 402);
       }
+      // Creative Studio (paso 2): la autorización de producción, si existe,
+      // reserva créditos MCP y caracteres antes del envío facturable.
+      await reserveProductionBudget({ creditsMcp: estimate.credits, ttsCharacters: [...text].length });
       await remember({ elevenLabsMcpStage: "estimated", elevenLabsMcpEstimatedCredits: estimate.credits, elevenLabsMcpMaxCredits: maxCredits, elevenLabsMcpVoiceId: voiceId, elevenLabsMcpModelId: request.model, ...(estimate.flowId ? { elevenLabsMcpFlowId: estimate.flowId } : {}) });
       let started: Record<string, unknown>;
       try {

@@ -14,6 +14,7 @@ import { getStatus as getFfmpegStatus } from "@/utils/ffmpeg";
 import { detectMimeType } from "@/utils/media/priceReference";
 import { isWithin } from "@/utils/workspace/files";
 import { isEnabled as isMultiTenantEnabled } from "@/utils/multiTenant/mode";
+import { reserveProductionBudget } from "@/agent/runtime/productionAuth";
 
 export const googleFlowProviderId = "googleFlow";
 const googleFlowVersion = "1.0.0";
@@ -986,6 +987,12 @@ export function createGoogleFlowRuntimeProvider(
       }
       const { model, aspect, duration, resolution, gflowMode, initialImage, endImage, referenceImages, maxCredits } = validateVideoRequest(request, true);
       await requireFfprobePath();
+      // Creative Studio (paso 2): reserva del conteo de clips contra la
+      // autorización de producción antes de preparar/enviar nada. Los
+      // créditos de vídeo no tienen estimación medida previa al envío en
+      // esta ruta (el tope por operación maxCredits ya rige); por eso aquí
+      // solo se reserva el conteo, nunca un importe inventado.
+      await reserveProductionBudget({ videoClips: 1 });
       const stagingId = randomUUID();
       const stagingDir = await ensureStagingDir(stagingId);
       onStaging?.(stagingId);
@@ -1134,6 +1141,10 @@ export function createGoogleFlowRuntimeProvider(
           balanceBeforeTokens,
           balanceBeforeAt: new Date(balanceBeforeAtMs).toISOString(),
         };
+        // Creative Studio (paso 2): reserva de la generación y sus créditos
+        // fijos medidos (dry-run) antes del envío; sin saldo previo leído no
+        // se llega aquí (preflight GF-MUS-4b intacto).
+        await reserveProductionBudget({ musicGenerations: 1, creditsMusic: expectedCost });
         await saveTaskData({ stage: "submitting", mediaType: "audio", stagingId, outFile, model, seconds, musicMaxCredits, accountingEvidence });
         activeMusicSubmissions.set(stagingId, balanceBeforeAtMs);
         const makeDeltaGuard = () => ({

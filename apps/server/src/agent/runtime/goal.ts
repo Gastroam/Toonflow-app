@@ -2,6 +2,7 @@ import { z } from "zod";
 import type { SessionManager, ToolDefinition } from "@earendil-works/pi-coding-agent";
 import type { ActiveAgentSession } from "@/agent/runtime/sessions";
 import type { AgentCommand, AgentGoal } from "@/agent/runtime/types";
+import { currentContextProductionAuth } from "@/agent/runtime/productionAuth";
 
 const goalObjective = z.string().trim().min(1).max(8000);
 const goalState = z.object({
@@ -89,9 +90,13 @@ export function beginGoalRound(active: ActiveAgentSession, start?: GoalRef) {
   const firstRound = active.goalRound?.revision === goal.revision ? active.goalRound.firstRound : next.rounds;
   active.goalRound = { id: goal.id, revision: next.revision, firstRound };
   saveGoal(active.history, next, active);
+  const productionAuth = currentContextProductionAuth();
   return [
     `当前目标（第 ${next.rounds}/${next.maxRounds} 轮）：${JSON.stringify(next.objective)}`,
     "依据当前对话、工作区现状和已完成的工作继续推进。目标不扩大已有的权限与操作范围。",
+    ...(productionAuth?.status === "active"
+      ? [`Autorización de producción vigente (Creative Studio paso 2): ${JSON.stringify({ scope: productionAuth.scope, caps: productionAuth.caps, used: productionAuth.used })}. Dentro de esos topes no reconfirmes cada operación; si un tope se agota, esa operación se bloqueará antes de enviar y deberás parar esa línea e informar, sin sustituir el proveedor ni inventar costes.`]
+      : []),
     "完成并核实交付后调用 updateGoal 标记 completed；同一障碍连续三轮阻止推进时标记 blocked 并写明原因。尚有可做的工作时继续推进。",
     `本轮目标引用：${JSON.stringify({ id: next.id, revision: next.revision })}`,
   ].join("\n");

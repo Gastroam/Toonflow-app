@@ -14,6 +14,7 @@ import { modelGateway } from "@/utils/multiTenant/gateway";
 import { cleanupGoogleFlowStaging, createGoogleFlowRuntimeProvider, getGoogleFlowConfig, googleFlowProviderId, googleFlowProviderMetadata, isGoogleFlowEnabled, isGoogleFlowGenerationAuthorized, isGoogleFlowMusicAuthorized, resolveGflowCommand, resolveGoogleFlowPrompt } from "@/utils/media/googleFlow";
 import { createElevenLabsRuntimeProvider, discoverProviderVoices, elevenLabsModels, elevenLabsProviderId, getElevenLabsConfig, isElevenLabsEnabled, probeElevenLabsAccount } from "@/utils/media/elevenLabs";
 import { createElevenLabsMcpRuntimeProvider, elevenLabsMcpModels, elevenLabsMcpProviderId, listElevenLabsMcpMediaModels } from "@/utils/media/elevenLabsMcp";
+import { reserveImageBudget, type ProductionReservation } from "@/agent/runtime/productionAuth";
 
 const maxMediaSize = 100 * 1024 * 1024;
 export type MediaGenerationCheckpoint = {
@@ -437,6 +438,10 @@ async function executeMedia(
   };
   const written: string[] = [];
   const result: GeneratedMedia[] = [];
+  // Creative Studio (paso 2): reserva de imágenes contra la autorización de
+  // producción; se libera solo si el fallo prueba que nada se envió.
+  let imageReservation: ProductionReservation | null = null;
+  let submittedLocal = false;
   try {
     signal?.throwIfAborted();
     let assets: MediaAsset[] | undefined;
@@ -454,6 +459,8 @@ async function executeMedia(
       signal?.throwIfAborted();
       requireGenerationMode(task);
       if (!modelRouteCipher) finish = beginGeneration(provider);
+      if (mediaType === "image") imageReservation = await reserveImageBudget();
+      submittedLocal = true;
       markSubmitted();
       assets = type === "audio" ? await provider.generateAudio!(parameters as AudioRequest)
         : type === "image" ? await provider.generateImage!(parameters as ImageRequest) : await provider.generateVideo!(parameters as VideoRequest);
@@ -502,6 +509,7 @@ async function executeMedia(
     if (googleFlowStagingId) await cleanupGoogleFlowStaging(googleFlowStagingId).catch(() => {});
     return result;
   } catch (err) {
+    if (imageReservation && !submittedLocal) await imageReservation.release().catch(() => undefined);
     // ACT: 只回滚本次创建的文件，保留目录中已有的节点资源。
     if (!task && !modelRouteCipher) await Promise.all(written.map(path => unlink(path).catch((error: NodeJS.ErrnoException) => { if (error.code !== "ENOENT") throw error; })));
     throw err;

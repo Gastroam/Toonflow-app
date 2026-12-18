@@ -15,7 +15,7 @@ import { createAgentTools } from "@/agent/tools";
 import { agentCompactionSettings, createAgentResources } from "@/agent/runtime/resources";
 import { replyLanguageInstruction } from "@/agent/runtime/prompt";
 import { createPlanTool, planInstructions, readAgentPlan } from "@/agent/runtime/plan";
-import { createProductionAuthTools } from "@/agent/runtime/productionAuth";
+import { createProductionAuthTools, enterProductionAuthHistory } from "@/agent/runtime/productionAuth";
 import { beginGoalRound, createGoalTools, finishGoalRun, readAgentGoal } from "@/agent/runtime/goal";
 import { createAgentModel, getAgentModelConfiguration } from "@/agent/runtime/model";
 import { configureAgentRequests } from "@/agent/runtime/requests";
@@ -176,6 +176,10 @@ export async function run(
     const history = newHistory ?? SessionManager.open(sessionPath!, sessionsDir, cwd);
     const file = basename(history.getSessionFile()!);
     const parentFile = getParentSessionFile(history);
+    // Creative Studio (paso 2): el contexto de autorización (raíz de la
+    // conversación) viaja con este run para que los pipelines de gasto de
+    // agentes y subagentes consulten los topes vigentes.
+    enterProductionAuthHistory(history, sessionsDir);
     const automation = scheduled === "delegated" ? undefined : scheduled;
     if ((operation || automation) && parentFile) throw Object.assign(new Error("请在主对话中使用此命令"), { status: 400 });
     if (operation && !history.getBranch().some(entry => entry.type === "message")) {
