@@ -14,6 +14,7 @@ const input = z.object({
     z.strictObject({ action: z.literal("create"), objective }),
     z.strictObject({ action: z.literal("edit"), ...goalRef, objective }),
     z.strictObject({ action: z.enum(["pause", "resume", "clear"]), ...goalRef }),
+    z.strictObject({ action: z.literal("revokeProductionAuth"), ...goalRef }),
   ]),
 });
 

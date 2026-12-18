@@ -24,6 +24,16 @@ export type AgentAutomationCommand =
   | { action: "pause" | "resume" | "cancel" | "delete"; id: string; revision: number };
 
 export type AgentPlan = { active: boolean };
+export type ProductionCapKey =
+  | "preproductionImages" | "images" | "videoClips" | "ttsCharacters" | "musicGenerations"
+  | "extraAttemptsPerClip" | "creditsVideo" | "creditsMusic" | "creditsMcp";
+export type ProductionCaps = Partial<Record<ProductionCapKey, number>>;
+export type ProductionScope = { format?: string; durationSeconds?: number };
+export type AgentProductionAuth = {
+  id: string; revision: number; status: "active" | "revoked";
+  createdFromPlanHeading?: string;
+  scope: ProductionScope; caps: ProductionCaps; used: ProductionCaps;
+};
 export type AgentGoal = {
   id: string; revision: number; objective: string; status: "active" | "paused" | "completed" | "blocked";
   rounds: number; maxRounds: number; reason?: string; running: boolean;
@@ -32,7 +42,8 @@ export type AgentCommand =
   | { action: "plan"; enabled: boolean }
   | { action: "create"; objective: string }
   | { action: "edit"; id: string; revision: number; objective: string }
-  | { action: "pause" | "resume" | "clear"; id: string; revision: number };
+  | { action: "pause" | "resume" | "clear"; id: string; revision: number }
+  | { action: "revokeProductionAuth"; id: string; revision: number };
 
 export type AgentToolCall = ToolCall & { question?: QuestionRequest & { callId: string } };
 
@@ -89,6 +100,7 @@ export type AgentPeerMessage = {
 export type AgentEvent =
   | { type: "plan"; plan: AgentPlan }
   | { type: "goal"; goal: AgentGoal | null }
+  | { type: "productionAuth"; productionAuth: AgentProductionAuth | null }
   | { type: "goalRound"; replyTo: string }
   | { type: "text" | "thinking"; blockId: string; delta?: string; content?: string; done?: boolean }
   | { type: "retry"; blockPrefix: string; replyTo?: string }

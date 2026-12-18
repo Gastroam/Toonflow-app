@@ -1,6 +1,6 @@
 # Creative Studio + autonomía autorizada — diseño por pasos (versión mínima)
 
-> Fase de diseño sobre master `fefea51a`. Propuesta pendiente de aprobación del propietario antes de implementar. Sustituye al plan de seis fases inicial por una integración aditiva sobre raíles existentes: sin paquete de equipo nuevo, sin libro/servicio de presupuesto nuevo, sin sistema nuevo de modalidades. Todo lo nuevo es opt-in: sin autorización activa, el comportamiento actual no cambia.
+> Fase de diseño sobre master `fefea51a`, aprobada por el propietario. Estado: Paso 0 integrado en master (`1077d680`); Paso 1 implementado en `feature/production-authorization` (autorización de producción creada al aprobar un plan con campos estructurados editables; siguiente: enforcement del Paso 2). Sustituye al plan de seis fases inicial por una integración aditiva sobre raíles existentes: sin paquete de equipo nuevo, sin libro/servicio de presupuesto nuevo, sin sistema nuevo de modalidades. Todo lo nuevo es opt-in: sin autorización activa, el comportamiento actual no cambia.
 
 ## Intención
 
