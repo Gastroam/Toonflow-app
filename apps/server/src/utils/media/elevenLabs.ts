@@ -12,6 +12,7 @@ import { deleteVoiceProfile, readVoiceProfiles, resolveVoiceProfile, saveVoicePr
 import { buildTimingDocument, exportSubtitles, findFfprobe, probeAudioDuration, timingDocumentSchema, writeTimingDocument, type TimingDocument } from "@/utils/media/timing";
 import type { ElevenLabsContext } from "@toonflow/tools-scaffold/runtime";
 import { lockWorkspaceFiles } from "@/utils/workspace/files";
+import { reserveProductionBudget } from "@/agent/runtime/productionAuth";
 
 // ACT (ELV-1 §B): builtin runtime provider mirroring the Google Flow pattern —
 // official ElevenLabs HTTPS APIs, credentials host-side only, no MCP/terminal
@@ -820,6 +821,9 @@ export function createElevenLabsRuntimeProvider(signal?: AbortSignal, saveTaskDa
         // versión se borra jamás.
         const adoptIndex = typeof other.adoptBlockIndex === "number" ? other.adoptBlockIndex : undefined;
         const adoptVersion = typeof other.adoptBlockVersion === "number" ? other.adoptBlockVersion : undefined;
+        // Creative Studio (paso 2): reserva única por el total que se enviará
+        // (una adopción sin envío de bloques no consume topes).
+        if (adoptIndex === undefined) await reserveProductionBudget({ ttsCharacters: willSubmitChars });
         if (adoptIndex !== undefined || adoptVersion !== undefined) {
           if (adoptIndex === undefined || adoptVersion === undefined) fail("other.adoptBlockIndex y other.adoptBlockVersion deben indicarse juntos para adoptar una versión");
           const adoptBlock = session.blocks.find(b => b.index === adoptIndex);
@@ -969,6 +973,8 @@ export function createElevenLabsRuntimeProvider(signal?: AbortSignal, saveTaskDa
         ...(typeof other.speed === "number" ? { speed: other.speed } : {}),
       });
       assertOperationBudget(other, [...text].length, "caracteres estimados (TTS)");
+      // Creative Studio (paso 2): reserva contra la autorización de producción.
+      await reserveProductionBudget({ ttsCharacters: [...text].length });
       const withTimestamps = other.withTimestamps !== false && TIMING_TTS_MODELS.has(request.model);
       const result = await client.textToSpeech({
         voiceId,
