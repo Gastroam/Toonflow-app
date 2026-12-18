@@ -197,20 +197,20 @@ nodeTools.register({
 
 nodeTools.register({
   name: "removeBackground",
-  description: "使用本机已安装的 ORMBG 本地模型去除工作区图片的背景（matte），把带透明通道的 PNG 写为派生文件并设为本节点图片输出；原图不改。生成图没有真实 alpha（如人物姿势需要叠到别的背景上）时，先调用本工具再交给下游合成。",
+  description: "Quita el fondo de una imagen del workspace con el modelo local ORMBG ya instalado (matte): escribe un PNG derivado con canal alfa y lo asigna como salida de imagen de este nodo; el original no se toca. Si una imagen generada no trae alpha real (p. ej. poses de personaje para componer sobre otro fondo), llama primero esta herramienta y entrega el resultado al nodo de destino.",
   parameters: z.strictObject({
-    path: z.string().min(1).max(4096).describe("工作区相对路径的图片文件"),
+    path: z.string().min(1).max(4096).describe("Ruta relativa al workspace de la imagen de origen"),
   }),
   async execute({ path }, { signal }) {
     signal?.throwIfAborted();
-    if (task.value || uploading.value || editor.value?.busy || inpaintPrompt.value?.creating || lighting.value?.generating || multiAngle.value?.generating || panorama.value?.busy) throw new Error("图片处理中，请稍后重试");
+    if (task.value || uploading.value || editor.value?.busy || inpaintPrompt.value?.creating || lighting.value?.generating || multiAngle.value?.generating || panorama.value?.busy) throw new Error("La imagen se está procesando; inténtalo de nuevo en un momento");
     const mimeType = getMediaMimeType({ name: path, type: "" });
-    if (!mimeType.startsWith("image/") || mimeType === "image/gif") throw new Error("请选择静态图片，GIF 不能用于此工具");
+    if (!mimeType.startsWith("image/") || mimeType === "image/gif") throw new Error("Selecciona una imagen estática; los GIF no sirven para esta herramienta");
     const workspace = files.getWorkspaceFiles();
     const model = createLocalModelClient();
     const abortSignal = signal ?? new AbortController().signal;
     const item = (await model.list(abortSignal)).find(entry => entry.id === "ormbg");
-    if (!item?.installed) throw new Error("本地模型 ORMBG 未安装，请先在设置中下载安装");
+    if (!item?.installed) throw new Error("El modelo local ORMBG no está instalado; descárgalo primero en Ajustes");
     uploading.value = true;
     const outputDirectory = `assets/${crypto.randomUUID()}`;
     try {
@@ -220,10 +220,10 @@ nodeTools.register({
         directory: workspaceDirectory(),
         source: { url: path, mimeType },
         model, workspace, values: {}, attachments: [], outputDirectory, signal: abortSignal,
-        ffmpeg: async () => { throw new Error("背景去除不需要 ffmpeg"); },
+        ffmpeg: async () => { throw new Error("El recorte de fondo no necesita ffmpeg"); },
       };
       const [result] = await runImageModel("ormbg", context);
-      if (!result) throw new Error("模型未返回图片");
+      if (!result) throw new Error("El modelo no devolvió ninguna imagen");
       abortSignal.throwIfAborted();
       const segments = path.split("/").filter(Boolean);
       const fileName = segments.at(-1)!.replace(/\.[^.]+$/, "");
@@ -234,7 +234,7 @@ nodeTools.register({
       return outputs.value.image;
     } finally {
       uploading.value = false;
-      // ACT: 临时目录清理失败不影响已采用的派生文件
+      // ACT: si la limpieza del temporal falla, el derivado ya adoptado no se afecta
       await workspace.remove(outputDirectory, true).catch(() => undefined);
     }
   },
