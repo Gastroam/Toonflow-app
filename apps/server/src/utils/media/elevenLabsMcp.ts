@@ -4,7 +4,7 @@ import { mkdir, rm, writeAtomic, writeFile } from "@toonflow/file";
 import type { ProviderPrice, ProviderPriceRequest, ProviderTaskData, ProviderTools } from "@toonflow/providers";
 import type { MediaModel } from "@toonflow/tools-scaffold/runtime";
 import type { SavedMcpServer } from "@toonflow/mcp/client";
-import { callMcpTool, isElevenLabsMcpServer, listMcpServers, primeMcpOAuthStore } from "@/utils/mcp/servers";
+import { callMcpTool, effectiveExposure, isElevenLabsMcpServer, listMcpServers, primeMcpOAuthStore } from "@/utils/mcp/servers";
 import { findFfprobe, probeAudioDuration } from "@/utils/media/timing";
 import { detectMimeType } from "@/utils/media/priceReference";
 
@@ -83,7 +83,9 @@ export async function getElevenLabsMcpRouteState(connectorIdOverride?: string): 
     server,
     authenticated: server?.authStatus === "connected",
     grantedScopes: server?.grantedScopes ?? "",
-    exposureOff: !remote || (remote.exposure ?? "off") === "off",
+    // MCP-UX-1: exposure defaults to AUTO once the owner saves+enables+
+    // authenticates the connector; only an explicit "off" locks the route.
+    exposureOff: !remote || effectiveExposure(remote) === "off",
     accessAuthorized: remote?.authorizedTools ?? [],
     operationAuthorized: remote?.operationAuthorizedTools ?? [],
   };
@@ -97,13 +99,18 @@ export function elevenLabsMcpReadiness(state: ElevenLabsMcpRouteState, voicesVer
   if (!state.grantedScopes.split(/\s+/).filter(Boolean).includes(REQUIRED_SCOPE)) {
     return { readiness: "locked", readinessReason: `Scope insuficiente: la sesión concede «${state.grantedScopes || "ninguno"}» y esta ruta requiere ${REQUIRED_SCOPE}. Re-autentícate con ese scope explícito; no se amplía automáticamente.` };
   }
-  if (state.exposureOff) return { readiness: "locked", readinessReason: `Exposición desactivada en el conector MCP: actívala y autoriza exactamente ${LIST_VOICES_TOOL}, ${GENERATE_SPEECH_TOOL} y ${RUN_STATUS_TOOL} (y ${GENERATE_SPEECH_TOOL} también en el tier de operación); el login por sí solo no expone nada.` };
-  const missingAccess = [GENERATE_SPEECH_TOOL, RUN_STATUS_TOOL].filter(name => !state.accessAuthorized.includes(name));
+  if (state.exposureOff) return { readiness: "locked", readinessReason: "Exposición desactivada explícitamente en el conector MCP (restricción avanzada del propietario): actívala en Ajustes para usar esta ruta." };
+  // MCP-UX-1: tools are auto-discovered/available after connect+auth+enable.
+  // An explicit non-empty allowlist saved by the owner remains an advanced
+  // restriction and is honored; empty/missing means automatic. The
+  // operation tier is the media pipeline itself (mandatory estimate +
+  // per-operation maxCredits), never a generic-agent bypass: generation
+  // tools stay off the generic MCP route (servers.ts §E).
+  const missingAccess = state.accessAuthorized.length
+    ? [GENERATE_SPEECH_TOOL, RUN_STATUS_TOOL].filter(name => !state.accessAuthorized.includes(name))
+    : [];
   if (missingAccess.length) {
-    return { readiness: "locked", readinessReason: `Herramientas no autorizadas: faltan ${missingAccess.join(", ")} en la allowlist del conector.` };
-  }
-  if (!state.operationAuthorized.includes(GENERATE_SPEECH_TOOL)) {
-    return { readiness: "locked", readinessReason: `Autorización de operación pendiente para ${GENERATE_SPEECH_TOOL}: el acceso permanente no basta; márcala también en el segundo tier del conector.` };
+    return { readiness: "locked", readinessReason: `Restricción avanzada del propietario: la allowlist del conector no incluye ${missingAccess.join(", ")}.` };
   }
   if (voicesVerified) return { readiness: "ready", readinessReason: "Ruta MCP verificada (descubrimiento de voces correcto). Cada generación exige estimación y presupuesto en créditos (maxCredits) por operación." };
   return { readiness: "authUnknown", readinessReason: "Herramientas autorizadas; descubrimiento de voces no verificado todavía. Cada generación exige estimación y presupuesto en créditos (maxCredits) por operación." };
@@ -172,7 +179,7 @@ export async function listElevenLabsMcpMediaModels(connectorIdOverride?: string)
   if (!state.server) return [];
   let voices: McpVoice[] = [];
   let voicesVerified = false;
-  const canDiscover = state.authenticated && !state.exposureOff && state.accessAuthorized.includes(LIST_VOICES_TOOL)
+  const canDiscover = state.authenticated && !state.exposureOff && (!state.accessAuthorized.length || state.accessAuthorized.includes(LIST_VOICES_TOOL))
     && (!state.grantedScopes || state.grantedScopes.split(/\s+/).includes(REQUIRED_SCOPE));
   if (canDiscover) {
     try {

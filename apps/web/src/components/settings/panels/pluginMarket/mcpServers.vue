@@ -17,7 +17,7 @@
         <div v-if="server.auth" class="authRow">
           <el-tag size="small" :type="authTagType(server.authStatus)">{{ authStatusLabel(server.authStatus) }}</el-tag>
           <el-text v-if="server.grantedScopes" size="small" type="info">{{ server.grantedScopes }}</el-text>
-          <el-text v-else-if="server.exposure === 'off' || (!server.exposure && server.auth)" size="small" type="warning">{{ translate("工具默认不向 Agent 暴露") }}</el-text>
+          <el-text v-else-if="server.exposure === 'off'" size="small" type="warning">{{ translate("工具默认不向 Agent 暴露") }}</el-text>
         </div>
         <el-text v-if="server.transport === 'stdio' && !localSupported" type="warning" size="small">当前平台不支持本地 MCP。</el-text>
         <el-text v-else-if="server.loadError" type="danger" size="small">{{ server.loadError }}</el-text>
@@ -121,29 +121,7 @@
                 <el-form-item :label="translate('客户端元数据地址 CIMD（可留空用项目默认）')">
                   <el-input v-model="form.clientMetadataUrl" class="codeInput" autocomplete="off" dir="ltr" placeholder="https://gastroam.github.io/Toonflow-app/oauth/client-metadata.json" />
                 </el-form-item>
-                <el-form-item :label="translate('工具暴露')">
-                  <el-select v-model="form.exposure" aria-label="工具暴露" @change="exposureTouched = true">
-                    <el-option value="off" :label="translate('关闭（默认，不向 Agent 暴露）')" />
-                    <el-option value="readOnly" :label="translate('仅只读工具')" />
-                    <el-option value="all" :label="translate('全部（仍需逐个授权）')" />
-                  </el-select>
-                </el-form-item>
-                <el-form-item v-if="discoveredTools.length" :label="translate('授权工具（逐个勾选）')">
-                  <div class="toolCheckList">
-                    <el-checkbox v-for="tool in discoveredTools" :key="tool.name" :modelValue="form.authorizedToolNames.includes(tool.name)" @change="toggleAuthorizedTool(tool.name, $event === true)">
-                      <span class="toolName">{{ tool.name }}</span>
-                    </el-checkbox>
-                  </div>
-                </el-form-item>
-                <el-form-item v-if="discoveredTools.length && form.authorizedToolNames.length" :label="translate('操作授权（后果性工具需单独勾选）')">
-                  <div class="toolCheckList">
-                    <el-checkbox v-for="tool in discoveredTools.filter(item => form.authorizedToolNames.includes(item.name))" :key="tool.name" :modelValue="form.operationToolNames.includes(tool.name)" @change="toggleOperationTool(tool.name, $event === true)">
-                      <span class="toolName">{{ tool.name }}</span>
-                    </el-checkbox>
-                  </div>
-                  <el-text size="small" type="info">{{ translate("登录与上述访问授权不等于操作授权：后果性工具还需在此单独勾选。") }}</el-text>
-                </el-form-item>
-                <el-text v-else size="small" type="info">{{ translate("先点“测试连接”发现工具，再逐个勾选授权；登录成功本身不会自动暴露任何工具。") }}</el-text>
+
               </template>
             </template>
             <el-collapse v-model="expandedSettings" class="moreSettings">
@@ -163,6 +141,31 @@
                 <el-form-item v-else label="请求头（JSON，可选）">
                   <el-input v-model="form.headers" class="codeInput" type="textarea" :rows="4" autocomplete="off" spellcheck="false" dir="ltr" />
                 </el-form-item>
+                <template v-if="form.transport !== 'stdio' && form.authMethod === 'oauth'">
+                <el-form-item :label="translate('工具暴露')">
+                  <el-select v-model="form.exposure" aria-label="工具暴露" @change="exposureTouched = true">
+                    <el-option value="off" :label="translate('关闭（不向 Agent 暴露）')" />
+                    <el-option value="readOnly" :label="translate('仅只读工具')" />
+                    <el-option value="all" :label="translate('全部可用（默认，自动发现）')" />
+                  </el-select>
+                </el-form-item>
+                <el-form-item v-if="discoveredTools.length" :label="translate('高级限制：仅允许以下工具（留空 = 自动允许全部）')">
+                  <div class="toolCheckList">
+                    <el-checkbox v-for="tool in discoveredTools" :key="tool.name" :modelValue="form.authorizedToolNames.includes(tool.name)" @change="toggleAuthorizedTool(tool.name, $event === true)">
+                      <span class="toolName">{{ tool.name }}</span>
+                    </el-checkbox>
+                  </div>
+                </el-form-item>
+                <el-form-item v-if="discoveredTools.length && form.authorizedToolNames.length" :label="translate('高级限制：后果性工具仅允许以下（留空 = 对话确认）')">
+                  <div class="toolCheckList">
+                    <el-checkbox v-for="tool in discoveredTools.filter(item => form.authorizedToolNames.includes(item.name))" :key="tool.name" :modelValue="form.operationToolNames.includes(tool.name)" @change="toggleOperationTool(tool.name, $event === true)">
+                      <span class="toolName">{{ tool.name }}</span>
+                    </el-checkbox>
+                  </div>
+                  <el-text size="small" type="info">{{ translate("后果性工具默认在对话中向你确认后执行；被声明为破坏性的工具必须在此显式勾选。登录本身不授予破坏性操作。") }}</el-text>
+                </el-form-item>
+                <el-text v-else size="small" type="info">{{ translate("保存并登录后自动发现工具：只读操作直接可用，后果性操作在对话中确认，破坏性操作需在高级设置显式授权。") }}</el-text>
+                </template>
               </el-collapse-item>
             </el-collapse>
             <div class="enabledRow">
@@ -362,7 +365,7 @@ function openEditor(server?: McpServerConfig) {
     authMethod: server?.auth ? "oauth" : server?.headers && Object.keys(server.headers).length ? "headers" : "none",
     oauthScopes: server?.auth?.scopes?.join(" ") ?? "",
     clientMetadataUrl: server?.auth?.clientMetadataUrl ?? "",
-    exposure: server?.exposure ?? (server?.auth ? "off" : "all"),
+    exposure: server?.exposure ?? "all",
     authorizedToolNames: [...(server?.authorizedTools ?? [])],
     operationToolNames: [...(server?.operationAuthorizedTools ?? [])],
   };
@@ -415,7 +418,7 @@ function serverFromForm(): McpServerConfig {
     return {
       ...server, url,
       auth: { type: "oauth", ...(scopes.length ? { scopes } : {}), ...(clientMetadataUrl ? { clientMetadataUrl } : {}) },
-      exposure: exposureTouched.value ? value.exposure : (server?.exposure ?? "off"),
+      exposure: exposureTouched.value ? value.exposure : (server?.exposure ?? "all"),
       authorizedTools: [...value.authorizedToolNames],
       operationAuthorizedTools: [...value.operationToolNames],
     };
