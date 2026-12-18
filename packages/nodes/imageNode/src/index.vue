@@ -87,7 +87,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, ref, watch } from "vue";
+import { computed, inject, nextTick, ref, watch } from "vue";
 import mediaNodePreview from "@toonflow/node-shared/mediaNodePreview";
 import { IconColumns2, IconPhoto, IconUpload, IconFolder, IconTransfer, IconLayoutGrid, IconBrush, IconPencil, IconSun, IconCameraRotate, IconPanoramaHorizontal, IconChevronDown } from "@tabler/icons-vue";
 import { ElButton, ElImageViewer, ElMessage } from "element-plus";
@@ -95,7 +95,9 @@ import { nodeSkeleton, nodeTools, useNode, z, type NodeHandle, type NodeMediaVal
 import { getMediaMimeType } from "@toonflow/node-shared/mediaTypes";
 import mediaToolMenu from "@toonflow/node-shared/mediaToolMenu";
 import mediaToolDialog from "@toonflow/node-shared/mediaToolDialog";
-import { useMediaToolResult, type MediaToolSelection } from "@toonflow/node-shared/mediaTools";
+import { useMediaToolResult, type MediaToolContext, type MediaToolSelection } from "@toonflow/node-shared/mediaTools";
+import { createLocalModelClient } from "@toonflow/plugin-server/localModelClient";
+import { runImageModel } from "./imageModels";
 import { imageTools, runImageTool } from "./imageTools";
 import { fallbackImageFormat } from "./imageCanvas";
 import imageGridSplit from "./components/imageGridSplit.vue";
@@ -118,6 +120,7 @@ defineOptions({
 const { node, nodeProps, outputs, nodeEvent, files, updateNodeInternals } = useNode({
   label: "图片",
 });
+const workspaceDirectory = inject<() => string>("workspaceDirectory", () => "");
 const { task, preview } = useMediaToolResult(node.id, "image");
 const fileInput = ref<HTMLInputElement>();
 const toolMenu = ref<InstanceType<typeof mediaToolMenu>>();
@@ -188,6 +191,51 @@ nodeTools.register({
       return outputs.value.image;
     } finally {
       uploading.value = false;
+    }
+  },
+});
+
+nodeTools.register({
+  name: "removeBackground",
+  description: "使用本机已安装的 ORMBG 本地模型去除工作区图片的背景（matte），把带透明通道的 PNG 写为派生文件并设为本节点图片输出；原图不改。生成图没有真实 alpha（如人物姿势需要叠到别的背景上）时，先调用本工具再交给下游合成。",
+  parameters: z.strictObject({
+    path: z.string().min(1).max(4096).describe("工作区相对路径的图片文件"),
+  }),
+  async execute({ path }, { signal }) {
+    signal?.throwIfAborted();
+    if (task.value || uploading.value || editor.value?.busy || inpaintPrompt.value?.creating || lighting.value?.generating || multiAngle.value?.generating || panorama.value?.busy) throw new Error("图片处理中，请稍后重试");
+    const mimeType = getMediaMimeType({ name: path, type: "" });
+    if (!mimeType.startsWith("image/") || mimeType === "image/gif") throw new Error("请选择静态图片，GIF 不能用于此工具");
+    const workspace = files.getWorkspaceFiles();
+    const model = createLocalModelClient();
+    const abortSignal = signal ?? new AbortController().signal;
+    const item = (await model.list(abortSignal)).find(entry => entry.id === "ormbg");
+    if (!item?.installed) throw new Error("本地模型 ORMBG 未安装，请先在设置中下载安装");
+    uploading.value = true;
+    const outputDirectory = `assets/${crypto.randomUUID()}`;
+    try {
+      await workspace.mkdir("assets").catch(error => { if (error?.response?.data?.data?.code !== "EEXIST") throw error; });
+      await workspace.mkdir(outputDirectory);
+      const context: MediaToolContext = {
+        directory: workspaceDirectory(),
+        source: { url: path, mimeType },
+        model, workspace, values: {}, attachments: [], outputDirectory, signal: abortSignal,
+        ffmpeg: async () => { throw new Error("背景去除不需要 ffmpeg"); },
+      };
+      const [result] = await runImageModel("ormbg", context);
+      if (!result) throw new Error("模型未返回图片");
+      abortSignal.throwIfAborted();
+      const segments = path.split("/").filter(Boolean);
+      const fileName = segments.at(-1)!.replace(/\.[^.]+$/, "");
+      const dir = segments.slice(0, -1).join("/");
+      const url = `${dir ? `${dir}/` : ""}${fileName}_matte_${Date.now()}.png`;
+      await workspace.rename(result.path, url);
+      outputs.value.image = { dataType: "IMAGE", value: { url, mimeType: "image/png" } };
+      return outputs.value.image;
+    } finally {
+      uploading.value = false;
+      // ACT: 临时目录清理失败不影响已采用的派生文件
+      await workspace.remove(outputDirectory, true).catch(() => undefined);
     }
   },
 });
