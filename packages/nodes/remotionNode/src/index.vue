@@ -1,52 +1,66 @@
 <template>
-  <nodeSkeleton v-bind="nodeProps" :processing="busy" :topVisible="node.selected && !busy" topWidth="max-content">
+  <nodeSkeleton
+    v-bind="nodeProps"
+    :titleDetail="resolution"
+    :processing="busy"
+    :topVisible="node.selected && !busy"
+    topWidth="max-content"
+    :downloadUrl="displayUrl"
+    :downloadName="activeOutputFile?.url.split(/[\\/]/).at(-1)"
+    :mediaAspect="displayUrl ? mediaAspect : 0"
+    @fullscreen="openFullscreen">
     <template #topActions>
       <el-button :icon="IconPlayerPlay" text :title="t`渲染片段`" :aria-label="t`渲染片段`" :disabled="busy || !data.clipId" @click.stop="startRender('media')">{{ t`渲染` }}</el-button>
+      <el-button :icon="IconPhoto" text :title="t`渲染帧`" :aria-label="t`渲染帧`" :disabled="busy || !data.clipId" @click.stop="startRender('still')">{{ t`帧` }}</el-button>
       <el-button v-if="busy && activeJobId" :icon="IconPlayerStop" text :title="t`取消渲染`" :aria-label="t`取消渲染`" @click.stop="cancelActive">{{ t`取消` }}</el-button>
-      <el-button :icon="IconTrash" text :title="t`删除项目`" :aria-label="t`删除项目`" :disabled="busy" @click.stop="removeProject">{{ t`删除` }}</el-button>
+      <el-button :icon="studioRunning ? IconPlayerStop : IconDeviceDesktop" text :loading="studioBusy" :disabled="!data.projectId" :title="studioRunning ? t`停止 Studio` : t`Studio`" :aria-label="studioRunning ? t`停止 Studio` : t`Studio`" @click.stop="toggleStudio">{{ t`Studio` }}</el-button>
+      <el-button v-if="videoPreviewUrl && stillPreviewUrl" :icon="IconVideo" text :type="displayKind === 'video' ? 'primary' : undefined" :aria-pressed="displayKind === 'video'" :title="t`预览视频`" :aria-label="t`预览视频`" @click.stop="previewMode = 'video'" />
+      <el-button v-if="videoPreviewUrl && stillPreviewUrl" :icon="IconPhoto" text :type="displayKind === 'still' ? 'primary' : undefined" :aria-pressed="displayKind === 'still'" :title="t`预览帧`" :aria-label="t`预览帧`" @click.stop="previewMode = 'still'" />
     </template>
-    <div class="remotionContent nopan" :inert="busy">
-      <div class="clipRow">
-        <el-input v-model="data.projectId" size="small" :aria-label="t`Remotion 项目 ID`" @change="loadProject().catch(showError)" />
-        <el-button size="small" text :icon="IconRefresh" :title="t`刷新片段列表`" :aria-label="t`刷新`" :loading="loading" @click.stop="loadProject().catch(showError)" />
+    <template #topRightActions>
+      <el-dropdown trigger="click" placement="bottom-end" :disabled="busy || !player?.ready || player?.capturing" @command="player?.captureFrame($event)">
+        <el-button :icon="IconPhotoScan" :loading="player?.capturing" :disabled="busy || !player?.ready || player?.capturing" text :title="t`截取视频帧`" :aria-label="t`截取视频帧`" />
+        <template #dropdown>
+          <el-dropdown-menu>
+            <el-dropdown-item command="current" :icon="IconPhotoScan">截取当前帧</el-dropdown-item>
+            <el-dropdown-item command="first" :icon="IconPlayerSkipBack">截取首帧</el-dropdown-item>
+            <el-dropdown-item command="last" :icon="IconPlayerSkipForward">截取尾帧</el-dropdown-item>
+          </el-dropdown-menu>
+        </template>
+      </el-dropdown>
+    </template>
+    <mediaNodePreview v-model:resolution="resolution" :src="displayUrl" class="videoContent nopan">
+      <videoPlayer
+        v-if="displayKind === 'video' && videoPreviewUrl"
+        :key="videoPreviewUrl"
+        ref="player"
+        :src="videoPreviewUrl"
+        preload="metadata"
+        @loadedmetadata="resizeVideo" />
+      <img
+        v-else-if="displayKind === 'still' && stillPreviewUrl"
+        :src="stillPreviewUrl"
+        class="stillPreview"
+        alt=""
+        draggable="false"
+        @load="resizeImage" />
+      <div v-else class="videoEmpty" role="img" aria-label="暂无渲染输出">
+        <IconLayoutGrid :size="48" stroke="1.25" aria-hidden="true" />
       </div>
-      <el-select v-model="data.clipId" size="small" filterable :placeholder="t`选择片段`" :aria-label="t`选择片段`" @change="onClipChange">
-        <el-option v-for="clip in clips" :key="clip.id" :label="`${clip.id} · ${clip.width}×${clip.height} · ${clip.fps}fps · ${clip.durationInFrames}f`" :value="clip.id" />
-      </el-select>
-      <div class="clipMeta" v-if="selectedClip">
-        <span>{{ selectedClip.width }}×{{ selectedClip.height }} · {{ selectedClip.fps }}fps · {{ selectedClip.durationInFrames }}f</span>
-        <span v-if="projectRevision">rev {{ projectRevision.slice(0, 8) }}</span>
-        <span v-if="renderOutdated" class="outdated">{{ t`已渲染输出基于旧修订` }}</span>
-        <span v-else-if="lastRenderPath" class="rendered">{{ t`已按当前修订渲染` }}</span>
+      <div v-if="busy" class="renderProgress nopan" role="status">
+        <el-progress :percentage="progress" :showText="false" />
+        <span v-if="statusText">{{ statusText }}</span>
       </div>
-      <el-input v-model="data.propsText" size="small" type="textarea" :rows="2" :aria-label="t`输入 Props (JSON)`" />
-      <div v-for="binding in bindings" :key="binding.key" class="bindingRow">
-        <el-tag size="small">{{ binding.dataType }}</el-tag>
-        <span class="bindingPath">{{ binding.display }}</span>
-        <el-input :modelValue="binding.propName" size="small" :aria-label="t`参数名`" style="width: 110px" @update:modelValue="value => setBindingName(binding.key, String(value))" />
-      </div>
-      <div class="clipRow">
-        <el-select v-model="data.mode" size="small" :aria-label="t`执行模式`" style="flex: 1">
-          <el-option :label="t`Native Workspace`" value="nativeWorkspace" />
-          <el-option :label="t`Trusted Host`" value="trustedHost" />
-        </el-select>
-      </div>
-      <div class="renderRow">
-        <el-button size="small" type="primary" :loading="busy" :disabled="busy || !data.clipId" @click.stop="startRender('media')">{{ t`渲染片段` }}</el-button>
-        <el-button size="small" :disabled="busy || !data.clipId" @click.stop="startRender('still')">{{ t`渲染帧` }}</el-button>
-        <el-button size="small" :icon="studioRunning ? IconPlayerStop : IconDeviceDesktop" :loading="studioBusy" :disabled="!data.projectId" @click.stop="toggleStudio">{{ studioRunning ? t`停止 Studio` : t`Studio` }}</el-button>
-      </div>
-      <el-progress v-if="busy" :percentage="progress" />
-      <div v-if="statusText" class="statusText">{{ statusText }}</div>
-      <div v-if="errorText" class="renderError">{{ errorText }}</div>
-    </div>
+    </mediaNodePreview>
   </nodeSkeleton>
+  <el-image-viewer v-if="stillViewerVisible && stillPreviewUrl" :urlList="[stillPreviewUrl]" teleported @close="stillViewerVisible = false" />
 </template>
-
 <script setup lang="ts">
-import { computed, onScopeDispose, ref, shallowRef, watch } from "vue";
-import { ElButton, ElInput, ElMessage, ElMessageBox, ElOption, ElProgress, ElSelect } from "element-plus";
-import { IconDeviceDesktop, IconLayoutGrid, IconPlayerPlay, IconPlayerStop, IconRefresh, IconTrash } from "@tabler/icons-vue";
+import { computed, nextTick as nextTickRef, onScopeDispose, ref, shallowRef, watch } from "vue";
+import { ElButton, ElDropdown, ElDropdownMenu, ElDropdownItem, ElImageViewer, ElMessage, ElProgress } from "element-plus";
+import { IconDeviceDesktop, IconLayoutGrid, IconPlayerPlay, IconPlayerStop, IconPhoto, IconPhotoScan, IconPlayerSkipBack, IconPlayerSkipForward, IconVideo } from "@tabler/icons-vue";
+import mediaNodePreview from "@toonflow/node-shared/mediaNodePreview";
+import videoPlayer from "@toonflow/node-video/videoPlayer";
 import { t } from "@toonflow/i18n/vue";
 import { nodeSkeleton, nodeTools, useNode, useNodeInputs, z, type NodeInputValue } from "@toonflow/nodes-scaffold/runtime";
 import { showNodeError } from "@toonflow/node-shared/showNodeError";
@@ -73,6 +87,7 @@ type RemotionNodeData = {
   /** Existing render adopted without regenerating (CREATIVE-1b). */
   adoptedPath?: string;
   adoptedKind?: "media" | "still";
+  adoptedClipId?: string;
   frame?: number;
   bindingNames?: Record<string, string>;
 };
@@ -80,7 +95,7 @@ type RemotionNodeData = {
 interface ClipInfo { id: string; width: number; height: number; fps: number; durationInFrames: number }
 interface ProjectInfo { id: string; name: string; clips: ClipInfo[]; revision?: string; renders?: { clipId: string; revision: string; outputPath: string; status: string; kind?: string }[] }
 
-const { id, node, nodeProps, outputs, nodeEvent, files } = useNode({ label: "Remotion Clip" });
+const { id, node, nodeProps, outputs, nodeEvent, files, updateNodeInternals } = useNode({ label: "Remotion Clip" });
 const data = computed(() => node.data as unknown as RemotionNodeData);
 data.value.projectId ??= "main";
 data.value.clipId ??= "";
@@ -89,7 +104,6 @@ data.value.mode ??= "nativeWorkspace";
 
 const clips = ref<ClipInfo[]>([]);
 const projectRevision = ref("");
-const loading = ref(false);
 const busy = ref(false);
 const progress = ref(0);
 const statusText = ref("");
@@ -101,14 +115,7 @@ const studioBusy = ref(false);
 let pollTimer: ReturnType<typeof setInterval> | undefined;
 let directoryCache: string | undefined;
 
-const selectedClip = computed(() => clips.value.find(clip => clip.id === data.value.clipId));
-const lastRender = computed(() => {
-  const renders = projectInfo.value?.renders ?? [];
-  return [...renders].reverse().find(record => record.clipId === data.value.clipId && record.status === "succeeded");
-});
 const projectInfo = ref<ProjectInfo | undefined>(undefined);
-const lastRenderPath = computed(() => lastRender.value?.outputPath);
-const renderOutdated = computed(() => !!lastRender.value && !!projectRevision.value && lastRender.value.revision !== projectRevision.value);
 
 const inputs = useNodeInputs();
 const connectedInputs = shallowRef<NodeInputValue[]>([]);
@@ -214,6 +221,39 @@ function showError(error: unknown) {
   showNodeError(error, t`Remotion 操作失败`);
 }
 
+// REM-UX-1: standard media presentation (same shell/player as Video and
+// Video Generation nodes). The preview consumes the node's REAL outputs:
+// a video/still output only shows when it belongs to the currently bound
+// composition (registry latest render for this clip, or an explicit
+// adoption for this clip — see loadProjectInner identity resolution).
+const player = ref<InstanceType<typeof videoPlayer>>();
+const resolution = ref("");
+const mediaAspect = ref(0);
+const stillViewerVisible = ref(false);
+const previewMode = ref<"video" | "still">("video");
+const videoFile = computed(() => outputs.value.video?.dataType === "VIDEO" ? outputs.value.video.value : undefined);
+const stillFile = computed(() => outputs.value.still?.dataType === "IMAGE" ? outputs.value.still.value : undefined);
+const videoPreviewUrl = files.useFileUrl(videoFile, error => showError(error));
+const stillPreviewUrl = files.useFileUrl(stillFile, error => showError(error));
+const displayKind = computed<"video" | "still">(() => previewMode.value === "still" && stillPreviewUrl.value ? "still" : videoPreviewUrl.value ? "video" : "still");
+const displayUrl = computed(() => displayKind.value === "video" ? videoPreviewUrl.value : stillPreviewUrl.value);
+const activeOutputFile = computed(() => displayKind.value === "video" ? videoFile.value : stillFile.value);
+async function resizeVideo(event: Event) {
+  const video = event.currentTarget as HTMLVideoElement;
+  if (!video.videoWidth || !video.videoHeight) return;
+  mediaAspect.value = video.videoWidth / video.videoHeight;
+  await nextTickRef();
+  updateNodeInternals();
+}
+function resizeImage(event: Event) {
+  const img = event.currentTarget as HTMLImageElement;
+  if (img.naturalWidth && img.naturalHeight) mediaAspect.value = img.naturalWidth / img.naturalHeight;
+}
+function openFullscreen() {
+  if (displayKind.value === "video") player.value?.enterFullscreen();
+  else if (stillPreviewUrl.value) stillViewerVisible.value = true;
+}
+
 let loadProjectPromise: Promise<ProjectInfo> | undefined;
 function loadProject(): Promise<ProjectInfo> {
   // One in-flight load at a time: mount, clip changes and tool calls often
@@ -223,7 +263,6 @@ function loadProject(): Promise<ProjectInfo> {
 }
 
 async function loadProjectInner(): Promise<ProjectInfo> {
-  loading.value = true;
   try {
     const directory = await workspaceDirectory();
     const { project } = await api<{ project: ProjectInfo }>("/api/remotion/getProject?" + new URLSearchParams({ directory, project: data.value.projectId }));
@@ -232,28 +271,30 @@ async function loadProjectInner(): Promise<ProjectInfo> {
     projectRevision.value = project.revision ?? "";
     if (!clips.value.some(clip => clip.id === data.value.clipId) && clips.value[0]) data.value.clipId = clips.value[0].id;
     outputs.value.manifest = { dataType: "FILE", value: { url: `remotion/${data.value.projectId}/production.json`, mimeType: "application/json" } };
-    // CREATIVE-1b: an existing succeeded render in the project registry is
-    // the node's output without re-rendering. An explicitly adopted path
-    // (adoptRender) always wins over the registry restore.
-    if (!data.value.adoptedPath) {
-      const latest = [...(project.renders ?? [])].reverse().find(record => record.clipId === data.value.clipId && record.status === "succeeded");
-      if (latest) {
-        // Assign outputs only when the restored path actually differs:
-        // rewriting identical outputs on every load churns host sync.
-        if (latest.kind === "still") {
-          if ((outputs.value.still?.value as { url?: string } | undefined)?.url !== latest.outputPath) outputs.value.still = { dataType: "IMAGE", value: { url: latest.outputPath, mimeType: "image/png" } };
-        } else if ((outputs.value.video?.value as { url?: string } | undefined)?.url !== latest.outputPath) {
-          outputs.value.video = { dataType: "VIDEO", value: { url: latest.outputPath, mimeType: "video/mp4" } };
-        }
-      }
+    // REM-UX-1 §F + CREATIVE-1b: outputs are resolved from the CURRENT
+    // composition's identity — latest succeeded registry render for this
+    // clipId, or an explicit adoption made for this clip (adoptRender).
+    // An output belonging to another composition (previous clipId) is
+    // never shown as current: mismatched outputs are cleared. Assignments
+    // happen only when the path differs (no host-sync churn, CREATIVE-1c).
+    {
+      const adoptedMatches = !!data.value.adoptedPath && (!data.value.adoptedClipId || data.value.adoptedClipId === data.value.clipId);
+      const renders = [...(project.renders ?? [])].reverse().filter(record => record.clipId === data.value.clipId && record.status === "succeeded");
+      const latestVideo = renders.find(record => record.kind !== "still");
+      const latestStill = renders.find(record => record.kind === "still");
+      const expectedVideo = adoptedMatches && (data.value.adoptedKind ?? "media") !== "still" ? data.value.adoptedPath : latestVideo?.outputPath;
+      const expectedStill = adoptedMatches && data.value.adoptedKind === "still" ? data.value.adoptedPath : latestStill?.outputPath;
+      const currentVideoUrl = (outputs.value.video?.value as { url?: string } | undefined)?.url;
+      const currentStillUrl = (outputs.value.still?.value as { url?: string } | undefined)?.url;
+      if (expectedVideo) {
+        if (currentVideoUrl !== expectedVideo) outputs.value.video = { dataType: "VIDEO", value: { url: expectedVideo, mimeType: "video/mp4" } };
+      } else if (currentVideoUrl) outputs.value.video = undefined;
+      if (expectedStill) {
+        if (currentStillUrl !== expectedStill) outputs.value.still = { dataType: "IMAGE", value: { url: expectedStill, mimeType: "image/png" } };
+      } else if (currentStillUrl) outputs.value.still = undefined;
     }
     return project;
-  } finally { loading.value = false; }
-}
-
-function onClipChange() {
-  errorText.value = "";
-  statusText.value = "";
+  } finally { /* load settled */ }
 }
 
 function parseProps(): Record<string, unknown> {
@@ -350,6 +391,10 @@ async function pollStatus() {
     progress.value = jobStatus === "succeeded" ? 100 : progress.value;
     const output = status.job.outputs?.[0];
     if (jobStatus === "succeeded" && output?.exists) {
+      // A fresh successful render supersedes any earlier explicit adoption.
+      data.value.adoptedPath = undefined;
+      data.value.adoptedKind = undefined;
+      data.value.adoptedClipId = undefined;
       if (data.value.lastKind === "still") outputs.value.still = { dataType: "IMAGE", value: { url: output.path, mimeType: "image/png" } };
       else outputs.value.video = { dataType: "VIDEO", value: { url: output.path, mimeType: "video/mp4" } };
       statusText.value = `${jobStatus} · ${output.path}`;
@@ -391,19 +436,9 @@ async function toggleStudio() {
   finally { studioBusy.value = false; }
 }
 
-async function removeProject() {
-  try {
-    await ElMessageBox.confirm(t`删除 Remotion 项目`, { type: "warning" });
-  } catch { return; }
-  try {
-    const directory = await workspaceDirectory();
-    await api("/api/remotion/removeProject", { method: "POST", body: JSON.stringify({ directory, project: data.value.projectId, confirm: true }) });
-    clips.value = [];
-    data.value.clipId = "";
-    projectInfo.value = undefined;
-    statusText.value = t`项目已删除`;
-  } catch (error) { showError(error); }
-}
+// REM-UX-1: project deletion is no longer a permanent node control. The
+// server route remains available; destructive project removal is not part
+// of the standard media-node surface.
 
 watch(() => data.value.lastJobId, jobId => {
   if (jobId && jobId === activeJobId.value) { busy.value = true; startPolling(); }
@@ -419,21 +454,35 @@ nodeTools.register({
   async execute(_args, { signal }) {
     signal?.throwIfAborted();
     const project = await loadProject().catch(() => projectInfo.value);
-    return { projectId: data.value.projectId, clipId: data.value.clipId, mode: data.value.mode, propsText: data.value.propsText, revision: projectRevision.value, clips: clips.value, lastJobId: activeJobId.value, adoptedPath: data.value.adoptedPath, adoptedKind: data.value.adoptedKind, outputs: outputs.value, project };
+    return { projectId: data.value.projectId, clipId: data.value.clipId, mode: data.value.mode, propsText: data.value.propsText, revision: projectRevision.value, clips: clips.value, lastJobId: activeJobId.value, adoptedPath: data.value.adoptedPath, adoptedKind: data.value.adoptedKind, adoptedClipId: data.value.adoptedClipId, bindings: bindings.value.map(binding => ({ key: binding.key, propName: binding.propName, dataType: binding.dataType, display: binding.display })), outputs: outputs.value, project };
   },
 });
 nodeTools.register({
   name: "setClipConfig",
   description: "设置项目、clip、输入 Props(JSON) 与执行模式（不自动渲染）",
-  parameters: z.strictObject({ projectId: z.string().min(1).optional(), clipId: z.string().min(1).optional(), propsText: z.string().max(20000).optional(), mode: z.enum(["nativeWorkspace", "trustedHost"]).optional() }),
+  parameters: z.strictObject({ projectId: z.string().min(1).optional(), clipId: z.string().min(1).optional(), propsText: z.string().max(20000).optional(), bindingNames: z.record(z.string(), z.string()).optional(), mode: z.enum(["nativeWorkspace", "trustedHost"]).optional() }),
   async execute(args, { signal }) {
     signal?.throwIfAborted();
-    if (args.projectId) data.value.projectId = args.projectId;
-    if (args.clipId) data.value.clipId = args.clipId;
+    if (args.projectId && args.projectId !== data.value.projectId) {
+      data.value.projectId = args.projectId;
+      data.value.adoptedPath = undefined;
+      data.value.adoptedKind = undefined;
+      data.value.adoptedClipId = undefined;
+    }
+    if (args.clipId && args.clipId !== data.value.clipId) {
+      data.value.clipId = args.clipId;
+      // The previous clip's adoption must never pose as this clip's output.
+      data.value.adoptedPath = undefined;
+      data.value.adoptedKind = undefined;
+      data.value.adoptedClipId = undefined;
+    }
     if (args.propsText !== undefined) data.value.propsText = args.propsText;
+    if (args.bindingNames) {
+      for (const [key, propName] of Object.entries(args.bindingNames)) setBindingName(key, propName);
+    }
     if (args.mode) data.value.mode = args.mode;
     await loadProject().catch(() => undefined);
-    return { projectId: data.value.projectId, clipId: data.value.clipId, mode: data.value.mode, clips: clips.value };
+    return { projectId: data.value.projectId, clipId: data.value.clipId, mode: data.value.mode, clips: clips.value, bindings: bindings.value.map(binding => ({ key: binding.key, propName: binding.propName })) };
   },
 });
 nodeTools.register({
@@ -480,6 +529,7 @@ nodeTools.register({
     }
     data.value.adoptedPath = path;
     data.value.adoptedKind = kind;
+    data.value.adoptedClipId = data.value.clipId;
     if (kind === "still") outputs.value.still = { dataType: "IMAGE", value: { url: path, mimeType: "image/png" } };
     else outputs.value.video = { dataType: "VIDEO", value: { url: path, mimeType: "video/mp4" } };
     statusText.value = `${t`已采用现有渲染`} · ${path}`;
@@ -493,7 +543,7 @@ nodeTools.register({
   async execute(_args, { signal }) {
     signal?.throwIfAborted();
     await pollStatus().catch(() => undefined);
-    return { jobId: activeJobId.value ?? data.value.lastJobId, busy: busy.value, status: statusText.value, outputs: outputs.value, revision: projectRevision.value };
+    return { jobId: activeJobId.value ?? data.value.lastJobId, busy: busy.value, status: statusText.value, error: errorText.value || undefined, outputs: outputs.value, revision: projectRevision.value };
   },
 });
 nodeTools.register({
@@ -530,44 +580,58 @@ nodeTools.register({
 </script>
 
 <style lang="scss" scoped>
-.remotionContent {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  min-width: 240px;
+.videoContent {
+  .nodeSkeleton.resized & {
+    height: 100%;
+    min-height: 0;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    --nodeMediaHeight: 100%;
 
-  .clipRow, .renderRow {
+    .videoEmpty { min-height: 0; height: 100%; }
+  }
+
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 144px;
+  overflow: hidden;
+  border-radius: var(--el-border-radius-base);
+
+  .stillPreview {
+    display: block;
+    width: 100%;
+    height: var(--nodeMediaHeight, auto);
+    max-height: 240px;
+    object-fit: contain;
+    border-radius: var(--el-border-radius-base);
+    pointer-events: none;
+  }
+
+  .videoEmpty {
+    display: grid;
+    place-items: center;
+    min-height: 144px;
+    color: var(--el-text-color-placeholder);
+  }
+
+  // The last valid output stays visible during a re-render of the same
+  // composition (REM-UX-1 §F); progress is only an overlay.
+  .renderProgress {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
     display: flex;
     align-items: center;
     gap: 8px;
-  }
-
-  .clipMeta {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
+    padding: 6px 10px;
+    border-radius: var(--el-border-radius-base);
+    background: color-mix(in srgb, var(--el-bg-color-overlay) 85%, transparent);
+    color: var(--el-text-color-primary);
     font-size: 12px;
-    color: var(--el-text-color-secondary);
-  }
 
-  .bindingRow {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 12px;
+    .el-progress { flex: 1; min-width: 0; }
+    span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   }
-
-  .bindingPath {
-    flex: 1;
-    min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .statusText { font-size: 12px; color: var(--el-text-color-secondary); word-break: break-all; }
-  .renderError { font-size: 12px; color: var(--el-color-danger); word-break: break-all; }
-  .outdated { color: var(--el-color-warning); }
-  .rendered { color: var(--el-color-success); }
 }
 </style>

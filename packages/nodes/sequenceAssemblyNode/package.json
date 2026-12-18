@@ -15,7 +15,8 @@
   },
   "dependencies": {
     "@tabler/icons-vue": "^3.46.0",
-    "@toonflow/node-shared": "workspace:*"
+    "@toonflow/node-shared": "workspace:*",
+    "@toonflow/node-video": "workspace:*"
   },
   "devDependencies": {
     "@toonflow/i18n": "workspace:*",

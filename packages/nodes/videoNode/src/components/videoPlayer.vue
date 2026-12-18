@@ -8,7 +8,7 @@
       :poster="poster"
       :controls="fullscreen"
       playsinline
-      preload="auto"
+      :preload="preload"
       draggable="false"
       :aria-label="label"
       @fullscreenchange="fullscreen = !!video?.matches(':fullscreen')"
@@ -66,7 +66,10 @@ import { IconPlayerPlay, IconPlayerPause, IconVolume, IconVolumeOff, IconPhotoSc
 import { useNodeFiles } from "@toonflow/nodes-scaffold/workspaceFiles";
 import { useMediaPreview } from "@toonflow/node-shared/mediaPreview";
 
-const { src, label = translate("节点视频"), readOnly = false, audioGain, hoverPlaying = false, playRange } = defineProps<{ src: string; label?: string; readOnly?: boolean; audioGain?: number; hoverPlaying?: boolean; playRange?: { start: number; end: number } }>();
+// ACT: preload defaults to "auto" (existing nodes unchanged). Media-heavy
+// canvases with many render nodes pass "metadata" to avoid loading every
+// clip's media on mount; unsettled frames load on play/capture as before.
+const { src, label = translate("节点视频"), readOnly = false, audioGain, hoverPlaying = false, playRange, preload = "auto" } = defineProps<{ src: string; label?: string; readOnly?: boolean; audioGain?: number; hoverPlaying?: boolean; playRange?: { start: number; end: number }; preload?: "auto" | "metadata" | "none" }>();
 const emit = defineEmits<{ loadedmetadata: [event: Event]; ready: [ready: boolean] }>();
 const video = ref<HTMLVideoElement>();
 const frameAspect = ref(16 / 9);
