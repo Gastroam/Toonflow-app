@@ -25,6 +25,7 @@
       <span>正在压缩上下文…</span>
     </div>
     <goalBar v-if="goal && goal.status !== 'completed'" :goal="goal" :disabled="queueLocked" :busy="busy || remoteRunning" @command="applyCommand($event)" />
+    <productionAuthBar v-if="productionAuth?.status === 'active'" :productionAuth="productionAuth" :disabled="queueLocked" :busy="busy || remoteRunning" @command="applyCommand($event)" />
     <automationBar v-if="active && !disabled && !initialSession?.parentFile && !reviewQuestion && automations.length"
       :tasks="automations" :sessionFile="sessionFile" :cancelling="cancellingAutomation" @open="openAutomations(false)" @cancel="emit('cancelAutomation', $event)" />
     <section v-if="queuedMessages.length" class="messageQueue" aria-label="排队消息">
@@ -92,13 +93,14 @@ import anonymousData from "@/lib/anonymousData";
 import { modelChoices, refreshModelChoices } from "@/stores/settings";
 import { useWorkspaceStore } from "@/stores/workspace";
 import type { AgentAttachment, AgentAutomationEntry, AgentConversation, AgentMessage } from "./types";
-import type { AgentAutomation, AgentCommand, AgentEvent, AgentGoal, AgentPlan, AgentQueue, AgentQueuedMessage } from "@toonflow/server/agent/types";
+import type { AgentAutomation, AgentCommand, AgentEvent, AgentGoal, AgentPlan, AgentProductionAuth, AgentQueue, AgentQueuedMessage } from "@toonflow/server/agent/types";
 import { createConversationStream, createReplyStream, readAgentEvents } from "./replyStream";
 import { mentionPlainText } from "./mentionText";
 import type { CanvasContext } from "@toonflow/tool-canvas/runtime";
 import messageList from "./conversation/messageList.vue";
 import messageInput from "./conversation/messageInput.vue";
 import goalBar from "./conversation/goalBar.vue";
+import productionAuthBar from "./conversation/productionAuthBar.vue";
 import automationBar from "./conversation/automationBar.vue";
 import planReview from "./conversation/planReview.vue";
 
@@ -110,6 +112,7 @@ const createCanvasContext = inject<(() => CanvasContext | undefined) | undefined
 const messages = ref<AgentMessage[]>((props.initialSession?.messages ?? []).map(message => ({ ...message })));
 const planActive = ref(props.initialSession?.plan?.active ?? false);
 const goal = ref<AgentGoal | null>(props.initialSession?.goal ?? null);
+const productionAuth = ref<AgentProductionAuth | null>(props.initialSession?.productionAuth ?? null);
 const answeredReview = ref("");
 const reviewQuestion = computed(() => {
   if (!remoteRunning.value) return;
@@ -214,6 +217,7 @@ function applyEvent(event: AgentEvent) {
   switch (event.type) {
     case "plan": planActive.value = event.plan.active; break;
     case "goal": goalEpoch++; goal.value = event.goal; break;
+    case "productionAuth": productionAuth.value = event.productionAuth; break;
     case "subAgent":
     case "subAgentEvent": emit("event", event); break;
     case "report":
@@ -426,10 +430,11 @@ async function applyCommand(command: AgentCommand, fromInput = false, planPrompt
       emit("session", file);
       await nextTick();
     }
-    const state = await http<{ plan: AgentPlan; goal: AgentGoal | null }>({ method: "POST", url: "/api/agent/command",
+    const state = await http<{ plan: AgentPlan; goal: AgentGoal | null; productionAuth?: AgentProductionAuth | null }>({ method: "POST", url: "/api/agent/command",
       data: { directory, sessionFile: file, command }, signal: request.signal });
     planActive.value = state.plan.active;
     if (epoch === goalEpoch) goal.value = state.goal;
+    if (state.productionAuth !== undefined) productionAuth.value = state.productionAuth;
     if (startsGoal && state.goal && !saveGoalOnly) start = { id: state.goal.id, revision: state.goal.revision };
     if (fromInput && !start && !planPrompt) await input.value?.clearDraft();
   } catch (error) {
@@ -439,6 +444,7 @@ async function applyCommand(command: AgentCommand, fromInput = false, planPrompt
         try {
           const session = await http<AgentConversation>({ method: "GET", url: "/api/agent/get", params: { directory, sessionFile: file }, signal: request.signal });
           if (goalEpoch === epoch) goal.value = session.goal ?? null;
+          productionAuth.value = session.productionAuth ?? null;
           planActive.value = session.plan?.active ?? false;
         } catch { /* 保留原命令错误及草稿 */ }
       }

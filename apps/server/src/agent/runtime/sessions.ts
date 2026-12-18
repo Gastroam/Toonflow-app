@@ -7,6 +7,7 @@ import type { UserMessage } from "@earendil-works/pi-ai";
 import type { AgentAutomationSource, AgentCommand, AgentContextLimits, AgentEvent, AgentMention, AgentMessageDelivery, AgentPeerMessage, AgentQueue, AgentQueuedMessage, AgentSubAgent, AgentToolCall } from "@/agent/runtime/types";
 import { readAgentPlan, setAgentPlan } from "@/agent/runtime/plan";
 import { applyGoalCommand, readAgentGoal } from "@/agent/runtime/goal";
+import { readProductionAuth, revokeProductionAuth } from "@/agent/runtime/productionAuth";
 import { agentMentionsSchema } from "@/agent/runtime/mentions";
 import conf from "@/utils/conf";
 import { providerSchema, getModelLimits, getConfiguredProviders } from "@/utils/ai";
@@ -236,10 +237,12 @@ export async function applyAgentCommand(cwd: string, file: string, command: Agen
       }
       const plan = setAgentPlan(history, command.enabled);
       active?.send({ type: "plan", plan });
+    } else if (command.action === "revokeProductionAuth") {
+      revokeProductionAuth(history, command, active);
     } else {
       applyGoalCommand(history, command, active);
     }
-    return { plan: readAgentPlan(history), goal: readAgentGoal(history, active) };
+    return { plan: readAgentPlan(history), goal: readAgentGoal(history, active), productionAuth: readProductionAuth(history) };
   });
 }
 
@@ -694,6 +697,7 @@ export async function getAgentSession(cwd: string, path: string) {
     name: history.getSessionName() || (firstUserMessage?.content.trim() || firstUserMessage?.attachments?.[0]?.name)?.slice(0, 60) || translateMessage("新对话"),
     plan: readAgentPlan(history),
     goal: readAgentGoal(history, active),
+    productionAuth: readProductionAuth(history),
     messages,
     stats: getAgentStats(history),
     contextUsage: getAgentContext(history, contextWindow, usageIdentity, contextLimits, initialContextTokens, provider.success ? provider.data.compactionPolicy : undefined),

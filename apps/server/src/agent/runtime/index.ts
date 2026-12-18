@@ -15,6 +15,7 @@ import { createAgentTools } from "@/agent/tools";
 import { agentCompactionSettings, createAgentResources } from "@/agent/runtime/resources";
 import { replyLanguageInstruction } from "@/agent/runtime/prompt";
 import { createPlanTool, planInstructions, readAgentPlan } from "@/agent/runtime/plan";
+import { createProductionAuthTools } from "@/agent/runtime/productionAuth";
 import { beginGoalRound, createGoalTools, finishGoalRun, readAgentGoal } from "@/agent/runtime/goal";
 import { createAgentModel, getAgentModelConfiguration } from "@/agent/runtime/model";
 import { configureAgentRequests } from "@/agent/runtime/requests";
@@ -246,7 +247,7 @@ export async function run(
         },
       }));
       if (!parentFile) {
-        const modeTools = [createPlanTool(history, question, plan => send({ type: "plan", plan })), ...createGoalTools(active)];
+        const modeTools = [createPlanTool(history, question, plan => send({ type: "plan", plan }), productionAuth => send({ type: "productionAuth", productionAuth })), ...createGoalTools(active), ...createProductionAuthTools(active)];
         if (!scheduled && !isMultiTenantEnabled()) {
           modeTools.push(createAutomationTool(cwd, { providerId, modelId, thinkingLevel }, file, timeZone, () => readAgentPlan(history).active));
         }
