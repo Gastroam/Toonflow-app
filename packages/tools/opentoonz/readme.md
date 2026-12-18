@@ -25,8 +25,23 @@ sesión —`tcomposer` es Qt/xcb y aborta sin ellas—, `OPENTOONZ_HOME`,
 `opentoonz_set_parent`, `opentoonz_draw`, `opentoonz_import_image`,
 `opentoonz_import_svg`, `opentoonz_set_exposure`, `opentoonz_set_keyframe`,
 `opentoonz_camera_move`, `opentoonz_lip_sync`, `opentoonz_blink`,
-`opentoonz_preview_frame`, `opentoonz_validate_scene` y `opentoonz_render`
-(esta última con adopción automática al workspace vía `targetRelativePath`).
+`opentoonz_preview_frame`, `opentoonz_validate_scene`, `opentoonz_render`,
+`opentoonz_style_guide`, `opentoonz_list_looks`, `opentoonz_apply_look`,
+`opentoonz_anatomy_reference`, `opentoonz_build_character`,
+`opentoonz_ink_layer`, `opentoonz_paint` y `opentoonz_walk_cycle`.
+
+## Gate pre-render (bloqueante)
+
+`opentoonz_render` exige `cadence` (`ones|twos|threes`) y, antes de invocar a
+`tcomposer`, verifica journal+state de la escena en `OTMCP_WORK`. Violaciones →
+error `RENDER_BLOCKED` con códigos: `NO_PRIMITIVE_CHARACTERS` (personaje solo con
+primitivas sin import de poses; heurística sobre toda capa no-BG/SHADOW/FX o
+`characterLayers` explícito), `DEAD_HOLD` (>48 frames sin cambio/blink/lip_sync/
+cámara; >120 aun con cámara; `set_keyframe` no exime), `CADENCE_MISMATCH`
+(topes 24/48/72), `CARDBOARD_SLIDING` (>30 px con un solo dibujo) y
+`MISSING_BASE_LAYERS` (BG, personaje legítimo e integración vía `apply_look` o
+capa `SHADOW*/FX_*`; `paint` solo no cuenta). `build_character` es solo blocking:
+no cuenta como fuente legítima (smoke visual 2026-12-18).
 
 ## Decisiones
 

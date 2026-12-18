@@ -3,6 +3,7 @@ import { dirname, isAbsolute, join, resolve, sep } from "node:path";
 import { file } from "@toonflow/file/bun";
 import { z } from "zod";
 import type { NativeExecContext, ToolContext, ToolDefinition, ToolPlugin } from "@toonflow/tools-scaffold/runtime";
+import { evaluateRenderGate, renderBlockedError } from "./gate";
 
 // ---------- Config ----------
 
@@ -518,6 +519,76 @@ const renderSchema = z.strictObject({
   end: z.number().int().min(1).nullable().optional(),
   shrink: optPositiveInt.describe("2 = mitad de tamaño (borradores rápidos)"),
   targetRelativePath: z.string().trim().min(1).optional().describe("Ruta relativa al workspace (assets/<nodeId>/shot_<ts>.mp4) donde adoptar el archivo renderizado; requerida para conectar la salida"),
+  cadence: z.enum(["ones", "twos", "threes"]).describe("Cadencia de exposición declarada del nodo (obligatoria): el gate la verifica contra el xsheet real antes de renderizar"),
+  characterLayers: z.array(z.string().trim().min(1)).min(1).optional().describe("Nombres de las capas de personaje; si se omiten, el gate usa su heurística estricta (toda capa no BG*/SHADOW*/FX* con dibujos)"),
+});
+const styleGuideSchema = z.strictObject({ topic: optString.describe("Tema del style guide (null = guía general)") });
+const listLooksSchema = z.strictObject({});
+const applyLookSchema = z.strictObject({
+  scene: sceneName,
+  look: z.string().trim().min(1).describe("Look a aplicar (ver opentoonz_list_looks)"),
+  layers: z.array(z.string()).nullable().optional(),
+  strength: optNumber,
+  light_angle: optNumber,
+});
+const fleshNullable = z.union([z.number(), z.string()]).nullable().optional();
+const anatomyReferenceSchema = z.strictObject({
+  person: z.string().nullable().optional(),
+  age: fleshNullable,
+  sex: z.string().nullable().optional(),
+  height_px: nullableNumber,
+  px_per_m: optNumber,
+  region: z.string().nullable().optional(),
+  bmi: fleshNullable,
+});
+const buildCharacterSchema = z.strictObject({
+  scene: sceneName,
+  name: z.string().trim().min(1).describe("Nombre del personaje (prefijo de sus capas)"),
+  person: z.string().nullable().optional(),
+  age: fleshNullable,
+  sex: z.string().nullable().optional(),
+  x: nullableNumber,
+  ground_y: nullableNumber,
+  px_per_m: optNumber,
+  facing: optString,
+  hair: optString,
+  colors: z.record(z.string(), z.unknown()).nullable().optional(),
+  style: z.string().nullable().optional(),
+  region: z.string().nullable().optional(),
+  bmi: fleshNullable,
+  design: optString,
+  outfit: optString,
+  hat: optString,
+  appeal: optNumber,
+  skin_tone: z.number().int().nullable().optional(),
+  face: z.record(z.string(), z.unknown()).nullable().optional(),
+});
+const inkLayerSchema = z.strictObject({
+  scene: sceneName,
+  layer: z.string().trim().min(1).describe("Capa a entintar/limpiar"),
+});
+const paintSchema = z.strictObject({
+  scene: sceneName,
+  layer: z.string().trim().min(1),
+  frame: z.number().int().min(1),
+  points: z.array(z.array(z.number())).min(3).describe("Polígono [[x,y],...] en px (origen top-left)"),
+  color: optString.describe("Color hex del relleno"),
+});
+const walkCycleSchema = z.strictObject({
+  scene: sceneName,
+  character: z.string().trim().min(1).describe("Capa/raíz del personaje que camina"),
+  start: optPositiveInt,
+  end: z.number().int().min(1).nullable().optional(),
+  cycles: nullableNumber,
+  speed: nullableNumber,
+  cadence: nullableNumber.describe("Frames por dibujo del ciclo"),
+  travel: optBool,
+  on: optPositiveInt,
+  bounce: optNumber,
+  arm_swing: optNumber,
+  lean: optNumber,
+  phase: optNumber,
+  mood: optString,
 });
 
 // ---------- Plugin ----------
@@ -675,11 +746,61 @@ const toolFactories = [
     timeoutMs: renderTimeoutMs,
   }),
   passTool({
-    name: "opentoonz_validate_scene", upstream: "validate_scene",
-    label: "OpenToonz: validar escena",
-    description: "Doble chequeo de una escena: estructura, archivos faltantes, mapeo capa/columna, huecos de timing, reglas de estudio y render de prueba de 1 frame.",
-    promptSnippet: "Valida la escena antes de renderizar.",
-    schema: validateSceneSchema,
+    name: "opentoonz_style_guide", upstream: "style_guide",
+    label: "OpenToonz: guía de estilo",
+    description: "Guía de estilo del MCP por tema (dibujo, color, timing anime): consúltala antes de construir personajes.",
+    promptSnippet: "Consulta la guía de estilo anime del MCP.",
+    schema: styleGuideSchema,
+  }),
+  passTool({
+    name: "opentoonz_list_looks", upstream: "list_looks",
+    label: "OpenToonz: listar looks",
+    description: "Lista los looks guardados que se pueden aplicar a una escena.",
+    promptSnippet: "Lista looks disponibles.",
+    schema: listLooksSchema,
+  }),
+  passTool({
+    name: "opentoonz_apply_look", upstream: "apply_look",
+    label: "OpenToonz: aplicar look",
+    description: "Aplica un look (luz/color global) a la escena o a capas concretas. Contar como integración en el gate pre-render requiere esta llamada o una capa SHADOW/FX.",
+    promptSnippet: "Unifica luz y color con un look.",
+    schema: applyLookSchema,
+  }),
+  passTool({
+    name: "opentoonz_anatomy_reference", upstream: "anatomy_reference",
+    label: "OpenToonz: referencia anatómica",
+    description: "Proporciones anatómicas (estatura, cabezas, segmentos) para una edad/sexo/región dados: úsala para escalar personajes con criterio antes de importarlos.",
+    promptSnippet: "Consulta proporciones anatómicas reales.",
+    schema: anatomyReferenceSchema,
+  }),
+  passTool({
+    name: "opentoonz_build_character", upstream: "build_character",
+    label: "OpenToonz: construir personaje (blocking)",
+    description: "Construye un puppet articulado por partes (brazos/piernas/torso) con proporciones anatómicas. OJO: es material de blocking/layout — el gate pre-render NO lo acepta como fuente legítima de personaje final; para el plano definitivo importa poses (import_image/svg).",
+    promptSnippet: "Monta un puppet articulado para blocking.",
+    schema: buildCharacterSchema,
+    timeoutMs: renderTimeoutMs,
+  }),
+  passTool({
+    name: "opentoonz_ink_layer", upstream: "ink_layer",
+    label: "OpenToonz: entintar capa",
+    description: "Pase de limpieza/entintado sobre una capa (línea lista para pintar en el pipeline ink→paint→sombra).",
+    promptSnippet: "Entinta/limpia una capa de dibujo.",
+    schema: inkLayerSchema,
+  }),
+  passTool({
+    name: "opentoonz_paint", upstream: "paint",
+    label: "OpenToonz: pintar forma",
+    description: "Pinta un polígono de color plano sobre un frame (cel básico). Ojo: paint a secas NO cuenta como integración de luz/sombra ante el gate.",
+    promptSnippet: "Aplica color plano (cel) a una forma.",
+    schema: paintSchema,
+  }),
+  passTool({
+    name: "opentoonz_walk_cycle", upstream: "walk_cycle",
+    label: "OpenToonz: ciclo de caminata",
+    description: "Genera un ciclo de caminata para un personaje (poses, cadencia, avance). Es la vía correcta frente al desplazamiento de un dibujo estático (carboard sliding, bloqueado por el gate).",
+    promptSnippet: "Anima una caminata con poses reales.",
+    schema: walkCycleSchema,
     timeoutMs: renderTimeoutMs,
   }),
 ];
@@ -692,12 +813,19 @@ const plugin: ToolPlugin = {
     tools.push({
       name: "opentoonz_render",
       label: "OpenToonz: renderizar",
-      description: "Renderiza una escena con tcomposer (mp4/gif/png) y verifica frames, frames en blanco y flashing. Con targetRelativePath adopta el archivo copiado al workspace como { url, mimeType, scene, sourcePath }. Nunca renderices sin capa con contenido y exposición previa.",
+      description: "Renderiza una escena con tcomposer (mp4/gif/png) tras pasar el gate pre-render bloqueante (personajes primitivos, dead holds, cardboard sliding, cadencia y capas base). cadence es obligatorio. Con targetRelativePath adopta el archivo copiado al workspace como { url, mimeType, scene, sourcePath }.",
       promptSnippet: "Renderiza la escena a MP4 y adóptala en el workspace.",
       parameters: z.toJSONSchema(renderSchema, { io: "input", target: "draft-07" }),
       async execute(_id, params, signal) {
         const args = renderSchema.parse(params);
-        const { targetRelativePath, ...upstreamArgs } = args;
+        const { targetRelativePath, cadence, characterLayers, ...upstreamArgs } = args;
+        const violations = await evaluateRenderGate({
+          otmcpWork: config.otmcpWork,
+          scene: args.scene,
+          cadence,
+          characterLayers,
+        });
+        if (violations.length) throw renderBlockedError(violations);
         const result = await callUpstream(config, context.nativeExec, "render", stripUndefined(upstreamArgs), {
           timeoutMs: renderTimeoutMs,
           signal,
@@ -709,6 +837,31 @@ const plugin: ToolPlugin = {
           content: [{ type: "text", text: `Render de ${adopted.scene} adoptado en el workspace: ${adopted.url} (${adopted.mimeType}, origen ${adopted.sourcePath})` }],
           details: adopted,
         };
+      },
+    });
+    tools.push({
+      name: "opentoonz_validate_scene",
+      label: "OpenToonz: validar escena",
+      description: "Doble chequeo de una escena: estructura, archivos, timing, reglas de estudio y render de prueba de 1 frame, más el diagnóstico del gate pre-render (los mismos códigos que bloquearán opentoonz_render).",
+      promptSnippet: "Valida la escena antes de renderizar.",
+      parameters: z.toJSONSchema(validateSceneSchema, { io: "input", target: "draft-07" }),
+      async execute(_id, params, signal) {
+        const args = validateSceneSchema.parse(params);
+        const result = await callUpstream(config, context.nativeExec, "validate_scene", stripUndefined(args), {
+          timeoutMs: renderTimeoutMs,
+          signal,
+        });
+        const violations = await evaluateRenderGate({ otmcpWork: config.otmcpWork, scene: args.scene });
+        const base = toToolResult(result);
+        const details = (base.details && typeof base.details === "object" ? base.details : {}) as Record<string, unknown>;
+        const content = [...base.content];
+        if (violations.length) {
+          content.push({
+            type: "text",
+            text: `Gate de producción (bloqueante en opentoonz_render):\n${violations.map(v => `- ${v.code}${v.layer ? ` [${v.layer}]` : ""}: ${v.detail} → ${v.remedy}`).join("\n")}`,
+          });
+        }
+        return { content, details: { ...details, gateViolations: violations } };
       },
     });
     return tools;

@@ -60,6 +60,7 @@ import { computed, onMounted, ref, shallowRef } from "vue";
 import { ElButton, ElCard, ElInput, ElOption, ElSelect } from "element-plus";
 import { IconMovie, IconPlayerPlay, IconPlayerStop } from "@tabler/icons-vue";
 import { findNodeModel, getNodeModelKey, nodeSkeleton, nodeTools, useNode, useNodeInputs, z, type NodeAiModel, type NodeHandle } from "@toonflow/nodes-scaffold/runtime";
+import { readBoundSkillBody } from "./skillBinding";
 
 defineOptions({
   inheritAttrs: false,
@@ -148,12 +149,14 @@ const opentoonzToolNames = [
   "opentoonz_set_scene_settings", "opentoonz_add_layer", "opentoonz_set_parent", "opentoonz_draw",
   "opentoonz_import_image", "opentoonz_import_svg", "opentoonz_set_exposure", "opentoonz_set_keyframe",
   "opentoonz_camera_move", "opentoonz_lip_sync", "opentoonz_blink", "opentoonz_preview_frame",
-  "opentoonz_validate_scene", "opentoonz_render",
+  "opentoonz_validate_scene", "opentoonz_render", "opentoonz_style_guide", "opentoonz_list_looks",
+  "opentoonz_apply_look", "opentoonz_anatomy_reference", "opentoonz_build_character", "opentoonz_ink_layer",
+  "opentoonz_paint", "opentoonz_walk_cycle",
 ];
 
 const systemPrompt = `Eres el director de animación 2D de este nodo OpenToonz. Produces UN plano anime completo con las herramientas opentoonz_* (OpenToonz real vía tcomposer), a 24 fps.
 Flujo mínimo obligatorio: crea la escena con el nombre indicado; añade capas en orden BG → MG → CHAR → FG; dibuja o importa contenido en cada capa (draw, import_image, import_svg); fija la exposición en el xsheet con set_exposure según el timing pedido (twos = cada dibujo dura 2 frames, ones = 1 frame por dibujo, threes = 3 frames);keyframea cámara/personajes con set_keyframe/camera_move si la dirección lo pide; llama opentoonz_validate_scene; si algo sale mal, corrígelo con opentoonz_preview_frame antes de renderizar. Nunca renderices una escena vacía.
-Renderiza al final con opentoonz_render pasando exactamente el targetRelativePath indicado, para que el MP4 quede adoptado en el workspace. Las escenas .tnz y los niveles .pli quedan en el proyecto sandbox para edición manual posterior en OpenToonz.
+Renderiza al final con opentoonz_render pasando exactamente el targetRelativePath indicado y la cadence del nodo (obligatoria), para que el MP4 quede adoptado en el workspace tras superar el gate pre-render. Las escenas .tnz y los niveles .pli quedan en el proyecto sandbox para edición manual posterior en OpenToonz.
 Trabaja con pasos pequeños y termina con un resumen de una o dos frases.`;
 
 async function postSingleAgent(path: string, body: unknown, signal: AbortSignal) {
@@ -175,13 +178,14 @@ async function runOpenToonzAgent(input: {
   providerId: string;
   modelId: string;
   prompt: string;
+  systemPrompt: string;
   images: { type: "image"; mimeType: string; data: string }[];
   signal: AbortSignal;
   onStatus(message: string): void;
 }) {
   const created = await postSingleAgent("create", {
     directory: input.directory,
-    systemPrompt,
+    systemPrompt: input.systemPrompt,
     tools: [{ plugin: "opentoonz", names: opentoonzToolNames }],
   }, AbortSignal.timeout(20000));
   const sessionId = typeof created?.sessionId === "string" ? created.sessionId : "";
@@ -277,8 +281,11 @@ async function startRender(externalSignal?: AbortSignal) {
   const signal = externalSignal ? AbortSignal.any([externalSignal, controller.signal]) : controller.signal;
   rendering.value = true;
   errorText.value = "";
-  statusText.value = "Conectando con el agente de OpenToonz…";
+  statusText.value = "Verificando el skill obligatorio animeOpenToonz…";
   try {
+    // Skill-binding bloqueante: sin SKILL.md legible y completo, no hay sesión ni render.
+    const skillBody = await readBoundSkillBody({ name: "animeOpenToonz", signal });
+    statusText.value = "Conectando con el agente de OpenToonz…";
     const timestamp = Date.now();
     const sceneName = `shot_${timestamp}`;
     const targetRelativePath = `assets/${id}/shot_${timestamp}.mp4`;
@@ -290,13 +297,14 @@ async function startRender(externalSignal?: AbortSignal) {
       script ? `Guion del plano:\n${script}` : undefined,
       directionText ? `Dirección del plano:\n${directionText}` : undefined,
       ref ? `Hay una imagen de referencia adjunta a esta petición y también en el workspace en ${ref.url}: úsala como referencia visual del plano (personaje/ambiente) e impórtala a su capa con opentoonz_import_image pasando exactamente esa ruta relativa (el puente la resuelve contra el workspace); no la uses como fondo final salvo que la dirección lo pida.` : undefined,
-      `Al renderizar pasa exactamente targetRelativePath="${targetRelativePath}" a opentoonz_render (format mp4).`,
+      `Al renderizar pasa exactamente targetRelativePath="${targetRelativePath}", cadence="${timing.value}" (obligatorio: el gate pre-render lo verifica contra el xsheet real) y, si el personaje vive en capas con nombre claro (CHAR…), characterLayers con esos nombres. Corrige cualquier violación RENDER_BLOCKED antes de rendirte: el gate no se negocia.`,
     ].filter(Boolean).join("\n\n");
     await runOpenToonzAgent({
       directory,
       providerId: model.providerId,
       modelId: model.modelId,
       prompt,
+      systemPrompt: `${skillBody}\n\n---\n\n${systemPrompt}`,
       images,
       signal,
       onStatus: message => { statusText.value = message; },

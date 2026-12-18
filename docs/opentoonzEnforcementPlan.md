@@ -1,7 +1,7 @@
 # Plan adaptado — Enforcement de skills y guardrails pre-render en OpenToonz
 
 > Propuesta del reviewer (`INSTRUCCIÓN DE ARQUITECTURA — ENFORCEMENT DE SKILLS Y GUARDRAILS EN CÓDIGO`) adaptada al código real del repo, para inspección del reviewer antes de implementar.
-> Rama: `feat/opentoonz-mcp` · Estado: **propuesta, sin implementar** · Fecha: 2026-12-18
+> Rama: `feat/opentoonz-mcp` · Estado: **Fase A+B implementada** (gate+cura­duría en el plugin, skill-binding en `opentoonzNode`, skill reescrito, fixture externa 11/11); Fase C postergada por decisión del owner · Fecha: 2026-12-18 · Decisiones §4 resueltas por el owner (híbrido characterLayers+heurística, umbrales con tope duro 120 y cadence obligatoria, build_character no legítimo por defecto tras smoke visual, fixture externa aceptada)
 
 ## 0. Evidencia del fallo que motiva esto (2026-12-18, escenas SC01_SH01/SH02)
 
