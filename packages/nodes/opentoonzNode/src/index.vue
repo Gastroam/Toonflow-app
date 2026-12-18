@@ -151,7 +151,7 @@ const opentoonzToolNames = [
   "opentoonz_camera_move", "opentoonz_lip_sync", "opentoonz_blink", "opentoonz_preview_frame",
   "opentoonz_validate_scene", "opentoonz_render", "opentoonz_style_guide", "opentoonz_list_looks",
   "opentoonz_apply_look", "opentoonz_anatomy_reference", "opentoonz_build_character", "opentoonz_ink_layer",
-  "opentoonz_paint", "opentoonz_walk_cycle",
+  "opentoonz_paint", "opentoonz_walk_cycle", "opentoonz_add_peg",
 ];
 
 const systemPrompt = `Eres el director de animación 2D de este nodo OpenToonz. Produces UN plano anime completo con las herramientas opentoonz_* (OpenToonz real vía tcomposer), a 24 fps.

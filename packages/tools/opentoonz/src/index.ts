@@ -563,6 +563,11 @@ const buildCharacterSchema = z.strictObject({
   skin_tone: z.number().int().nullable().optional(),
   face: z.record(z.string(), z.unknown()).nullable().optional(),
 });
+const addPegSchema = z.strictObject({
+  scene: sceneName,
+  peg: z.string().trim().min(1).describe("Nombre del pegbar a crear"),
+  parent: optString.describe("Padre del peg (default Table)"),
+});
 const inkLayerSchema = z.strictObject({
   scene: sceneName,
   layer: z.string().trim().min(1).describe("Capa a entintar/limpiar"),
@@ -780,6 +785,13 @@ const toolFactories = [
     promptSnippet: "Monta un puppet articulado para blocking.",
     schema: buildCharacterSchema,
     timeoutMs: renderTimeoutMs,
+  }),
+  passTool({
+    name: "opentoonz_add_peg", upstream: "add_peg",
+    label: "OpenToonz: añadir peg",
+    description: "Crea un pegbar (nodo de transformación invisible del Stage Schematic) para agrupar capas que se mueven juntas, p. ej. CHAR con su SHADOW_GROUND.",
+    promptSnippet: "Crea un peg para jerarquías del stage.",
+    schema: addPegSchema,
   }),
   passTool({
     name: "opentoonz_ink_layer", upstream: "ink_layer",
