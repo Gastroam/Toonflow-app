@@ -36,6 +36,7 @@
       :automations="automations"
       :cancellingAutomation="cancellingAutomation"
       :disabled="loading || !initialized"
+      :subAgents="item.subAgents"
       :branchingId="branchingId"
       @session="setSessionFile(item, $event)"
       @branch="newConversation({ file: item.file, message: $event })"

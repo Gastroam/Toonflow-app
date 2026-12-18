@@ -114,9 +114,9 @@ export function revokeProductionAuth(history: SessionManager, ref: { id: string;
 // generaciones lanzadas desde la UI de nodos fuera de una conversación no
 // tienen contexto y conserva su consentimiento habitual. Los subagentes
 // delegados heredan el contexto del coordinador (misma autorización).
-const productionAuthContext = new AsyncLocalStorage<{ history: SessionManager }>();
+const productionAuthContext = new AsyncLocalStorage<{ history: SessionManager; publish?: (productionAuth: AgentProductionAuth | null) => void }>();
 
-export function enterProductionAuthHistory(history: SessionManager, sessionsDirectory: string) {
+export function enterProductionAuthHistory(history: SessionManager, sessionsDirectory: string, publish?: (productionAuth: AgentProductionAuth | null) => void) {
   let root = history;
   const seen = new Set<string>();
   for (;;) {
@@ -126,7 +126,7 @@ export function enterProductionAuthHistory(history: SessionManager, sessionsDire
     try { root = SessionManager.open(join(sessionsDirectory, parent), sessionsDirectory, root.getCwd()); }
     catch { break; }
   }
-  productionAuthContext.enterWith({ history: root });
+  productionAuthContext.enterWith({ history: root, publish });
 }
 
 export function currentContextProductionAuth(): AgentProductionAuth | null {
@@ -174,7 +174,10 @@ export async function reserveProductionBudget(entries: Partial<Record<Production
     if (!Object.keys(applied).length) return null;
     const used = { ...current.used };
     for (const [key, amount] of Object.entries(applied) as [ProductionCapKey, number][]) used[key] = (used[key] ?? 0) + amount;
-    store.history.appendCustomEntry("toonflowProductionAuth", { ...current, revision: current.revision + 1, used });
+    const next = { ...current, revision: current.revision + 1, used };
+    store.history.appendCustomEntry("toonflowProductionAuth", next);
+    // Paso 3: la superficie de control recibe el consumo en vivo.
+    store.publish?.(projectProductionAuth(next));
     let released = false;
     return {
       entries: applied,
@@ -186,7 +189,9 @@ export async function reserveProductionBudget(entries: Partial<Record<Production
           if (!latest || latest.id !== current.id) return;
           const nextUsed = { ...latest.used };
           for (const [key, amount] of Object.entries(applied) as [ProductionCapKey, number][]) nextUsed[key] = Math.max(0, (nextUsed[key] ?? 0) - amount);
-          store.history.appendCustomEntry("toonflowProductionAuth", { ...latest, revision: latest.revision + 1, used: nextUsed });
+          const next = { ...latest, revision: latest.revision + 1, used: nextUsed };
+          store.history.appendCustomEntry("toonflowProductionAuth", next);
+          store.publish?.(projectProductionAuth(next));
         });
       },
     };
