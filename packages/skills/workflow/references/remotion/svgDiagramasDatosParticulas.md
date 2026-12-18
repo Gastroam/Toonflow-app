@@ -35,3 +35,12 @@ Segunda referencia técnica original (ver `composicionPropsAnimacion.md` para co
 ## 6. Diagramas de flujo y procesos
 
 Para procesos (no mecanismos físicos): nodos como tarjetas con estado (pendiente/activo/hecho) que se iluminan al paso de la narración, conectores que se trazan cuando la relación se nombra. El estado «hecho» persiste atenuado: el espectador ve el camino recorrido completo al final.
+
+## 7. Infografías animadas y divulgación progresiva (MOTION-1)
+
+- **El frame estático primero**: se diseña y se aprueba el estado final completo (jerarquía, etiquetas, cifras exactas) antes de animar nada; la animación es el camino desde el titular hasta ese frame, no una búsqueda de composiciones al vuelo.
+- **La jerarquía manda el orden de revelado**: titular → estructura → elementos en orden causal → etiquetas y datos que los nombran. Cada nivel entra cuando la narración lo nombra, no en una cascada automática de adorno.
+- **Stagger con dirección**: los grupos se revelan en cascada siguiendo la ruta del ojo (columna arriba-abajo, radial desde el foco, orden causal); si la cascada es demasiado larga para la unidad de ritmo, se acorta el offset o se escalona por distancia al origen.
+- **Contadores que se asientan**: el número animado termina exactamente en el valor del dato (numérica tabular, sin decimales fantasma en el asentamiento) y sincronizado con la altura/posición que representa; una cifra que aterriza en otro valor es un dato falso.
+- **Divulgación progresiva**: la información aparece por capas de comprensión (pregunta → modelo → detalle → consecuencia), cada capa con su respiro; el estado «hecho» persiste atenuado para que el camino recorrido siga visible al final.
+- **Verificación a tamaño de destino**: ejes, unidades y etiquetas se comprueban en el tamaño real de consumo (p. ej. móvil vertical), no solo en el monitor de edición; lo ilegible a destino no está revelado, está escondido.

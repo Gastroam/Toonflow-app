@@ -8,7 +8,7 @@ Ilustraciones animadas, recreaciones documentales, narrativas basadas en imágen
 
 ## Principio rector
 
-**Ningún plano es una fotoquieta con zoom.** Cada plano lleva movimiento interno real además del desplazamiento virtual de cámara: algo vivo en cada frame (agua, brillo, polvo, vapor, energía que viaja, elementos que cruzan el plano). Si no hay movimiento interno defendible, se declara el plano como still honesto (fade a negro, corte) en vez de disfrazarlo de cine.
+**El movimiento interno se usa cuando la intención narrativa lo justifica — no es obligatorio en cada plano.** Cuando lo hay, es real y causado (agua, brillo, polvo, vapor, energía que viaja, elementos que cruzan el plano); cuando no lo hay, son elecciones legítimas y declaradas la **cámara exclusiva** (el desplazamiento virtual es todo el gesto del plano) y la **quietud intencional** (la imagen se sostiene quieta como decisión de dirección: sostenida para dar tiempo de lectura, duelo, espera o contraste). Lo que sigue sin admitirse es el disfraz: una fotoquieta movida con zoom presentada como si tuviera vida interna. Si el plano no ganó movimiento interno ni una quietud/cámara declarada, se declara el plano como still honesto (fade a negro, corte) en vez de disfrazarlo de cine.
 
 ## Cámara virtual sobre imagen (parámetros y rangos seguros)
 

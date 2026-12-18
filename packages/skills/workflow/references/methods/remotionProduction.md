@@ -9,7 +9,7 @@
 - **Previsualización espacial (TrumanMap)**: geografía, blocking y cámaras en 3D como origen de storyboard y referencias (para vídeo generativo o como animática); la previsión no es acabado definitivo y nunca se adopta como entrega.
 - **Basado en imágenes (Still-to-Film)**: ilustraciones/platos animados con cámara virtual y capas (`methods/stillToFilm.md`); prohibido reducirlo a presentación con zoom.
 - **Combinado**: todas las vías producen piezas intercambiables en la misma secuencia, elegibles por plano; el nodo de generación existente no cambia y Remotion es opcional (los proyectos sin Remotion no lo requieren).
-- **Dirección**: los planos se describen con el contrato de `methods/shotDirection.md` y, cuando la complejidad lo justifica, con la skill `shot-director` (dirección transversal, independiente del motor).
+- **Dirección**: los planos se describen con el contrato de `methods/shotDirection.md` y, cuando la complejidad lo justifica, con la skill `shot-director` (dirección transversal, independiente del motor). El carácter del movimiento (timing, peso, anticipación, asentamiento, capas — también en Google Flow, First & Last Frame, TrumanMap y Still-to-Film, con el control real de cada motor) es de la skill `motion-designer` y se integra en el storyboard existente (`visualStoryboard.md` §10), sin documento ni cadena de especialistas nueva.
 
 ## Referencias técnicas (progressive disclosure)
 
@@ -56,7 +56,7 @@ El agente elige la vía por necesidad creativa y capacidad real disponible — n
 | Motion graphics | Programática | — |
 | Visualización de datos | Programática (datos = props del clip) | — |
 | Previsualización cinematográfica | TrumanMap (geografía/blocking/cámaras) | Es previz, no entrega: no se adopta como resultado final; sus encuadres alimentan storyboards y referencias generativas |
-| Ilustración animada / narrativa con imágenes | Basada en imágenes (Still-to-Film) o programática por capas | Movimiento interno real o se declara still-to-fade honesto; nunca zoom como sustituto |
+| Ilustración animada / narrativa con imágenes | Basada en imágenes (Still-to-Film) o programática por capas | Movimiento interno cuando la intención lo justifique, o cámara exclusiva / quietud intencional declaradas; nunca zoom como sustituto encubierto |
 | Híbridas | Mezcla explícita por clip en S4 | Cada clip declara su vía en el storyboard |
 
 Reglas: ningún clip tiene duración fija obligatoria (los ~5–6 s de S4 son un valor creativo de partida); toda producción puede ser completamente local, completamente generativa o híbrida; la selección se registra en S0/S4 y se respeta en S5 sin re-decidir por clip en silencio.
