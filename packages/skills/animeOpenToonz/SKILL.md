@@ -126,3 +126,14 @@ Antes de llamar a `opentoonz_render`:
    - [ ] No hay holds muertos `>48` frames ni deslizamientos `>30 px` con un solo dibujo.
    - [ ] `opentoonz_render` se invoca pasando explícitamente `cadence` (`ones` | `twos` | `threes`) y `characterLayers` si hay múltiples capas de personaje.
 3. Si `opentoonz_render` devuelve `RENDER_BLOCKED`, lee cada objeto de `violations` (`code`, `layer`, `detail`, `remedy`), corrige la causa raíz en la escena (nunca intentes engañar el umbral con drifts pequeños o renombrando capas) y vuelve a validar antes de reintentar el render.
+
+---
+
+## 5. Disciplina por Planos y Pasadas (Blocking → Tie-down)
+Referencia de proceso: el breakdown de jartcore en OpenToonz (un mismo plano construido en 5 pasadas). Nunca construyas el plano definitivo de una sola pasada: primero se fijan ritmo, escala y cámara; el detalle se reemplaza después, columna por columna, sin retocar el timing.
+
+**Z-stack obligatorio por plano:** `BG` (clean-plate raster) → `MG_INTERACT` (puertas, pestillos, papeles y props que se mueven; nunca pegados al BG) → `CHAR_*` (principal en su columna) → `ENTITY_FX` (presencias o efectos con timing propio, ej. Hanako; se ajusta sin tocar `CHAR_*`) → `FG_*` (marco en primer plano). `SHADOW_GROUND` comparte peg con su `CHAR_*`.
+
+**Etapa A — Blocking (validar antes de limpiar):** el timeline se construye UNA vez: `BG`+`FG_*` reales, blocking volumétrico de `CHAR_*` (`build_character`/`anatomy_reference` o silueta importada; nunca `draw` como arte), bloques de `MG_INTERACT`, `camera_move` y exposiciones on 1s/2s/3s. Valida SOLO con `opentoonz_preview_frame` en 2–3 keys (inicio/acción/final): escala, contacto con el suelo, encuadre y ritmo. Un blocking con primitivas NO pasa `opentoonz_render` (lo bloquea `NO_PRIMITIVE_CHARACTERS`): no intentes renderizarlo.
+
+**Etapa B — Tie-down, color y render:** con el blocking validado, reemplaza `CHAR_*` y `MG_INTERACT` por poses importadas (`import_image`/`import_svg`; `MG_INTERACT` tampoco está exento del gate) conservando intactas cámara y exposiciones —no re-hagas el timing—. Solo entonces: `opentoonz_validate_scene`, `opentoonz_apply_look` y `opentoonz_render` adoptado.
