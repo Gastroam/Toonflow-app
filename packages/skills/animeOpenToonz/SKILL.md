@@ -67,7 +67,7 @@ Organiza el Xsheet con nombres limpios y predecibles:
 
 ### Paso 3 — Personaje: Del Character Sheet a Poses Importadas
 El character sheet es **material de producción**, nunca una referencia para redibujar a mano con formas básicas.
-- **Imágenes ya sombreadas (flujo principal):** importa las poses generadas del personaje (`import_image` en capa `raster` con fondo transparente limpio) como dibujos numerados del mismo nivel (`frame 1, 2, 3...`).
+- **Imágenes ya sombreadas (flujo principal):** importa las poses generadas del personaje (`import_image` en capa `raster` con fondo transparente limpio) como dibujos numerados del mismo nivel (`frame 1, 2, 3...`). Si una pose llega sin alfa limpio, matte previo con el modelo local ORMBG (`workflow/references/methods/formatRules/assets.md` §9); nunca importes el fondo quemado dentro del personaje.
 - **Trazado opcional (`mode="traced"`):** usa `outline` solo si necesitas convertir una pose limpia a vector `.pli` conservando regiones de color, o `centerline` + `ink_layer` + `paint` cuando trabajes lineart limpio que requiera limpieza/coloreado controlado.
 - **Anclaje y jerarquía (`Stage Schematic`):**
   - Crea un peg con `add_peg` y vincula `CHAR_<NOMBRE>` y `SHADOW_GROUND` con `set_parent` cuando ambos deban moverse juntos.
