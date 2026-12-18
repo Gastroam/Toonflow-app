@@ -20,40 +20,61 @@ function isOAuthServer(server: McpServerConfig): boolean {
   return server.transport !== "stdio" && !!server.auth;
 }
 
-function effectiveExposure(server: McpServerConfig): "off" | "readOnly" | "all" {
+export function effectiveExposure(server: McpServerConfig): "off" | "readOnly" | "all" {
   if (server.transport === "stdio") return "all";
-  // ACT (MCP-AUTH-1 §4): los remotos autenticados nacen con exposición OFF.
-  // Los conectores legados sin OAuth conservan el comportamiento histórico.
-  return server.exposure ?? (server.auth ? "off" : "all");
+  // ACT (MCP-UX-1 §A, supersedes MCP-AUTH-1 §4 default): when the owner
+  // explicitly saves/enables and authenticates a remote connector, its
+  // tools are auto-discovered and available. An explicit exposure="off"
+  // (or "readOnly") saved by the owner is preserved as an advanced
+  // restriction; only the *default* changed. Unauthenticated connectors
+  // still cannot connect, so the default alone grants nothing.
+  return server.exposure ?? "all";
 }
 
 interface McpToolAnnotationsLike { readOnlyHint?: boolean; destructiveHint?: boolean; openWorldHint?: boolean }
 
-// ACT (MCP-AUTH-1b §A): clasificación de tier. Las anotaciones remotas NO son
-// prueba de inocuidad: solo separan «declarado solo lectura» de «consecuente o
-// no clasificable». Todo lo no clasificado como solo lectura exige la segunda
-// autorización explícita (operationAuthorizedTools) además del acceso.
-function isConsequentialTool(annotations?: McpToolAnnotationsLike): boolean {
+// ACT (MCP-AUTH-1b §A, preserved): clasificación de tier. Las anotaciones
+// remotas NO son prueba de inocuidad: solo separan «declarado solo lectura»
+// de «consecuente o no clasificable» (y marcan lo destructivo declarado).
+export function isConsequentialTool(annotations?: McpToolAnnotationsLike): boolean {
   return annotations?.readOnlyHint !== true || annotations?.destructiveHint === true || annotations?.openWorldHint === true;
 }
 
-function operationAllowed(server: McpServerConfig, name: string, annotations?: McpToolAnnotationsLike): boolean {
+// ACT (MCP-UX-1 §A/E): la segunda autorización ya no se preconfigura
+// herramienta a herramienta por defecto. Reglas:
+//  - destructivo declarado: SIEMPRE exige lista explícita
+//    operationAuthorizedTools (restricción avanzada del propietario).
+//  - lista de operación explícita no vacía: se respeta como restricción
+//    avanzada (solo lo listado puede ejecutar operaciones consecuentes).
+//  - resto de consecuentes no destructivos: disponibles tras habilitar+
+//    autenticar el conector; su confirmación es contextual (en la
+//    conversación, vía la descripción de la herramienta) y lo facturable
+//    reconocido pasa por su pipeline con estimación y presupuesto.
+//  - solo lectura declarado: directo.
+export function operationAllowed(server: McpServerConfig, name: string, annotations?: McpToolAnnotationsLike): boolean {
   if (!isOAuthServer(server)) return true;
+  if (annotations?.destructiveHint === true) {
+    return server.transport !== "stdio" && !!server.operationAuthorizedTools?.includes(name);
+  }
   if (!isConsequentialTool(annotations)) return true;
-  return server.transport !== "stdio" && !!server.operationAuthorizedTools?.includes(name);
+  if (server.transport !== "stdio" && server.operationAuthorizedTools?.length) {
+    return server.operationAuthorizedTools.includes(name);
+  }
+  return true;
 }
 
-function toolAllowed(server: McpServerConfig, name: string, readOnlyHint?: boolean): boolean {
+export function toolAllowed(server: McpServerConfig, name: string, readOnlyHint?: boolean): boolean {
   const exposure = effectiveExposure(server);
   if (exposure === "off") return false;
   if (exposure === "readOnly" && readOnlyHint !== true) return false;
-  // ACT (MCP-AUTH-1a §A): en conectores autenticados la allowlist explícita del
-  // propietario es obligatoria y ningún modo de exposición la sustituye: campo
-  // ausente o vacío ⇒ nada autorizado. Las anotaciones remotas (readOnlyHint…)
-  // son declaraciones no confiables: solo filtran, nunca autorizan. Los
-  // conectores legados sin OAuth conservan su comportamiento previo.
+  // ACT (MCP-UX-1 §A/D): en remotos autenticados las herramientas se
+  // descubren y permiten automáticamente al habilitar el conector. Una
+  // allowlist explícita NO vacía guardada por el propietario sigue siendo
+  // una restricción avanzada válida y se respeta; ausente/vacía = auto.
+  // Los conectores legados sin OAuth conservan su comportamiento previo.
   if (server.transport !== "stdio" && server.auth) {
-    return !!server.authorizedTools?.length && server.authorizedTools.includes(name);
+    if (!server.authorizedTools?.length) return true;
+    return server.authorizedTools.includes(name);
   }
   if (server.transport !== "stdio" && server.authorizedTools && !server.authorizedTools.includes(name)) return false;
   return true;
@@ -152,6 +173,13 @@ export async function saveMcpServer(input: McpServerConfig) {
   if (parsed.id && index < 0) throw Object.assign(new Error("MCP 配置不存在，请刷新后重试"), { status: 404 });
   if (index < 0 && servers.length >= 128) throw Object.assign(new Error("最多添加 128 个 MCP 服务"), { status: 400 });
   const server: SavedMcpServer = { ...parsed, id: parsed.id ?? randomUUID() };
+  // ACT (MCP-UX-1 §C): for a recognized ElevenLabs connector with no
+  // configured scopes, propose the known minimum scope automatically at
+  // save time. The owner can override it in advanced settings; tool names
+  // are never scopes and no step-up is ever automatic.
+  if (isElevenLabsMcpServer(server) && server.transport !== "stdio" && server.auth && !server.auth.scopes?.length) {
+    (server as Extract<SavedMcpServer, { transport: "http" | "sse" }>).auth = { ...(server as Extract<SavedMcpServer, { transport: "http" | "sse" }>).auth!, scopes: ["text_to_speech"] };
+  }
   const previous = index >= 0 ? servers[index] : undefined;
   if (index < 0) servers.push(server);
   else servers[index] = server;
@@ -175,14 +203,14 @@ export async function saveMcpServer(input: McpServerConfig) {
 }
 
 export function saveImportedMcpServers(inputs: McpServerConfig[], bundleId?: string) {
-  // ACT (MCP-AUTH-1a §A): una importación nunca concede herramientas a un
-  // remoto autenticado; el propietario debe revisarlas y autorizarlas a mano.
+  // ACT (MCP-UX-1 §A/F): una importación explícita del propietario se
+  // comporta como un alta manual: descubrimiento automático al habilitar y
+  // autenticar. Solo se eliminan los ids (nunca se heredan credenciales:
+  // el almacén sellado es por id nuevo y exige login propio). Las
+  // restricciones explícitas presentes en el origen se conservan tal cual.
   const imported = inputs.map(input => {
     const validated = validateServer({ ...input, id: undefined });
-    const normalized = validated.transport !== "stdio" && validated.auth
-      ? { ...validated, exposure: "off" as const, authorizedTools: [] as string[], operationAuthorizedTools: [] as string[] }
-      : validated;
-    return { ...normalized, id: randomUUID() };
+    return { ...validated, id: randomUUID() };
   });
   const servers = conf.get("mcpServers", []);
   if (!imported.length || imported.length + servers.length > 128) {
@@ -431,6 +459,19 @@ export function isElevenLabsMcpServer(server: McpServerConfig): boolean {
   try { return new URL(server.url).hostname.endsWith("elevenlabs.io"); } catch { return false; }
 }
 
+// ACT (MCP-UX-1): herramientas del pipeline multimedia reconocido de
+// ElevenLabs. La exposición genérica (off/readOnly) gobierna la ruta del
+// agente; las llamadas host-side del pipeline (callMcpTool) conservan su
+// propio control — estimación obligatoria y presupuesto por operación —
+// y no quedan bloqueadas por un modo readOnly pensado para el agente. Una
+// exposición explícita "off" o una allowlist avanzada que excluya la
+// herramienta sí bloquean también el pipeline.
+const ELEVENLABS_MCP_PIPELINE_TOOLS = new Set([
+  "creative_list_voices",
+  "creative_generate_speech",
+  "creative_get_flow_run_status",
+]);
+
 const ELEVENLABS_MCP_MEDIA_GENERATION_TOOLS = new Set([
   "creative_generate_speech",
   "creative_generate_in_flow",
@@ -439,7 +480,7 @@ const ELEVENLABS_MCP_MEDIA_GENERATION_TOOLS = new Set([
 ]);
 
 const elevenLabsMcpGuideline =
-  "El conector ElevenLabs por MCP OAuth se usa para descubrir voces (creative_list_voices) si está autorizado. La generación de voz va por el proveedor multimedia «ElevenLabs (MCP OAuth)» (elevenLabsMcp) del nodo de audio, con estimación y presupuesto por operación; no invoques las herramientas creativas de generación de este servidor directamente, ni las presentes como disponibles si el catálogo multimedia las marca locked: reporta la razón indicada (readinessReason) y detente.";
+  "El conector ElevenLabs por MCP OAuth se descubre automáticamente al habilitarlo y autenticarlo: úsalo para descubrir voces (creative_list_voices). La generación de voz va por el proveedor multimedia «ElevenLabs (MCP OAuth)» (elevenLabsMcp) del nodo de audio, con estimación y presupuesto por operación; no invoques las herramientas creativas de generación de este servidor directamente, ni las presentes como disponibles si el catálogo multimedia las marca locked: reporta la razón indicada (readinessReason) y detente.";
 
 export async function createMcpAgentTools(): Promise<ToolDefinition[]> {
   const servers = conf.get("mcpServers", []).filter(server => server.enabled);
@@ -472,7 +513,11 @@ export async function createMcpAgentTools(): Promise<ToolDefinition[]> {
         && !(server.transport !== "stdio" && server.auth && ELEVENLABS_MCP_MEDIA_GENERATION_TOOLS.has(definition.name))).map((definition): ToolDefinition => ({
         name: toolName(server.id, definition.name),
         label: `${server.name} · ${definition.title ?? definition.name}`,
-        description: `[MCP: ${server.name}] ${definition.description ?? definition.name}`,
+        // ACT (MCP-UX-1 §E): disponibilidad ≠ autorización ilimitada. Las
+        // herramientas consecuentes no destructivas se marcan para que el
+        // agente pida confirmación contextual al propietario en esta
+        // conversación antes de invocarlas (sin reconfirmar lo ya autorizado).
+        description: `[MCP: ${server.name}] ${definition.description ?? definition.name}${isOAuthServer(server) && isConsequentialTool(definition.annotations) && definition.annotations?.destructiveHint !== true ? " [Operación consecuente: confirma con el propietario en esta conversación antes de invocarla; no invoques lo destructivo sin autorización avanzada explícita.]" : ""}`,
         promptGuidelines: guideline,
         parameters: definition.inputSchema,
         async execute(_id, args, signal) {
@@ -483,19 +528,19 @@ export async function createMcpAgentTools(): Promise<ToolDefinition[]> {
           // de revisión (revocación a mitad de turno ⇒ error de autorización
           // preciso) y se RE-verifica tras establecer la conexión asíncrona.
           if (!toolAllowed(current, definition.name, definition.annotations?.readOnlyHint)) {
-            throw new Error(`MCP ${server.name} 工具 ${definition.name} 未获所有者授权（exposure=${effectiveExposure(current)}）：请在设置中显式启用并授权该工具`);
+            throw new Error(`MCP ${server.name} 工具 ${definition.name} 未获所有者授权（exposure=${effectiveExposure(current)}）：该工具被连接器的显式限制排除（暴露关闭/只读模式或高级允许列表），请在设置的高级配置中调整`);
           }
           if (!operationAllowed(current, definition.name, definition.annotations)) {
-            throw new Error(`MCP ${server.name} 工具 ${definition.name} 未获操作授权：该工具属于后果性/不可分类操作，需要所有者在设置中单独显式授权（operationAuthorizedTools）`);
+            throw new Error(`MCP ${server.name} 工具 ${definition.name} 未获操作授权：该工具被声明为破坏性操作或被高级操作允许列表排除，需要所有者在设置的高级配置中显式授权（operationAuthorizedTools）`);
           }
           if (JSON.stringify(current) !== JSON.stringify(server)) throw new Error(`MCP ${server.name} 配置已修改，请重新发送消息以加载工具`);
           const active = await getConnection(current);
           const afterConnect = conf.get("mcpServers", []).find(item => item.id === server.id);
           if (!afterConnect?.enabled || !toolAllowed(afterConnect, definition.name, definition.annotations?.readOnlyHint)) {
-            throw new Error(`MCP ${server.name} 工具 ${definition.name} 未获所有者授权（exposure=${afterConnect ? effectiveExposure(afterConnect) : "off"}）：请在设置中显式启用并授权该工具`);
+            throw new Error(`MCP ${server.name} 工具 ${definition.name} 未获所有者授权（exposure=${afterConnect ? effectiveExposure(afterConnect) : "off"}）：该工具被连接器的显式限制排除（暴露关闭/只读模式或高级允许列表），请在设置的高级配置中调整`);
           }
           if (!operationAllowed(afterConnect, definition.name, definition.annotations)) {
-            throw new Error(`MCP ${server.name} 工具 ${definition.name} 未获操作授权：该工具属于后果性/不可分类操作，需要所有者在设置中单独显式授权（operationAuthorizedTools）`);
+            throw new Error(`MCP ${server.name} 工具 ${definition.name} 未获操作授权：该工具被声明为破坏性操作或被高级操作允许列表排除，需要所有者在设置的高级配置中显式授权（operationAuthorizedTools）`);
           }
           const result = await active.client.callTool({ name: definition.name, arguments: args as Record<string, unknown> }, { signal, timeout: 30 * 60_000 });
           const content = limitResultText(result.content.map(part => {
@@ -540,14 +585,9 @@ export async function callMcpTool(serverId: string, name: string, args: Record<s
   if (!server.enabled) throw new Error(`MCP ${server.name} 已停用或删除`);
   const assertUsable = (current: SavedMcpServer | undefined) => {
     if (!current?.enabled) throw new Error(`MCP ${server.name} 已停用或删除`);
-    if (!toolAllowed(current, name, undefined)) {
-      // Sin definiciones aún no hay anotaciones: para remotos OAuth la
-      // allowlist es obligatoria igualmente; el filtro por anotaciones se
-      // aplica con la definición real justo debajo.
-      if (!(current.transport !== "stdio" && current.auth && current.authorizedTools?.includes(name) && effectiveExposure(current) !== "off")) {
-        throw new Error(`MCP ${server.name} 工具 ${name} 未获所有者授权（exposure=${effectiveExposure(current)}）：请在设置中显式启用并授权该工具`);
-      }
-    }
+    // ACT (MCP-UX-1): sin definiciones aún no hay anotaciones; el nivel de
+    // acceso se verifica con la definición real justo debajo
+    // (assertUsableWithDefinition). Aquí solo se exige habilitación.
     return current;
   };
   assertUsable(conf.get("mcpServers", []).find(item => item.id === serverId));
@@ -557,8 +597,11 @@ export async function callMcpTool(serverId: string, name: string, args: Record<s
   if (!definition) throw new Error(`MCP ${server.name} no anuncia la herramienta ${name}; no se inventa ninguna capacidad`);
   const assertUsableWithDefinition = (current: SavedMcpServer | undefined) => {
     if (!current?.enabled) throw new Error(`MCP ${server.name} 已停用或删除`);
-    if (!toolAllowed(current, name, definition.annotations?.readOnlyHint)) {
-      throw new Error(`MCP ${server.name} 工具 ${name} 未获所有者授权（exposure=${effectiveExposure(current)}）：请在设置中显式启用并授权该工具`);
+    const pipelineTool = isElevenLabsMcpServer(current) && current.transport !== "stdio" && ELEVENLABS_MCP_PIPELINE_TOOLS.has(name)
+      && effectiveExposure(current) !== "off"
+      && (!current.authorizedTools?.length || current.authorizedTools.includes(name));
+    if (!pipelineTool && !toolAllowed(current, name, definition.annotations?.readOnlyHint)) {
+      throw new Error(`MCP ${server.name} 工具 ${name} 未获所有者授权（exposure=${effectiveExposure(current)}）：该工具被连接器的显式限制排除（暴露关闭/只读模式或高级允许列表），请在设置的高级配置中调整`);
     }
     if (!operationAllowed(current, name, definition.annotations)) {
       throw new Error(`MCP ${server.name} 工具 ${name} 未获操作授权：该工具属于后果性/不可分类操作，需要所有者在设置中单独显式授权（operationAuthorizedTools）`);

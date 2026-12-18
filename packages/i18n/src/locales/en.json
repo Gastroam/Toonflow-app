@@ -4778,5 +4778,10 @@
   "配置并记住": "Configure and remember",
   "运行环境配置向导": "Run environment setup wizard",
   "已保存的策略无效：": "Saved policy is invalid: ",
-  "恢复方式：无效的已保存配置不会被静默保留或修复。确认保存后，将以本次新配置完整替换该无效配置（此前无效条目不会恢复）；在你确认之前，系统按空策略安全关闭原生执行。": "Recovery: the invalid saved configuration is neither silently kept nor repaired. When you confirm saving, it will be fully replaced by the new configuration (previously invalid entries are not restored); until you confirm, native execution stays safely off with an empty policy."
+  "恢复方式：无效的已保存配置不会被静默保留或修复。确认保存后，将以本次新配置完整替换该无效配置（此前无效条目不会恢复）；在你确认之前，系统按空策略安全关闭原生执行。": "Recovery: the invalid saved configuration is neither silently kept nor repaired. When you confirm saving, it will be fully replaced by the new configuration (previously invalid entries are not restored); until you confirm, native execution stays safely off with an empty policy.",
+  "全部可用（默认，自动发现）": "All available (default, auto-discovered)",
+  "高级限制：仅允许以下工具（留空 = 自动允许全部）": "Advanced restriction: only allow the following tools (empty = auto-allow all)",
+  "高级限制：后果性工具仅允许以下（留空 = 对话确认）": "Advanced restriction: consequential tools only the following (empty = confirm in conversation)",
+  "后果性工具默认在对话中向你确认后执行；被声明为破坏性的工具必须在此显式勾选。登录本身不授予破坏性操作。": "Consequential tools run after confirmation in the conversation by default; tools declared destructive must be explicitly checked here. Login alone grants no destructive operations.",
+  "保存并登录后自动发现工具：只读操作直接可用，后果性操作在对话中确认，破坏性操作需在高级设置显式授权。": "After saving and signing in, tools are auto-discovered: read-only operations work directly, consequential operations are confirmed in the conversation, destructive operations need explicit authorization in advanced settings."
 }

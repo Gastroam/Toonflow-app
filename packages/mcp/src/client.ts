@@ -41,10 +41,12 @@ export const mcpServerSchema = z.discriminatedUnion("transport", [
       scopes: z.array(z.string().trim().min(1).max(128)).max(32).optional(),
     }).optional(),
     exposure: z.enum(["off", "readOnly", "all"]).optional(),
+    // ACT (MCP-UX-1): tools auto-discover after enable+login. A non-empty
+    // authorizedTools remains an owner-saved advanced allowlist restriction.
     authorizedTools: z.array(textSchema).max(512).optional(),
-    // ACT (MCP-AUTH-1b §A): segunda autorización explícita, separada del acceso.
-    // Solo las herramientas aquí listadas pueden ejecutar operaciones
-    // consecuentes (no clasificables como solo lectura) en remotos OAuth.
+    // ACT (MCP-AUTH-1b §A, kept for destructive): tools declared destructive
+    // always require this explicit list; a non-empty list also restricts
+    // consequential tools to those listed. Empty/missing = automatic.
     operationAuthorizedTools: z.array(textSchema).max(512).optional(),
   }).refine(value => !(value.auth && value.headers && Object.keys(value.headers).length),
     "OAuth 与静态请求头不能同时用于鉴权，请二选一")

@@ -4741,5 +4741,10 @@
   "配置并记住": "Configurar y recordar",
   "运行环境配置向导": "Ejecutar el asistente de configuración del entorno",
   "已保存的策略无效：": "La política guardada no es válida: ",
-  "恢复方式：无效的已保存配置不会被静默保留或修复。确认保存后，将以本次新配置完整替换该无效配置（此前无效条目不会恢复）；在你确认之前，系统按空策略安全关闭原生执行。": "Recuperación: la configuración guardada inválida no se conserva ni se repara en silencio. Al confirmar el guardado, será reemplazada por completo por la nueva configuración (las entradas inválidas previas no se restauran); hasta que confirmes, la ejecución nativa permanece desactivada de forma segura con una política vacía."
+  "恢复方式：无效的已保存配置不会被静默保留或修复。确认保存后，将以本次新配置完整替换该无效配置（此前无效条目不会恢复）；在你确认之前，系统按空策略安全关闭原生执行。": "Recuperación: la configuración guardada inválida no se conserva ni se repara en silencio. Al confirmar el guardado, será reemplazada por completo por la nueva configuración (las entradas inválidas previas no se restauran); hasta que confirmes, la ejecución nativa permanece desactivada de forma segura con una política vacía.",
+  "全部可用（默认，自动发现）": "Todo disponible (predeterminado, descubrimiento automático)",
+  "高级限制：仅允许以下工具（留空 = 自动允许全部）": "Restricción avanzada: permitir solo estas herramientas (vacío = automático, todas)",
+  "高级限制：后果性工具仅允许以下（留空 = 对话确认）": "Restricción avanzada: herramientas consecuentes solo estas (vacío = confirmación en la conversación)",
+  "后果性工具默认在对话中向你确认后执行；被声明为破坏性的工具必须在此显式勾选。登录本身不授予破坏性操作。": "Las herramientas consecuentes se ejecutan tras confirmación en la conversación por defecto; las declaradas destructivas deben marcarse explícitamente aquí. El login por sí solo no concede operaciones destructivas.",
+  "保存并登录后自动发现工具：只读操作直接可用，后果性操作在对话中确认，破坏性操作需在高级设置显式授权。": "Tras guardar e iniciar sesión, las herramientas se descubren automáticamente: las operaciones de solo lectura funcionan directamente, las consecuentes se confirman en la conversación, las destructivas requieren autorización explícita en ajustes avanzados."
 }
