@@ -2,7 +2,7 @@
 
 > Regla previa: **ensamblar una secuencia dentro de un proyecto con canvas se hace desde el Sequence Assembly Node** (`setSequence → assemble → getAssembleStatus`), que corre por Native Execution con orden/trims explícitos y mapa de tiempos verificado. La herramienta genérica `ffmpeg`/`ffprobe` es para operaciones sueltas (medir, extraer, recortar, mezclar un fichero), **nunca para rodear una autorización denegada**: si el nodo se bloquea por entorno no autorizado, aparece el diálogo asistido (una sola confirmación para `node`+`ffmpeg`+`ffprobe`) y se resuelve ahí. Nunca Trusted Host como atajo.
 
-Contrato de la herramienta genérica: `steps` = métodos fluent-ffmpeg encadenados en orden (`method`+`args` por paso, opciones como tokens separados — nunca agrupes `"−map 0:v"` como un solo token ni anides arrays), `operation` = método final (`run` por defecto). Índices de entrada: el orden de los `input()` (0, 1, 2…); las etiquetas de filtro (`[v]`, `[a]`) no son índices. Directorio de salida: debe existir. Selección de pistas: **explícita con `-map`** cuando el resultado importa; quitar un `-map` «para que funcione» cambia la selección automáticamente (puede colar pistas no deseadas o perder la pista elegida) y no es una corrección válida.
+Contrato de la herramienta genérica: `steps` = métodos fluent-ffmpeg encadenados en orden (`method`+`args` por paso, opciones como tokens separados — nunca agrupes `"−map 0:v"` como un solo token ni anides arrays), `operation` = método final (`run` por defecto). Cada `inputOptions` va **después** de su `input` (fluent aplica las opciones a la entrada ya declarada; antes de ella la orden falla), y toda ejecución necesita paso `output` explícito (también para medir a null: `output:["-"]`). Ejemplos validados ejecutando las mismas formas JSON contra el adaptador fluent real del host (@renmu/fluent-ffmpeg), no solo contra la CLI. Índices de entrada: el orden de los `input()` (0, 1, 2…); las etiquetas de filtro (`[v]`, `[a]`) no son índices. Directorio de salida: debe existir. Selección de pistas: **explícita con `-map`** cuando el resultado importa; quitar un `-map` «para que funcione» cambia la selección automáticamente (puede colar pistas no deseadas o perder la pista elegida) y no es una corrección válida.
 
 ## Ejemplos verificados (formas validadas contra ffmpeg real)
 
@@ -10,8 +10,8 @@ Contrato de la herramienta genérica: `steps` = métodos fluent-ffmpeg encadenad
 
 ```json
 {"steps":[
- {"method":"inputOptions","args":["-f","concat","-safe","0"]},
  {"method":"input","args":["concat-lista.txt"]},
+ {"method":"inputOptions","args":["-f","concat","-safe","0"]},
  {"method":"outputOptions","args":["-c","copy"]},
  {"method":"output","args":["produccion/secuencia.mp4"]}],
  "operation":{"method":"run","args":[]}}
@@ -73,7 +73,8 @@ Contrato de la herramienta genérica: `steps` = métodos fluent-ffmpeg encadenad
 ```json
 {"steps":[
  {"method":"input","args":["produccion/mezcla.mp3"]},
- {"method":"outputOptions","args":["-vn","-af","loudnorm=print_format=json","-f","null","-"]}],
+ {"method":"outputOptions","args":["-vn","-af","loudnorm=print_format=json","-f","null"]},
+ {"method":"output","args":["-"]}],
  "operation":{"method":"run","args":[]}}
 ```
 

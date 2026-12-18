@@ -10,7 +10,7 @@
     :mediaAspect="previewUrl ? mediaAspect : 0"
     @fullscreen="player?.enterFullscreen()">
     <template #topActions>
-      <el-button :icon="IconPlayerPlay" text :title="t`组装序列`" :aria-label="t`组装序列`" :disabled="busy || !data.clips.length" @click.stop="startAssemble">{{ t`组装` }}</el-button>
+      <el-button :icon="IconPlayerPlay" text :title="t`组装序列`" :aria-label="t`组装序列`" :disabled="busy || !data.clips.length" @click.stop="startAssemble().catch(() => undefined)">{{ t`组装` }}</el-button>
       <el-button v-if="busy && activeJobId" :icon="IconPlayerStop" text :title="t`取消组装`" :aria-label="t`取消组装`" @click.stop="cancelActive">{{ t`取消` }}</el-button>
       <el-button :icon="IconPlus" text :disabled="busy" :title="t`接收已连接输入`" :aria-label="t`接收已连接输入`" @click.stop="adoptInputs">{{ t`接收输入` }}</el-button>
     </template>
@@ -159,7 +159,11 @@ function adoptInputs() {
   if (added) clearAssembledOutputs();
 }
 
-async function startAssemble() {
+// MEDIA-OPS-1 §1: resolves with the real jobId ONLY when a job was actually
+// created. Authorization/preflight failures (no jobId) reject after the
+// usual error surface + assisted-setup dialog handling, so agent tools can
+// never report a never-started assembly as initiated.
+async function startAssemble(): Promise<string> {
   errorText.value = "";
   statusText.value = "";
   busy.value = true;
@@ -181,13 +185,16 @@ async function startAssemble() {
     activeJobId.value = job.id;
     data.value.lastJobId = job.id;
     startPolling();
+    return job.id;
   } catch (error) {
     busy.value = false;
+    activeJobId.value = undefined;
     showError(error);
     if (!activeJobId.value) {
       const requestId = requestNativeExecutionSetup(error, { workspace: directoryCache, nodeId: id, operation: "sequenceAssemble", requiredTools: ["node", "ffmpeg", "ffprobe"] });
       if (requestId) pendingRetryAssemble.value = { requestId };
     }
+    throw error;
   }
 }
 
@@ -206,7 +213,7 @@ function onNativeSetupConfigured(event: Event) {
   if (!retry || detail?.requestId !== retry.requestId) return;
   pendingRetryAssemble.value = undefined;
   if (busy.value) return;
-  void nativeAssembleReady().then(ready => { if (ready && !busy.value) void startAssemble(); });
+  void nativeAssembleReady().then(ready => { if (ready && !busy.value) void startAssemble().catch(() => undefined); });
 }
 function onNativeSetupCancelled(event: Event) {
   const detail = (event as CustomEvent<{ requestId?: string }>).detail;
@@ -231,7 +238,7 @@ function stopPolling() {
 async function pollStatus() {
   if (!activeJobId.value) return;
   const directory = await workspaceDirectory();
-  const { status } = await api<{ status: { job: { status: string; outputs?: { path: string; exists: boolean }[] } } }>(
+  const { status } = await api<{ status: { job: { status: string; outputs?: { path: string; exists: boolean }[] }; stdoutTail?: string } }>(
     "/api/remotion/renderStatus?" + new URLSearchParams({ directory, jobId: activeJobId.value }));
   const jobStatus = status.job.status;
   statusText.value = jobStatus;
@@ -248,7 +255,8 @@ async function pollStatus() {
       if (separateAudio?.exists) outputs.value.audio = { dataType: "AUDIO", value: { url: separateAudio.path, mimeType: "audio/mp4" } };
       statusText.value = `${jobStatus} · ${output.path}`;
     } else if (jobStatus !== "succeeded") {
-      errorText.value = jobStatus;
+      const tail = (status.stdoutTail ?? "").split("\n").map(line => line.trim()).filter(Boolean).slice(-3).join(" | ");
+      errorText.value = tail ? `${jobStatus}: ${tail}` : jobStatus;
     }
     activeJobId.value = undefined;
   }
@@ -307,8 +315,10 @@ nodeTools.register({
   parameters: z.strictObject({}),
   async execute(_args, { signal }) {
     signal?.throwIfAborted();
-    await startAssemble();
-    return { jobId: activeJobId.value, clips: data.value.clips.length, outputPath: data.value.outputPath };
+    // Throws the real error (e.g. pending ffmpeg/ffprobe authorization)
+    // instead of returning a jobless "started" result.
+    const jobId = await startAssemble();
+    return { jobId, clips: data.value.clips.length, outputPath: data.value.outputPath };
   },
 });
 nodeTools.register({
@@ -327,8 +337,17 @@ nodeTools.register({
   parameters: z.strictObject({}),
   async execute(_args, { signal }) {
     signal?.throwIfAborted();
-    await pollStatus().catch(() => undefined);
-    return { jobId: activeJobId.value ?? data.value.lastJobId, busy: busy.value, status: statusText.value, outputs: outputs.value };
+    if (activeJobId.value) await pollStatus().catch(() => undefined);
+    const jobId = activeJobId.value ?? data.value.lastJobId;
+    return {
+      jobId,
+      busy: busy.value,
+      // "not-started" = never obtained a jobId (authorization/preflight);
+      // a terminal job failure keeps its status + real error tail above.
+      status: !jobId && !busy.value ? "not-started" : statusText.value,
+      error: errorText.value || undefined,
+      outputs: outputs.value,
+    };
   },
 });
 </script>

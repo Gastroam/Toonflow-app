@@ -30,9 +30,18 @@ No quedan registros persistidos de aquellos intentos (la ruta genérica no escri
 | `produccion/AT2026lck_v2_crudo.mp4` | mismo vídeo + AAC mono 44,1 kHz de **135,44 s** (la locución adoptada mide 135,47 s) |
 | Narración adoptada (cue-001, ElevenLabs MCP Adam, aprobada tras escucha) | 135,47 s — sin aceleración, recorte ni silencios añadidos; la diferencia de 0,03 s es de mux |
 | Orden narrativo / correspondencia con guion | clips 01→22 en el orden además declarado por el nodo Sequence existente |
-| Música | cue-002 **pendiente** (cama nueva ~136 s por generar/adoptar con autorización propia); efectos cue-003…005 pendientes; cue-006 not-needed |
+| Música/efectos (actualización §E2) | cue-002..005 ya `generated` y vinculados; cue-006 silence `not-needed` |
 
 Conclusión: el montaje genérico **es correcto y reutilizable tal cual**; no requiere regenerar composiciones ni tocar duraciones. Lo que falta es su materialización honesta en el nodo.
+
+## E2. Estado efectivo actualizado a la inspección (tras el informe inicial)
+
+El agente interno ya avanzó sin repetir operaciones del informe anterior; verificado en canvas/disco (solo lectura):
+
+- Los 22 nodos Remotion tienen `clipId` asignado; el Sequence Assembly Node ya lista los **22 MP4 `-remap135`** en orden (no stills), con `transition:"cut"`, 1080×1920@30 y `audioPolicy:"retain"`, y un intento de ensamblaje real (job `9d2265a2`, 2026-12-18) que **falló por el loader `libblas` del build anterior** a la corrección de `/etc/alternatives` — es decir, la autorización ya se concedió en la práctica y el job murió al arrancar ffmpeg sandbox. El fichero válido `AT2026lck_v2_secuencia.mp4` quedó intacto (hash sin cambios, 135,466667 s).
+- Cue Sheet efectiva: cue-001 narración (adoptada), cue-002 cama Flow Music generada y vinculada (`assets/223506d2…/audioaeab….mp3`, 0–140 s, ducking), cue-003/004/005 SFX locales vinculados (`assets/sfxv2/{tick,whoosh,impact}.wav`), cue-006 silencio `not-needed`. Las conexiones Sequence→Soundtrack y audio→Soundtrack ya existen.
+- Existe `produccion/AT2026lck_v2_final.mp4` (135,470 s, h264 + AAC estéreo 48 kHz): una mezcla ya renderizada. Se preserva tal cual; no se regenera música ni se repite la mezcla en esta fase.
+- Salida de prueba nativa: cualquier (re)ensamblaje de comprobación debe escribir a **`produccion/AT2026lck_v2_secuencia_nodo.mp4`** (nueva ruta), preservando tanto `AT2026lck_v2_secuencia.mp4` como `AT2026lck_v2_final.mp4`; el `outputPath` actual del nodo apunta al primero, así que antes de re-ensamblar hay que cambiarlo con `setSequence` a la ruta de prueba.
 
 ## E (continuación). Recuperación preparada para el agente interno (canvas)
 
@@ -62,11 +71,11 @@ El nodo «Sequence Assembly v2 — orden narrativo» existe con salida `producci
  {"path":"remotion/at2026lckv2/renders/at2026lck-v2-clip-20-remap135.mp4"},
  {"path":"remotion/at2026lckv2/renders/at2026lck-v2-clip-21-remap135.mp4"},
  {"path":"remotion/at2026lckv2/renders/at2026lck-v2-clip-22-remap135.mp4"}],
- "outputPath":"produccion/AT2026lck_v2_secuencia_cruda.mp4",
+ "outputPath":"produccion/AT2026lck_v2_secuencia_nodo.mp4",
  "width":1080,"height":1920,"fps":30,"transition":"cut","audioPolicy":"mute"}
 ```
 
-Y a continuación: `assemble` (tras la confirmación única del diálogo para ffmpeg/ffprobe) → verificar con `getAssembleStatus` + ffprobe que la salida dura 135,467 s y que el sidecar `.timing.json` registra los 22 clips; comparar actividad contra el montaje válido existente sin sobrescribirlo (la salida del nodo es un fichero distinto). Las conexiones ya existen: `video (Sequence) -> in (Soundtrack)`, locución v2 y nodo de música v2 -> Soundtrack. La mezcla se renderiza solo cuando cue-002 (música) exista adoptada; la narración sola ya puede previsualizarse, pero la entrega es con la cama prevista.
+Y a continuación: `assemble` (tras la confirmación única del diálogo para ffmpeg/ffprobe) → verificar con `getAssembleStatus` + ffprobe que la salida dura 135,467 s y que el sidecar `.timing.json` registra los 22 clips; comparar actividad contra el montaje válido existente sin sobrescribirlo (la salida del nodo es `AT2026lck_v2_secuencia_nodo.mp4`, distinta de `AT2026lck_v2_secuencia.mp4` y de `AT2026lck_v2_final.mp4`). Las conexiones ya existen: `video (Sequence) -> in (Soundtrack)`, locución v2 y nodo de música v2 -> Soundtrack; y según §E2 los cues 001–005 ya están vinculados, así que **no repetir**: ni volver a adoptar los 22 MP4, ni reconfigurar el orden, ni regenerar música/efectos, ni remezclar. La mezcla existente (`…_final.mp4`) se preserva; solo se re-renderiza si el propietario lo pide tras escuchar.
 
 ## F. Verificación ejecutada en esta fase
 
