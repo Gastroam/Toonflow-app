@@ -3,8 +3,14 @@ import { localModelTensorBytes } from "@toonflow/plugin-server/localModelInferen
 
 const timestep = packLocalTensor("float32", [1, 1, 1, 1], new Float32Array([0.5]));
 
+// ACT: dos motores de interpolación tras la misma operación interpolate:
+// RIFE (img0/img1 por separado, timestep [1,1,1,1]) y EMA-VFI Small
+// (un tensor [1,6,H,W] con ambos frames concatenados, timestep [1]).
+export type InterpolationModel = "rife" | "emaVfiSmall";
+const emaTimestep = packLocalTensor("float32", [1], new Float32Array([0.5]));
+
 export async function interpolateFramePair(first: Uint8Array, second: Uint8Array, width: number, height: number,
-  run: LocalModelClient["run"], signal: AbortSignal) {
+  run: LocalModelClient["run"], signal: AbortSignal, model: InterpolationModel = "rife") {
   const middle = new Uint8Array(width * height * 3);
   // 两个 RGB 张量共用推理请求的容量上限。较大的画面保留相邻块的上下文，只写回中心区域。
   const single = Math.ceil(width / 64) * 64 * Math.ceil(height / 64) * 64 * 24 + 4 <= localModelTensorBytes;
@@ -26,9 +32,22 @@ export async function interpolateFramePair(first: Uint8Array, second: Uint8Array
         }
         return packLocalTensor("float32", [1, 3, h, w], values);
       }
-      const result = await run({ id: "rife", inputs: { img0: tensor(first), img1: tensor(second), timestep }, outputs: ["frame"] }, signal);
+      const pair = new Float32Array(6 * area);
+      const fillPair = (pixels: Uint8Array, offset: number) => {
+        for (let row = 0; row < h; row++) {
+          const start = Math.min(top + row, bottom - 1) * width;
+          for (let col = 0; col < w; col++) {
+            const src = 3 * (start + Math.min(left + col, right - 1)), dst = row * w + col;
+            for (let c = 0; c < 3; c++) pair[offset + c * area + dst] = pixels[src + c] / 255;
+          }
+        }
+      };
+      if (model === "emaVfiSmall") { fillPair(first, 0); fillPair(second, 3 * area); }
+      const result = model === "emaVfiSmall"
+        ? await run({ id: "emaVfiSmall", inputs: { input: packLocalTensor("float32", [1, 6, h, w], pair), timestep: emaTimestep }, outputs: ["output"] }, signal)
+        : await run({ id: "rife", inputs: { img0: tensor(first), img1: tensor(second), timestep }, outputs: ["frame"] }, signal);
       signal.throwIfAborted();
-      const frame = result.outputs.frame;
+      const frame = model === "emaVfiSmall" ? result.outputs.output : result.outputs.frame;
       if (!frame || frame.type !== "float32" || frame.dims.join(",") !== [1, 3, h, w].join(",")) throw new Error("补帧模型返回的画面尺寸无效");
       const bytes = unpackLocalTensor(frame);
       const values = new Float32Array(bytes.buffer, bytes.byteOffset, area * 3);

@@ -10,6 +10,7 @@ import { choice, numeric, tool } from "./videoToolJob";
 
 export const modelVideoTools = markMessages([
   tool("画质与调色", "rifeInterpolation", "让动作更流畅", [numeric("factor", "每秒画面数", 2, 2, 4)], { modelId: "rife", icon: IconMovie, editor: videoEnhanceEditor }),
+  tool("画质与调色", "emaVfiInterpolation", "补帧（EMA-VFI）", [numeric("factor", "每秒画面数", 2, 2, 4)], { modelId: "emaVfiSmall", icon: IconMovie, editor: videoEnhanceEditor }),
   tool("画质与调色", "upscale", "高清放大", [numeric("scale", "放大倍数", 2, 2, 4)], { modelId: "realEsrgan", icon: IconZoomScan, editor: videoEnhanceEditor }),
   ...subjectTools,
   ...productionModelTools,
@@ -18,7 +19,8 @@ export const modelVideoTools = markMessages([
 
 export async function runVideoModel(tool: MediaTool, { directory, source, outputDirectory, signal, reportProgress, values }: MediaToolContext): Promise<MediaToolResult[]> {
   signal.throwIfAborted();
-  const options = { ...values, operation: tool.id === "rifeInterpolation" ? "interpolate" : tool.id };
+  const interpolation = tool.id === "rifeInterpolation" || tool.id === "emaVfiInterpolation";
+  const options = { ...values, operation: interpolation ? "interpolate" : tool.id, ...(interpolation ? { model: tool.id === "emaVfiInterpolation" ? "emaVfiSmall" : "rife" } : {}) };
   const transparent = options.operation === "portraitMatting" && values.outputMode === "transparent";
   const subtitle = options.operation === "readSubtitles";
   const path = outputDirectory + (subtitle ? "/result.vtt" : transparent ? "/result.webm" : "/result.mp4");

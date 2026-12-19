@@ -4171,6 +4171,7 @@
   "动漫画质增强（均衡）": "Anime enhancement (balanced)",
   "动漫画质增强（高质量）": "Anime enhancement (high quality)",
   "视频补帧": "Video frame interpolation",
+  "视频补帧（EMA-VFI）": "Video frame interpolation (EMA-VFI)",
   "人脸检测与跟踪": "Face detection and tracking",
   "人像背景分割": "Portrait background segmentation",
   "图片与视频高清放大": "Image and video upscaling",
