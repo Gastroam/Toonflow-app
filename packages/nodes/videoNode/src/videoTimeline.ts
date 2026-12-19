@@ -24,6 +24,7 @@ export const timelineTools = markMessages([
   tool("变速与循环", "loop-video", "循环播放", [repeat], { editor: videoTimeEditor, icon: IconRepeat }),
   tool("变速与循环", "freeze-video", "定格画面", [timeField, durationField], { editor: videoTimeEditor, icon: IconPlayerPause }),
   tool("变速与循环", "stop-motion", "制作定格动画效果", [numeric("cadence", "每秒保留画面数", 6, 1, 24)], { editor: videoCadenceEditor, icon: IconMovie }),
+  tool("变速与循环", "optical-flow-video", "光流补帧（FFmpeg）", [numeric("fps", "目标帧率", 48, 24, 120, 1), numeric("threshold", "场景切换阈值", 10, 0, 100, 1)], { icon: IconMovie }),
   tool("剪辑", "add-intro-image-to-video", "插入片头图片", [durationField], { icon: IconPhoto, ...imageAttachment }),
 ]);
 
@@ -114,6 +115,11 @@ export async function runTimeline(id: string, job: VideoJob) {
     case "split-video": return splitClips(job);
     case "stop-motion":
       return mp4(command().duration(duration), [`[0:${job.video!.index}]setpts=PTS-STARTPTS,fps=${n("cadence")}:round=up,tpad=stop_mode=clone:stop_duration=1,fps=24[v]`]);
+    case "optical-flow-video":
+      // ACT: minterpolate (motion-compensated) con detección de cambio de escena:
+      // en material on-twos los pares idénticos no generan movimiento espurio y
+      // el umbral evita fundir poses/smears entre sí. Alternativa clásica a RIFE.
+      return mp4(command(), [`[0:${job.video!.index}]setpts=PTS-STARTPTS,minterpolate=fps=${n("fps")}:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1:scd=fdiff:scd_threshold=${n("threshold")}[v]`]);
     case "fade-video": {
       const both = s("mode") === "both";
       const len = Math.min(n("seconds"), duration / (both ? 2 : 1));

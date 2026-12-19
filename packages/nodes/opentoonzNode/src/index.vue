@@ -4,8 +4,13 @@
     :titleDetail="statusText"
     :processing="processingState"
     v-model:bottomVisible="node.selected"
+    :topVisible="node.selected && !rendering"
+    topWidth="max-content"
     :downloadUrl="previewUrl"
     :downloadName="outputFile?.url.split(/[\\/]/).at(-1)">
+    <template #topActions>
+      <mediaToolMenu ref="toolMenu" :tools="actions?.tools ?? []" :source="outputFile" sourceKind="video" :disabled="rendering || actions?.processing" @select="actions?.openTool($event)" />
+    </template>
     <div class="shotPreview nopan" @pointerdown.stop>
       <video v-if="previewUrl" :key="previewUrl" :src="previewUrl" controls preload="metadata" />
       <div v-else class="shotEmpty" role="img" aria-label="Sin plano renderizado">
@@ -53,6 +58,7 @@
       </el-card>
     </template>
   </nodeSkeleton>
+  <videoActions ref="actions" :file="outputFile" :src="previewUrl" :disabled="rendering" />
 </template>
 
 <script setup lang="ts">
@@ -60,6 +66,9 @@ import { computed, onMounted, ref, shallowRef } from "vue";
 import { ElButton, ElCard, ElInput, ElOption, ElSelect } from "element-plus";
 import { IconMovie, IconPlayerPlay, IconPlayerStop } from "@tabler/icons-vue";
 import { findNodeModel, getNodeModelKey, nodeSkeleton, nodeTools, useNode, useNodeInputs, z, type NodeAiModel, type NodeHandle } from "@toonflow/nodes-scaffold/runtime";
+import { useMediaToolResult } from "@toonflow/node-shared/mediaTools";
+import mediaToolMenu from "@toonflow/node-shared/mediaToolMenu";
+import videoActions from "@toonflow/node-video/videoActions";
 import { readBoundSkillBody } from "./skillBinding";
 
 defineOptions({
@@ -94,7 +103,9 @@ const errorText = ref("");
 let cancelController: AbortController | undefined;
 
 const outputFile = computed(() => outputs.value.video?.dataType === "VIDEO" ? outputs.value.video.value : undefined);
-const previewUrl = files.useFileUrl(outputFile, error => { errorText.value = `No se pudo leer el video: ${error instanceof Error ? error.message : String(error)}`; });
+const { preview } = useMediaToolResult(node.id, "video");
+const actions = ref<InstanceType<typeof videoActions>>();
+const previewUrl = files.useFileUrl(() => outputFile.value ?? preview.value, error => { errorText.value = `No se pudo leer el video: ${error instanceof Error ? error.message : String(error)}`; });
 const canRender = computed(() => !rendering.value && Boolean(findNodeModel(models.value, modelKey.value)));
 const processingState = computed(() => rendering.value
   ? { text: statusText.value || "Renderizando en OpenToonz…", cancel: cancelRender }
