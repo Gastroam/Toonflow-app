@@ -192,7 +192,7 @@ export const editorEvents = {
     parameters: z.strictObject({ script: z.string().trim().min(1).max(20000).optional() }),
   },
   editorExport: {
-    description: "导出（右上角导出面板，可多选，一次做完）。items每镜三样：frames分镜图（每镜关键帧，多于1镜时加一张分镜总览）、views场景四视图（以这一镜主体为中心前右后左四向斜俯拍拼成一张）、clips白模视频（每镜一段，无字幕，做视频参考）；整场：overview场景微缩图（整场鸟瞰全貌）、script分镜脚本文本、previs预演小样整片（带镜号时间码台词字幕）、shotList镜头表HTML、edl剪辑表。to=canvas（默认）在画布上按镜分行建图片/视频/文本节点，镜头表和剪辑表存进工作区返回路径；to=files全部存进工作区返回路径。longEdge 1280或1920（图片和视频清晰度）。需要先有镜头段；带视频较慢，超时会返回jobId再用editorWait等。",
+    description: "导出（右上角导出面板，可多选，一次做完）。items每镜三样：frames分镜图（每镜关键帧，多于1镜时加一张分镜总览）、views场景四视图（以这一镜主体为中心前右后左四向斜俯拍拼成一张）、clips白模视频（每镜一段，无字幕，做视频参考）；整场：overview场景微缩图（整场鸟瞰全貌）、script分镜脚本文本、previs预演小样整片（带镜号时间码台词字幕）、shotList镜头表HTML、edl剪辑表、shotSheet动作单骨架MD（逐镜SHOT_SHEET：时长帧数/机位/景别/焦段/运动/主体/备注已填，beats/poses/chart待专家补完，交给OpenToonz）。to=canvas（默认）在画布上按镜分行建图片/视频/文本节点，镜头表、剪辑表和动作单存进工作区返回路径；to=files全部存进工作区返回路径。longEdge 1280或1920（图片和视频清晰度）。需要先有镜头段；带视频较慢，超时会返回jobId再用editorWait等。",
     parameters: z.strictObject({
       items: z.array(z.enum(exportItemKeys)).min(1).max(exportItemKeys.length),
       to: z.enum(["canvas", "files"]).optional(),

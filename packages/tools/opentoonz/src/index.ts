@@ -518,6 +518,7 @@ const previewFrameSchema = z.strictObject({
 const validateSceneSchema = z.strictObject({
   scene: sceneName,
   render_test: optBool.describe("Render de prueba de 1 frame (default true)"),
+  shotSheet: z.string().max(20000).optional().describe("Texto íntegro del shotSheet (hoja de exposición) del plano; el gate lo difiere contra la escena (SHEET_MISMATCH)"),
 });
 const renderSchema = z.strictObject({
   scene: sceneName,
@@ -527,6 +528,7 @@ const renderSchema = z.strictObject({
   shrink: optPositiveInt.describe("2 = mitad de tamaño (borradores rápidos)"),
   targetRelativePath: z.string().trim().min(1).optional().describe("Ruta relativa al workspace (assets/<nodeId>/shot_<ts>.mp4) donde adoptar el archivo renderizado; requerida para conectar la salida"),
   cadence: z.enum(["ones", "twos", "threes"]).describe("Cadencia de exposición declarada del nodo (obligatoria): el gate la verifica contra el xsheet real antes de renderizar"),
+  shotSheet: z.string().max(20000).optional().describe("Texto íntegro del shotSheet (hoja de exposición) del plano; el gate lo difiere contra la escena (SHEET_MISMATCH: cadencia, minDrawings por capa, secundaria exigida) antes de invocar tcomposer"),
   characterLayers: z.array(z.string().trim().min(1)).min(1).optional().describe("Nombres de las capas de personaje; si se omiten, el gate usa su heurística estricta (toda capa no BG*/SHADOW*/FX* con dibujos)"),
 });
 const styleGuideSchema = z.strictObject({ topic: optString.describe("Tema del style guide (null = guía general)") });
@@ -839,17 +841,18 @@ const plugin: ToolPlugin = {
     tools.push({
       name: "opentoonz_render",
       label: "OpenToonz: renderizar",
-      description: "Renderiza una escena con tcomposer (mp4/gif/png) tras pasar el gate pre-render bloqueante (personajes primitivos, dead holds, cardboard sliding, cadencia y capas base). cadence es obligatorio. Con targetRelativePath adopta el archivo copiado al workspace como { url, mimeType, scene, sourcePath }.",
+      description: "Renderiza una escena con tcomposer (mp4/gif/png) tras pasar el gate pre-render bloqueante (personajes primitivos, dead holds, cardboard sliding, cadencia, capas base y, si pasas shotSheet, SHEET_MISMATCH contra la hoja de exposición). cadence es obligatorio. Con targetRelativePath adopta el archivo copiado al workspace como { url, mimeType, scene, sourcePath }.",
       promptSnippet: "Renderiza la escena a MP4 y adóptala en el workspace.",
       parameters: z.toJSONSchema(renderSchema, { io: "input", target: "draft-07" }),
       async execute(_id, params, signal) {
         const args = renderSchema.parse(params);
-        const { targetRelativePath, cadence, characterLayers, ...upstreamArgs } = args;
+        const { targetRelativePath, cadence, shotSheet, characterLayers, ...upstreamArgs } = args;
         const violations = await evaluateRenderGate({
           otmcpWork: config.otmcpWork,
           scene: args.scene,
           cadence,
           characterLayers,
+          shotSheet,
         });
         if (violations.length) throw renderBlockedError(violations);
         const result = await callUpstream(config, context.nativeExec, "render", stripUndefined(upstreamArgs), {
@@ -873,11 +876,12 @@ const plugin: ToolPlugin = {
       parameters: z.toJSONSchema(validateSceneSchema, { io: "input", target: "draft-07" }),
       async execute(_id, params, signal) {
         const args = validateSceneSchema.parse(params);
-        const result = await callUpstream(config, context.nativeExec, "validate_scene", stripUndefined(args), {
+        const { shotSheet, ...upstreamArgs } = args;
+        const result = await callUpstream(config, context.nativeExec, "validate_scene", stripUndefined(upstreamArgs), {
           timeoutMs: renderTimeoutMs,
           signal,
         });
-        const violations = await evaluateRenderGate({ otmcpWork: config.otmcpWork, scene: args.scene });
+        const violations = await evaluateRenderGate({ otmcpWork: config.otmcpWork, scene: args.scene, shotSheet });
         const base = toToolResult(result);
         const details = (base.details && typeof base.details === "object" ? base.details : {}) as Record<string, unknown>;
         const content = [...base.content];

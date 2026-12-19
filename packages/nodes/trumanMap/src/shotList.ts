@@ -92,6 +92,39 @@ export function describeShotPrompt(row: ShotListRow, scene = "") {
   return [scene, `${describeShotSize(row.camera, row.focalLength)}（${Math.round(row.focalLength)}mm）`, row.angle ?? "", describeMovement(row.camera, row.shot), cast ? `画面里：${cast}` : "", row.shot?.note ?? ""].filter(Boolean).join("，");
 }
 
+/**
+ * ACT: 动作单（shotSheet esqueleto determinista para OpenToonz）：TrumanMap aporta lo que sabe de geometría
+ * (plano, duración en frames, cámara, tamaño, focal, movimiento, sujeto, reparto, nota y avisos);
+ * el especialista completa beats/familias/chart/secundaria. Contrato en animeOpenToonz §6 +
+ * references/motionConstruction.md. fps 24 fijo, el mismo del previs.
+ */
+export function createShotSheetMarkdown(rows: ShotListRow[], scene = "", fps = 24) {
+  const frames = (row: ShotListRow) => Math.max(1, Math.round((row.end - row.start) * fps));
+  const blocks = rows.map(row => {
+    const total = frames(row);
+    const cast = castText(row.cast);
+    const overrun = lineOverrun(row);
+    return [
+      `SHOT_SHEET`,
+      `SHOT ${row.index} | fps ${fps} | cadence twos | dur ${total}`,
+      `TRUMANMAP: shot=${row.index} camera=${row.camera.name} size=${describeShotSize(row.camera, row.focalLength)} angle=${row.angle ?? ""} focal=${Math.round(row.focalLength)}mm movement=${describeMovement(row.camera, row.shot)} subject=${row.subject ?? ""} cast=${cast} start=${row.start.toFixed(2)}s end=${row.end.toFixed(2)}s${row.crossesAxis ? " crossesAxis=true" : ""}${overrun ? ` lineOverrun≈${overrun.toFixed(1)}s` : ""}`,
+      row.shot?.note ? `NOTE: ${row.shot.note}` : "",
+      `BEATS:`,
+      `  B1 <accion> f1–f${total} <locomotion|acting|impact|hold> cycle=<familia>`,
+      `POSES:`,
+      `  LAYER CHAR_<PERSONAJE> minDrawings <nº mínimo de dibujos distintos de la familia>`,
+      `  <familia>: [contact, down, passing, up, …]`,
+      `EXPOSURE CHART:`,
+      `  f1:<pose1>(2) f3:<pose2>(2) … (completar hasta f${total})`,
+      `TRANSFORM: dx/dy repartidos por pose (nunca un dibujo único desplazado >30 px)`,
+      `SECONDARY: required | <prop con offset, sombra por peso, settle de pelo/ropa>`,
+      `CAMERA: <deriva/paneo desde TRUMANMAP movement> ease; parallax BG/CHAR/FG según plano`,
+      `LOOK: <look> strength 0.35–0.7; light_angle alineado con el fondo`,
+    ].filter(Boolean).join("\n");
+  });
+  return `# Hojas de movimiento (esqueleto TrumanMap → completar por el especialista)\n${scene ? `${scene}\n` : ""}Contrato: animeOpenToonz §6 + references/motionConstruction.md. Rellena BEATS/POSES/EXPOSURE CHART/SECONDARY/CAMERA/LOOK antes de ensamblar en OpenToonz; el gate difiere la hoja contra la escena (cadence, minDrawings, SECONDARY required).\n\n${blocks.join("\n\n---\n\n")}\n`;
+}
+
 export interface EdlEvent { start: number; end: number; label: string; note?: string }
 /**
  * ACT: 剪辑表（CMX3600 EDL）：每个成片镜头一条剪辑事件，源素材就是导出的预演小样（clip 名对上文件名，剪辑软件按名字关联），

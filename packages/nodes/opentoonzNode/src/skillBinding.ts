@@ -11,7 +11,7 @@ export class SkillBindingError extends Error {
   }
 }
 
-export const skillBindingMaxChars = 15000;
+export const skillBindingMaxChars = 20000;
 
 export async function readBoundSkillBody(options: {
   name: string;

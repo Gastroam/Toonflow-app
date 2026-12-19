@@ -87,11 +87,30 @@ function longestUnexemptRun(start: number, end: number, exSet: Set<number>): num
   return longest;
 }
 
+// shotSheet (animeOpenToonz §6 + references/motionConstruction.md): contrato de
+// movimiento que el ensamblaje debe cumplir. El gate lo difiere contra journal/
+// state: cadencia declarada, dibujos distintos mínimos por capa y secundaria
+// exigida. Formato contractual mínimo (líneas clave, tolerante a mayúsculas):
+//   cadence <ones|twos|threes>
+//   LAYER <nombre> minDrawings <n>
+//   SECONDARY: required
+export type ParsedShotSheet = { cadence?: GateCadence; minDrawings: Map<string, number>; secondaryRequired: boolean };
+
+export function parseShotSheet(text: string): ParsedShotSheet {
+  const cadence = text.match(/cadence\s+(ones|twos|threes)/i)?.[1]?.toLowerCase() as GateCadence | undefined;
+  const minDrawings = new Map<string, number>();
+  for (const match of text.matchAll(/LAYER\s+(\S+)\s+minDrawings\s+(\d+)/gi)) {
+    minDrawings.set(match[1]!, Number(match[2]));
+  }
+  return { cadence, minDrawings, secondaryRequired: /SECONDARY:\s*required/i.test(text) };
+}
+
 export async function evaluateRenderGate(options: {
   otmcpWork: string;
   scene: string;
   cadence?: GateCadence;
   characterLayers?: string[];
+  shotSheet?: string;
 }): Promise<GateViolation[]> {
   const violations: GateViolation[] = [];
   const journal = await readJsonLines(join(options.otmcpWork, "journal", `${options.scene}.jsonl`));
@@ -120,6 +139,24 @@ export async function evaluateRenderGate(options: {
   const hasShadowOrFx = Object.keys(layers).some(name => /^(SHADOW|FX)/i.test(name));
   if (!hasApplyLook && !hasShadowOrFx) {
     violations.push({ code: "MISSING_BASE_LAYERS", detail: "Sin integración de luz/sombra: ni apply_look en el journal ni capa SHADOW*/FX_* (paint a secas no cuenta)", remedy: "Aplica opentoonz_apply_look a la escena o añade una capa SHADOW/FX con las sombras del personaje" });
+  }
+
+  // SHEET_MISMATCH — la escena debe cumplir la hoja de exposición declarada.
+  const sheet = options.shotSheet ? parseShotSheet(options.shotSheet) : undefined;
+  if (sheet) {
+    if (sheet.cadence && options.cadence && sheet.cadence !== options.cadence) {
+      violations.push({ code: "SHEET_MISMATCH", detail: `La hoja declara cadence ${sheet.cadence} pero el render usa ${options.cadence}`, remedy: "Alinea cadence con la hoja de exposición del shotSheet o corrige la hoja antes de renderizar" });
+    }
+    if (sheet.cadence && !options.cadence) {
+      violations.push({ code: "SHEET_MISMATCH", detail: `La hoja declara cadence ${sheet.cadence} y el render no declara ninguna (cadence es obligatoria)`, remedy: `Pasa cadence=\"${sheet.cadence}\" a opentoonz_render` });
+    }
+    if (sheet.secondaryRequired) {
+      const hasSecondaryEvidence = hasShadowOrFx
+        || journal.some(entry => entry.tool === "blink" || entry.tool === "lip_sync" || entry.tool === "camera_move");
+      if (!hasSecondaryEvidence) {
+        violations.push({ code: "SHEET_MISMATCH", detail: "La hoja exige SECONDARY required pero la escena no tiene capa SHADOW*/FX_* ni blink/lip_sync/camera_move en el journal", remedy: "Añade la acción secundaria declarada en la hoja (sombra de contacto por peso, blink, lip_sync o movimiento de cámara) o retira required de la hoja si el plano no la necesita" });
+      }
+    }
   }
 
   // Capas de personaje: híbrido (explícitas si vienen; heurística estricta si no).
@@ -180,6 +217,12 @@ export async function evaluateRenderGate(options: {
       if (softRun > cap) {
         violations.push({ code: "CADENCE_MISMATCH", layer: layerName, detail: `Tramo sin cambio de dibujo/movimiento de ${softRun} frames supera la cadencia ${options.cadence} (tope ${cap}) en ${layerName}`, remedy: `Respeta la cadencia ${options.cadence}: reparte los dibujos según el timing (${options.cadence === "ones" ? "un dibujo por frame" : options.cadence === "twos" ? "cada dibujo 2 frames" : "cada dibujo 3 frames"}) o usa moving holds (blink/lip_sync/cámara)` });
       }
+    }
+
+    // SHEET_MISMATCH — dibujos distintos mínimos declarados en la hoja para esta capa
+    const sheetMinimum = sheet?.minDrawings.get(layerName);
+    if (sheetMinimum !== undefined && distinctDrawings < sheetMinimum) {
+      violations.push({ code: "SHEET_MISMATCH", layer: layerName, detail: `La hoja exige ≥${sheetMinimum} dibujos distintos en ${layerName} y la escena expone ${distinctDrawings}`, remedy: "Importa la familia de poses completa declarada en el shotSheet (references/motionConstruction.md §2) y expón cada pose según el chart; no sustituyas la familia por un dibujo repetido" });
     }
 
     // CARDBOARD_SLIDING — traslación >30 px de la capa con un solo dibujo
