@@ -480,7 +480,7 @@ const setKeyframeSchema = z.strictObject({
 });
 const cameraMoveSchema = z.strictObject({
   scene: sceneName,
-  kind: z.string().trim().min(1).describe("pan | zoom | ..."),
+  kind: z.string().trim().min(1).describe("pan | truck | shake | trauma (shake = impacto decaído x0.7/f; trauma = temblor Perlin x/y/rot orgánico)"),
   start: z.number().int().min(1),
   end: z.number().int().min(1).nullable().optional(),
   dx: z.number().optional().describe("Desplazamiento x en px"),
@@ -488,6 +488,83 @@ const cameraMoveSchema = z.strictObject({
   zoom: nullableNumber,
   strength: optNumber,
   parallax: z.record(z.string(), z.number()).nullable().optional().describe("{layer: ratio}"),
+});
+const cameraFollowSchema = z.strictObject({
+  scene: sceneName,
+  target: z.string().trim().min(1).describe("Capa o peg a seguir con la cámara"),
+  start: z.number().int().min(1),
+  end: z.number().int().min(1),
+  smooth_time: z.number().positive().optional().describe("Suavizado SmoothDamp en frames (default 7 = ~0.3 s)"),
+  axis: z.enum(["x", "y", "xy"]).optional().describe("Eje seguido: x | y | xy"),
+  offset: optNumber.describe("Desplazamiento en px añadido a la posición seguida"),
+});
+const followThroughSchema = z.strictObject({
+  scene: sceneName,
+  target: z.string().trim().min(1).describe("Capa o peg secundario (pelo, falda, llaves, capa)"),
+  driver: z.string().trim().min(1).describe("Capa o peg conductor cuyo movimiento arrastra al secundario"),
+  start: z.number().int().min(1),
+  end: z.number().int().min(1),
+  param: optString.describe("Parámetro del driver (default 'x')"),
+  target_param: z.string().nullable().optional().describe("Parámetro del target (p. ej. 'rotation' para péndulo/pelo)"),
+  frequency: z.number().positive().optional().describe("Frecuencia Hz (pelo 2–2.5, orejas 3, capa 1.2; ≤2.5 en twos)"),
+  damping: z.number().positive().optional().describe("Amortiguación (0.25–0.5 da 15–45% de overshoot)"),
+  response: optNumber.describe("Respuesta (<0 añade anticipación)"),
+  gain: optNumber.describe("Ganancia (grados por px cuando target_param='rotation')"),
+  mode: z.enum(["offset", "follow"]).optional().describe("offset (hijo del driver) | follow (objeto independiente)"),
+});
+const animateActionSchema = z.strictObject({
+  scene: sceneName,
+  target: z.string().trim().min(1).describe("Capa, peg o 'camera'"),
+  start: z.number().int().min(1),
+  end: z.number().int().min(1),
+  to: z.record(z.string(), z.number()).describe("Valores destino {x,y,rotation,scale,scale_x,scale_y}"),
+  from_: z.record(z.string(), z.number()).nullable().optional().describe("Valores origen opcionales (default = valor actual en start)"),
+  anticipation: optNumber.describe("Amplitud de anticipación (default 0.15)"),
+  overshoot: optNumber.describe("Sobrepaso al llegar (default 0.10)"),
+  settle_frames: optPositiveInt.describe("Frames de asentamiento tras end (default 8)"),
+  easing: optString.describe("Curva de easing (default 'ease')"),
+});
+const contactSheetSchema = z.strictObject({
+  scene: sceneName,
+  frames: z.array(z.number().int().min(1)).min(1).nullable().optional().describe("Lista de frames 1-based a muestrear (default 6 repartidos)"),
+  thumb_width: optPositiveInt.describe("Ancho de cada miniatura en px (default 480)"),
+});
+const setLayerSchema = z.strictObject({
+  scene: sceneName,
+  layer: z.string().trim().min(1).describe("Nombre de la capa"),
+  visible: optBool.describe("Visibilidad en render"),
+  opacity: z.number().min(0).max(1).nullable().optional().describe("Opacidad 0–1 (renderizable; útil para parpadeo fluorescente, fantasmas y atmósfera)"),
+  boil: optBool.describe("Activar/desactivar línea boil"),
+  style: optString.describe("Estilo de línea (requiere redibujo)"),
+  timing: z.enum(["auto", "manual"]).nullable().optional().describe("Modo de timing"),
+});
+const clearKeyframesSchema = z.strictObject({
+  scene: sceneName,
+  target: z.string().trim().min(1).describe("Capa, peg o 'camera'"),
+  param: z.string().nullable().optional().describe("Parámetro opcional: x,y,rotation,scale,scale_x,scale_y,z (omitir = todos)"),
+  start: optPositiveInt.describe("Inicio del rango a limpiar (1-based)"),
+  end: optPositiveInt.describe("Fin del rango a limpiar (1-based)"),
+});
+const removeLookSchema = z.strictObject({ scene: sceneName });
+const physicsBounceSchema = z.strictObject({
+  scene: sceneName,
+  target: z.string().trim().min(1).describe("Capa o peg que rebota (pivote en base)"),
+  start: z.number().int().min(1),
+  height: z.number().positive().describe("Altura inicial en px"),
+  fall_frames: nullableNumber.describe("Frames de la primera caída (default gravedad real)"),
+  material: optString.describe("rubber_ball | table_tennis | basketball | tennis | soft_rubber | bowling | balloon"),
+  bounces: optPositiveInt.describe("Número de rebotes (default 4)"),
+  travel_x: optNumber.describe("Desplazamiento horizontal total en px"),
+  squash: optBool.describe("Squash/stretch conservando área (default true)"),
+  start_on_ground: optBool,
+});
+const physicsJumpSchema = z.strictObject({
+  scene: sceneName,
+  target: z.string().trim().min(1).describe("Capa o peg que salta (pivote en pies)"),
+  start: z.number().int().min(1),
+  height: z.number().positive().describe("Altura del salto en px"),
+  air_frames: nullableNumber.describe("Frames en el aire (default gravedad real)"),
+  style: z.enum(["realistic", "feature", "cartoon"]).optional().describe("Estilo de agachado/estiramiento/caída"),
 });
 const lipSyncSchema = z.strictObject({
   scene: sceneName,
@@ -740,9 +817,73 @@ const toolFactories = [
   passTool({
     name: "opentoonz_camera_move", upstream: "camera_move",
     label: "OpenToonz: movimiento de cámara",
-    description: "Cámara (satsuei): paneos easeados y zoom, con parallax por capa opcional.",
-    promptSnippet: "Anima la cámara (pan/zoom/parallax).",
+    description: "Cámara (satsuei): pan (con parallax por capa), truck (zoom exponencial), shake (impacto decaído) y trauma (temblor Perlin orgánico x/y/rot).",
+    promptSnippet: "Anima la cámara (pan/truck/shake/trauma).",
     schema: cameraMoveSchema,
+  }),
+  passTool({
+    name: "opentoonz_camera_follow", upstream: "camera_follow",
+    label: "OpenToonz: seguimiento de cámara",
+    description: "Sigue automáticamente una capa o peg con suavizado SmoothDamp (eje x, y o xy) con retardo cinematográfico natural.",
+    promptSnippet: "Sigue un personaje/peg con cámara suavizada.",
+    schema: cameraFollowSchema,
+  }),
+  passTool({
+    name: "opentoonz_follow_through", upstream: "follow_through",
+    label: "OpenToonz: acción secundaria (resorte)",
+    description: "Genera acción secundaria/follow-through amortiguada por resorte (pelo, falda, llaves, capa) a partir del movimiento del peg conductor.",
+    promptSnippet: "Genera acción secundaria física (pelo/falda/props).",
+    schema: followThroughSchema,
+  }),
+  passTool({
+    name: "opentoonz_animate_action", upstream: "animate_action",
+    label: "OpenToonz: animar acción",
+    description: "Anima un movimiento de capa, peg o cámara con anticipación, easing, overshoot y asentamiento (settle) integrados.",
+    promptSnippet: "Anima un movimiento con anticipación y overshoot.",
+    schema: animateActionSchema,
+  }),
+  passTool({
+    name: "opentoonz_contact_sheet", upstream: "contact_sheet",
+    label: "OpenToonz: hoja de contacto",
+    description: "Renderiza varios frames de la escena en una sola cuadrícula etiquetada para revisar movimiento, contacto y continuidad antes del render final.",
+    promptSnippet: "Genera una hoja de contacto multi-frame para QA.",
+    schema: contactSheetSchema,
+    timeoutMs: renderTimeoutMs,
+  }),
+  passTool({
+    name: "opentoonz_set_layer", upstream: "set_layer",
+    label: "OpenToonz: propiedades de capa",
+    description: "Ajusta visibilidad, opacidad (0–1, renderizable para atmósferas/parpadeos), boil, estilo o modo de timing de una capa.",
+    promptSnippet: "Ajusta visibilidad, opacidad o boil de una capa.",
+    schema: setLayerSchema,
+  }),
+  passTool({
+    name: "opentoonz_clear_keyframes", upstream: "clear_keyframes",
+    label: "OpenToonz: limpiar keyframes",
+    description: "Elimina keyframes de una capa, peg o cámara (todos o de un parámetro y rango concreto) sin recrear la escena.",
+    promptSnippet: "Limpia keyframes para iterar timing.",
+    schema: clearKeyframesSchema,
+  }),
+  passTool({
+    name: "opentoonz_remove_look", upstream: "remove_look",
+    label: "OpenToonz: quitar look",
+    description: "Elimina la cadena de FX añadida por opentoonz_apply_look sin tocar otros nodos manuales de la escena.",
+    promptSnippet: "Retira el look aplicado a la escena.",
+    schema: removeLookSchema,
+  }),
+  passTool({
+    name: "opentoonz_physics_bounce", upstream: "physics_bounce",
+    label: "OpenToonz: rebote físico",
+    description: "Genera parábolas de rebote con gravedad, restitución por material y squash/stretch para objetos o props.",
+    promptSnippet: "Anima un rebote físico con gravedad y squash.",
+    schema: physicsBounceSchema,
+  }),
+  passTool({
+    name: "opentoonz_physics_jump", upstream: "physics_jump",
+    label: "OpenToonz: salto físico",
+    description: "Anima un salto completo (agachado de anticipación, despegue, parábola, squash de aterrizaje y recuperación).",
+    promptSnippet: "Anima un salto físico con anticipación y caída.",
+    schema: physicsJumpSchema,
   }),
   passTool({
     name: "opentoonz_lip_sync", upstream: "lip_sync",

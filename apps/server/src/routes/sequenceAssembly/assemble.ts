@@ -8,12 +8,17 @@ import { z } from "zod";
 
 const router = Router();
 
+const clipTransition = z.enum(["cut", "fade", "fadeblack", "fadewhite", "wipeleft", "wiperight", "smoothleft", "smoothright", "circleopen"]);
+
 export default router.post("/", validateFields({
   directory: z.string().min(1).max(4096),
   clips: z.array(z.strictObject({
     path: z.string().min(1).max(4096),
     trimStartSeconds: z.number().nonnegative().optional(),
     trimEndSeconds: z.number().positive().optional(),
+    transitionOut: clipTransition.optional(),
+    transitionDurationSeconds: z.number().positive().max(10).optional(),
+    audioOffsetSeconds: z.number().min(-10).max(10).optional(),
   })).min(1).max(512),
   outputPath: z.string().min(1).max(4096),
   width: z.number().int().positive().max(16384).optional(),

@@ -67,7 +67,15 @@ defineOptions({
   ],
 });
 
-interface SequenceClip { path: string; trimStartSeconds?: number; trimEndSeconds?: number }
+type ClipTransition = "cut" | "fade" | "fadeblack" | "fadewhite" | "wipeleft" | "wiperight" | "smoothleft" | "smoothright" | "circleopen";
+interface SequenceClip {
+  path: string;
+  trimStartSeconds?: number;
+  trimEndSeconds?: number;
+  transitionOut?: ClipTransition;
+  transitionDurationSeconds?: number;
+  audioOffsetSeconds?: number;
+}
 type SequenceNodeData = {
   clips: SequenceClip[];
   outputPath: string;
@@ -282,11 +290,19 @@ nodeTools.register({
     return { clips: data.value.clips, outputPath: data.value.outputPath, width: data.value.width, height: data.value.height, fps: data.value.fps, transition: data.value.transition, transitionDurationSeconds: data.value.transitionDurationSeconds, audioPolicy: data.value.audioPolicy, mode: data.value.mode, lastJobId: activeJobId.value ?? data.value.lastJobId, outputs: outputs.value };
   },
 });
+const clipTransitionSchema = z.enum(["cut", "fade", "fadeblack", "fadewhite", "wipeleft", "wiperight", "smoothleft", "smoothright", "circleopen"]);
 nodeTools.register({
   name: "setSequence",
-  description: "设置显式片段顺序与 trim（顺序以此数组为准，不从画布坐标推导）；不自动组装、不重生成源片段",
+  description: "设置显式片段顺序、trim、单镜头转场（transitionOut）与 J/L-cut 音频偏移（audioOffsetSeconds）；不自动组装、不重生成源片段",
   parameters: z.strictObject({
-    clips: z.array(z.strictObject({ path: z.string().min(1), trimStartSeconds: z.number().nonnegative().optional(), trimEndSeconds: z.number().positive().optional() })).min(1),
+    clips: z.array(z.strictObject({
+      path: z.string().min(1),
+      trimStartSeconds: z.number().nonnegative().optional(),
+      trimEndSeconds: z.number().positive().optional(),
+      transitionOut: clipTransitionSchema.optional(),
+      transitionDurationSeconds: z.number().positive().max(10).optional(),
+      audioOffsetSeconds: z.number().min(-10).max(10).optional(),
+    })).min(1),
     outputPath: z.string().min(1).optional(), width: z.number().int().positive().optional(), height: z.number().int().positive().optional(), fps: z.number().positive().optional(),
     transition: z.enum(["cut", "xfade"]).optional(), transitionDurationSeconds: z.number().positive().optional(),
     audioPolicy: z.enum(["retain", "mute", "separate"]).optional(),

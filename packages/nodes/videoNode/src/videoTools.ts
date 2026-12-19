@@ -5,14 +5,21 @@ import { runTimeline, timelineTools } from "./videoTimeline";
 import { prepareJob, type VideoRunner } from "./videoToolJob";
 import { modelVideoTools, runVideoModel } from "./videoInterpolation";
 import { productionVideoTools, runProductionTool } from "./videoProductionTools";
+import { runSatsuei, satsueiTools } from "./videoSatsuei";
 
 const videoSoundTools = soundTools.filter(tool => !tool.sourceMimeTypes || tool.sourceMimeTypes.includes("video/*"));
-const sections: [MediaTool[], VideoRunner][] = [[timelineTools, runTimeline], [pictureTools, runPicture], [videoSoundTools, runSound], [productionVideoTools, runProductionTool]];
+const sections: [MediaTool[], VideoRunner][] = [
+  [timelineTools, runTimeline],
+  [pictureTools, runPicture],
+  [satsueiTools, runSatsuei],
+  [videoSoundTools, runSound],
+  [productionVideoTools, runProductionTool],
+];
 const menuOrder = new Map([
   "split-video", "merge-video", "add-intro-image-to-video", "remove-silence", "fade-video",
   "speed-video", "reverse-video", "freeze-video", "stop-motion", "loop-video", "boomerang-video", "blendLoop",
   "crop-video", "reframe", "resize-video", "rotate-video",
-  "adjust-video", "upscale", "rifeInterpolation", "emaVfiInterpolation", "optical-flow-video", "video-stabilizer", "deflicker",
+  "adjust-video", "satsuei-grade", "impact-flash", "fluorescent-flicker", "whip-blur", "upscale", "rifeInterpolation", "emaVfiInterpolation", "optical-flow-video", "video-stabilizer", "deflicker",
   "pixelate-video", "trackTarget", "remove-video-watermark", "patchGoodFrame", "repairBadFrame",
   "green-screen-editor", "portraitMatting", "blurBackground", "cleanBackground", "add-text-to-video", "add-photo-to-video", "picture-in-picture", "split-screen-video",
   "add-subtitles", "readSubtitles", "restoreSubtitles", "cleanPlate", "alignSubtitleTiming",
