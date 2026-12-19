@@ -136,6 +136,12 @@ const modelContextLimits: { id: string | RegExp; contextWindow: number; maxToken
   // 1.0 and 1.1 coincide at 1048576/524288, so the unversioned name resolves the same.
   { id: "muse-ember", contextWindow: 1048576, maxTokens: 524288 },
 
+  // Xiaomi MiMo: API oficial (mi.com) y catálogo Pi; 1M contexto total y 128K salida máxima.
+  { id: "mimo-v2.6-pro", contextWindow: 1048576, maxTokens: 131072 },
+  { id: "mimo-v2.6-flash", contextWindow: 1048576, maxTokens: 131072 },
+  { id: "mimo-v2.5-pro", contextWindow: 1048576, maxTokens: 131072 },
+  { id: "mimo-v2.5", contextWindow: 1048576, maxTokens: 131072 },
+
   // Agnes：当前正式版 API；512K / 1M 分别按 512 / 1024 个 1024 token 换算。
   // https://www.agnes-ai.com/zh-Hans/docs/agnes-30-flash
   // https://www.agnes-ai.com/zh-Hans/docs/agnes-25-flash

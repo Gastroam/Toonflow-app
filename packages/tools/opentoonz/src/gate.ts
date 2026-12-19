@@ -54,11 +54,18 @@ async function readState(path: string): Promise<{ frames?: number; layers?: Reco
   } catch { return null; }
 }
 
-// Tramos exentos por capa: blink/lip_sync rompen el hold; camera_move exime del
-// umbral suave pero NO del tope duro de 120. set_keyframe jamás exime (aprobado).
-function exemptFrames(journal: JournalEntry[], layer: string) {
+// Prefijo de personaje en rigs híbridos multi-capa (p. ej. COL_MIKA_TORSO -> COL_MIKA).
+function rigCharacterPrefix(layerName: string): string | undefined {
+  const match = layerName.match(/^(COL_[A-Z0-9]+)_.+/i);
+  return match ? match[1]!.toUpperCase() : undefined;
+}
+
+// Tramos exentos por capa: blink/lip_sync rompen el hold; camera_move, follow_through
+// y cambios de cel en capas hermanas del mismo rig híbrido eximen del umbral suave
+// pero NO del tope duro de 120. set_keyframe jamás exime (aprobado).
+function exemptFrames(journal: JournalEntry[], layer: string, siblingSwapFrames: Set<number>) {
   const hard = new Set<number>(); // blink + lip_sync (rompen también el tope duro)
-  const soft = new Set<number>(); // + camera_move (solo exime del umbral suave)
+  const soft = new Set<number>(siblingSwapFrames); // + camera_move / follow_through / rig swaps
   for (const entry of journal) {
     const args = entry.args ?? {};
     if (entry.tool === "blink" && args.layer === layer && typeof args.start === "number") {
@@ -71,6 +78,11 @@ function exemptFrames(journal: JournalEntry[], layer: string) {
     } else if (entry.tool === "camera_move" && typeof args.start === "number") {
       const end = typeof args.end === "number" ? args.end : args.start + 8;
       for (let f = args.start; f <= end; f++) soft.add(f);
+    } else if (entry.tool === "follow_through" && typeof args.start === "number" && typeof args.end === "number") {
+      const target = typeof args.target === "string" ? args.target : "";
+      if (target === layer || target.replace(/^PEG_/i, "COL_") === layer) {
+        for (let f = args.start; f <= args.end; f++) soft.add(f);
+      }
     }
   }
   return { hard, soft };
@@ -152,9 +164,9 @@ export async function evaluateRenderGate(options: {
     }
     if (sheet.secondaryRequired) {
       const hasSecondaryEvidence = hasShadowOrFx
-        || journal.some(entry => entry.tool === "blink" || entry.tool === "lip_sync" || entry.tool === "camera_move");
+        || journal.some(entry => entry.tool === "blink" || entry.tool === "lip_sync" || entry.tool === "camera_move" || entry.tool === "follow_through");
       if (!hasSecondaryEvidence) {
-        violations.push({ code: "SHEET_MISMATCH", detail: "La hoja exige SECONDARY required pero la escena no tiene capa SHADOW*/FX_* ni blink/lip_sync/camera_move en el journal", remedy: "Añade la acción secundaria declarada en la hoja (sombra de contacto por peso, blink, lip_sync o movimiento de cámara) o retira required de la hoja si el plano no la necesita" });
+        violations.push({ code: "SHEET_MISMATCH", detail: "La hoja exige SECONDARY required pero la escena no tiene capa SHADOW*/FX_* ni blink/lip_sync/camera_move/follow_through en el journal", remedy: "Añade la acción secundaria declarada en la hoja (sombra de contacto por peso, blink, lip_sync, follow_through o movimiento de cámara) o retira required de la hoja si el plano no la necesita" });
       }
     }
   }
@@ -165,6 +177,22 @@ export async function evaluateRenderGate(options: {
     : Object.entries(layers)
       .filter(([name, layer]) => isNonBgLayer(name) && layerDrawings(layer).length > 0)
       .map(([name]) => name);
+
+  // Recolecta frames donde alguna capa hermana del mismo rig híbrido (COL_<CHAR>_*)
+  // cambia de dibujo real (ojos, boca, manos, pies) para no bloquear falsamente
+  // torso/pelo/falda en planos con cámara fija.
+  const rigSwapFrames = new Map<string, Set<number>>();
+  for (const [name, layer] of Object.entries(layers)) {
+    const prefix = rigCharacterPrefix(name);
+    if (!prefix) continue;
+    const c = parseCells(layer);
+    if (new Set(c.filter(v => v !== 0)).size < 2) continue;
+    let frames = rigSwapFrames.get(prefix);
+    if (!frames) { frames = new Set<number>(); rigSwapFrames.set(prefix, frames); }
+    for (let i = 1; i < c.length; i++) {
+      if (c[i] !== c[i - 1]) frames.add(i + 1);
+    }
+  }
 
   let anyLegitimateCharacter = false;
   for (const layerName of characterLayers) {
@@ -191,7 +219,9 @@ export async function evaluateRenderGate(options: {
 
     const cells = parseCells(layer);
     const distinctDrawings = new Set(cells.filter(v => v !== 0)).size;
-    const { hard, soft } = exemptFrames(journal, layerName);
+    const prefix = rigCharacterPrefix(layerName);
+    const siblingSwaps = distinctDrawings === 1 && prefix ? (rigSwapFrames.get(prefix) ?? new Set<number>()) : new Set<number>();
+    const { hard, soft } = exemptFrames(journal, layerName, siblingSwaps);
 
     // DEAD_HOLD (suave >48 sin exención blanda; duro >120 aun con cámara)
     let hardRun = 0;
