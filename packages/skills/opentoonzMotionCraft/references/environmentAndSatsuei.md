@@ -4,10 +4,13 @@ Referencia operativa de `opentoonzMotionCraft` para generar, preparar y componer
 
 ## 1. Dimensionado de fondos (*Oversize* para cámara)
 
-| Movimiento de cámara | Resolución recomendada del BG (sobre plano `1280×720`) | Notas |
+**Estándar de producción recomendado para escenarios (BG)**: generar los fondos en **aspect ratio `2.35:1` (ultrawide)** (`1692×720` a 720p, o `2538×1080` a 1080p). Sobre un encuadre final `16:9` (`1280×720`), un BG `2.35:1` entrega de serie **`+412 px` de margen horizontal limpio** para *traveling*, paneos de seguimiento y reencuadres sin bordes vacíos ni deformación.
+
+| Movimiento de cámara | Resolución / Aspect Ratio del BG (sobre plano `1280×720`) | Notas |
 | --- | --- | --- |
-| Deriva sutil / tracking corto (`≤ 30 px`) | `1360×765` (`1.06×`) | Evita bordes vacíos sin perder nitidez al importar desde placas 2K (`2720×1530`). |
-| Paneo horizontal (*Yoko-kan*) | `1920×720` a `2560×720` (`1.5×–2.0×`) | Genera el fondo continuo antes de animar; nunca estires un 16:9 estándar. |
+| **Estándar general / Traveling y paneos** | **`2.35:1` ultrawide** (`1692×720` / `2538×1080`) | Regla por defecto al generar escenarios nuevos en ToonFlow; cubre derivas, *traveling* lateral y reencuadres cómodamente. |
+| Deriva mínima sobre BG 16:9 existente | `1360×765` (`1.06×`) | Solo cuando se reutiliza un BG 16:9 ya aprobado (`≤ 30 px` de paneo). |
+| Paneo horizontal largo (*Yoko-kan*) | `2560×720` (`2.0×`) o mayor | Para recorridos largos continuos de pasillo o exteriores. |
 | Paneo vertical (*Tate-kan*) | `1280×1080` a `1280×1440` (`1.5×–2.0×`) | Ideal para revelar edificios, pasillos altos o cielos. |
 
 ## 2. Separación multiplano (*Sky → BG → Char → Book → FX*)
