@@ -40,7 +40,7 @@ const props = defineProps<{ tool: MediaTool; src: string; source: NodeMediaValue
 const emit = defineEmits<{ updateValues: [values: Record<string, string | number>]; ready: [value: boolean] }>();
 const ffmpeg = useNodeFfmpeg();
 const files = useNodeFiles();
-const interpolate = computed(() => props.tool.id === "rifeInterpolation");
+const interpolate = computed(() => props.tool.id === "rifeInterpolation" || props.tool.id === "emaVfiInterpolation");
 const scaleLabel = computed(() => interpolate.value ? translate("每秒画面数") : translate("放大倍数"));
 const scales = computed(() => interpolate.value ? interpolationFactors : upscaleScales);
 const key = computed(() => interpolate.value ? "factor" : "scale");
