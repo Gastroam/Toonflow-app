@@ -50,7 +50,7 @@ const modelValue = defineModel<string>({ default: "" });
 const thinking = defineModel<ThinkingLevel | "">("thinking", { default: "" });
 const visible = ref(false);
 const radioName = useId();
-const labels: Record<ThinkingLevel, string> = { off: "关闭", minimal: "最小", low: "低", medium: "中", high: "高", xhigh: "极高", max: "最高" };
+const labels: Record<ThinkingLevel, string> = { off: "已停用", minimal: "最小", low: "低", medium: "中", high: "高", xhigh: "极高", max: "最高" };
 const keyed = computed(() => props.models.map(model => ({ ...model, key: JSON.stringify([model.providerId, model.modelId]) })));
 const selected = computed(() => keyed.value.find(model => model.key === modelValue.value));
 const groups = computed(() => {

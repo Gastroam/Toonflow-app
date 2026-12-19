@@ -919,7 +919,7 @@ const performanceContextLabel = computed(() => {
 const performancePlanningId = ref("");
 const modelKey = ref("");
 const thinkingLevel = ref<ThinkingLevel | "">("");
-const thinkingLabels: Record<ThinkingLevel, string> = { off: "关闭", minimal: "最小", low: "低", medium: "中", high: "高", xhigh: "极高", max: "最高" };
+const thinkingLabels: Record<ThinkingLevel, string> = { off: "已停用", minimal: "最小", low: "低", medium: "中", high: "高", xhigh: "极高", max: "最高" };
 const selectedAiModel = computed(() => props.aiModels?.find(model => JSON.stringify([model.providerId, model.modelId]) === modelKey.value));
 const reasoningLevels = computed(() => selectedAiModel.value?.reasoningLevels?.filter(level => Object.hasOwn(thinkingLabels, level)) ?? []);
 const voiceSupported = isBrowserAsrSupported();
