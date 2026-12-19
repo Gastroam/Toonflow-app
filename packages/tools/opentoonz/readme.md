@@ -43,6 +43,13 @@ cámara; >120 aun con cámara; `set_keyframe` no exime), `CADENCE_MISMATCH`
 capa `SHADOW*/FX_*`; `paint` solo no cuenta). `build_character` es solo blocking:
 no cuenta como fuente legítima (smoke visual 2026-12-18).
 
+Si se pasa `shotSheet` (texto íntegro de la hoja de exposición, skill §6 +
+`references/motionConstruction.md`), el gate difiere además la hoja contra la
+escena: `SHEET_MISMATCH` si la `cadence` declarada en la hoja no coincide con la
+del render, si una capa expone menos dibujos distintos que su
+`LAYER <capa> minDrawings <n>`, o si `SECONDARY: required` no tiene evidencia
+(capa `SHADOW*`/`FX_*`, `blink`, `lip_sync` o `camera_move`).
+
 ## Decisiones
 
 - **Transporte**: cliente JSON-RPC 2.0 mínimo sobre `Bun.spawn`. El transporte

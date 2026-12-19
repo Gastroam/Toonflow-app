@@ -137,3 +137,9 @@ Referencia de proceso: el breakdown de jartcore en OpenToonz (un mismo plano con
 **Etapa A — Blocking (validar antes de limpiar):** el timeline se construye UNA vez: `BG`+`FG_*` reales, blocking volumétrico de `CHAR_*` (`build_character`/`anatomy_reference` o silueta importada; nunca `draw` como arte), bloques de `MG_INTERACT`, `camera_move` y exposiciones on 1s/2s/3s. Valida SOLO con `opentoonz_preview_frame` en 2–3 keys (inicio/acción/final): escala, contacto con el suelo, encuadre y ritmo. Un blocking con primitivas NO pasa `opentoonz_render` (lo bloquea `NO_PRIMITIVE_CHARACTERS`): no intentes renderizarlo.
 
 **Etapa B — Tie-down, color y render:** con el blocking validado, reemplaza `CHAR_*` y `MG_INTERACT` por poses importadas (`import_image`/`import_svg`; `MG_INTERACT` tampoco está exento del gate) conservando intactas cámara y exposiciones —no re-hagas el timing—. Solo entonces: `opentoonz_validate_scene`, `opentoonz_apply_look` y `opentoonz_render` adoptado.
+
+---
+
+## 6. Construcción de Movimiento: el shotSheet obligatorio
+
+Las reglas de §2 detectan síntomas; **no enseñan a construir movimiento**. Antes de ensamblar cualquier plano con personaje en movimiento, emite el **shotSheet** (hoja de exposición: beats, familias de poses con mínimos por tipo, chart de spacing, arcos/peso/acción secundaria, cámara y look) y ensambla estrictamente desde él. Manual completo y plantilla contractual: `references/motionConstruction.md` (léela con skillOperator antes de construir el plano; el esqueleto determinista por plano lo exporta TrumanMap, ítem 动作单). El gate verifica además la hoja (`SHEET_MISMATCH`: cadencia, `minDrawings` por capa y secundaria exigida), pasando su texto íntegro como `shotSheet` a `opentoonz_validate_scene` y `opentoonz_render`. Sin shotSheet no hay ensamblaje; si falta una familia mínima, vuelve al manual, no renderices.
