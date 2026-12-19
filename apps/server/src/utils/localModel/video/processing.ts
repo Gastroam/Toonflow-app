@@ -182,6 +182,7 @@ async function processVideo(ffmpeg: string, source: string, temporary: string, m
   const badFrame = options.operation === "repairBadFrame" ? Math.floor(options.time * rate[0]! / rate[1]! + 1e-5) : -1;
   if (badFrame === 0) throw new Error("请选取前后都有好帧的中间画面");
   const factor = options.operation === "interpolate" ? options.factor : 1;
+  const interpolationModel = options.operation === "interpolate" ? options.model ?? "rife" : "rife";
   const scale = options.operation === "upscale" ? options.scale : 1;
   if (options.operation === "upscale" && !fitsUpscaleSize(width, height, scale)) throw new Error("输出尺寸超过上限，请降低倍率或裁剪原图");
   const output = options.operation === "reframe" ? getSubjectFrameSize(width, height, options.aspect) : { width: width * scale, height: height * scale };
@@ -219,7 +220,7 @@ async function processVideo(ffmpeg: string, source: string, temporary: string, m
         } else if (options.operation === "repairBadFrame") {
           if (completed !== badFrame) {
             if (completed === badFrame + 1 && previous) {
-              yield await interpolateFramePair(previous, current, width, height, runLocalModel, lifetime);
+              yield await interpolateFramePair(previous, current, width, height, runLocalModel, lifetime, interpolationModel);
               repaired = true;
             }
             yield current;
@@ -233,10 +234,10 @@ async function processVideo(ffmpeg: string, source: string, temporary: string, m
           yield await processSubject(current);
         } else if (previous) {
           yield previous;
-          const middle = await interpolateFramePair(previous, current, width, height, runLocalModel, lifetime);
-          if (factor === 4) yield await interpolateFramePair(previous, middle, width, height, runLocalModel, lifetime);
+          const middle = await interpolateFramePair(previous, current, width, height, runLocalModel, lifetime, interpolationModel);
+          if (factor === 4) yield await interpolateFramePair(previous, middle, width, height, runLocalModel, lifetime, interpolationModel);
           yield middle;
-          if (factor === 4) yield await interpolateFramePair(middle, current, width, height, runLocalModel, lifetime);
+          if (factor === 4) yield await interpolateFramePair(middle, current, width, height, runLocalModel, lifetime, interpolationModel);
         }
         if (options.operation === "interpolate") previous = current;
         completed++;

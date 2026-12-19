@@ -469,5 +469,6 @@
   "字色": "Color del texto",
   "自定义播放次数": "Número de reproducciones personalizado",
   "最短静音时长（秒）": "Duración mínima de silencio (s)",
-  "左右": "Lado a lado"
+  "左右": "Lado a lado",
+  "补帧（EMA-VFI）": "Interpolar (EMA-VFI)"
 }
