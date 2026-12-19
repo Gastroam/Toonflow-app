@@ -67,7 +67,7 @@ const roleDescriptions: Record<Role, string> = {
   audioEngineer: translate("Diseño sonoro, mezcla y mástering"),
   visualCritic: translate("Evaluación visual sobre evidencia renderizada"),
 };
-const fallbackSkills = ["script-master", "shot-director", "motion-designer", "animeOpenToonz", "opentoonzMotionCraft", "opentoonzCharacterCrafting", "sound-designer", "audio-mixing-mastering", "explicadores", "workflow", "canvas"];
+const fallbackSkills = ["script-master", "shot-director", "motion-designer", "animeOpenToonz", "opentoonzMotionCraft", "opentoonzCharacterCrafting", "opentoonzEnvironmentCrafting", "sound-designer", "audio-mixing-mastering", "explicadores", "workflow", "canvas"];
 const availableSkills = ref<string[]>([...fallbackSkills]);
 
 const enabled = ref(false);
