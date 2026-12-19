@@ -595,6 +595,7 @@ const previewFrameSchema = z.strictObject({
 const validateSceneSchema = z.strictObject({
   scene: sceneName,
   render_test: optBool.describe("Render de prueba de 1 frame (default true)"),
+  cadence: z.enum(["ones", "twos", "threes"]).optional().describe("Cadencia declarada para comprobar contra shotSheet"),
   shotSheet: z.string().max(20000).optional().describe("Texto íntegro del shotSheet (hoja de exposición) del plano; el gate lo difiere contra la escena (SHEET_MISMATCH)"),
 });
 const renderSchema = z.strictObject({
@@ -1017,12 +1018,12 @@ const plugin: ToolPlugin = {
       parameters: z.toJSONSchema(validateSceneSchema, { io: "input", target: "draft-07" }),
       async execute(_id, params, signal) {
         const args = validateSceneSchema.parse(params);
-        const { shotSheet, ...upstreamArgs } = args;
+        const { shotSheet, cadence, ...upstreamArgs } = args;
         const result = await callUpstream(config, context.nativeExec, "validate_scene", stripUndefined(upstreamArgs), {
           timeoutMs: renderTimeoutMs,
           signal,
         });
-        const violations = await evaluateRenderGate({ otmcpWork: config.otmcpWork, scene: args.scene, shotSheet });
+        const violations = await evaluateRenderGate({ otmcpWork: config.otmcpWork, scene: args.scene, cadence, shotSheet });
         const base = toToolResult(result);
         const details = (base.details && typeof base.details === "object" ? base.details : {}) as Record<string, unknown>;
         const content = [...base.content];
