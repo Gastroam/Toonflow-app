@@ -827,7 +827,12 @@ class RemotionManager {
   }
 
   async assembleSequence(request: {
-    clips: { path: string; trimStartSeconds?: number; trimEndSeconds?: number }[];
+    clips: {
+      path: string; trimStartSeconds?: number; trimEndSeconds?: number;
+      transitionOut?: "cut" | "fade" | "fadeblack" | "fadewhite" | "wipeleft" | "wiperight" | "smoothleft" | "smoothright" | "circleopen";
+      transitionDurationSeconds?: number;
+      audioOffsetSeconds?: number;
+    }[];
     outputPath: string; width?: number; height?: number; fps?: number;
     transition?: "cut" | "xfade"; transitionDurationSeconds?: number; mode?: NativeExecMode;
     audioPolicy?: "retain" | "mute" | "separate";
@@ -840,7 +845,12 @@ class RemotionManager {
     if (!isWithin(this.workspace, outputAbsolute)) throw new Error(`outputPath fuera del workspace: ${request.outputPath}`);
     const workspaceReal = await realpath(this.workspace);
     // ACT (ELV-1 §A5): duraciones REALES probadas; trims validados contra ellas.
-    interface ProbedClip { path: string; absolute: string; duration: number; hasAudio: boolean; trimStart: number; trimEnd: number; effective: number; globalStart: number }
+    type ClipTransition = "cut" | "fade" | "fadeblack" | "fadewhite" | "wipeleft" | "wiperight" | "smoothleft" | "smoothright" | "circleopen";
+    interface ProbedClip {
+      path: string; absolute: string; duration: number; hasAudio: boolean; trimStart: number; trimEnd: number;
+      effective: number; globalStart: number; transitionOut?: ClipTransition; transitionDurationSeconds?: number;
+      audioOffsetSeconds: number;
+    }
     const probed: ProbedClip[] = [];
     for (const clip of request.clips) {
       const absolute = resolve(this.workspace, clip.path);
@@ -852,23 +862,35 @@ class RemotionManager {
       if (!(trimStart >= 0) || !(trimEnd > trimStart) || trimEnd > info.duration + 0.05) {
         throw new Error(`Trim inválido en ${clip.path}: [${trimStart}, ${trimEnd}] fuera de la duración real ${info.duration.toFixed(3)}s`);
       }
-      probed.push({ path: clip.path, absolute, duration: info.duration, hasAudio: info.hasAudio, trimStart, trimEnd: Math.min(trimEnd, info.duration), effective: Math.min(trimEnd, info.duration) - trimStart, globalStart: 0 });
+      probed.push({
+        path: clip.path, absolute, duration: info.duration, hasAudio: info.hasAudio, trimStart,
+        trimEnd: Math.min(trimEnd, info.duration), effective: Math.min(trimEnd, info.duration) - trimStart,
+        globalStart: 0, transitionOut: clip.transitionOut, transitionDurationSeconds: clip.transitionDurationSeconds,
+        audioOffsetSeconds: clip.audioOffsetSeconds ?? 0,
+      });
     }
     const transition = request.transition ?? "cut";
-    const xfadeDuration = transition === "xfade" ? Math.max(0.05, request.transitionDurationSeconds ?? 0.5) : 0;
+    const defaultXfadeDuration = Math.max(0.05, request.transitionDurationSeconds ?? 0.5);
     const transitions: { atSeconds: number; durationSeconds: number; type: string }[] = [];
+    const boundaries: { type: ClipTransition; duration: number }[] = [];
     let cursor = 0;
     probed.forEach((clip, index) => {
-      if (index > 0 && transition === "xfade") {
-        cursor -= xfadeDuration;
-        transitions.push({ atSeconds: cursor, durationSeconds: xfadeDuration, type: "xfade" });
-      } else if (index > 0) {
-        transitions.push({ atSeconds: cursor, durationSeconds: 0, type: "cut" });
+      if (index > 0) {
+        const prev = probed[index - 1];
+        const kind: ClipTransition = prev.transitionOut ?? (transition === "xfade" ? "fade" : "cut");
+        const rawDur = prev.transitionDurationSeconds ?? defaultXfadeDuration;
+        const maxSafe = Math.max(0.05, Math.min(prev.effective, clip.effective) - 0.05);
+        const dur = kind === "cut" ? 0 : Math.min(Math.max(0.05, rawDur), maxSafe);
+        boundaries.push({ type: kind, duration: dur });
+        if (dur > 0) cursor -= dur;
+        transitions.push({ atSeconds: cursor, durationSeconds: dur, type: kind === "fade" && !prev.transitionOut ? "xfade" : kind });
       }
       clip.globalStart = cursor;
       cursor += clip.effective;
     });
     const totalDuration = cursor;
+    const hasAnyXfade = boundaries.some(b => b.type !== "cut");
+    const hasAudioOffset = probed.some(c => Math.abs(c.audioOffsetSeconds) > 0.001);
     const audioPolicy = request.audioPolicy ?? "retain";
     const wantsAudio = audioPolicy !== "mute" && probed.length > 0;
     const args: string[] = ["-y", "-hide_banner", "-loglevel", "error"];
@@ -882,6 +904,7 @@ class RemotionManager {
       if (clip.trimStart > 0 || clip.trimEnd < clip.duration) parts.push(`trim=start=${clip.trimStart}${clip.trimEnd < clip.duration ? `:end=${clip.trimEnd}` : ""}`, "setpts=PTS-STARTPTS");
       if (request.width || request.height) parts.push(`scale=${request.width ?? -2}:${request.height ?? -2}`);
       if (request.fps) parts.push(`fps=${request.fps}`);
+      if (hasAnyXfade) parts.push("settb=AVTB", "format=yuv420p");
       filters.push(parts.length ? `[${index}:v]${parts.join(",")}[v${index}]` : `[${index}:v]null[v${index}]`);
       videoLabels.push(`v${index}`);
       if (wantsAudio) {
@@ -910,37 +933,60 @@ class RemotionManager {
     });
     let videoOut: string;
     let audioOut: string | undefined;
-    if (videoLabels.length === 1) videoOut = videoLabels[0];
-    else if (transition === "xfade") {
+    if (videoLabels.length === 1) {
+      videoOut = videoLabels[0];
+      if (wantsAudio) audioOut = audioLabels[0];
+    } else if (hasAnyXfade) {
       let current = videoLabels[0];
-      let currentStart = 0;
+      let currentDuration = probed[0].effective;
       for (let index = 1; index < probed.length; index++) {
-        const at = currentStart + probed[index - 1].effective - xfadeDuration;
+        const boundary = boundaries[index - 1];
         const out = index === probed.length - 1 ? "vout" : `vx${index}`;
-        filters.push(`[${current}][${videoLabels[index]}]xfade=transition=fade:duration=${xfadeDuration}:offset=${at.toFixed(3)}[${out}]`);
+        if (boundary.type === "cut") {
+          filters.push(`[${current}][${videoLabels[index]}]concat=n=2:v=1:a=0[${out}]`);
+          currentDuration += probed[index].effective;
+        } else {
+          const at = Math.max(0, currentDuration - boundary.duration);
+          filters.push(`[${current}][${videoLabels[index]}]xfade=transition=${boundary.type}:duration=${boundary.duration.toFixed(3)}:offset=${at.toFixed(3)}[${out}]`);
+          currentDuration = at + probed[index].effective;
+        }
         current = out;
-        currentStart = at;
       }
       videoOut = current;
-      if (wantsAudio) {
+      if (wantsAudio && !hasAudioOffset) {
         let acurrent = audioLabels[0];
-        let aStart = 0;
         for (let index = 1; index < probed.length; index++) {
-          const at = aStart + probed[index - 1].effective - xfadeDuration;
+          const boundary = boundaries[index - 1];
           const out = index === probed.length - 1 ? "aout" : `ax${index}`;
-          filters.push(`[${acurrent}][${audioLabels[index]}]acrossfade=d=${xfadeDuration}:c1=tri:c2=tri[${out}]`);
+          if (boundary.type === "cut") {
+            filters.push(`[${acurrent}][${audioLabels[index]}]concat=n=2:v=0:a=1[${out}]`);
+          } else {
+            filters.push(`[${acurrent}][${audioLabels[index]}]acrossfade=d=${boundary.duration.toFixed(3)}:c1=tri:c2=tri[${out}]`);
+          }
           acurrent = out;
-          aStart = at;
         }
         audioOut = acurrent;
       }
     } else {
       filters.push(`${videoLabels.map(label => `[${label}]`).join("")}concat=n=${videoLabels.length}:v=1:a=0[vout]`);
       videoOut = "vout";
-      if (wantsAudio) {
+      if (wantsAudio && !hasAudioOffset) {
         filters.push(`${audioLabels.map(label => `[${label}]`).join("")}concat=n=${audioLabels.length}:v=0:a=1[aout]`);
         audioOut = "aout";
       }
+    }
+    if (wantsAudio && hasAudioOffset && videoLabels.length > 1) {
+      // J-cut / L-cut: coloca cada pista en la línea de tiempo global con su desplazamiento de audio y mezcla sin normalización destructiva.
+      const delayedLabels: string[] = [];
+      probed.forEach((clip, index) => {
+        const startSec = Math.max(0, clip.globalStart + clip.audioOffsetSeconds);
+        const delayMs = Math.round(startSec * 1000);
+        const dLabel = `ad${index}`;
+        filters.push(delayMs > 0 ? `[${audioLabels[index]}]adelay=${delayMs}|${delayMs}[${dLabel}]` : `[${audioLabels[index]}]anull[${dLabel}]`);
+        delayedLabels.push(`[${dLabel}]`);
+      });
+      filters.push(`${delayedLabels.join("")}amix=inputs=${delayedLabels.length}:duration=longest:normalize=0,atrim=end=${totalDuration.toFixed(3)},asetpts=PTS-STARTPTS[aout]`);
+      audioOut = "aout";
     }
     const separateAudioPath = audioPolicy === "separate" ? `${outputAbsolute.replace(/\.[^.]+$/, "")}.audio.m4a` : undefined;
     await mkdir(dirname(outputAbsolute), { recursive: true });
