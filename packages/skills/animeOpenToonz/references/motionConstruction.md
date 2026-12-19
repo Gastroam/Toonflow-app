@@ -25,7 +25,7 @@ Los beats se derivan de la intención del guion/storyboard y, cuando existe, del
 
 ### Locomoción (caminata) — ciclo de 4 keys por paso
 
-Por cada paso: **CONTACT** (pierna adelantada apoyada) → **DOWN** (peso abajo, compresión) → **PASSING** (pierna de apoyo vertical, la otra pasa) → **UP** (impulso, extensión). En anime limitado on-twos: 4 dibujos = 8 frames por paso (~3 pasos/s es rápido; caminata normal ≈2 pasos/s = 12 frames/paso, con holds en passing). Mínimo **4 dibujos distintos por ciclo**; el ciclo se reutiliza alternando piernas. La traslación X total del plano se **reparte entre los contacts**: cada cambio de dibujo avanza una fracción del recorrido. Un `set_keyframe` de >30 px sobre un dibujo único es exactamente el fallo que el gate bloquea.
+Por cada paso: **CONTACT** (pierna adelantada apoyada) → **DOWN** (peso abajo, compresión) → **PASSING** (pierna de apoyo vertical, la otra pasa) → **UP** (impulso, extensión). En anime limitado on-twos: 4 dibujos = 8 frames por paso (~3 pasos/s es rápido; caminata normal ≈2 pasos/s = 12 frames/paso, con holds en passing). Mínimo **4 dibujos distintos por ciclo de un paso** (el ciclo completo alternando piernas suma **8**: `contact_L, down_L, passing_L, up_L, contact_R, down_R, passing_R, up_R`); el ciclo se reutiliza alternando piernas. La traslación X total del plano se **reparte entre los contacts**: cada cambio de dibujo avanza una fracción del recorrido. Un `set_keyframe` de >30 px sobre un dibujo único es exactamente el fallo que el gate bloquea.
 
 ### Gesto / acción física — 3 keys
 
