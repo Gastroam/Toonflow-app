@@ -8,6 +8,7 @@
 - **Vídeo generativo (Omni/Veo)**: movimiento fotorrealista o físico no programable con fidelidad razonable.
 - **Previsualización espacial (TrumanMap)**: geografía, blocking y cámaras en 3D como origen de storyboard y referencias (para vídeo generativo o como animática); la previsión no es acabado definitivo y nunca se adopta como entrega.
 - **Basado en imágenes (Still-to-Film)**: ilustraciones/platos animados con cámara virtual y capas (`methods/stillToFilm.md`); prohibido reducirlo a presentación con zoom.
+- **Animación 2D tradicional por capas (OpenToonz)**: planos anime con `BG`/poses importadas/`xsheet`/cámara multiplano/look vía `opentoonzNode` y la skill `animeOpenToonz` (especialista `toonzAnimator` en Creative Studio para preparación/blocking/`shotSheet`, separado de `motionDesigner`).
 - **Combinado**: todas las vías producen piezas intercambiables en la misma secuencia, elegibles por plano; el nodo de generación existente no cambia y Remotion es opcional (los proyectos sin Remotion no lo requieren).
 - **Dirección**: los planos se describen con el contrato de `methods/shotDirection.md` y, cuando la complejidad lo justifica, con la skill `shot-director` (dirección transversal, independiente del motor). El carácter del movimiento (timing, peso, anticipación, asentamiento, capas — también en Google Flow, First & Last Frame, TrumanMap y Still-to-Film, con el control real de cada motor) es de la skill `motion-designer` y se integra en el storyboard existente (`visualStoryboard.md` §10), sin documento ni cadena de especialistas nueva.
 
@@ -51,6 +52,7 @@ El agente elige la vía por necesidad creativa y capacidad real disponible — n
 | Explicador científico/técnico | Programática (diagramas, mecanismos, datos) | Piezas fotorrealistas concretas → generativo como clip más |
 | Cinematografía narrativa | Generativa por clips (Omni/Veo) | Interfaces, títulos, gráficos → Remotion en la misma secuencia |
 | Series animadas | Híbrida: personajes/componentes reutilizables + clips generativos | Escenas de diálogo con identidad recurrente: perfiles y referencias compartidos (S2/S3) |
+| Anime 2D tradicional por capas | OpenToonz (`opentoonzNode` + skill `animeOpenToonz`, especialista `toonzAnimator`) | Planos con acting/locomoción por poses importadas y `shotSheet`; combinar con generativo o Remotion por plano cuando convenga |
 | Documental | Material real importado + gráficos programáticos | Reconstrucciones → generativo declarado como tal, nunca como material real |
 | Audiolibro ilustrado | Narración continua (S6 adelantada) + clips visuales | Ilustraciones adoptadas en S3 mandan sobre el render |
 | Motion graphics | Programática | — |

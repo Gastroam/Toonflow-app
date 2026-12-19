@@ -18,6 +18,7 @@ const inputSchema = z.strictObject({
   ])).max(128),
   directory: z.string().min(1).max(4096).optional(),
   systemPrompt: z.string().max(100000).optional(),
+  skills: z.array(z.string().trim().min(1).max(64)).min(1).max(16).refine(names => new Set(names).size === names.length, "技能名称不能重复").optional(),
 });
 
 export default Router().post("/", validateFields(inputSchema.shape), async (req, res) => {

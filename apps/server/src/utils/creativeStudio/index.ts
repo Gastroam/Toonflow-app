@@ -7,7 +7,7 @@ import { thinkingLevels } from "@/lib/modelReasoning";
 // un perfil solo elige el modelo de inteligencia del subagente, nunca el
 // proveedor TTS/imagen/vídeo. Sin perfiles configurados, la delegación se
 // comporta exactamente como antes (herencia del agente principal).
-export const creativeStudioRoles = ["scriptMaster", "shotDirector", "motionDesigner", "audioEngineer", "visualCritic"] as const;
+export const creativeStudioRoles = ["scriptMaster", "shotDirector", "motionDesigner", "toonzAnimator", "audioEngineer", "visualCritic"] as const;
 export type CreativeStudioRole = typeof creativeStudioRoles[number];
 
 export const creativeStudioProfileSchema = z.object({

@@ -1,10 +1,12 @@
 import { dirname, join } from "node:path";
+import { z } from "zod";
 import { mkdir, rm } from "@toonflow/file";
 import { t } from "@/lib/i18n";
 import { createAgentSession, DefaultResourceLoader, SessionManager, SettingsManager } from "@earendil-works/pi-coding-agent";
-import type { AgentSession, ToolDefinition } from "@earendil-works/pi-coding-agent";
+import type { AgentSession, Skill, ToolDefinition } from "@earendil-works/pi-coding-agent";
 import type { ImageContent } from "@earendil-works/pi-ai";
 import type { QuestionContext } from "@toonflow/tools-scaffold/runtime";
+import { createSkillContext, loadAgentSkills } from "@/agent/skills";
 import { createAgentToolContext } from "@/agent/tools";
 import { createAgentModel } from "@/agent/runtime/model";
 import { replyLanguageInstruction } from "@/agent/runtime/prompt";
@@ -43,6 +45,7 @@ type SingleSession = {
   workspaceAvailable: boolean;
   history: SessionManager;
   systemPrompt: string;
+  skills: Skill[];
   tools: ToolDefinition[];
   active?: RunState;
   closed: boolean;
@@ -108,10 +111,48 @@ function createClientTool(session: SingleSession, descriptor: SingleAgentToolDes
   };
 }
 
+const readOnlySkillRequestSchema = z.object({
+  action: z.enum(["list", "read"]),
+  name: z.string().trim().min(1).max(128).optional().describe("技能名称，read 必填"),
+  scope: z.enum(["workspace", "global"]).optional().describe("workspace 为当前工作区 skill，global 为全局技能；默认按同名技能优先级选择"),
+  path: z.string().min(1).max(4096).optional().describe("相对于该技能目录的文件路径，默认 SKILL.md；可读取 references 中的资料文件"),
+}).strict();
+
+function createScopedReadOnlySkillTool(cwd: string, assignedSkills: Skill[]): ToolDefinition {
+  const allowed = new Set(assignedSkills.map(skill => skill.name));
+  const skillContext = createSkillContext(cwd);
+  const catalogSummary = assignedSkills.map(skill => `- ${skill.name}: ${skill.description}`).join("\n");
+  return {
+    name: "skillOperator",
+    label: "Skill 只读查询",
+    description: `只读查询当前会话分配的技能（仅允许 list、read，不可修改）。已分配技能：${assignedSkills.map(skill => skill.name).join("、")}。`,
+    promptSnippet: "只读读取已分配技能的 SKILL.md 及其 references 资料。",
+    promptGuidelines: [
+      `本会话已分配以下技能（只读）：\n${catalogSummary}`,
+      "开始实质操作前，请先用 skillOperator(action=\"read\", name=\"<技能名>\") 读取已分配技能的 SKILL.md；需要其中引用的 references 资料时，用 action=\"read\" 传入相对路径（例如 path=\"references/motionConstruction.md\"）按需读取。",
+    ],
+    parameters: z.toJSONSchema(readOnlySkillRequestSchema, { io: "input", target: "draft-07" }),
+    executionMode: "sequential",
+    async execute(_id, params, signal) {
+      const { action, name, scope, path } = readOnlySkillRequestSchema.parse(params);
+      signal?.throwIfAborted();
+      if (action === "list") {
+        const result = { skills: skillContext.list(scope).filter(item => allowed.has(item.name)) };
+        return { content: [{ type: "text", text: JSON.stringify(result) }], details: result };
+      }
+      if (!name) throw new Error("请提供技能名称 name");
+      if (!allowed.has(name)) throw new Error(`技能未分配给当前会话：${name}`);
+      const result = await skillContext.read({ name, scope, path }, signal);
+      return { content: [{ type: "text", text: JSON.stringify(result) }], details: result };
+    },
+  };
+}
+
 export async function create(options: {
   tools: (SingleAgentToolReference | SingleAgentToolDescriptor)[];
   directory?: string;
   systemPrompt?: string;
+  skills?: string[];
 }, signal?: AbortSignal) {
   signal?.throwIfAborted();
   const id = crypto.randomUUID();
@@ -119,10 +160,19 @@ export async function create(options: {
   if (!options.directory) await mkdir(cwd, { recursive: true });
   const session: SingleSession = {
     id, cwd, workspaceAvailable: !!options.directory, history: SessionManager.inMemory(cwd),
-    systemPrompt: options.systemPrompt ?? "", tools: [], closed: false,
+    systemPrompt: options.systemPrompt ?? "", skills: [], tools: [], closed: false,
   };
   sessions.set(id, session);
   try {
+    if (options.skills?.length) {
+      const loaded = loadAgentSkills(cwd);
+      const byName = new Map(loaded.skills.map(skill => [skill.name, skill]));
+      const missing = options.skills.filter(name => !byName.has(name));
+      if (missing.length) {
+        throw Object.assign(new Error(`技能不存在或未启用：${missing.join("、")}`), { status: 400 });
+      }
+      session.skills = options.skills.map(name => byName.get(name)!);
+    }
     const question: QuestionContext = { ask: (...args) => {
       const active = session.active;
       if (!active?.questions) throw new Error("临时对话未在运行");
@@ -166,6 +216,9 @@ export async function create(options: {
         names.set(tool.name, label);
         session.tools.push(tool);
       }
+    }
+    if (session.skills.length && !names.has("skillOperator")) {
+      session.tools.push(createScopedReadOnlySkillTool(cwd, session.skills));
     }
     signal?.throwIfAborted();
     return { sessionId: id };
@@ -240,6 +293,7 @@ export async function run(options: {
     const resourceLoader = new DefaultResourceLoader({
       cwd: state.cwd, agentDir, settingsManager,
       noExtensions: true, noSkills: true, noPromptTemplates: true, noThemes: true, noContextFiles: true,
+      ...(state.skills.length ? { skillsOverride: () => ({ skills: state.skills.map(skill => ({ ...skill, disableModelInvocation: true })), diagnostics: [] }) } : {}),
       systemPrompt: "", systemPromptOverride: () => systemPrompt, appendSystemPrompt: [],
     });
     await resourceLoader.reload();

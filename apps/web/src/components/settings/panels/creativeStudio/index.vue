@@ -47,21 +47,28 @@ import http from "@/lib/http";
 import { modelChoices, refreshModelChoices } from "@/stores/settings";
 import modelPopover from "@/components/modelPopover.vue";
 
-type Role = "scriptMaster" | "shotDirector" | "motionDesigner" | "audioEngineer" | "visualCritic";
+type Role = "scriptMaster" | "shotDirector" | "motionDesigner" | "toonzAnimator" | "audioEngineer" | "visualCritic";
 type Profile = { enabled?: boolean; providerId?: string; modelId?: string; thinkingLevel?: string; instructions?: string; skills?: string[] };
 
-const roles: Role[] = ["scriptMaster", "shotDirector", "motionDesigner", "audioEngineer", "visualCritic"];
+const roles: Role[] = ["scriptMaster", "shotDirector", "motionDesigner", "toonzAnimator", "audioEngineer", "visualCritic"];
 const roleLabels: Record<Role, string> = {
-  scriptMaster: "Script Master", shotDirector: "Shot Director", motionDesigner: "Motion Designer", audioEngineer: "Audio Engineer", visualCritic: "Visual Critic",
+  scriptMaster: "Script Master",
+  shotDirector: "Shot Director",
+  motionDesigner: "Motion Designer",
+  toonzAnimator: "Toonz Animator",
+  audioEngineer: "Audio Engineer",
+  visualCritic: "Visual Critic",
 };
 const roleDescriptions: Record<Role, string> = {
   scriptMaster: translate("Investigación y escritura narrativa"),
   shotDirector: translate("Encuadre, cámara y dirección cinematográfica"),
   motionDesigner: translate("Carácter y calidad del movimiento; animación y código"),
+  toonzAnimator: translate("Animación 2D anime por capas en OpenToonz (poses, xsheet y look)"),
   audioEngineer: translate("Diseño sonoro, mezcla y mástering"),
   visualCritic: translate("Evaluación visual sobre evidencia renderizada"),
 };
-const availableSkills = ["script-master", "shot-director", "motion-designer", "sound-designer", "audio-mixing-mastering", "explicadores", "workflow", "canvas"];
+const fallbackSkills = ["script-master", "shot-director", "motion-designer", "animeOpenToonz", "sound-designer", "audio-mixing-mastering", "explicadores", "workflow", "canvas"];
+const availableSkills = ref<string[]>([...fallbackSkills]);
 
 const enabled = ref(false);
 const saving = ref(false);
@@ -80,14 +87,26 @@ function inheritModel(role: Role) {
 
 async function load() {
   try {
-    const data = await http<{ enabled?: boolean; profiles?: Partial<Record<Role, Profile>> }>({ method: "GET", url: "/api/settings/creativeStudio/get" });
+    const [data, installedSkills] = await Promise.all([
+      http<{ enabled?: boolean; profiles?: Partial<Record<Role, Profile>> }>({ method: "GET", url: "/api/settings/creativeStudio/get" }),
+      http<{ name?: string; enabled?: boolean }[]>({ method: "GET", url: "/api/skills/get" }).catch(() => null),
+    ]);
     enabled.value = data.enabled === true;
+    const skillSet = new Set<string>(
+      Array.isArray(installedSkills)
+        ? installedSkills.filter(item => typeof item?.name === "string" && item.name.trim() && item.enabled !== false).map(item => item.name!.trim())
+        : fallbackSkills,
+    );
     for (const role of roles) {
       const profile: Profile = data.profiles?.[role] ?? {};
+      for (const skill of profile.skills ?? []) {
+        if (typeof skill === "string" && skill.trim()) skillSet.add(skill.trim());
+      }
       profiles[role] = { ...profile, skills: profile.skills ?? [] };
       modelKeys[role] = profile.providerId && profile.modelId ? getNodeModelKey({ providerId: profile.providerId, modelId: profile.modelId }) : "";
       thinkingLevels[role] = profile.thinkingLevel ?? "";
     }
+    availableSkills.value = [...skillSet].sort((left, right) => left.localeCompare(right));
     await refreshModelChoices().catch(() => undefined);
   } catch (error) {
     loadError.value = error instanceof Error ? error.message : translate("No se pudo leer Creative Studio");
