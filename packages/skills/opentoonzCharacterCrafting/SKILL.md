@@ -42,7 +42,8 @@ Con **5 vistas base** + espejo horizontal (`scale_x: -1` en OpenToonz) se cubren
 
 ### A. *Matting* seguro para personajes con ropa blanca
 - **NUNCA** uses *chroma-key* global de blanco sobre un personaje que viste camisa blanca, calcetines blancos o *uwabaki*: perforará la ropa.
-- Usa siempre **flood-fill exterior desde los bordes `#FFFFFF`** (etiquetando componentes blancos conectados al perímetro del lienzo + limpieza de 1 px de halo) o ORMBG revisado visualmente. Así las prendas blancas interiores permanecen 100% intactas.
+- Usa siempre **flood-fill exterior desde los bordes `#FFFFFF`** mediante `imageNode` `removeBackground(mode: "exteriorFlood")` / `exteriorMatte` (que preserva los blancos interiores y reporta métricas de cobertura) o ORMBG revisado visualmente para fondos complejos.
+- Cuando prepares poses *frame-by-frame* desde un clip `白模视频.mp4` de TrumanMap, extrae primero los fotogramas de referencia por paso (`ffmpeg.extractFrames`, p. ej. `step: 2` *on-twos*) y combina en `imageGenerationNode` el turnaround canónico (`{{ref 1}}`), la pose TrumanMap (`{{ref 2}}`) y dibujos vecinos aprobados.
 
 ### B. Normalización de proporciones contra el Turnaround (Obligatorio)
 - Al generar hojas de despiece en grid (`3×4`), los modelos de imagen agrandan automáticamente piezas pequeñas (cabeza, antebrazos, manos) para llenar cada celda.

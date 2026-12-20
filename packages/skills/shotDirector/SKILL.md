@@ -44,6 +44,7 @@ Use this table (or the same fields as a list) for every plan:
 - **Frame for the delivery ratio.** In vertical 9:16, tilts, pedestals, cranes and depth carry the frame while trucks and pans read narrow; keep caption and UI safe zones clear. In wide formats, lateral moves and landscape scale gain.
 - **Frame 0 is the poster.** Most platforms use the first frame as the thumbnail: open on a composed frame, never on black.
 - **Time and space are materials.** Scale needs a ruler; geography before action; hold the line; stage in depth; shrink shot length toward the climax; hold a beat longer than comfortable before a reveal.
+- **TrumanMap metadata integration (optional).** When a scene uses TrumanMap previsualization, ingest the exported `SHOT_SHEET` (`TRUMANMAP:` focal length, shot size, angle, movement, `crossesAxis`, `lineOverrun`) and `四视图.jpg` spatial references directly into the 6-layer shot spec rather than re-inventing camera geometry.
 
 ## House defaults
 
