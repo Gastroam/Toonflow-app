@@ -149,11 +149,13 @@ export function createAgentToolContext(cwd: string, config: Record<string, unkno
       && (typeof process.geteuid !== "function" || process.geteuid() !== 0)
       && getRuntimePlatform().os !== "ohos"
       ? createRemotionContext(cwd) : undefined,
-    elevenLabs: workspaceAvailable && hasPositiveLocalOwnerAuthorization()
+    elevenLabs: workspaceAvailable
       && !modelGateway.enabled()
-      && (typeof process.geteuid !== "function" || process.geteuid() !== 0)
       && getRuntimePlatform().os !== "ohos"
-      ? createElevenLabsContext(cwd) : undefined,
+      ? createElevenLabsContext(cwd, undefined, {
+        allowConsequential: hasPositiveLocalOwnerAuthorization()
+          && (typeof process.geteuid !== "function" || process.geteuid() !== 0),
+      }) : undefined,
     asr: {
       async transcribe(path, options = {}) {
         requireWorkspace();

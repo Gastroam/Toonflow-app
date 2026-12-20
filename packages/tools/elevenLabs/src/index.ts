@@ -17,7 +17,7 @@ const plugin: ToolPlugin = {
     if (!context.elevenLabs) return [];
     const elevenLabs = context.elevenLabs;
     const guidelines = [
-      "语音生成走既有 Audio Generation Node 与其 nodeTools（模型 elevenLabs/*）：单人 TTS 传 voice 或 other.voiceProfileId；多说话人对白传 other.dialogueSegments（有序 [{voiceId 或 voiceProfileId, text}]，长场景自动分块并链式续接）；音效用 eleven_text_to_sound_v2 模型（other.durationSeconds/promptInfluence/loop）。精确文本与表演指令分开：text 是逐字朗读内容，style 类参数只在模型真实支持时透传。",
+      "语音生成走既有 Audio Generation Node 与其 nodeTools（模型 elevenLabs/*）：首选生产模型为 eleven_v4（已通过原生 TTS + timestamps 实测验证；eleven_v4_turbo 暂未通过原生 timestamps 资格验证）；其余模型（eleven_multilingual_v2/eleven_flash_v2_5/eleven_turbo_v2_5/eleven_v3）仍保留可用。单人 TTS 传 voice 或 other.voiceProfileId；多说话人对白传 other.dialogueSegments（有序 [{voiceId 或 voiceProfileId, text}]，长场景自动分块并链式续接）；音效用 eleven_text_to_sound_v3 模型（other.durationSeconds/promptInfluence/loop；eleven_text_to_sound_v2 已弃用）。精确文本与表演指令分开：text 是逐字朗读内容，style 类参数只在模型真实支持时透传。注意区分原生 API (elevenLabs，字符余额，支持 timestamps/forced-alignment/dialogue) 与 MCP OAuth (elevenLabsMcp，MCP 积分，不支持 timestamps)。",
       "先用 elevenLabsDiscover 发现账户模型/音色/字符余额；音色档案复用 audio/voiceProfiles.json（elevenLabsVoiceProfileSave），同一角色跨场景/集数复用，档案不可用时不要换一个近似音色顶替——直接报告。",
       "转写与对齐：elevenLabsTranscribe（Scribe，产出带词级时间的 canonical timing 文档）与 elevenLabsAlign（强制对齐到已批准文本；不提供说话人分离，不要宣称 diarization）。timingExportSubtitles 导出 SRT/VTT（可按 clip 窗口裁剪偏移）。timing 文档以音频哈希+修订绑定，音频被替换后必须重新生成，不要把旧 timing 套到新录音。",
       "计费边界：字符余额是独立轴（elevenLabsBalance），不与 Flow Music 积分或平台点数混算；生成是同步请求，结果未知时不自动重复提交（可能已扣费）。无真实付费调用授权时只做发现与本地处理。",
