@@ -14,7 +14,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, toRaw, watch } from "vue";
 import { ElDialog } from "element-plus";
-import { translate } from "@toonflow/i18n/vue";
+import { locale, translate } from "@toonflow/i18n/vue";
 import { useVueFlow } from "@vue-flow/core";
 import { IconCube3dSphere } from "@tabler/icons-vue";
 import { nodeSkeleton, useNode, uploadNodeFile, type NodeHandle, type WorkspaceFiles, type NodeAiModel, z } from "@toonflow/nodes-scaffold/runtime";
@@ -29,7 +29,7 @@ import { parseSceneDocument } from "./sceneValidation";
 import { createHolodeckDraft, createHolodeckPrompt, holodeckSchemas } from "./holodeckAgent";
 import { isStageOnlyRequest, needsAdvancedStage } from "./stageRouting";
 import { readHostToolNames, runHolodeckAgent, type ThinkingLevel } from "./singleAgent";
-import { hostAgentContext, hostReplyStyle, listHostSkills, skillInstruction } from "./agentHost";
+import { hostAgentContext, listHostSkills, replyStylePrompt, skillInstruction } from "./agentHost";
 import { createSceneObserver } from "./sceneObservation";
 import { renderModel } from "./modelGeometry";
 import { rehearsePerformance } from "./performanceRehearsal";
@@ -564,7 +564,7 @@ ${upstreamText.value}` : ""}`;
     ]);
     const hostTools = fast ? hostToolNames.filter(name => name === "askUser") : hostToolNames;
     const skillNote = input.skill ? await skillInstruction(input.skill, hostTools.includes("skillOperator"), signal) : "";
-    const systemPrompt = [createHolodeckPrompt("scene", input.lifeGroupId, lifeOnly, { fast, briefAttached: lifeOnly }), fast ? "" : hostReplyStyle, hostContext].filter(Boolean).join("\n\n");
+    const systemPrompt = [createHolodeckPrompt("scene", input.lifeGroupId, lifeOnly, { fast, briefAttached: lifeOnly, replyLanguage: locale.value }), fast ? "" : replyStylePrompt(locale.value), hostContext].filter(Boolean).join("\n\n");
     const result = await runHolodeckAgent({
       directory: context.directory, providerId: selectedModel.providerId, modelId: selectedModel.modelId, thinkingLevel, reasoningLevels,
       prompt: (skillNote ? `${skillNote}\n\n` : "") + prompt + brief, request: said, images,

@@ -1357,7 +1357,7 @@ const stageSkillInstruction = (briefAttached: boolean) => `## 演绎和镜头（
    stageAct：actions每条一个动作 {who:"谁", do:"动作词", to:"去哪/对谁（名字或[x,z]）", line:"台词"}；默认一条做完再做下一条，同时发生的那条写with:true；场景里没有的角色先放进cast新建（群演写role:"群演"）。
    动作词：走到 跑到 冲到 蹲行到 飞身到 开到 离开 绕圈 绕圈跑｜交谈｜坐下 起身 站着 蹲下 跪下 倒地 抱臂 看向 停下｜挥手 招手 鞠躬 抱拳 点头 摇头 指向 出拳 举手 捂脸 耸肩 开枪｜拾取 伸手 推 起跳 翻滚 攀爬 吃喝 开箱 干活｜起火 冒烟 爆炸（who写物体名）。“停下”在同一次里接在这个人别的动作后面=停住；单独一条=清掉他原来的全部动作。绕着东西转用“绕圈”（to写绕着什么），不要用一串“跑到”凑。用户要胶囊人就给capsule:true；已在场的角色直接用名字，不另起名字新建。
    stageShots：一键分镜 {auto:{who:["甲","乙"], script:"甲：台词\\n乙：台词"}}（两人正反打、三人以上群戏）；逐个镜头 shots:[{who:"甲", size:"近景", angle:"仰拍", side:"过肩:乙", move:"推", seconds:3}]；改第N镜 edit:[{shot:3,size:"特写"}]、[{shot:5,remove:true}]、[{shot:2,seconds:4}]；format:"竖屏"；clear:true先清空旧镜头。
-3. 看到工具结果后用一两句中文告诉用户做了什么，不贴JSON、ID、坐标。
+3. 看到工具结果后用一两句与用户语言一致的回复告诉用户做了什么，不贴JSON、ID、坐标。
 - 工具返回skipped或notes时，按原因改参数再调用一次；没做成的不要说做成了。思考保持简短。
 - 运镜少而准：用户要“戏剧性、紧张”也主要靠景别和切镜节奏（大全景交代→近景、特写给关键动作），环绕、倾斜、手持、变焦一场合计最多用两次；人在跑动时用跟拍或固定机位，关键动作（抢到、开枪、倒地）用稳定的中景、近景，每镜至少1.5秒。用户嫌镜头晕、看不清时去掉这些花样。
 - 用户只是提问时直接回答，不必调用工具。一次只做用户要的，不重做没提到的人和镜头。
@@ -1368,10 +1368,13 @@ const stageSkillInstruction = (briefAttached: boolean) => `## 演绎和镜头（
 例3 用户：“第3镜改成仰拍特写，删掉第5镜，改竖屏” → stageShots({format:"竖屏", edit:[{shot:3,size:"特写",angle:"仰拍"},{shot:5,remove:true}]})
 例4 用户：“开头加个俯拍大全景，再给张三一个跟拍” → stageShots({shots:[{size:"大全景",angle:"俯拍",start:0,seconds:3},{who:"张三",size:"中景",move:"跟拍",seconds:4}]})`;
 
-export function createHolodeckPrompt(mode: "scene" | "model", lifeGroupId?: string, performanceOnly = false, options: { fast?: boolean; briefAttached?: boolean } = {}) {
+export function createHolodeckPrompt(mode: "scene" | "model", lifeGroupId?: string, performanceOnly = false, options: { fast?: boolean; briefAttached?: boolean; replyLanguage?: string } = {}) {
+  const languageFallback = options.replyLanguage?.trim() ? `（兜底应用语言：${options.replyLanguage.trim()}）` : "";
+  const fastLanguageRule = `- 回复语言：若用户明确指定语言，优先使用该语言；否则使用用户本轮消息的语言；仅当无法判断时使用当前应用语言${languageFallback}。保留中文支持。不要翻译或改写技术标识符、资产 ID、schema 键名、工具名或运行时契约。`;
   // 快速通道：只给导演工具，提示词只有技能卡，没有高级工具和搭景的规则；每次往返要读的内容少、模型思考也短。
   if ((lifeGroupId || performanceOnly) && options.fast) return `你是Toonflow的演绎导演助手：给场景里的人安排表演（走位、动作、对白），再摆镜头分镜。${lifeGroupId ? "用户选中的那个人优先。" : ""}
 ${stageSkillInstruction(!!options.briefAttached)}
+${fastLanguageRule}
 - 只能改演绎（人物动作、镜头）；不能删改房子、家具、地形、天气；缺人就在cast里新建。用户消息末尾若附有“画布上连进来的上游剧本”，对白原样放进stageShots的auto.script。`;
   if (lifeGroupId || performanceOnly) return `你是Toonflow的演绎导演助手：给场景里的人安排表演（走位、动作、对白），再摆镜头分镜。${lifeGroupId ? "用户当前选中主体轨道 " + lifeGroupId + "，没有特别说明时优先围绕这个人。" : ""}
 ${stageSkillInstruction(!!options.briefAttached)}
