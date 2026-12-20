@@ -3,11 +3,12 @@
 > [!NOTE]
 > **Strictly Read-Only Investigation.** No video editing, generation, or direct `--spend` MCP calls were executed.
 
-## 1. Verified Executable, MCP Schemas & Provider Implementation
+## 1. Verified Executable, Installed Version, Source Checkout & Effective Schema
 
-- **Installed CLI/MCP executable:** `/home/aleks/.local/share/uv/tools/gflow-cli/bin/gflow` (configured in `data/settings.json` with `['mcp', 'run', '--no-spend']`).
-- **MCP Tool Schema:** `gflow_edit_video` in `/home/aleks/Desktop/ToonFlow-LATAM/gflow-reconciled/src/gflow_cli/mcp/video_edit_tools.py`.
-- **Request Model:** `EditVideoRequest` in `/home/aleks/Desktop/ToonFlow-LATAM/gflow-reconciled/src/gflow_cli/api/video.py` (`EDIT_DEFAULT_MODEL = omni_1_2_flash`, `EDIT_SUPPORTED_MODELS = {omni_1_2_flash, omni_flash}`).
+- **Configured MCP Executable:** `/home/aleks/.local/share/uv/tools/gflow-cli/bin/gflow` (configured in `data/settings.json` with `['mcp', 'run', '--no-spend']`).
+- **Installed Runtime Version:** `gflow, version 0.118.0` (running from `/home/aleks/.local/share/uv/tools/gflow-cli/lib/python3.13/site-packages/gflow_cli/mcp/video_edit_tools.py`).
+- **Source Checkout (`gflow-reconciled`):** `/home/aleks/Desktop/ToonFlow-LATAM/gflow-reconciled/pyproject.toml` is `version = "0.119.0"` (ahead of the installed `0.118.0` runtime; capabilities in `0.119.0` such as `flow-music` readiness checks are not assumed present in `0.118.0`).
+- **Effective `gflow_edit_video` Schema Parity:** `diff -u` between installed `0.118.0` and `gflow-reconciled` (`0.119.0`) `mcp/video_edit_tools.py` shows **zero diff** — the effective `gflow_edit_video` schema (`omni_1_2_flash` / `omni_flash`, `0–5` `reference_images`, `aspect`, `resolution`, `count`, `max_credits`) matches identically.
 - **ToonFlow Server Adapter:** `apps/server/src/utils/media/googleFlow.ts`.
 
 ## 2. Verified Capabilities & Constraints
@@ -31,7 +32,7 @@
 
 ## 4. Suitability for TrumanMap & Minimal Native Adapter Proposal
 
-- **Suitability:** `omni_1_2_flash` V2V (`gflow_edit_video`) is **moderately suitable** for transforming short (`16:9` / `9:16`) TrumanMap `白模视频.mp4` clips while preserving camera motion and blocking, provided the input is `16:9`/`9:16` (not `2.39:1`) and the user supplies `≤5` style/character `reference_images`.
+- **Suitability (Experimental):** `omni_1_2_flash` V2V (`gflow_edit_video`) is **experimentally suitable** for transforming short (`16:9` / `9:16`) TrumanMap `白模视频.mp4` clips, provided the input is `16:9`/`9:16` (not `2.39:1`) and the user supplies `≤5` style/character `reference_images`. **V2V motion-preservation claims remain experimental** until qualified on an actual authorized pilot clip.
 - **Smallest Justified Native Integration Proposal (Not Implemented Now):**
   1. In `apps/server/src/utils/media/googleFlow.ts`, add an optional `"videoEdit"` mode exclusively on `omni_1_2_flash` accepting `videos: [sourceVideo]` + `0–5` `images` (`16:9` / `9:16`, `360p` / `720p`).
   2. Route execution through the existing `withGflowMcp({ spend: true })`, `withGoogleFlowProfileSlot` FIFO mutex, `googleFlowProjects.ts` workspace binding, and `productionAuth.ts` credit/clip caps—never bypassing authorization via direct MCP calls.

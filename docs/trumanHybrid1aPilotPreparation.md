@@ -1,10 +1,15 @@
 # TRUMAN-HYBRID-1a — Pilot Preparation & Owner Authorization Proposals
 
-## 1. Persistent TrumanMap SceneDocument Verification (Section A)
+## 1. Persistent TrumanMap SceneDocument & Shot 6 Source Verification (Sections A & F)
 
 - **Verified Persistent Scene:** `/home/aleks/Videos/TrumanEnv/assets/ce79687b-78c0-48b4-928a-c7755f94b664/scene.json`
-  - `version: 1`, `objects: 121`, `cameras: 10` (`镜头·全景交代`, `镜头·Mika·中景`, `镜头·Mika·近景`, `镜头·Mika·中景过肩`, `镜头·Ren·近景`), `life.tracks: 2`, `film.format: "16:9"`, `time: 2026-10-15 17:14 JST` (`lat 35.68, lon 139.76`).
-  - Supporting docs in `/home/aleks/Videos/TrumanEnv/assets/theUnexpectedEncounter-v2/` and `jpResidentialNeighborhood/`.
+  - **Exact Source Revision:** `version: 1`, `1,794,071` bytes, `sha256` prefix `3ef8044889ef84dd`, `objects: 121`, `cameras: 10`, `life.tracks: 2`, `film.format: "16:9"`, `time: 2026-10-15 17:14 JST` (`lat 35.68, lon 139.76`).
+  - **Shot 6 Camera Identity & Timeline Interval:** `cam[8]` (`id: 26b0dcaf-8fed-4c09-a7b3-ec1f1f6f5e5f`, `name: "镜头·Mika·中景过肩"`), shot `[18.0s, 22.0s]` (`note: "Shot6 two-shot facing each other, breathing room"`), matching `第06镜` in `分镜包-20261220-1316` (`4.0 s` / `96` frames @ `24 fps`).
+  - **Articulated Movement Verification (`life.tracks` in `18.0s–22.0s`):**
+    - `Mika`: `点头` (nod) at `18.2s`, `看着` at `19.7s`, `待机` at `20.1s`.
+    - `Ren`: `看着` at `18.4s`, `待机` at `18.8s`.
+  - **Selected Variant C 2.0s Interval:** **`t = 18.0s–20.0s`** (`frames 0..47` of `第06镜/白模视频.mp4`), capturing Mika's nod and Ren's gaze/idle transition rather than the mostly static `20.0s–22.0s` tail.
+  - **Endpoint References (Variant B):** `t = 18.0s` (start) and `t = 22.0s` (end) on `cam[8]` in the `16:9` scene (`第06镜/分镜图.jpg` and `第06镜/四视图.jpg` as spatial/style anchors).
 - **Preserved `2.39:1` Exports:** `data/assets/分镜包-20261220-1316/` (`1280×536`, `24 fps`, `22.0 s` / `528` frames), `trumanexport/truman1`, `trumanexport/truman2`, `data/workspaces/animeFbf1aPilot/`, and `TRUMAN-RUN-1a` recovery artifacts remain 100% untouched.
 
 ---
