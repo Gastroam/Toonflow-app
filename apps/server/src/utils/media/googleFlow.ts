@@ -858,10 +858,10 @@ export async function getGoogleFlowRuntimeDiagnostics() {
   const musicVersion = await probeGflowVersion(musicCommandResolved);
   const warnings: string[] = [];
   if (browserVisibility === "headless") {
-    warnings.push("Headless forzado: gflow marca como no soportadas las formas de UI no medidas (p. ej. nano3 16:9, i2i multi-referencia o sin project, i2v/r2v con límite de créditos). Puede fallar o activar rechazos WAF; no evita autenticación ni verificaciones.");
+    warnings.push("Headless forzado: gflow marca como no soportadas las formas de UI no medidas (p. ej. nano3 16:9, i2i multi-referencia o sin project, i2v/r2v con límite de créditos). Los fallos o rechazos WAF en esas formas reflejan un límite de gflow, no un fallo de ToonFlow; no evita autenticación ni verificaciones.");
   }
   if (process.platform === "linux" && browserWindowPosition === "-30000,-30000") {
-    warnings.push("Posición fuera de pantalla (-30000,-30000) no medida en Linux/X11; algunos gestores de ventanas reubican la ventana y Chrome sigue tomando foco de teclado al abrirse.");
+    warnings.push("Posición fuera de pantalla (-30000,-30000) no medida ni confirmada en Linux/X11; algunos gestores de ventanas la reubican en pantalla y Chrome sigue tomando foco de teclado al abrirse. La investigación de experiencia en X11 sigue abierta.");
   }
   if (config.musicCommand && !musicCommandResolved) {
     warnings.push("Flow Music tiene configurado un ejecutable no válido o inaccesible.");
@@ -871,6 +871,9 @@ export async function getGoogleFlowRuntimeDiagnostics() {
     enabled: isGoogleFlowEnabled(),
     generationAuthorized: isGoogleFlowGenerationAuthorized(),
     commandConfigured: config.command || "",
+    profileConfigured: config.profile || "",
+    browserVisibilityConfigured: config.browserVisibility || "auto",
+    browserWindowPositionConfigured: config.browserWindowPosition || "",
     commandResolved,
     commandSource,
     gflowVersion,

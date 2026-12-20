@@ -10,7 +10,7 @@
       type="warning"
       :closable="false"
       showIcon
-      title="Headless forzado: las formas de UI no medidas por gflow (p. ej. nano3 16:9, i2i multi-referencia o sin project, i2v/r2v con límite de créditos) no están soportadas y pueden fallar o recibir rechazos. No omite autenticación ni verificaciones." />
+      title="Headless forzado: las formas de UI no medidas por gflow (p. ej. nano3 16:9, i2i multi-referencia o sin project, i2v/r2v con límite de créditos) no están soportadas; sus fallos o rechazos son límites de gflow, no errores de ToonFlow. No omite autenticación ni verificaciones." />
     <el-alert v-if="loadError" class="diagnosticsAlert" type="error" :closable="false" showIcon :title="loadError" />
     <template v-if="diagnostics">
       <el-alert
@@ -23,7 +23,11 @@
         :title="warning" />
       <div class="diagnosticsGrid">
         <div class="diagnosticsRow">
-          <span class="diagnosticsLabel">Ejecutable</span>
+          <span class="diagnosticsLabel">Configurado (ToonFlow)</span>
+          <span class="diagnosticsValue">visibilidad={{ diagnostics.browserVisibilityConfigured }} · posición={{ diagnostics.browserWindowPositionConfigured || "(vacío → defecto gflow)" }} · perfil={{ diagnostics.profileConfigured || "(vacío → defecto gflow)" }} · ejecutable={{ diagnostics.commandConfigured || "(auto)" }}</span>
+        </div>
+        <div class="diagnosticsRow">
+          <span class="diagnosticsLabel">Ejecutable efectivo</span>
           <span class="diagnosticsValue">{{ diagnostics.commandResolved ?? "No encontrado" }} ({{ diagnostics.commandSource }})</span>
         </div>
         <div class="diagnosticsRow">
@@ -85,6 +89,10 @@ import axios from "axios";
 import { onMounted, ref, watch } from "vue";
 
 type GoogleFlowDiagnostics = {
+  commandConfigured: string;
+  profileConfigured: string;
+  browserVisibilityConfigured: string;
+  browserWindowPositionConfigured: string;
   commandResolved: string | null;
   commandSource: string;
   gflowVersion: string | null;
