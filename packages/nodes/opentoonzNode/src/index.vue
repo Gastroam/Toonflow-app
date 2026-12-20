@@ -17,13 +17,6 @@
         :title="canRender ? 'Renderizar en OpenToonz' : 'Selecciona un modelo con setOpenToonzConfig para renderizar'"
         aria-label="Renderizar en OpenToonz"
         @click.stop="renderShot">Renderizar</el-button>
-      <el-button
-        v-if="rendering"
-        :icon="IconPlayerStop"
-        text
-        title="Detener"
-        aria-label="Detener"
-        @click.stop="cancelRender">Detener</el-button>
       <mediaToolMenu ref="toolMenu" :tools="actions?.tools ?? []" :source="outputFile" sourceKind="video" :disabled="rendering || actions?.processing" @select="actions?.openTool($event)" />
     </template>
     <template #topRightActions>
@@ -41,11 +34,11 @@
     <mediaNodePreview v-model:resolution="resolution" :src="previewUrl" class="videoContent nopan" :inert="rendering">
       <videoPlayer
         v-if="previewUrl"
-        :key="previewUrl"
+        :key="outputIdentityKey"
         ref="player"
         :src="previewUrl"
         preload="metadata"
-        @loadedmetadata="resizeVideo($event, outputIdentityKey)" />
+        @loadedmetadata="onVideoMetadata" />
       <div v-else class="videoEmpty" role="img" aria-label="Sin plano renderizado">
         <icon-movie :size="48" stroke="1.25" aria-hidden="true" />
       </div>
@@ -61,7 +54,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref, shallowRef, watch } from "vue";
 import { ElButton, ElDropdown, ElDropdownMenu, ElDropdownItem, ElMessage } from "element-plus";
-import { IconMovie, IconPlayerPlay, IconPlayerStop, IconPhotoScan, IconPlayerSkipBack, IconPlayerSkipForward, IconX } from "@tabler/icons-vue";
+import { IconMovie, IconPlayerPlay, IconPhotoScan, IconPlayerSkipBack, IconPlayerSkipForward, IconX } from "@tabler/icons-vue";
 import mediaNodePreview from "@toonflow/node-shared/mediaNodePreview";
 import videoPlayer from "@toonflow/node-video/videoPlayer";
 import { findNodeModel, getNodeModelKey, nodeSkeleton, nodeTools, useNode, useNodeInputs, z, type NodeAiModel, type NodeHandle } from "@toonflow/nodes-scaffold/runtime";
@@ -120,10 +113,26 @@ const processingState = computed(() => rendering.value
   ? { text: statusText.value || "Renderizando en OpenToonz…", cancel: cancelRender }
   : false);
 
+function matchesMediaSource(element: HTMLVideoElement | HTMLImageElement, expectedSrc: string) {
+  if (!expectedSrc) return false;
+  const resolvedExpected = new URL(expectedSrc, document.baseURI).href;
+  return element.currentSrc
+    ? element.currentSrc === resolvedExpected
+    : element.getAttribute("src") === expectedSrc;
+}
+
+const onVideoMetadata = computed(() => {
+  const boundKey = outputIdentityKey.value;
+  return (event: Event) => { void resizeVideo(event, boundKey); };
+});
+
 async function resizeVideo(event: Event, expectedKey: string) {
   if (expectedKey !== outputIdentityKey.value) return;
   const video = event.currentTarget as HTMLVideoElement | null;
-  if (!video?.videoWidth || !video.videoHeight) return;
+  const currentPlayer = player.value;
+  if (!video || !currentPlayer || !(currentPlayer.$el instanceof Element) || !currentPlayer.$el.contains(video)) return;
+  if (!matchesMediaSource(video, currentPlayer.previewSrc)) return;
+  if (!video.videoWidth || !video.videoHeight) return;
   decodedAspect.value = video.videoWidth / video.videoHeight;
   decodedAspectKey.value = expectedKey;
   await nextTick();

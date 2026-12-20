@@ -29,11 +29,11 @@
     <mediaNodePreview v-model:resolution="resolution" :src="previewUrl" class="videoContent nopan">
       <videoPlayer
         v-if="previewUrl"
-        :key="previewUrl"
+        :key="outputIdentityKey"
         ref="player"
         :src="previewUrl"
         preload="metadata"
-        @loadedmetadata="resizeVideo($event, outputIdentityKey)" />
+        @loadedmetadata="onVideoMetadata" />
       <div v-else class="videoEmpty" role="img" aria-label="暂无组装视频">
         <IconLayoutGrid :size="48" stroke="1.25" aria-hidden="true" />
       </div>
@@ -131,10 +131,24 @@ watch(outputIdentityKey, () => {
   decodedAspect.value = 0;
   decodedAspectKey.value = "";
 }, { flush: "sync" });
+function matchesMediaSource(element: HTMLVideoElement, expectedSrc: string) {
+  if (!expectedSrc) return false;
+  const resolvedExpected = new URL(expectedSrc, document.baseURI).href;
+  return element.currentSrc
+    ? element.currentSrc === resolvedExpected
+    : element.getAttribute("src") === expectedSrc;
+}
+const onVideoMetadata = computed(() => {
+  const boundKey = outputIdentityKey.value;
+  return (event: Event) => { void resizeVideo(event, boundKey); };
+});
 async function resizeVideo(event: Event, expectedKey: string) {
   if (expectedKey !== outputIdentityKey.value) return;
   const video = event.currentTarget as HTMLVideoElement | null;
-  if (!video?.videoWidth || !video.videoHeight) return;
+  const currentPlayer = player.value;
+  if (!video || !currentPlayer || !(currentPlayer.$el instanceof Element) || !currentPlayer.$el.contains(video)) return;
+  if (!matchesMediaSource(video, currentPlayer.previewSrc)) return;
+  if (!video.videoWidth || !video.videoHeight) return;
   decodedAspect.value = video.videoWidth / video.videoHeight;
   decodedAspectKey.value = expectedKey;
   await nextTick();
