@@ -40,7 +40,22 @@ const voiceSettingsRules: ElevenLabsRule[] = [
   { type: "textarea", field: "dialogueSegments", title: "多说话人对白 (JSON 数组 [{voiceId,text}])", value: "", props: { rows: 3, placeholder: "[{\"voiceId\":\"...\",\"text\":\"...\"}]" } },
 ];
 
+const v4VoiceSettingsRules: ElevenLabsRule[] = [
+  { type: "select", field: "voice", title: "音色 (账户发现)", value: "" },
+  { type: "input", field: "voiceProfileId", title: "语音档案 ID (voiceProfileId)", value: "", props: { placeholder: "audio/voiceProfiles.json 中的档案 ID（可选）" } },
+  { type: "inputNumber", field: "stability", title: "稳定性 stability (0-1)", value: null, props: { min: 0, max: 1, step: 0.05, precision: 2 } },
+  { type: "inputNumber", field: "similarityBoost", title: "相似度 similarity_boost (0-1)", value: null, props: { min: 0, max: 1, step: 0.05, precision: 2 } },
+  { type: "switch", field: "withTimestamps", title: "请求时间戳对齐 with_timestamps", value: true },
+  { type: "textarea", field: "dialogueSegments", title: "多说话人对白 (JSON 数组 [{voiceId,text}])", value: "", props: { rows: 3, placeholder: "[{\"voiceId\":\"...\",\"text\":\"...\"}]" } },
+];
+
 export const elevenLabsModels: { id: string; label: string; type: "audio"; rules: ElevenLabsRule[] }[] = [
+  {
+    id: "eleven_v4",
+    label: "Eleven v4 (TTS)",
+    type: "audio" as const,
+    rules: v4VoiceSettingsRules,
+  },
   {
     id: "eleven_multilingual_v2",
     label: "Eleven Multilingual v2 (TTS)",
@@ -93,7 +108,7 @@ export const DEPRECATED_ELEVENLABS_MODELS: Record<string, string> = {
   eleven_text_to_sound_v2: "eleven_text_to_sound_v3",
 };
 
-const TIMING_TTS_MODELS = new Set(["eleven_multilingual_v2", "eleven_flash_v2_5", "eleven_turbo_v2_5", "eleven_v3"]);
+const TIMING_TTS_MODELS = new Set(["eleven_v4", "eleven_multilingual_v2", "eleven_flash_v2_5", "eleven_turbo_v2_5", "eleven_v3"]);
 
 export type ElevenLabsConfig = { enabled: boolean; apiKey: string; baseUrl: string };
 
@@ -191,6 +206,9 @@ export interface ElevenLabsModelInfo {
   name: string;
   canDoTextToSpeech: boolean;
   canDoTextToDialogue?: boolean;
+  canUseStyle?: boolean;
+  canUseSpeakerBoost?: boolean;
+  characterCostMultiplier?: number;
   maxCharacterLimit?: number;
   languages?: { languageId: string; name?: string }[];
 }
@@ -325,23 +343,45 @@ export class ElevenLabsClient {
       fail(`ElevenLabs 请求网络错误（未确认是否已扣费，不自动重试）: ${this.apiKey ? message.replaceAll(this.apiKey, "••••••") : message}`, 502);
     }
     if (!response.ok) {
-      const message = await this.errorMessage(response);
-      fail(`ElevenLabs 请求失败 (${response.status})：${message}`, response.status === 401 || response.status === 403 ? 401 : 502);
+      const rawMessage = await this.errorMessage(response);
+      const message = this.apiKey ? rawMessage.replaceAll(this.apiKey, "••••••") : rawMessage;
+      const status = response.status;
+      if (status === 401) fail(`ElevenLabs autenticación fallida (401): verifica que la API Key sea válida y no esté revocada. ${message}`, 401, "ELEVENLABS_UNAUTHORIZED");
+      if (status === 403) fail(`ElevenLabs permiso denegado (403): la API Key no tiene permisos para este endpoint o función. ${message}`, 403, "ELEVENLABS_FORBIDDEN");
+      if (status === 429) fail(`ElevenLabs límite de uso o cuota excedida (429): espera antes de reintentar. ${message}`, 429, "ELEVENLABS_RATE_LIMITED");
+      const mappedStatus = status >= 400 && status < 500 ? status : 502;
+      fail(`ElevenLabs 请求失败 (${status})：${message}`, mappedStatus);
     }
     return response;
   }
 
   async listModels(): Promise<ElevenLabsModelInfo[]> {
     const response = await this.request("/v1/models");
-    const body = await response.json() as { models?: Record<string, unknown>[] };
-    return (body.models ?? []).map(model => ({
-      id: String(model.model_id ?? ""),
-      name: String(model.name ?? model.model_id ?? ""),
-      canDoTextToSpeech: model.can_do_text_to_speech === true,
-      canDoTextToDialogue: model.can_do_text_to_dialogue === true,
-      maxCharacterLimit: typeof model.max_character_limit === "number" ? model.max_character_limit : undefined,
-      languages: Array.isArray(model.languages) ? (model.languages as Record<string, unknown>[]).map(l => ({ languageId: String(l.language_id ?? ""), name: typeof l.name === "string" ? l.name : undefined })) : undefined,
-    })).filter(model => model.id);
+    const body = await response.json() as unknown;
+    // Official GET /v1/models returns a root JSON array; retain object wrapper fallback defensively.
+    const rawModels = Array.isArray(body)
+      ? body
+      : body && typeof body === "object" && Array.isArray((body as { models?: unknown }).models)
+        ? (body as { models: Record<string, unknown>[] }).models
+        : [];
+    return rawModels.map(entry => {
+      const model = record(entry);
+      const rates = record(model.model_rates);
+      const maxChars = typeof model.maximum_text_length_per_request === "number"
+        ? model.maximum_text_length_per_request
+        : typeof model.max_character_limit === "number" ? model.max_character_limit : undefined;
+      return {
+        id: String(model.model_id ?? ""),
+        name: String(model.name ?? model.model_id ?? ""),
+        canDoTextToSpeech: model.can_do_text_to_speech === true,
+        canDoTextToDialogue: typeof model.can_do_text_to_dialogue === "boolean" ? model.can_do_text_to_dialogue : undefined,
+        canUseStyle: typeof model.can_use_style === "boolean" ? model.can_use_style : undefined,
+        canUseSpeakerBoost: typeof model.can_use_speaker_boost === "boolean" ? model.can_use_speaker_boost : undefined,
+        characterCostMultiplier: typeof rates.character_cost_multiplier === "number" ? rates.character_cost_multiplier : undefined,
+        maxCharacterLimit: maxChars,
+        languages: Array.isArray(model.languages) ? (model.languages as Record<string, unknown>[]).map(l => ({ languageId: String(l.language_id ?? ""), name: typeof l.name === "string" ? l.name : undefined })) : undefined,
+      };
+    }).filter(model => model.id);
   }
 
   async searchVoices(options: { search?: string; category?: string; language?: string; gender?: string; accent?: string; pageSize?: number; maxPages?: number } = {}): Promise<ElevenLabsVoice[]> {
@@ -373,7 +413,7 @@ export class ElevenLabsClient {
     return voices.filter(voice => voice.voiceId);
   }
 
-  async getSubscription(): Promise<{ charactersUsed: number; charactersLimit: number | null; tier?: string }> {
+  async getSubscription(): Promise<{ charactersUsed: number; charactersLimit: number | null; tier?: string; status?: string; nextResetUnix?: number | null }> {
     const response = await this.request("/v1/user");
     const body = await response.json() as { subscription?: Record<string, unknown> };
     const sub = body.subscription ?? {};
@@ -382,6 +422,8 @@ export class ElevenLabsClient {
       charactersUsed: typeof sub.character_count === "number" ? sub.character_count : 0,
       charactersLimit,
       tier: typeof sub.tier === "string" ? sub.tier : undefined,
+      status: typeof sub.status === "string" ? sub.status : undefined,
+      nextResetUnix: typeof sub.next_character_count_reset_unix === "number" ? sub.next_character_count_reset_unix : null,
     };
   }
 
@@ -626,8 +668,11 @@ export async function discoverProviderVoices(signal?: AbortSignal): Promise<{ ti
 // rechaza con 409 en lugar de duplicar envíos facturables.
 const activeDialogueSessions = new Set<string>();
 
-export function createElevenLabsRuntimeProvider(signal?: AbortSignal, saveTaskData?: (data: ProviderTaskData) => Promise<void>, directory?: string) {
+export function createElevenLabsRuntimeProvider(signal?: AbortSignal, saveTaskData?: (data: ProviderTaskData) => Promise<void>, directory?: string, apiKeyOverride?: string) {
   const sourceRevision = createHash("sha256").update(JSON.stringify({ id: elevenLabsProviderId, version: elevenLabsVersion, models: elevenLabsModels })).digest("hex");
+  const effectiveConfig = apiKeyOverride === undefined
+    ? getElevenLabsConfig()
+    : { ...getElevenLabsConfig(), apiKey: apiKeyOverride.trim() };
   const tool: ProviderTools = {
     fetch: globalThis.fetch,
     errorMessage: value => value instanceof Error ? value.message : String(value),
@@ -655,7 +700,7 @@ export function createElevenLabsRuntimeProvider(signal?: AbortSignal, saveTaskDa
     rules: elevenLabsRules,
     models: elevenLabsModels,
     sourceRevision,
-    config: getElevenLabsConfig() as unknown as Record<string, unknown>,
+    config: effectiveConfig as unknown as Record<string, unknown>,
     signal,
     saveTaskData,
     queryFetch: globalThis.fetch,
@@ -668,7 +713,7 @@ export function createElevenLabsRuntimeProvider(signal?: AbortSignal, saveTaskDa
       tips: "生成前请确认账户字符余额；未知费用不视为 0。elevenLabsBalance 与 Flow Music 积分严格分开。",
     }),
     getBalance: async (): Promise<ProviderBalance> => {
-      const client = new ElevenLabsClient({ signal });
+      const client = new ElevenLabsClient({ signal, apiKey: effectiveConfig.apiKey, baseUrl: effectiveConfig.baseUrl });
       const sub = await client.getSubscription();
       // ACT (ELV-1 §G): límite desconocido/ilimitado jamás se presenta como
       // consumido ni como cero: -1 documentado = sin límite reportado.
@@ -676,7 +721,13 @@ export function createElevenLabsRuntimeProvider(signal?: AbortSignal, saveTaskDa
       return {
         balance,
         unit: "ElevenLabs characters",
-        elevenLabsBalance: { charactersUsed: sub.charactersUsed, charactersLimit: sub.charactersLimit },
+        elevenLabsBalance: {
+          charactersUsed: sub.charactersUsed,
+          charactersLimit: sub.charactersLimit,
+          tier: sub.tier,
+          status: sub.status,
+          nextResetUnix: sub.nextResetUnix ?? null,
+        },
       } as ProviderBalance;
     },
     generateAudio: async (request: AudioRequest): Promise<MediaAsset[]> => {
@@ -1120,7 +1171,13 @@ export async function probeElevenLabsAccount(signal?: AbortSignal): Promise<bool
   }
 }
 
-export function createElevenLabsContext(workspace: string, signal?: AbortSignal): ElevenLabsContext {
+export function createElevenLabsContext(workspace: string, signal?: AbortSignal, options: { allowConsequential?: boolean } = {}): ElevenLabsContext {
+  const allowConsequential = options.allowConsequential !== false;
+  const assertConsequentialAllowed = (operation: string) => {
+    if (!allowConsequential) {
+      fail(`ElevenLabs: ${operation} requiere autorización local positiva del propietario (Native Execution); el descubrimiento y la lectura siguen disponibles.`, 403, "ELEVENLABS_CONSEQUENTIAL_LOCKED");
+    }
+  };
   return {
     async discover() {
       const client = new ElevenLabsClient({ signal });
@@ -1130,9 +1187,24 @@ export function createElevenLabsContext(workspace: string, signal?: AbortSignal)
         client.getSubscription().catch(() => undefined),
       ]);
       return {
-        models: models.map(m => ({ id: m.id, name: m.name, canDoTextToSpeech: m.canDoTextToSpeech, maxCharacterLimit: m.maxCharacterLimit })),
+        models: models.map(m => ({
+          id: m.id,
+          name: m.name,
+          canDoTextToSpeech: m.canDoTextToSpeech,
+          canDoTextToDialogue: m.canDoTextToDialogue,
+          canUseStyle: m.canUseStyle,
+          canUseSpeakerBoost: m.canUseSpeakerBoost,
+          characterCostMultiplier: m.characterCostMultiplier,
+          maxCharacterLimit: m.maxCharacterLimit,
+        })),
         voices,
-        balance: subscription ? { charactersUsed: subscription.charactersUsed, charactersLimit: subscription.charactersLimit } : undefined,
+        balance: subscription ? {
+          charactersUsed: subscription.charactersUsed,
+          charactersLimit: subscription.charactersLimit,
+          tier: subscription.tier,
+          status: subscription.status,
+          nextResetUnix: subscription.nextResetUnix ?? null,
+        } : undefined,
         enabled: isElevenLabsEnabled(),
       };
     },
@@ -1144,14 +1216,17 @@ export function createElevenLabsContext(workspace: string, signal?: AbortSignal)
       return resolveVoiceProfile(workspace, profileId);
     },
     async saveVoiceProfile(profile, expectedRevision) {
+      assertConsequentialAllowed("saveVoiceProfile");
       const saved = await saveVoiceProfile(workspace, profile, expectedRevision);
       return { profiles: saved.profiles, revision: saved.revision };
     },
     async deleteVoiceProfile(profileId, expectedRevision) {
+      assertConsequentialAllowed("deleteVoiceProfile");
       const saved = await deleteVoiceProfile(workspace, profileId, expectedRevision);
       return { profiles: saved.profiles, revision: saved.revision };
     },
     async transcribe(audioPath, options) {
+      assertConsequentialAllowed("transcribe");
       const result = await transcribeWithElevenLabs(workspace, audioPath, { ...options, signal });
       return { timingPath: result.timingPath, document: result.document };
     },
@@ -1160,6 +1235,7 @@ export function createElevenLabsContext(workspace: string, signal?: AbortSignal)
       return { timingPath: result.timingPath, document: result.document };
     },
     async recoverAudio(requestId, outputPath) {
+      assertConsequentialAllowed("recoverAudio");
       if (!requestId?.trim()) fail("recoverAudio requiere un requestId conocido (checkpoint), sin él no hay recuperación posible");
       // ACT (cierre §5): frontera de workspace (ruta real contenida, sin
       // escapes por symlink) y protección de sobrescritura ANTES de red.
@@ -1178,6 +1254,7 @@ export function createElevenLabsContext(workspace: string, signal?: AbortSignal)
       return { path: relative(workspaceReal!, resolved.path), bytes: audio.length, requestId };
     },
     async align(audioPath, transcript, options?: { maxBillableUnits?: number }) {
+      assertConsequentialAllowed("align");
       const result = await alignWithElevenLabs(workspace, audioPath, transcript, { signal, maxBillableUnits: options?.maxBillableUnits });
       return { timingPath: result.timingPath, document: result.document };
     },

@@ -294,7 +294,7 @@ interface ProviderBalance {
   /** Optional second-axis balance in the provider's own unit (e.g. Flow Music credits); absent when not reported. */
   musicBalance?: number;
   /** ElevenLabs character usage — a separate axis, never mixed with other balances. */
-  elevenLabsBalance?: { charactersUsed: number; charactersLimit: number | null };
+  elevenLabsBalance?: { charactersUsed: number; charactersLimit: number | null; tier?: string; status?: string; nextResetUnix?: number | null };
   totalConsumption?: number;
   totalRecharge?: number;
 }

@@ -5,6 +5,7 @@ import { getQuoteTotal, type ProviderBalance, type ProviderPrice, type ProviderP
 import conf from "@/utils/conf";
 import { getMediaProvider, loadMediaProviderSource } from "@/utils/media/provider";
 import { createGoogleFlowRuntimeProvider, googleFlowProviderId } from "@/utils/media/googleFlow";
+import { createElevenLabsRuntimeProvider, elevenLabsProviderId } from "@/utils/media/elevenLabs";
 import { createElevenLabsMcpRuntimeProvider, elevenLabsMcpProviderId } from "@/utils/media/elevenLabsMcp";
 
 type RuntimeProvider = Awaited<ReturnType<typeof loadMediaProviderSource>>;
@@ -36,7 +37,13 @@ const balanceSchema = z.object({
   balance: z.number().finite(), unit: unitSchema,
   keyBalance: z.number().finite().nullable().optional(),
   musicBalance: z.number().finite().optional(),
-  elevenLabsBalance: z.strictObject({ charactersUsed: z.number().finite(), charactersLimit: z.number().finite().nullable() }).optional(),
+  elevenLabsBalance: z.strictObject({
+    charactersUsed: z.number().finite(),
+    charactersLimit: z.number().finite().nullable(),
+    tier: z.string().optional(),
+    status: z.string().optional(),
+    nextResetUnix: z.number().finite().nullable().optional(),
+  }).optional(),
   totalConsumption: z.number().finite().optional(), totalRecharge: z.number().finite().optional(),
 });
 // ACT: 单进程内存余额快照；生成结束后向供应商刷新，多进程部署时需共享刷新状态。
@@ -127,9 +134,11 @@ export async function getProviderBalance(providerId: string, apiKey?: string): P
   const configs = conf.get("settings", {}).mediaProviderConfigs as Record<string, Record<string, unknown>> | undefined;
   const provider = providerId === googleFlowProviderId
     ? createGoogleFlowRuntimeProvider()
-    : providerId === elevenLabsMcpProviderId
-      ? createElevenLabsMcpRuntimeProvider()
-      : await loadMediaProviderSource((await getMediaProvider(providerId)).source, { ...configs?.[providerId], ...(apiKey === undefined ? {} : { apiKey }) });
+    : providerId === elevenLabsProviderId
+      ? createElevenLabsRuntimeProvider(undefined, undefined, undefined, apiKey)
+      : providerId === elevenLabsMcpProviderId
+        ? createElevenLabsMcpRuntimeProvider()
+        : await loadMediaProviderSource((await getMediaProvider(providerId)).source, { ...configs?.[providerId], ...(apiKey === undefined ? {} : { apiKey }) });
   const account = getAccount(provider);
   if (account.provider && account.provider.sourceRevision !== provider.sourceRevision) account.epoch++;
   account.provider = provider;
