@@ -459,7 +459,8 @@ async function executeMedia(
       signal?.throwIfAborted();
       requireGenerationMode(task);
       if (!modelRouteCipher) finish = beginGeneration(provider);
-      if (mediaType === "image") imageReservation = await reserveImageBudget();
+      // googleFlow reserves image budget inside its profile slot after authorization revalidation.
+      if (mediaType === "image" && provider.id !== googleFlowProviderId) imageReservation = await reserveImageBudget();
       submittedLocal = true;
       markSubmitted();
       assets = type === "audio" ? await provider.generateAudio!(parameters as AudioRequest)
