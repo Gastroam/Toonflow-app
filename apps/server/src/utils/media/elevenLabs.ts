@@ -52,7 +52,7 @@ const v4VoiceSettingsRules: ElevenLabsRule[] = [
 export const elevenLabsModels: { id: string; label: string; type: "audio"; rules: ElevenLabsRule[] }[] = [
   {
     id: "eleven_v4",
-    label: "Eleven v4 (TTS)",
+    label: "Eleven v4 (TTS, recomendado)",
     type: "audio" as const,
     rules: v4VoiceSettingsRules,
   },
@@ -142,7 +142,8 @@ export function elevenLabsProviderMetadata() {
       "# ElevenLabs",
       "",
       "Official ElevenLabs HTTPS APIs, host-side credentials only. Disabled by default; enable in Media Model settings.",
-      "- TTS models (multilingual/flash/turbo/v3), multi-speaker dialogue (other.dialogueSegments), and text-to-sound effects.",
+      "- Preferred production model: `eleven_v4` (qualified native TTS with timestamps; `eleven_v4_turbo` remains unqualified for native timestamps). Other models remain available in the catalog (`eleven_multilingual_v2`, `eleven_flash_v2_5`, `eleven_turbo_v2_5`, `eleven_v3`, `eleven_text_to_sound_v3`).",
+      "- TTS models (`eleven_v4`/multilingual/flash/turbo/v3), multi-speaker dialogue (other.dialogueSegments), and text-to-sound effects (`eleven_text_to_sound_v3`).",
       "- Voice profiles are reusable project documents (audio/voiceProfiles.json); an unavailable selected voice is never silently substituted.",
       "- Character usage is a separate balance axis and is never mixed with Flow Music credits or platform points.",
       "- No paid call is made by listing models/voices or reading balance; generation requires the owner's configured API key and the normal generation flow.",
@@ -440,7 +441,7 @@ export class ElevenLabsClient {
       headers: { "Content-Type": "application/json", Accept: request.withTimestamps ? "application/json" : "audio/mpeg" },
       body: JSON.stringify(body),
     });
-    const requestId = response.headers.get("x-request-id") ?? undefined;
+    const requestId = readElevenLabsRequestId(response.headers);
     if (request.withTimestamps) {
       const parsed = await response.json() as { audio_base64?: string; alignment?: unknown; normalized_alignment?: unknown };
       if (!parsed.audio_base64 || typeof parsed.audio_base64 !== "string") fail("ElevenLabs with-timestamps 响应缺少 audio_base64", 502);
@@ -473,7 +474,7 @@ export class ElevenLabsClient {
       headers: { "Content-Type": "application/json", Accept: "audio/mpeg" },
       body: JSON.stringify(body),
     });
-    return { audio: wrapIfPcm(Buffer.from(await response.arrayBuffer()), request.outputFormat), requestId: response.headers.get("x-request-id") ?? undefined };
+    return { audio: wrapIfPcm(Buffer.from(await response.arrayBuffer()), request.outputFormat), requestId: readElevenLabsRequestId(response.headers) };
   }
 
   async textToDialogueWithTimestamps(request: { inputs: { text: string; voiceId: string }[]; modelId?: string; languageCode?: string; outputFormat: string; previousRequestIds?: string[]; settings?: z.infer<typeof voiceSettingsSchema> }): Promise<{ audio: Buffer; requestId?: string; alignment: ParsedAlignment; voiceSegments: { voiceId: string; start: number; end: number; characterStartIndex: number; characterEndIndex: number; dialogueInputIndex: number }[] }> {
@@ -494,7 +495,7 @@ export class ElevenLabsClient {
     const normalized = parsed.normalized_alignment ? parseCharacterAlignment(parsed.normalized_alignment, "dialogue normalized") : undefined;
     return {
       audio: wrapIfPcm(Buffer.from(parsed.audio_base64, "base64"), request.outputFormat),
-      requestId: response.headers.get("x-request-id") ?? undefined,
+      requestId: readElevenLabsRequestId(response.headers),
       alignment: { characters, normalizedCharacters: normalized, normalizedText: normalized?.map(c => c.text).join("") },
       voiceSegments: (parsed.voice_segments ?? []).map(segment => ({
         voiceId: String(segment.voice_id ?? ""),
@@ -518,7 +519,7 @@ export class ElevenLabsClient {
       headers: { "Content-Type": "application/json", Accept: "audio/mpeg" },
       body: JSON.stringify(body),
     });
-    return { audio: wrapIfPcm(Buffer.from(await response.arrayBuffer()), request.outputFormat), requestId: response.headers.get("x-request-id") ?? undefined };
+    return { audio: wrapIfPcm(Buffer.from(await response.arrayBuffer()), request.outputFormat), requestId: readElevenLabsRequestId(response.headers) };
   }
 
   /** Recuperación documentada: localiza el ítem de historial por requestId y descarga su audio (solo con autorización expresa del llamante). */
@@ -546,7 +547,7 @@ export class ElevenLabsClient {
       text: parsed.text ?? "",
       languageCode: parsed.language_code,
       words: (parsed.words ?? []).filter(w => w.type !== "spacing").map(w => ({ text: w.text, start: w.start ?? 0, end: w.end ?? 0, speakerId: w.speaker_id })),
-      requestId: response.headers.get("x-request-id") ?? undefined,
+      requestId: readElevenLabsRequestId(response.headers),
     };
   }
 
@@ -566,9 +567,15 @@ export class ElevenLabsClient {
       characters: (parsed.characters ?? []).map(c => ({ text: String(c.text), start: finite(c.start), end: finite(c.end) })),
       words: (parsed.words ?? []).map(w => ({ text: String(w.text), start: finite(w.start), end: finite(w.end), loss: finite(w.loss) })),
       loss: finite(parsed.loss),
-      requestId: response.headers.get("x-request-id") ?? undefined,
+      requestId: readElevenLabsRequestId(response.headers),
     };
   }
+}
+
+export function readElevenLabsRequestId(headers: Headers): string | undefined {
+  const value = headers.get("request-id") ?? headers.get("x-request-id");
+  const trimmed = value?.trim();
+  return trimmed ? trimmed : undefined;
 }
 
 function wrapIfPcm(audio: Buffer, outputFormat: string): Buffer {

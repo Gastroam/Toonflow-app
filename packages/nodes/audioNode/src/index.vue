@@ -11,6 +11,7 @@
     <template #topActions>
       <el-button :icon="IconTextRecognition" :loading="transcribing" :disabled="!outputFile || uploading || actions?.processing" text title="语音转文字" aria-label="语音转文字" @click.stop="transcribe">语音转文字</el-button>
       <el-button v-if="transcribing" :icon="IconPlayerStop" text title="取消转文字" aria-label="取消转文字" @click.stop="cancelTranscription">取消</el-button>
+      <el-button :icon="IconAlignLeft" :disabled="!outputFile || uploading || transcribing || actions?.processing" text title="Alinear texto con ElevenLabs" aria-label="Alinear texto con ElevenLabs" @click.stop="alignVisible = true">Alinear</el-button>
       <el-button :icon="IconScissors" :disabled="!previewUrl || uploading || transcribing || actions?.processing" text title="剪辑音频" aria-label="剪辑音频" @click.stop="actions?.open('audioClip', $event)">剪辑音频</el-button>
       <el-button :icon="IconGauge" :disabled="!previewUrl || uploading || transcribing || actions?.processing" text title="调整播放速度" aria-label="调整播放速度" @click.stop="actions?.open('audioSpeed', $event)">调整播放速度</el-button>
       <el-button
@@ -57,11 +58,12 @@
     </div>
   </nodeSkeleton>
   <audioActions ref="actions" v-model:pcmOptions="pcmOptions" :file="outputFile" :src="previewUrl" :disabled="uploading || transcribing" @pause="player?.pause()" />
+  <alignAudioDialog v-model="alignVisible" :audioPath="outputFile?.url" :workspaceDirectory="workspaceDirectory" :listTimingFiles="listTimingFiles" />
 </template>
 
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
-import { IconMusic, IconUpload, IconFolder, IconTransfer, IconScissors, IconGauge, IconTextRecognition, IconPlayerStop } from "@tabler/icons-vue";
+import { IconMusic, IconUpload, IconFolder, IconTransfer, IconScissors, IconGauge, IconTextRecognition, IconPlayerStop, IconAlignLeft } from "@tabler/icons-vue";
 import { ElButton, ElMessage } from "element-plus";
 import { nodeSkeleton, nodeTools, useNode, z, type NodeHandle } from "@toonflow/nodes-scaffold/runtime";
 import { useAudioTranscription } from "@toonflow/node-shared/useAudioTranscription";
@@ -70,6 +72,7 @@ import { isPcmMimeType, type PcmOptions } from "@toonflow/node-shared/pcmPreview
 import { useMediaToolResult } from "@toonflow/node-shared/mediaTools";
 import audioPlayer from "./components/audioPlayer.vue";
 import audioActions from "./components/audioActions.vue";
+import alignAudioDialog from "./components/alignAudioDialog.vue";
 import mediaToolMenu from "@toonflow/node-shared/mediaToolMenu";
 
 defineOptions({
@@ -84,8 +87,18 @@ const { task, preview } = useMediaToolResult(node.id, "audio");
 const fileInput = ref<HTMLInputElement>();
 const toolMenu = ref<InstanceType<typeof mediaToolMenu>>();
 const uploading = ref(false);
+const alignVisible = ref(false);
+const workspaceDirectory = ref("");
 const player = ref<InstanceType<typeof audioPlayer>>();
 const actions = ref<InstanceType<typeof audioActions>>();
+
+async function listTimingFiles() {
+  const ws = files.getWorkspaceFiles();
+  const root = await ws.list("");
+  workspaceDirectory.value = root.directory;
+  const timings = await ws.list("audio/timings").catch(() => ({ directory: root.directory, entries: [] }));
+  return timings.entries.filter(entry => entry.type === "file").map(entry => entry.name);
+}
 
 const outputFile = computed(() => outputs.value.audio?.dataType === "AUDIO" ? outputs.value.audio.value : undefined);
 // 原节点的裸 PCM 参数不包含在素材引用中，结果节点只预览可独立解码的源音频。
