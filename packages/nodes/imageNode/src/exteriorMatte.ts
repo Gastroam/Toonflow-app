@@ -91,6 +91,8 @@ function detectPerimeterBackground(data: Uint8ClampedArray, width: number, heigh
 /**
  * Removes an exterior uniform background via perimeter flood-fill while preserving
  * enclosed interior whites (e.g. white shirts, socks, shoes) and reporting matte metrics.
+ * Note: enclosed background regions (such as gaps between an arm and torso) are unreachable
+ * from the perimeter and remain opaque by design.
  */
 export function extractExteriorMatte(
   source: Uint8ClampedArray,
@@ -112,8 +114,17 @@ export function extractExteriorMatte(
   if (featherBand < 0 || featherBand > 80) throw new Error("featherBand must be between 0 and 80.");
 
   const { bg, alreadyTransparentPct } = detectPerimeterBackground(source, width, height);
-  if (alreadyTransparentPct > 25) {
-    throw new Error("Image perimeter already contains >25% transparent pixels; exterior flood-fill is unnecessary.");
+  if (alreadyTransparentPct > 5) {
+    throw new Error("Image perimeter already contains alpha transparency (>5%); use ORMBG or removeMatte instead.");
+  }
+
+  const totalPixels = width * height;
+  let nonOpaqueCount = 0;
+  for (let pos = 0; pos < totalPixels; pos++) {
+    if (source[pos * 4 + 3]! < 250) nonOpaqueCount++;
+  }
+  if (nonOpaqueCount / totalPixels > 0.01) {
+    throw new Error("Source artwork already contains partial transparency (>1% non-opaque pixels); exterior flood-fill rejected.");
   }
 
   let matchingPerimeter = 0;
@@ -140,7 +151,6 @@ export function extractExteriorMatte(
     );
   }
 
-  const totalPixels = width * height;
   const exteriorMask = new Uint8Array(totalPixels);
   const queue = new Int32Array(totalPixels);
   let head = 0;
@@ -230,15 +240,19 @@ export function extractExteriorMatte(
   }
 
   const foregroundCoveragePct = (foregroundPixels / totalPixels) * 100;
+  if (foregroundPixels === 0 || foregroundCoveragePct < 1) {
+    throw new Error(
+      `Exterior matte produced a nearly empty foreground (${foregroundCoveragePct.toFixed(2)}% coverage); aborting to prevent adopting an unusable asset.`,
+    );
+  }
+  if (foregroundCoveragePct > 95) {
+    throw new Error(
+      `Exterior matte left >95% of the image opaque (${foregroundCoveragePct.toFixed(2)}% coverage); flood-fill was blocked near the border.`,
+    );
+  }
   const warnings: string[] = [];
-  if (foregroundCoveragePct < 1) {
-    warnings.push("Foreground coverage is <1%; subject may have been eroded or image is nearly blank.");
-  }
-  if (foregroundCoveragePct > 92) {
-    warnings.push("Foreground coverage is >92%; exterior flood-fill may have been blocked near the border.");
-  }
   if (xMax >= 0 && (xMin === 0 || yMin === 0 || xMax === width - 1 || yMax === height - 1)) {
-    warnings.push("Foreground subject touches the image perimeter.");
+    warnings.push("Foreground subject touches the image perimeter; verify edge continuity.");
   }
 
   return {
