@@ -1,3 +1,5 @@
+import { resolve } from "node:path";
+import { readdir, stat } from "@toonflow/file";
 import { z } from "zod";
 import { chainMethods, queryMethods, runMethods } from "@toonflow/ffmpeg/remote";
 import type { ToolPlugin } from "@toonflow/tools-scaffold/runtime";
@@ -101,19 +103,22 @@ const plugin: ToolPlugin = {
         signal?.throwIfAborted();
         const probeResult = await execute({
           steps: [{ method: "input", args: [input.path] }],
-          operation: { method: "ffprobe", args: [{ options: ["-select_streams", "v:0", "-count_packets"], json: true }] },
+          operation: { method: "ffprobe", args: [{ options: ["-select_streams", "v:0", "-count_frames"], json: true }] },
         }, signal);
+        signal?.throwIfAborted();
         const probeData = probeResult.details as {
-          streams?: Array<{ width?: number; height?: number; r_frame_rate?: string; nb_frames?: string; nb_read_packets?: string }>;
+          streams?: Array<{ width?: number; height?: number; r_frame_rate?: string; avg_frame_rate?: string; nb_frames?: string; nb_read_frames?: string }>;
         };
         const stream = probeData?.streams?.[0];
         if (!stream?.width || !stream?.height) throw new Error("无法从 ffprobe 读取视频流尺寸");
         const fps = parseRationalFps(stream.r_frame_rate);
-        const totalFramesRaw = Number(stream.nb_frames ?? stream.nb_read_packets);
+        const avgFps = parseRationalFps(stream.avg_frame_rate);
+        const totalFramesRaw = Number(stream.nb_read_frames ?? stream.nb_frames);
         const totalFrames = Number.isInteger(totalFramesRaw) && totalFramesRaw > 0 ? totalFramesRaw : undefined;
         const plan = buildFrameExtractPlan({
           totalFrames,
           fps,
+          avgFps,
           width: stream.width,
           height: stream.height,
           startFrame: input.startFrame,
@@ -123,6 +128,16 @@ const plugin: ToolPlugin = {
           outputDir: input.outputDir,
           prefix: input.prefix,
         });
+        const outputDirAbs = resolve(context.cwd, plan.cleanDir);
+        const dirInfo = await stat(outputDirAbs).catch(() => null);
+        if (!dirInfo?.isDirectory()) {
+          throw new Error(`输出目录不存在或不是目录：${plan.cleanDir}`);
+        }
+        const seqPattern = new RegExp(`^${plan.prefix}_[0-9]{4,}\\.png$`);
+        const existingMatches = (await readdir(outputDirAbs)).filter(name => seqPattern.test(name));
+        if (existingMatches.length > 0) {
+          throw new Error(`输出目录 ${plan.cleanDir} 已存在同前缀序列帧（${existingMatches[0]}），请使用空目录或更换 prefix 以避免覆盖或污染。`);
+        }
         await execute({
           steps: [
             { method: "input", args: [input.path] },
@@ -132,6 +147,17 @@ const plugin: ToolPlugin = {
           ],
           operation: { method: "run", args: [] },
         }, signal);
+        signal?.throwIfAborted();
+        for (const frame of plan.frames) {
+          const frameInfo = await stat(resolve(context.cwd, frame.path)).catch(() => null);
+          if (!frameInfo?.isFile() || frameInfo.size <= 0) {
+            throw new Error(`序列帧提取不完整，缺少或为空的文件：${frame.path}`);
+          }
+        }
+        const actualFiles = (await readdir(outputDirAbs)).filter(name => seqPattern.test(name)).sort();
+        if (actualFiles.length !== plan.frames.length) {
+          throw new Error(`序列帧提取数量不一致：预期 ${plan.frames.length} 帧，实际生成 ${actualFiles.length} 个文件。`);
+        }
         const summary = {
           source: input.path,
           fps: plan.fps,
@@ -140,7 +166,7 @@ const plugin: ToolPlugin = {
           startFrame: plan.startFrame,
           endFrame: plan.endFrame,
           step: plan.step,
-          extractedCount: plan.frames.length,
+          extractedCount: actualFiles.length,
           frames: plan.frames,
         };
         return { content: [{ type: "text" as const, text: JSON.stringify(summary) }], details: summary };

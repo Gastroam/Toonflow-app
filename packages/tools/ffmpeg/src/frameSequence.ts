@@ -1,6 +1,7 @@
 export interface FrameExtractInput {
   totalFrames?: number;
   fps: number;
+  avgFps?: number;
   width: number;
   height: number;
   startFrame?: number;
@@ -25,6 +26,8 @@ export interface FrameExtractPlan {
   width: number;
   height: number;
   fps: number;
+  prefix: string;
+  cleanDir: string;
   selectFilter: string;
   outputPattern: string;
   frames: ExtractedFrameEntry[];
@@ -45,9 +48,28 @@ export function parseRationalFps(rate: string | undefined): number {
   throw new Error(`Invalid frame rate from ffprobe: ${rate}`);
 }
 
+/**
+ * Verifies that the stream has a consistent constant frame rate (r_frame_rate vs avg_frame_rate)
+ * before allowing deterministic frameIdx / fps timestamp mapping.
+ */
+export function assertVerifiedCfr(fps: number, avgFps: number | undefined): void {
+  if (!Number.isFinite(fps) || fps <= 0) {
+    throw new Error("Invalid source fps.");
+  }
+  if (avgFps === undefined || !Number.isFinite(avgFps) || avgFps <= 0) {
+    throw new Error("Cannot verify constant frame rate: avg_frame_rate is missing or invalid.");
+  }
+  const relativeDiff = Math.abs(fps - avgFps) / fps;
+  if (relativeDiff > 0.005) {
+    throw new Error(
+      `Variable or unverified frame rate detected (r_frame_rate=${fps.toFixed(4)}, avg_frame_rate=${avgFps.toFixed(4)}); timestamp mapping by frame index is rejected.`,
+    );
+  }
+}
+
 export function buildFrameExtractPlan(input: FrameExtractInput): FrameExtractPlan {
-  const { fps, width, height, outputDir } = input;
-  if (!Number.isFinite(fps) || fps <= 0) throw new Error("Invalid source fps.");
+  const { fps, avgFps, width, height, outputDir } = input;
+  assertVerifiedCfr(fps, avgFps);
   if (!Number.isInteger(width) || !Number.isInteger(height) || width <= 0 || height <= 0) {
     throw new Error("Invalid source video dimensions.");
   }
@@ -106,6 +128,8 @@ export function buildFrameExtractPlan(input: FrameExtractInput): FrameExtractPla
     width,
     height,
     fps,
+    prefix,
+    cleanDir,
     selectFilter,
     outputPattern,
     frames,
