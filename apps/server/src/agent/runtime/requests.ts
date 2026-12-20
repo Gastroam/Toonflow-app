@@ -229,12 +229,18 @@ export function configureAgentRequests(session: AgentSession, limits?: { maxRequ
             }
             messages.push({ ...message, content });
           }
+          const preserveUnsignedReasoning = model.api === "openai-completions"
+            && Boolean((model.compat as { requiresReasoningContentOnAssistantMessages?: boolean } | undefined)?.requiresReasoningContentOnAssistantMessages);
           const requestContext = {
             ...context,
             tools: portableTools(context.tools),
             messages: messages.flatMap<Message>((message, index) => {
               if (message.role !== "assistant") return [message];
-              const content = invalidThinking.has(contentHash(context.messages[index])) ? message.content.filter(part => part.type !== "thinking") : message.content;
+              // OpenAI-completions models that require reasoning_content on tool-call history
+              // do not use cryptographic thinking signatures; preserve their genuine thinking text.
+              const content = invalidThinking.has(contentHash(context.messages[index])) && !preserveUnsignedReasoning
+                ? message.content.filter(part => part.type !== "thinking")
+                : message.content;
               const identity = configured?.route && message.provider === configured.publicProviderId && message.model === configured.publicModelId
                 && (message as AssistantMessage & { modelRouteRevision?: unknown }).modelRouteRevision === configured.revision
                 ? { provider: model.provider, model: model.id } : {};

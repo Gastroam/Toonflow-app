@@ -95,7 +95,38 @@ export function getConfiguredProviders() {
 
 const builtinModels: Model<KnownApi>[] = getBuiltinProviders().flatMap(provider => getBuiltinModels(provider));
 
-export function getModelReasoning(providerId: string, model: z.infer<typeof providerSchema>["models"][number], protocol: string) {
+const officialXiaomiReasoningLevels: ThinkingLevel[] = ["off", "low", "medium", "high"];
+const officialXiaomiThinkingLevelMap: ThinkingLevelMap = {
+  off: "disabled",
+  minimal: null,
+  low: "enabled",
+  medium: "enabled",
+  high: "enabled",
+  xhigh: null,
+  max: null,
+};
+const officialXiaomiCompat = {
+  thinkingFormat: "deepseek",
+  requiresReasoningContentOnAssistantMessages: true,
+  supportsStore: false,
+  supportsDeveloperRole: false,
+  supportsStrictMode: false,
+  supportsReasoningEffort: false,
+  maxTokensField: "max_tokens",
+} as const;
+
+export function isOfficialXiaomiEndpoint(apiUrl: string | undefined, protocol: string, modelId: string) {
+  if (protocol !== "openai-completions" || !apiUrl || !modelId.toLowerCase().startsWith("mimo-")) return false;
+  try {
+    const hostname = new URL(apiUrl).hostname.toLowerCase();
+    return hostname === "xiaomimimo.com" || hostname.endsWith(".xiaomimimo.com");
+  } catch {
+    return false;
+  }
+}
+
+export function getModelReasoning(providerId: string, model: z.infer<typeof providerSchema>["models"][number], protocol: string, apiUrl?: string) {
+  const officialXiaomi = isOfficialXiaomiEndpoint(apiUrl, protocol, model.id);
   const matches = builtinModels.filter(item => item.id === model.id);
   const base = matches.find(item => item.provider.toLowerCase() === providerId.toLowerCase() && item.api === protocol);
   const candidates = base ? [base] : matches;
@@ -103,11 +134,13 @@ export function getModelReasoning(providerId: string, model: z.infer<typeof prov
   const supported = candidates.map(item => item.reasoning ? getSupportedThinkingLevels(item) : []);
   const wireValue = (item: Model<KnownApi>, level: ThinkingLevel) => item.thinkingLevelMap?.[level] ?? (level === "off" ? undefined : level);
   // ACT: 中转站仅继承同 ID 模型共同支持且接口值一致的档位，不猜别名或取能力全集。
-  const inheritedLevels: ThinkingLevel[] = candidates.length
-    ? thinkingLevels.filter(level => candidates.every((item, index) => supported[index]!.includes(level)
-      && wireValue(item, level) === wireValue(candidates[0]!, level)))
-    // ACT: 目录未知不等于禁用，保留旧版低中高；额外档位由模型显式声明。
-    : [...defaultThinkingLevels];
+  const inheritedLevels: ThinkingLevel[] = officialXiaomi
+    ? [...officialXiaomiReasoningLevels]
+    : candidates.length
+      ? thinkingLevels.filter(level => candidates.every((item, index) => supported[index]!.includes(level)
+        && wireValue(item, level) === wireValue(candidates[0]!, level)))
+      // ACT: 目录未知不等于禁用，保留旧版低中高；额外档位由模型显式声明。
+      : [...defaultThinkingLevels];
   const reasoningLevels = efforts === false ? [] : efforts
     ? thinkingLevels.filter(level => Object.hasOwn(efforts, level))
     : inheritedLevels;
@@ -115,13 +148,17 @@ export function getModelReasoning(providerId: string, model: z.infer<typeof prov
   const thinkingLevelMap: ThinkingLevelMap = {};
   for (const level of thinkingLevels) {
     if (!reasoningLevels.includes(level)) { thinkingLevelMap[level] = null; continue; }
-    const wire = efforts ? efforts[level] : candidates[0] ? wireValue(candidates[0], level) : level;
+    const wire = efforts ? efforts[level]
+      : officialXiaomi ? officialXiaomiThinkingLevelMap[level]
+      : candidates[0] ? wireValue(candidates[0], level) : level;
     if (wire != null) thinkingLevelMap[level] = wire;
   }
   // ACT: 显式接口值声明使用 Anthropic effort 协议，避免 SDK 将映射值改为 token 预算。
   const compat = protocol === "anthropic-messages" && efforts
     ? { ...base?.compat, forceAdaptiveThinking: true, supportsMidConvoEffort: false }
-    : base?.compat;
+    : officialXiaomi
+      ? { ...base?.compat, ...officialXiaomiCompat }
+      : base?.compat;
   return { reasoning, thinkingLevelMap, reasoningLevels, compat };
 }
 

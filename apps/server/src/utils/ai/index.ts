@@ -33,7 +33,7 @@ export async function getConfiguredModel(providerId: string, modelId: string) {
   const limits = getModelLimits(upstreamProviderId, model);
   return {
     provider,
-    model: { ...model, label: execution?.route.label ?? model.label, ...getModelReasoning(upstreamProviderId, model, provider.protocol), contextWindow: limits.contextWindow, maxOutputTokens: limits.maxTokens, ...("maxInputTokens" in limits && limits.maxInputTokens !== undefined ? { maxInputTokens: limits.maxInputTokens } : {}), windowKind: limits.windowKind, contextWindowSource: limits.contextWindowSource, maxTokensSource: limits.maxTokensSource, ...("profile" in limits && limits.profile ? { profile: limits.profile } : {}), ...("compactionPolicy" in limits && limits.compactionPolicy ? { compactionPolicy: limits.compactionPolicy } : {}) },
+    model: { ...model, label: execution?.route.label ?? model.label, ...getModelReasoning(upstreamProviderId, model, provider.protocol, provider.apiUrl), contextWindow: limits.contextWindow, maxOutputTokens: limits.maxTokens, ...("maxInputTokens" in limits && limits.maxInputTokens !== undefined ? { maxInputTokens: limits.maxInputTokens } : {}), windowKind: limits.windowKind, contextWindowSource: limits.contextWindowSource, maxTokensSource: limits.maxTokensSource, ...("profile" in limits && limits.profile ? { profile: limits.profile } : {}), ...("compactionPolicy" in limits && limits.compactionPolicy ? { compactionPolicy: limits.compactionPolicy } : {}) },
     baseUrl, execution, route: execution?.route, revision: execution?.revision, publicProviderId: providerId, publicModelId: modelId,
   };
 }
@@ -55,7 +55,7 @@ export async function listAiModels() {
         windowKind: limits.windowKind,
         contextWindowSource: limits.contextWindowSource, maxTokensSource: limits.maxTokensSource,
         ...("profile" in limits && limits.profile ? { profile: limits.profile } : {}),
-        reasoningLevels: getModelReasoning(provider.id, model, provider.protocol).reasoningLevels,
+        reasoningLevels: getModelReasoning(provider.id, model, provider.protocol, provider.apiUrl).reasoningLevels,
       };
     });
   });
