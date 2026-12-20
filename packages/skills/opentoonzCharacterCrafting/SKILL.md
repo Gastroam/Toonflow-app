@@ -9,6 +9,7 @@ license: "Conocimiento propio de ToonFlow sobre diseño de packs 360°, despiece
 Esta skill gobierna la **creación y preparación de personajes animables** antes de pasar a `opentoonzMotionCraft` (animación y *satsuei*) y `animeOpenToonz` (motor MCP y gate). Su objetivo es que cada personaje nazca con todas las vistas 360°, piezas limpias y *swaps* faciales/manuales necesarios para elegir cualquier plano o ángulo de cámara sin improvisar ni romper consistencia.
 
 Referencias técnicas complementarias:
+- `references/characterSetteiAndTurnaround.md` — flujo canónico de Biblioteca (`data/assets/`), metodología opcional en 2 etapas (*Settei* → *Turnaround 5V* con `{{ref 1}}`) y plantillas originales preservadas.
 - `references/sheetPromptTemplates.md` — plantillas de prompts probadas en ToonFlow (`googleFlow/nano3`) para las 4–5 hojas del pack 360°.
 - `references/anatomyAndBackViews.md` — orden Z exacto para las 5 vistas (`Front`, `3/4 Front`, `Side`, `3/4 Back`, `Back`), jerarquía para faldas/cabello en 2 capas y algoritmo de *matting* exterior.
 

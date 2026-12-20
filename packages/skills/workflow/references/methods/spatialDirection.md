@@ -22,8 +22,9 @@ Guía metodológica **opcional** para producciones que se benefician de planific
 2. **Ruta B — Anime *frame-by-frame* guiado por TrumanMap:** extraer referencias de pose deterministas con `extractFrames` (p. ej. `step: 2` para *on-twos*), generar dibujos individuales en `imageGenerationNode` combinando `{{ref 1}}` diseño canónico + `{{ref 2}}` pose TrumanMap + dibujos vecinos aprobados, limpiar fondo con `exteriorFlood`, y ensamblar en `opentoonzNode`. **El maniquí 3D guía posición, perspectiva, articulación y timing; nunca es la autoridad artística final** (la identidad, expresión facial, exageración y movimiento secundario de ropa/pelo pertenecen al diseño 2D).
 3. **Ruta C — Producción 3D estilizada nativa:** usar `白模视频.mp4` directamente como vídeo base en `sequenceAssemblyNode`, mezclar diálogos/música en `soundtrackNode` y superponer gráficos deterministas en `remotionNode`.
 
-## 3. Ubicaciones virtuales persistentes (sin nuevo registro)
+## 3. Ubicaciones virtuales persistentes y reparto canónico (sin nuevo registro)
 
 Para reutilizar un entorno aprobado entre planos o producciones sin crear bases de datos paralelas:
 - Mantén un nodo maestro `remote-trumanMap` (su `assets/<nodeId>/scene.json` almacena objetos, GLBs deduplicados, cámaras nombradas y atmósfera).
 - Duplica el nodo (`copy`/`paste`) para crear variaciones de iluminación (`editorWorld`) o nuevas escenas preservando el original intacto.
+- **Personajes canónicos vs. maniquíes de previsualización:** antes de generar cualquier diseño en rutas híbridas (A/B/V2V), inspecciona el guion aprobado y la Biblioteca (`data/assets/`). Un actor introducido durante la previsualización en TrumanMap no es automáticamente canónico; reutiliza personajes aprobados de la Biblioteca o designa un figurante no canónico cuando corresponda (ver `opentoonzCharacterCrafting/references/characterSetteiAndTurnaround.md`).
