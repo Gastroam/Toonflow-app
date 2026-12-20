@@ -7,7 +7,7 @@
     topWidth="max-content"
     :downloadUrl="displayUrl"
     :downloadName="activeOutputFile?.url.split(/[\\/]/).at(-1)"
-    :mediaAspect="displayUrl ? mediaAspect : 0"
+    :mediaAspect="activeMediaAspect"
     @fullscreen="openFullscreen">
     <template #topActions>
       <el-button :icon="IconPlayerPlay" text :title="t`渲染片段`" :aria-label="t`渲染片段`" :disabled="busy || !data.clipId" @click.stop="startRender('media')">{{ t`渲染` }}</el-button>
@@ -32,18 +32,20 @@
     <mediaNodePreview v-model:resolution="resolution" :src="displayUrl" class="videoContent nopan">
       <videoPlayer
         v-if="displayKind === 'video' && videoPreviewUrl"
-        :key="videoPreviewUrl"
+        :key="outputIdentityKey"
         ref="player"
         :src="videoPreviewUrl"
         preload="metadata"
-        @loadedmetadata="resizeVideo" />
+        @loadedmetadata="onVideoMetadata" />
       <img
         v-else-if="displayKind === 'still' && stillPreviewUrl"
+        ref="stillImage"
+        :key="outputIdentityKey"
         :src="stillPreviewUrl"
         class="stillPreview"
         alt=""
         draggable="false"
-        @load="resizeImage" />
+        @load="onImageLoad" />
       <div v-else class="videoEmpty" role="img" aria-label="暂无渲染输出">
         <IconLayoutGrid :size="48" stroke="1.25" aria-hidden="true" />
       </div>
@@ -103,6 +105,7 @@ data.value.propsText ??= "{}";
 data.value.mode ??= "nativeWorkspace";
 
 const clips = ref<ClipInfo[]>([]);
+const loadedProjectId = ref("");
 const projectRevision = ref("");
 const busy = ref(false);
 const progress = ref(0);
@@ -227,8 +230,10 @@ function showError(error: unknown) {
 // composition (registry latest render for this clip, or an explicit
 // adoption for this clip — see loadProjectInner identity resolution).
 const player = ref<InstanceType<typeof videoPlayer>>();
+const stillImage = ref<HTMLImageElement>();
 const resolution = ref("");
-const mediaAspect = ref(0);
+const decodedAspect = ref(0);
+const decodedAspectKey = ref("");
 const stillViewerVisible = ref(false);
 const previewMode = ref<"video" | "still">("video");
 const videoFile = computed(() => outputs.value.video?.dataType === "VIDEO" ? outputs.value.video.value : undefined);
@@ -238,16 +243,59 @@ const stillPreviewUrl = files.useFileUrl(stillFile, error => showError(error));
 const displayKind = computed<"video" | "still">(() => previewMode.value === "still" && stillPreviewUrl.value ? "still" : videoPreviewUrl.value ? "video" : "still");
 const displayUrl = computed(() => displayKind.value === "video" ? videoPreviewUrl.value : stillPreviewUrl.value);
 const activeOutputFile = computed(() => displayKind.value === "video" ? videoFile.value : stillFile.value);
-async function resizeVideo(event: Event) {
-  const video = event.currentTarget as HTMLVideoElement;
+const boundClip = computed(() => loadedProjectId.value === data.value.projectId ? clips.value.find(clip => clip.id === data.value.clipId) : undefined);
+const provisionalAspect = computed(() => {
+  const clip = boundClip.value;
+  const aspect = clip && clip.width > 0 && clip.height > 0 ? clip.width / clip.height : 0;
+  return Number.isFinite(aspect) && aspect > 0 ? aspect : 0;
+});
+const outputIdentityKey = computed(() => `${data.value.projectId}:${data.value.clipId}:${displayKind.value}:${activeOutputFile.value?.url ?? ""}:${displayUrl.value}`);
+const activeMediaAspect = computed(() => {
+  if (!displayUrl.value) return 0;
+  if (decodedAspectKey.value === outputIdentityKey.value && decodedAspect.value > 0) return decodedAspect.value;
+  return provisionalAspect.value;
+});
+watch(outputIdentityKey, () => {
+  decodedAspect.value = 0;
+  decodedAspectKey.value = "";
+}, { flush: "sync" });
+function matchesMediaSource(element: HTMLVideoElement | HTMLImageElement, expectedSrc: string) {
+  if (!expectedSrc) return false;
+  const resolvedExpected = new URL(expectedSrc, document.baseURI).href;
+  return element.currentSrc
+    ? element.currentSrc === resolvedExpected
+    : element.getAttribute("src") === expectedSrc;
+}
+const onVideoMetadata = computed(() => {
+  const boundKey = outputIdentityKey.value;
+  return (event: Event) => { void resizeVideo(event, boundKey); };
+});
+const onImageLoad = computed(() => {
+  const boundKey = outputIdentityKey.value;
+  return (event: Event) => { void resizeImage(event, boundKey); };
+});
+async function resizeVideo(event: Event, expectedKey: string) {
+  if (expectedKey !== outputIdentityKey.value) return;
+  const video = event.currentTarget as HTMLVideoElement | null;
+  const currentPlayer = player.value;
+  if (!video || !currentPlayer || !(currentPlayer.$el instanceof Element) || !currentPlayer.$el.contains(video)) return;
+  if (!matchesMediaSource(video, currentPlayer.previewSrc)) return;
   if (!video.videoWidth || !video.videoHeight) return;
-  mediaAspect.value = video.videoWidth / video.videoHeight;
+  decodedAspect.value = video.videoWidth / video.videoHeight;
+  decodedAspectKey.value = expectedKey;
   await nextTickRef();
   updateNodeInternals();
 }
-function resizeImage(event: Event) {
-  const img = event.currentTarget as HTMLImageElement;
-  if (img.naturalWidth && img.naturalHeight) mediaAspect.value = img.naturalWidth / img.naturalHeight;
+async function resizeImage(event: Event, expectedKey: string) {
+  if (expectedKey !== outputIdentityKey.value) return;
+  const img = event.currentTarget as HTMLImageElement | null;
+  if (!img || img !== stillImage.value) return;
+  if (!matchesMediaSource(img, stillPreviewUrl.value)) return;
+  if (!img.naturalWidth || !img.naturalHeight) return;
+  decodedAspect.value = img.naturalWidth / img.naturalHeight;
+  decodedAspectKey.value = expectedKey;
+  await nextTickRef();
+  updateNodeInternals();
 }
 function openFullscreen() {
   if (displayKind.value === "video") player.value?.enterFullscreen();
@@ -264,10 +312,12 @@ function loadProject(): Promise<ProjectInfo> {
 
 async function loadProjectInner(): Promise<ProjectInfo> {
   try {
+    const requestedProjectId = data.value.projectId;
     const directory = await workspaceDirectory();
-    const { project } = await api<{ project: ProjectInfo }>("/api/remotion/getProject?" + new URLSearchParams({ directory, project: data.value.projectId }));
+    const { project } = await api<{ project: ProjectInfo }>("/api/remotion/getProject?" + new URLSearchParams({ directory, project: requestedProjectId }));
     projectInfo.value = project;
     clips.value = project.clips ?? [];
+    loadedProjectId.value = requestedProjectId;
     projectRevision.value = project.revision ?? "";
     if (!clips.value.some(clip => clip.id === data.value.clipId) && clips.value[0]) data.value.clipId = clips.value[0].id;
     outputs.value.manifest = { dataType: "FILE", value: { url: `remotion/${data.value.projectId}/production.json`, mimeType: "application/json" } };
@@ -601,7 +651,7 @@ nodeTools.register({
     display: block;
     width: 100%;
     height: var(--nodeMediaHeight, auto);
-    max-height: 240px;
+    max-height: var(--nodeMediaHeight, 240px);
     object-fit: contain;
     border-radius: var(--el-border-radius-base);
     pointer-events: none;

@@ -7,7 +7,7 @@
     topWidth="max-content"
     :downloadUrl="previewUrl"
     :downloadName="outputFile?.url.split(/[\\/]/).at(-1)"
-    :mediaAspect="previewUrl ? mediaAspect : 0"
+    :mediaAspect="activeMediaAspect"
     @fullscreen="player?.enterFullscreen()">
     <template #topActions>
       <el-button :icon="IconPlayerPlay" text :title="t`组装序列`" :aria-label="t`组装序列`" :disabled="busy || !data.clips.length" @click.stop="startAssemble().catch(() => undefined)">{{ t`组装` }}</el-button>
@@ -29,11 +29,11 @@
     <mediaNodePreview v-model:resolution="resolution" :src="previewUrl" class="videoContent nopan">
       <videoPlayer
         v-if="previewUrl"
-        :key="previewUrl"
+        :key="outputIdentityKey"
         ref="player"
         :src="previewUrl"
         preload="metadata"
-        @loadedmetadata="resizeVideo" />
+        @loadedmetadata="onVideoMetadata" />
       <div v-else class="videoEmpty" role="img" aria-label="暂无组装视频">
         <IconLayoutGrid :size="48" stroke="1.25" aria-hidden="true" />
       </div>
@@ -46,7 +46,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onScopeDispose, ref, shallowRef } from "vue";
+import { computed, nextTick, onScopeDispose, ref, shallowRef, watch } from "vue";
 import { ElButton, ElDropdown, ElDropdownMenu, ElDropdownItem, ElProgress } from "element-plus";
 import { IconLayoutGrid, IconPlayerPlay, IconPlayerStop, IconPhotoScan, IconPlayerSkipBack, IconPlayerSkipForward, IconPlus } from "@tabler/icons-vue";
 import mediaNodePreview from "@toonflow/node-shared/mediaNodePreview";
@@ -111,13 +111,46 @@ let directoryCache: string | undefined;
 // there is no in-node editing form.
 const player = ref<InstanceType<typeof videoPlayer>>();
 const resolution = ref("");
-const mediaAspect = ref(0);
+const decodedAspect = ref(0);
+const decodedAspectKey = ref("");
 const outputFile = computed(() => outputs.value.video?.dataType === "VIDEO" ? outputs.value.video.value : undefined);
 const previewUrl = files.useFileUrl(outputFile, error => showError(error));
-async function resizeVideo(event: Event) {
-  const video = event.currentTarget as HTMLVideoElement;
+const provisionalAspect = computed(() => {
+  const width = data.value.width;
+  const height = data.value.height;
+  const aspect = typeof width === "number" && typeof height === "number" && width > 0 && height > 0 ? width / height : 0;
+  return Number.isFinite(aspect) && aspect > 0 ? aspect : 0;
+});
+const outputIdentityKey = computed(() => `${data.value.outputPath}:${outputFile.value?.url ?? ""}:${previewUrl.value}`);
+const activeMediaAspect = computed(() => {
+  if (!previewUrl.value) return 0;
+  if (decodedAspectKey.value === outputIdentityKey.value && decodedAspect.value > 0) return decodedAspect.value;
+  return provisionalAspect.value;
+});
+watch(outputIdentityKey, () => {
+  decodedAspect.value = 0;
+  decodedAspectKey.value = "";
+}, { flush: "sync" });
+function matchesMediaSource(element: HTMLVideoElement, expectedSrc: string) {
+  if (!expectedSrc) return false;
+  const resolvedExpected = new URL(expectedSrc, document.baseURI).href;
+  return element.currentSrc
+    ? element.currentSrc === resolvedExpected
+    : element.getAttribute("src") === expectedSrc;
+}
+const onVideoMetadata = computed(() => {
+  const boundKey = outputIdentityKey.value;
+  return (event: Event) => { void resizeVideo(event, boundKey); };
+});
+async function resizeVideo(event: Event, expectedKey: string) {
+  if (expectedKey !== outputIdentityKey.value) return;
+  const video = event.currentTarget as HTMLVideoElement | null;
+  const currentPlayer = player.value;
+  if (!video || !currentPlayer || !(currentPlayer.$el instanceof Element) || !currentPlayer.$el.contains(video)) return;
+  if (!matchesMediaSource(video, currentPlayer.previewSrc)) return;
   if (!video.videoWidth || !video.videoHeight) return;
-  mediaAspect.value = video.videoWidth / video.videoHeight;
+  decodedAspect.value = video.videoWidth / video.videoHeight;
+  decodedAspectKey.value = expectedKey;
   await nextTick();
   updateNodeInternals();
 }
