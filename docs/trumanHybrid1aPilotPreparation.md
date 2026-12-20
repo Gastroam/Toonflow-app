@@ -22,13 +22,25 @@
   1. **Endpoints:** `googleFlow/nano3` (`1K`, `16:9`, up to `14` refs, `no mask`) transforms start and end frames using canonical character sheets + `第06镜/四视图.jpg`.
   2. **Video:** `googleFlow/veo_3_1_lite` (`mode: "startEndRequired"`, `ratio: "16:9"`, `duration: 4`, `resolution: "Flow default"`, `other.maxCredits >= 0`).
 
-### Independent Authorization Proposals (Variant B)
+### B1 Status: Stopped Pending Approved Ren Character Design
+
+- **Mika Canonical Design:** Available at `data/workspaces/animeFbf1aPilot/assets/refs/mikaTurnaround5v.jpg`.
+- **Ren Canonical Design:** **Not found** in `data/`, `Videos/`, or `ToonFlow-LATAM/`. Per owner directive (*"Do not invent or silently replace canonical character designs. If an approved character design is unavailable, prepare its design proposal for separate owner review"*), B1 endpoint generation is **paused** before spending any `nano3` calls.
+
+#### Ren Character Design Proposal (For Separate Owner Review)
+- **Target Asset:** `REN-TURNAROUND-5V` (5-view turnaround: `Front`, `3/4 Front`, `Side`, `3/4 Back`, `Back` on `#FFFFFF`, matching `mikaTurnaround5v.jpg` line weight, proportions, and contemporary Japanese residential anime style).
+- **Proposed Visual Direction (grounded in *The Unexpected Encounter* Shot 5/6 blocking):** Contemporary Japanese male teenager/young adult matching Mika's scale (`~170–175 cm` relative to Mika's `~160 cm`), casual everyday jacket/shirt over neutral trousers, clean cel-shaded anime finish, zero props obstructing silhouette.
+- **Authorization Request (Separate from B1):** `googleFlow/nano3` (`1K`, `16:9`), `1` original + max `1` replacement = **2 images hard cap** (`0` video credits).
+
+### Independent Authorization Proposals (Variant B — After Ren Approval)
 - **Proposal B1 — Endpoint Image Generation:**
   - `provider: "googleFlow"`, `model: "nano3"`, `ratio: "16:9"`, `size: "1K"`.
-  - Cap: `2` original endpoint images + max `2` replacements = **4 images hard cap**.
-- **Proposal B2 — Video Generation:**
-  - `provider: "googleFlow"`, `model: "veo_3_1_lite"`, `mode: "startEndRequired"`, `ratio: "16:9"`, `duration: 4`.
-  - Cap: **2 video submissions hard cap** (`TOONFLOW_GFLOW_GENERATION_AUTHORIZED=1`, bounded `creditsVideo` ceiling via `maxCredits`).
+  - Inputs: `16:9` TrumanMap Shot 6 captures (`cam[8]` at `t=18.0s` and `t=22.0s`), `mikaTurnaround5v.jpg`, approved `REN-TURNAROUND-5V`, `第06镜/四视图.jpg`; approved first endpoint passed as consistency reference for the final endpoint.
+  - Cap: `2` original endpoint images + max `2` replacements = **4 images hard cap** (`0` video operations).
+- **Proposal B2 — Video Generation (Requires Separate Approval After B1 Review):**
+  - `provider: "googleFlow"`, `model: "veo_3_1_lite"`, `mode: "startEndRequired"` (First & Last Frame), `ratio: "16:9"`, `duration: 4`.
+  - **Verified Credit Requirement:** Live `gflow` v0.119.0 verification (`LIVE_VERIFICATION_v0.119.0.md`) records **`10` credits per `veo_3_1_lite` clip** (account `warairagourmet` currently holds `428` credits via `gflow credits list`).
+  - **Caps:** Max **2** total video submissions **and** explicit **`creditsVideo: 25`** hard ceiling (covering `2 × 10 = 20` credits + `5`-credit quote buffer; submission count does not substitute for `creditsVideo`).
 
 ---
 

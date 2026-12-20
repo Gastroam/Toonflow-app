@@ -33,6 +33,11 @@
 ## 4. Suitability for TrumanMap & Minimal Native Adapter Proposal
 
 - **Suitability (Experimental):** `omni_1_2_flash` V2V (`gflow_edit_video`) is **experimentally suitable** for transforming short (`16:9` / `9:16`) TrumanMap `白模视频.mp4` clips, provided the input is `16:9`/`9:16` (not `2.39:1`) and the user supplies `≤5` style/character `reference_images`. **V2V motion-preservation claims remain experimental** until qualified on an actual authorized pilot clip.
-- **Smallest Justified Native Integration Proposal (Not Implemented Now):**
-  1. In `apps/server/src/utils/media/googleFlow.ts`, add an optional `"videoEdit"` mode exclusively on `omni_1_2_flash` accepting `videos: [sourceVideo]` + `0–5` `images` (`16:9` / `9:16`, `360p` / `720p`).
-  2. Route execution through the existing `withGflowMcp({ spend: true })`, `withGoogleFlowProfileSlot` FIFO mutex, `googleFlowProjects.ts` workspace binding, and `productionAuth.ts` credit/clip caps—never bypassing authorization via direct MCP calls.
+- **Smallest Justified Native Integration Design (Not Implemented Now):**
+  1. **`apps/server/src/utils/media/googleFlow.ts` (`omni_1_2_flash` only):**
+     - Add `["videoReference:1", "imageReference:5"]` to `omni_1_2_flash.mode` in `googleFlowModels` (leaving `veo_3_1_lite` untouched, as Veo has no V2V edit keys).
+     - In `generateVideo`, when `request.videos?.length === 1` on `omni_1_2_flash` (rejecting `audios`, `videos.length > 1`, `images.length > 5`, or ratios outside `["16:9", "9:16"]`), dispatch `gflow_edit_video` via `withGflowMcp({ spend: true })` inside `withGoogleFlowProfileSlot`.
+     - Pass `source`, ordered `reference_images`, `model: "omni-1.2"`, `aspect`, `resolution` (`"360p"` | `"720p"`), `project_id` (from `googleFlowProjects.ts`), and `max_credits` (from `request.other.maxCredits` / `productionAuth`).
+     - Surface `exit 46` upload-rights consent (`gflow auth accept-upload-terms`) and `pending_count` / `fallback_files` recovery metadata through the existing `ProviderTaskData` checkpoint.
+  2. **`packages/nodes/videoGenerationNode/src/index.vue`:**
+     - `getMatchingModes` and `getGenerationInput` already support `["videoReference:1", "imageReference:5"]` natively via `refList` and `referenceOrder` (`{ type: "video", index: 0 }`, `{ type: "image", index }`), so **no node UI redesign is required**.
