@@ -15,7 +15,7 @@ import { getStatus as getFfmpegStatus } from "@/utils/ffmpeg";
 import { detectMimeType } from "@/utils/media/priceReference";
 import { isWithin } from "@/utils/workspace/files";
 import { isEnabled as isMultiTenantEnabled } from "@/utils/multiTenant/mode";
-import { reserveImageBudget, reserveProductionBudget, type ProductionReservation } from "@/agent/runtime/productionAuth";
+import { currentContextProductionAuth, reserveImageBudget, reserveProductionBudget, type ProductionReservation } from "@/agent/runtime/productionAuth";
 import {
   extractFlowProjectIdFromReply,
   isFlowProjectUnavailableError,
@@ -719,6 +719,9 @@ export function buildGflowMcpEnv(
 // Bounded, self-cleaning FIFO async mutex keyed by canonical (home, profile).
 // Prevents overlapping subprocesses from contending on the same gflow ProfileLease
 // while keeping independent profiles (and Flow Music) fully concurrent.
+// Each held scope carries its own child FIFO queue in AsyncLocalStorage so:
+//   - sequential nested calls (e.g. generateAudio -> measureMusicDeltaCredits) never deadlock
+//   - concurrent nested sibling calls (Promise.all inside an active slot) still serialize FIFO
 const maxQueuedPerProfile = 32;
 type ProfileWaiter = {
   signal?: AbortSignal;
@@ -731,7 +734,38 @@ type ProfileQueueState = {
   waiters: ProfileWaiter[];
 };
 const profileQueues = new Map<string, ProfileQueueState>();
-const heldProfileSlots = new AsyncLocalStorage<Set<string>>();
+const heldProfileSlots = new AsyncLocalStorage<Map<string, ProfileQueueState>>();
+
+function snapshotProductionAuthGuard() {
+  const initial = currentContextProductionAuth();
+  const hadActive = initial?.status === "active";
+  const initialId = initial?.id;
+  return () => {
+    if (!hadActive) return;
+    const current = currentContextProductionAuth();
+    if (!current || current.status !== "active" || current.id !== initialId) {
+      fail(
+        "La autorización de producción de Creative Studio fue revocada o reemplazada mientras la operación estaba en cola; no se envió.",
+        403,
+        "PRODUCTION_AUTH_REVOKED",
+      );
+    }
+  };
+}
+
+async function assertProfileSlotUnchanged(
+  expected: { key: string; home: string; profile: string },
+  options?: { profile?: string; home?: string },
+) {
+  const current = await resolveProfileQueueKey(getGoogleFlowConfig(), options);
+  if (current.key !== expected.key) {
+    fail(
+      `La configuración de perfil/home de Google Flow cambió mientras la operación estaba en cola (${expected.profile || "(defecto)"} @ ${expected.home} → ${current.profile || "(defecto)"} @ ${current.home}); no se envió.`,
+      409,
+      "FLOW_PROFILE_CHANGED_WHILE_QUEUED",
+    );
+  }
+}
 
 export async function resolveProfileQueueKey(
   config: GoogleFlowConfig,
@@ -767,13 +801,12 @@ export async function withGoogleFlowProfileSlot<T>(
 ): Promise<T> {
   options.signal?.throwIfAborted();
   const held = heldProfileSlots.getStore();
-  if (held?.has(options.key)) {
-    return run();
-  }
-  let state = profileQueues.get(options.key);
+  const scopedState = held?.get(options.key);
+  const isTopLevel = !scopedState;
+  let state = scopedState ?? profileQueues.get(options.key);
   if (!state) {
     state = { active: false, waiters: [] };
-    profileQueues.set(options.key, state);
+    if (isTopLevel) profileQueues.set(options.key, state);
   }
   const acquired = !state.active;
   if (!acquired) {
@@ -781,38 +814,50 @@ export async function withGoogleFlowProfileSlot<T>(
       fail(`La cola local de Google Flow para este perfil alcanzó el máximo (${maxQueuedPerProfile}); reintenta más tarde.`, 429, "PROFILE_QUEUE_FULL");
     }
     const position = state.waiters.length + 1;
-    await options.onQueued?.(position);
-    await new Promise<void>((resolveWait, rejectWait) => {
-      const waiter: ProfileWaiter = {
-        signal: options.signal,
-        canceled: false,
-        start: () => {
-          if (waiter.onAbort) options.signal?.removeEventListener("abort", waiter.onAbort);
-          resolveWait();
-        },
-      };
-      if (options.signal) {
-        if (options.signal.aborted) {
-          rejectWait(options.signal.reason instanceof Error ? options.signal.reason : new Error("Operación cancelada en cola"));
-          return;
-        }
-        waiter.onAbort = () => {
-          waiter.canceled = true;
-          const idx = state!.waiters.indexOf(waiter);
-          if (idx >= 0) state!.waiters.splice(idx, 1);
-          if (!state!.active && !state!.waiters.length) profileQueues.delete(options.key);
-          rejectWait(options.signal?.reason instanceof Error ? options.signal.reason : new Error("Operación cancelada en cola"));
-        };
-        options.signal.addEventListener("abort", waiter.onAbort, { once: true });
+    // Push waiter synchronously before awaiting onQueued so concurrent bursts
+    // cannot overshoot maxQueuedPerProfile during the microtask gap.
+    let resolveWait!: () => void;
+    let rejectWait!: (reason: unknown) => void;
+    const waitPromise = new Promise<void>((res, rej) => { resolveWait = res; rejectWait = rej; });
+    const waiter: ProfileWaiter = {
+      signal: options.signal,
+      canceled: false,
+      start: () => {
+        if (waiter.onAbort) options.signal?.removeEventListener("abort", waiter.onAbort);
+        resolveWait();
+      },
+    };
+    if (options.signal) {
+      if (options.signal.aborted) {
+        throw options.signal.reason instanceof Error ? options.signal.reason : new Error("Operación cancelada en cola");
       }
-      state!.waiters.push(waiter);
-    });
+      waiter.onAbort = () => {
+        waiter.canceled = true;
+        const idx = state!.waiters.indexOf(waiter);
+        if (idx >= 0) state!.waiters.splice(idx, 1);
+        if (isTopLevel && !state!.active && !state!.waiters.length) profileQueues.delete(options.key);
+        rejectWait(options.signal?.reason instanceof Error ? options.signal.reason : new Error("Operación cancelada en cola"));
+      };
+      options.signal.addEventListener("abort", waiter.onAbort, { once: true });
+    }
+    state.waiters.push(waiter);
+    try {
+      await options.onQueued?.(position);
+    } catch (error) {
+      waiter.canceled = true;
+      const idx = state.waiters.indexOf(waiter);
+      if (idx >= 0) state.waiters.splice(idx, 1);
+      if (waiter.onAbort) options.signal?.removeEventListener("abort", waiter.onAbort);
+      if (isTopLevel && !state.active && !state.waiters.length) profileQueues.delete(options.key);
+      throw error;
+    }
+    await waitPromise;
   } else {
     state.active = true;
   }
 
-  const nextHeld = new Set(held);
-  nextHeld.add(options.key);
+  const nextHeld = new Map(held);
+  nextHeld.set(options.key, { active: false, waiters: [] });
   try {
     options.signal?.throwIfAborted();
     await options.onExecuting?.();
@@ -831,7 +876,7 @@ export async function withGoogleFlowProfileSlot<T>(
       next.start();
     } else {
       state.active = false;
-      profileQueues.delete(options.key);
+      if (isTopLevel) profileQueues.delete(options.key);
     }
   }
 }
@@ -1289,6 +1334,7 @@ export function createGoogleFlowRuntimeProvider(
       }
       const { model, aspect, referenceImages } = validateImageRequest(request);
       const slot = await resolveProfileQueueKey(getGoogleFlowConfig());
+      const assertProductionAuth = snapshotProductionAuthGuard();
       const stagingId = randomUUID();
       const outFile = "output.png";
       return withGoogleFlowProfileSlot({
@@ -1301,6 +1347,8 @@ export function createGoogleFlowRuntimeProvider(
         if (!isGoogleFlowGenerationAuthorized()) {
           fail("Google Flow 自动生成当前已锁定，需先完成上游访问许可确认与 GF-2 授权", 403);
         }
+        assertProductionAuth();
+        await assertProfileSlotUnchanged(slot);
         const projectResolution = await resolveWorkspaceFlowProjectForSlot(
           workspaceDirectory,
           slot,
@@ -1414,6 +1462,7 @@ export function createGoogleFlowRuntimeProvider(
       const { model, aspect, duration, resolution, gflowMode, initialImage, endImage, referenceImages, maxCredits } = validateVideoRequest(request, true);
       await requireFfprobePath();
       const slot = await resolveProfileQueueKey(getGoogleFlowConfig());
+      const assertProductionAuth = snapshotProductionAuthGuard();
       const stagingId = randomUUID();
       const outFile = "output.mp4";
       return withGoogleFlowProfileSlot({
@@ -1426,6 +1475,8 @@ export function createGoogleFlowRuntimeProvider(
         if (!isGoogleFlowGenerationAuthorized()) {
           fail("Google Flow 自动生成当前已锁定，需先完成上游访问许可确认与 GF-2/GF-3 授权", 403);
         }
+        assertProductionAuth();
+        await assertProfileSlotUnchanged(slot);
         const projectResolution = await resolveWorkspaceFlowProjectForSlot(
           workspaceDirectory,
           slot,
@@ -1591,6 +1642,7 @@ export function createGoogleFlowRuntimeProvider(
       await requireFfprobePath();
       const config = getGoogleFlowConfig();
       const musicSlot = await resolveProfileQueueKey(config, { profile: config.musicProfile, home: config.musicHome });
+      const assertProductionAuth = snapshotProductionAuthGuard();
       const stagingId = randomUUID();
       const outFile = flowMusicOutFile;
       return withGoogleFlowProfileSlot({
@@ -1603,6 +1655,9 @@ export function createGoogleFlowRuntimeProvider(
         if (!isGoogleFlowMusicAuthorized()) {
           fail("Flow Music 自动生成当前已锁定，需先完成独立的音乐授权 (TOONFLOW_GFLOW_MUSIC_AUTHORIZED=1)", 403);
         }
+        assertProductionAuth();
+        const latestConfig = getGoogleFlowConfig();
+        await assertProfileSlotUnchanged(musicSlot, { profile: latestConfig.musicProfile, home: latestConfig.musicHome });
         const stagingDir = await ensureStagingDir(stagingId);
         onStaging?.(stagingId);
         // Persist the authorized budget and requested duration BEFORE any send,
