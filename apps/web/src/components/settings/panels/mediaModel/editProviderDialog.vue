@@ -12,6 +12,10 @@
     @closed="formApi = undefined">
     <div class="providerEditor">
       <messageMarkdown v-if="provider?.readme" class="providerReadme" :content="provider.readme" />
+      <googleFlowDiagnosticsPanel
+        v-if="provider?.id === 'googleFlow'"
+        :selectedVisibility="String(formApi?.getValue('browserVisibility') ?? formValues.browserVisibility ?? 'auto')" />
+      <googleFlowProjectPanel v-if="provider?.id === 'googleFlow'" />
       <form-create v-model="formValues" v-model:api="formApi" :rule="formRules" :option="formOptions" />
       <div class="modelHeader">
         <h4>模型配置 <el-text type="info">{{ models.length }}</el-text></h4>
@@ -73,6 +77,8 @@ import type { MediaProvider, MediaProviderModel } from "@toonflow/provider-web/t
 import { settings, saveSettings } from "@/stores/settings";
 import { invalidateNodeModels } from "@toonflow/nodes-scaffold/nodeAi";
 import providerTestPanel from "./providerTestPanel.vue";
+import googleFlowDiagnosticsPanel from "./googleFlowDiagnosticsPanel.vue";
+import googleFlowProjectPanel from "./googleFlowProjectPanel.vue";
 
 const { provider } = defineProps<{ provider?: MediaProvider }>();
 const modelEditorDialog = shallowRef<Component>();

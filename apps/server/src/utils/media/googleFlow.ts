@@ -1,3 +1,4 @@
+import { AsyncLocalStorage } from "node:async_hooks";
 import { createHash, randomUUID } from "node:crypto";
 import { homedir } from "node:os";
 import { basename, dirname, join, relative, resolve } from "node:path";
@@ -14,7 +15,15 @@ import { getStatus as getFfmpegStatus } from "@/utils/ffmpeg";
 import { detectMimeType } from "@/utils/media/priceReference";
 import { isWithin } from "@/utils/workspace/files";
 import { isEnabled as isMultiTenantEnabled } from "@/utils/multiTenant/mode";
-import { reserveProductionBudget } from "@/agent/runtime/productionAuth";
+import { currentContextProductionAuth, reserveImageBudget, reserveProductionBudget, type ProductionReservation } from "@/agent/runtime/productionAuth";
+import {
+  extractFlowProjectIdFromReply,
+  isFlowProjectUnavailableError,
+  markFlowProjectCreationStarted,
+  markFlowProjectCreationSucceeded,
+  markFlowProjectCreationUncertain,
+  resolveWorkspaceFlowProjectForSlot,
+} from "@/utils/media/googleFlowProjects";
 
 export const googleFlowProviderId = "googleFlow";
 const googleFlowVersion = "1.0.0";
@@ -164,25 +173,66 @@ const googleFlowModels: GoogleFlowModel[] = [
   },
 ];
 
+const browserVisibilityOptions = [
+  { label: "Automático (gflow por defecto)", value: "auto" },
+  { label: "Headless (no soportado en formas UI no medidas)", value: "headless" },
+  { label: "Visible (headed)", value: "headed" },
+];
+
 const googleFlowRules = [
   { type: "switch", field: "enabled", title: "启用本地 Google Flow", value: false },
   { type: "input", field: "profile", title: "gflow 账号配置（可选）", value: "" },
   { type: "input", field: "command", title: "gflow 可执行文件路径（可选）", value: "" },
+  {
+    type: "select",
+    field: "browserVisibility",
+    title: "Visibilidad del navegador (auto / headless / headed)",
+    value: "auto",
+    options: browserVisibilityOptions,
+  },
+  {
+    type: "input",
+    field: "browserWindowPosition",
+    title: "Posición de ventana headed (vacío = fuera de pantalla gflow, X,Y o chrome)",
+    value: "",
+    props: { placeholder: "Ej.: 0,0 · 1920,0 · chrome (vacío = -30000,-30000)" },
+  },
   { type: "input", field: "musicProfile", title: "Flow Music 配置文件（可选，独立）", value: "" },
   { type: "input", field: "musicCommand", title: "Flow Music 可执行文件路径（可选，独立）", value: "" },
   { type: "input", field: "musicHome", title: "Flow Music 主目录 GFLOW_CLI_HOME（可选，独立）", value: "" },
   { type: "switch", field: "musicAllowPublicClips", title: "允许 Flow Music 公开 URL 访问（仅所有者设置）", value: false },
 ];
 
+export type GoogleFlowBrowserVisibility = "auto" | "headless" | "headed";
+
 type GoogleFlowConfig = {
   enabled?: boolean;
   profile?: string;
   command?: string;
+  browserVisibility?: GoogleFlowBrowserVisibility;
+  browserWindowPosition?: string;
   musicProfile?: string;
   musicCommand?: string;
   musicHome?: string;
   musicAllowPublicClips?: boolean;
 };
+
+const browserWindowPositionPattern = /^-?\d+,-?\d+$/;
+
+export function normalizeBrowserVisibility(value: unknown): GoogleFlowBrowserVisibility {
+  const normalized = typeof value === "string" ? value.trim().toLowerCase() : "";
+  if (!normalized || normalized === "auto") return "auto";
+  if (normalized === "headless" || normalized === "headed") return normalized;
+  fail(`Visibilidad de navegador Google Flow inválida: ${String(value)} (usa auto, headless o headed)`);
+}
+
+export function normalizeBrowserWindowPosition(value: unknown): string {
+  const normalized = typeof value === "string" ? value.trim() : "";
+  if (!normalized) return "";
+  if (normalized.toLowerCase() === "chrome") return "chrome";
+  if (browserWindowPositionPattern.test(normalized)) return normalized;
+  fail(`Posición de ventana Google Flow inválida: ${normalized} (usa vacío, chrome o X,Y)`);
+}
 
 function fail(message: string, status = 400, code?: string): never {
   throw Object.assign(new Error(message), { status, ...(code ? { code } : {}) });
@@ -199,6 +249,8 @@ export function getGoogleFlowConfig(): GoogleFlowConfig {
     enabled: raw.enabled === true,
     profile: typeof raw.profile === "string" ? raw.profile.trim() : "",
     command: typeof raw.command === "string" ? raw.command.trim() : "",
+    browserVisibility: normalizeBrowserVisibility(raw.browserVisibility),
+    browserWindowPosition: normalizeBrowserWindowPosition(raw.browserWindowPosition),
     musicProfile: typeof raw.musicProfile === "string" ? raw.musicProfile.trim() : "",
     musicCommand: typeof raw.musicCommand === "string" ? raw.musicCommand.trim() : "",
     musicHome: typeof raw.musicHome === "string" ? raw.musicHome.trim() : "",
@@ -240,6 +292,8 @@ export function googleFlowProviderMetadata() {
       "- Image generation uses separate per-model daily quotas (`0 Flow credits under current image policy; daily image quota applies; remaining quota unknown`).",
       "- Video credit balance is read-only via `gflow_get_credits` (`--no-spend`).",
       "- Agent-facing MCP connections remain in `--no-spend` mode.",
+      "- Browser visibility defaults to `auto` (`GFLOW_CLI_BROWSER_VISIBILITY` left unset so `gflow` uses its own routing). Forcing `headless` on unmeasured Flow UI shapes (`nano3` at `16:9`, multi-ref `i2i`, `i2i` without `project`, capped `i2v`/`r2v`) is **unsupported by `gflow`** and does not bypass authentication, verification, or provider protections.",
+      "- Browser window position defaults to empty (leaves `GFLOW_CLI_BROWSER_WINDOW_POSITION` unset, so `gflow` applies its own `-30000,-30000` off-screen default). Off-screen placement is unmeasured on Linux/X11 and does not prevent Chrome taking keyboard focus on launch. Set `X,Y` (e.g. `0,0`) to position explicitly, or `chrome` for Chrome's own placement.",
       "- Flow Music (`flow-music`) uses its own authorization (`TOONFLOW_GFLOW_MUSIC_AUTHORIZED=1`), its own credit budget (5 credits/song), and requires explicit `allow_public_clips` approval because clips are reachable by public URL. Disabled by default.",
       "- Flow Music accounting is separate from media delivery: the balance is read and persisted BEFORE any spend (without it, generation is blocked), and a delivered composition with unknown charge stays `pending-reconciliation` (spent stays null, never 0). The owner may adopt such audio explicitly («Adoptar audio — cargo pendiente») and use it in production without regenerating; adoption does not reconcile the charge. Video credits (`gflow_get_credits`) and Flow Music credits are different balances and must never be conflated.",
     ].join("\n"),
@@ -631,7 +685,13 @@ async function stageInputImage(stagingDir: string, image: MediaInput, fileStem: 
   return target;
 }
 
-function buildMcpEnv(config: GoogleFlowConfig, stagingDir?: string, profile?: string, home?: string) {
+export function buildGflowMcpEnv(
+  config: GoogleFlowConfig,
+  stagingDir?: string,
+  profile?: string,
+  home?: string,
+  applyBrowserOptions = true,
+) {
   const env: Record<string, string> = {};
   if (process.env.PATH) env.PATH = process.env.PATH;
   if (process.env.HOME) env.HOME = process.env.HOME;
@@ -643,7 +703,182 @@ function buildMcpEnv(config: GoogleFlowConfig, stagingDir?: string, profile?: st
   if (effectiveProfile) env.GFLOW_CLI_PROFILE = effectiveProfile;
   if (home) env.GFLOW_CLI_HOME = home;
   if (stagingDir) env.GFLOW_CLI_OUTPUT_DIR = stagingDir;
+  if (applyBrowserOptions) {
+    if (config.browserVisibility === "headless" || config.browserVisibility === "headed") {
+      env.GFLOW_CLI_BROWSER_VISIBILITY = config.browserVisibility;
+    }
+    if (config.browserWindowPosition === "chrome") {
+      env.GFLOW_CLI_BROWSER_WINDOW_POSITION = "";
+    } else if (config.browserWindowPosition) {
+      env.GFLOW_CLI_BROWSER_WINDOW_POSITION = config.browserWindowPosition;
+    }
+  }
   return env;
+}
+
+// Bounded, self-cleaning FIFO async mutex keyed by canonical (home, profile).
+// Prevents overlapping subprocesses from contending on the same gflow ProfileLease
+// while keeping independent profiles (and Flow Music) fully concurrent.
+// Each held scope carries its own child FIFO queue in AsyncLocalStorage so:
+//   - sequential nested calls (e.g. generateAudio -> measureMusicDeltaCredits) never deadlock
+//   - concurrent nested sibling calls (Promise.all inside an active slot) still serialize FIFO
+const maxQueuedPerProfile = 32;
+type ProfileWaiter = {
+  signal?: AbortSignal;
+  canceled: boolean;
+  onAbort?: () => void;
+  start: () => void;
+};
+type ProfileQueueState = {
+  active: boolean;
+  waiters: ProfileWaiter[];
+};
+const profileQueues = new Map<string, ProfileQueueState>();
+const heldProfileSlots = new AsyncLocalStorage<Map<string, ProfileQueueState>>();
+
+function snapshotProductionAuthGuard() {
+  const initial = currentContextProductionAuth();
+  const hadActive = initial?.status === "active";
+  const initialId = initial?.id;
+  return () => {
+    if (!hadActive) return;
+    const current = currentContextProductionAuth();
+    if (!current || current.status !== "active" || current.id !== initialId) {
+      fail(
+        "La autorización de producción de Creative Studio fue revocada o reemplazada mientras la operación estaba en cola; no se envió.",
+        403,
+        "PRODUCTION_AUTH_REVOKED",
+      );
+    }
+  };
+}
+
+async function assertProfileSlotUnchanged(
+  expected: { key: string; home: string; profile: string },
+  options?: { profile?: string; home?: string },
+) {
+  const current = await resolveProfileQueueKey(getGoogleFlowConfig(), options);
+  if (current.key !== expected.key) {
+    fail(
+      `La configuración de perfil/home de Google Flow cambió mientras la operación estaba en cola (${expected.profile || "(defecto)"} @ ${expected.home} → ${current.profile || "(defecto)"} @ ${current.home}); no se envió.`,
+      409,
+      "FLOW_PROFILE_CHANGED_WHILE_QUEUED",
+    );
+  }
+}
+
+export async function resolveProfileQueueKey(
+  config: GoogleFlowConfig,
+  options?: { profile?: string; home?: string },
+): Promise<{ key: string; home: string; profile: string }> {
+  const rawHome = options?.home?.trim() || process.env.GFLOW_CLI_HOME?.trim() || defaultGflowHomeDir();
+  const canonicalHome = await realpath(rawHome).catch(() => resolve(rawHome));
+  const rawProfile = options?.profile?.trim()
+    || config.profile?.trim()
+    || process.env.GFLOW_CLI_PROFILE?.trim()
+    || (await readGflowDefaultProfile(canonicalHome))
+    || "";
+  const profile = rawProfile.trim().toLowerCase();
+  return { key: `${canonicalHome}::${profile}`, home: canonicalHome, profile };
+}
+
+export function getGoogleFlowQueueStats() {
+  return [...profileQueues.entries()].map(([key, state]) => ({
+    key,
+    active: state.active,
+    queued: state.waiters.length,
+  }));
+}
+
+export async function withGoogleFlowProfileSlot<T>(
+  options: {
+    key: string;
+    signal?: AbortSignal;
+    onQueued?: (position: number) => void | Promise<void>;
+    onExecuting?: () => void | Promise<void>;
+  },
+  run: () => Promise<T>,
+): Promise<T> {
+  options.signal?.throwIfAborted();
+  const held = heldProfileSlots.getStore();
+  const scopedState = held?.get(options.key);
+  const isTopLevel = !scopedState;
+  let state = scopedState ?? profileQueues.get(options.key);
+  if (!state) {
+    state = { active: false, waiters: [] };
+    if (isTopLevel) profileQueues.set(options.key, state);
+  }
+  const acquired = !state.active;
+  if (!acquired) {
+    if (state.waiters.length >= maxQueuedPerProfile) {
+      fail(`La cola local de Google Flow para este perfil alcanzó el máximo (${maxQueuedPerProfile}); reintenta más tarde.`, 429, "PROFILE_QUEUE_FULL");
+    }
+    const position = state.waiters.length + 1;
+    // Push waiter synchronously before awaiting onQueued so concurrent bursts
+    // cannot overshoot maxQueuedPerProfile during the microtask gap.
+    let resolveWait!: () => void;
+    let rejectWait!: (reason: unknown) => void;
+    const waitPromise = new Promise<void>((res, rej) => { resolveWait = res; rejectWait = rej; });
+    const waiter: ProfileWaiter = {
+      signal: options.signal,
+      canceled: false,
+      start: () => {
+        if (waiter.onAbort) options.signal?.removeEventListener("abort", waiter.onAbort);
+        resolveWait();
+      },
+    };
+    if (options.signal) {
+      if (options.signal.aborted) {
+        throw options.signal.reason instanceof Error ? options.signal.reason : new Error("Operación cancelada en cola");
+      }
+      waiter.onAbort = () => {
+        waiter.canceled = true;
+        const idx = state!.waiters.indexOf(waiter);
+        if (idx >= 0) state!.waiters.splice(idx, 1);
+        if (isTopLevel && !state!.active && !state!.waiters.length) profileQueues.delete(options.key);
+        rejectWait(options.signal?.reason instanceof Error ? options.signal.reason : new Error("Operación cancelada en cola"));
+      };
+      options.signal.addEventListener("abort", waiter.onAbort, { once: true });
+    }
+    state.waiters.push(waiter);
+    try {
+      await options.onQueued?.(position);
+    } catch (error) {
+      waiter.canceled = true;
+      const idx = state.waiters.indexOf(waiter);
+      if (idx >= 0) state.waiters.splice(idx, 1);
+      if (waiter.onAbort) options.signal?.removeEventListener("abort", waiter.onAbort);
+      if (isTopLevel && !state.active && !state.waiters.length) profileQueues.delete(options.key);
+      throw error;
+    }
+    await waitPromise;
+  } else {
+    state.active = true;
+  }
+
+  const nextHeld = new Map(held);
+  nextHeld.set(options.key, { active: false, waiters: [] });
+  try {
+    options.signal?.throwIfAborted();
+    await options.onExecuting?.();
+    return await heldProfileSlots.run(nextHeld, run);
+  } finally {
+    let next: ProfileWaiter | undefined;
+    while (state.waiters.length) {
+      const candidate = state.waiters.shift()!;
+      if (!candidate.canceled) {
+        next = candidate;
+        break;
+      }
+    }
+    if (next) {
+      state.active = true;
+      next.start();
+    } else {
+      state.active = false;
+      if (isTopLevel) profileQueues.delete(options.key);
+    }
+  }
 }
 
 const gflowGenerationTimeoutMs = 300_000;
@@ -653,45 +888,208 @@ async function withGflowMcp<T>(
   run: (callTool: (name: string, args: Record<string, unknown>) => Promise<Record<string, unknown>>) => Promise<T>,
 ): Promise<T> {
   const config = getGoogleFlowConfig();
-  const command = await resolveGflowCommand(options.command ? { ...config, command: options.command } : config);
-  const args = ["mcp", "run", ...(options.spend ? [] : ["--no-spend"])];
-  const { client, close } = await connectMcpServer({
-    name: "Toonflow Google Flow",
-    enabled: true,
-    transport: "stdio",
-    command,
-    args,
-    env: buildMcpEnv(config, options.stagingDir, options.profile, options.home),
-  });
-  const onAbort = () => { void close().catch(() => {}); };
-  options.signal?.addEventListener("abort", onAbort, { once: true });
-  const timeout = options.timeoutMs ?? (options.spend ? gflowGenerationTimeoutMs : undefined);
-  try {
-    return await run(async (name, toolArgs) => {
-      options.signal?.throwIfAborted();
-      const result = await client.callTool(
-        { name, arguments: toolArgs },
-        { signal: options.signal, ...(timeout ? { timeout } : {}) },
-      );
-      const structured = record(result.structuredContent);
-      const text = Array.isArray(result.content)
-        ? result.content.filter((item): item is { type: "text"; text: string } => item?.type === "text" && typeof item.text === "string").map(item => item.text).join("\n")
-        : "";
-      let parsedText: Record<string, unknown> = {};
-      if (!Object.keys(structured).length && text) {
-        try { parsedText = record(JSON.parse(text)); } catch { parsedText = {}; }
-      }
-      const payload = Object.keys(structured).length ? structured : parsedText;
-      if (result.isError) {
-        const message = typeof payload.error === "string" ? payload.error : text || `gflow tool ${name} failed`;
-        throw Object.assign(new Error(message), { status: 502, gflowPayload: payload });
-      }
-      return Object.keys(payload).length ? payload : { text };
+  const isMusicInvocation = Boolean(
+    (options.home && options.home === config.musicHome)
+    || (options.profile && options.profile === config.musicProfile)
+    || (options.command && options.command === config.musicCommand),
+  );
+  const effectiveProfile = options.profile ?? (isMusicInvocation ? config.musicProfile : config.profile);
+  const effectiveHome = options.home ?? (isMusicInvocation ? config.musicHome : undefined);
+  const slot = await resolveProfileQueueKey(config, { profile: effectiveProfile, home: effectiveHome });
+  return withGoogleFlowProfileSlot({ key: slot.key, signal: options.signal }, async () => {
+    const command = await resolveGflowCommand(options.command ? { ...config, command: options.command } : config);
+    const args = ["mcp", "run", ...(options.spend ? [] : ["--no-spend"])];
+    const { client, close } = await connectMcpServer({
+      name: "Toonflow Google Flow",
+      enabled: true,
+      transport: "stdio",
+      command,
+      args,
+      env: buildGflowMcpEnv(config, options.stagingDir, options.profile, options.home, !isMusicInvocation),
     });
-  } finally {
-    options.signal?.removeEventListener("abort", onAbort);
-    await close().catch(() => {});
+    const onAbort = () => { void close().catch(() => {}); };
+    options.signal?.addEventListener("abort", onAbort, { once: true });
+    const timeout = options.timeoutMs ?? (options.spend ? gflowGenerationTimeoutMs : undefined);
+    try {
+      return await run(async (name, toolArgs) => {
+        options.signal?.throwIfAborted();
+        const result = await client.callTool(
+          { name, arguments: toolArgs },
+          { signal: options.signal, ...(timeout ? { timeout } : {}) },
+        );
+        const structured = record(result.structuredContent);
+        const text = Array.isArray(result.content)
+          ? result.content.filter((item): item is { type: "text"; text: string } => item?.type === "text" && typeof item.text === "string").map(item => item.text).join("\n")
+          : "";
+        let parsedText: Record<string, unknown> = {};
+        if (!Object.keys(structured).length && text) {
+          try { parsedText = record(JSON.parse(text)); } catch { parsedText = {}; }
+        }
+        const payload = Object.keys(structured).length ? structured : parsedText;
+        if (result.isError) {
+          const message = typeof payload.error === "string" ? payload.error : text || `gflow tool ${name} failed`;
+          throw Object.assign(new Error(message), { status: 502, gflowPayload: payload });
+        }
+        return Object.keys(payload).length ? payload : { text };
+      });
+    } finally {
+      options.signal?.removeEventListener("abort", onAbort);
+      await close().catch(() => {});
+    }
+  });
+}
+
+async function probeGflowVersion(commandPath: string | null): Promise<string | null> {
+  if (!commandPath) return null;
+  try {
+    const proc = Bun.spawn([commandPath, "--version"], {
+      stdout: "pipe",
+      stderr: "pipe",
+      windowsHide: true,
+      env: {
+        ...(process.env.PATH ? { PATH: process.env.PATH } : {}),
+        ...(process.env.HOME ? { HOME: process.env.HOME } : {}),
+      },
+    });
+    const timer = setTimeout(() => { proc.kill("SIGKILL"); }, 5_000);
+    try {
+      const [stdout, exitCode] = await Promise.all([new Response(proc.stdout).text(), proc.exited]);
+      if (exitCode !== 0) return null;
+      const line = stdout.trim().split(/\r?\n/)[0]?.trim();
+      return line || null;
+    } finally {
+      clearTimeout(timer);
+    }
+  } catch {
+    return null;
   }
+}
+
+async function readGflowDefaultProfile(homeDir: string): Promise<string | null> {
+  try {
+    const raw = await readFile(join(homeDir, "config.toml"), "utf8");
+    const match = /^\s*default_profile\s*=\s*"([^"]+)"\s*$/m.exec(raw);
+    return match?.[1] ?? null;
+  } catch {
+    return null;
+  }
+}
+
+function defaultGflowHomeDir(): string {
+  if (process.platform === "win32") return join(process.env.LOCALAPPDATA ?? join(homedir(), "AppData", "Local"), "gflow-cli");
+  if (process.platform === "darwin") return join(homedir(), "Library", "Application Support", "gflow-cli");
+  return join(process.env.XDG_DATA_HOME ?? join(homedir(), ".local", "share"), "gflow-cli");
+}
+
+export async function getGoogleFlowRuntimeDiagnostics() {
+  assertLocalReadOnlyAccess();
+  const config = getGoogleFlowConfig();
+  let commandResolved: string | null = null;
+  let commandSource: "config" | "path" | "default" | "missing" = "missing";
+  try {
+    if (config.command) {
+      commandResolved = await resolveGflowCommand(config);
+      commandSource = "config";
+    } else {
+      const pathHit = Bun.which("gflow");
+      commandResolved = await resolveGflowCommand(config);
+      commandSource = pathHit ? "path" : "default";
+    }
+  } catch {
+    commandResolved = null;
+    commandSource = "missing";
+  }
+  const gflowVersion = await probeGflowVersion(commandResolved);
+  const effectiveHome = process.env.GFLOW_CLI_HOME?.trim() || defaultGflowHomeDir();
+  const homeSource = process.env.GFLOW_CLI_HOME?.trim() ? "env" : "gflow-default";
+  const tomlProfile = await readGflowDefaultProfile(effectiveHome);
+  const effectiveProfile = config.profile || process.env.GFLOW_CLI_PROFILE?.trim() || tomlProfile || "";
+  const profileSource = config.profile ? "config"
+    : process.env.GFLOW_CLI_PROFILE?.trim() ? "env"
+      : tomlProfile ? "config.toml" : "unset";
+  const browserVisibility = config.browserVisibility === "headless" || config.browserVisibility === "headed"
+    ? config.browserVisibility
+    : (process.env.GFLOW_CLI_BROWSER_VISIBILITY?.trim() || "auto");
+  const browserVisibilitySource = config.browserVisibility === "headless" || config.browserVisibility === "headed"
+    ? "config"
+    : process.env.GFLOW_CLI_BROWSER_VISIBILITY?.trim() ? "env" : "gflow-default";
+  const browserWindowPosition = config.browserWindowPosition === "chrome"
+    ? "chrome"
+    : config.browserWindowPosition
+      ? config.browserWindowPosition
+      : process.env.GFLOW_CLI_BROWSER_WINDOW_POSITION !== undefined
+        ? (process.env.GFLOW_CLI_BROWSER_WINDOW_POSITION || "chrome")
+        : "-30000,-30000";
+  const browserWindowPositionSource = config.browserWindowPosition
+    ? "config"
+    : process.env.GFLOW_CLI_BROWSER_WINDOW_POSITION !== undefined ? "env" : "gflow-default";
+  const transport = process.env.GFLOW_CLI_TRANSPORT?.trim() || "direct_http";
+  const transportSource = process.env.GFLOW_CLI_TRANSPORT?.trim() ? "env" : "gflow-default";
+
+  let musicCommandResolved: string | null = null;
+  if (config.musicCommand) {
+    try {
+      musicCommandResolved = await resolveGflowCommand({ ...config, command: config.musicCommand });
+    } catch {
+      musicCommandResolved = null;
+    }
+  }
+  const musicVersion = await probeGflowVersion(musicCommandResolved);
+  const warnings: string[] = [];
+  if (browserVisibility === "headless") {
+    warnings.push("Headless forzado: gflow marca como no soportadas las formas de UI no medidas (p. ej. nano3 16:9, i2i multi-referencia o sin project, i2v/r2v con límite de créditos). Los fallos o rechazos WAF en esas formas reflejan un límite de gflow, no un fallo de ToonFlow; no evita autenticación ni verificaciones.");
+  }
+  if (process.platform === "linux" && browserWindowPosition === "-30000,-30000") {
+    warnings.push("Posición fuera de pantalla (-30000,-30000) no medida ni confirmada en Linux/X11; algunos gestores de ventanas la reubican en pantalla y Chrome sigue tomando foco de teclado al abrirse. La investigación de experiencia en X11 sigue abierta.");
+  }
+  if (config.musicCommand && !musicCommandResolved) {
+    warnings.push("Flow Music tiene configurado un ejecutable no válido o inaccesible.");
+  }
+
+  return {
+    enabled: isGoogleFlowEnabled(),
+    generationAuthorized: isGoogleFlowGenerationAuthorized(),
+    commandConfigured: config.command || "",
+    profileConfigured: config.profile || "",
+    browserVisibilityConfigured: config.browserVisibility || "auto",
+    browserWindowPositionConfigured: config.browserWindowPosition || "",
+    commandResolved,
+    commandSource,
+    gflowVersion,
+    effectiveHome,
+    homeSource,
+    effectiveProfile: effectiveProfile || null,
+    profileSource,
+    browserVisibility,
+    browserVisibilitySource,
+    browserWindowPosition,
+    browserWindowPositionSource,
+    transport,
+    transportSource,
+    displaySession: {
+      platform: process.platform,
+      xdgSessionType: process.env.XDG_SESSION_TYPE || null,
+      hasDisplay: Boolean(process.env.DISPLAY),
+      hasWaylandDisplay: Boolean(process.env.WAYLAND_DISPLAY),
+    },
+    flowMusic: {
+      commandConfigured: config.musicCommand || "",
+      commandResolved: musicCommandResolved,
+      gflowVersion: musicVersion,
+      home: config.musicHome || null,
+      profile: config.musicProfile || null,
+      allowPublicClips: config.musicAllowPublicClips === true,
+      authorized: isGoogleFlowMusicAuthorized(),
+    },
+    warnings,
+  };
+}
+
+export async function listGoogleFlowRemoteProjects(profile?: string, signal?: AbortSignal) {
+  assertLocalReadOnlyAccess();
+  return withGflowMcp({ spend: false, signal, ...(profile ? { profile } : {}) }, async callTool => (
+    callTool("gflow_list_projects", { ...(profile ? { profile } : {}), limit: 100, offset: 0 })
+  ));
 }
 
 export async function inspectGoogleFlowReadOnly(signal?: AbortSignal) {
@@ -841,6 +1239,7 @@ export function createGoogleFlowRuntimeProvider(
   signal?: AbortSignal,
   saveTaskData?: (data: ProviderTaskData) => Promise<void>,
   onStaging?: (stagingId: string) => void,
+  workspaceDirectory?: string,
 ) {
   const sourceRevision = createHash("sha256").update(JSON.stringify({ id: googleFlowProviderId, version: googleFlowVersion, models: googleFlowModels })).digest("hex");
   const config = getGoogleFlowConfig() as Record<string, unknown>;
@@ -934,51 +1333,126 @@ export function createGoogleFlowRuntimeProvider(
         fail("Google Flow 自动生成当前已锁定，需先完成上游访问许可确认与 GF-2 授权", 403);
       }
       const { model, aspect, referenceImages } = validateImageRequest(request);
+      const slot = await resolveProfileQueueKey(getGoogleFlowConfig());
+      const assertProductionAuth = snapshotProductionAuthGuard();
       const stagingId = randomUUID();
-      const stagingDir = await ensureStagingDir(stagingId);
-      onStaging?.(stagingId);
       const outFile = "output.png";
-      await saveTaskData?.({ stage: "submitting", stagingId, outFile, model, aspect, refCount: referenceImages.length });
-      let generated = false;
-      try {
-        const stagedRefs = await Promise.all(
-          referenceImages.map((image, index) => stageInputImage(stagingDir, image, `ref_${String(index + 1).padStart(2, "0")}`)),
+      return withGoogleFlowProfileSlot({
+        key: slot.key,
+        signal,
+        onQueued: position => saveTaskData?.({ stage: "queued", mediaType: "image", stagingId, outFile, model, aspect, refCount: referenceImages.length, queuePosition: position, profile: slot.profile, home: slot.home }),
+      }, async () => {
+        signal?.throwIfAborted();
+        if (!isGoogleFlowEnabled()) fail("Google Flow (Local) 尚未启用或当前环境不支持", 403);
+        if (!isGoogleFlowGenerationAuthorized()) {
+          fail("Google Flow 自动生成当前已锁定，需先完成上游访问许可确认与 GF-2 授权", 403);
+        }
+        assertProductionAuth();
+        await assertProfileSlotUnchanged(slot);
+        const projectResolution = await resolveWorkspaceFlowProjectForSlot(
+          workspaceDirectory,
+          slot,
+          typeof request.other?.project === "string" ? request.other.project : undefined,
         );
-        await withGflowMcp({ spend: true, stagingDir, signal }, async callTool => {
-          const reply = await callTool("gflow_generate_image", {
-            prompt: request.prompt,
+        const reservation: ProductionReservation | null = await reserveImageBudget();
+        const stagingDir = await ensureStagingDir(stagingId);
+        onStaging?.(stagingId);
+        if (projectResolution.kind === "create" && workspaceDirectory) {
+          await markFlowProjectCreationStarted(workspaceDirectory, slot, projectResolution.projectName);
+        }
+        let effectiveProjectId = projectResolution.kind === "reuse" ? projectResolution.projectId : undefined;
+        await saveTaskData?.({
+          stage: "submitting",
+          stagingId,
+          outFile,
+          model,
+          aspect,
+          refCount: referenceImages.length,
+          ...(effectiveProjectId ? { flowProjectId: effectiveProjectId } : {}),
+          profile: slot.profile,
+          home: slot.home,
+        });
+        let generated = false;
+        let submitted = false;
+        let recoveredMediaId: string | undefined;
+        try {
+          const stagedRefs = await Promise.all(
+            referenceImages.map((image, index) => stageInputImage(stagingDir, image, `ref_${String(index + 1).padStart(2, "0")}`)),
+          );
+          submitted = true;
+          await withGflowMcp({ spend: true, stagingDir, signal }, async callTool => {
+            const reply = await callTool("gflow_generate_image", {
+              prompt: request.prompt,
+              model,
+              aspect,
+              count: 1,
+              out_file: outFile,
+              wait: true,
+              ...(projectResolution.kind === "reuse" ? { project: projectResolution.projectId } : {}),
+              ...(projectResolution.kind === "create" ? { project_name: projectResolution.projectName } : {}),
+              ...(stagedRefs.length ? { reference_images: stagedRefs } : {}),
+            });
+            const createdProjectId = extractFlowProjectIdFromReply(reply);
+            if (createdProjectId) {
+              effectiveProjectId = createdProjectId;
+              if (projectResolution.kind === "create" && workspaceDirectory) {
+                await markFlowProjectCreationSucceeded(workspaceDirectory, slot, createdProjectId, projectResolution.projectName);
+              }
+            }
+            const mediaId = typeof reply.flow_media_id === "string" ? reply.flow_media_id
+              : typeof reply.media_id === "string" ? reply.media_id : undefined;
+            if (mediaId) recoveredMediaId = mediaId;
+            const files = Array.isArray(reply.files) ? reply.files.filter((item): item is string => typeof item === "string") : [];
+            const candidatePath = files[0] ? (relative(stagingDir, resolve(stagingDir, files[0])).startsWith("..") ? outFile : files[0]) : outFile;
+            if (candidatePath !== outFile) {
+              const asset = await readStagedImage(stagingDir, candidatePath);
+              if (asset) {
+                await writeAtomic(join(stagingDir, outFile), asset.data);
+                generated = true;
+                return;
+              }
+            }
+            const direct = await readStagedImage(stagingDir, outFile);
+            if (!direct) fail("Google Flow 未生成有效的本地图片文件", 502);
+            generated = true;
+          });
+          if (projectResolution.kind === "create" && workspaceDirectory && !effectiveProjectId) {
+            await markFlowProjectCreationUncertain(workspaceDirectory, slot, projectResolution.projectName, "gflow no devolvió project_id tras la creación");
+          }
+          const asset = await readStagedImage(stagingDir, outFile);
+          if (!asset) fail("Google Flow 暂存图片校验失败", 502);
+          await saveTaskData?.({
+            stage: "staged",
+            stagingId,
+            outFile,
             model,
             aspect,
-            count: 1,
-            out_file: outFile,
-            wait: true,
-            ...(stagedRefs.length ? { reference_images: stagedRefs } : {}),
+            ...(effectiveProjectId ? { flowProjectId: effectiveProjectId } : {}),
+            ...(recoveredMediaId ? { mediaId: recoveredMediaId } : {}),
+            profile: slot.profile,
+            home: slot.home,
           });
-          const files = Array.isArray(reply.files) ? reply.files.filter((item): item is string => typeof item === "string") : [];
-          const candidatePath = files[0] ? (relative(stagingDir, resolve(stagingDir, files[0])).startsWith("..") ? outFile : files[0]) : outFile;
-          if (candidatePath !== outFile) {
-            const asset = await readStagedImage(stagingDir, candidatePath);
-            if (asset) {
-              await writeAtomic(join(stagingDir, outFile), asset.data);
-              generated = true;
-              return;
-            }
+          return [asset];
+        } catch (error) {
+          if (reservation && !submitted) await reservation.release().catch(() => undefined);
+          if (projectResolution.kind === "create" && workspaceDirectory && submitted && !effectiveProjectId) {
+            await markFlowProjectCreationUncertain(workspaceDirectory, slot, projectResolution.projectName, error).catch(() => undefined);
           }
-          const direct = await readStagedImage(stagingDir, outFile);
-          if (!direct) fail("Google Flow 未生成有效的本地图片文件", 502);
-          generated = true;
-        });
-        const asset = await readStagedImage(stagingDir, outFile);
-        if (!asset) fail("Google Flow 暂存图片校验失败", 502);
-        await saveTaskData?.({ stage: "staged", stagingId, outFile, model, aspect });
-        return [asset];
-      } catch (error) {
-        if (!generated) {
-          const existing = await readStagedImage(stagingDir, outFile).catch(() => null);
-          if (!existing) await rm(stagingDir, { recursive: true, force: true }).catch(() => {});
+          if (!generated) {
+            const existing = await readStagedImage(stagingDir, outFile).catch(() => null);
+            if (!existing) await rm(stagingDir, { recursive: true, force: true }).catch(() => {});
+          }
+          if (projectResolution.kind === "reuse" && isFlowProjectUnavailableError(error)) {
+            fail(
+              `El proyecto Flow vinculado (${projectResolution.projectId}) no existe o es inaccesible. `
+              + "No se creó ningún proyecto sustituto automáticamente. Revincula un proyecto existente o cambia al modo «auto»/«independent».",
+              409,
+              "FLOW_PROJECT_UNAVAILABLE",
+            );
+          }
+          throw error;
         }
-        throw error;
-      }
+      });
     },
     generateVideo: async (request: VideoRequest): Promise<MediaAsset[]> => {
       if (!isGoogleFlowEnabled()) fail("Google Flow (Local) 尚未启用或当前环境不支持", 403);
@@ -987,79 +1461,177 @@ export function createGoogleFlowRuntimeProvider(
       }
       const { model, aspect, duration, resolution, gflowMode, initialImage, endImage, referenceImages, maxCredits } = validateVideoRequest(request, true);
       await requireFfprobePath();
-      // Creative Studio (paso 2): reserva del conteo de clips contra la
-      // autorización de producción antes de preparar/enviar nada. Los
-      // créditos de vídeo no tienen estimación medida previa al envío en
-      // esta ruta (el tope por operación maxCredits ya rige); por eso aquí
-      // solo se reserva el conteo, nunca un importe inventado.
-      await reserveProductionBudget({ videoClips: 1 });
+      const slot = await resolveProfileQueueKey(getGoogleFlowConfig());
+      const assertProductionAuth = snapshotProductionAuthGuard();
       const stagingId = randomUUID();
-      const stagingDir = await ensureStagingDir(stagingId);
-      onStaging?.(stagingId);
       const outFile = "output.mp4";
-      await saveTaskData?.({ stage: "submitting", mediaType: "video", stagingId, outFile, model, aspect, gflowMode });
-      let generated = false;
-      let recoveredMediaId: string | undefined;
-      try {
-        const initialFramePath = initialImage ? await stageInputImage(stagingDir, initialImage, "initial_frame") : undefined;
-        const endFramePath = endImage ? await stageInputImage(stagingDir, endImage, "end_frame") : undefined;
-        const stagedRefs = await Promise.all(
-          referenceImages.map((image, index) => stageInputImage(stagingDir, image, `ref_${String(index + 1).padStart(2, "0")}`)),
+      return withGoogleFlowProfileSlot({
+        key: slot.key,
+        signal,
+        onQueued: position => saveTaskData?.({ stage: "queued", mediaType: "video", stagingId, outFile, model, aspect, gflowMode, queuePosition: position, profile: slot.profile, home: slot.home }),
+      }, async () => {
+        signal?.throwIfAborted();
+        if (!isGoogleFlowEnabled()) fail("Google Flow (Local) 尚未启用或当前环境不支持", 403);
+        if (!isGoogleFlowGenerationAuthorized()) {
+          fail("Google Flow 自动生成当前已锁定，需先完成上游访问许可确认与 GF-2/GF-3 授权", 403);
+        }
+        assertProductionAuth();
+        await assertProfileSlotUnchanged(slot);
+        const projectResolution = await resolveWorkspaceFlowProjectForSlot(
+          workspaceDirectory,
+          slot,
+          typeof request.other?.project === "string" ? request.other.project : undefined,
         );
-        await withGflowMcp({ spend: true, stagingDir, signal }, async callTool => {
-          const reply = await callTool("gflow_generate_video", {
-            prompt: request.prompt,
-            mode: gflowMode,
+        // Creative Studio (paso 2): reserva del conteo de clips contra la
+        // autorización de producción tras adquirir el turno del perfil y
+        // revalidar autorización, antes de preparar o enviar nada.
+        const reservation: ProductionReservation | null = await reserveProductionBudget({ videoClips: 1 });
+        const stagingDir = await ensureStagingDir(stagingId);
+        onStaging?.(stagingId);
+        if (projectResolution.kind === "create" && workspaceDirectory) {
+          await markFlowProjectCreationStarted(workspaceDirectory, slot, projectResolution.projectName);
+        }
+        let effectiveProjectId = projectResolution.kind === "reuse" ? projectResolution.projectId : undefined;
+        await saveTaskData?.({
+          stage: "submitting",
+          mediaType: "video",
+          stagingId,
+          outFile,
+          model,
+          aspect,
+          gflowMode,
+          ...(effectiveProjectId ? { flowProjectId: effectiveProjectId } : {}),
+          profile: slot.profile,
+          home: slot.home,
+        });
+        let generated = false;
+        let submitted = false;
+        let recoveredMediaId: string | undefined;
+        try {
+          const initialFramePath = initialImage ? await stageInputImage(stagingDir, initialImage, "initial_frame") : undefined;
+          const endFramePath = endImage ? await stageInputImage(stagingDir, endImage, "end_frame") : undefined;
+          const stagedRefs = await Promise.all(
+            referenceImages.map((image, index) => stageInputImage(stagingDir, image, `ref_${String(index + 1).padStart(2, "0")}`)),
+          );
+          submitted = true;
+          await withGflowMcp({ spend: true, stagingDir, signal }, async callTool => {
+            const reply = await callTool("gflow_generate_video", {
+              prompt: request.prompt,
+              mode: gflowMode,
+              model,
+              aspect,
+              count: 1,
+              max_credits: maxCredits,
+              out_file: outFile,
+              wait: true,
+              ...(projectResolution.kind === "reuse" ? { project: projectResolution.projectId } : {}),
+              ...(projectResolution.kind === "create" ? { project_name: projectResolution.projectName } : {}),
+              ...(duration !== undefined ? { duration } : {}),
+              ...(resolution !== undefined ? { resolution } : {}),
+              ...(initialFramePath ? { initial_frame: initialFramePath } : {}),
+              ...(endFramePath ? { end_frame: endFramePath } : {}),
+              ...(stagedRefs.length ? { reference_images: stagedRefs } : {}),
+            });
+            const createdProjectId = extractFlowProjectIdFromReply(reply);
+            if (createdProjectId) {
+              effectiveProjectId = createdProjectId;
+              if (projectResolution.kind === "create" && workspaceDirectory) {
+                await markFlowProjectCreationSucceeded(workspaceDirectory, slot, createdProjectId, projectResolution.projectName);
+              }
+            }
+            const mediaId = typeof reply.flow_media_id === "string" ? reply.flow_media_id
+              : typeof reply.media_id === "string" ? reply.media_id : undefined;
+            if (mediaId) {
+              recoveredMediaId = mediaId;
+              await saveTaskData?.({
+                stage: "generated",
+                mediaType: "video",
+                stagingId,
+                outFile,
+                model,
+                aspect,
+                mediaId,
+                ...(effectiveProjectId ? { flowProjectId: effectiveProjectId } : {}),
+                profile: slot.profile,
+                home: slot.home,
+              });
+            }
+            const files = Array.isArray(reply.files) ? reply.files.filter((item): item is string => typeof item === "string") : [];
+            const candidatePath = files[0] ? (relative(stagingDir, resolve(stagingDir, files[0])).startsWith("..") ? outFile : files[0]) : outFile;
+            if (candidatePath !== outFile) {
+              const asset = await readStagedVideo(stagingDir, candidatePath, signal);
+              if (asset) {
+                await writeAtomic(join(stagingDir, outFile), asset.data);
+                generated = true;
+                return;
+              }
+            }
+            const direct = await readStagedVideo(stagingDir, outFile, signal);
+            if (!direct) fail("Google Flow 未生成有效的本地视频文件", 502);
+            generated = true;
+          });
+          if (projectResolution.kind === "create" && workspaceDirectory && !effectiveProjectId) {
+            await markFlowProjectCreationUncertain(workspaceDirectory, slot, projectResolution.projectName, "gflow no devolvió project_id tras la creación");
+          }
+          const asset = await readStagedVideo(stagingDir, outFile, signal);
+          if (!asset) fail("Google Flow 暂存视频校验失败", 502);
+          await saveTaskData?.({
+            stage: "staged",
+            mediaType: "video",
+            stagingId,
+            outFile,
             model,
             aspect,
-            count: 1,
-            max_credits: maxCredits,
-            out_file: outFile,
-            wait: true,
-            ...(duration !== undefined ? { duration } : {}),
-            ...(resolution !== undefined ? { resolution } : {}),
-            ...(initialFramePath ? { initial_frame: initialFramePath } : {}),
-            ...(endFramePath ? { end_frame: endFramePath } : {}),
-            ...(stagedRefs.length ? { reference_images: stagedRefs } : {}),
+            ...(effectiveProjectId ? { flowProjectId: effectiveProjectId } : {}),
+            ...(recoveredMediaId ? { mediaId: recoveredMediaId } : {}),
+            profile: slot.profile,
+            home: slot.home,
           });
-          const mediaId = typeof reply.flow_media_id === "string" ? reply.flow_media_id
-            : typeof reply.media_id === "string" ? reply.media_id : undefined;
-          if (mediaId) {
-            recoveredMediaId = mediaId;
-            await saveTaskData?.({ stage: "generated", mediaType: "video", stagingId, outFile, model, aspect, mediaId });
-          }
-          const files = Array.isArray(reply.files) ? reply.files.filter((item): item is string => typeof item === "string") : [];
-          const candidatePath = files[0] ? (relative(stagingDir, resolve(stagingDir, files[0])).startsWith("..") ? outFile : files[0]) : outFile;
-          if (candidatePath !== outFile) {
-            const asset = await readStagedVideo(stagingDir, candidatePath, signal);
-            if (asset) {
-              await writeAtomic(join(stagingDir, outFile), asset.data);
-              generated = true;
-              return;
+          return [asset];
+        } catch (error) {
+          if (reservation && !submitted) await reservation.release().catch(() => undefined);
+          const payload = record((error as { gflowPayload?: unknown } | null)?.gflowPayload);
+          const errProjectId = extractFlowProjectIdFromReply(payload);
+          if (errProjectId && !effectiveProjectId) {
+            effectiveProjectId = errProjectId;
+            if (projectResolution.kind === "create" && workspaceDirectory) {
+              await markFlowProjectCreationSucceeded(workspaceDirectory, slot, errProjectId, projectResolution.projectName).catch(() => undefined);
             }
+          } else if (projectResolution.kind === "create" && workspaceDirectory && submitted && !effectiveProjectId) {
+            await markFlowProjectCreationUncertain(workspaceDirectory, slot, projectResolution.projectName, error).catch(() => undefined);
           }
-          const direct = await readStagedVideo(stagingDir, outFile, signal);
-          if (!direct) fail("Google Flow 未生成有效的本地视频文件", 502);
-          generated = true;
-        });
-        const asset = await readStagedVideo(stagingDir, outFile, signal);
-        if (!asset) fail("Google Flow 暂存视频校验失败", 502);
-        await saveTaskData?.({ stage: "staged", mediaType: "video", stagingId, outFile, model, aspect });
-        return [asset];
-      } catch (error) {
-        const payload = record((error as { gflowPayload?: unknown } | null)?.gflowPayload);
-        const errMediaId = typeof payload.flow_media_id === "string" ? payload.flow_media_id
-          : typeof payload.media_id === "string" ? payload.media_id : undefined;
-        if (errMediaId && errMediaId !== recoveredMediaId) {
-          recoveredMediaId = errMediaId;
-          await saveTaskData?.({ stage: "generated", mediaType: "video", stagingId, outFile, model, aspect, mediaId: errMediaId }).catch(() => {});
+          const errMediaId = typeof payload.flow_media_id === "string" ? payload.flow_media_id
+            : typeof payload.media_id === "string" ? payload.media_id : undefined;
+          if (errMediaId && errMediaId !== recoveredMediaId) {
+            recoveredMediaId = errMediaId;
+            await saveTaskData?.({
+              stage: "generated",
+              mediaType: "video",
+              stagingId,
+              outFile,
+              model,
+              aspect,
+              mediaId: errMediaId,
+              ...(effectiveProjectId ? { flowProjectId: effectiveProjectId } : {}),
+              profile: slot.profile,
+              home: slot.home,
+            }).catch(() => {});
+          }
+          if (!generated && !recoveredMediaId) {
+            const existing = await readStagedVideo(stagingDir, outFile, signal).catch(() => null);
+            if (!existing) await rm(stagingDir, { recursive: true, force: true }).catch(() => {});
+          }
+          if (projectResolution.kind === "reuse" && isFlowProjectUnavailableError(error)) {
+            fail(
+              `El proyecto Flow vinculado (${projectResolution.projectId}) no existe o es inaccesible. `
+              + "No se creó ningún proyecto sustituto automáticamente. Revincula un proyecto existente o cambia al modo «auto»/«independent».",
+              409,
+              "FLOW_PROJECT_UNAVAILABLE",
+            );
+          }
+          throw error;
         }
-        if (!generated && !recoveredMediaId) {
-          const existing = await readStagedVideo(stagingDir, outFile, signal).catch(() => null);
-          if (!existing) await rm(stagingDir, { recursive: true, force: true }).catch(() => {});
-        }
-        throw error;
-      }
+      });
     },
     generateAudio: async (request: AudioRequest): Promise<MediaAsset[]> => {
       if (!isGoogleFlowEnabled()) fail("Google Flow (Local) 尚未启用或当前环境不支持", 403);
@@ -1069,13 +1641,28 @@ export function createGoogleFlowRuntimeProvider(
       const { model, prompt, seconds, musicMaxCredits, allowPublicClips } = validateMusicRequest(request);
       await requireFfprobePath();
       const config = getGoogleFlowConfig();
+      const musicSlot = await resolveProfileQueueKey(config, { profile: config.musicProfile, home: config.musicHome });
+      const assertProductionAuth = snapshotProductionAuthGuard();
       const stagingId = randomUUID();
-      const stagingDir = await ensureStagingDir(stagingId);
-      onStaging?.(stagingId);
       const outFile = flowMusicOutFile;
-      // Persist the authorized budget and requested duration BEFORE any send,
-      // so recovery validates against the originals, never the manifest itself.
-      await saveTaskData?.({ stage: "submitting", mediaType: "audio", stagingId, outFile, model, seconds, musicMaxCredits });
+      return withGoogleFlowProfileSlot({
+        key: musicSlot.key,
+        signal,
+        onQueued: position => saveTaskData?.({ stage: "queued", mediaType: "audio", stagingId, outFile, model, seconds, musicMaxCredits, queuePosition: position, profile: musicSlot.profile, home: musicSlot.home }),
+      }, async () => {
+        signal?.throwIfAborted();
+        if (!isGoogleFlowEnabled()) fail("Google Flow (Local) 尚未启用或当前环境不支持", 403);
+        if (!isGoogleFlowMusicAuthorized()) {
+          fail("Flow Music 自动生成当前已锁定，需先完成独立的音乐授权 (TOONFLOW_GFLOW_MUSIC_AUTHORIZED=1)", 403);
+        }
+        assertProductionAuth();
+        const latestConfig = getGoogleFlowConfig();
+        await assertProfileSlotUnchanged(musicSlot, { profile: latestConfig.musicProfile, home: latestConfig.musicHome });
+        const stagingDir = await ensureStagingDir(stagingId);
+        onStaging?.(stagingId);
+        // Persist the authorized budget and requested duration BEFORE any send,
+        // so recovery validates against the originals, never the manifest itself.
+        await saveTaskData?.({ stage: "submitting", mediaType: "audio", stagingId, outFile, model, seconds, musicMaxCredits, profile: musicSlot.profile, home: musicSlot.home });
       // ACT (GF-MUS-4b §B): la evidencia contable necesaria para recuperar una
       // operación facturable jamás se silencia: si no puede persistirse tras
       // el envío, el error se hace visible conservando stagingId para la
@@ -1087,9 +1674,10 @@ export function createGoogleFlowRuntimeProvider(
           fail(`No se pudo persistir la evidencia contable (staging ${stagingId}); el resultado se conserva en staging y la tarea es recuperable, pero la evidencia no debe perderse: ${cause instanceof Error ? cause.message : String(cause)}`, 502);
         }
       };
-      let generated = false;
-      let submitted = false;
-      try {
+        let generated = false;
+        let submitted = false;
+        let musicReservation: ProductionReservation | null = null;
+        try {
         const planText = [
           `out = "sounds"`,
           ``,
@@ -1144,7 +1732,7 @@ export function createGoogleFlowRuntimeProvider(
         // Creative Studio (paso 2): reserva de la generación y sus créditos
         // fijos medidos (dry-run) antes del envío; sin saldo previo leído no
         // se llega aquí (preflight GF-MUS-4b intacto).
-        await reserveProductionBudget({ musicGenerations: 1, creditsMusic: expectedCost });
+        musicReservation = await reserveProductionBudget({ musicGenerations: 1, creditsMusic: expectedCost });
         await saveTaskData({ stage: "submitting", mediaType: "audio", stagingId, outFile, model, seconds, musicMaxCredits, accountingEvidence });
         activeMusicSubmissions.set(stagingId, balanceBeforeAtMs);
         const makeDeltaGuard = () => ({
@@ -1244,6 +1832,7 @@ export function createGoogleFlowRuntimeProvider(
         activeMusicSubmissions.delete(stagingId);
         return [asset];
       } catch (error) {
+        if (musicReservation && !submitted) await musicReservation.release().catch(() => undefined);
         // Once the spend call was submitted, the charge/outcome may be unknown:
         // conserve staging (plan, manifest, .part evidence) for resume/reconciliation
         // instead of deleting it. Only pre-submit failures clean up.
@@ -1254,6 +1843,7 @@ export function createGoogleFlowRuntimeProvider(
         activeMusicSubmissions.delete(stagingId);
         throw error;
       }
+      });
     },
     resumeTask: async (data: ProviderTaskData): Promise<MediaAsset[]> => {
       assertLocalReadOnlyAccess();
