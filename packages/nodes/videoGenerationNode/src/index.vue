@@ -423,6 +423,7 @@ const modelMemory = useNodeModelMemory("video");
 useModelForm(data, selectedModel);
 const selectedMode = computed(() => selectedModel.value?.mode?.find((item) => JSON.stringify(item) === data.value.mode) as NodeVideoRequest["mode"]);
 const frameMode = computed(() => ["startEndRequired", "endFrameOptional", "startFrameOptional"].includes(String(selectedMode.value)));
+const v2vMode = computed(() => Array.isArray(selectedMode.value) && selectedMode.value.some(item => item.startsWith("videoReference:")));
 const mediaCounts = computed(() => ({
   image: refList.value.filter((item) => item.dataType === "IMAGE").length,
   video: refList.value.filter((item) => item.dataType === "VIDEO").length,
@@ -433,9 +434,13 @@ const matchingModes = computed(() => getMatchingModes(selectedModel.value));
 function getMatchingModes(choice?: NodeMediaModel) {
   return (choice?.mode ?? []).filter((mode) => {
     const { image, video, audio } = mediaCounts.value;
-    if (Array.isArray(mode)) return image + video + audio > 0 && Object.entries(mediaCounts.value).every(([type, count]) =>
-      count <= Number(mode.find((item) => item.startsWith(`${type}Reference:`))?.split(":")[1] ?? 0)
-    );
+    if (Array.isArray(mode)) {
+      const hasVideoRef = mode.some(item => item.startsWith("videoReference:"));
+      if (hasVideoRef && video !== 1) return false;
+      return image + video + audio > 0 && Object.entries(mediaCounts.value).every(([type, count]) =>
+        count <= Number(mode.find((item) => item.startsWith(`${type}Reference:`))?.split(":")[1] ?? 0)
+      );
+    }
     if (mode === "text") return image + video + audio === 0;
     if (video || audio) return false;
     if (mode === "singleImage") return image === 1;
@@ -582,7 +587,7 @@ function getGenerationInput(prompt: string, duration = data.value.duration): Omi
     ...getNodeModelIdentity(choice),
     prompt: getGenerationPrompt(prompt, references),
     mode: selectedMode.value,
-    duration,
+    duration: v2vMode.value ? undefined : duration,
     resolution: data.value.resolution || undefined,
     ratio: data.value.ratio || undefined,
     generateAudio: choice.audio === "optional" ? data.value.generateAudio : choice.audio,

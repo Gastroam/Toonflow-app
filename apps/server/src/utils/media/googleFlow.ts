@@ -55,6 +55,15 @@ export function resolveGoogleFlowPrompt(request: MediaGenerationRequest) {
 }
 const allowedImageMimeTypes = new Set(["image/png", "image/jpeg", "image/webp"]);
 const allowedVideoMimeTypes = new Set(["video/mp4", "video/quicktime", "video/webm"]);
+const allowedEditVideoMimeTypes: Record<string, string> = {
+  "video/mp4": "mp4",
+  "video/quicktime": "mov",
+  "video/x-m4v": "m4v",
+  "video/x-msvideo": "avi",
+  "video/avi": "avi",
+  "video/3gpp": "3gp",
+};
+const editRefCap = 5;
 const allowedAudioMimeTypes = new Set(["audio/mpeg", "audio/mp3", "audio/wav", "audio/x-wav", "audio/ogg", "audio/webm"]);
 const allowedImageRatios = ["1:1", "9:16", "16:9", "4:3", "3:4"];
 const allowedVideoRatios = ["9:16", "16:9"];
@@ -160,7 +169,7 @@ const googleFlowModels: GoogleFlowModel[] = [
     id: "omni_1_2_flash",
     label: "Omni 1.2 Flash",
     type: "video" as const,
-    mode: ["text", "singleImage", "endFrameOptional", "startEndRequired", ["imageReference:7"]],
+    mode: ["text", "singleImage", "endFrameOptional", "startEndRequired", ["imageReference:7"], ["videoReference:1", "imageReference:5"]],
     durationResolutionMap: [{ duration: omniFlashDurations, resolution: ["360p", "720p"], ratio: allowedVideoRatios }],
     rules: [maxCreditsRule],
   },
@@ -685,6 +694,22 @@ async function stageInputImage(stagingDir: string, image: MediaInput, fileStem: 
   return target;
 }
 
+async function stageInputVideo(stagingDir: string, video: MediaInput, fileStem: string, signal?: AbortSignal): Promise<string> {
+  const bytes = video.type === "base64"
+    ? Buffer.from(video.data.replace(/^data:[^;]+;base64,/, ""), "base64")
+    : video.type === "binary" ? Buffer.from(video.data) : null;
+  if (!bytes || !bytes.byteLength || bytes.byteLength > maxMediaSize) fail("源视频无效或超过 100 MB");
+  const mimeType = (video.mimeType ?? "").split(";")[0]?.trim().toLowerCase() || detectMimeType(bytes, "video/mp4");
+  const ext = allowedEditVideoMimeTypes[mimeType];
+  if (!ext) fail(`Google Flow 视频编辑仅支持 mp4/mov/m4v/avi/3gp 容器，不支持：${mimeType}`);
+  const fileName = `${fileStem}.${ext}`;
+  const target = join(stagingDir, fileName);
+  await writeAtomic(target, bytes, { exclusive: true });
+  const verified = await readStagedVideo(stagingDir, fileName, signal);
+  if (!verified) fail("源视频本地流校验失败，请确认文件为有效视频");
+  return target;
+}
+
 export function buildGflowMcpEnv(
   config: GoogleFlowConfig,
   stagingDir?: string,
@@ -1133,24 +1158,49 @@ function parseMaxCredits(value: unknown) {
   return null;
 }
 
-function validateVideoRequest(request: VideoRequest, requireCreditCap: boolean) {
+export function validateVideoRequest(request: VideoRequest, requireCreditCap = true) {
   const model = googleFlowModels.find(item => item.id === request.model && item.type === "video");
   if (!model) fail(`Google Flow 不支持视频模型 ${request.model}`);
-  if (request.videos?.length || request.audios?.length) {
-    fail("Google Flow 视频暂不支持参考视频或参考音频");
+  if (request.audios?.length) {
+    fail("Google Flow 视频暂不支持参考音频");
   }
   if (request.generateAudio !== undefined) {
     fail("Google Flow 视频模型不支持自定义音频生成开关（generateAudio）");
   }
 
   const images = request.images ?? [];
+  const videos = request.videos ?? [];
   const maxRefs = videoRefCaps[model.id] ?? 0;
   let initialImage: MediaInput | undefined;
   let endImage: MediaInput | undefined;
+  let sourceVideo: MediaInput | undefined;
   let referenceImages: MediaInput[] = [];
-  let gflowMode: "t2v" | "i2v" | "r2v" = "t2v";
+  let gflowMode: "t2v" | "i2v" | "r2v" | "edit" = "t2v";
 
-  if (Array.isArray(request.mode)) {
+  const isV2vModeArray = Array.isArray(request.mode) && request.mode.some(item => item.startsWith("videoReference:"));
+  if (videos.length > 0 || isV2vModeArray) {
+    if (model.id !== "omni_1_2_flash") {
+      fail(`仅 Omni 1.2 Flash 支持视频编辑 (V2V)，${model.label} 不支持参考视频`);
+    }
+    if (Array.isArray(request.mode) && request.mode.some(item => !/^videoReference:1$|^imageReference:\d+$/.test(item))) {
+      fail(`Google Flow 不支持视频编辑模式 ${JSON.stringify(request.mode)}`);
+    }
+    if (request.firstFrame || request.lastFrame) {
+      fail("视频编辑模式 (V2V) 不能同时使用首帧或尾帧参数");
+    }
+    if (videos.length !== 1) {
+      fail(videos.length === 0 ? "视频编辑模式 (V2V) 必须提供 1 个本地源视频" : `Google Flow 视频编辑每次仅支持 1 个源视频，当前传入 ${videos.length} 个`);
+    }
+    if (images.length > editRefCap) {
+      fail(`Omni 1.2 Flash 视频编辑最多支持 ${editRefCap} 张参考图片，当前传入 ${images.length} 张`);
+    }
+    if (request.duration !== undefined) {
+      fail("Omni 1.2 Flash 视频编辑沿用源视频时长，不支持单独指定输出时长");
+    }
+    gflowMode = "edit";
+    sourceVideo = videos[0];
+    referenceImages = images;
+  } else if (Array.isArray(request.mode)) {
     const refToken = request.mode.find(item => /^imageReference:\d+$/.test(item));
     if (!refToken || request.mode.some(item => !/^imageReference:\d+$/.test(item))) {
       fail(`Google Flow 不支持视频参考模式 ${JSON.stringify(request.mode)}`);
@@ -1232,15 +1282,22 @@ function validateVideoRequest(request: VideoRequest, requireCreditCap: boolean) 
   if (requireCreditCap && maxCredits === null) {
     fail("请先在模型设置中填写「最大积分上限 (max_credits)」（非负整数）以防止超额扣费");
   }
-  return { model: model.id, aspect, duration: request.duration, resolution, gflowMode, initialImage, endImage, referenceImages, maxCredits };
+  return { model: model.id, aspect, duration: request.duration, resolution, gflowMode, initialImage, endImage, sourceVideo, referenceImages, maxCredits };
 }
+
+export type GoogleFlowMcpRunner = <T>(
+  options: { spend: boolean; stagingDir?: string; signal?: AbortSignal; timeoutMs?: number; command?: string; profile?: string; home?: string },
+  run: (callTool: (name: string, args: Record<string, unknown>) => Promise<Record<string, unknown>>) => Promise<T>,
+) => Promise<T>;
 
 export function createGoogleFlowRuntimeProvider(
   signal?: AbortSignal,
   saveTaskData?: (data: ProviderTaskData) => Promise<void>,
   onStaging?: (stagingId: string) => void,
   workspaceDirectory?: string,
+  runtimeOptions?: { runMcp?: GoogleFlowMcpRunner },
 ) {
+  const runMcp: GoogleFlowMcpRunner = runtimeOptions?.runMcp ?? withGflowMcp;
   const sourceRevision = createHash("sha256").update(JSON.stringify({ id: googleFlowProviderId, version: googleFlowVersion, models: googleFlowModels })).digest("hex");
   const config = getGoogleFlowConfig() as Record<string, unknown>;
   const tool: ProviderTools = {
@@ -1459,7 +1516,7 @@ export function createGoogleFlowRuntimeProvider(
       if (!isGoogleFlowGenerationAuthorized()) {
         fail("Google Flow 自动生成当前已锁定，需先完成上游访问许可确认与 GF-2/GF-3 授权", 403);
       }
-      const { model, aspect, duration, resolution, gflowMode, initialImage, endImage, referenceImages, maxCredits } = validateVideoRequest(request, true);
+      const { model, aspect, duration, resolution, gflowMode, initialImage, endImage, sourceVideo, referenceImages, maxCredits } = validateVideoRequest(request, true);
       await requireFfprobePath();
       const slot = await resolveProfileQueueKey(getGoogleFlowConfig());
       const assertProductionAuth = snapshotProductionAuthGuard();
@@ -1508,30 +1565,46 @@ export function createGoogleFlowRuntimeProvider(
         let submitted = false;
         let recoveredMediaId: string | undefined;
         try {
+          const sourceVideoPath = sourceVideo ? await stageInputVideo(stagingDir, sourceVideo, "source_video", signal) : undefined;
           const initialFramePath = initialImage ? await stageInputImage(stagingDir, initialImage, "initial_frame") : undefined;
           const endFramePath = endImage ? await stageInputImage(stagingDir, endImage, "end_frame") : undefined;
           const stagedRefs = await Promise.all(
             referenceImages.map((image, index) => stageInputImage(stagingDir, image, `ref_${String(index + 1).padStart(2, "0")}`)),
           );
           submitted = true;
-          await withGflowMcp({ spend: true, stagingDir, signal }, async callTool => {
-            const reply = await callTool("gflow_generate_video", {
-              prompt: request.prompt,
-              mode: gflowMode,
-              model,
-              aspect,
-              count: 1,
-              max_credits: maxCredits,
-              out_file: outFile,
-              wait: true,
-              ...(projectResolution.kind === "reuse" ? { project: projectResolution.projectId } : {}),
-              ...(projectResolution.kind === "create" ? { project_name: projectResolution.projectName } : {}),
-              ...(duration !== undefined ? { duration } : {}),
-              ...(resolution !== undefined ? { resolution } : {}),
-              ...(initialFramePath ? { initial_frame: initialFramePath } : {}),
-              ...(endFramePath ? { end_frame: endFramePath } : {}),
-              ...(stagedRefs.length ? { reference_images: stagedRefs } : {}),
-            });
+          await runMcp({ spend: true, stagingDir, signal }, async callTool => {
+            const reply = gflowMode === "edit"
+              ? await callTool("gflow_edit_video", {
+                source: sourceVideoPath,
+                prompt: request.prompt,
+                model: "omni-1.2",
+                count: 1,
+                max_credits: maxCredits,
+                out_file: outFile,
+                wait: true,
+                ...(projectResolution.kind === "reuse" ? { project: projectResolution.projectId } : {}),
+                ...(projectResolution.kind === "create" ? { project_name: projectResolution.projectName } : {}),
+                ...(aspect ? { aspect } : {}),
+                ...(resolution ? { resolution } : {}),
+                ...(stagedRefs.length ? { reference_images: stagedRefs } : {}),
+              })
+              : await callTool("gflow_generate_video", {
+                prompt: request.prompt,
+                mode: gflowMode,
+                model,
+                aspect,
+                count: 1,
+                max_credits: maxCredits,
+                out_file: outFile,
+                wait: true,
+                ...(projectResolution.kind === "reuse" ? { project: projectResolution.projectId } : {}),
+                ...(projectResolution.kind === "create" ? { project_name: projectResolution.projectName } : {}),
+                ...(duration !== undefined ? { duration } : {}),
+                ...(resolution !== undefined ? { resolution } : {}),
+                ...(initialFramePath ? { initial_frame: initialFramePath } : {}),
+                ...(endFramePath ? { end_frame: endFramePath } : {}),
+                ...(stagedRefs.length ? { reference_images: stagedRefs } : {}),
+              });
             const createdProjectId = extractFlowProjectIdFromReply(reply);
             if (createdProjectId) {
               effectiveProjectId = createdProjectId;
@@ -1628,6 +1701,38 @@ export function createGoogleFlowRuntimeProvider(
               409,
               "FLOW_PROJECT_UNAVAILABLE",
             );
+          }
+          if (payload.next_action === "consent") {
+            const hint = typeof payload.remediation_hint === "string" && payload.remediation_hint.trim()
+              ? payload.remediation_hint.trim()
+              : "El propietario debe aceptar manualmente los términos de subida en Google Flow (p. ej. `gflow auth accept-upload-terms`).";
+            fail(
+              `Google Flow requiere consentimiento explícito de derechos de subida antes de editar o referenciar archivos: ${hint}`,
+              403,
+              "FLOW_UPLOAD_CONSENT_REQUIRED",
+            );
+          }
+          if (
+            (typeof payload.pending_count === "number" && payload.pending_count > 0)
+            || payload.partial === true
+            || (Array.isArray(payload.missing_media_ids) && payload.missing_media_ids.length > 0)
+          ) {
+            await saveTaskData?.({
+              stage: "uncertain",
+              mediaType: "video",
+              stagingId,
+              outFile,
+              model,
+              aspect,
+              gflowMode,
+              ...(effectiveProjectId ? { flowProjectId: effectiveProjectId } : {}),
+              ...(recoveredMediaId ? { mediaId: recoveredMediaId } : {}),
+              ...(typeof payload.pending_count === "number" ? { pendingCount: payload.pending_count } : {}),
+              ...(Array.isArray(payload.missing_media_ids) ? { missingMediaIds: payload.missing_media_ids.filter((item): item is string => typeof item === "string") } : {}),
+              ...(Array.isArray(payload.fallback_files) ? { fallbackFiles: payload.fallback_files.filter((item): item is string => typeof item === "string") } : {}),
+              profile: slot.profile,
+              home: slot.home,
+            }).catch(() => {});
           }
           throw error;
         }

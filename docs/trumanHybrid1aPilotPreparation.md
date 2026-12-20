@@ -22,10 +22,12 @@
   1. **Endpoints:** `googleFlow/nano3` (`1K`, `16:9`, up to `14` refs, `no mask`) transforms start and end frames using canonical character sheets + `第06镜/四视图.jpg`.
   2. **Video:** `googleFlow/veo_3_1_lite` (`mode: "startEndRequired"`, `ratio: "16:9"`, `duration: 4`, `resolution: "Flow default"`, `other.maxCredits >= 0`).
 
-### B1 Status: Stopped Pending Approved Ren Character Design
+### Library Canonical Turnaround Audit (Applies to B1, C, and V2V Pilots)
 
-- **Mika Canonical Design:** Available at `data/workspaces/animeFbf1aPilot/assets/refs/mikaTurnaround5v.jpg`.
-- **Ren Canonical Design:** **Not found** in `data/`, `Videos/`, or `ToonFlow-LATAM/`. Per owner directive (*"Do not invent or silently replace canonical character designs. If an approved character design is unavailable, prepare its design proposal for separate owner review"*), B1 endpoint generation is **paused** before spending any `nano3` calls.
+- **Library Location:** `data/assets/` (canonical source; workspace copies must not silently supersede Library assets).
+- **Mika Canonical Turnaround:** **Found** at `data/assets/MIKA-TURNAROUND-5V.jpg` (`411,322` bytes; also `data/assets/Mika Sato, 11-year-old Japanese.jpg`). Adopted as canonical reference for Mika across B1, C, and V2V.
+- **Other Library Turnarounds Verified:** `HANAKO-TURNAROUND-5V.jpg`, `KUROSAWA-TURNAROUND-5V.jpg`, `RINA-TURNAROUND-5V.jpg`, `YUMI-TURNAROUND-5V.jpg`.
+- **Ren Canonical Turnaround:** **Not found** in `data/assets/`. Per owner directive, B1 endpoint generation, Variant C, and the V2V pilot remain **paused** until `REN-TURNAROUND-5V` is reviewed/approved.
 
 #### Ren Character Design Proposal (For Separate Owner Review)
 - **Target Asset:** `REN-TURNAROUND-5V` (5-view turnaround: `Front`, `3/4 Front`, `Side`, `3/4 Back`, `Back` on `#FFFFFF`, matching `mikaTurnaround5v.jpg` line weight, proportions, and contemporary Japanese residential anime style).
@@ -56,4 +58,26 @@
 ### Bounded Authorization Proposal (Variant C)
 - **Proposal C1 — FBF Drawing Generation:**
   - `provider: "googleFlow"`, `model: "nano3"`, `ratio: "16:9"`, `size: "1K"`.
+  - Canonical refs: `data/assets/MIKA-TURNAROUND-5V.jpg` (+ approved `REN-TURNAROUND-5V` if Ren appears).
   - Cap: `24` original drawings + `6` replacements = **30 image generations hard cap** (`videoClips: 0`, `creditsVideo: 0`), isolated to a dedicated pilot workspace (preserving `ANIME-FBF-1a` untouched).
+
+---
+
+## 4. Documentary V2V Pilot Proposal (`GF-V2V-1b`, Section F — Do Not Execute)
+
+- **Source Clip:** Verified `4.0 s` (`96` frames @ `24 fps`) Shot 6 TrumanMap performance in **`16:9`** (`cam[8]` `26b0dcaf-8fed-4c09-a7b3-ec1f1f6f5e5f`, `t = 18.0s–22.0s` from `/home/aleks/Videos/TrumanEnv/assets/ce79687b-78c0-48b4-928a-c7755f94b664/scene.json`), exported as local `.mp4` without altering `2.39:1` exports.
+- **Ordered Image References (`3` of max `5`):**
+  1. `data/assets/MIKA-TURNAROUND-5V.jpg` (canonical Mika turnaround).
+  2. Approved `REN-TURNAROUND-5V` (canonical Ren turnaround, pending owner review).
+  3. Approved artistic style reference (e.g., approved B1 Shot 6 endpoint frame).
+- **Provider Configuration:** `googleFlow/omni_1_2_flash`, V2V mode `["videoReference:1", "imageReference:5"]`, `aspect: "16:9"`, `resolution: "720p"` (verified supported by installed `gflow 0.118.0`), `count: 1`.
+- **Bounded Authorization Proposal (V2V1):**
+  - Submissions: `1` original V2V submission + max `1` replacement = **2 V2V submissions hard cap**.
+  - Credit Ceiling: Explicit `creditsVideo` cap set from Flow's pre-submit quote (`max_credits` enforced per submission; `gflow` `0.118.0` quotes credits live before submit — set `maxCredits` ceiling in `other.maxCredits` and `productionAuth.caps.creditsVideo` after quote verification, recommended initial ceiling `40` credits for `2` submissions).
+- **Evaluation Criteria:**
+  1. Choreography preservation (Mika nod at `18.2s`, Ren gaze/idle transition).
+  2. Character identity fidelity against `MIKA-TURNAROUND-5V.jpg` and `REN-TURNAROUND-5V`.
+  3. Camera motion fidelity (`26mm` pan-track).
+  4. Spatial geography (storefront, postbox, bicycle rack, sidewalk relative placement).
+  5. Temporal consistency (flicker-free `4s` playback).
+  6. Artistic quality (finished Japanese anime rendering).

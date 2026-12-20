@@ -30,14 +30,13 @@
 - `apps/server/src/utils/media/googleFlow.ts` currently supports only `t2v`, `i2v` (`firstFrame`/`lastFrame`), and `r2v` (`imageReference:N`) on `veo_3_1_lite`, `veo_3_1_lite_lower_priority`, and `omni_1_2_flash`.
 - `videoGenerationNode` and `googleFlow.ts` explicitly **reject `videos` inputs** for Google Flow models (`retake` is restricted to `Seedance 2.5`), so `gflow_edit_video` is not yet reachable through the native ToonFlow Canvas `videoGenerationNode`.
 
-## 4. Suitability for TrumanMap & Minimal Native Adapter Proposal
+## 4. Implemented Native Integration (`GF-V2V-1b`)
 
-- **Suitability (Experimental):** `omni_1_2_flash` V2V (`gflow_edit_video`) is **experimentally suitable** for transforming short (`16:9` / `9:16`) TrumanMap `白模视频.mp4` clips, provided the input is `16:9`/`9:16` (not `2.39:1`) and the user supplies `≤5` style/character `reference_images`. **V2V motion-preservation claims remain experimental** until qualified on an actual authorized pilot clip.
-- **Smallest Justified Native Integration Design (Not Implemented Now):**
-  1. **`apps/server/src/utils/media/googleFlow.ts` (`omni_1_2_flash` only):**
-     - Add `["videoReference:1", "imageReference:5"]` to `omni_1_2_flash.mode` in `googleFlowModels` (leaving `veo_3_1_lite` untouched, as Veo has no V2V edit keys).
-     - In `generateVideo`, when `request.videos?.length === 1` on `omni_1_2_flash` (rejecting `audios`, `videos.length > 1`, `images.length > 5`, or ratios outside `["16:9", "9:16"]`), dispatch `gflow_edit_video` via `withGflowMcp({ spend: true })` inside `withGoogleFlowProfileSlot`.
-     - Pass `source`, ordered `reference_images`, `model: "omni-1.2"`, `aspect`, `resolution` (`"360p"` | `"720p"`), `project_id` (from `googleFlowProjects.ts`), and `max_credits` (from `request.other.maxCredits` / `productionAuth`).
-     - Surface `exit 46` upload-rights consent (`gflow auth accept-upload-terms`) and `pending_count` / `fallback_files` recovery metadata through the existing `ProviderTaskData` checkpoint.
-  2. **`packages/nodes/videoGenerationNode/src/index.vue`:**
-     - `getMatchingModes` and `getGenerationInput` already support `["videoReference:1", "imageReference:5"]` natively via `refList` and `referenceOrder` (`{ type: "video", index: 0 }`, `{ type: "image", index }`), so **no node UI redesign is required**.
+- **Status:** Implemented and qualified non-billably (`apps/server/src/utils/media/googleFlowV2v.test.ts` — `7` tests, `42` assertions pass).
+- **Provider (`apps/server/src/utils/media/googleFlow.ts`):**
+  - Added `["videoReference:1", "imageReference:5"]` exclusively to `omni_1_2_flash` in `googleFlowModels`.
+  - Added `stageInputVideo` validating local `.mp4`/`.mov`/`.m4v`/`.3gp`/`.avi` containers (`<= 100 MB`) via `writeAtomic` + `ffprobe`.
+  - Enforced strict V2V validation in `validateVideoRequest` (requires `videos.length === 1`, `images.length <= 5`, `audios.length === 0`, no `firstFrame`/`lastFrame`, no `duration` override, `aspect` in `16:9`/`9:16`, `resolution` in `360p`/`720p`, `maxCredits >= 0`).
+  - Dispatched `gflow_edit_video` (`model: "omni-1.2"`, `count: 1`, `out_file: "output.mp4"`, `wait: true`) through `withGoogleFlowProfileSlot`, `googleFlowProjects.ts`, `productionAuth.ts`, `saveTaskData` checkpoints (`uncertain` recovery without auto-resubmit), and `FLOW_UPLOAD_CONSENT_REQUIRED` (`exit 46`) surfacing.
+- **Node (`packages/nodes/videoGenerationNode/src/index.vue` & `generationSettings.vue`):**
+  - `getMatchingModes` requires `video === 1` for `videoReference:1` modes; `generationSettings.vue` labels it `视频编辑 (V2V)` and hides independent `duration` selection while retaining `resolution` (`360p`, `720p`) and `ratio` (`16:9`, `9:16`).

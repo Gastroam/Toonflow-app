@@ -3,7 +3,7 @@
     <template #reference>
       <el-button class="settingsButton" text size="small" :disabled="disabled" :aria-expanded="settingsVisible" aria-label="视频生成设置">
         <span class="ratioShape" :style="ratioStyle(ratio)" aria-hidden="true" />
-        <span>{{ [ratio, resolution, duration && !retake ? `${duration}秒` : ''].filter(Boolean).join(' · ') }}</span>
+        <span>{{ [ratio, resolution, duration && !retake && !isV2vMode ? `${duration}秒` : ''].filter(Boolean).join(' · ') }}</span>
         <component :is="settingsVisible ? IconChevronDown : IconChevronUp" :size="14" aria-hidden="true" />
       </el-button>
     </template>
@@ -65,11 +65,23 @@ const modeLabels: Record<string, string> = {
 };
 const modes = computed(() => (props.model?.mode ?? []).map(item => ({
   value: JSON.stringify(item),
-  label: Array.isArray(item) ? "混合参考" : modeLabels[item] ?? item,
+  label: Array.isArray(item)
+    ? (item.some(token => token.startsWith("videoReference:")) ? "视频编辑 (V2V)" : "混合参考")
+    : modeLabels[item] ?? item,
 })));
+const isV2vMode = computed(() => {
+  try {
+    const parsed = JSON.parse(mode.value);
+    return Array.isArray(parsed) && parsed.some((item: unknown) => typeof item === "string" && item.startsWith("videoReference:"));
+  } catch {
+    return false;
+  }
+});
 const mappings = computed(() => props.model?.durationResolutionMap ?? []);
-const durations = computed(() => props.retake ? [] : [...new Set(mappings.value.flatMap(item => item.duration))].sort((a, b) => a - b));
-const resolutions = computed(() => resolutionsFor(duration.value));
+const durations = computed(() => (props.retake || isV2vMode.value) ? [] : [...new Set(mappings.value.flatMap(item => item.duration))].sort((a, b) => a - b));
+const resolutions = computed(() => isV2vMode.value
+  ? [...new Set(mappings.value.flatMap(item => item.resolution))]
+  : resolutionsFor(duration.value));
 
 function resolutionsFor(value: number | undefined) {
   return [...new Set(mappings.value.filter(item => value !== undefined && item.duration.includes(value)).flatMap(item => item.resolution))];
