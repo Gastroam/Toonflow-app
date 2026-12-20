@@ -164,25 +164,66 @@ const googleFlowModels: GoogleFlowModel[] = [
   },
 ];
 
+const browserVisibilityOptions = [
+  { label: "Automático (gflow por defecto)", value: "auto" },
+  { label: "Headless (no soportado en formas UI no medidas)", value: "headless" },
+  { label: "Visible (headed)", value: "headed" },
+];
+
 const googleFlowRules = [
   { type: "switch", field: "enabled", title: "启用本地 Google Flow", value: false },
   { type: "input", field: "profile", title: "gflow 账号配置（可选）", value: "" },
   { type: "input", field: "command", title: "gflow 可执行文件路径（可选）", value: "" },
+  {
+    type: "select",
+    field: "browserVisibility",
+    title: "Visibilidad del navegador (auto / headless / headed)",
+    value: "auto",
+    options: browserVisibilityOptions,
+  },
+  {
+    type: "input",
+    field: "browserWindowPosition",
+    title: "Posición de ventana headed (vacío = fuera de pantalla gflow, X,Y o chrome)",
+    value: "",
+    props: { placeholder: "Ej.: 0,0 · 1920,0 · chrome (vacío = -30000,-30000)" },
+  },
   { type: "input", field: "musicProfile", title: "Flow Music 配置文件（可选，独立）", value: "" },
   { type: "input", field: "musicCommand", title: "Flow Music 可执行文件路径（可选，独立）", value: "" },
   { type: "input", field: "musicHome", title: "Flow Music 主目录 GFLOW_CLI_HOME（可选，独立）", value: "" },
   { type: "switch", field: "musicAllowPublicClips", title: "允许 Flow Music 公开 URL 访问（仅所有者设置）", value: false },
 ];
 
+export type GoogleFlowBrowserVisibility = "auto" | "headless" | "headed";
+
 type GoogleFlowConfig = {
   enabled?: boolean;
   profile?: string;
   command?: string;
+  browserVisibility?: GoogleFlowBrowserVisibility;
+  browserWindowPosition?: string;
   musicProfile?: string;
   musicCommand?: string;
   musicHome?: string;
   musicAllowPublicClips?: boolean;
 };
+
+const browserWindowPositionPattern = /^-?\d+,-?\d+$/;
+
+export function normalizeBrowserVisibility(value: unknown): GoogleFlowBrowserVisibility {
+  const normalized = typeof value === "string" ? value.trim().toLowerCase() : "";
+  if (!normalized || normalized === "auto") return "auto";
+  if (normalized === "headless" || normalized === "headed") return normalized;
+  fail(`Visibilidad de navegador Google Flow inválida: ${String(value)} (usa auto, headless o headed)`);
+}
+
+export function normalizeBrowserWindowPosition(value: unknown): string {
+  const normalized = typeof value === "string" ? value.trim() : "";
+  if (!normalized) return "";
+  if (normalized.toLowerCase() === "chrome") return "chrome";
+  if (browserWindowPositionPattern.test(normalized)) return normalized;
+  fail(`Posición de ventana Google Flow inválida: ${normalized} (usa vacío, chrome o X,Y)`);
+}
 
 function fail(message: string, status = 400, code?: string): never {
   throw Object.assign(new Error(message), { status, ...(code ? { code } : {}) });
@@ -199,6 +240,8 @@ export function getGoogleFlowConfig(): GoogleFlowConfig {
     enabled: raw.enabled === true,
     profile: typeof raw.profile === "string" ? raw.profile.trim() : "",
     command: typeof raw.command === "string" ? raw.command.trim() : "",
+    browserVisibility: normalizeBrowserVisibility(raw.browserVisibility),
+    browserWindowPosition: normalizeBrowserWindowPosition(raw.browserWindowPosition),
     musicProfile: typeof raw.musicProfile === "string" ? raw.musicProfile.trim() : "",
     musicCommand: typeof raw.musicCommand === "string" ? raw.musicCommand.trim() : "",
     musicHome: typeof raw.musicHome === "string" ? raw.musicHome.trim() : "",
@@ -240,6 +283,8 @@ export function googleFlowProviderMetadata() {
       "- Image generation uses separate per-model daily quotas (`0 Flow credits under current image policy; daily image quota applies; remaining quota unknown`).",
       "- Video credit balance is read-only via `gflow_get_credits` (`--no-spend`).",
       "- Agent-facing MCP connections remain in `--no-spend` mode.",
+      "- Browser visibility defaults to `auto` (`GFLOW_CLI_BROWSER_VISIBILITY` left unset so `gflow` uses its own routing). Forcing `headless` on unmeasured Flow UI shapes (`nano3` at `16:9`, multi-ref `i2i`, `i2i` without `project`, capped `i2v`/`r2v`) is **unsupported by `gflow`** and does not bypass authentication, verification, or provider protections.",
+      "- Browser window position defaults to empty (leaves `GFLOW_CLI_BROWSER_WINDOW_POSITION` unset, so `gflow` applies its own `-30000,-30000` off-screen default). Off-screen placement is unmeasured on Linux/X11 and does not prevent Chrome taking keyboard focus on launch. Set `X,Y` (e.g. `0,0`) to position explicitly, or `chrome` for Chrome's own placement.",
       "- Flow Music (`flow-music`) uses its own authorization (`TOONFLOW_GFLOW_MUSIC_AUTHORIZED=1`), its own credit budget (5 credits/song), and requires explicit `allow_public_clips` approval because clips are reachable by public URL. Disabled by default.",
       "- Flow Music accounting is separate from media delivery: the balance is read and persisted BEFORE any spend (without it, generation is blocked), and a delivered composition with unknown charge stays `pending-reconciliation` (spent stays null, never 0). The owner may adopt such audio explicitly («Adoptar audio — cargo pendiente») and use it in production without regenerating; adoption does not reconcile the charge. Video credits (`gflow_get_credits`) and Flow Music credits are different balances and must never be conflated.",
     ].join("\n"),
@@ -631,7 +676,13 @@ async function stageInputImage(stagingDir: string, image: MediaInput, fileStem: 
   return target;
 }
 
-function buildMcpEnv(config: GoogleFlowConfig, stagingDir?: string, profile?: string, home?: string) {
+export function buildGflowMcpEnv(
+  config: GoogleFlowConfig,
+  stagingDir?: string,
+  profile?: string,
+  home?: string,
+  applyBrowserOptions = true,
+) {
   const env: Record<string, string> = {};
   if (process.env.PATH) env.PATH = process.env.PATH;
   if (process.env.HOME) env.HOME = process.env.HOME;
@@ -643,6 +694,16 @@ function buildMcpEnv(config: GoogleFlowConfig, stagingDir?: string, profile?: st
   if (effectiveProfile) env.GFLOW_CLI_PROFILE = effectiveProfile;
   if (home) env.GFLOW_CLI_HOME = home;
   if (stagingDir) env.GFLOW_CLI_OUTPUT_DIR = stagingDir;
+  if (applyBrowserOptions) {
+    if (config.browserVisibility === "headless" || config.browserVisibility === "headed") {
+      env.GFLOW_CLI_BROWSER_VISIBILITY = config.browserVisibility;
+    }
+    if (config.browserWindowPosition === "chrome") {
+      env.GFLOW_CLI_BROWSER_WINDOW_POSITION = "";
+    } else if (config.browserWindowPosition) {
+      env.GFLOW_CLI_BROWSER_WINDOW_POSITION = config.browserWindowPosition;
+    }
+  }
   return env;
 }
 
@@ -653,6 +714,11 @@ async function withGflowMcp<T>(
   run: (callTool: (name: string, args: Record<string, unknown>) => Promise<Record<string, unknown>>) => Promise<T>,
 ): Promise<T> {
   const config = getGoogleFlowConfig();
+  const isMusicInvocation = Boolean(
+    (options.home && options.home === config.musicHome)
+    || (options.profile && options.profile === config.musicProfile)
+    || (options.command && options.command === config.musicCommand),
+  );
   const command = await resolveGflowCommand(options.command ? { ...config, command: options.command } : config);
   const args = ["mcp", "run", ...(options.spend ? [] : ["--no-spend"])];
   const { client, close } = await connectMcpServer({
@@ -661,7 +727,7 @@ async function withGflowMcp<T>(
     transport: "stdio",
     command,
     args,
-    env: buildMcpEnv(config, options.stagingDir, options.profile, options.home),
+    env: buildGflowMcpEnv(config, options.stagingDir, options.profile, options.home, !isMusicInvocation),
   });
   const onAbort = () => { void close().catch(() => {}); };
   options.signal?.addEventListener("abort", onAbort, { once: true });
@@ -692,6 +758,149 @@ async function withGflowMcp<T>(
     options.signal?.removeEventListener("abort", onAbort);
     await close().catch(() => {});
   }
+}
+
+async function probeGflowVersion(commandPath: string | null): Promise<string | null> {
+  if (!commandPath) return null;
+  try {
+    const proc = Bun.spawn([commandPath, "--version"], {
+      stdout: "pipe",
+      stderr: "pipe",
+      windowsHide: true,
+      env: {
+        ...(process.env.PATH ? { PATH: process.env.PATH } : {}),
+        ...(process.env.HOME ? { HOME: process.env.HOME } : {}),
+      },
+    });
+    const timer = setTimeout(() => { proc.kill("SIGKILL"); }, 5_000);
+    try {
+      const [stdout, exitCode] = await Promise.all([new Response(proc.stdout).text(), proc.exited]);
+      if (exitCode !== 0) return null;
+      const line = stdout.trim().split(/\r?\n/)[0]?.trim();
+      return line || null;
+    } finally {
+      clearTimeout(timer);
+    }
+  } catch {
+    return null;
+  }
+}
+
+async function readGflowDefaultProfile(homeDir: string): Promise<string | null> {
+  try {
+    const raw = await readFile(join(homeDir, "config.toml"), "utf8");
+    const match = /^\s*default_profile\s*=\s*"([^"]+)"\s*$/m.exec(raw);
+    return match?.[1] ?? null;
+  } catch {
+    return null;
+  }
+}
+
+function defaultGflowHomeDir(): string {
+  if (process.platform === "win32") return join(process.env.LOCALAPPDATA ?? join(homedir(), "AppData", "Local"), "gflow-cli");
+  if (process.platform === "darwin") return join(homedir(), "Library", "Application Support", "gflow-cli");
+  return join(process.env.XDG_DATA_HOME ?? join(homedir(), ".local", "share"), "gflow-cli");
+}
+
+export async function getGoogleFlowRuntimeDiagnostics() {
+  assertLocalReadOnlyAccess();
+  const config = getGoogleFlowConfig();
+  let commandResolved: string | null = null;
+  let commandSource: "config" | "path" | "default" | "missing" = "missing";
+  try {
+    if (config.command) {
+      commandResolved = await resolveGflowCommand(config);
+      commandSource = "config";
+    } else {
+      const pathHit = Bun.which("gflow");
+      commandResolved = await resolveGflowCommand(config);
+      commandSource = pathHit ? "path" : "default";
+    }
+  } catch {
+    commandResolved = null;
+    commandSource = "missing";
+  }
+  const gflowVersion = await probeGflowVersion(commandResolved);
+  const effectiveHome = process.env.GFLOW_CLI_HOME?.trim() || defaultGflowHomeDir();
+  const homeSource = process.env.GFLOW_CLI_HOME?.trim() ? "env" : "gflow-default";
+  const tomlProfile = await readGflowDefaultProfile(effectiveHome);
+  const effectiveProfile = config.profile || process.env.GFLOW_CLI_PROFILE?.trim() || tomlProfile || "";
+  const profileSource = config.profile ? "config"
+    : process.env.GFLOW_CLI_PROFILE?.trim() ? "env"
+      : tomlProfile ? "config.toml" : "unset";
+  const browserVisibility = config.browserVisibility === "headless" || config.browserVisibility === "headed"
+    ? config.browserVisibility
+    : (process.env.GFLOW_CLI_BROWSER_VISIBILITY?.trim() || "auto");
+  const browserVisibilitySource = config.browserVisibility === "headless" || config.browserVisibility === "headed"
+    ? "config"
+    : process.env.GFLOW_CLI_BROWSER_VISIBILITY?.trim() ? "env" : "gflow-default";
+  const browserWindowPosition = config.browserWindowPosition === "chrome"
+    ? "chrome"
+    : config.browserWindowPosition
+      ? config.browserWindowPosition
+      : process.env.GFLOW_CLI_BROWSER_WINDOW_POSITION !== undefined
+        ? (process.env.GFLOW_CLI_BROWSER_WINDOW_POSITION || "chrome")
+        : "-30000,-30000";
+  const browserWindowPositionSource = config.browserWindowPosition
+    ? "config"
+    : process.env.GFLOW_CLI_BROWSER_WINDOW_POSITION !== undefined ? "env" : "gflow-default";
+  const transport = process.env.GFLOW_CLI_TRANSPORT?.trim() || "direct_http";
+  const transportSource = process.env.GFLOW_CLI_TRANSPORT?.trim() ? "env" : "gflow-default";
+
+  let musicCommandResolved: string | null = null;
+  if (config.musicCommand) {
+    try {
+      musicCommandResolved = await resolveGflowCommand({ ...config, command: config.musicCommand });
+    } catch {
+      musicCommandResolved = null;
+    }
+  }
+  const musicVersion = await probeGflowVersion(musicCommandResolved);
+  const warnings: string[] = [];
+  if (browserVisibility === "headless") {
+    warnings.push("Headless forzado: gflow marca como no soportadas las formas de UI no medidas (p. ej. nano3 16:9, i2i multi-referencia o sin project, i2v/r2v con límite de créditos). Puede fallar o activar rechazos WAF; no evita autenticación ni verificaciones.");
+  }
+  if (process.platform === "linux" && browserWindowPosition === "-30000,-30000") {
+    warnings.push("Posición fuera de pantalla (-30000,-30000) no medida en Linux/X11; algunos gestores de ventanas reubican la ventana y Chrome sigue tomando foco de teclado al abrirse.");
+  }
+  if (config.musicCommand && !musicCommandResolved) {
+    warnings.push("Flow Music tiene configurado un ejecutable no válido o inaccesible.");
+  }
+
+  return {
+    enabled: isGoogleFlowEnabled(),
+    generationAuthorized: isGoogleFlowGenerationAuthorized(),
+    commandConfigured: config.command || "",
+    commandResolved,
+    commandSource,
+    gflowVersion,
+    effectiveHome,
+    homeSource,
+    effectiveProfile: effectiveProfile || null,
+    profileSource,
+    browserVisibility,
+    browserVisibilitySource,
+    browserWindowPosition,
+    browserWindowPositionSource,
+    transport,
+    transportSource,
+    displaySession: {
+      platform: process.platform,
+      xdgSessionType: process.env.XDG_SESSION_TYPE || null,
+      hasDisplay: Boolean(process.env.DISPLAY),
+      hasWaylandDisplay: Boolean(process.env.WAYLAND_DISPLAY),
+    },
+    flowMusic: {
+      commandConfigured: config.musicCommand || "",
+      commandResolved: musicCommandResolved,
+      gflowVersion: musicVersion,
+      home: config.musicHome || null,
+      profile: config.musicProfile || null,
+      allowPublicClips: config.musicAllowPublicClips === true,
+      authorized: isGoogleFlowMusicAuthorized(),
+    },
+    warnings,
+  };
 }
 
 export async function inspectGoogleFlowReadOnly(signal?: AbortSignal) {
