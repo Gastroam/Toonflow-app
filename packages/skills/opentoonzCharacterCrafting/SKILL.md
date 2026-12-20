@@ -42,8 +42,8 @@ Con **5 vistas base** + espejo horizontal (`scale_x: -1` en OpenToonz) se cubren
 
 ### A. *Matting* seguro para personajes con ropa blanca
 - **NUNCA** uses *chroma-key* global de blanco sobre un personaje que viste camisa blanca, calcetines blancos o *uwabaki*: perforará la ropa.
-- Usa siempre **flood-fill exterior desde los bordes `#FFFFFF`** mediante `imageNode` `removeBackground(mode: "exteriorFlood")` / `exteriorMatte` (que preserva los blancos interiores y reporta métricas de cobertura) o ORMBG revisado visualmente para fondos complejos.
-- Cuando prepares poses *frame-by-frame* desde un clip `白模视频.mp4` de TrumanMap, extrae primero los fotogramas de referencia por paso (`ffmpeg.extractFrames`, p. ej. `step: 2` *on-twos*) y combina en `imageGenerationNode` el turnaround canónico (`{{ref 1}}`), la pose TrumanMap (`{{ref 2}}`) y dibujos vecinos aprobados.
+- Usa siempre **flood-fill exterior desde los bordes `#FFFFFF`** mediante `imageNode` `removeBackground(mode: "exteriorFlood")` / `exteriorMatte` (preserva regiones interiores cerradas y reporta métricas, pero ten en cuenta que **los huecos de fondo cerrados —p. ej. entre brazo y torso— también permanecen opacos** y requieren revisión o ORMBG en fondos complejos).
+- Cuando prepares poses *frame-by-frame* desde un clip `白模视频.mp4` CFR verificado de TrumanMap, extrae las referencias con `ffmpeg.extractFrames` (p. ej. `step: 2` *on-twos*, sin duplicación artificial; los frames idénticos legítimos del origen se conservan, y el manifiesto distingue `sourceFrameIndex` base 0 de la numeración secuencial `%04d.png` base 1) y combina en `imageGenerationNode` el turnaround canónico (`{{ref 1}}`), la pose TrumanMap (`{{ref 2}}`) y dibujos vecinos aprobados.
 
 ### B. Normalización de proporciones contra el Turnaround (Obligatorio)
 - Al generar hojas de despiece en grid (`3×4`), los modelos de imagen agrandan automáticamente piezas pequeñas (cabeza, antebrazos, manos) para llenar cada celda.

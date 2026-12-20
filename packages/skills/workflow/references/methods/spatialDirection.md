@@ -9,9 +9,9 @@ Guía metodológica **opcional** para producciones que se benefician de planific
 | Categoría | Estado | Mecanismo verificado |
 | :--- | :--- | :--- |
 | Escena 3D, cámaras, animación esquelética y exportación (`白模视频.mp4`, `四视图.jpg`, `分镜图.jpg`, `剪辑表.edl`, `动作单.md`) | **Establecida** | Nodo `remote-trumanMap` (`editorExport`, `exportCanvas.deliver`) |
-| Captura en timestamp exacto | **Establecida** | `editorPlayback({ action: "seek", seconds })` + `editorCapture({ camera })` |
-| Extracción determinista de secuencia de frames (`ones`/`twos`/`threes`) | **Establecida** | Herramienta `ffmpeg.extractFrames` (sin interpolación ni duplicados) |
-| Matte exterior preservando blancos interiores | **Establecida** | `imageNode` `removeBackground(mode: "exteriorFlood")` / `exteriorMatte` |
+| Captura por timestamp en tiempo de escena | **Establecida** | `editorPlayback({ action: "seek", seconds })` + `editorCapture({ camera })` |
+| Extracción de secuencia de frames en CFR verificado | **Establecida (calificada experimentalmente para correspondencia exacta por frame)** | `ffmpeg.extractFrames` (`-fps_mode passthrough`, sin duplicación artificial de frames; conserva frames idénticos legítimos del origen y mapea `sourceFrameIndex` base 0 a `outputIndex` `%04d.png` base 1) |
+| Matte exterior preservando regiones interiores cerradas | **Establecida** | `imageNode` `removeBackground(mode: "exteriorFlood")` / `exteriorMatte` (no equivale a precisión universal de segmentación: los huecos de fondo cerrados —p. ej. entre brazo y torso— permanecen opacos) |
 | Montaje determinista 3D estilizado + audio + gráficos | **Establecida** | `sequenceAssemblyNode` + `soundtrackNode` + `audioNode` + `remotionNode` |
 | **Ruta A:** Transformación estilística de fotogramas inicial/final + Veo 3.1 Lite (`First & Last Frame`) | **Experimental** | Requiere composición `16:9` o `9:16` separada si la escena original es `2.39:1` |
 | **Ruta B:** Rotoscopia anime *frame-by-frame* guiada por poses TrumanMap | **Experimental** | `imageGenerationNode` (`{{ref N}}`) → `exteriorFlood` → `opentoonzNode` + `gate.ts` |
