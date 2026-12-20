@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { chainMethods, queryMethods, runMethods } from "@toonflow/ffmpeg/remote";
 import type { ToolPlugin } from "@toonflow/tools-scaffold/runtime";
+import { buildFrameExtractPlan, parseRationalFps } from "./frameSequence";
 
 const configSchema = z.strictObject({});
 const probeSchema = z.strictObject({
@@ -26,6 +27,16 @@ const processSchema = z.strictObject({
     args: z.array(z.json()),
     undefinedArgs: z.array(z.number().int().nonnegative()).optional(),
   }).default({ method: "run", args: [] }).describe("最后执行的方法，默认 run；也可 save、screenshots、concat 或查询编码器、格式、滤镜等"),
+});
+
+const extractFramesSchema = z.strictObject({
+  path: z.string().min(1).describe("工作区源视频相对路径"),
+  outputDir: z.string().min(1).describe("工作区输出目录相对路径（需已存在）"),
+  prefix: z.string().min(1).max(40).optional().describe("输出文件名前缀，默认 frame"),
+  startFrame: z.number().int().nonnegative().optional().describe("起始帧索引（从 0 开始，默认 0）"),
+  endFrame: z.number().int().nonnegative().optional().describe("结束帧索引（含，默认最后一帧）"),
+  step: z.number().int().min(1).max(24).optional().describe("抽帧步长（1=逐帧 ones，2=隔帧 twos，3=threes），默认 1"),
+  maxFrames: z.number().int().min(1).max(600).optional().describe("单次最大导出帧数上限，默认 120"),
 });
 
 const plugin: ToolPlugin = {
@@ -78,6 +89,61 @@ const plugin: ToolPlugin = {
       executionMode: "sequential",
       execute(_id, params, signal) {
         return execute(processSchema.parse(params), signal);
+      },
+    }, {
+      name: "extractFrames",
+      label: "按帧号与步长提取序列帧",
+      description: "基于本机 ffprobe 与 ffmpeg 按精确帧范围与步长（如 24fps twos 步长=2）无插值提取有序 PNG 序列帧，保留源尺寸、帧号与时间戳映射。",
+      parameters: z.toJSONSchema(extractFramesSchema, { io: "input", target: "draft-07" }),
+      executionMode: "sequential",
+      async execute(_id, params, signal) {
+        const input = extractFramesSchema.parse(params);
+        signal?.throwIfAborted();
+        const probeResult = await execute({
+          steps: [{ method: "input", args: [input.path] }],
+          operation: { method: "ffprobe", args: [{ options: ["-select_streams", "v:0", "-count_packets"], json: true }] },
+        }, signal);
+        const probeData = probeResult.details as {
+          streams?: Array<{ width?: number; height?: number; r_frame_rate?: string; nb_frames?: string; nb_read_packets?: string }>;
+        };
+        const stream = probeData?.streams?.[0];
+        if (!stream?.width || !stream?.height) throw new Error("无法从 ffprobe 读取视频流尺寸");
+        const fps = parseRationalFps(stream.r_frame_rate);
+        const totalFramesRaw = Number(stream.nb_frames ?? stream.nb_read_packets);
+        const totalFrames = Number.isInteger(totalFramesRaw) && totalFramesRaw > 0 ? totalFramesRaw : undefined;
+        const plan = buildFrameExtractPlan({
+          totalFrames,
+          fps,
+          width: stream.width,
+          height: stream.height,
+          startFrame: input.startFrame,
+          endFrame: input.endFrame,
+          step: input.step,
+          maxFrames: input.maxFrames,
+          outputDir: input.outputDir,
+          prefix: input.prefix,
+        });
+        await execute({
+          steps: [
+            { method: "input", args: [input.path] },
+            { method: "videoFilters", args: [plan.selectFilter] },
+            { method: "outputOptions", args: [["-fps_mode", "passthrough", "-start_number", "1"]] },
+            { method: "output", args: [plan.outputPattern] },
+          ],
+          operation: { method: "run", args: [] },
+        }, signal);
+        const summary = {
+          source: input.path,
+          fps: plan.fps,
+          width: plan.width,
+          height: plan.height,
+          startFrame: plan.startFrame,
+          endFrame: plan.endFrame,
+          step: plan.step,
+          extractedCount: plan.frames.length,
+          frames: plan.frames,
+        };
+        return { content: [{ type: "text" as const, text: JSON.stringify(summary) }], details: summary };
       },
     }];
   },
