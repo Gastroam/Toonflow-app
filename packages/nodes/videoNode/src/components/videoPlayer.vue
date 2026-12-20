@@ -170,7 +170,7 @@ function readPreview(event: Event) {
   if (!handleLoaded(event)) { ready.value = false; source.pause(); return; }
   ready.value = true;
   previewError.value = "";
-  if (poster.value) return;
+  if (poster.value || preload !== "auto") return;
   try {
     const canvas = document.createElement("canvas");
     // ACT: 复用已解码帧，封面最长边限制为 640px；更高清画面由视频播放提供。

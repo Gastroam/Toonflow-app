@@ -1,70 +1,69 @@
 <template>
   <nodeSkeleton
     v-bind="nodeProps"
-    :titleDetail="statusText"
+    :titleDetail="resolution"
     :processing="processingState"
-    v-model:bottomVisible="node.selected"
     :topVisible="node.selected && !rendering"
     topWidth="max-content"
     :downloadUrl="previewUrl"
-    :downloadName="outputFile?.url.split(/[\\/]/).at(-1)">
+    :downloadName="outputFile?.url.split(/[\\/]/).at(-1)"
+    :mediaAspect="activeMediaAspect"
+    @fullscreen="player?.enterFullscreen()">
     <template #topActions>
+      <el-button
+        :icon="IconPlayerPlay"
+        text
+        :disabled="!canRender"
+        :title="canRender ? 'Renderizar en OpenToonz' : 'Selecciona un modelo con setOpenToonzConfig para renderizar'"
+        aria-label="Renderizar en OpenToonz"
+        @click.stop="renderShot">Renderizar</el-button>
+      <el-button
+        v-if="rendering"
+        :icon="IconPlayerStop"
+        text
+        title="Detener"
+        aria-label="Detener"
+        @click.stop="cancelRender">Detener</el-button>
       <mediaToolMenu ref="toolMenu" :tools="actions?.tools ?? []" :source="outputFile" sourceKind="video" :disabled="rendering || actions?.processing" @select="actions?.openTool($event)" />
     </template>
-    <div class="shotPreview nopan" @pointerdown.stop>
-      <video v-if="previewUrl" :key="previewUrl" :src="previewUrl" controls preload="metadata" />
-      <div v-else class="shotEmpty" role="img" aria-label="Sin plano renderizado">
-        <icon-movie :size="48" stroke="1.25" aria-hidden="true" />
-        <span>Conecta el guion y la referencia, y renderiza el plano</span>
-      </div>
-    </div>
-    <template #bottom>
-      <el-card class="controlCard" shadow="never" :bodyStyle="{ padding: '12px 14px' }">
-        <div class="controlRow">
-          <span class="controlLabel">Modelo</span>
-          <el-select v-model="modelKey" filterable :loading="modelsLoading" :disabled="rendering" placeholder="Selecciona un modelo" class="controlField">
-            <el-option v-for="model in models" :key="getNodeModelKey(model)" :label="`${model.providerLabel} · ${model.label}`" :value="getNodeModelKey(model)" />
-          </el-select>
-        </div>
-        <div class="controlRow">
-          <span class="controlLabel">Timing anime</span>
-          <el-select v-model="timing" :disabled="rendering" class="controlField">
-            <el-option label="On 2s · diálogo / acción normal" value="twos" />
-            <el-option label="On 1s · sakuga / acción" value="ones" />
-            <el-option label="On 3s · holds / diálogo pausado" value="threes" />
-          </el-select>
-        </div>
-        <div class="controlRow">
-          <span class="controlLabel">Look</span>
-          <el-select v-model="look" :disabled="rendering" class="controlField">
-            <el-option label="Cel bloom" value="cel_bloom" />
-            <el-option label="Ghibli diffusion" value="ghibli_diffusion" />
-            <el-option label="TV sharp" value="tv_sharp" />
-          </el-select>
-        </div>
-        <el-input
-          v-model="direction"
-          type="textarea"
-          :rows="3"
-          :disabled="rendering"
-          class="directionInput"
-          placeholder="Dirección del plano: acción, cámara, ambiente… (el texto conectado a Guion se usa como base del plano)" />
-        <div v-if="errorText" class="errorText" role="alert">{{ errorText }}</div>
-        <div class="renderRow">
-          <el-button v-if="!rendering" type="primary" :icon="IconPlayerPlay" :disabled="!canRender" @click.stop="renderShot">Renderizar en OpenToonz</el-button>
-          <el-button v-else type="danger" :icon="IconPlayerStop" @click.stop="cancelRender">Detener</el-button>
-          <span v-if="statusText" class="statusText">{{ statusText }}</span>
-        </div>
-      </el-card>
+    <template #topRightActions>
+      <el-dropdown trigger="click" placement="bottom-end" :disabled="rendering || actions?.processing || !player?.ready || player?.capturing" @command="player?.captureFrame($event)">
+        <el-button :icon="IconPhotoScan" :loading="player?.capturing" :disabled="rendering || actions?.processing || !player?.ready || player?.capturing" text title="Capturar fotograma" aria-label="Capturar fotograma" />
+        <template #dropdown>
+          <el-dropdown-menu>
+            <el-dropdown-item command="current" :icon="IconPhotoScan">Capturar fotograma actual</el-dropdown-item>
+            <el-dropdown-item command="first" :icon="IconPlayerSkipBack">Capturar primer fotograma</el-dropdown-item>
+            <el-dropdown-item command="last" :icon="IconPlayerSkipForward">Capturar último fotograma</el-dropdown-item>
+          </el-dropdown-menu>
+        </template>
+      </el-dropdown>
     </template>
+    <mediaNodePreview v-model:resolution="resolution" :src="previewUrl" class="videoContent nopan" :inert="rendering">
+      <videoPlayer
+        v-if="previewUrl"
+        :key="previewUrl"
+        ref="player"
+        :src="previewUrl"
+        preload="metadata"
+        @loadedmetadata="resizeVideo($event, outputIdentityKey)" />
+      <div v-else class="videoEmpty" role="img" aria-label="Sin plano renderizado">
+        <icon-movie :size="48" stroke="1.25" aria-hidden="true" />
+      </div>
+      <div v-if="errorText && !rendering" class="errorBanner nodrag nopan nowheel" role="alert" @pointerdown.stop @mousedown.stop @dblclick.stop>
+        <span class="errorMessage">{{ errorText }}</span>
+        <el-button class="errorClose" :icon="IconX" text circle title="Cerrar aviso" aria-label="Cerrar aviso" @click.stop="errorText = ''" />
+      </div>
+    </mediaNodePreview>
   </nodeSkeleton>
   <videoActions ref="actions" :file="outputFile" :src="previewUrl" :disabled="rendering" />
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref, shallowRef } from "vue";
-import { ElButton, ElCard, ElInput, ElOption, ElSelect } from "element-plus";
-import { IconMovie, IconPlayerPlay, IconPlayerStop } from "@tabler/icons-vue";
+import { computed, nextTick, onMounted, ref, shallowRef, watch } from "vue";
+import { ElButton, ElDropdown, ElDropdownMenu, ElDropdownItem, ElMessage } from "element-plus";
+import { IconMovie, IconPlayerPlay, IconPlayerStop, IconPhotoScan, IconPlayerSkipBack, IconPlayerSkipForward, IconX } from "@tabler/icons-vue";
+import mediaNodePreview from "@toonflow/node-shared/mediaNodePreview";
+import videoPlayer from "@toonflow/node-video/videoPlayer";
 import { findNodeModel, getNodeModelKey, nodeSkeleton, nodeTools, useNode, useNodeInputs, z, type NodeAiModel, type NodeHandle } from "@toonflow/nodes-scaffold/runtime";
 import { useMediaToolResult } from "@toonflow/node-shared/mediaTools";
 import mediaToolMenu from "@toonflow/node-shared/mediaToolMenu";
@@ -80,7 +79,7 @@ defineOptions({
   ] satisfies NodeHandle[],
 });
 
-const { id, node, nodeProps, outputs, files, ai } = useNode({ label: "OpenToonz 2D" });
+const { id, node, nodeProps, outputs, files, ai, updateNodeInternals } = useNode({ label: "OpenToonz 2D" });
 const { getTargetValues } = useNodeInputs();
 
 const data = computed(() => node.data as { model?: string; timing?: string; look?: string; direction?: string });
@@ -99,16 +98,37 @@ const modelsLoading = ref(false);
 const rendering = ref(false);
 const statusText = ref("");
 const errorText = ref("");
+const player = ref<InstanceType<typeof videoPlayer>>();
+const resolution = ref("");
+const decodedAspect = ref(0);
+const decodedAspectKey = ref("");
 let cancelController: AbortController | undefined;
 
 const outputFile = computed(() => outputs.value.video?.dataType === "VIDEO" ? outputs.value.video.value : undefined);
 const { preview } = useMediaToolResult(node.id, "video");
 const actions = ref<InstanceType<typeof videoActions>>();
-const previewUrl = files.useFileUrl(() => outputFile.value ?? preview.value, error => { errorText.value = `No se pudo leer el video: ${error instanceof Error ? error.message : String(error)}`; });
+const activeFile = computed(() => outputFile.value ?? preview.value);
+const previewUrl = files.useFileUrl(() => activeFile.value, error => { errorText.value = `No se pudo leer el video: ${error instanceof Error ? error.message : String(error)}`; });
+const outputIdentityKey = computed(() => `${activeFile.value?.url ?? ""}:${previewUrl.value}`);
+const activeMediaAspect = computed(() => (previewUrl.value && decodedAspectKey.value === outputIdentityKey.value && decodedAspect.value > 0 ? decodedAspect.value : 0));
+watch(outputIdentityKey, () => {
+  decodedAspect.value = 0;
+  decodedAspectKey.value = "";
+}, { flush: "sync" });
 const canRender = computed(() => !rendering.value && Boolean(findNodeModel(models.value, modelKey.value)));
 const processingState = computed(() => rendering.value
   ? { text: statusText.value || "Renderizando en OpenToonz…", cancel: cancelRender }
   : false);
+
+async function resizeVideo(event: Event, expectedKey: string) {
+  if (expectedKey !== outputIdentityKey.value) return;
+  const video = event.currentTarget as HTMLVideoElement | null;
+  if (!video?.videoWidth || !video.videoHeight) return;
+  decodedAspect.value = video.videoWidth / video.videoHeight;
+  decodedAspectKey.value = expectedKey;
+  await nextTick();
+  updateNodeInternals();
+}
 
 onMounted(() => { void loadModels(); });
 
@@ -338,6 +358,7 @@ async function startRender(externalSignal?: AbortSignal) {
     }
     const adopted = setOutput(targetRelativePath, "video/mp4");
     statusText.value = "Plano renderizado";
+    ElMessage.success("Plano renderizado en OpenToonz");
     return adopted;
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
@@ -359,6 +380,74 @@ async function renderShot() {
     await startRender();
   } catch { /* el error ya quedó en errorText */ }
 }
+
+function getConfig() {
+  const selected = findNodeModel(models.value, modelKey.value);
+  return {
+    config: {
+      model: modelKey.value,
+      providerId: selected?.providerId ?? "",
+      modelId: selected?.modelId ?? "",
+      timing: timing.value,
+      look: look.value,
+      direction: direction.value,
+    },
+    rendering: rendering.value,
+    statusText: statusText.value,
+    errorText: errorText.value || undefined,
+    outputs: outputs.value,
+    models: models.value.map(item => ({
+      key: getNodeModelKey(item),
+      providerId: item.providerId,
+      providerLabel: item.providerLabel,
+      modelId: item.modelId,
+      label: item.label,
+    })),
+  };
+}
+
+nodeTools.register({
+  name: "getOpenToonzConfig",
+  description: "Lee la configuración actual del nodo OpenToonz 2D (modelo, timing, look, dirección), el estado de render/error, la salida VIDEO y los modelos disponibles.",
+  parameters: z.strictObject({}),
+  async execute(_args, { signal }) {
+    signal?.throwIfAborted();
+    if (!models.value.length) await loadModels();
+    signal?.throwIfAborted();
+    return getConfig();
+  },
+});
+
+nodeTools.register({
+  name: "setOpenToonzConfig",
+  description: "Actualiza la configuración del nodo OpenToonz 2D (model o providerId+modelId, timing twos/ones/threes, look cel_bloom/ghibli_diffusion/tv_sharp, direction) sin iniciar render.",
+  parameters: z.strictObject({
+    model: z.string().min(1).optional(),
+    providerId: z.string().min(1).optional(),
+    modelId: z.string().min(1).optional(),
+    timing: z.enum(["twos", "ones", "threes"]).optional(),
+    look: z.enum(["cel_bloom", "ghibli_diffusion", "tv_sharp"]).optional(),
+    direction: z.string().max(20000).optional(),
+  }).refine(args => (args.providerId === undefined) === (args.modelId === undefined), "providerId y modelId deben proporcionarse juntos"),
+  async execute(args, { signal }) {
+    signal?.throwIfAborted();
+    if (rendering.value) throw new Error("Hay un render en curso; espera o detén el render antes de cambiar la configuración");
+    if (args.model !== undefined || args.modelId !== undefined) {
+      if (!models.value.length) await loadModels();
+      signal?.throwIfAborted();
+      if (rendering.value) throw new Error("Hay un render en curso; espera o detén el render antes de cambiar la configuración");
+      const choice = args.modelId !== undefined
+        ? findNodeModel(models.value, { providerId: args.providerId ?? "", modelId: args.modelId })
+        : findNodeModel(models.value, args.model!);
+      if (!choice) throw new Error("Selecciona un modelo válido devuelto por getOpenToonzConfig");
+      modelKey.value = getNodeModelKey(choice);
+    }
+    if (args.timing !== undefined) timing.value = args.timing;
+    if (args.look !== undefined) look.value = args.look;
+    if (args.direction !== undefined) direction.value = args.direction;
+    return getConfig();
+  },
+});
 
 nodeTools.register({
   name: "renderOpenToonzScene",
@@ -384,75 +473,64 @@ nodeTools.register({
 </script>
 
 <style scoped lang="scss">
-.shotPreview {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background: var(--el-fill-color-light);
-  border-radius: 8px;
+.videoContent {
+  &[inert] :deep(.playerControls) { visibility: hidden; }
+  .nodeSkeleton.resized & {
+    height: 100%;
+    min-height: 0;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    --nodeMediaHeight: 100%;
+
+    .videoEmpty { min-height: 0; height: 100%; }
+  }
+
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 144px;
   overflow: hidden;
+  border-radius: var(--el-border-radius-base);
 
-  video {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    background: #000;
+  .videoEmpty {
+    display: grid;
+    place-items: center;
+    min-height: 144px;
+    color: var(--el-text-color-placeholder);
   }
 
-  .shotEmpty {
-    width: 100%;
-    height: 100%;
+  .errorBanner {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    z-index: 2;
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    color: var(--el-text-color-secondary);
-    font-size: 12px;
-    text-align: center;
-    padding: 12px;
-  }
-}
-
-.controlCard {
-  .controlRow {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 8px;
-
-    .controlLabel {
-      min-width: 92px;
-      font-size: 12px;
-      color: var(--el-text-color-regular);
-    }
-
-    .controlField {
-      flex: 1;
-    }
-  }
-
-  .directionInput {
-    margin-bottom: 8px;
-  }
-
-  .errorText {
+    align-items: flex-start;
+    gap: 6px;
+    max-height: calc(100% - 16px);
+    padding: 6px 8px;
+    overflow: auto;
+    border: 1px solid color-mix(in srgb, var(--el-color-danger) 45%, transparent);
+    border-radius: var(--el-border-radius-base);
+    background: color-mix(in srgb, var(--el-bg-color-overlay) 92%, transparent);
     color: var(--el-color-danger);
     font-size: 12px;
-    margin-bottom: 8px;
-    white-space: pre-wrap;
-  }
+    line-height: 1.4;
 
-  .renderRow {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+    .errorMessage {
+      flex: 1;
+      min-width: 0;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
 
-    .statusText {
-      font-size: 12px;
-      color: var(--el-text-color-secondary);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+    .errorClose {
+      flex: none;
+      width: 20px;
+      height: 20px;
+      margin: 0;
+      padding: 0;
+      color: inherit;
     }
   }
 }
