@@ -30,7 +30,7 @@ Nunca dependas de un solo JPG plano para una escena con actuación o cámara. De
 ## 2. Estándar ultrawide `2.35:1` para cámara y *traveling*
 
 - Todo escenario base (`ENV-*`) se entrega en **aspect ratio `2.35:1`** (`1692×720` para planos `1280×720`, o `2538×1080` para `1080p`): da **`+412 px` de margen horizontal** listo para *traveling*, paneo de seguimiento y reencuadres sin bordes vacíos.
-- **Realidad del proveedor en ToonFlow**: si el modelo de imagen solo expone `16:9` (p. ej. `googleFlow/nano2` y `nano3`, que devuelven placas `2720×1530`), encuadra la acción en el **`75%` central vertical** y recorta a `2.35:1` (`2720×1157` → `1692×720`). Nunca estires ni hagas *upscale* artificial.
+- **Realidad del proveedor en ToonFlow**: si el modelo de imagen solo expone `16:9` (p. ej. `googleFlow/nano2` y `nano3` en el adaptador actual de ToonFlow, que devuelven placas `2720×1530`; `21:9` existe en `gflow 0.118.0` MCP pero aún no está expuesto en el adaptador), encuadra la acción en el **`75%` central vertical** y recorta a `2.35:1` (`2720×1157` → `1692×720`). Nunca estires ni hagas *upscale* artificial.
 - Para recorridos largos de pasillo o calle (*Yoko-kan* `> 2.0×`), genera 2 placas `16:9` contiguas usando la primera como `{{ref 1}}` y únelas antes de recortar.
 
 ---

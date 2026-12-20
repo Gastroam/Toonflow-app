@@ -2,7 +2,7 @@
 
 Cosas que fallan con frecuencia al ejecutar S5–S7 en el lienzo de Toonflow: cómo se lee el lienzo, cómo se trunca, cómo se separan confirmación/autorización/adopción, cómo los prompts son archivos versionados y cómo se registran el libro de registro y la entrega.
 
-Dos reglas generales: **no hagas sondeos** (lee solo en cuatro momentos: al empezar, antes de modificar un nodo, si hay error o sospechas de que algo lo cambió, y antes de la entrega; tras enviar una generación termina por defecto esta ronda y no consultes el estado una y otra vez; si hay que esperar, usa una espera larga en lugar de lecturas repetidas); **pregunta antes de generar**. La organización, el nombrado y la disposición de lienzo y recursos siguen el `AGENTS.md` del proyecto.
+Dos reglas generales: **no hagas sondeos** (lee solo en cuatro momentos: al empezar, antes de modificar un nodo, si hay error o sospechas de que algo lo cambió, y antes de la entrega; tras enviar una generación termina por defecto esta ronda y no consultes el estado una y otra vez; si hay que esperar, usa una espera larga en lugar de lecturas repetidas); **confirma el alcance antes de generar salvo que exista una `productionAuth` activa que lo cubra**. La organización, el nombrado y la disposición de lienzo y recursos siguen el `AGENTS.md` del proyecto.
 
 ## 1. Cómo se lee el lienzo
 

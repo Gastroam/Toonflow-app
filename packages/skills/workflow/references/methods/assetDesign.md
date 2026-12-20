@@ -151,7 +151,7 @@ Prioridad fijada a fuego: **identidad > espacio y acción > óptica y luz > esti
 
 Una lámina bonita no demuestra nada; el recurso cuenta si sobrevive en movimiento.
 
-**Diez pruebas**: acciones distintas, tamaños de plano distintos, lugares distintos; genera diez veces y en las diez se reconoce la misma persona. Prueba al personaje junto con su lugar. Para el personaje, cuatro pruebas de presión más: **llorar, reír, hablar, llamar por teléfono** — el primer plano calmado es el que más se parece y el que más engaña. La prueba es generación; cada lote se pregunta antes al usuario; se pueden probar 3 primero y completar al pasar.
+**Diez pruebas**: acciones distintas, tamaños de plano distintos, lugares distintos; genera diez veces y en las diez se reconoce la misma persona. Prueba al personaje junto con su lugar. Para el personaje, cuatro pruebas de presión más: **llorar, reír, hablar, llamar por teléfono** — el primer plano calmado es el que más se parece y el que más engaña. La prueba es generación; sin `productionAuth` activa que la cubra, cada lote se pregunta antes al usuario; se pueden probar 3 primero y completar al pasar.
 
 Si se rompe, primero cambia palabras; **solo se reconstruye el recurso si el mismo problema aparece por segunda vez**.
 

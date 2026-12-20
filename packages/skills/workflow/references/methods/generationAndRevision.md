@@ -2,7 +2,7 @@
 
 Se usa en S5: antes de empezar a sacar muestras, fija el presupuesto y el criterio de aprobación; cuando un plano sale mal, a qué capa pertenece, qué se toca primero y cuándo se detiene. Las correcciones concretas están en cada método correspondiente; este archivo se ocupa de la triage y la disciplina.
 
-Toda generación se pregunta antes al usuario: qué se genera, cuántas imágenes o piezas, y para qué sirven.
+Sin una autorización estructurada de producción (`productionAuth`) activa que cubra el lote, toda generación se pregunta antes al usuario: qué se genera, cuántas imágenes o piezas, y para qué sirven. Cuando sí existe una `productionAuth` vigente y dentro de los topes aprobados (también heredada por los especialistas delegados de Creative Studio), se avanza sin pedir confirmaciones repetidas por cada llamada, manteniendo intactos la autorización del proveedor, los topes por operación, la comprobación de revocación y la no repetición automática de envíos inciertos.
 
 ## 0. Revisión en tres dimensiones (técnica, creativa, auditiva)
 

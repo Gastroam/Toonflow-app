@@ -16,6 +16,7 @@ Trabaja estrictamente con lo que el servidor soporta:
   - `traced`: PNG vectorizado por OpenToonz en tiempo de compilación (`add_layer(mode="traced")`, métodos `outline` para regiones de color o `centerline` para líneas de tinta, con `maxColors`, `accuracy`, `despeckling`, `threshold`). Útil cuando necesitas limpiar o adaptar a vector `.pli` un dibujo de línea o color plano.
   - `vector`: formas editables (`.pli` al compilar) vía `import_svg` o `draw`.
 - **Qué NO existe en este MCP:** No hay niveles Toonz Raster `.tlv`, ni paletas indexadas `.tpl`, ni `Palette Filter`, ni nodo `Cast Shadow`. Por tanto, el cel shading del personaje **debe venir pintado en las imágenes de pose importadas** (o trazado en `outline`/SVG) y la integración de luz/atmósfera se ejecuta con capas `SHADOW_*`/`FX_*` + `apply_look`.
+- **Presentación del nodo (`CANVAS-UX-2`):** `opentoonzNode` reutiliza `mediaNodePreview`, el `videoPlayer` compartido, `captureFrame` y la barra superior (`Renderizar` y cancelación vía `processingState.cancel`), sin formulario técnico inferior. La configuración técnica se lee y actualiza mediante `getOpenToonzConfig` y `setOpenToonzConfig`.
 
 ---
 
