@@ -98,6 +98,8 @@ import mediaToolDialog from "@toonflow/node-shared/mediaToolDialog";
 import { useMediaToolResult, type MediaToolContext, type MediaToolSelection } from "@toonflow/node-shared/mediaTools";
 import { createLocalModelClient } from "@toonflow/plugin-server/localModelClient";
 import { runImageModel } from "./imageModels";
+import { readImageBitmap } from "./imageCanvas";
+import { extractExteriorMatte } from "./exteriorMatte";
 import { imageTools, runImageTool } from "./imageTools";
 import { fallbackImageFormat } from "./imageCanvas";
 import imageGridSplit from "./components/imageGridSplit.vue";
@@ -197,18 +199,51 @@ nodeTools.register({
 
 nodeTools.register({
   name: "removeBackground",
-  description: "Quita el fondo de una imagen del workspace con el modelo local ORMBG ya instalado (matte): escribe un PNG derivado con canal alfa y lo asigna como salida de imagen de este nodo; el original no se toca. Si una imagen generada no trae alpha real (p. ej. poses de personaje para componer sobre otro fondo), llama primero esta herramienta y entrega el resultado al nodo de destino.",
+  description: "Quita el fondo de una imagen del workspace: mode='ormbg' (por defecto, modelo local ORMBG para fondos generales) o mode='exteriorFlood' (relleno exterior determinista desde el perímetro que preserva ropa/accesorios blancos interiores y reporta métricas de matte). Escribe un PNG derivado con canal alfa sin tocar el original.",
   parameters: z.strictObject({
     path: z.string().min(1).max(4096).describe("Ruta relativa al workspace de la imagen de origen"),
+    mode: z.enum(["ormbg", "exteriorFlood"]).default("ormbg").describe("ormbg=general; exteriorFlood=fondo uniforme exterior preservando blancos interiores"),
+    tolerance: z.number().int().min(1).max(150).optional().describe("Solo exteriorFlood: tolerancia de color del fondo (por defecto 32)"),
   }),
-  async execute({ path }, { signal }) {
+  async execute({ path, mode = "ormbg", tolerance }, { signal }) {
     signal?.throwIfAborted();
     if (task.value || uploading.value || editor.value?.busy || inpaintPrompt.value?.creating || lighting.value?.generating || multiAngle.value?.generating || panorama.value?.busy) throw new Error("La imagen se está procesando; inténtalo de nuevo en un momento");
     const mimeType = getMediaMimeType({ name: path, type: "" });
     if (!mimeType.startsWith("image/") || mimeType === "image/gif") throw new Error("Selecciona una imagen estática; los GIF no sirven para esta herramienta");
     const workspace = files.getWorkspaceFiles();
-    const model = createLocalModelClient();
     const abortSignal = signal ?? new AbortController().signal;
+    const segments = path.split("/").filter(Boolean);
+    const fileName = segments.at(-1)!.replace(/\.[^.]+$/, "");
+    const dir = segments.slice(0, -1).join("/");
+    const url = `${dir ? `${dir}/` : ""}${fileName}_matte_${Date.now()}.png`;
+    if (mode === "exteriorFlood") {
+      uploading.value = true;
+      try {
+        const bitmap = await readImageBitmap({ workspace, signal: abortSignal } as MediaToolContext, path);
+        const canvas = document.createElement("canvas");
+        try {
+          canvas.width = bitmap.width;
+          canvas.height = bitmap.height;
+          const ctx = canvas.getContext("2d", { willReadFrequently: true });
+          if (!ctx) throw new Error("No se pudo crear el lienzo de imagen");
+          ctx.drawImage(bitmap, 0, 0);
+          const src = ctx.getImageData(0, 0, bitmap.width, bitmap.height);
+          const result = extractExteriorMatte(src.data, bitmap.width, bitmap.height, { tolerance });
+          ctx.putImageData(new ImageData(result.data, result.width, result.height), 0, 0);
+          const png = await new Promise<Blob>((resolve, reject) => canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("Error al codificar PNG")), "image/png"));
+          abortSignal.throwIfAborted();
+          await workspace.write(url, png, true);
+          outputs.value.image = { dataType: "IMAGE", value: { url, mimeType: "image/png" } };
+          return { ...outputs.value.image, mode, metrics: result.metrics };
+        } finally {
+          bitmap.close();
+          canvas.width = canvas.height = 0;
+        }
+      } finally {
+        uploading.value = false;
+      }
+    }
+    const model = createLocalModelClient();
     const item = (await model.list(abortSignal)).find(entry => entry.id === "ormbg");
     if (!item?.installed) throw new Error("El modelo local ORMBG no está instalado; descárgalo primero en Ajustes");
     uploading.value = true;
@@ -225,10 +260,6 @@ nodeTools.register({
       const [result] = await runImageModel("ormbg", context);
       if (!result) throw new Error("El modelo no devolvió ninguna imagen");
       abortSignal.throwIfAborted();
-      const segments = path.split("/").filter(Boolean);
-      const fileName = segments.at(-1)!.replace(/\.[^.]+$/, "");
-      const dir = segments.slice(0, -1).join("/");
-      const url = `${dir ? `${dir}/` : ""}${fileName}_matte_${Date.now()}.png`;
       await workspace.rename(result.path, url);
       outputs.value.image = { dataType: "IMAGE", value: { url, mimeType: "image/png" } };
       return outputs.value.image;
