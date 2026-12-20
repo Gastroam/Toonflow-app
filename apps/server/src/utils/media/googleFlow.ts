@@ -16,6 +16,14 @@ import { detectMimeType } from "@/utils/media/priceReference";
 import { isWithin } from "@/utils/workspace/files";
 import { isEnabled as isMultiTenantEnabled } from "@/utils/multiTenant/mode";
 import { reserveImageBudget, reserveProductionBudget, type ProductionReservation } from "@/agent/runtime/productionAuth";
+import {
+  extractFlowProjectIdFromReply,
+  isFlowProjectUnavailableError,
+  markFlowProjectCreationStarted,
+  markFlowProjectCreationSucceeded,
+  markFlowProjectCreationUncertain,
+  resolveWorkspaceFlowProjectForSlot,
+} from "@/utils/media/googleFlowProjects";
 
 export const googleFlowProviderId = "googleFlow";
 const googleFlowVersion = "1.0.0";
@@ -1032,6 +1040,13 @@ export async function getGoogleFlowRuntimeDiagnostics() {
   };
 }
 
+export async function listGoogleFlowRemoteProjects(profile?: string, signal?: AbortSignal) {
+  assertLocalReadOnlyAccess();
+  return withGflowMcp({ spend: false, signal, ...(profile ? { profile } : {}) }, async callTool => (
+    callTool("gflow_list_projects", { ...(profile ? { profile } : {}), limit: 100, offset: 0 })
+  ));
+}
+
 export async function inspectGoogleFlowReadOnly(signal?: AbortSignal) {
   assertLocalReadOnlyAccess();
   return withGflowMcp({ spend: false, signal }, async callTool => {
@@ -1179,6 +1194,7 @@ export function createGoogleFlowRuntimeProvider(
   signal?: AbortSignal,
   saveTaskData?: (data: ProviderTaskData) => Promise<void>,
   onStaging?: (stagingId: string) => void,
+  workspaceDirectory?: string,
 ) {
   const sourceRevision = createHash("sha256").update(JSON.stringify({ id: googleFlowProviderId, version: googleFlowVersion, models: googleFlowModels })).digest("hex");
   const config = getGoogleFlowConfig() as Record<string, unknown>;
@@ -1285,12 +1301,32 @@ export function createGoogleFlowRuntimeProvider(
         if (!isGoogleFlowGenerationAuthorized()) {
           fail("Google Flow 自动生成当前已锁定，需先完成上游访问许可确认与 GF-2 授权", 403);
         }
+        const projectResolution = await resolveWorkspaceFlowProjectForSlot(
+          workspaceDirectory,
+          slot,
+          typeof request.other?.project === "string" ? request.other.project : undefined,
+        );
         const reservation: ProductionReservation | null = await reserveImageBudget();
         const stagingDir = await ensureStagingDir(stagingId);
         onStaging?.(stagingId);
-        await saveTaskData?.({ stage: "submitting", stagingId, outFile, model, aspect, refCount: referenceImages.length, profile: slot.profile, home: slot.home });
+        if (projectResolution.kind === "create" && workspaceDirectory) {
+          await markFlowProjectCreationStarted(workspaceDirectory, slot, projectResolution.projectName);
+        }
+        let effectiveProjectId = projectResolution.kind === "reuse" ? projectResolution.projectId : undefined;
+        await saveTaskData?.({
+          stage: "submitting",
+          stagingId,
+          outFile,
+          model,
+          aspect,
+          refCount: referenceImages.length,
+          ...(effectiveProjectId ? { flowProjectId: effectiveProjectId } : {}),
+          profile: slot.profile,
+          home: slot.home,
+        });
         let generated = false;
         let submitted = false;
+        let recoveredMediaId: string | undefined;
         try {
           const stagedRefs = await Promise.all(
             referenceImages.map((image, index) => stageInputImage(stagingDir, image, `ref_${String(index + 1).padStart(2, "0")}`)),
@@ -1304,8 +1340,20 @@ export function createGoogleFlowRuntimeProvider(
               count: 1,
               out_file: outFile,
               wait: true,
+              ...(projectResolution.kind === "reuse" ? { project: projectResolution.projectId } : {}),
+              ...(projectResolution.kind === "create" ? { project_name: projectResolution.projectName } : {}),
               ...(stagedRefs.length ? { reference_images: stagedRefs } : {}),
             });
+            const createdProjectId = extractFlowProjectIdFromReply(reply);
+            if (createdProjectId) {
+              effectiveProjectId = createdProjectId;
+              if (projectResolution.kind === "create" && workspaceDirectory) {
+                await markFlowProjectCreationSucceeded(workspaceDirectory, slot, createdProjectId, projectResolution.projectName);
+              }
+            }
+            const mediaId = typeof reply.flow_media_id === "string" ? reply.flow_media_id
+              : typeof reply.media_id === "string" ? reply.media_id : undefined;
+            if (mediaId) recoveredMediaId = mediaId;
             const files = Array.isArray(reply.files) ? reply.files.filter((item): item is string => typeof item === "string") : [];
             const candidatePath = files[0] ? (relative(stagingDir, resolve(stagingDir, files[0])).startsWith("..") ? outFile : files[0]) : outFile;
             if (candidatePath !== outFile) {
@@ -1320,15 +1368,39 @@ export function createGoogleFlowRuntimeProvider(
             if (!direct) fail("Google Flow 未生成有效的本地图片文件", 502);
             generated = true;
           });
+          if (projectResolution.kind === "create" && workspaceDirectory && !effectiveProjectId) {
+            await markFlowProjectCreationUncertain(workspaceDirectory, slot, projectResolution.projectName, "gflow no devolvió project_id tras la creación");
+          }
           const asset = await readStagedImage(stagingDir, outFile);
           if (!asset) fail("Google Flow 暂存图片校验失败", 502);
-          await saveTaskData?.({ stage: "staged", stagingId, outFile, model, aspect, profile: slot.profile, home: slot.home });
+          await saveTaskData?.({
+            stage: "staged",
+            stagingId,
+            outFile,
+            model,
+            aspect,
+            ...(effectiveProjectId ? { flowProjectId: effectiveProjectId } : {}),
+            ...(recoveredMediaId ? { mediaId: recoveredMediaId } : {}),
+            profile: slot.profile,
+            home: slot.home,
+          });
           return [asset];
         } catch (error) {
           if (reservation && !submitted) await reservation.release().catch(() => undefined);
+          if (projectResolution.kind === "create" && workspaceDirectory && submitted && !effectiveProjectId) {
+            await markFlowProjectCreationUncertain(workspaceDirectory, slot, projectResolution.projectName, error).catch(() => undefined);
+          }
           if (!generated) {
             const existing = await readStagedImage(stagingDir, outFile).catch(() => null);
             if (!existing) await rm(stagingDir, { recursive: true, force: true }).catch(() => {});
+          }
+          if (projectResolution.kind === "reuse" && isFlowProjectUnavailableError(error)) {
+            fail(
+              `El proyecto Flow vinculado (${projectResolution.projectId}) no existe o es inaccesible. `
+              + "No se creó ningún proyecto sustituto automáticamente. Revincula un proyecto existente o cambia al modo «auto»/«independent».",
+              409,
+              "FLOW_PROJECT_UNAVAILABLE",
+            );
           }
           throw error;
         }
@@ -1354,13 +1426,33 @@ export function createGoogleFlowRuntimeProvider(
         if (!isGoogleFlowGenerationAuthorized()) {
           fail("Google Flow 自动生成当前已锁定，需先完成上游访问许可确认与 GF-2/GF-3 授权", 403);
         }
+        const projectResolution = await resolveWorkspaceFlowProjectForSlot(
+          workspaceDirectory,
+          slot,
+          typeof request.other?.project === "string" ? request.other.project : undefined,
+        );
         // Creative Studio (paso 2): reserva del conteo de clips contra la
         // autorización de producción tras adquirir el turno del perfil y
         // revalidar autorización, antes de preparar o enviar nada.
         const reservation: ProductionReservation | null = await reserveProductionBudget({ videoClips: 1 });
         const stagingDir = await ensureStagingDir(stagingId);
         onStaging?.(stagingId);
-        await saveTaskData?.({ stage: "submitting", mediaType: "video", stagingId, outFile, model, aspect, gflowMode, profile: slot.profile, home: slot.home });
+        if (projectResolution.kind === "create" && workspaceDirectory) {
+          await markFlowProjectCreationStarted(workspaceDirectory, slot, projectResolution.projectName);
+        }
+        let effectiveProjectId = projectResolution.kind === "reuse" ? projectResolution.projectId : undefined;
+        await saveTaskData?.({
+          stage: "submitting",
+          mediaType: "video",
+          stagingId,
+          outFile,
+          model,
+          aspect,
+          gflowMode,
+          ...(effectiveProjectId ? { flowProjectId: effectiveProjectId } : {}),
+          profile: slot.profile,
+          home: slot.home,
+        });
         let generated = false;
         let submitted = false;
         let recoveredMediaId: string | undefined;
@@ -1381,17 +1473,37 @@ export function createGoogleFlowRuntimeProvider(
               max_credits: maxCredits,
               out_file: outFile,
               wait: true,
+              ...(projectResolution.kind === "reuse" ? { project: projectResolution.projectId } : {}),
+              ...(projectResolution.kind === "create" ? { project_name: projectResolution.projectName } : {}),
               ...(duration !== undefined ? { duration } : {}),
               ...(resolution !== undefined ? { resolution } : {}),
               ...(initialFramePath ? { initial_frame: initialFramePath } : {}),
               ...(endFramePath ? { end_frame: endFramePath } : {}),
               ...(stagedRefs.length ? { reference_images: stagedRefs } : {}),
             });
+            const createdProjectId = extractFlowProjectIdFromReply(reply);
+            if (createdProjectId) {
+              effectiveProjectId = createdProjectId;
+              if (projectResolution.kind === "create" && workspaceDirectory) {
+                await markFlowProjectCreationSucceeded(workspaceDirectory, slot, createdProjectId, projectResolution.projectName);
+              }
+            }
             const mediaId = typeof reply.flow_media_id === "string" ? reply.flow_media_id
               : typeof reply.media_id === "string" ? reply.media_id : undefined;
             if (mediaId) {
               recoveredMediaId = mediaId;
-              await saveTaskData?.({ stage: "generated", mediaType: "video", stagingId, outFile, model, aspect, mediaId, profile: slot.profile, home: slot.home });
+              await saveTaskData?.({
+                stage: "generated",
+                mediaType: "video",
+                stagingId,
+                outFile,
+                model,
+                aspect,
+                mediaId,
+                ...(effectiveProjectId ? { flowProjectId: effectiveProjectId } : {}),
+                profile: slot.profile,
+                home: slot.home,
+              });
             }
             const files = Array.isArray(reply.files) ? reply.files.filter((item): item is string => typeof item === "string") : [];
             const candidatePath = files[0] ? (relative(stagingDir, resolve(stagingDir, files[0])).startsWith("..") ? outFile : files[0]) : outFile;
@@ -1407,22 +1519,64 @@ export function createGoogleFlowRuntimeProvider(
             if (!direct) fail("Google Flow 未生成有效的本地视频文件", 502);
             generated = true;
           });
+          if (projectResolution.kind === "create" && workspaceDirectory && !effectiveProjectId) {
+            await markFlowProjectCreationUncertain(workspaceDirectory, slot, projectResolution.projectName, "gflow no devolvió project_id tras la creación");
+          }
           const asset = await readStagedVideo(stagingDir, outFile, signal);
           if (!asset) fail("Google Flow 暂存视频校验失败", 502);
-          await saveTaskData?.({ stage: "staged", mediaType: "video", stagingId, outFile, model, aspect, ...(recoveredMediaId ? { mediaId: recoveredMediaId } : {}), profile: slot.profile, home: slot.home });
+          await saveTaskData?.({
+            stage: "staged",
+            mediaType: "video",
+            stagingId,
+            outFile,
+            model,
+            aspect,
+            ...(effectiveProjectId ? { flowProjectId: effectiveProjectId } : {}),
+            ...(recoveredMediaId ? { mediaId: recoveredMediaId } : {}),
+            profile: slot.profile,
+            home: slot.home,
+          });
           return [asset];
         } catch (error) {
           if (reservation && !submitted) await reservation.release().catch(() => undefined);
           const payload = record((error as { gflowPayload?: unknown } | null)?.gflowPayload);
+          const errProjectId = extractFlowProjectIdFromReply(payload);
+          if (errProjectId && !effectiveProjectId) {
+            effectiveProjectId = errProjectId;
+            if (projectResolution.kind === "create" && workspaceDirectory) {
+              await markFlowProjectCreationSucceeded(workspaceDirectory, slot, errProjectId, projectResolution.projectName).catch(() => undefined);
+            }
+          } else if (projectResolution.kind === "create" && workspaceDirectory && submitted && !effectiveProjectId) {
+            await markFlowProjectCreationUncertain(workspaceDirectory, slot, projectResolution.projectName, error).catch(() => undefined);
+          }
           const errMediaId = typeof payload.flow_media_id === "string" ? payload.flow_media_id
             : typeof payload.media_id === "string" ? payload.media_id : undefined;
           if (errMediaId && errMediaId !== recoveredMediaId) {
             recoveredMediaId = errMediaId;
-            await saveTaskData?.({ stage: "generated", mediaType: "video", stagingId, outFile, model, aspect, mediaId: errMediaId, profile: slot.profile, home: slot.home }).catch(() => {});
+            await saveTaskData?.({
+              stage: "generated",
+              mediaType: "video",
+              stagingId,
+              outFile,
+              model,
+              aspect,
+              mediaId: errMediaId,
+              ...(effectiveProjectId ? { flowProjectId: effectiveProjectId } : {}),
+              profile: slot.profile,
+              home: slot.home,
+            }).catch(() => {});
           }
           if (!generated && !recoveredMediaId) {
             const existing = await readStagedVideo(stagingDir, outFile, signal).catch(() => null);
             if (!existing) await rm(stagingDir, { recursive: true, force: true }).catch(() => {});
+          }
+          if (projectResolution.kind === "reuse" && isFlowProjectUnavailableError(error)) {
+            fail(
+              `El proyecto Flow vinculado (${projectResolution.projectId}) no existe o es inaccesible. `
+              + "No se creó ningún proyecto sustituto automáticamente. Revincula un proyecto existente o cambia al modo «auto»/«independent».",
+              409,
+              "FLOW_PROJECT_UNAVAILABLE",
+            );
           }
           throw error;
         }

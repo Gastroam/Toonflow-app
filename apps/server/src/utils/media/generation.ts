@@ -319,7 +319,7 @@ async function configuredProvider(request: MediaGenerationRequest, mediaType: "i
     if (!isGoogleFlowEnabled()) invalid("请先在「设置 → 媒体模型」中启用 Google Flow (Local)");
     const info = googleFlowProviderMetadata();
     if (!resume && !info.models.some(model => model.id === request.modelId && model.type === mediaType)) invalid("所选媒体模型不存在或类型不匹配，请重新选择");
-    const provider = createGoogleFlowRuntimeProvider(signal, saveTaskData, onStaging);
+    const provider = createGoogleFlowRuntimeProvider(signal, saveTaskData, onStaging, directory);
     return { provider, request };
   }
   if (request.providerId === elevenLabsProviderId) {
