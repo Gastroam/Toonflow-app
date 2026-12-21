@@ -4,7 +4,7 @@ import { mkdir, rm } from "@toonflow/file";
 import { t } from "@/lib/i18n";
 import { createAgentSession, DefaultResourceLoader, SessionManager, SettingsManager } from "@earendil-works/pi-coding-agent";
 import type { AgentSession, Skill, ToolDefinition } from "@earendil-works/pi-coding-agent";
-import type { ImageContent } from "@earendil-works/pi-ai";
+import type { AssistantMessage, ImageContent } from "@earendil-works/pi-ai";
 import type { QuestionContext } from "@toonflow/tools-scaffold/runtime";
 import { createSkillContext, loadAgentSkills } from "@/agent/skills";
 import { createAgentToolContext } from "@/agent/tools";
@@ -329,6 +329,8 @@ export async function run(options: {
     const toolBlocks = new Map<string, string>();
     // 阈值压缩失败不让本轮作废（上下文可能仍装得下）；只有模型请求随后也失败时，把压缩失败原因一并报出。
     let compactionError: string | undefined;
+    // Pi puede retirar del historial una respuesta truncada al intentar compactar.
+    let reply: AssistantMessage | undefined;
     session.subscribe(event => {
       if (event.type === "compaction_start" || event.type === "compaction_end") {
         send({ type: "compaction", active: event.type === "compaction_start" });
@@ -352,6 +354,7 @@ export async function run(options: {
         }
       }
       if (event.type === "message_end" && event.message.role === "assistant") {
+        reply = event.message;
         const toolStatus = event.message.stopReason === "error" || event.message.stopReason === "aborted" ? "interrupted" : "running";
         event.message.content.forEach((part, index) => {
           const blockId = `${messageIndex}:${index}`;
@@ -378,9 +381,8 @@ export async function run(options: {
     });
     await session.prompt(options.prompt, { expandPromptTemplates: false, images: options.images });
     active.controller.signal.throwIfAborted();
-    const reply = session.messages.findLast(message => message.role === "assistant");
-    if (!reply || reply.role !== "assistant") throw new Error("模型未返回回复");
     const withCompactionError = (message: string) => compactionError ? `${message}（${compactionError}）` : message;
+    if (!reply) throw new Error(withCompactionError("模型未返回回复"));
     if (reply.stopReason === "error" || reply.stopReason === "aborted") throw new Error(withCompactionError(reply.errorMessage || "模型请求失败"));
     if (reply.stopReason === "length") throw new Error(withCompactionError("模型回复因长度限制被截断，未能完整生成回答。"));
     send({ type: "complete", text: reply.content.filter(part => part.type === "text").map(part => part.text).join("\n"), toolResults });

@@ -136,6 +136,9 @@ const modelContextLimits: { id: string | RegExp; contextWindow: number; maxToken
   // 1.0 and 1.1 coincide at 1048576/524288, so the unversioned name resolves the same.
   { id: "muse-ember", contextWindow: 1048576, maxTokens: 524288 },
 
+  // OpenCode Go https://opencode.ai/inference/go/openai/v1/models
+  { id: "longcat-2.5", contextWindow: 1000000, maxTokens: 262144 },
+
   // Xiaomi MiMo: API oficial (mi.com) y catálogo Pi; 1M contexto total y 128K salida máxima.
   { id: "mimo-v2.6-pro", contextWindow: 1048576, maxTokens: 131072 },
   { id: "mimo-v2.6-flash", contextWindow: 1048576, maxTokens: 131072 },

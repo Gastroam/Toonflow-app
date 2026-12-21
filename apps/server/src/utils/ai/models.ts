@@ -24,14 +24,20 @@ const modelSchema = z.object({
     input: z.number().int().positive().optional(),
     output: z.number().int().positive().optional(),
   }).optional(),
+  limit: z.object({
+    context: z.number().int().positive().optional().catch(undefined),
+    input: z.number().int().positive().optional().catch(undefined),
+    output: z.number().int().positive().optional().catch(undefined),
+  }).optional().catch(undefined),
 });
 
-function advertisedLimits(item: z.infer<typeof modelSchema>) {
+function advertisedLimits(item: z.infer<typeof modelSchema>, hostname: string) {
+  const limit = hostname === "opencode.ai" ? item.limit : undefined;
   const first = (...values: (number | undefined)[]) => values.find(value => value !== undefined);
   return {
-    advertisedContextWindow: first(item.contextWindow, item.top_provider?.context_length, item.context_length, item.context_window, item.inputTokenLimit, item.limits?.input, item.max_input_tokens),
-    advertisedMaxOutputTokens: first(item.max_output_tokens, item.top_provider?.max_completion_tokens, item.max_completion_tokens, item.outputTokenLimit, item.limits?.output),
-    advertisedMaxInputTokens: first(item.max_input_tokens, item.inputTokenLimit, item.limits?.input),
+    advertisedContextWindow: first(item.contextWindow, item.top_provider?.context_length, item.context_length, item.context_window, item.inputTokenLimit, item.limits?.input, item.max_input_tokens, limit?.context),
+    advertisedMaxOutputTokens: first(item.max_output_tokens, item.top_provider?.max_completion_tokens, item.max_completion_tokens, item.outputTokenLimit, item.limits?.output, limit?.output),
+    advertisedMaxInputTokens: first(item.max_input_tokens, item.inputTokenLimit, item.limits?.input, limit?.input),
   };
 }
 
@@ -61,7 +67,7 @@ export async function fetchProviderModels({ apiUrl, protocol, apiKey, headers: c
     for (const item of items) {
       const id = item.id?.trim();
       if (!id) throw new Error("获取到的模型列表包含无效的模型 ID，无法正常加载。");
-      models.set(id, { id, label: item.display_name || item.displayName || id, ...advertisedLimits(item) });
+      models.set(id, { id, label: item.display_name || item.displayName || id, ...advertisedLimits(item, url.hostname) });
     }
     const cursor = protocol === "anthropic-messages" && result.has_more ? result.last_id : undefined;
     if (protocol === "anthropic-messages" && result.has_more && !cursor) throw new Error("模型列表缺少分页游标，无法继续获取后续模型。");
