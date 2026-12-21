@@ -264,7 +264,7 @@ const fetchedModels = shallowRef<CustomProviderModel[]>([]);
 const selectedIds = ref(new Set<string>());
 const modelSearch = ref("");
 const saving = ref(false);
-const thinkingLevelLabels: Record<ThinkingLevel, string> = { off: "关闭", minimal: "最小", low: "低", medium: "中", high: "高", xhigh: "极高", max: "最高" };
+const thinkingLevelLabels: Record<ThinkingLevel, string> = { off: "禁用", minimal: "最小", low: "低", medium: "中", high: "高", xhigh: "极高", max: "最高" };
 const protocols = ["openai-completions", "openai-responses", "anthropic-messages"];
 const addedIds = computed(() => new Set(models.value.map((item) => item.id.trim())));
 const filteredModels = computed(() => {

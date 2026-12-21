@@ -30,7 +30,7 @@ export const remotionRenderSchema = z.strictObject({
   clip: z.string().min(1).max(128).describe("Composición/clip ID registrado en production.json"),
   kind: z.enum(["media", "still"]).optional().default("media"),
   frame: z.number().int().nonnegative().optional().describe("still: 帧号"),
-  frameRange: z.tuple([z.number().int().nonnegative(), z.number().int().nonnegative()]).optional().describe("media: [inicio, fin] inclusive"),
+  frameRange: z.array(z.number().int().nonnegative()).length(2).transform(range => range as [number, number]).optional().describe("media: [inicio, fin] inclusive"),
   inputProps: z.record(z.string(), z.unknown()).optional(),
   outputPath: z.string().min(1).max(4096).optional().describe("工作区相对输出路径（缺省为 renders/ 下按修订命名）"),
   mode,
